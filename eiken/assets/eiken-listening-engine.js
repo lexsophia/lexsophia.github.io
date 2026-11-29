@@ -1,0 +1,321 @@
+/* LexSophia Eiken Listening Engine (Grade Pre-1 & Grade 2)
+   Unified Calm Test UI + Web Speech API Multi-Voice + Weak Review + LexSophiaProgress */
+(function () {
+  'use strict';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  const Player = {
+    supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
+    playing: false,
+    timer: null,
+    rate: 1.0,
+    stop: function () {
+      this.playing = false;
+      if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+      if (this.supported) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+    },
+    play: function (turns, questionText, onDone) {
+      const self = this;
+      self.stop();
+      if (!self.supported) { if (onDone) onDone(false); return; }
+      const segs = turns.concat([{ speaker: 'M', text: 'Question. ' + questionText }]);
+      self.playing = true;
+      let i = 0;
+      function next() {
+        if (!self.playing) return;
+        if (i >= segs.length) { self.playing = false; if (onDone) onDone(true); return; }
+        const s = segs[i];
+        const u = new SpeechSynthesisUtterance(s.text);
+        u.lang = 'en-US';
+        u.rate = self.rate;
+        u.pitch = s.speaker === 'W' ? 1.08 : 0.94;
+        u.onend = function () { i++; self.timer = setTimeout(next, 340); };
+        u.onerror = function () { self.playing = false; if (onDone) onDone(false); };
+        window.speechSynthesis.speak(u);
+      }
+      next();
+    }
+  };
+
+  function initApp() {
+    const root = document.getElementById('eiken-listening-app');
+    const bank = window.EIKEN_LISTENING_BANK;
+    if (!root || !bank) return;
+
+    const state = {
+      view: 'launcher',
+      grade: 'pre1',
+      mode: 'study',
+      questions: [],
+      idx: 0,
+      answers: {},
+      rate: 1.0,
+      showScript: {}
+    };
+
+    function startSession(gradeId, mode, customQs) {
+      const g = bank[gradeId] || bank.pre1;
+      Player.stop();
+      state.grade = g.gradeId;
+      state.mode = mode || 'study';
+      state.questions = Array.isArray(customQs) && customQs.length ? customQs.slice() : g.questions.slice();
+      state.idx = 0;
+      state.answers = {};
+      state.showScript = {};
+      state.view = 'running';
+      window.scrollTo(0, 0);
+      render();
+    }
+
+    function renderLauncher() {
+      document.body.classList.remove('lx-focus-mode');
+      root.innerHTML = [
+        '<div class="teap-launcher">',
+        '  <div>',
+        '    <h2 style="margin:0 0 6px;font-size:20px">英検リスニング級を選択</h2>',
+        '    <p style="margin:0;font-size:13.5px;color:#475569">準1級・2級のPart 1（会話）＆Part 2（パッセージ）各10問を音声再生・速度調整・即時解説つきで演習できます。</p>',
+        '  </div>',
+        '  <div class="teap-skill-grid" style="margin:0">',
+        ['pre1', '2'].map(function (gid) {
+          const g = bank[gid];
+          return '<article class="teap-skill-card" style="padding:22px">' +
+            '<div>' +
+              '<div class="teap-skill-card__head"><span class="teap-pill is-amber">' + esc(g.gradeName) + '</span><span class="teap-part-meta">10問 · 音声つき</span></div>' +
+              '<h3 style="margin-top:8px;font-size:18px">' + esc(g.gradeName) + ' リスニング</h3>' +
+              '<p style="margin-top:6px">Part 1 会話（6問）＋ Part 2 パッセージ（4問）。全問スクリプト＆和訳つき。</p>' +
+            '</div>' +
+            '<div class="teap-card-actions">' +
+              '<button type="button" class="btn" data-el-go="' + gid + ':study">学習モード →</button>' +
+              '<button type="button" class="btn alt" data-el-go="' + gid + ':exam">本番1回再生</button>' +
+            '</div>' +
+          '</article>';
+        }).join(''),
+        '  </div>',
+        '</div>'
+      ].join('\n');
+
+      root.querySelectorAll('[data-el-go]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const p = b.getAttribute('data-el-go').split(':');
+          startSession(p[0], p[1]);
+        });
+      });
+    }
+
+    function renderRunning() {
+      document.body.classList.add('lx-focus-mode');
+      const g = bank[state.grade];
+      const q = state.questions[state.idx];
+      const chosen = state.answers[q.id];
+      const showFb = state.mode === 'study' && chosen !== undefined;
+      const pct = Math.round(((state.idx + 1) / state.questions.length) * 100);
+      const isLast = state.idx === state.questions.length - 1;
+      const scriptOn = !!state.showScript[q.id];
+
+      const playIcon = Player.playing
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+      root.innerHTML = [
+        '<div class="lx-test-head">',
+        '  <div class="lx-test-meta">',
+        '    <button type="button" class="lx-test-back" id="btn-el-home">← ホーム</button>',
+        '    <span class="lx-test-count">' + (state.idx + 1) + ' / ' + state.questions.length + '問</span>',
+        '    <span class="lx-test-timer">' + esc(g.gradeName) + '</span>',
+        '  </div>',
+        '  <div class="lx-test-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>',
+        '</div>',
+        '<div class="lx-audio-card">',
+        '  <div class="lx-audio-row">',
+        '    <button type="button" class="lx-audio-play' + (Player.playing ? ' is-playing' : '') + '" id="btn-el-play" aria-label="音声を再生">' + playIcon + '</button>',
+        '    <div class="lx-audio-copy">',
+        '      <p class="k">' + (Player.playing ? '音声を再生中...' : '音声を再生') + '</p>',
+        '      <p class="d">会話・パッセージと質問が続けて読み上げられます</p>',
+        '    </div>',
+        '  </div>',
+        state.mode === 'study' ? [
+          '  <div class="lx-audio-tools">',
+          '    <div class="lx-speed-chips"><span class="lx-speed-chips__label">速度:</span>',
+          [0.85, 1.0, 1.15].map(function (r) {
+            return '<button type="button" class="lx-speed-chip' + (state.rate === r ? ' is-active' : '') + '" data-el-rate="' + r + '">' + r.toFixed(r === 1 ? 1 : 2) + '×</button>';
+          }).join(''),
+          '    </div>',
+          '    <button type="button" class="lx-tool-pill" id="btn-el-script">' + (scriptOn ? 'スクリプトを隠す' : '英文スクリプト') + '</button>',
+          '  </div>'
+        ].join('\n') : '',
+        scriptOn ? '<div class="tl-script-box">' + q.turns.map(function (t) { return '<p><strong>' + (t.speaker === 'W' ? 'Woman' : 'Man') + ':</strong> ' + esc(t.text) + '</p>'; }).join('') + '</div>' : '',
+        '</div>',
+        '<div class="lx-flag-row">',
+        '  <span class="lx-part-tag">' + esc(q.part) + ' · ' + esc(q.partLabel) + '</span>',
+        '  <span class="lx-flag-btn" style="cursor:default">' + (state.mode === 'exam' ? '本番モード' : '学習モード') + '</span>',
+        '</div>',
+        '<p class="lx-q-stem">' + esc(q.question) + '</p>',
+        '<div class="lx-choices">',
+        q.options.map(function (opt, i) {
+          let cls = 'lx-choice';
+          if (showFb) {
+            if (i === q.answer) cls += ' is-correct';
+            else if (i === chosen) cls += ' is-wrong';
+          } else if (chosen === i) {
+            cls += ' is-selected';
+          }
+          return '<button type="button" class="' + cls + '" data-el-opt="' + i + '">' +
+            '<span class="lx-key">' + (i + 1) + '</span><span>' + esc(opt) + '</span></button>';
+        }).join(''),
+        '</div>',
+        showFb ? [
+          '<div class="teap-fb" style="background:#fff;border:0;box-shadow:0 8px 20px rgba(24,24,27,0.06),0 0 1px rgba(24,24,27,0.18);border-radius:20px">',
+          '  <div><b>' + (chosen === q.answer ? '◎ 正解！' : '✕ 不正解（正解：' + (q.answer + 1) + '）') + '</b></div>',
+          '  <div><b>解説：</b>' + esc(q.explanation) + '</div>',
+          '  <details style="margin-top:4px"><summary style="cursor:pointer;font-weight:700">和訳スクリプトを見る</summary><p style="white-space:pre-line;margin:8px 0 0">' + esc(q.jaScript) + '</p></details>',
+          '</div>'
+        ].join('\n') : '',
+        '<div class="lx-test-foot">',
+        '  <div class="lx-test-foot__inner">',
+        '    <div class="lx-test-foot__row">',
+        state.idx > 0 ? '      <button type="button" class="lx-foot-prev" id="btn-el-prev">← 前へ</button>' : '',
+        '      <button type="button" class="lx-foot-next" id="btn-el-next">' + (isLast ? '採点結果を見る' : '次へ') + '</button>',
+        '    </div>',
+        '    <p class="lx-kbd-hint" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> 選択 · <kbd>Enter</kbd> 次へ · <kbd>R</kbd> 音声</p>',
+        '  </div>',
+        '</div>'
+      ].join('\n');
+
+      root.querySelector('#btn-el-play').addEventListener('click', function () {
+        if (Player.playing) { Player.stop(); render(); }
+        else {
+          Player.rate = state.rate;
+          Player.play(q.turns, q.question, function () { render(); });
+          render();
+        }
+      });
+      const scBtn = root.querySelector('#btn-el-script');
+      if (scBtn) scBtn.addEventListener('click', function () { state.showScript[q.id] = !state.showScript[q.id]; render(); });
+      root.querySelectorAll('[data-el-rate]').forEach(function (b) {
+        b.addEventListener('click', function () { state.rate = parseFloat(b.getAttribute('data-el-rate')) || 1.0; render(); });
+      });
+      root.querySelectorAll('[data-el-opt]').forEach(function (b) {
+        b.addEventListener('click', function () { state.answers[q.id] = parseInt(b.getAttribute('data-el-opt'), 10); render(); });
+      });
+      const prevBtn = root.querySelector('#btn-el-prev');
+      if (prevBtn) prevBtn.addEventListener('click', function () { Player.stop(); state.idx--; window.scrollTo(0, 0); render(); });
+      root.querySelector('#btn-el-next').addEventListener('click', function () {
+        Player.stop();
+        if (!isLast) { state.idx++; window.scrollTo(0, 0); render(); }
+        else { state.view = 'results'; window.scrollTo(0, 0); render(); }
+      });
+      root.querySelector('#btn-el-home').addEventListener('click', function () {
+        const goHome = function () { Player.stop(); window.location.href = '/eiken/'; };
+        if (Object.keys(state.answers).length > 0 && window.LexSophiaShell && window.LexSophiaShell.confirmExit) {
+          window.LexSophiaShell.confirmExit(goHome);
+        } else {
+          goHome();
+        }
+      });
+    }
+
+    function renderResults() {
+      document.body.classList.add('lx-focus-mode');
+      const g = bank[state.grade];
+      let correct = 0;
+      const wrongQs = [];
+      const correctIds = [];
+      state.questions.forEach(function (q) {
+        if (state.answers[q.id] === q.answer) { correct++; correctIds.push(q.id); }
+        else wrongQs.push(q);
+      });
+      const total = state.questions.length;
+      const acc = total ? Math.round((correct / total) * 100) : 0;
+
+      if (window.LexSophiaProgress) {
+        window.LexSophiaProgress.recordSession({
+          exam: 'eiken',
+          skill: 'listening',
+          mode: state.grade + '-' + state.mode,
+          title: g.gradeName + ' Listening',
+          correct: correct,
+          total: total,
+          acc: acc,
+          wrongIds: wrongQs.map(function (q) { return q.id; }),
+          correctIds: correctIds
+        });
+      }
+
+      const circum = 603.2;
+      const offset = (circum * (1 - acc / 100)).toFixed(1);
+
+      root.innerHTML = [
+        '<div class="lx-test-head">',
+        '  <div class="lx-test-meta">',
+        '    <button type="button" class="lx-test-back" id="btn-el-res-home">← ホーム</button>',
+        '    <span class="lx-test-count">採点結果</span>',
+        '    <span class="lx-test-timer">' + esc(g.gradeName) + '</span>',
+        '  </div>',
+        '</div>',
+        '<div class="lx-res-head">',
+        '  <div class="lx-res-head__copy">',
+        '    <h1>' + esc(g.gradeName) + ' Listening 結果</h1>',
+        '    <p>間違えた問題はスクリプトと和訳を確認して復習しましょう。</p>',
+        '  </div>',
+        '  <img class="lx-res-head__owl" src="/img/owl-blue.png" alt="" width="236" height="320" decoding="async">',
+        '</div>',
+        '<div class="lx-score-card">',
+        '  <p class="lx-score-card__label">' + esc(g.gradeName) + ' Listening 正答率</p>',
+        '  <div class="lx-gauge" role="img" aria-label="正答率 ' + acc + '%">',
+        '    <svg viewBox="0 0 240 240" aria-hidden="true">',
+        '      <circle class="lx-gauge__track" cx="120" cy="120" r="96"></circle>',
+        '      <circle class="lx-gauge__fill" cx="120" cy="120" r="96" stroke-dasharray="' + circum + '" stroke-dashoffset="' + offset + '"></circle>',
+        '    </svg>',
+        '    <div class="lx-gauge__center">',
+        '      <p class="lx-gauge__val">' + acc + '<small>%</small></p>',
+        '      <p class="lx-gauge__sub">' + correct + ' / ' + total + ' 問正解</p>',
+        '    </div>',
+        '  </div>',
+        '</div>',
+        '<div class="lx-res-actions' + (wrongQs.length ? ' is-two' : '') + '">',
+        wrongQs.length ? '  <button type="button" class="lx-foot-next" id="btn-el-retry">間違えた ' + wrongQs.length + '問 を復習する</button>' : '',
+        '  <button type="button" class="' + (wrongQs.length ? 'lx-foot-prev' : 'lx-foot-next') + '" id="btn-el-again">英検ホームへ戻る</button>',
+        '</div>',
+        '<h2 style="font-size:17px;margin:28px 0 12px">全問振り返り（解説・和訳）</h2>',
+        '<div style="display:grid;gap:10px">',
+        state.questions.map(function (q, i) {
+          const ch = state.answers[q.id];
+          const ok = ch === q.answer;
+          return '<details class="lx-review-card">' +
+            '<summary><span class="teap-pill ' + (ok ? 'is-mint' : 'is-amber') + '">' + (ok ? '正解' : '復習') + '</span> <span><strong>Q' + (i + 1) + '</strong> [' + esc(q.part) + '] ' + esc(q.question) + '</span></summary>' +
+            '<div class="lx-review-body">' +
+              '<p><b>正解：</b>(' + (q.answer + 1) + ') ' + esc(q.options[q.answer]) + '</p>' +
+              '<p><b>解説：</b>' + esc(q.explanation) + '</p>' +
+              '<p style="white-space:pre-line"><b>和訳スクリプト：</b>\n' + esc(q.jaScript) + '</p>' +
+            '</div>' +
+          '</details>';
+        }).join(''),
+        '</div>'
+      ].join('\n');
+
+      const rw = root.querySelector('#btn-el-retry');
+      if (rw) rw.addEventListener('click', function () { startSession(state.grade, 'study', wrongQs); });
+      root.querySelector('#btn-el-res-home').addEventListener('click', function () { window.location.href = '/eiken/'; });
+      root.querySelector('#btn-el-again').addEventListener('click', function () { window.location.href = '/eiken/'; });
+    }
+
+    function render() {
+      if (state.view === 'launcher') renderLauncher();
+      else if (state.view === 'running') renderRunning();
+      else renderResults();
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const qGrade = params.get('grade');
+    const qMode = params.get('mode');
+    if (qGrade) startSession(qGrade, qMode || 'study');
+    else render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+  else initApp();
+})();

@@ -197,6 +197,8 @@
       const targetHref = weakR >= weakL ? '/teap/reading/?mode=weak' : '/teap/listening/?mode=weak';
       const targetLabel = weakR >= weakL ? ('Reading 苦手' + weakR + '問を復習 →') : ('Listening 苦手' + weakL + '問を復習 →');
       weakBtnHtml = '<a class="lx-progress-strip__cta" href="' + targetHref + '">' + targetLabel + '</a>';
+    } else if (exam === 'eiken' && weakR > 0) {
+      weakBtnHtml = '<a class="lx-progress-strip__cta" href="/eiken/practice/?mode=weak">Reading 苦手' + weakR + '問を復習 →</a>';
     }
 
     mount.hidden = false;
@@ -204,7 +206,7 @@
       '<div class="lx-progress-strip">',
       '  <div class="lx-progress-strip__head">',
       '    <span class="lx-progress-strip__title">あなたの学習記録（ブラウザ自動保存）</span>',
-      weakBtnHtml || '    <span class="lx-progress-strip__note">次回も続きから再開できます</span>',
+      '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + (weakBtnHtml || '') + '<a class="lx-tool-pill" href="/dashboard/" style="text-decoration:none">ダッシュボード →</a></div>',
       '  </div>',
       '  <div class="lx-progress-strip__kpis">',
       '    <div class="lx-progress-kpi"><span class="k">連続学習</span><strong class="v">' + sum.streak + '日</strong></div>',

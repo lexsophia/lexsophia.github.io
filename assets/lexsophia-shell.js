@@ -10,7 +10,7 @@
   const EXAMS = [
     { id: 'toeic', label: 'TOEIC', href: '/', status: 'live' },
     { id: 'teap', label: 'TEAP', href: '/teap/', status: 'live' },
-    { id: 'eiken', label: '英検', href: null, status: 'soon' },
+    { id: 'eiken', label: '英検', href: '/eiken/', status: 'live' },
     { id: 'ielts', label: 'IELTS', href: null, status: 'soon' }
   ];
 

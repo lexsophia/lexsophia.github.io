@@ -2303,3 +2303,226 @@ body.lx-focus-mode .lx-fb-fab {
   gap: 12px;
 }
 .lx-micro-fb b { color: var(--lx-ink); }
+
+/* Eiken Amber Accent Variants */
+.lx-aio-banner.is-amber {
+  background: linear-gradient(135deg, #945d00 0%, #c98200 54%, #d97706 100%);
+  box-shadow: 0 16px 38px rgba(148, 93, 0, 0.2);
+}
+.lx-promo-card.is-amber-dark {
+  background: linear-gradient(135deg, #2b2113 0%, #8a5200 100%);
+}
+body[data-exam="eiken"] .site-header nav a:not(.cta) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--lx-ink-2) !important;
+}
+body[data-exam="eiken"] .site-header nav a:not(.cta):hover {
+  background: var(--lx-subtle) !important;
+  color: var(--lx-ink) !important;
+}
+body[data-exam="eiken"] .lx-choice.is-selected {
+  box-shadow: 0 8px 20px rgba(217, 147, 0, 0.16);
+}
+
+/* ============================================================
+   4-Exam Score Converter & Cross-Exam Dashboard UI
+   ============================================================ */
+.lx-conv-card {
+  margin: 24px 0 36px;
+  padding: clamp(22px, 4vw, 32px);
+  border-radius: 30px;
+  background: var(--lx-canvas);
+  box-shadow: var(--lx-shadow-prompt);
+  display: grid;
+  gap: 20px;
+}
+.lx-conv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lx-conv-cefr {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: var(--lx-ink);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.lx-conv-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lx-conv-preset {
+  padding: 7px 13px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--lx-line);
+  background: var(--lx-subtle);
+  color: var(--lx-ink-2);
+  font-family: var(--lx-font);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.lx-conv-preset:hover, .lx-conv-preset.is-active {
+  border-color: var(--lx-blue);
+  background: var(--lx-blue-tint);
+  color: var(--lx-blue-ink);
+}
+.lx-conv-slider-wrap {
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--lx-subtle);
+  display: grid;
+  gap: 10px;
+}
+.lx-conv-slider-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lx-conv-slider-val {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--lx-blue);
+  font-variant-numeric: tabular-nums;
+}
+.lx-conv-range {
+  width: 100%;
+  accent-color: var(--lx-blue);
+  height: 8px;
+  cursor: pointer;
+}
+.lx-conv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .lx-conv-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.lx-conv-tile {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--lx-subtle);
+  border: 1.5px solid transparent;
+  display: grid;
+  gap: 6px;
+}
+.lx-conv-tile[data-c="toeic"] { border-color: rgba(1, 118, 240, 0.22); background: var(--lx-blue-tint); }
+.lx-conv-tile[data-c="teap"] { border-color: rgba(0, 168, 126, 0.22); background: var(--lx-mint-tint); }
+.lx-conv-tile[data-c="eiken"] { border-color: rgba(217, 147, 0, 0.24); background: var(--lx-amber-tint); }
+.lx-conv-tile[data-c="ielts"] { border-color: rgba(125, 59, 255, 0.22); background: var(--lx-violet-tint); }
+.lx-conv-tile .k {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lx-ink-2);
+}
+.lx-conv-tile .v {
+  font-size: clamp(18px, 4.4vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--lx-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lx-conv-tile .s {
+  font-size: 11.5px;
+  color: var(--lx-ink-2);
+}
+.lx-conv-advice {
+  padding: 15px 18px;
+  border-radius: 18px;
+  background: var(--lx-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--lx-ink-2);
+}
+.lx-conv-advice strong { color: var(--lx-ink); }
+
+/* Dashboard Grid */
+.lx-dash-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+@media (min-width: 680px) {
+  .lx-dash-kpis { grid-template-columns: repeat(4, 1fr); }
+}
+.lx-dash-kpi {
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--lx-canvas);
+  box-shadow: var(--lx-shadow-card);
+  display: grid;
+  gap: 4px;
+}
+.lx-dash-kpi .k { font-size: 12px; font-weight: 700; color: var(--lx-ink-3); }
+.lx-dash-kpi .v { font-size: 28px; font-weight: 700; letter-spacing: -0.04em; color: var(--lx-ink); font-variant-numeric: tabular-nums; }
+.lx-dash-timeline {
+  display: grid;
+  gap: 10px;
+}
+.lx-dash-row {
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--lx-canvas);
+  box-shadow: var(--lx-shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.lx-dash-badge {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.lx-dash-badge.b-toeic { background: var(--lx-blue-tint); color: var(--lx-blue-ink); }
+.lx-dash-badge.b-teap { background: var(--lx-mint-tint); color: var(--lx-mint-ink); }
+.lx-dash-badge.b-eiken { background: var(--lx-amber-tint); color: var(--lx-amber-ink); }
+.lx-dash-badge.b-ielts { background: var(--lx-violet-tint); color: var(--lx-violet-ink); }
+
+/* Mobile single-row polish for legacy SEO article headers (65+ pages) */
+@media (max-width: 680px) {
+  body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) {
+    padding: 10px 14px;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px;
+  }
+  body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav::-webkit-scrollbar {
+    display: none;
+  }
+  body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav a {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
