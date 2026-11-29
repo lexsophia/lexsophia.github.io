@@ -131,7 +131,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero.png" fetchpriority="high">
 <link rel="preload" as="script" href="assets/lexsophia-data.js">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=13">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=15">
 <style>
   :root {
     /* === Yoom Design System: Neutrals (UIの土台：70〜85%) === */
@@ -3479,7 +3479,7 @@
       <nav class="brand-nav" aria-label="ホームナビゲーション">
         <a href="#practice">Part別練習</a>
         <a href="#analytics" class="brand-nav__keep">自己分析</a>
-        <a href="#learning-title">学習メニュー</a>
+        <a href="/dashboard/">学習記録</a>
         <a href="#about-title">特徴</a>
         <button type="button" class="brand-auth" id="btn-auth-nav" aria-haspopup="dialog">
           <span class="brand-auth__dot" id="auth-nav-dot" hidden aria-hidden="true"></span>
@@ -4097,6 +4097,8 @@
       <p class="institution-note">LexSophiaは上智大学の学生が個人で開発するサービスであり、上智大学の公式サービスではありません。</p>
       <p class="disclaimer">TOEIC®はETSの登録商標です。本サービスはETSによる承認・公認を受けたものではなく、IIBCとの提携・公式承認関係もありません。<br><span class="disclaimer-en">TOEIC® is a registered trademark of ETS. This product is not endorsed or approved by ETS.</span></p>
       <div class="home-foot-links">
+        <a href="/dashboard/">マイ学習ダッシュボード</a>
+        <a href="/toeic-eiken-ielts/">4試験スコア換算</a>
         <a href="/privacy/">プライバシーポリシー・利用規約</a>
         <button type="button" id="btn-foot-auth">アカウント・データ同期</button>
         <button type="button" id="btn-foot-feedback" hidden>ご意見・フィードバック</button>
@@ -12886,6 +12888,6 @@ const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxiEHd4hZIC8G
   }
 })();
 </script>
-<script src="/assets/lexsophia-shell.js?v=3" defer></script>
+<script src="/assets/lexsophia-shell.js?v=4" defer></script>
 </body>
 </html>

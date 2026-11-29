@@ -43,8 +43,10 @@
 
   function getActiveExam() {
     const attr = document.body && document.body.getAttribute('data-exam');
+    if (attr === 'all' || attr === 'none') return null;
     if (attr) return attr;
     const path = window.location.pathname || '/';
+    if (path.indexOf('/dashboard') === 0) return null;
     if (path.indexOf('/teap') === 0) return 'teap';
     if (path.indexOf('/eiken') === 0) return 'eiken';
     if (path.indexOf('/ielts') === 0) return 'ielts';
@@ -243,6 +245,32 @@
     document.body.appendChild(fab);
   }
 
+  function enhanceSubpageBackLink() {
+    if (!document.body || document.body.classList.contains('lx-hub-body')) return;
+    const crumb = document.querySelector('main .breadcrumb');
+    if (!crumb || document.querySelector('.lx-subpage-back')) return;
+    const path = window.location.pathname || '';
+    let href = null;
+    let label = null;
+    if (path.indexOf('/teap/') === 0 && path !== '/teap/' && path !== '/teap/index.html') {
+      href = '/teap/';
+      label = '← TEAPトップ';
+    } else if (path.indexOf('/eiken/') === 0 && path !== '/eiken/' && path !== '/eiken/index.html') {
+      href = '/eiken/';
+      label = '← 英検トップ';
+    }
+    if (!href) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'lx-subpage-bar';
+    crumb.parentNode.insertBefore(wrap, crumb);
+    wrap.appendChild(crumb);
+    const a = document.createElement('a');
+    a.className = 'lx-subpage-back';
+    a.href = href;
+    a.textContent = label;
+    wrap.appendChild(a);
+  }
+
   window.LexSophiaShell = {
     confirmExit: confirmExit
   };
@@ -251,6 +279,7 @@
     mountExamBars();
     initCommandBoxes();
     mountFeedbackFab();
+    enhanceSubpageBackLink();
   }
 
   if (document.readyState === 'loading') {
