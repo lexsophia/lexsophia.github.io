@@ -13,29 +13,48 @@
     playing: false,
     timer: null,
     rate: 1.0,
+    currentAudio: null,
     stop: function () {
       this.playing = false;
       if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+      if (this.currentAudio) { try { this.currentAudio.pause(); } catch (_) {} this.currentAudio = null; }
       if (this.supported) { try { window.speechSynthesis.cancel(); } catch (_) {} }
     },
-    play: function (turns, questionText, onDone) {
+    play: function (turns, questionText, onDone, questionAudio) {
       const self = this;
       self.stop();
-      if (!self.supported) { if (onDone) onDone(false); return; }
-      const segs = turns.concat([{ speaker: 'M', text: 'Question. ' + questionText }]);
+      const segs = turns.map(function (t) { return { speaker: t.speaker, text: t.text, audio: t.audio || null }; })
+        .concat([{ speaker: 'M', text: 'Question. ' + questionText, audio: questionAudio || null }]);
+      const anyAudio = segs.some(function (s) { return !!s.audio; });
+      if (!self.supported && !anyAudio) { if (onDone) onDone(false); return; }
       self.playing = true;
       let i = 0;
-      function next() {
-        if (!self.playing) return;
-        if (i >= segs.length) { self.playing = false; if (onDone) onDone(true); return; }
-        const s = segs[i];
+      function advance() { i++; self.timer = setTimeout(next, 340); }
+      function speakSeg(s) {
+        if (!self.supported) { advance(); return; }
         const u = new SpeechSynthesisUtterance(s.text);
         u.lang = 'en-US';
         u.rate = self.rate;
         u.pitch = s.speaker === 'W' ? 1.08 : 0.94;
-        u.onend = function () { i++; self.timer = setTimeout(next, 340); };
+        u.onend = advance;
         u.onerror = function () { self.playing = false; if (onDone) onDone(false); };
         window.speechSynthesis.speak(u);
+      }
+      function next() {
+        if (!self.playing) return;
+        if (i >= segs.length) { self.playing = false; if (onDone) onDone(true); return; }
+        const s = segs[i];
+        if (s.audio) {
+          const a = new Audio(s.audio);
+          self.currentAudio = a;
+          try { a.playbackRate = self.rate; } catch (_) {}
+          a.onended = function () { if (self.currentAudio === a) self.currentAudio = null; advance(); };
+          a.onerror = function () { if (self.currentAudio === a) self.currentAudio = null; if (self.playing) speakSeg(s); };
+          const p = a.play();
+          if (p && typeof p.catch === 'function') { p.catch(function () { if (self.currentAudio === a) self.currentAudio = null; if (self.playing) speakSeg(s); }); }
+        } else {
+          speakSeg(s);
+        }
       }
       next();
     }
@@ -189,7 +208,7 @@
         if (Player.playing) { Player.stop(); render(); }
         else {
           Player.rate = state.rate;
-          Player.play(q.turns, q.question, function () { render(); });
+          Player.play(q.turns, q.question, function () { render(); }, q.questionAudio);
           render();
         }
       });
