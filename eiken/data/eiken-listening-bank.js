@@ -371,3 +371,16 @@ window.EIKEN_LISTENING_BANK = {
     ]
   }
 };
+
+/* Recorded-audio assignment (added 2026-11-29): each turn and question carries a recorded MP3 path under /eiken/audio/. The engine plays the recordings first and falls back to speech synthesis per segment. */
+(function () {
+  var bank = window.EIKEN_LISTENING_BANK;
+  if (!bank) return;
+  Object.keys(bank).forEach(function (g) {
+    (bank[g].questions || []).forEach(function (q) {
+      var base = '/eiken/audio/' + String(q.id).toLowerCase();
+      (q.turns || []).forEach(function (t, i) { t.audio = base + '-t' + (i + 1) + '.mp3'; });
+      q.questionAudio = base + '-q.mp3';
+    });
+  });
+})();
