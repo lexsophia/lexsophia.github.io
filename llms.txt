@@ -18,6 +18,8 @@
 - [TEAP Writing 演習（Task A 要約・Task B 統合論述）](https://mylexsophia.com/teap/writing/)
 - [TEAP Speaking 模擬面接（Part 1–4・2セット）](https://mylexsophia.com/teap/speaking/)
 - [TEAP 試験形式・問題数・時間配分ガイド](https://mylexsophia.com/teap/format/)
+- [TEAP スコアの見方・4技能目標設計](https://mylexsophia.com/teap/score-guide/)
+- [TEAP 頻出学術語彙・コロケーション攻略](https://mylexsophia.com/teap/vocab-guide/)
 - [TEAP Listening Part 1（1A・1B・1C）対策ガイド](https://mylexsophia.com/teap/listening/part-1/)
 - [TEAP Listening Part 2（2A・2B）対策とメモの取り方](https://mylexsophia.com/teap/listening/part-2/)
 - [TEAP Writing（Task A・Task B）対策ガイド](https://mylexsophia.com/teap/writing-guide/)
@@ -38,9 +40,16 @@
 - [英検2級リスニング 形式解説・対策ガイド](https://mylexsophia.com/eiken/listening/grade2/)
 - [英検準1級ライティング（要約・意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/pre1/)
 - [英検2級ライティング（要約・意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/grade2/)
+- [英検準1級・2級 合格に向けた勉強順・対策ロードマップ](https://mylexsophia.com/eiken/study-plan/)
 - [英検準1級と2級の違い・ステップアップ勉強法](https://mylexsophia.com/eiken/pre1-vs-grade2/)
 - [英検CSEスコアの仕組みと4技能バランス対策](https://mylexsophia.com/eiken/cse-score/)
 - [英検準1級・2級 二次試験（面接・スピーキング）対策ガイド](https://mylexsophia.com/eiken/speaking-guide/)
+
+## IELTS 対策ガイド
+- [IELTS Academic 試験形式・対策ガイド](https://mylexsophia.com/ielts/)
+- [IELTS バンドスコア（5.5〜7.0）目安・計算ルール](https://mylexsophia.com/ielts/band-score/)
+- [IELTS Academic Writing（Task 1・2）対策ガイド](https://mylexsophia.com/ielts/writing-guide/)
+- [IELTS と TOEIC の違い・留学と就活の使い分け](https://mylexsophia.com/ielts/vs-toeic/)
 
 ## サイトポリシー・サイトマップ
 - [プライバシーポリシー・利用規約](https://mylexsophia.com/privacy/)
