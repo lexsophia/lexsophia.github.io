@@ -1706,6 +1706,24 @@
   /* ---------- Self-Analysis Dashboard (#history / #analytics) ---------- */
   .sa-section { margin-top: 20px; display: grid; gap: 16px; }
   #sa-content:not([hidden]) { display: grid; gap: 16px; }
+  .sa-scope-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 10px 14px; border-radius: 18px;
+    background: var(--surface-canvas); box-shadow: var(--shadow-ring-subtle);
+  }
+  .sa-scope-note { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+  .sa-scope-toggle {
+    display: inline-flex; padding: 3px; border-radius: var(--radius-pill);
+    background: var(--surface-subtle); gap: 2px;
+  }
+  .sa-scope-btn {
+    padding: 5px 12px; border: 0; border-radius: var(--radius-pill);
+    background: transparent; color: var(--ink-secondary);
+    font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .sa-scope-btn:hover { color: var(--ink-primary); }
+  .sa-scope-btn.is-active { background: var(--ink-primary); color: var(--ink-inverse); }
   .sa-card {
     padding: 22px; border: 0; border-radius: var(--radius-card);
     background: var(--surface-canvas); box-shadow: var(--shadow-card);
@@ -3175,23 +3193,170 @@
   .flag-btn:hover { transform: translateY(-1px); color: var(--ink-primary); }
   .flag-btn.is-flagged, .flag-btn[aria-pressed="true"] { background: var(--tint-amber-bg); color: var(--ink-amber); }
 
-  /* 28-Day Study Heatmap */
+  /* 28-Day Connected Streak Ribbon Calendar */
   .heatmap-wrap {
     margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line);
   }
   .heatmap-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 14px;
   }
-  .heatmap-grid {
-    display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px;
+  .heatmap-head__left { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .heatmap-month-pill {
+    padding: 2px 9px; border-radius: var(--radius-pill);
+    background: var(--surface-subtle); color: var(--ink-muted);
+    font-family: var(--font-num); font-size: 11px; font-weight: 700;
   }
-  .hm-cell {
-    aspect-ratio: 1; border-radius: 6px; background: var(--surface-hero);
-    position: relative;
+  .heatmap-head__count {
+    font-family: var(--font-num); font-size: 12px; font-weight: 700; color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
   }
-  .hm-cell.is-studied { background: var(--pop-mint); }
-  .hm-cell.is-today { outline: 2px solid var(--pop-blue); outline-offset: 1px; }
+  .streak-cal-layout {
+    display: grid; grid-template-columns: 1fr; gap: 16px; align-items: stretch;
+  }
+  @media (min-width: 680px) {
+    .streak-cal-layout { grid-template-columns: 1.25fr 0.95fr; gap: 20px; }
+  }
+  .streak-cal-panel {
+    padding: 14px 14px 12px; border-radius: 20px;
+    background: var(--surface-subtle);
+    box-shadow: inset 0 0 0 1px rgba(24, 24, 27, 0.06);
+  }
+  .sc-weekdays {
+    display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 6px;
+    text-align: center; font-size: 11px; font-weight: 700; color: var(--ink-muted);
+  }
+  .sc-weekdays span:nth-child(6) { color: var(--ink-blue); }
+  .sc-weekdays span:nth-child(7) { color: var(--ink-pink); }
+  .sc-weeks { display: grid; gap: 6px; }
+  .sc-week {
+    display: grid; grid-template-columns: repeat(7, 1fr); align-items: center;
+  }
+  .sc-slot {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    height: 38px;
+  }
+  /* Connected pill ribbon behind consecutive studied days */
+  .sc-slot.is-studied::before {
+    content: ''; position: absolute; top: 50%; height: 32px; transform: translateY(-50%);
+    background: #c8f3e5; z-index: 0; pointer-events: none;
+    left: 50%; right: 50%; border-radius: 9999px;
+  }
+  .sc-slot.is-link-right::before { left: calc(50% - 16px); right: 0; border-radius: 9999px 0 0 9999px; }
+  .sc-slot.is-link-left::before { left: 0; right: calc(50% - 16px); border-radius: 0 9999px 9999px 0; }
+  .sc-slot.is-link-left.is-link-right::before { left: 0; right: 0; border-radius: 0; }
+  .sc-slot.is-wrap-left::before { left: 0; }
+  .sc-slot.is-wrap-right::before { right: 0; }
+
+  .sc-day {
+    position: relative; z-index: 1;
+    width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+    background: transparent; color: var(--ink-secondary);
+    font-family: var(--font-num); font-size: 12.5px; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-ui), box-shadow 0.16s ease, background-color 0.16s ease;
+  }
+  .sc-day:hover { transform: scale(1.1); background: rgba(36, 41, 47, 0.06); }
+  .sc-day.is-selected { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--ink-primary); }
+  .sc-day.is-future {
+    color: var(--ink-muted); opacity: 0.45; cursor: default;
+  }
+  .sc-day.is-future:hover { transform: none; background: transparent; }
+  .sc-day.is-studied {
+    background: #008060; color: #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 128, 96, 0.22);
+  }
+  .sc-day.is-studied:hover { background: #006d50; }
+  .sc-day.is-studied.is-lv2 {
+    background: #00644a;
+    box-shadow: 0 4px 10px rgba(0, 100, 74, 0.30);
+  }
+  .sc-day.is-today:not(.is-studied) {
+    background: var(--tint-blue-bg); color: var(--ink-blue);
+    border: 2px dashed var(--pop-blue);
+  }
+  .sc-day.is-today:not(.is-studied).is-selected {
+    box-shadow: 0 0 0 3px rgba(1, 118, 240, 0.18);
+  }
+  .sc-day.is-today:not(.is-studied)::after {
+    content: ''; position: absolute; top: -2px; right: -2px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--pop-blue); border: 1.5px solid #ffffff;
+    animation: scPulse 2.2s ease-in-out infinite;
+  }
+  .sc-day.is-today.is-studied {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--pop-blue);
+  }
+  @keyframes scPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.28); opacity: 0.72; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-day.is-today:not(.is-studied)::after { animation: none; }
+  }
+  .sc-cal-foot {
+    margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(24, 24, 27, 0.06);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 600; color: var(--ink-muted);
+  }
+  .sc-legend { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .sc-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+  .sc-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .sc-dot--today { background: var(--tint-blue-bg); border: 1.5px dashed var(--pop-blue); }
+  .sc-dot--lv1 { background: #008060; }
+  .sc-dot--lv2 { background: #00644a; }
+
+  .streak-side {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .streak-metrics {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .streak-stat {
+    padding: 12px 14px; border-radius: 16px; background: var(--surface-subtle);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .streak-stat__k { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+  .streak-stat__v {
+    font-family: var(--font-num); font-size: 22px; font-weight: 800; line-height: 1.15;
+    letter-spacing: -0.03em; color: var(--ink-primary); font-variant-numeric: tabular-nums;
+  }
+  .streak-stat__v small { font-size: 12px; font-weight: 700; color: var(--ink-secondary); margin-left: 2px; }
+  .streak-stat.is-accent { background: var(--tint-mint-bg); }
+  .streak-stat.is-accent .streak-stat__k,
+  .streak-stat.is-accent .streak-stat__v { color: var(--ink-mint); }
+
+  .streak-nudge {
+    padding: 13px 15px; border-radius: 18px;
+    background: linear-gradient(135deg, #e8f3ff 0%, #f1eaff 100%);
+    display: grid; gap: 8px;
+  }
+  .streak-nudge.is-done {
+    background: var(--tint-mint-bg);
+  }
+  .streak-nudge__text {
+    font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--ink-primary);
+  }
+  .streak-nudge.is-done .streak-nudge__text { color: var(--ink-mint); }
+  .streak-nudge__btn {
+    justify-self: start; padding: 7px 14px; border: 0; border-radius: var(--radius-pill);
+    background: var(--ink-primary); color: var(--ink-inverse);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.15s var(--ease-ui), background-color 0.15s ease;
+  }
+  .streak-nudge__btn:hover { background: var(--ink-primary-hover); transform: translateY(-1px); }
+
+  .streak-detail {
+    padding: 9px 13px; border-radius: 12px;
+    background: var(--surface-subtle);
+    font-size: 12px; font-weight: 600; color: var(--ink-secondary);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .streak-detail__date { font-family: var(--font-num); font-weight: 700; color: var(--ink-primary); }
+  .streak-detail__status.is-ok { color: var(--ink-mint); font-weight: 700; }
 
   /* Paraphrase 4-Choice Instant Drill */
   .pp-card {
@@ -3667,13 +3832,16 @@
           </div>
         </div>
 
-        <!-- 28-Day Study Activity Heatmap -->
+        <!-- 28-Day Connected Streak Ribbon Calendar -->
         <div class="heatmap-wrap" id="home-heatmap-wrap">
           <div class="heatmap-head">
-            <span>直近28日間の学習カレンダー</span>
-            <span id="home-heatmap-count">0 / 28日 学習</span>
+            <span class="heatmap-head__left">
+              <span>学習ストリークカレンダー</span>
+              <span class="heatmap-month-pill" id="home-heatmap-range">直近4週間</span>
+            </span>
+            <span class="heatmap-head__count" id="home-heatmap-count">0 / 28日 学習</span>
           </div>
-          <div class="heatmap-grid" id="home-heatmap-grid" aria-label="直近28日間の学習記録"></div>
+          <div class="streak-cal-layout" id="home-heatmap-grid" aria-label="直近4週間の学習ストリークカレンダー"></div>
         </div>
       </div>
 
@@ -4642,6 +4810,15 @@
       </div>
 
       <div id="sa-content" hidden>
+        <!-- Scope Switch: Recent 7 (Exponentially Weighted) vs All-Time -->
+        <div class="sa-scope-bar" id="sa-scope-bar">
+          <span class="sa-scope-note" id="sa-scope-note">直近7回を最新重視（指数加重）で集計中</span>
+          <div class="sa-scope-toggle" role="tablist" aria-label="自己分析の集計期間">
+            <button type="button" class="sa-scope-btn is-active" data-sa-scope="recent" role="tab" aria-selected="true">直近7回（最新重視）</button>
+            <button type="button" class="sa-scope-btn" data-sa-scope="all" role="tab" aria-selected="false">全期間（累計）</button>
+          </div>
+        </div>
+
         <!-- Card 1: 5-Axis Radar + L/R Balance & Speed -->
         <div class="sa-card">
           <div class="sa-head">
@@ -7237,29 +7414,44 @@ function targetBenchmarkPct(targetScore) {
   return 92;
 }
 
-function computeSelfAnalysis(history, weakMap, vocabMap, targetScore) {
-  const runs = Array.isArray(history) ? history : [];
+let saScopeMode = 'recent'; // 'recent' (last 7 runs, EWMA decay 0.78) | 'all'
+let saScopeBound = false;
+
+function computeSelfAnalysis(history, weakMap, vocabMap, targetScore, scope = 'recent') {
+  const allRuns = Array.isArray(history) ? history : [];
+  const isRecent = scope !== 'all';
+  const DECAY = 0.78;
+  const runs = isRecent ? allRuns.slice(0, 7) : allRuns;
   const benchScore = Number(targetScore) || 730;
   const benchPct = targetBenchmarkPct(benchScore);
 
   const partTotals = {};
-  for (let p = 1; p <= 7; p++) partTotals[p] = { part: p, correct: 0, total: 0 };
+  for (let p = 1; p <= 7; p++) partTotals[p] = { part: p, correct: 0, total: 0, wCorrect: 0, wTotal: 0 };
   const skillTotals = {};
   let totalQuestions = 0;
   let totalCorrect = 0;
-  let totalSeconds = 0;
-  let timedQuestions = 0;
+  let wQuestions = 0;
+  let wCorrect = 0;
+  let wSeconds = 0;
+  let wTimedQuestions = 0;
   let lCorrect = 0, lTotal = 0, rCorrect = 0, rTotal = 0;
+  let wLCorrect = 0, wLTotal = 0, wRCorrect = 0, wRTotal = 0;
 
   const historyWrongCounts = {};
-  runs.forEach(item => {
+  const historyWrongWeights = {};
+  runs.forEach((item, idx) => {
     if (!item) return;
+    const w = isRecent ? Math.pow(DECAY, idx) : 1;
     if (Number.isFinite(Number(item.total)) && Number(item.total) > 0) {
-      totalQuestions += Number(item.total);
-      totalCorrect += Number(item.correct) || 0;
+      const t = Number(item.total);
+      const c = Number(item.correct) || 0;
+      totalQuestions += t;
+      totalCorrect += c;
+      wQuestions += t * w;
+      wCorrect += c * w;
       if (Number.isFinite(Number(item.seconds)) && Number(item.seconds) > 0) {
-        totalSeconds += Number(item.seconds);
-        timedQuestions += Number(item.total);
+        wSeconds += Number(item.seconds) * w;
+        wTimedQuestions += t * w;
       }
     }
     if (item.parts) {
@@ -7270,30 +7462,39 @@ function computeSelfAnalysis(history, weakMap, vocabMap, targetScore) {
           const t = Number(pr.total) || 0;
           partTotals[p].correct += c;
           partTotals[p].total += t;
-          if (p <= 4) { lCorrect += c; lTotal += t; }
-          else { rCorrect += c; rTotal += t; }
+          partTotals[p].wCorrect += c * w;
+          partTotals[p].wTotal += t * w;
+          if (p <= 4) { lCorrect += c; lTotal += t; wLCorrect += c * w; wLTotal += t * w; }
+          else { rCorrect += c; rTotal += t; wRCorrect += c * w; wRTotal += t * w; }
         }
       }
     }
     if (item.skills) {
       Object.entries(item.skills).forEach(([k, v]) => {
         if (!v || !Number(v.total)) return;
-        if (!skillTotals[k]) skillTotals[k] = { correct: 0, total: 0 };
-        skillTotals[k].correct += Number(v.correct) || 0;
-        skillTotals[k].total += Number(v.total) || 0;
+        const c = Number(v.correct) || 0;
+        const t = Number(v.total) || 0;
+        if (!skillTotals[k]) skillTotals[k] = { correct: 0, total: 0, wCorrect: 0, wTotal: 0 };
+        skillTotals[k].correct += c;
+        skillTotals[k].total += t;
+        skillTotals[k].wCorrect += c * w;
+        skillTotals[k].wTotal += t * w;
       });
     }
     if (Array.isArray(item.wrongIds)) {
       item.wrongIds.forEach(id => {
         historyWrongCounts[id] = (historyWrongCounts[id] || 0) + 1;
+        historyWrongWeights[id] = (historyWrongWeights[id] || 0) + w;
       });
     }
   });
 
+  const overallAcc = wQuestions > 0 ? Math.round((wCorrect / wQuestions) * 100) : 0;
+
   const parts = [];
   for (let p = 1; p <= 7; p++) {
     const pt = partTotals[p];
-    const acc = pt.total > 0 ? Math.round((pt.correct / pt.total) * 100) : null;
+    const acc = pt.wTotal > 0 ? Math.round((pt.wCorrect / pt.wTotal) * 100) : null;
     const gap = acc != null ? acc - benchPct : null;
     parts.push({ part: p, name: PART_NAMES[p] || '', correct: pt.correct, total: pt.total, acc, gap });
   }
@@ -7306,70 +7507,92 @@ function computeSelfAnalysis(history, weakMap, vocabMap, targetScore) {
       })[0]
     : null;
 
-  const avgSec = timedQuestions > 0 ? Math.round((totalSeconds / timedQuestions) * 10) / 10 : null;
+  const avgSec = wTimedQuestions > 0 ? Math.round((wSeconds / wTimedQuestions) * 10) / 10 : null;
   const speedPct = avgSec != null ? clamp(Math.round(135 - avgSec * 1.4), 15, 100) : null;
 
   const sumSkills = keys => keys.reduce((acc, k) => {
     const s = skillTotals[k];
-    if (s) { acc.correct += s.correct; acc.total += s.total; }
+    if (s) {
+      acc.correct += s.correct;
+      acc.total += s.total;
+      acc.wCorrect += s.wCorrect;
+      acc.wTotal += s.wTotal;
+    }
     return acc;
-  }, { correct: 0, total: 0 });
+  }, { correct: 0, total: 0, wCorrect: 0, wTotal: 0 });
 
-  const listeningSum = lTotal > 0 ? { correct: lCorrect, total: lTotal } : sumSkills(['photo', 'response', 'conversation', 'talk']);
+  const listeningSum = lTotal > 0
+    ? { correct: lCorrect, total: lTotal, wCorrect: wLCorrect, wTotal: wLTotal }
+    : sumSkills(['photo', 'response', 'conversation', 'talk']);
   const grammarSum = sumSkills(['grammar', 'structure']);
   const vocabSum = sumSkills(['vocabulary']);
   const readingSum = skillTotals.reading && skillTotals.reading.total > 0
     ? skillTotals.reading
-    : { correct: partTotals[6].correct + partTotals[7].correct, total: partTotals[6].total + partTotals[7].total };
+    : {
+        correct: partTotals[6].correct + partTotals[7].correct,
+        total: partTotals[6].total + partTotals[7].total,
+        wCorrect: partTotals[6].wCorrect + partTotals[7].wCorrect,
+        wTotal: partTotals[6].wTotal + partTotals[7].wTotal
+      };
 
   const vocabMastered = (typeof LEXICON_VOCAB !== 'undefined' && Array.isArray(LEXICON_VOCAB))
     ? LEXICON_VOCAB.filter(v => vocabMap && vocabMap[v.id] === 'mastered').length
     : 0;
   const vocabTotalBank = (typeof LEXICON_VOCAB !== 'undefined' && Array.isArray(LEXICON_VOCAB)) ? LEXICON_VOCAB.length : 100;
-  const vocabPct = vocabSum.total > 0
-    ? Math.round((vocabSum.correct / vocabSum.total) * 100)
+  const vocabPct = vocabSum.wTotal > 0
+    ? Math.round((vocabSum.wCorrect / vocabSum.wTotal) * 100)
     : (vocabMastered > 0 ? Math.round((vocabMastered / vocabTotalBank) * 100) : null);
 
   const axes = [
-    { key: 'listening', label: 'リスニング', pct: listeningSum.total > 0 ? Math.round((listeningSum.correct / listeningSum.total) * 100) : null, note: listeningSum.total > 0 ? `${listeningSum.correct}/${listeningSum.total}問` : '未受験' },
-    { key: 'grammar', label: '文法・構造', pct: grammarSum.total > 0 ? Math.round((grammarSum.correct / grammarSum.total) * 100) : null, note: grammarSum.total > 0 ? `${grammarSum.correct}/${grammarSum.total}問` : '未受験' },
+    { key: 'listening', label: 'リスニング', pct: listeningSum.wTotal > 0 ? Math.round((listeningSum.wCorrect / listeningSum.wTotal) * 100) : null, note: listeningSum.total > 0 ? `${listeningSum.correct}/${listeningSum.total}問` : '未受験' },
+    { key: 'grammar', label: '文法・構造', pct: grammarSum.wTotal > 0 ? Math.round((grammarSum.wCorrect / grammarSum.wTotal) * 100) : null, note: grammarSum.total > 0 ? `${grammarSum.correct}/${grammarSum.total}問` : '未受験' },
     { key: 'vocabulary', label: '語彙', pct: vocabPct, note: vocabSum.total > 0 ? `${vocabSum.correct}/${vocabSum.total}問` : (vocabMastered > 0 ? `単語帳 ${vocabMastered}/${vocabTotalBank}` : '未受験') },
-    { key: 'reading', label: '長文読解', pct: readingSum.total > 0 ? Math.round((readingSum.correct / readingSum.total) * 100) : null, note: readingSum.total > 0 ? `${readingSum.correct}/${readingSum.total}問` : '未受験' },
+    { key: 'reading', label: '長文読解', pct: readingSum.wTotal > 0 ? Math.round((readingSum.wCorrect / readingSum.wTotal) * 100) : null, note: readingSum.total > 0 ? `${readingSum.correct}/${readingSum.total}問` : '未受験' },
     { key: 'speed', label: '処理スピード', pct: speedPct, note: avgSec != null ? `平均 ${avgSec}秒/問` : '未計測' }
   ];
 
   // Loss Pattern TOP 3 (Focus x Difficulty)
   const byId = new Map(ALL_QUESTION_BANK.map(q => [q.id, q]));
   const combinedWrongCounts = { ...historyWrongCounts };
+  const combinedWrongWeights = { ...historyWrongWeights };
   const weakList = Object.values(weakMap || {}).filter(r => r && r.attempts > 0);
-  weakList.forEach(r => {
-    const wc = Number(r.wrongCount) || 0;
-    if (wc > 0) {
-      combinedWrongCounts[r.questionId] = Math.max(combinedWrongCounts[r.questionId] || 0, wc);
-    }
-  });
+  if (!isRecent || Object.keys(combinedWrongCounts).length === 0) {
+    weakList.forEach(r => {
+      const wc = Number(r.wrongCount) || 0;
+      if (wc > 0) {
+        combinedWrongCounts[r.questionId] = Math.max(combinedWrongCounts[r.questionId] || 0, wc);
+        combinedWrongWeights[r.questionId] = Math.max(combinedWrongWeights[r.questionId] || 0, wc);
+      }
+    });
+  }
 
   const focusCounts = {};
+  const focusWeights = {};
   const diffCounts = { easy: 0, medium: 0, hard: 0 };
+  const diffWeights = { easy: 0, medium: 0, hard: 0 };
   Object.entries(combinedWrongCounts).forEach(([qId, cnt]) => {
     const q = byId.get(qId);
     if (!q || !cnt) return;
+    const wt = combinedWrongWeights[qId] || cnt;
     const fKey = q.focus || q.skill || 'other';
     focusCounts[fKey] = (focusCounts[fKey] || 0) + cnt;
+    focusWeights[fKey] = (focusWeights[fKey] || 0) + wt;
     const dKey = (q.difficulty === 'easy' || q.difficulty === 'hard') ? q.difficulty : 'medium';
     diffCounts[dKey] += cnt;
+    diffWeights[dKey] += wt;
   });
 
   const topFocuses = Object.entries(focusCounts)
-    .sort((a, b) => b[1] - a[1])
+    .sort((a, b) => (focusWeights[b[0]] - focusWeights[a[0]]) || (b[1] - a[1]))
     .slice(0, 3)
     .map(([key, count]) => ({ key, label: FOCUS_LABELS[key] || SKILLS[key] || key, count }));
 
   const totalDiffMiss = diffCounts.easy + diffCounts.medium + diffCounts.hard;
+  const totalDiffWeight = diffWeights.easy + diffWeights.medium + diffWeights.hard;
   let diffProfileLabel = '失点データ収集中';
-  if (totalDiffMiss > 0) {
-    const easyShare = diffCounts.easy / totalDiffMiss;
-    const hardShare = diffCounts.hard / totalDiffMiss;
+  if (totalDiffWeight > 0) {
+    const easyShare = diffWeights.easy / totalDiffWeight;
+    const hardShare = diffWeights.hard / totalDiffWeight;
     if (easyShare >= 0.35) diffProfileLabel = '基礎取りこぼし型';
     else if (hardShare >= 0.45) diffProfileLabel = '難問攻略フェーズ';
     else diffProfileLabel = '標準問題・定着フェーズ';
@@ -7381,11 +7604,15 @@ function computeSelfAnalysis(history, weakMap, vocabMap, targetScore) {
   const activeWeak = totalWeak - graduatedWeak;
   const recoveryPct = totalWeak > 0 ? Math.round((graduatedWeak / totalWeak) * 100) : null;
 
-  // L/R Balance
-  const lAcc = lTotal > 0 ? Math.round((lCorrect / lTotal) * 100) : null;
-  const rAcc = rTotal > 0 ? Math.round((rCorrect / rTotal) * 100) : null;
+  // L/R Balance (weighted)
+  const lAcc = wLTotal > 0 ? Math.round((wLCorrect / wLTotal) * 100) : null;
+  const rAcc = wRTotal > 0 ? Math.round((wRCorrect / wRTotal) * 100) : null;
 
   return {
+    scope: isRecent ? 'recent' : 'all',
+    runCount: runs.length,
+    totalRunCount: allRuns.length,
+    overallAcc,
     benchScore, benchPct, totalQuestions, totalCorrect, avgSec,
     axes, parts, bottleneck, lAcc, rAcc, lTotal, rTotal,
     topFocuses, diffCounts, totalDiffMiss, diffProfileLabel,
@@ -7404,20 +7631,43 @@ function renderSelfAnalysis(history, targetScore) {
     return;
   }
 
+  if (!saScopeBound) {
+    saScopeBound = true;
+    document.querySelectorAll('[data-sa-scope]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        saScopeMode = btn.dataset.saScope === 'all' ? 'all' : 'recent';
+        document.querySelectorAll('[data-sa-scope]').forEach(b => {
+          const on = b.dataset.saScope === saScopeMode;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        renderSelfAnalysis(getHistory(), getTargetScore());
+      });
+    });
+  }
+
   const weakMap = getWeakRecords();
   const vocabMap = readStored(STORAGE_KEYS.vocab, {}) || {};
-  const sa = computeSelfAnalysis(history, weakMap, vocabMap, targetScore);
+  const sa = computeSelfAnalysis(history, weakMap, vocabMap, targetScore, saScopeMode);
 
   emptyEl.hidden = true;
   contentEl.hidden = false;
 
+  if ($('sa-scope-note')) {
+    $('sa-scope-note').textContent = sa.scope === 'recent'
+      ? `直近${sa.runCount}回を最新重視（指数加重）で集計中${sa.totalRunCount > sa.runCount ? `（全${sa.totalRunCount}回中）` : ''}`
+      : `全${sa.totalRunCount}回（累計 ${sa.totalQuestions}問）の単純合計で集計中`;
+  }
+
   if ($('sa-sample-meta')) {
-    $('sa-sample-meta').textContent = `累計 ${sa.totalQuestions}問 · 全体正答率 ${pct(sa.totalCorrect, sa.totalQuestions)}%`;
+    $('sa-sample-meta').textContent = sa.scope === 'recent'
+      ? `直近${sa.runCount}回（${sa.totalQuestions}問）· 加重正答率 ${sa.overallAcc}%`
+      : `累計 ${sa.totalQuestions}問 · 全体正答率 ${sa.overallAcc}%`;
   }
 
   // 1. 5-Axis Radar + List
   const radarAxes = sa.axes.filter(a => a.pct != null).map(a => ({ label: a.label, pct: a.pct }));
-  renderRadarBox('sa-radar-box', radarAxes, '累計5軸パラメータ（0〜100）');
+  renderRadarBox('sa-radar-box', radarAxes, sa.scope === 'recent' ? '直近7回 指数加重パラメータ（0〜100）' : '累計5軸パラメータ（0〜100）');
 
   if ($('sa-axis-list')) {
     $('sa-axis-list').innerHTML = sa.axes.map(a => {
@@ -7581,7 +7831,7 @@ function exportSelfAnalysisCardPng() {
   if (!history.length) return;
   const target = getTargetScore();
   const streak = getStreakStats();
-  const sa = computeSelfAnalysis(history, getWeakRecords(), readStored(STORAGE_KEYS.vocab, {}) || {}, target);
+  const sa = computeSelfAnalysis(history, getWeakRecords(), readStored(STORAGE_KEYS.vocab, {}) || {}, target, saScopeMode);
   const statusEl = $('sa-export-status');
 
   const W = 1200, H = 630;
@@ -12205,27 +12455,204 @@ function recordBadgeProgress(patch) {
 }
 
 function renderStudyHeatmap() {
-  const grid = $('home-heatmap-grid');
+  const host = $('home-heatmap-grid');
   const countEl = $('home-heatmap-count');
-  if (!grid || !countEl) return;
-  const studiedSet = new Set(getStoredStreakDays());
-  const today = new Date();
-  const cells = [];
-  let studiedIn28 = 0;
+  const rangeEl = $('home-heatmap-range');
+  if (!host || !countEl) return;
 
-  for (let offset = 27; offset >= 0; offset--) {
-    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset);
-    const key = localDateKey(d);
-    const isStudied = Boolean(key && studiedSet.has(key));
-    const isToday = offset === 0;
-    if (isStudied) studiedIn28 += 1;
-    const label = `${d.getMonth() + 1}/${d.getDate()}：${isStudied ? '学習済み ✓' : '未学習'}`;
-    cells.push(
-      `<span class="hm-cell${isStudied ? ' is-studied' : ''}${isToday ? ' is-today' : ''}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}"></span>`
-    );
+  const studiedSet = getAllStudyDaySet();
+  const streak = getStreakStats();
+  const history = getHistory();
+
+  // Count per-day diagnostic sessions & questions for intensity level
+  const dayStats = {};
+  history.forEach(item => {
+    const k = item && item.takenAt ? localDateKey(item.takenAt) : null;
+    if (!k) return;
+    if (!dayStats[k]) dayStats[k] = { sessions: 0, questions: 0 };
+    dayStats[k].sessions += 1;
+    dayStats[k].questions += Number(item.total) || 20;
+  });
+  try {
+    const unified = JSON.parse(localStorage.getItem('lexsophia_progress_v1') || 'null');
+    if (unified && Array.isArray(unified.sessions)) {
+      unified.sessions.forEach(s => {
+        const k = s && s.createdAt ? localDateKey(s.createdAt) : null;
+        if (!k) return;
+        studiedSet.add(k);
+        if (!dayStats[k]) dayStats[k] = { sessions: 0, questions: 0 };
+        dayStats[k].sessions += 1;
+        dayStats[k].questions += Number(s.total) || 1;
+      });
+    }
+  } catch (_) {}
+
+  // Compute best streak across all recorded study days
+  let bestStreak = 0;
+  const sortedDays = Array.from(studiedSet).sort();
+  let run = 0;
+  let prevMs = null;
+  sortedDays.forEach(iso => {
+    const parts = iso.split('-').map(Number);
+    if (parts.length !== 3) return;
+    const ms = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+    if (prevMs !== null && Math.round((ms - prevMs) / 86400000) === 1) {
+      run += 1;
+    } else {
+      run = 1;
+    }
+    if (run > bestStreak) bestStreak = run;
+    prevMs = ms;
+  });
+
+  // Build 4 Monday-aligned calendar weeks ending with the current week
+  const now = new Date();
+  const todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayKey = localDateKey(todayDate);
+  const dowMon0 = (todayDate.getDay() + 6) % 7; // Mon=0 .. Sun=6
+  const thisMonday = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() - dowMon0);
+  const startDate = new Date(thisMonday.getFullYear(), thisMonday.getMonth(), thisMonday.getDate() - 21);
+
+  const dayNames = ['月', '火', '水', '木', '金', '土', '日'];
+  const weeks = [];
+  let studiedInWindow = 0;
+  const dayMetaMap = {};
+
+  for (let w = 0; w < 4; w++) {
+    const row = [];
+    for (let d = 0; d < 7; d++) {
+      const dt = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + w * 7 + d);
+      const key = localDateKey(dt);
+      const isFuture = dt.getTime() > todayDate.getTime();
+      const isToday = key === todayKey;
+      const isStudied = !isFuture && Boolean(key && studiedSet.has(key));
+      if (isStudied) studiedInWindow += 1;
+      const st = dayStats[key] || null;
+      const isHeavy = isStudied && st && (st.sessions >= 2 || st.questions >= 20);
+
+      const prevDt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - 1);
+      const nextDt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1);
+      const prevStudied = studiedSet.has(localDateKey(prevDt));
+      const nextStudied = nextDt.getTime() <= todayDate.getTime() && studiedSet.has(localDateKey(nextDt));
+
+      const dateText = `${dt.getMonth() + 1}/${dt.getDate()}（${dayNames[d]}）`;
+      let statusText = isFuture ? '予定日' : (isStudied ? '学習済み ✓' : '未学習');
+      if (isStudied && st && st.sessions > 0) {
+        statusText = `学習済み ✓ · 演習${st.sessions}回（${st.questions}問）`;
+      }
+      dayMetaMap[key] = { dateText, statusText, isStudied, isToday, isFuture };
+
+      row.push({
+        dt, key, dayNum: dt.getDate(), isFuture, isToday, isStudied, isHeavy,
+        linkLeft: isStudied && prevStudied && d > 0,
+        linkRight: isStudied && nextStudied && d < 6,
+        wrapLeft: isStudied && prevStudied && d === 0,
+        wrapRight: isStudied && nextStudied && d === 6
+      });
+    }
+    weeks.push(row);
   }
-  grid.innerHTML = cells.join('');
-  countEl.textContent = `${studiedIn28} / 28日 学習`;
+
+  const endDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + 27);
+  if (rangeEl) {
+    rangeEl.textContent = startDate.getMonth() === endDate.getMonth()
+      ? `${startDate.getMonth() + 1}月`
+      : `${startDate.getMonth() + 1}月 – ${endDate.getMonth() + 1}月`;
+  }
+  countEl.textContent = `${studiedInWindow} / 28日 学習`;
+
+  const weeksHtml = weeks.map(row => {
+    const slots = row.map(c => {
+      const slotCls = ['sc-slot'];
+      if (c.isStudied) slotCls.push('is-studied');
+      if (c.linkLeft) slotCls.push('is-link-left');
+      if (c.linkRight) slotCls.push('is-link-right');
+      if (c.wrapLeft) slotCls.push('is-wrap-left');
+      if (c.wrapRight) slotCls.push('is-wrap-right');
+
+      const btnCls = ['sc-day'];
+      if (c.isStudied) btnCls.push('is-studied');
+      if (c.isHeavy) btnCls.push('is-lv2');
+      if (c.isToday) btnCls.push('is-today', 'is-selected');
+      if (c.isFuture) btnCls.push('is-future');
+
+      const meta = dayMetaMap[c.key];
+      const aria = `${meta.dateText}：${meta.statusText}`;
+      return `<div class="${slotCls.join(' ')}">` +
+        `<button type="button" class="${btnCls.join(' ')}" data-sc-key="${c.key}" aria-label="${escapeHtml(aria)}"${c.isFuture ? ' disabled' : ''}>${c.dayNum}</button>` +
+      `</div>`;
+    }).join('');
+    return `<div class="sc-week">${slots}</div>`;
+  }).join('');
+
+  const nextStreak = streak.studiedToday ? streak.streak + 1 : (streak.streak > 0 ? streak.streak + 1 : 1);
+  const nudgeHtml = streak.studiedToday
+    ? `<div class="streak-nudge is-done">` +
+        `<p class="streak-nudge__text">今日の学習クリア ✓ 明日も続けると <strong>${nextStreak}日連続</strong>！</p>` +
+      `</div>`
+    : `<div class="streak-nudge">` +
+        `<p class="streak-nudge__text">${streak.streak > 0 ? `今日1問解くと <strong>${nextStreak}日連続</strong> をキープできます` : 'まずは30秒の1問から連続記録をスタート'}</p>` +
+        `<button type="button" class="streak-nudge__btn" id="btn-streak-daily-go">今日の1問を解く →</button>` +
+      `</div>`;
+
+  const todayMeta = dayMetaMap[todayKey] || { dateText: '今日', statusText: '未学習', isStudied: false };
+
+  host.innerHTML =
+    `<div class="streak-cal-panel">` +
+      `<div class="sc-weekdays" aria-hidden="true">${dayNames.map(n => `<span>${n}</span>`).join('')}</div>` +
+      `<div class="sc-weeks">${weeksHtml}</div>` +
+      `<div class="sc-cal-foot">` +
+        `<div class="sc-legend">` +
+          `<span class="sc-legend-item"><i class="sc-dot sc-dot--lv1"></i>学習</span>` +
+          `<span class="sc-legend-item"><i class="sc-dot sc-dot--lv2"></i>20問+</span>` +
+          `<span class="sc-legend-item"><i class="sc-dot sc-dot--today"></i>今日</span>` +
+        `</div>` +
+        `<span>丸をタップで詳細</span>` +
+      `</div>` +
+    `</div>` +
+    `<div class="streak-side">` +
+      `<div class="streak-metrics">` +
+        `<div class="streak-stat${streak.streak > 0 ? ' is-accent' : ''}">` +
+          `<span class="streak-stat__k">現在の連続</span>` +
+          `<strong class="streak-stat__v">${streak.streak}<small>日</small></strong>` +
+        `</div>` +
+        `<div class="streak-stat">` +
+          `<span class="streak-stat__k">最長記録</span>` +
+          `<strong class="streak-stat__v">${bestStreak}<small>日</small></strong>` +
+        `</div>` +
+      `</div>` +
+      nudgeHtml +
+      `<div class="streak-detail" id="streak-detail-bar" role="status">` +
+        `<span class="streak-detail__date" id="streak-detail-date">${escapeHtml(todayMeta.dateText)}</span>` +
+        `<span class="streak-detail__status${todayMeta.isStudied ? ' is-ok' : ''}" id="streak-detail-status">${escapeHtml(todayMeta.statusText)}</span>` +
+      `</div>` +
+    `</div>`;
+
+  host.querySelectorAll('.sc-day[data-sc-key]:not(:disabled)').forEach(btn => {
+    const showMeta = () => {
+      const m = dayMetaMap[btn.dataset.scKey];
+      if (!m) return;
+      host.querySelectorAll('.sc-day.is-selected').forEach(b => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+      const dEl = $('streak-detail-date');
+      const sEl = $('streak-detail-status');
+      if (dEl) dEl.textContent = m.dateText;
+      if (sEl) {
+        sEl.textContent = m.statusText;
+        sEl.classList.toggle('is-ok', m.isStudied);
+      }
+    };
+    btn.addEventListener('click', showMeta);
+    btn.addEventListener('mouseenter', showMeta);
+  });
+
+  const goDaily = $('btn-streak-daily-go');
+  if (goDaily) {
+    goDaily.addEventListener('click', () => {
+      const card = $('daily-quiz-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
 }
 
 function renderAchievementBadges() {
