@@ -1,5 +1,5 @@
-/* LexSophia Eiken (Grade Pre-1 & Grade 2) Original Writing Bank — 4 Tasks
-   2024+ New Format: Summary + Opinion Essay for both Grade Pre-1 and Grade 2. */
+/* LexSophia Eiken (Grade Pre-1 & Grade 2) Original Writing Bank — 8 Tasks
+   2024+ New Format: 2 Summaries + 2 Opinion Essays for both Grade Pre-1 and Grade 2. */
 window.EIKEN_WRITING_BANK = [
   {
     id: 'EW-P1-SUM',
@@ -139,6 +139,148 @@ window.EIKEN_WRITING_BANK = [
     rubric: [
       '内容：自分の意見と2つの理由が明確に書かれているか',
       '構成：導入・First・Second・結論の型ができているか',
+      '語数：80〜100語の目安に収まっているか',
+      '文法・スペル：基本文法とつづりが正確か'
+    ]
+  },
+  {
+    id: 'EW-P1-SUM2',
+    grade: 'pre1',
+    gradeName: '英検 準1級',
+    task: '英文要約（新形式）',
+    title: '準1級 要約2：都市部の緑化屋根（グリーンルーフ）の効果と課題',
+    minutes: 20,
+    minWords: 60,
+    maxWords: 70,
+    targetLabel: '60〜70語',
+    instruction: 'Read the article below and summarize it in your own words as far as possible in English. Suggested length: 60–70 words.',
+    sources: [
+      {
+        heading: 'Article: Green Roofs in Modern Cities',
+        body: 'In densely built cities, dark asphalt streets and concrete rooftops absorb heat throughout the day, raising summer temperatures well above those of surrounding rural areas. To cool urban neighborhoods, many architects are covering commercial and residential rooftops with layers of soil and native plants, known as green roofs. These living roofs lower building cooling costs and absorb heavy rainwater, reducing pressure on city drainage systems.\n\nHowever, installing green roofs is not simple for every building. Older structures often cannot support the extra weight of wet soil without costly structural reinforcement. In addition, property owners must pay for ongoing irrigation and plant care, which discourages smaller businesses from adopting the technology.\n\nTo expand green roofs more widely, several cities now offer tax reductions for eco-friendly renovations while encouraging lightweight sedum mats that require minimal maintenance.'
+      }
+    ],
+    keyPoints: [
+      '第1段落：都市のヒートアイランド対策として緑化屋根が注目され、冷房費削減や雨水吸収による排水負荷軽減に役立つ。',
+      '第2段落：一方、古い建物では荷重補強の費用や維持管理コストが導入の障壁となっている。',
+      '第3段落：普及を広げるため、自治体は税制優遇や軽量・低管理型の植物マットの導入を後押ししている。'
+    ],
+    paraphrases: [
+      'absorb heat throughout the day → trap daytime heat',
+      'costly structural reinforcement → expensive structural upgrades',
+      'offer tax reductions → provide tax incentives'
+    ],
+    modelEssay: 'Green roofs are increasingly used in cities to counter urban heat, cut cooling expenses, and absorb heavy rainfall. Yet high reinforcement costs for older buildings and ongoing maintenance expenses often deter property owners from installing them. To promote wider adoption, some municipalities are offering tax incentives for green renovations and supporting lightweight plant mats that need little upkeep. (60 words)',
+    modelJa: '緑化屋根は都市の暑さ対策、冷房費削減、大雨の吸収のため都市部で利用が広がっている。しかし古い建物の補強費用や継続的な維持費が所有者の導入をためらわせることが多い。普及を促すため、一部の自治体は環境改修への税制優遇を提供し、手入れの少ない軽量植物マットの利用を支援している。',
+    rubric: [
+      '内容：効果（暑さ・冷房・雨水）、課題（補強費・維持費）、対策（税制・軽量化）の3段落すべてを網羅したか',
+      '言い換え：本文の表現をそのまま抜き出さず、自分の言葉で簡潔にまとめたか',
+      '語数：60〜70語の目安に収まっているか',
+      '文法・語彙：接続語と構文が正確で自然か'
+    ]
+  },
+  {
+    id: 'EW-P1-OP2',
+    grade: 'pre1',
+    gradeName: '英検 準1級',
+    task: '意見論述（エッセイ）',
+    title: '準1級 エッセイ2：大学はオンライン授業の割合を増やすべきか',
+    minutes: 30,
+    minWords: 120,
+    maxWords: 150,
+    targetLabel: '120〜150語',
+    instruction: 'Write an essay on the given TOPIC. Give TWO reasons to support your answer using two of the POINTS below. Structure: introduction, main body, and conclusion. Suggested length: 120–150 words.',
+    sources: [
+      {
+        heading: 'TOPIC & POINTS',
+        body: 'TOPIC: Should universities offer a larger proportion of their classes online?\n\nPOINTS (Choose TWO):\n• Accessibility\n• Cost\n• Student interaction\n• Learning quality'
+      }
+    ],
+    keyPoints: [
+      'POINTSから2つを選び、それぞれの主張を大学生活の具体例とともに展開する。',
+      '導入→本論1→本論2→結論の4段落で120〜150語にまとめる。'
+    ],
+    paraphrases: [
+      'a larger proportion of classes → a greater share of courses',
+      'students living in remote areas → learners from rural regions',
+      'build meaningful relationships → form lasting academic networks'
+    ],
+    modelEssay: 'I believe universities should offer a greater share of their courses online for two main reasons.\n\nFirst, online classes significantly improve accessibility. Students living in rural regions, working part-time jobs, or caring for family members can attend lectures without relocating to expensive city centers. Recorded sessions also let learners review complex explanations at their own pace.\n\nSecond, expanding digital courses helps lower education costs. Students save money on daily commuting and housing, while universities can share specialized lectures across campuses without constructing additional lecture halls. These savings make higher education more attainable for families with limited budgets.\n\nIn conclusion, offering more online courses is an effective way to broaden access to university education while reducing financial burdens on students. (122 words)',
+    modelJa: '私は2つの主な理由から、大学はオンライン授業の割合を増やすべきだと考える。\n第一に、オンライン授業は学びやすさを大きく高める。地方在住者やアルバイト・家族の介護を担う学生も、家賃の高い都心へ転居せずに講義を受けられる。録画講義は複雑な説明を自分のペースで復習するのにも役立つ。\n第二に、デジタル授業の拡充は教育費の低減につながる。学生は通学費や住居費を節約でき、大学側も新たな講義棟を建てずに専門講義をキャンパス間で共有できる。これにより予算に限りがある家庭でも高等教育を受けやすくなる。\n結論として、オンライン授業を増やすことは学生の経済的負担を減らしつつ大学教育へのアクセスを広げる有効な方法である。',
+    rubric: [
+      '内容：POINTSから2つを選び、具体的な根拠で立場を支えられたか',
+      '構成：4段落構成と接続語（First / Second / In conclusion）が明確か',
+      '語数：120〜150語の目安に収まっているか',
+      '語彙・文法：準1級水準の語彙と多様な構文が使えているか'
+    ]
+  },
+  {
+    id: 'EW-G2-SUM2',
+    grade: '2',
+    gradeName: '英検 2級',
+    task: '英文要約（新形式）',
+    title: '2級 要約2：地域で広がる世代間交流カフェの役割',
+    minutes: 15,
+    minWords: 45,
+    maxWords: 55,
+    targetLabel: '45〜55語',
+    instruction: 'Read the passage below and summarize it in your own words as far as possible in English. Suggested length: 45–55 words.',
+    sources: [
+      {
+        heading: 'Passage: Community Cafés for All Generations',
+        body: 'In many towns, elderly people living alone and busy young families rarely have chances to talk with one another. To bring neighbors together, some local groups have started opening community cafés where people of all ages can share affordable meals and conversation.\n\nVisitors say these cafés offer benefits for everyone. Older residents feel less lonely when they chat with children, while students can learn traditional skills or get homework advice from retired teachers.\n\nHowever, running community cafés often depends on volunteers and donations. To keep these spaces open, organizers are now working with local shops and town offices for steady support.'
+      }
+    ],
+    keyPoints: [
+      '孤立しがちな高齢者や若い家族をつなぐため、多世代が交流できる地域カフェが開かれている。',
+      '高齢者の孤独解消や学生の学びなど双方に利点がある。',
+      '運営はボランティアや寄付頼みのため、地元商店や自治体との連携が進んでいる。'
+    ],
+    paraphrases: [
+      'feel less lonely → reduce loneliness',
+      'depends on volunteers and donations → relies on volunteer help and funding',
+      'keep these spaces open → continue operating'
+    ],
+    modelEssay: 'Community cafés are opening in many towns to connect different generations through affordable meals and conversation, reducing loneliness for seniors and giving students helpful advice. Because these cafés rely on volunteers and donations, organizers are partnering with local businesses and governments for stable support. (45 words)',
+    modelJa: '手頃な食事と会話を通じて異世代をつなぐ地域カフェが多くの町で開かれており、高齢者の孤独を和らげ学生に有益な助言をもたらしている。これらのカフェはボランティアと寄付に頼っているため、運営者は安定した支援を求めて地元企業や自治体と連携している。',
+    rubric: [
+      '内容：開設の目的・双方の利点・継続に向けた取り組みの3点を押さえたか',
+      '言い換え：本文の文を丸写しせず簡潔にまとめられたか',
+      '語数：45〜55語の目安に収まっているか',
+      '文法：時制・複数形・接続詞が正確か'
+    ]
+  },
+  {
+    id: 'EW-G2-OP2',
+    grade: '2',
+    gradeName: '英検 2級',
+    task: '意見論述（エッセイ）',
+    title: '2級 エッセイ2：高校で「お金の管理（金融教育）」を必修で教えるべきか',
+    minutes: 25,
+    minWords: 80,
+    maxWords: 100,
+    targetLabel: '80〜100語',
+    instruction: 'Write your opinion about the TOPIC below with TWO reasons. Suggested length: 80–100 words.',
+    sources: [
+      {
+        heading: 'TOPIC',
+        body: 'Today, young people start using credit cards and online shopping earlier than ever. Do you think high schools should require students to take classes on managing money?'
+      }
+    ],
+    keyPoints: [
+      '賛成・反対の立場を冒頭で明示し、高校生の生活に身近な理由を2つ挙げる。',
+      'First / Second / For these reasons の型で80〜100語に収める。'
+    ],
+    paraphrases: [
+      'managing money → handling personal finances',
+      'get into debt → fall into financial trouble',
+      'plan for the future → make smart spending choices'
+    ],
+    modelEssay: 'I think high schools should require students to take classes on managing money for two reasons.\n\nFirst, learning about budgets and credit cards helps young people avoid financial trouble. Today, many teenagers shop online easily, so knowing how interest and debt work protects them from overspending after graduation.\n\nSecond, money classes prepare students for independent adult life. By understanding taxes, savings, and basic insurance in high school, graduates can make smarter choices when they start working or living alone.\n\nFor these reasons, high schools should teach all students how to manage money. (94 words)',
+    modelJa: '私は2つの理由から、高校は生徒にお金の管理に関する授業を必修にすべきだと思う。\n第一に、予算管理やクレジットカードについて学ぶことは、若者が金銭トラブルを避ける助けになる。今日多くの十代が手軽にオンライン買い物をするため、利息や借金の仕組みを知ることは卒業後の使いすぎを防ぐ。\n第二に、お金の授業は自立した社会人生活への準備になる。高校で税金・貯蓄・基本的な保険を理解しておけば、就職や一人暮らしの際に賢明な選択ができる。\nこれらの理由から、高校はすべての生徒にお金の管理方法を教えるべきだ。',
+    rubric: [
+      '内容：自分の立場と2つの理由が明確に書かれているか',
+      '構成：導入・First・Second・結論の流れができているか',
       '語数：80〜100語の目安に収まっているか',
       '文法・スペル：基本文法とつづりが正確か'
     ]

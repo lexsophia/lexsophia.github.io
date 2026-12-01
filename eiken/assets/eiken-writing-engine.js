@@ -42,7 +42,7 @@
     const bank = window.EIKEN_WRITING_BANK || [];
     if (!root || !bank.length) return;
 
-    const state = { view: 'launcher', task: null, draft: '', remainSec: 0, timerId: null, checks: {}, copied: false };
+    const state = { view: 'launcher', gradeFilter: 'all', task: null, draft: '', remainSec: 0, timerId: null, checks: {}, copied: false };
 
     function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
 
@@ -69,17 +69,27 @@
     function renderLauncher() {
       document.body.classList.remove('lx-focus-mode');
       root.classList.remove('is-wide-stim');
+      const filtered = bank.filter(function (t) {
+        return state.gradeFilter === 'all' || t.grade === state.gradeFilter;
+      });
       root.innerHTML = [
         '<div class="teap-launcher">',
-        '  <div>',
-        '    <h2 style="margin:0 0 6px;font-size:20px">英検ライティング課題を選択（新形式対応）</h2>',
-        '    <p style="margin:0;font-size:13.5px;color:#475569">2024年度以降の「英文要約」と「意見論述」を、リアルタイム語数・丸写し率・モデル解答比較つきで演習できます。</p>',
+        '  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap">',
+        '    <div>',
+        '      <h2 style="margin:0 0 6px;font-size:20px">英検ライティング課題を選択（新形式対応・全' + bank.length + '課題）</h2>',
+        '      <p style="margin:0;font-size:13.5px;color:#475569">2024年度以降の「英文要約」と「意見論述」を、リアルタイム語数・丸写し率・モデル解答比較つきで演習できます。</p>',
+        '    </div>',
+        '    <div class="lx-drill-tabs" role="tablist" aria-label="級フィルター">',
+        '      <button type="button" class="lx-drill-tab' + (state.gradeFilter === 'all' ? ' is-active' : '') + '" data-ew-filter="all">すべて (' + bank.length + ')</button>',
+        '      <button type="button" class="lx-drill-tab' + (state.gradeFilter === 'pre1' ? ' is-active' : '') + '" data-ew-filter="pre1">準1級 (' + bank.filter(function (x) { return x.grade === 'pre1'; }).length + ')</button>',
+        '      <button type="button" class="lx-drill-tab' + (state.gradeFilter === '2' ? ' is-active' : '') + '" data-ew-filter="2">2級 (' + bank.filter(function (x) { return x.grade === '2'; }).length + ')</button>',
+        '    </div>',
         '  </div>',
         '  <div class="teap-skill-grid" style="margin:0">',
-        bank.map(function (t) {
+        filtered.map(function (t) {
           return '<article class="teap-skill-card" style="padding:20px">' +
             '<div>' +
-              '<div class="teap-skill-card__head"><span class="teap-pill is-amber">' + esc(t.gradeName) + ' · ' + esc(t.task) + '</span><span class="teap-part-meta">' + esc(t.targetLabel) + '</span></div>' +
+              '<div class="teap-skill-card__head"><span class="teap-pill ' + (t.grade === 'pre1' ? 'is-amber' : 'is-mint') + '">' + esc(t.gradeName) + ' · ' + esc(t.task) + '</span><span class="teap-part-meta">' + esc(t.targetLabel) + '</span></div>' +
               '<h3 style="margin-top:8px;font-size:16.5px">' + esc(t.title) + '</h3>' +
             '</div>' +
             '<div class="teap-card-actions"><button type="button" class="btn" data-ew-start="' + t.id + '">この課題を書く →</button></div>' +
@@ -89,6 +99,12 @@
         '</div>'
       ].join('\n');
 
+      root.querySelectorAll('[data-ew-filter]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.gradeFilter = b.getAttribute('data-ew-filter');
+          render();
+        });
+      });
       root.querySelectorAll('[data-ew-start]').forEach(function (b) {
         b.addEventListener('click', function () { startTask(b.getAttribute('data-ew-start')); });
       });

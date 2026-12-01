@@ -1,4 +1,4 @@
-/* LexSophia Eiken (Grade Pre-1 & Grade 2) Original Reading Bank — 30 Questions
+/* LexSophia Eiken (Grade Pre-1 & Grade 2) Original Reading Bank — 60 Questions (2 Sets x 15 Qs per grade)
    Unofficial original practice matching Eiken Part 1 (Vocab), Part 2 (Cloze), Part 3 (Comprehension). */
 window.EIKEN_READING_BANK = {
   pre1: {
@@ -14,6 +14,14 @@ window.EIKEN_READING_BANK = {
       'P1-COMP': {
         title: 'How Urban Birds Adapt Their Songs',
         body: 'Cities are among the noisiest environments on Earth, filled with low-frequency rumble from traffic, construction, and ventilation systems. For songbirds that rely on acoustic signals to defend territories and attract mates, constant background noise poses a serious survival challenge. If a bird’s song is masked by passing trucks, rivals may intrude on its territory or potential partners may fail to hear its call.\n\nBioacoustics researchers studying European blackbirds and great tits discovered a remarkable behavioral shift: urban populations consistently sing at higher minimum frequencies than rural birds of the same species. By pitching their notes upward, city birds lift their melodies above the low-pitched drone of automobile engines. Interestingly, recordings made during quiet early-morning hours—and during temporary traffic reductions—revealed that many urban birds lowered their pitch again, indicating that the adjustment is flexible rather than purely genetic.\n\nNevertheless, singing at higher pitches carries hidden trade-offs. In several species, lower-pitched songs are traditionally associated with larger body size and stronger health, making them more attractive to mates. Urban birds therefore face a delicate compromise: they must sing high enough to be heard over traffic while still conveying vigor to nearby listeners.'
+      },
+      'P1-CLOZE-2': {
+        title: 'Vertical Farming in Dense Cities',
+        body: 'As global urban populations expand, transporting fresh leafy greens across thousands of kilometers has become increasingly costly and vulnerable to extreme weather. Vertical farms attempt to solve this problem by growing crops in stacked indoor layers using LED lighting and recirculating water systems. Because the indoor climate is tightly controlled, growers can harvest produce year-round without ( 25 ) chemical pesticides.\n\nDespite these advantages, vertical farming faces serious financial hurdles. Operating artificial lights and temperature controls consumes vast amounts of electricity, which often makes indoor-grown lettuce more expensive than field-grown varieties. ( 26 ), several high-profile startups have struggled to turn a profit after energy prices rose sharply. Industry analysts believe the sector will become truly viable only when renewable power becomes cheaper and farms focus on high-value herbs and greens that ( 27 ) rapid local delivery.'
+      },
+      'P1-COMP-2': {
+        title: 'The Underground Network of Forest Fungi',
+        body: 'Walk through an old-growth forest and you see individual trees competing for sunlight above ground. Beneath the soil, however, ecologists have uncovered an intricate web of cooperation powered by mycorrhizal fungi. These microscopic fungal threads attach to tree roots and extend far farther into the soil than roots alone can reach, absorbing water and essential minerals such as phosphorus and nitrogen.\n\nIn exchange for these nutrients, trees supply the fungi with carbon-rich sugars produced through photosynthesis. Because a single fungal network frequently connects the roots of multiple trees—even trees of different species—nutrients can flow from areas of abundance to areas of scarcity. Field experiments using isotope tracers have shown that shaded seedlings beneath a dense canopy sometimes receive carbon transferred through fungal links from larger, sunlit neighbor trees.\n\nStill, forest scientists caution against describing the network purely as generous charity. Fungi act according to their own evolutionary interests, often directing more phosphorus to whichever host trees offer the most sugar in return. Understanding this subterranean marketplace is reshaping how foresters manage timberlands, highlighting why preserving intact soil ecosystems matters just as much as planting new saplings.'
       }
     },
     questions: [
@@ -160,6 +168,150 @@ window.EIKEN_READING_BANK = {
         answer: 0,
         ja: '都市の鳥が鳴き声の音程を上げることで直面するトレードオフは何か？',
         explanation: '最終段落で、本来は低い鳴き声の方が大きな体格や健康の証として配偶者に魅力的であるため、聞こえやすさと魅力の板挟みになると説明しています。'
+      },
+      /* Set 2 — Part 1: Vocabulary & Collocations (9 Qs) */
+      {
+        id: 'E-P1-16', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Coastal towns are planting mangrove forests along the shoreline to ( ) the damage caused by seasonal storm surges.',
+        options: ['mitigate', 'provoke', 'fabricate', 'endorse'],
+        answer: 0,
+        ja: '沿岸の町々は、季節的な高潮による被害を軽減するため海岸線に沿ってマングローブ林を植えている。',
+        explanation: 'mitigate（軽減する・和らげる）は mitigate damage / risk の形で準1級超頻出の動詞です。'
+      },
+      {
+        id: 'E-P1-17', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'The central bank intervened after the currency experienced an ( ) drop in value within a single trading week.',
+        options: ['unprecedented', 'obedient', 'frivolous', 'edible'],
+        answer: 0,
+        ja: '通貨がわずか1週間の取引で前例のない下落を経験した後、中央銀行が介入した。',
+        explanation: 'unprecedented（前例のない・かつてない）がニュース・経済文脈にぴったり合致します。'
+      },
+      {
+        id: 'E-P1-18', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Following the data breach, the technology firm came under intense public ( ) over how it stored customer records.',
+        options: ['scrutiny', 'hospitality', 'harmony', 'nostalgia'],
+        answer: 0,
+        ja: '情報漏えいの後、そのIT企業は顧客記録の保管方法について世間の厳しい監視・精査にさらされた。',
+        explanation: 'come under intense scrutiny（厳しい精査・監視にさらされる）は準1級定番のイディオムです。'
+      },
+      {
+        id: 'E-P1-19', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Expanding commuter rail lines was intended to ( ) chronic highway congestion during weekday rush hours.',
+        options: ['alleviate', 'imitate', 'inherit', 'hesitate'],
+        answer: 0,
+        ja: '通勤鉄道路線の拡張は、平日ラッシュ時の慢性的な高速道路渋滞を緩和することを意図していた。',
+        explanation: 'alleviate（緩和する・軽くする）は congestion / poverty / pain とよく共起します。'
+      },
+      {
+        id: 'E-P1-20', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Without regular maintenance, steel bridges exposed to salty ocean air can rapidly ( ) over a few decades.',
+        options: ['deteriorate', 'flourish', 'cooperate', 'speculate'],
+        answer: 0,
+        ja: '定期的な保守がなければ、塩分を含む海風にさらされた鉄橋は数十年で急速に劣化し得る。',
+        explanation: 'deteriorate（劣化する・悪化する）が保守不足の結果として自然です。'
+      },
+      {
+        id: 'E-P1-21', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'All food importers must ( ) with strict labeling standards before their products can be sold in local supermarkets.',
+        options: ['comply', 'collide', 'confess', 'consist'],
+        answer: 0,
+        ja: 'すべての食品輸入業者は、地元のスーパーで商品を販売する前に厳格な表示基準に従わなければならない。',
+        explanation: 'comply with（規則・基準に従う・遵守する）は準1級・TOEIC共通の必須表現です。'
+      },
+      {
+        id: 'E-P1-22', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Because the wording of the contract was ( ), both companies interpreted the delivery deadline differently.',
+        options: ['ambiguous', 'generous', 'abundant', 'courteous'],
+        answer: 0,
+        ja: '契約書の文言が曖昧だったため、両社は納期の締切を別々に解釈した。',
+        explanation: 'ambiguous（曖昧な・多義的な）が「別々に解釈した」原因として論理的です。'
+      },
+      {
+        id: 'E-P1-23', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Tax credits for solar panels provide homeowners with a strong financial ( ) to switch to clean energy.',
+        options: ['incentive', 'obstacle', 'symptom', 'verdict'],
+        answer: 0,
+        ja: '太陽光パネルへの税額控除は、住宅所有者にクリーンエネルギーへ切り替える強い経済的動機を与える。',
+        explanation: 'financial incentive（経済的動機・インセンティブ）は政策・経済分野の頻出語です。'
+      },
+      {
+        id: 'E-P1-24', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'The automaker announced plans to gradually ( ) gasoline-powered models in favor of electric vehicles by 2035.',
+        options: ['phase out', 'fall behind', 'show off', 'carry on'],
+        answer: 0,
+        ja: 'その自動車メーカーは2035年までに電気自動車へ移行するため、ガソリン車を段階的に廃止する計画を発表した。',
+        explanation: 'phase out（段階的に廃止する）が gradually と完全に呼応します。'
+      },
+      /* Set 2 — Part 2: Long Cloze (3 Qs) */
+      {
+        id: 'E-P1-25', set: 2, part: '大問2', partLabel: '長文語句空所補充',
+        stimulusId: 'P1-CLOZE-2',
+        question: 'Choose the best word to fill in blank ( 25 ).',
+        options: ['relying on', 'looking after', 'giving in to', 'catching up with'],
+        answer: 0,
+        ja: '室内環境が厳密に管理されているため、生産者は化学農薬に頼ることなく通年で収穫できる。',
+        explanation: 'without relying on chemical pesticides（化学農薬に頼らずに）が文脈に自然です。'
+      },
+      {
+        id: 'E-P1-26', set: 2, part: '大問2', partLabel: '長文語句空所補充',
+        stimulusId: 'P1-CLOZE-2',
+        question: 'Choose the best transition to fill in blank ( 26 ).',
+        options: ['Consequently', 'Nevertheless', 'Otherwise', 'Meanwhile'],
+        answer: 0,
+        ja: 'その結果、エネルギー価格が急騰したあと、複数の有名スタートアップが黒字化に苦戦している。',
+        explanation: '電力コストが高いという前文の「結果」を述べているため Consequently（その結果）が正解です。'
+      },
+      {
+        id: 'E-P1-27', set: 2, part: '大問2', partLabel: '長文語句空所補充',
+        stimulusId: 'P1-CLOZE-2',
+        question: 'Choose the best phrase to fill in blank ( 27 ).',
+        options: ['benefit from', 'suffer from', 'refrain from', 'recover from'],
+        answer: 0,
+        ja: '業界アナリストは、迅速な地域配送の恩恵を受けられる高付加価値のハーブや葉物野菜に注力したときに初めて採算が取れると考えている。',
+        explanation: 'benefit from rapid local delivery（迅速な地域配送の恩恵を受ける）が文意に一致します。'
+      },
+      /* Set 2 — Part 3: Reading Comprehension (3 Qs) */
+      {
+        id: 'E-P1-28', set: 2, part: '大問3', partLabel: '長文内容一致',
+        stimulusId: 'P1-COMP-2',
+        question: 'How do mycorrhizal fungi directly help forest trees?',
+        options: [
+          'They reach deeper into soil to absorb water and minerals for the trees.',
+          'They block rival tree species from growing near older trunks.',
+          'They produce sunlight-absorbing pigments inside tree leaves.',
+          'They protect tree bark from insects during winter.'
+        ],
+        answer: 0,
+        ja: '菌根菌は森林の樹木をどのように直接助けているか？',
+        explanation: '第1段落で、菌糸が根だけでは届かない土壌の奥まで伸び、水分やリン・窒素などの鉱物を吸収すると述べています。'
+      },
+      {
+        id: 'E-P1-29', set: 2, part: '大問3', partLabel: '長文内容一致',
+        stimulusId: 'P1-COMP-2',
+        question: 'What did field experiments using isotope tracers demonstrate?',
+        options: [
+          'Shaded young trees can receive carbon from sunlit trees via fungal links.',
+          'Trees only exchange nutrients with other trees of the exact same species.',
+          'Fungi stop absorbing phosphorus whenever sunlight increases.',
+          'Planting new saplings quickly restores damaged underground networks.'
+        ],
+        answer: 0,
+        ja: '同位体トレーサーを使った野外実験は何を示したか？',
+        explanation: '第2段落に、日陰の幼木が菌類のネットワークを通じて日当たりのよい大木から炭素を受け取る場合があると明記されています。'
+      },
+      {
+        id: 'E-P1-30', set: 2, part: '大問3', partLabel: '長文内容一致',
+        stimulusId: 'P1-COMP-2',
+        question: 'Why do scientists avoid calling the fungal network purely generous charity?',
+        options: [
+          'Fungi favor host trees that supply them with the most sugar in return.',
+          'Fungi frequently destroy young roots to claim more soil space.',
+          'Trees refuse to share carbon during dry summer months.',
+          'Foresters have not yet confirmed whether fungi absorb nitrogen.'
+        ],
+        answer: 0,
+        ja: '科学者が菌類ネットワークを純粋な慈善とは呼びたがらないのはなぜか？',
+        explanation: '最終段落で、菌類も自身の進化的利益に従って行動し、より多くの糖を見返りに提供する宿主の木にリンを多く送る傾向があると説明しています。'
       }
     ]
   },
@@ -177,6 +329,14 @@ window.EIKEN_READING_BANK = {
       'G2-COMP': {
         title: 'Why Night-Blooming Flowers Are Often White',
         body: 'Most people associate flower gardens with bright reds, purples, and yellows. Those vivid colors evolved largely to attract daytime pollinators such as bees and butterflies, which rely heavily on color vision under sunlight. However, once the sun sets, bright colors lose much of their advantage because darkness makes red and purple petals nearly invisible.\n\nTo attract nighttime visitors such as moths and bats, many night-blooming plants have evolved pale white or cream-colored petals. White surfaces reflect even faint moonlight, allowing flowers to stand out sharply against dark leaves. In addition, night-blooming species typically release much stronger sweet fragrances after dusk than daytime flowers do. This scent acts like an invisible trail that guides moths from dozens of meters away.\n\nBecause producing fragrance and nectar takes valuable energy, several night-blooming plants keep their flowers tightly closed during the hot afternoon and open them only in the evening. By timing their bloom to match active nighttime pollinators, these plants conserve water and maximize their chances of reproduction.'
+      },
+      'G2-CLOZE-2': {
+        title: 'Libraries That Lend More Than Books',
+        body: 'When most people think of a public library, they picture rows of novels, encyclopedias, and quiet study tables. Today, however, a growing number of libraries have opened a "Library of Things," where residents can borrow practical items such as sewing machines, camping tents, and musical instruments. The goal is to help families save money and ( 25 ) waste from products that are used only a few times a year.\n\nLocal librarians say the program has attracted many newcomers who rarely visited the library before. ( 26 ), borrowing a guitar or a microscope lets children try a new hobby before their parents decide to buy expensive equipment. Although managing and repairing physical tools requires extra staff effort, most communities agree that sharing everyday items brings neighbors closer together and promotes a more ( 27 ) lifestyle.'
+      },
+      'G2-COMP-2': {
+        title: 'The Return of Night Trains in Europe',
+        body: 'For much of the late twentieth century, overnight sleeper trains in Europe steadily disappeared as budget airlines offered cheaper and faster flights between major cities. Travelers preferred flying for two hours rather than spending a whole night in a narrow train cabin. By the 2010s, several famous international night routes had been canceled completely.\n\nRecently, however, sleeper trains have begun making a strong comeback. Growing concern about climate change has encouraged many European travelers to choose trains, which produce far lower carbon emissions per passenger than airplanes. In addition, railway operators have modernized their carriages with private sleeping pods, reliable Wi-Fi, and breakfast service, turning overnight travel into a comfortable experience.\n\nAnother practical appeal is time efficiency. Passengers can board a train in the evening after work, sleep during the journey, and wake up directly in the center of another capital city without paying for a hotel night or spending hours at distant airports.'
       }
     },
     questions: [
@@ -323,6 +483,150 @@ window.EIKEN_READING_BANK = {
         answer: 0,
         ja: '夜咲きの植物の一部が午後に花を閉じたままにするのはなぜか？',
         explanation: '最終段落で、香りや蜜の生成にはエネルギーがかかるため、夜の送粉者が活動する時間に合わせることで水分やエネルギーを節約すると書かれています。'
+      },
+      /* Set 2 — Part 1: Vocabulary & Grammar (9 Qs) */
+      {
+        id: 'E-G2-16', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Yuki tried to ( ) her older brother to join the weekend volunteer cleanup, and he finally agreed.',
+        options: ['persuade', 'complain', 'hesitate', 'celebrate'],
+        answer: 0,
+        ja: 'ユキは週末のボランティア清掃に参加するよう兄を説得しようとし、彼はついに同意した。',
+        explanation: 'persuade A to do（Aを説得して〜させる）は英検2級超頻出の動詞構文です。'
+      },
+      {
+        id: 'E-G2-17', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Because the weather forecast is not always 100 percent ( ), hikers should pack a light raincoat even on sunny mornings.',
+        options: ['reliable', 'crowded', 'fragile', 'anxious'],
+        answer: 0,
+        ja: '天気予報は常に100%信頼できるわけではないため、ハイカーは晴れた朝でも軽いレインコートを持っていくべきだ。',
+        explanation: 'reliable（信頼できる・当てになる）が天気予報の正確さを表します。'
+      },
+      {
+        id: 'E-G2-18', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'The local government raised funds to ( ) the historic wooden theater so future generations could enjoy it.',
+        options: ['preserve', 'invent', 'borrow', 'cancel'],
+        answer: 0,
+        ja: '自治体は将来の世代が楽しめるよう、歴史的な木造劇場を保存するための資金を集めた。',
+        explanation: 'preserve（保存する・保護する）が historic wooden theater に最適です。'
+      },
+      {
+        id: 'E-G2-19', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Every club member is expected to ( ) ideas during the planning meeting for the school festival.',
+        options: ['contribute', 'escape', 'forgive', 'pretend'],
+        answer: 0,
+        ja: 'すべての部員は学園祭の企画会議でアイデアを出し合うことが期待されている。',
+        explanation: 'contribute ideas（アイデアを提供する・貢献する）が正解です。'
+      },
+      {
+        id: 'E-G2-20', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'After hours of brainstorming, the students finally managed to ( ) a creative design for the science project.',
+        options: ['come up with', 'look down on', 'get rid of', 'run out of'],
+        answer: 0,
+        ja: '何時間ものブレインストーミングの末、生徒たちはついに理科プロジェクトの独創的なデザインを思いついた。',
+        explanation: 'come up with（考え・アイデアを思いつく）は英検2級大問1の定番句動詞です。'
+      },
+      {
+        id: 'E-G2-21', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'When Daniel moved to Hokkaido, it took him several weeks to ( ) to the freezing winter temperatures.',
+        options: ['adapt', 'reply', 'belong', 'apologize'],
+        answer: 0,
+        ja: 'ダニエルが北海道に引っ越したとき、凍える冬の寒さに順応するのに数週間かかった。',
+        explanation: 'adapt to ...（〜に適応する・順応する）が文脈に合致します。'
+      },
+      {
+        id: 'E-G2-22', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Because of the unusually dry summer, several farming towns faced a serious water ( ).',
+        options: ['shortage', 'receipt', 'passenger', 'holiday'],
+        answer: 0,
+        ja: '異常に乾燥した夏のせいで、複数の農業の町が深刻な水不足に直面した。',
+        explanation: 'water shortage（水不足）は環境・ニュース記事の頻出表現です。'
+      },
+      {
+        id: 'E-G2-23', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'Popular museum exhibitions often sell out on weekends, so visitors are advised to book tickets ( ).',
+        options: ['in advance', 'on purpose', 'by accident', 'at once'],
+        answer: 0,
+        ja: '人気の博物館展示は週末に売り切れることが多いため、来館者は事前にチケットを予約することが勧められている。',
+        explanation: 'in advance（前もって・事前に）が正解です。'
+      },
+      {
+        id: 'E-G2-24', set: 2, part: '大問1', partLabel: '語彙・空所補充',
+        question: 'My doctor suggested that I ( ) sugary drinks and drink more plain water instead.',
+        options: ['cut down on', 'catch up with', 'keep in touch with', 'take care of'],
+        answer: 0,
+        ja: '医師は甘い飲み物を減らし、代わりに普通の水をもっと飲むよう勧めた。',
+        explanation: 'cut down on（〜の消費量を減らす）が健康文脈にぴったりです。'
+      },
+      /* Set 2 — Part 2: Long Cloze (3 Qs) */
+      {
+        id: 'E-G2-25', set: 2, part: '大問2', partLabel: '長文語句空所補充',
+        stimulusId: 'G2-CLOZE-2',
+        question: 'Choose the best verb to fill in blank ( 25 ).',
+        options: ['reduce', 'increase', 'celebrate', 'discover'],
+        answer: 0,
+        ja: '目的は、家庭の節約を助け、年に数回しか使わない製品からのごみを減らすことだ。',
+        explanation: 'reduce waste（ごみを減らす）が文脈に自然です。'
+      },
+      {
+        id: 'E-G2-26', set: 2, part: '大問2', partLabel: '長文語句空所補充',
+        stimulusId: 'G2-CLOZE-2',
+        question: 'Choose the best transition to fill in blank ( 26 ).',
+        options: ['For example', 'However', 'Otherwise', 'In contrast'],
+        answer: 0,
+        ja: '例えば、ギターや顕微鏡を借りることで、親が高価な道具を買う前に子どもが新しい趣味を試せる。',
+        explanation: 'プログラムの利点の具体例を挙げているため For example（例えば）が正解です。'
+      },
+      {
+        id: 'E-G2-27', set: 2, part: '大問2', partLabel: '長文語句空所補充',
+        stimulusId: 'G2-CLOZE-2',
+        question: 'Choose the best adjective to fill in blank ( 27 ).',
+        options: ['sustainable', 'narrow', 'noisy', 'dangerous'],
+        answer: 0,
+        ja: '日用品を共有することで近所同士の距離が縮まり、より持続可能なライフスタイルが促進される。',
+        explanation: 'sustainable lifestyle（持続可能な生活様式）が共有・ごみ削減のまとめとして最適です。'
+      },
+      /* Set 2 — Part 3: Reading Comprehension (3 Qs) */
+      {
+        id: 'E-G2-28', set: 2, part: '大問3', partLabel: '長文内容一致',
+        stimulusId: 'G2-COMP-2',
+        question: 'Why did many European sleeper trains disappear in the late twentieth century?',
+        options: [
+          'Low-cost airlines offered cheaper and faster flights between cities.',
+          'Train stations in major capitals were closed for construction.',
+          'Passengers stopped traveling internationally during winter.',
+          'Railway companies refused to serve breakfast on board.'
+        ],
+        answer: 0,
+        ja: '20世紀後半に欧州の寝台列車の多くが消えた理由は何か？',
+        explanation: '第1段落に、格安航空会社が主要都市間でより安く速いフライトを提供したためと明記されています。'
+      },
+      {
+        id: 'E-G2-29', set: 2, part: '大問3', partLabel: '長文内容一致',
+        stimulusId: 'G2-COMP-2',
+        question: 'What is one reason sleeper trains are becoming popular again today?',
+        options: [
+          'They emit much less carbon per passenger than airplanes.',
+          'They are always faster than flying between distant capitals.',
+          'Airports no longer allow passengers to travel at night.',
+          'Tickets are completely free for students and workers.'
+        ],
+        answer: 0,
+        ja: '現在、寝台列車が再び人気を集めている理由の1つは何か？',
+        explanation: '第2段落で、気候変動への関心から飛行機より乗客1人あたりの炭素排出量がはるかに少ない列車を選ぶ人が増えたと述べています。'
+      },
+      {
+        id: 'E-G2-30', set: 2, part: '大問3', partLabel: '長文内容一致',
+        stimulusId: 'G2-COMP-2',
+        question: 'What practical advantage of night trains is mentioned in the last paragraph?',
+        options: [
+          'Travelers can sleep overnight and arrive directly in a city center.',
+          'Passengers receive free hotel vouchers upon arrival.',
+          'Night trains stop at every small town along the route.',
+          'Travelers do not need to reserve seats before boarding.'
+        ],
+        answer: 0,
+        ja: '最終段落で挙げられている夜行列車の実用的な利点は何か？',
+        explanation: '仕事帰りに乗車して移動中に眠り、ホテル代や遠い空港での待ち時間なしで別の首都の中心部に直接到着できる点が挙げられています。'
       }
     ]
   }

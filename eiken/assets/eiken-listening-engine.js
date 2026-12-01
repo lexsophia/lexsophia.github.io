@@ -76,12 +76,17 @@
       showScript: {}
     };
 
-    function startSession(gradeId, mode, customQs) {
+    function startSession(gradeId, mode, customQs, setFilter) {
       const g = bank[gradeId] || bank.pre1;
       Player.stop();
       state.grade = g.gradeId;
       state.mode = mode || 'study';
-      state.questions = Array.isArray(customQs) && customQs.length ? customQs.slice() : g.questions.slice();
+      let qs = Array.isArray(customQs) && customQs.length ? customQs.slice() : g.questions.slice();
+      if (!customQs && setFilter && setFilter !== 'all') {
+        const targetSet = Number(setFilter);
+        qs = qs.filter(function (q) { return (q.set || 1) === targetSet; });
+      }
+      state.questions = qs;
       state.idx = 0;
       state.answers = {};
       state.showScript = {};
@@ -95,21 +100,22 @@
       root.innerHTML = [
         '<div class="teap-launcher">',
         '  <div>',
-        '    <h2 style="margin:0 0 6px;font-size:20px">英検リスニング級を選択</h2>',
-        '    <p style="margin:0;font-size:13.5px;color:#475569">準1級・2級のPart 1（会話）＆Part 2（パッセージ）各10問を音声再生・速度調整・即時解説つきで演習できます。</p>',
+        '    <h2 style="margin:0 0 6px;font-size:20px">英検リスニング級・セットを選択（全40問収録）</h2>',
+        '    <p style="margin:0;font-size:13.5px;color:#475569">準1級・2級のPart 1（会話）＆Part 2（パッセージ）各級2セット計20問を、音声再生・速度調整・和訳スクリプトつきで演習できます。</p>',
         '  </div>',
         '  <div class="teap-skill-grid" style="margin:0">',
         ['pre1', '2'].map(function (gid) {
           const g = bank[gid];
           return '<article class="teap-skill-card" style="padding:22px">' +
             '<div>' +
-              '<div class="teap-skill-card__head"><span class="teap-pill is-amber">' + esc(g.gradeName) + '</span><span class="teap-part-meta">10問 · 音声つき</span></div>' +
+              '<div class="teap-skill-card__head"><span class="teap-pill ' + (gid === 'pre1' ? 'is-amber' : 'is-mint') + '">' + esc(g.gradeName) + '</span><span class="teap-part-meta">計20問（2セット）</span></div>' +
               '<h3 style="margin-top:8px;font-size:18px">' + esc(g.gradeName) + ' リスニング</h3>' +
-              '<p style="margin-top:6px">Part 1 会話（6問）＋ Part 2 パッセージ（4問）。全問スクリプト＆和訳つき。</p>' +
+              '<p style="margin-top:6px">Set 1（録音MP3・10問）＋ Set 2（新規10問）。Part 1 会話・Part 2 パッセージ全問和訳つき。</p>' +
             '</div>' +
             '<div class="teap-card-actions">' +
-              '<button type="button" class="btn" data-el-go="' + gid + ':study">学習モード →</button>' +
-              '<button type="button" class="btn alt" data-el-go="' + gid + ':exam">本番1回再生</button>' +
+              '<button type="button" class="btn" data-el-go="' + gid + ':study:1">Set 1（10問）→</button>' +
+              '<button type="button" class="btn alt" data-el-go="' + gid + ':study:2">Set 2（10問）</button>' +
+              '<button type="button" class="btn alt" data-el-go="' + gid + ':exam:all">全20問 本番1回再生</button>' +
             '</div>' +
           '</article>';
         }).join(''),
@@ -120,7 +126,7 @@
       root.querySelectorAll('[data-el-go]').forEach(function (b) {
         b.addEventListener('click', function () {
           const p = b.getAttribute('data-el-go').split(':');
-          startSession(p[0], p[1]);
+          startSession(p[0], p[1], null, p[2] || '1');
         });
       });
     }
@@ -331,7 +337,8 @@
     const params = new URLSearchParams(window.location.search);
     const qGrade = params.get('grade');
     const qMode = params.get('mode');
-    if (qGrade) startSession(qGrade, qMode || 'study');
+    const qSet = params.get('set');
+    if (qGrade) startSession(qGrade, qMode || 'study', null, qSet || 'all');
     else render();
   }
 

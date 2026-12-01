@@ -1,4 +1,4 @@
-/* LexSophia Eiken (Grade Pre-1 & Grade 2) Original Listening Bank — 20 Questions
+/* LexSophia Eiken (Grade Pre-1 & Grade 2) Original Listening Bank — 40 Questions (2 Sets x 10 Qs per grade)
    Unofficial original practice matching Eiken Listening Part 1 (Dialogues) & Part 2 (Passages). */
 window.EIKEN_LISTENING_BANK = {
   pre1: {
@@ -182,6 +182,186 @@ window.EIKEN_LISTENING_BANK = {
         answer: 1,
         jaScript: '美術館が脆い中世写本を収蔵すると、明るい照明下での展示はジレンマになる。光はインクを退色させ羊皮紙を弱めるためだ。公開と長期保存を両立するため、多くの学芸員は原本の展示を一度に3か月に限り、数週間ごとにページをめくりつつ、来館者が年間を通じて全ページを見られる高精細デジタルビューアを提供している。',
         explanation: '展示期間を3か月に制限し、高精細デジタルビューアを併用する方法が述べられています。'
+      },
+      /* Set 2 — Part 1: Dialogues (6 Qs) */
+      {
+        id: 'EL-P1-11', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'M', text: 'Claire, did the printing shop finish our conference brochures on schedule?' },
+          { speaker: 'W', text: 'They printed all five hundred copies, though I noticed the map on the back cover had the old subway exit number.' },
+          { speaker: 'M', text: 'Oh no—do we have time to reprint the whole batch before Friday?' },
+          { speaker: 'W', text: 'Not the whole batch, so the shop offered to print correction stickers free of charge and deliver them tomorrow morning.' }
+        ],
+        question: 'How will the printing error be handled?',
+        options: [
+          'The shop will reprint all five hundred brochures overnight.',
+          'Correction stickers will be delivered tomorrow at no extra cost.',
+          'The conference organizers will hand out separate subway maps.',
+          'The woman will edit the digital file and postpone the event.'
+        ],
+        answer: 1,
+        jaScript: '男：クレア、印刷所は予定通りカンファレンスのパンフレットを仕上げてくれた？\n女：500部すべて刷り上がったんだけど、裏表紙の地図の地下鉄出口番号が古いままだったの。\n男：大変だ、金曜までに全部刷り直す時間はある？\n女：全部は無理だから、印刷所が無料で訂正シールを作って明朝届けてくれることになったよ。',
+        explanation: '全量刷り直しは間に合わないため、印刷所が無料で訂正シールを明朝届けることになりました。'
+      },
+      {
+        id: 'EL-P1-12', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'W', text: 'I heard you switched from a gym membership to an outdoor running club, Tom.' },
+          { speaker: 'M', text: 'Yeah, I realized I was paying every month just to stare at a treadmill screen. Running along the river with a group keeps me much more motivated.' },
+          { speaker: 'W', text: 'What do you do when it rains heavily?' },
+          { speaker: 'M', text: 'Our coach sends out a twenty-minute indoor strength routine we can follow at home.' }
+        ],
+        question: 'Why did Tom leave his gym?',
+        options: [
+          'The monthly fee increased twice this year.',
+          'He found using the treadmill monotonous compared to group running.',
+          'The gym closed its indoor strength training room.',
+          'His doctor told him to stop running indoors.'
+        ],
+        answer: 1,
+        jaScript: '女：トム、ジムの会員をやめて屋外のランニングクラブに移ったんだって？\n男：うん、ランニングマシンの画面を眺めるためだけに毎月払ってるって気づいてね。川沿いを仲間と走る方がずっとやる気が出るんだ。\n女：大雨の日はどうするの？\n男：コーチが自宅でできる20分の室内筋トレメニューを送ってくれるよ。',
+        explanation: 'ランニングマシンの画面を眺めるだけの単調さに気づき、グループで川沿いを走る方がやる気が出るためです。'
+      },
+      {
+        id: 'EL-P1-13', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'M', text: 'Excuse me, I reserved a quiet study booth under the name Nakamura for two o’clock.' },
+          { speaker: 'W', text: 'Let me check, Mr. Nakamura. Your reservation is for Booth B, though the air conditioning in that room is being serviced until two-thirty.' },
+          { speaker: 'M', text: 'I have an online interview at two-fifteen, so I really need a quiet spot right away.' },
+          { speaker: 'W', text: 'No problem—I can upgrade you to one of our glass conference pods on the third floor at the same rate.' }
+        ],
+        question: 'What does the woman offer Mr. Nakamura?',
+        options: [
+          'A refund so he can take his interview at home.',
+          'A glass conference pod on the third floor for the same price.',
+          'A portable fan to use inside Booth B until two-thirty.',
+          'A new reservation time starting at three o’clock.'
+        ],
+        answer: 1,
+        jaScript: '男：すみません、2時に中村の名前で静かな学習ブースを予約したのですが。\n女：確認します。Bブースですが、2時半まで空調点検中なんです。\n男：2時15分からオンライン面接があるので、今すぐ静かな場所が必要なんです。\n女：大丈夫です。同じ料金で3階のガラス製会議ポッドへアップグレードしますね。',
+        explanation: '同料金で3階のガラス製会議ポッドへアップグレードする提案をしています。'
+      },
+      {
+        id: 'EL-P1-14', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'W', text: 'Daniel, are we still buying fresh flowers for the hotel lobby from Greenfield Nursery?' },
+          { speaker: 'M', text: 'Actually, their delivery truck broke down twice last month, so we signed a trial contract with a local cooperative closer to downtown.' },
+          { speaker: 'W', text: 'How has the quality been so far?' },
+          { speaker: 'M', text: 'The arrangements last almost a full week longer, and because the farm is nearby, our transport costs dropped by fifteen percent.' }
+        ],
+        question: 'What is one benefit of the new flower supplier?',
+        options: [
+          'Their flowers stay fresh longer and cost less to transport.',
+          'They deliver twice a day using refrigerated trucks.',
+          'They provide free lobby vases with every weekly order.',
+          'They grow rare tropical orchids imported from abroad.'
+        ],
+        answer: 0,
+        jaScript: '女：ダニエル、ホテルのロビー用の生花はまだグリーンフィールド農園から仕入れてる？\n男：実は先月2回も配送トラックが故障したから、都心に近い地元組合と試験契約を結んだんだ。\n女：品質はどう？\n男：花がほぼ1週間長く持つし、農園が近いから輸送費も15%下がったよ。',
+        explanation: '花が1週間近く長持ちし、農園が近いため輸送費が15%下がった点が利点です。'
+      },
+      {
+        id: 'EL-P1-15', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'M', text: 'Professor Sato, I am torn between taking your seminar on urban economics and the statistics lab next semester.' },
+          { speaker: 'W', text: 'Both are useful, Kenji. Are you still aiming to apply for graduate programs in public policy?' },
+          { speaker: 'M', text: 'Yes, most of the programs I looked at emphasize quantitative research methods.' },
+          { speaker: 'W', text: 'Then take the statistics lab first—you can always audit my seminar in the fall once your core requirements are settled.' }
+        ],
+        question: 'What does Professor Sato advise Kenji to do next semester?',
+        options: [
+          'Enroll in the statistics lab before attending her seminar later.',
+          'Apply to public policy programs that do not require statistics.',
+          'Take both the seminar and the statistics lab at the same time.',
+          'Postpone his graduate school applications for another year.'
+        ],
+        answer: 0,
+        jaScript: '男：佐藤先生、来学期に先生の都市経済学ゼミと統計学実習のどちらを取るか迷っています。\n女：どちらも役立つわね。まだ公共政策の大学院を目指しているの？\n男：はい、調べたプログラムの多くが定量研究手法を重視しています。\n女：それなら先に統計学実習を取りなさい。必修が落ち着いたら秋に私のゼミを聴講できるわ。',
+        explanation: '定量手法が重視されるため、まず統計学実習を履修し、秋にゼミを聴講するよう助言しています。'
+      },
+      {
+        id: 'EL-P1-16', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'W', text: 'Did you notice that the bakery across the street stopped accepting cash last week?' },
+          { speaker: 'M', text: 'Yes, the owner told me counting registers at closing time used to take nearly an hour every night.' },
+          { speaker: 'W', text: 'I suppose it speeds up the morning line too, though my grandmother still prefers paying with coins.' },
+          { speaker: 'M', text: 'They actually put a small prepaid card machine by the door so cash customers can load a card in seconds.' }
+        ],
+        question: 'How is the bakery helping customers who prefer using cash?',
+        options: [
+          'By keeping one cash-only register open in the morning.',
+          'By installing a prepaid card machine near the entrance.',
+          'By offering a discount to senior citizens who pay with coins.',
+          'By letting regular customers pay their bill once a week.'
+        ],
+        answer: 1,
+        jaScript: '女：向かいのパン屋さん、先週から現金払いをやめたのに気づいた？\n男：うん、閉店後のレジ締めに毎晩1時間近くかかってたって店主が言ってたよ。\n女：朝の列も早くなりそうだけど、うちの祖母はまだ小銭で払いたがるのよね。\n男：入口に小型のプリペイドカード機を置いてあって、現金客も数秒でチャージできるようになってるよ。',
+        explanation: '入口付近にプリペイドカード機を設置し、現金客もすぐチャージできるように対応しています。'
+      },
+      /* Set 2 — Part 2: Passages (4 Qs) */
+      {
+        id: 'EL-P1-17', set: 2, part: 'Part 2', partLabel: 'パッセージ',
+        turns: [
+          { speaker: 'M', text: 'In many historic European cities, cobblestones give streets a charming appearance, yet they present serious challenges for modern transit. Uneven stones create loud vibrations when buses pass over them and make cycling or pushing wheelchairs uncomfortable. Rather than tearing up heritage streets altogether, several municipalities now shave a few millimeters off the top of existing stones and re-lay them with tighter joints, preserving the historic look while creating a smoother, quieter surface.' }
+        ],
+        question: 'How are some cities improving cobblestone streets without losing their historic look?',
+        options: [
+          'By replacing all stone roads with dark asphalt pavement.',
+          'By flattening the stone tops slightly and resetting them closer together.',
+          'By banning bicycles and buses from entering downtown districts.',
+          'By covering the stones with removable rubber mats during winter.'
+        ],
+        answer: 1,
+        jaScript: '欧州の歴史都市では石畳が趣ある景観を作る一方、現代交通には課題もある。凹凸のある石はバス通過時に大きな振動を生み、自転車や車椅子での移動を不快にする。歴史的な通りを撤去する代わりに、いくつかの自治体は既存の石の表面を数ミリ削って隙間を詰めて敷き直し、景観を保ちつつ滑らかで静かな路面を実現している。',
+        explanation: '石の上面を数ミリ削り、隙間を狭くして敷き直すことで歴史的景観と滑らかさを両立しています。'
+      },
+      {
+        id: 'EL-P1-18', set: 2, part: 'Part 2', partLabel: 'パッセージ',
+        turns: [
+          { speaker: 'W', text: 'When people hear the word "plankton," they often picture tiny animals drifting in the sea. Yet plant-like phytoplankton perform a service vital to life on land: through photosynthesis, they generate roughly half of the oxygen in Earth’s atmosphere and absorb vast quantities of carbon dioxide. Because phytoplankton populations respond quickly to changes in ocean temperature and nutrient flow, satellites now monitor ocean color daily to track the health of these microscopic ecosystems.' }
+        ],
+        question: 'Why do scientists monitor ocean color from satellites?',
+        options: [
+          'To locate underwater volcanoes before they erupt.',
+          'To track changes in phytoplankton populations and ocean health.',
+          'To measure the depth of coastal shipping lanes.',
+          'To predict where tropical storms will reach land.'
+        ],
+        answer: 1,
+        jaScript: 'プランクトンと聞くと海の小さな生き物を思い浮かべがちだが、植物プランクトンは光合成によって地球の大気中の酸素の約半分を生み出し、大量の二酸化炭素を吸収する重要な働きを担う。水温や栄養塩の変化に敏感に反応するため、人工衛星が毎日海の色を観測し、この微細な生態系の健全性を追跡している。',
+        explanation: '植物プランクトンは水温・栄養変化に敏感なため、衛星で海の色を観測して生態系の健全性を追跡しています。'
+      },
+      {
+        id: 'EL-P1-19', set: 2, part: 'Part 2', partLabel: 'パッセージ',
+        turns: [
+          { speaker: 'M', text: 'Psychologists studying decision-making have documented a phenomenon called "choice overload." While shoppers generally assume that more product options lead to greater satisfaction, experiments show that facing dozens of nearly identical items can actually increase anxiety and cause people to walk away without buying anything. Retailers who curate a smaller, clearly organized selection often see higher sales and fewer product returns because customers feel more confident about their decision.' }
+        ],
+        question: 'According to the passage, what can happen when retailers offer too many similar choices?',
+        options: [
+          'Customers may feel anxious and decide not to purchase anything.',
+          'Shoppers spend less time comparing prices online.',
+          'Product returns decrease because everyone finds an exact match.',
+          'Store employees need less training to explain product features.'
+        ],
+        answer: 0,
+        jaScript: '意思決定を研究する心理学者は「選択の過負荷」という現象を記録している。買い物客は選択肢が多いほど満足度が高いと考えがちだが、似た商品が何十種類も並ぶと不安が増し、何も買わずに立ち去ってしまうことがある。選択肢を絞って分かりやすく整理した小売店の方が、顧客が納得して購入できるため売上が伸び返品も減る傾向がある。',
+        explanation: '似た選択肢が多すぎると不安が増し、何も買わずに帰ってしまう（walk away without buying anything）と述べられています。'
+      },
+      {
+        id: 'EL-P1-20', set: 2, part: 'Part 2', partLabel: 'パッセージ',
+        turns: [
+          { speaker: 'W', text: 'Traditional concrete production accounts for roughly eight percent of global carbon dioxide emissions, largely because heating limestone to extreme temperatures releases trapped carbon. Engineers are now testing alternative mixtures that inject captured industrial carbon dioxide into wet concrete as it cures. The gas reacts chemically to form solid carbonate minerals inside the concrete, permanently locking away carbon while slightly increasing the material’s compressive strength.' }
+        ],
+        question: 'What happens when captured carbon dioxide is injected into wet concrete?',
+        options: [
+          'It turns into solid minerals that store carbon and strengthen the concrete.',
+          'It lowers the temperature needed to transport limestone by truck.',
+          'It makes the concrete lighter so buildings require fewer steel beams.',
+          'It slows down the drying time so workers can reshape walls later.'
+        ],
+        answer: 0,
+        jaScript: '従来のコンクリート製造は世界のCO2排出量の約8%を占める。石灰石を高温加熱する際に炭素が放出されるためだ。現在技術者たちは、硬化前の湿ったコンクリートに回収したCO2を注入する手法を試験している。ガスは化学反応して内部で固体の炭酸塩鉱物となり、炭素を半永久的に閉じ込めると同時に圧縮強度もわずかに高める。',
+        explanation: '注入されたCO2が固体の炭酸塩鉱物に変化し、炭素を固定すると同時に強度も高めると説明しています。'
       }
     ]
   },
@@ -367,17 +547,198 @@ window.EIKEN_LISTENING_BANK = {
         answer: 1,
         jaScript: 'ラッコは仰向けで貝を食べる姿で有名だが、海の森を守る重要な役割も担っている。ラッコは巨大な海藻（ケルプ）を食べるウニを好んで食べる。ラッコが減るとウニが爆発的に増えてケルプの森を食い尽くし、魚やカニが住処を失う。そのため海洋生物学者はラッコを生態系のバランスを保つ「キーストーン種」と呼ぶ。',
         explanation: 'ケルプを食べ尽くすウニをラッコが食べて抑えるため、海の森が守られます。'
+      },
+      /* Set 2 — Part 1: Dialogues (6 Qs) */
+      {
+        id: 'EL-G2-11', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'M', text: 'Hi, Emma. Did you finish your poster for the school culture festival?' },
+          { speaker: 'W', text: 'Almost—I drew the main illustration, though I ran out of blue markers for the title.' },
+          { speaker: 'M', text: 'I have a set of thick markers in my locker. Want to borrow them after homeroom?' },
+          { speaker: 'W', text: 'That would be a huge help! Let us meet outside the art room at four.' }
+        ],
+        question: 'What will the speakers do at four o’clock?',
+        options: [
+          'Buy new blue markers at a stationery store.',
+          'Meet outside the art room so Emma can borrow markers.',
+          'Hang their finished posters in the school hallway.',
+          'Ask the art teacher to draw the poster title.'
+        ],
+        answer: 1,
+        jaScript: '男：エマ、学園祭のポスターもう終わった？\n女：ほぼ終わったけど、タイトル用の青いマーカーが切れちゃって。\n男：ロッカーに太字マーカーのセットがあるよ。ホームルームのあと借りる？\n女：すごく助かる！4時に美術室の前で会おう。',
+        explanation: '4時に美術室の前で会い、エマがマーカーを借りる約束をしています。'
+      },
+      {
+        id: 'EL-G2-12', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'W', text: 'Excuse me, does this express bus stop at the botanical garden?' },
+          { speaker: 'M', text: 'No, this one goes directly to the airport. You need Route 12 from Platform Three.' },
+          { speaker: 'W', text: 'Oh, thank you! How often does Route 12 come?' },
+          { speaker: 'M', text: 'Every fifteen minutes, and the next one should arrive in about five minutes.' }
+        ],
+        question: 'What should the woman do to reach the botanical garden?',
+        options: [
+          'Stay on the express bus until the airport stop.',
+          'Go to Platform Three and take the Route 12 bus.',
+          'Wait fifteen minutes at the current bus stop.',
+          'Walk to the botanical garden from the airport.'
+        ],
+        answer: 1,
+        jaScript: '女：すみません、この急行バスは植物園に停まりますか？\n男：いいえ、これは空港直行です。3番乗り場から12番系統に乗ってください。\n女：ありがとうございます！12番はどのくらいの間隔で来ますか？\n男：15分おきで、次のは5分ほどで来ますよ。',
+        explanation: '3番乗り場から12番系統のバスに乗る必要があります。'
+      },
+      {
+        id: 'EL-G2-13', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'M', text: 'Mom, I am thinking about signing up for a weekend cooking class next month.' },
+          { speaker: 'W', text: 'That sounds great, Leo. Is it for beginners?' },
+          { speaker: 'M', text: 'Yes, we learn basic knife skills and how to make simple pasta and soups. It will really help when I move into a college dorm next spring.' },
+          { speaker: 'W', text: 'Good thinking. Let me check the fee and we can register tonight.' }
+        ],
+        question: 'Why does Leo want to take the cooking class?',
+        options: [
+          'He wants to work part-time at an Italian restaurant.',
+          'He wants to prepare for living in a college dorm next year.',
+          'His school requires students to pass a cooking test.',
+          'His mother asked him to cook dinner every weekend.'
+        ],
+        answer: 1,
+        jaScript: '男：お母さん、来月から週末の料理教室に申し込もうかと思ってるんだ。\n女：いいわね、初心者向けなの？\n男：うん、包丁の基本や簡単なパスタ・スープを習うんだ。来春に大学寮へ引っ越すときにきっと役立つから。\n女：いい考えね。料金を確認して今夜申し込もう。',
+        explanation: '来春に大学寮へ引っ越す際の準備として料理を学びたいと述べています。'
+      },
+      {
+        id: 'EL-G2-14', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'W', text: 'Kenji, did you enjoy the jazz concert at the park yesterday?' },
+          { speaker: 'M', text: 'The musicians were fantastic, though it started drizzling halfway through the second song.' },
+          { speaker: 'W', text: 'Did they have to cancel the rest of the performance?' },
+          { speaker: 'M', text: 'No, everyone moved under the covered pavilion next to the fountain, and the band played for another hour.' }
+        ],
+        question: 'What happened after it started to rain at the concert?',
+        options: [
+          'The band canceled the rest of the show.',
+          'The audience moved under a covered pavilion to keep listening.',
+          'Kenji went home before the second song ended.',
+          'Staff handed out free umbrellas to everyone in the park.'
+        ],
+        answer: 1,
+        jaScript: '女：健二、昨日公園であったジャズコンサート楽しかった？\n男：演奏は最高だったけど、2曲目の途中で小雨が降り始めてね。\n女：残りは中止になっちゃったの？\n男：いや、みんなで噴水横の屋根付きパビリオンの下に移動して、バンドはあと1時間演奏してくれたよ。',
+        explanation: '屋根付きパビリオンの下へ移動して演奏が続行されました。'
+      },
+      {
+        id: 'EL-G2-15', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'M', text: 'Sarah, I noticed you brought a reusable stainless steel bottle instead of buying iced tea from the vending machine.' },
+          { speaker: 'W', text: 'Yeah, the student council installed free cold-water refill stations on every floor this week.' },
+          { speaker: 'M', text: 'Really? I did not know there was one on the second floor too.' },
+          { speaker: 'W', text: 'Right next to the elevator. It saves me over a thousand yen a week.' }
+        ],
+        question: 'Why did Sarah start bringing a reusable bottle to school?',
+        options: [
+          'The vending machines on the second floor were removed.',
+          'Free cold-water refill stations were installed on every floor.',
+          'Her teacher asked the class to test stainless steel bottles.',
+          'Iced tea prices at the cafeteria doubled this week.'
+        ],
+        answer: 1,
+        jaScript: '男：サラ、自販機でアイスティーを買う代わりにマイボトルを持ってきたんだね。\n女：うん、今週生徒会が全フロアに無料の冷水給水機を設置してくれたの。\n男：本当に？2階にもあるとは知らなかったよ。\n女：エレベーターのすぐ横。週に千円以上節約できるんだ。',
+        explanation: '生徒会が各階に無料の冷水給水機を設置したため、マイボトルを使うようになりました。'
+      },
+      {
+        id: 'EL-G2-16', set: 2, part: 'Part 1', partLabel: '会話',
+        turns: [
+          { speaker: 'W', text: 'Good afternoon. I would like to return these three history books, please.' },
+          { speaker: 'M', text: 'Sure thing. Let me scan them... Oh, there is a small bookmark left inside the second book.' },
+          { speaker: 'W', text: 'Oh, thank goodness you found it! My sister gave me that bookmark after her trip to Kyoto.' },
+          { speaker: 'M', text: 'Glad I checked before putting it on the cart. Here you go!' }
+        ],
+        question: 'Why is the woman relieved?',
+        options: [
+          'She does not have to pay a late fee for her history books.',
+          'The librarian found a meaningful bookmark inside a book she returned.',
+          'The library extended the borrowing period for another week.',
+          'Her sister returned the books to the library for her.'
+        ],
+        answer: 1,
+        jaScript: '女：こんにちは。この歴史の本3冊を返却したいのですが。\n男：かしこまりました。スキャンしますね…あ、2冊目の中に小さなしおりが挟まったままですよ。\n女：わあ、見つけてくれてよかった！姉が京都旅行のお土産にくれたものなんです。\n男：カートに乗せる前に気づいてよかったです。どうぞ！',
+        explanation: '姉からもらった大切なしおりを図書館員が見つけてくれたことに安堵しています。'
+      },
+      /* Set 2 — Part 2: Passages (4 Qs) */
+      {
+        id: 'EL-G2-17', set: 2, part: 'Part 2', partLabel: 'パッセージ',
+        turns: [
+          { speaker: 'M', text: 'Many people think bamboo is a type of tree, yet it is actually the largest member of the grass family. Unlike hardwood trees that take decades to reach full height, certain bamboo species can grow more than half a meter in a single day. Because it regenerates quickly from its root system without needing to be replanted, designers increasingly use bamboo to make flooring, furniture, and even bicycle frames.' }
+        ],
+        question: 'Why is bamboo considered an eco-friendly building material?',
+        options: [
+          'It grows very rapidly and regrows from its roots without replanting.',
+          'It is heavier and harder to cut than traditional oak trees.',
+          'It only grows in dry desert climates with little water.',
+          'It lasts longer underwater than steel or concrete.'
+        ],
+        answer: 0,
+        jaScript: '竹を木の一種と思う人は多いが、実はイネ科の草の仲間で最大の植物だ。成長に何十年もかかる広葉樹と違い、ある種の竹は1日に50センチ以上伸びることもある。植え直さなくても根から素早く再生するため、床材や家具、さらには自転車のフレームにまで活用が広がっている。',
+        explanation: '非常に成長が速く、植え直しなしで根から再生する点が理由として述べられています。'
+      },
+      {
+        id: 'EL-G2-18', set: 2, part: 'Part 2', partLabel: 'パッセージ',
+        turns: [
+          { speaker: 'W', text: 'Welcome to the Harbor Science Museum. Before you begin exploring, please note that our planetarium show at two o’clock is already sold out. However, extra tickets are still available for the three-thirty show at the information desk near the main lobby. Also, photography without flash is permitted in all permanent galleries, though videos are not allowed inside the special ocean exhibition on the second floor.' }
+        ],
+        question: 'What can visitors do if they want to see the planetarium show today?',
+        options: [
+          'Line up early for the two o’clock show.',
+          'Pick up tickets for the three-thirty show at the information desk.',
+          'Watch a recorded video of the show on the second floor.',
+          'Reserve seats online for tomorrow morning instead.'
+        ],
+        answer: 1,
+        jaScript: 'ハーバー科学館へようこそ。見学を始める前にお知らせします。午後2時のプラネタリウム上映はすでに満席ですが、3時半の回の追加チケットはメインロビー近くの案内所でまだ入手可能です。また、常設展ではフラッシュなしの写真撮影が可能ですが、2階の特別海洋展では動画撮影はご遠慮ください。',
+        explanation: '2時の回は満席ですが、3時半の回のチケットが案内所で入手できます。'
+      },
+      {
+        id: 'EL-G2-19', set: 2, part: 'Part 2', partLabel: 'パッセージ',
+        turns: [
+          { speaker: 'M', text: 'Have you ever wondered why airplane cabin food often tastes less flavorful than meals on the ground? At cruising altitude, the dry cabin air and lower air pressure reduce the sensitivity of our taste buds to sweet and salty flavors by up to thirty percent. To compensate, airline chefs rely more heavily on rich umami ingredients such as tomatoes, mushrooms, and miso, whose savory flavors remain strong even ten kilometers above the Earth.' }
+        ],
+        question: 'How do airline chefs make in-flight meals taste better at high altitudes?',
+        options: [
+          'By serving meals at much colder temperatures.',
+          'By using umami-rich ingredients like tomatoes and mushrooms.',
+          'By adding extra sugar to every soup and salad.',
+          'By preparing all dishes inside the airplane kitchen.'
+        ],
+        answer: 1,
+        jaScript: '機内食が地上より薄味に感じられる理由を不思議に思ったことはあるだろうか。巡航高度では乾燥した空気と低い気圧により、甘味や塩味に対する味覚の感度が最大30%低下する。これを補うため、航空会社のシェフは高度1万メートルでも風味が落ちにくいトマトやきのこ、味噌などのうま味食材を多く使っている。',
+        explanation: '高高度でも風味が保たれやすいトマト・きのこ・味噌などのうま味食材を活用しています。'
+      },
+      {
+        id: 'EL-G2-20', set: 2, part: 'Part 2', partLabel: 'パッセージ',
+        turns: [
+          { speaker: 'W', text: 'In Norway, a town called Rjukan sits inside a steep mountain valley that blocks direct sunlight for nearly six months every winter. For decades, residents had to ride a cable car up the mountain just to feel the sun on their faces. In 2013, the town installed three giant computer-controlled mirrors on the mountainside. The mirrors track the sun across the sky and reflect warm beams of daylight directly down onto the central town square.' }
+        ],
+        question: 'How did the town of Rjukan bring sunlight to its central square in winter?',
+        options: [
+          'By cutting down trees along the top of the mountain.',
+          'By installing giant mirrors that reflect sunlight into the valley.',
+          'By moving the town square closer to the cable car station.',
+          'By hanging bright solar lamps above the main street.'
+        ],
+        answer: 1,
+        jaScript: 'ノルウェーの町リューカンは険しい谷間にあり、冬場はほぼ6か月間直射日光が遮られる。長年、住民は太陽を浴びるためだけにケーブルカーで山へ登っていた。2013年、町は山腹にコンピュータ制御の巨大な鏡を3枚設置した。鏡は太陽の動きを追い、温かい日光を町の中央広場へ直接反射している。',
+        explanation: '山腹に設置した巨大な鏡で太陽光を谷の中央広場へ反射させています。'
       }
     ]
   }
 };
 
-/* Recorded-audio assignment (added 2026-11-29): each turn and question carries a recorded MP3 path under /eiken/audio/. The engine plays the recordings first and falls back to speech synthesis per segment. */
+/* Recorded-audio assignment (Set 1 has recorded MP3s under /eiken/audio/; Set 2 uses Web Speech API cleanly without 404s). */
 (function () {
   var bank = window.EIKEN_LISTENING_BANK;
   if (!bank) return;
   Object.keys(bank).forEach(function (g) {
     (bank[g].questions || []).forEach(function (q) {
+      if ((q.set || 1) !== 1) return;
       var base = '/eiken/audio/' + String(q.id).toLowerCase();
       (q.turns || []).forEach(function (t, i) { t.audio = base + '-t' + (i + 1) + '.mp3'; });
       q.questionAudio = base + '-q.mp3';

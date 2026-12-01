@@ -5,7 +5,7 @@
 ## 主要トップページ・共通ツール
 - [TOEIC 無料スコア診断・練習トップ](https://mylexsophia.com/): TOEIC L&R 形式の無料診断（クイック20問・Reading 20問・Listening 20問・総合40問）、パート別演習、弱点分析。
 - [TEAP 4技能対策トップ](https://mylexsophia.com/teap/): 通常版TEAP の Reading（60問）・Listening（50問・録音音声つき模試3セット）・Writing（Task A/B）・Speaking（模擬面接2セット）の無料演習。
-- [英検 準1級・2級 対策トップ](https://mylexsophia.com/eiken/): 英検 準1級・2級の15問レベル診断、録音音声＆和訳スクリプトつきリスニング演習（各10問）、2024年度新形式ライティング（英文要約・意見論述）演習。
+- [英検 準1級・2級 対策トップ](https://mylexsophia.com/eiken/): 英検 準1級・2級のReading全60問（各級2セット）・Listening全40問（各級2セット・音声＆和訳つき）・2024年度新形式ライティング全8課題（要約＆意見論述）・二次試験（面接）模擬シミュレーター（全4セット）。
 - [4試験スコア換算・比較シミュレーター](https://mylexsophia.com/toeic-eiken-ielts/): TOEIC L&R・TEAP・英検・IELTS・CEFR の目安対照と使い分けガイド。
 - [TOEICとTEAPの違い・使い分けガイド](https://mylexsophia.com/toeic-vs-teap/): ビジネス2技能と大学アカデミック4技能の違い・移行ポイント。
 - [IELTS Academic 試験形式・対策ガイド](https://mylexsophia.com/ielts/): IELTS Academic の4技能構成・バンドスコア目安・対策ガイド。
@@ -28,9 +28,10 @@
 - [TEAP 公式見本問題・過去問の案内](https://mylexsophia.com/teap/past-papers/)
 
 ## 英検（準1級・2級）演習・対策ガイド
-- [英検 準1級・2級 Reading 15問診断＆演習](https://mylexsophia.com/eiken/practice/)
-- [英検 準1級・2級 Listening 演習（各10問・録音音声＆和訳つき）](https://mylexsophia.com/eiken/listening/)
-- [英検 準1級・2級 新形式ライティング演習（要約＆意見論述）](https://mylexsophia.com/eiken/writing/)
+- [英検 準1級・2級 Reading 診断＆演習（全60問・各級2セット）](https://mylexsophia.com/eiken/practice/)
+- [英検 準1級・2級 Listening 演習（全40問・各級2セット・音声＆和訳つき）](https://mylexsophia.com/eiken/listening/)
+- [英検 準1級・2級 新形式ライティング演習（全8課題・要約＆意見論述）](https://mylexsophia.com/eiken/writing/)
+- [英検 準1級・2級 二次試験（面接）模擬シミュレーター（全4セット）](https://mylexsophia.com/eiken/speaking/)
 - [英検準1級リーディング 形式解説・対策ガイド](https://mylexsophia.com/eiken/reading/pre1/)
 - [英検2級リーディング 形式解説・対策ガイド](https://mylexsophia.com/eiken/reading/grade2/)
 - [英検準1級リスニング 形式解説・対策ガイド](https://mylexsophia.com/eiken/listening/pre1/)

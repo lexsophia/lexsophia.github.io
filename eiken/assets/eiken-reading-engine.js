@@ -52,7 +52,7 @@
       if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
     }
 
-    function startSession(gradeId, mode, partFilter, customQs) {
+    function startSession(gradeId, mode, partFilter, customQs, setFilter) {
       const g = bank[gradeId] || bank.pre1;
       stopTimer();
       state.grade = g.gradeId;
@@ -66,13 +66,17 @@
 
       if (!customQs && partFilter) {
         qs = qs.filter(function (q) { return q.part === partFilter; });
+      } else if (!customQs && setFilter && setFilter !== 'all') {
+        const targetSet = Number(setFilter);
+        qs = qs.filter(function (q) { return (q.set || 1) === targetSet; });
       }
       state.questions = qs;
       state.idx = 0;
       state.answers = {};
       state.flags = {};
       state.elapsedSec = 0;
-      state.remainSec = (mode === 'quick' ? g.minutes : 0) * 60;
+      const mins = qs.length > 20 ? g.minutes * 2 : g.minutes;
+      state.remainSec = (mode === 'quick' ? mins : 0) * 60;
       state.view = 'running';
 
       state.timerId = setInterval(function () {
@@ -96,21 +100,22 @@
       root.innerHTML = [
         '<div class="teap-launcher">',
         '  <div>',
-        '    <h2 style="margin:0 0 6px;font-size:20px">級と演習モードを選択</h2>',
-        '    <p style="margin:0;font-size:13.5px;color:#475569">英検 準1級・2級の完全オリジナル問題（大問1 語彙・大問2 長文空所・大問3 内容一致）を無料で演習できます。</p>',
+        '    <h2 style="margin:0 0 6px;font-size:20px">級と演習セットを選択（全60問収録）</h2>',
+        '    <p style="margin:0;font-size:13.5px;color:#475569">英検 準1級・2級のオリジナル問題（各級 Set 1・Set 2 計30問ずつ：大問1 語彙・大問2 長文空所・大問3 内容一致）を無料で演習できます。</p>',
         '  </div>',
         '  <div class="teap-skill-grid" style="margin:0">',
         ['pre1', '2'].map(function (gid) {
           const g = bank[gid];
           return '<article class="teap-skill-card" style="padding:22px">' +
             '<div>' +
-              '<div class="teap-skill-card__head"><span class="teap-pill is-amber">' + esc(g.gradeName) + '</span><span class="teap-part-meta">15問 · ' + g.minutes + '分目安</span></div>' +
+              '<div class="teap-skill-card__head"><span class="teap-pill ' + (gid === 'pre1' ? 'is-amber' : 'is-mint') + '">' + esc(g.gradeName) + '</span><span class="teap-part-meta">計30問（2セット）</span></div>' +
               '<h3 style="margin-top:8px;font-size:18px">' + esc(g.gradeName) + ' レベル診断＆演習</h3>' +
-              '<p style="margin-top:6px">' + esc(g.passHint) + '。大問1〜3をまとめて診断、または1問ずつ即時解説で練習。</p>' +
+              '<p style="margin-top:6px">' + esc(g.passHint) + '。Set 1 / Set 2 の15問診断、または全30問の即時解説モードで演習できます。</p>' +
             '</div>' +
             '<div class="teap-card-actions">' +
-              '<button type="button" class="btn" data-ek-go="' + gid + ':quick">15問診断 →</button>' +
-              '<button type="button" class="btn alt" data-ek-go="' + gid + ':study">即時解説学習</button>' +
+              '<button type="button" class="btn" data-ek-go="' + gid + ':quick:1">Set 1（15問診断）→</button>' +
+              '<button type="button" class="btn alt" data-ek-go="' + gid + ':quick:2">Set 2（15問診断）</button>' +
+              '<button type="button" class="btn alt" data-ek-go="' + gid + ':study:all">全30問 即時解説</button>' +
             '</div>' +
           '</article>';
         }).join(''),
@@ -121,7 +126,7 @@
       root.querySelectorAll('[data-ek-go]').forEach(function (b) {
         b.addEventListener('click', function () {
           const parts = b.getAttribute('data-ek-go').split(':');
-          startSession(parts[0], parts[1]);
+          startSession(parts[0], parts[1], null, null, parts[2] || '1');
         });
       });
     }
@@ -373,14 +378,15 @@
     const qGrade = params.get('grade');
     const qMode = params.get('mode');
     const qPart = params.get('part');
+    const qSet = params.get('set');
     if (qMode === 'weak' && window.LexSophiaProgress) {
       const weakIds = new Set(window.LexSophiaProgress.getWeakIds('eiken', 'reading'));
       const all = bank.pre1.questions.map(prepareQuestion).concat(bank['2'].questions.map(prepareQuestion));
       const weakQs = all.filter(function (q) { return weakIds.has(q.id); });
       if (weakQs.length) startSession(weakQs[0].id.indexOf('P1') !== -1 ? 'pre1' : '2', 'weak', null, weakQs);
       else render();
-    } else if (qGrade && (qMode || qPart)) {
-      startSession(qGrade, qMode || 'study', qPart);
+    } else if (qGrade && (qMode || qPart || qSet)) {
+      startSession(qGrade, qMode || 'study', qPart, null, qPart ? 'all' : (qSet || (qMode === 'quick' ? '1' : 'all')));
     } else {
       render();
     }
