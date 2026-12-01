@@ -446,6 +446,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mylexsophia.com/teap/writing-guide/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mylexsophia.com/eiken/listening/pre1/</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
@@ -453,6 +458,26 @@
   <url>
     <loc>https://mylexsophia.com/eiken/listening/grade2/</loc>
     <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/eiken/writing/pre1/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/eiken/writing/grade2/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/eiken/reading/pre1/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/eiken/reading/grade2/</loc>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

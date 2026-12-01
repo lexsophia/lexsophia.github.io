@@ -2537,19 +2537,46 @@ body[data-exam="eiken"] .lx-choice.is-selected {
 .lx-dash-badge.b-eiken { background: var(--lx-amber-tint); color: var(--lx-amber-ink); }
 .lx-dash-badge.b-ielts { background: var(--lx-violet-tint); color: var(--lx-violet-ink); }
 
-/* Mobile single-row polish for legacy SEO article headers (65+ pages) */
+/* Mobile single-row polish for subpage & legacy SEO article headers */
 @media (max-width: 680px) {
   body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) {
     padding: 10px 14px;
     gap: 10px;
     flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  body:not(.lx-hub-body) .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+  body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) .brand {
+    flex-shrink: 0;
   }
   body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     gap: 4px;
+  }
+  body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav:not(:has(.cta)) {
+    justify-content: flex-start;
+    padding-right: 16px;
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent);
+    mask-image: linear-gradient(to right, #000 86%, transparent);
+  }
+  body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav:has(.cta) a:not(.cta) {
+    display: none;
   }
   body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav::-webkit-scrollbar {
     display: none;
@@ -2559,6 +2586,23 @@ body[data-exam="eiken"] .lx-choice.is-selected {
     flex-shrink: 0;
     padding: 6px 10px;
     font-size: 12px;
+  }
+  .lx-conv-tile .v,
+  .lx-conv-slider-val {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .lx-conv-tile .v {
+    font-size: clamp(17px, 4.8vw, 22px);
+  }
+  .lx-conv-slider-top {
+    gap: 10px;
+  }
+  .lx-fb-fab {
+    right: 12px;
+    bottom: 12px;
+    padding: 7px 12px;
+    font-size: 11.5px;
   }
 }
 
