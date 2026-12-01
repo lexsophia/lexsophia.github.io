@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/seo-assets/style.css">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=20">
-<link rel="stylesheet" href="/teap/assets/teap.css">
+<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=21">
+<link rel="stylesheet" href="/teap/assets/teap.css?v=5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LexSophia">
 <meta property="og:title" content="マイ学習ダッシュボード（4試験横断） | LexSophia">
@@ -53,7 +53,7 @@
 
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
-  <p class="lx-hub-footer__note">学習記録はお使いのブラウザ（localStorage）に自動保存されます。将来のアカウント同期にも対応できる共通フォーマットで管理しています。</p>
+  <p class="lx-hub-footer__note">学習記録はこのブラウザ（localStorage）に自動保存されます。下の「JSONを書き出す」ボタンでバックアップでき、TOEIC本番診断はアカウントログインによるクラウド同期にも対応しています。</p>
   <div class="lx-hub-footer__nav">
     <a href="/">TOEICトップ</a>
     <a href="/teap/">TEAPトップ</a>
@@ -65,7 +65,7 @@
 </footer>
 
 <script src="/assets/lexsophia-progress.js"></script>
-<script src="/assets/lexsophia-shell.js?v=6" defer></script>
+<script src="/assets/lexsophia-shell.js?v=7" defer></script>
 <script>
 (function () {
   function esc(s) {
@@ -97,6 +97,7 @@
     const prog = window.LexSophiaProgress ? window.LexSophiaProgress.exportPayload() : { streak: { count: 0 }, sessions: [], drafts: {}, weakItems: {} };
     const teapSum = window.LexSophiaProgress ? window.LexSophiaProgress.getExamSummary('teap') : { streak: 0, totalSessions: 0, latest: null, weakCount: 0, draftCount: 0 };
     const eikenSum = window.LexSophiaProgress ? window.LexSophiaProgress.getExamSummary('eiken') : { streak: 0, totalSessions: 0, latest: null, weakCount: 0, draftCount: 0 };
+    const ieltsSum = window.LexSophiaProgress ? window.LexSophiaProgress.getExamSummary('ielts') : { streak: 0, totalSessions: 0, latest: null, weakCount: 0, draftCount: 0 };
 
     const totalStreak = Math.max(toeicStreak.count || 0, teapSum.streak || 0, eikenSum.streak || 0);
     const totalSessions = (Array.isArray(toeicHist) ? toeicHist.length : 0) + (prog.sessions ? prog.sessions.length : 0);
@@ -173,13 +174,13 @@
              (eikenWeakR > 0 ? '<a class="btn" href="/eiken/practice/?mode=weak">苦手 ' + eikenWeakR + '問を復習 →</a>' : '<a class="btn" href="/eiken/practice/?grade=pre1&amp;mode=quick">英検診断 →</a>') +
              '<a class="btn alt" href="/eiken/">英検トップ</a></div>',
       '    </article>',
-      '    <article class="teap-skill-card is-soon">',
+      '    <article class="teap-skill-card">',
       '      <div>',
-      '        <div class="teap-skill-card__head"><span class="lx-dash-badge b-ielts">IELTS</span><span class="teap-part-meta" style="color:#8c959f">Coming Soon</span></div>',
-      '        <h3 style="margin-top:10px">Academic 診断・演習を準備中</h3>',
-      '        <p style="margin-top:6px">まずは4試験スコア換算で目標Bandの目安を確認できます。</p>',
+      '        <div class="teap-skill-card__head"><span class="lx-dash-badge b-ielts">IELTS</span><span class="teap-part-meta" style="color:#007a5a">' + (ieltsSum.totalSessions > 0 ? ('履歴 ' + ieltsSum.totalSessions + '回') : 'ガイド公開中') + '</span></div>',
+      '        <h3 style="margin-top:10px">' + (ieltsSum.latest ? (fmtSkill(ieltsSum.latest.skill) + ' ' + ieltsSum.latest.acc + '%') : 'Academic対策ガイド公開中') + '</h3>',
+      '        <p style="margin-top:6px">Band 5.0〜7.5対策・4技能攻略ポイントと4試験スコア換算表を確認できます（4技能演習は順次追加）。</p>',
       '      </div>',
-      '      <div class="teap-card-actions"><a class="btn alt" href="/toeic-eiken-ielts/">スコア換算を見る →</a></div>',
+      '      <div class="teap-card-actions"><a class="btn" href="/ielts/">IELTS ガイドを見る →</a><a class="btn alt" href="/toeic-eiken-ielts/">スコア換算</a></div>',
       '    </article>',
       '  </div>',
       '</section>',
@@ -191,7 +192,7 @@
         ? '<div class="lx-dash-timeline">' + timeline.slice(0, 12).map(function (it) {
             return '<div class="lx-dash-row">' +
               '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="lx-dash-badge b-' + esc(it.exam) + '">' + esc(it.label) + '</span><strong>' + esc(it.detail) + '</strong></div>' +
-              '<span style="font-size:12px;color:#8c959f">' + esc(fmtDate(it.date)) + '</span>' +
+              '<span style="font-size:12px;color:#636c76">' + esc(fmtDate(it.date)) + '</span>' +
             '</div>';
           }).join('') + '</div>'
         : '<div class="teap-notice-box">まだ演習記録がありません。まずは TOEIC・TEAP・英検のいずれかの無料診断を解いてみましょう！</div>',

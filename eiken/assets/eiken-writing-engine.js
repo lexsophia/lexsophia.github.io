@@ -42,7 +42,7 @@
     const bank = window.EIKEN_WRITING_BANK || [];
     if (!root || !bank.length) return;
 
-    const state = { view: 'launcher', gradeFilter: 'all', task: null, draft: '', remainSec: 0, timerId: null, checks: {}, copied: false };
+    const state = { view: 'launcher', gradeFilter: 'all', mobileView: 'passage', task: null, draft: '', remainSec: 0, timerId: null, checks: {}, copied: false };
 
     function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
 
@@ -50,6 +50,7 @@
       const t = bank.find(function (x) { return x.id === taskId; }) || bank[0];
       stopTimer();
       state.task = t;
+      state.mobileView = 'passage';
       state.draft = window.LexSophiaProgress ? window.LexSophiaProgress.loadDraft('eiken:writing:' + t.id) : '';
       state.remainSec = t.minutes * 60;
       state.checks = {};
@@ -148,8 +149,12 @@
         '  <span class="lx-part-tag">' + esc(t.title) + '</span>',
         '  <span class="lx-flag-btn" style="cursor:default">目安：' + esc(t.targetLabel) + '</span>',
         '</div>',
-        '<div class="teap-workspace has-stim" style="margin-top:14px">',
-        '  <div>',
+        '<div class="teap-mobile-tabs" role="tablist" aria-label="課題と答案入力の切替">',
+        '  <button type="button" class="teap-mobile-tab' + (state.mobileView === 'passage' ? ' is-active' : '') + '" data-w-tab="passage" role="tab" aria-selected="' + (state.mobileView === 'passage') + '">課題・資料を見る</button>',
+        '  <button type="button" class="teap-mobile-tab' + (state.mobileView === 'question' ? ' is-active' : '') + '" data-w-tab="question" role="tab" aria-selected="' + (state.mobileView === 'question') + '">答案を書く</button>',
+        '</div>',
+        '<div class="teap-workspace has-stim" style="margin-top:14px" data-mobile-view="' + esc(state.mobileView) + '">',
+        '  <div class="lx-sources-pane">',
         '    <div class="lx-situation-note" style="margin-top:0"><strong>Directions:</strong> ' + esc(t.instruction) + '</div>',
         t.sources.map(function (s) {
           return '<div class="lx-passage-card" style="margin-top:12px"><h3 class="teap-stim-title">' + esc(s.heading) + '</h3><p class="teap-stim-body">' + esc(s.body) + '</p></div>';
@@ -163,7 +168,7 @@
         '      <span class="lx-metric-pill" id="ew-m-copy">丸写し率 0%</span>',
         '    </div>',
         '    <textarea id="ew-textarea" class="lx-textarea" placeholder="ここに英語で答案を入力してください...">' + esc(state.draft) + '</textarea>',
-        '    <p style="margin:8px 0 0;font-size:12px;color:#8c959f">※ 下書きはブラウザ内に自動保存されます。</p>',
+        '    <p style="margin:8px 0 0;font-size:12px;color:#636c76">※ 下書きはブラウザ内に自動保存されます。</p>',
         '  </div>',
         '</div>',
         '<div class="lx-test-foot">',
@@ -172,6 +177,19 @@
         '  </div></div>',
         '</div>'
       ].join('\n');
+
+      root.querySelectorAll('[data-w-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.mobileView = tab.getAttribute('data-w-tab');
+          const ws = root.querySelector('.teap-workspace');
+          if (ws) ws.setAttribute('data-mobile-view', state.mobileView);
+          root.querySelectorAll('[data-w-tab]').forEach(function (b) {
+            const act = b.getAttribute('data-w-tab') === state.mobileView;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-selected', String(act));
+          });
+        });
+      });
 
       const ta = root.querySelector('#ew-textarea');
       ta.addEventListener('input', function () {
@@ -191,7 +209,9 @@
         stopTimer();
         if (window.LexSophiaProgress) {
           window.LexSophiaProgress.saveDraft('eiken:writing:' + t.id, state.draft);
-          window.LexSophiaProgress.recordSession({ exam: 'eiken', skill: 'writing', mode: t.grade, title: t.title, correct: 1, total: 1, acc: 100 });
+          if (countWords(state.draft) > 0) {
+            window.LexSophiaProgress.recordSession({ exam: 'eiken', skill: 'writing', mode: t.grade, title: t.title, correct: 1, total: 1, acc: 100 });
+          }
         }
         state.view = 'review'; window.scrollTo(0, 0); render();
       });
@@ -216,13 +236,35 @@
         '<div class="lx-res-actions is-two"><button type="button" class="lx-foot-next" id="btn-ew-copy">' + (state.copied ? '✓ AI添削プロンプトをコピーしました！' : 'AI添削用プロンプトをコピー') + '</button><button type="button" class="lx-foot-prev" id="btn-ew-edit">書き直す</button></div>'
       ].join('\n');
 
+      function syncGauge() {
+        const cnt = t.rubric.filter(function (_, i) { return !!state.checks[i]; }).length;
+        const nextPct = Math.round((cnt / t.rubric.length) * 100);
+        const nextOffset = (circum * (1 - nextPct / 100)).toFixed(1);
+        const gauge = root.querySelector('.lx-gauge');
+        const fill = root.querySelector('.lx-gauge__fill');
+        const valEl = root.querySelector('.lx-gauge__val');
+        const subEl = root.querySelector('.lx-gauge__sub');
+        if (gauge) gauge.setAttribute('aria-label', '達成度 ' + nextPct + '%');
+        if (fill) fill.setAttribute('stroke-dashoffset', nextOffset);
+        if (valEl) valEl.innerHTML = nextPct + '<small>%</small>';
+        if (subEl) subEl.textContent = cnt + ' / ' + t.rubric.length + ' 項目';
+      }
+
       root.querySelectorAll('[data-ew-chk]').forEach(function (cb) {
-        cb.addEventListener('change', function () { state.checks[cb.getAttribute('data-ew-chk')] = cb.checked; render(); });
+        cb.addEventListener('change', function () {
+          state.checks[cb.getAttribute('data-ew-chk')] = cb.checked;
+          syncGauge();
+        });
       });
-      root.querySelector('#btn-ew-copy').addEventListener('click', function () {
+      const copyBtn = root.querySelector('#btn-ew-copy');
+      copyBtn.addEventListener('click', function () {
         const prompt = '英検' + t.gradeName + 'の' + t.task + '（目安:' + t.targetLabel + '）を内容・構成・語彙・文法の4観点で厳密に日本語添削し、高得点リライト版も示してください。\n\n【課題】\n' + t.instruction + '\n' + t.sources.map(function (s) { return s.body; }).join('\n') + '\n\n【受験者の答案（' + wc + '語）】\n' + (state.draft || '（未入力）');
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prompt).then(function () { state.copied = true; render(); });
-        else { state.copied = true; render(); }
+        const markCopied = function () {
+          state.copied = true;
+          copyBtn.textContent = '✓ AI添削プロンプトをコピーしました！';
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prompt).then(markCopied);
+        else markCopied();
       });
       root.querySelector('#btn-ew-edit').addEventListener('click', function () { state.view = 'editor'; window.scrollTo(0, 0); render(); });
       root.querySelector('#btn-ew-home').addEventListener('click', function () { window.location.href = '/eiken/'; });

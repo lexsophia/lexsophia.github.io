@@ -7,9 +7,10 @@
   padding: 5px 12px; border-radius: 999px;
   background: #f1f5f9; color: #334155; font-size: 12.5px; font-weight: 700;
 }
-.teap-pill.is-blue { background: #e0edff; color: #0176f0; }
+.teap-pill.is-blue { background: #e0edff; color: #0058b8; }
 .teap-pill.is-mint { background: #dcfce7; color: #047857; }
 .teap-pill.is-amber { background: #fef3c7; color: #b45309; }
+.teap-pill.is-violet { background: #f1eaff; color: #5f22d9; }
 
 .teap-notice-box {
   margin: 16px 0; padding: 14px 18px; border-radius: 16px;
@@ -118,7 +119,10 @@
 /* Mobile Split Tabs */
 .teap-mobile-tabs {
   display: flex; gap: 8px; margin-bottom: 14px;
-  position: sticky; top: 64px; z-index: 10; background: #fff; padding: 6px 0;
+  position: sticky; top: 86px; z-index: 25;
+  background: rgba(246, 248, 250, 0.94);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  padding: 8px 0;
 }
 .teap-mobile-tab {
   flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1;

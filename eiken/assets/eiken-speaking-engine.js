@@ -375,10 +375,32 @@
       if (nextBtn) nextBtn.addEventListener('click', function () {
         stopTimer(); stopSpeech(); stopRecording(); state.partIdx++; window.scrollTo(0, 0); render();
       });
+      function finishSet() {
+        stopTimer(); stopSpeech(); stopRecording();
+        var total = 0;
+        var done = 0;
+        state.set.parts.forEach(function (p, pi) {
+          p.checklist.forEach(function (_, ci) {
+            total++;
+            if (state.checks[pi + '-' + ci]) done++;
+          });
+        });
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (window.LexSophiaProgress) {
+          window.LexSophiaProgress.recordSession({
+            exam: 'eiken',
+            skill: 'speaking',
+            mode: state.set.setId,
+            title: state.set.title,
+            correct: done,
+            total: total,
+            acc: pct
+          });
+        }
+        state.view = 'result'; window.scrollTo(0, 0); render();
+      }
       var finBtn = root.querySelector('#btn-es-finish');
-      if (finBtn) finBtn.addEventListener('click', function () {
-        stopTimer(); stopSpeech(); stopRecording(); state.view = 'result'; window.scrollTo(0, 0); render();
-      });
+      if (finBtn) finBtn.addEventListener('click', finishSet);
     }
 
     function renderResult() {
@@ -392,17 +414,6 @@
         });
       });
       var pct = total ? Math.round((done / total) * 100) : 0;
-      if (window.LexSophiaProgress) {
-        window.LexSophiaProgress.recordSession({
-          exam: 'eiken',
-          skill: 'speaking',
-          mode: state.set.setId,
-          title: state.set.title,
-          correct: done,
-          total: total,
-          acc: pct
-        });
-      }
       var circum = 603.2;
       var offset = (circum * (1 - pct / 100)).toFixed(1);
       var zone = pct >= 80 ? '二次合格圏（A目安）' : (pct >= 55 ? 'あと一歩（B目安）' : '基礎固め（C目安）');

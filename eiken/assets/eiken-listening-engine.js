@@ -73,7 +73,8 @@
       idx: 0,
       answers: {},
       rate: 1.0,
-      showScript: {}
+      showScript: {},
+      playedMap: {}
     };
 
     function startSession(gradeId, mode, customQs, setFilter) {
@@ -90,6 +91,7 @@
       state.idx = 0;
       state.answers = {};
       state.showScript = {};
+      state.playedMap = {};
       state.view = 'running';
       window.scrollTo(0, 0);
       render();
@@ -131,19 +133,59 @@
       });
     }
 
+    function finishSession() {
+      Player.stop();
+      const g = bank[state.grade];
+      let correct = 0;
+      const wrongIds = [];
+      const correctIds = [];
+      state.questions.forEach(function (q) {
+        if (state.answers[q.id] === q.answer) { correct++; correctIds.push(q.id); }
+        else wrongIds.push(q.id);
+      });
+      const total = state.questions.length;
+      const acc = total ? Math.round((correct / total) * 100) : 0;
+
+      if (window.LexSophiaProgress) {
+        window.LexSophiaProgress.recordSession({
+          exam: 'eiken',
+          skill: 'listening',
+          mode: state.grade + '-' + state.mode,
+          title: g.gradeName + ' Listening',
+          correct: correct,
+          total: total,
+          acc: acc,
+          wrongIds: wrongIds,
+          correctIds: correctIds
+        });
+      }
+
+      state.view = 'results';
+      window.scrollTo(0, 0);
+      render();
+    }
+
     function renderRunning() {
       document.body.classList.add('lx-focus-mode');
       const g = bank[state.grade];
       const q = state.questions[state.idx];
       const chosen = state.answers[q.id];
-      const showFb = state.mode === 'study' && chosen !== undefined;
+      const showFb = (state.mode === 'study' || state.mode === 'weak') && chosen !== undefined;
       const pct = Math.round(((state.idx + 1) / state.questions.length) * 100);
       const isLast = state.idx === state.questions.length - 1;
       const scriptOn = !!state.showScript[q.id];
+      const examLocked = state.mode === 'exam' && !!state.playedMap[q.id] && !Player.playing;
 
       const playIcon = Player.playing
         ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
         : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+      const playTitle = Player.playing
+        ? '音声を再生中...'
+        : (examLocked ? '本番モード：再生済み（1回のみ）' : '音声を再生');
+      const playSub = examLocked
+        ? '本番同様に音声は各問1回のみ再生できます'
+        : (state.mode === 'exam' ? '本番モードは各問1回のみ再生できます' : '会話・パッセージと質問が続けて読み上げられます');
 
       root.innerHTML = [
         '<div class="lx-test-head">',
@@ -156,10 +198,10 @@
         '</div>',
         '<div class="lx-audio-card">',
         '  <div class="lx-audio-row">',
-        '    <button type="button" class="lx-audio-play' + (Player.playing ? ' is-playing' : '') + '" id="btn-el-play" aria-label="音声を再生">' + playIcon + '</button>',
+        '    <button type="button" class="lx-audio-play' + (Player.playing ? ' is-playing' : '') + '" id="btn-el-play" aria-label="' + esc(playTitle) + '"' + (examLocked ? ' disabled' : '') + '>' + playIcon + '</button>',
         '    <div class="lx-audio-copy">',
-        '      <p class="k">' + (Player.playing ? '音声を再生中...' : '音声を再生') + '</p>',
-        '      <p class="d">会話・パッセージと質問が続けて読み上げられます</p>',
+        '      <p class="k">' + esc(playTitle) + '</p>',
+        '      <p class="d">' + esc(playSub) + '</p>',
         '    </div>',
         '  </div>',
         state.mode === 'study' ? [
@@ -188,7 +230,7 @@
           } else if (chosen === i) {
             cls += ' is-selected';
           }
-          return '<button type="button" class="' + cls + '" data-el-opt="' + i + '">' +
+          return '<button type="button" class="' + cls + '" data-el-opt="' + i + '"' + (showFb ? ' disabled' : '') + '>' +
             '<span class="lx-key">' + (i + 1) + '</span><span>' + esc(opt) + '</span></button>';
         }).join(''),
         '</div>',
@@ -211,10 +253,17 @@
       ].join('\n');
 
       root.querySelector('#btn-el-play').addEventListener('click', function () {
-        if (Player.playing) { Player.stop(); render(); }
-        else {
+        if (Player.playing) {
+          Player.stop();
+          if (state.mode === 'exam') state.playedMap[q.id] = true;
+          render();
+        } else {
+          if (state.mode === 'exam' && state.playedMap[q.id]) return;
           Player.rate = state.rate;
-          Player.play(q.turns, q.question, function () { render(); }, q.questionAudio);
+          Player.play(q.turns, q.question, function () {
+            if (state.mode === 'exam') state.playedMap[q.id] = true;
+            render();
+          }, q.questionAudio);
           render();
         }
       });
@@ -229,9 +278,8 @@
       const prevBtn = root.querySelector('#btn-el-prev');
       if (prevBtn) prevBtn.addEventListener('click', function () { Player.stop(); state.idx--; window.scrollTo(0, 0); render(); });
       root.querySelector('#btn-el-next').addEventListener('click', function () {
-        Player.stop();
-        if (!isLast) { state.idx++; window.scrollTo(0, 0); render(); }
-        else { state.view = 'results'; window.scrollTo(0, 0); render(); }
+        if (!isLast) { Player.stop(); state.idx++; window.scrollTo(0, 0); render(); }
+        else finishSession();
       });
       root.querySelector('#btn-el-home').addEventListener('click', function () {
         const goHome = function () { Player.stop(); window.location.href = '/eiken/'; };
@@ -248,27 +296,12 @@
       const g = bank[state.grade];
       let correct = 0;
       const wrongQs = [];
-      const correctIds = [];
       state.questions.forEach(function (q) {
-        if (state.answers[q.id] === q.answer) { correct++; correctIds.push(q.id); }
+        if (state.answers[q.id] === q.answer) correct++;
         else wrongQs.push(q);
       });
       const total = state.questions.length;
       const acc = total ? Math.round((correct / total) * 100) : 0;
-
-      if (window.LexSophiaProgress) {
-        window.LexSophiaProgress.recordSession({
-          exam: 'eiken',
-          skill: 'listening',
-          mode: state.grade + '-' + state.mode,
-          title: g.gradeName + ' Listening',
-          correct: correct,
-          total: total,
-          acc: acc,
-          wrongIds: wrongQs.map(function (q) { return q.id; }),
-          correctIds: correctIds
-        });
-      }
 
       const circum = 603.2;
       const offset = (circum * (1 - acc / 100)).toFixed(1);
@@ -333,6 +366,22 @@
       else if (state.view === 'running') renderRunning();
       else renderResults();
     }
+
+    document.addEventListener('keydown', function (e) {
+      if (state.view !== 'running') return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (/^[1-4]$/.test(e.key)) {
+        const b = root.querySelector('[data-el-opt="' + (Number(e.key) - 1) + '"]');
+        if (b && !b.disabled) { e.preventDefault(); b.click(); }
+      } else if (e.key === 'Enter') {
+        const nb = root.querySelector('#btn-el-next');
+        if (nb) { e.preventDefault(); nb.click(); }
+      } else if (e.key === 'r' || e.key === 'R') {
+        const pb = root.querySelector('#btn-el-play');
+        if (pb && !pb.disabled) { e.preventDefault(); pb.click(); }
+      }
+    });
 
     const params = new URLSearchParams(window.location.search);
     const qGrade = params.get('grade');

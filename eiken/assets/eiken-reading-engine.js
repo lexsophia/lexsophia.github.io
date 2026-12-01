@@ -41,6 +41,9 @@
       questions: [],
       stimuli: {},
       idx: 0,
+      showPalette: false,
+      mobileView: 'passage',
+      lastStimId: null,
       answers: {},
       flags: {},
       remainSec: 0,
@@ -58,7 +61,9 @@
       state.grade = g.gradeId;
       state.mode = mode || 'quick';
       state.partFilter = partFilter || null;
-      state.stimuli = g.stimuli || {};
+      state.stimuli = state.mode === 'weak'
+        ? Object.assign({}, (bank['2'] && bank['2'].stimuli) || {}, (bank.pre1 && bank.pre1.stimuli) || {})
+        : (g.stimuli || {});
 
       let qs = Array.isArray(customQs) && customQs.length
         ? customQs.slice()
@@ -72,6 +77,9 @@
       }
       state.questions = qs;
       state.idx = 0;
+      state.showPalette = false;
+      state.mobileView = 'passage';
+      state.lastStimId = null;
       state.answers = {};
       state.flags = {};
       state.elapsedSec = 0;
@@ -131,12 +139,78 @@
       });
     }
 
+    function finishSession() {
+      stopTimer();
+      const g = bank[state.grade];
+      let correct = 0;
+      const wrongIds = [];
+      const correctIds = [];
+      const partStats = {};
+
+      state.questions.forEach(function (q) {
+        if (!partStats[q.part]) partStats[q.part] = { label: q.partLabel, correct: 0, total: 0 };
+        partStats[q.part].total++;
+        if (state.answers[q.id] === q.answer) {
+          correct++;
+          partStats[q.part].correct++;
+          correctIds.push(q.id);
+        } else {
+          wrongIds.push(q.id);
+        }
+      });
+
+      const total = state.questions.length;
+      const acc = total ? Math.round((correct / total) * 100) : 0;
+      let weakestPart = null;
+      let weakestPct = 101;
+      Object.keys(partStats).forEach(function (p) {
+        const pct = Math.round((partStats[p].correct / partStats[p].total) * 100);
+        if (pct < weakestPct) { weakestPct = pct; weakestPart = p; }
+      });
+
+      if (window.LexSophiaProgress) {
+        window.LexSophiaProgress.recordSession({
+          exam: 'eiken',
+          skill: 'reading',
+          mode: state.grade + '-' + state.mode,
+          title: g.gradeName,
+          correct: correct,
+          total: total,
+          acc: acc,
+          weakestPart: weakestPart,
+          wrongIds: wrongIds,
+          correctIds: correctIds
+        });
+      }
+
+      state.view = 'results';
+      window.scrollTo(0, 0);
+      render();
+    }
+
+    function openSubmitConfirm() {
+      const answered = Object.keys(state.answers).length;
+      const unanswered = state.questions.length - answered;
+      const flagged = Object.values(state.flags).filter(Boolean).length;
+      const modal = root.querySelector('#ek-confirm-modal');
+      const msg = root.querySelector('#ek-modal-msg');
+      if (!modal || !msg) { finishSession(); return; }
+      msg.textContent = '回答済み：' + answered + ' / ' + state.questions.length + '問' +
+        (unanswered > 0 ? '（未回答 ' + unanswered + '問あり）' : '（全問回答済み）') +
+        (flagged > 0 ? ' · フラグ付き ' + flagged + '問' : '') + '。このまま採点しますか？';
+      modal.hidden = false;
+    }
+
     function renderRunning() {
       document.body.classList.add('lx-focus-mode');
       const g = bank[state.grade];
       const q = state.questions[state.idx];
       const stim = q.stimulusId ? state.stimuli[q.stimulusId] : null;
       const hasStim = !!stim;
+      const curStimId = stim ? q.stimulusId : null;
+      const prevPane = root.querySelector('.teap-stim-pane');
+      const savedScroll = (prevPane && curStimId && state.lastStimId === curStimId) ? prevPane.scrollTop : 0;
+      state.lastStimId = curStimId;
       const chosen = state.answers[q.id];
       const isStudyRevealed = (state.mode === 'study' || state.mode === 'weak') && chosen !== undefined;
       const pct = Math.round(((state.idx + 1) / state.questions.length) * 100);
@@ -170,6 +244,31 @@
         '</div>'
       ].join('\n') : '';
 
+      const paletteHtml = state.showPalette
+        ? '<div class="teap-palette" id="ek-palette" style="background:#fff;border:0;box-shadow:0 8px 20px rgba(24,24,27,0.06),0 0 1px rgba(24,24,27,0.18);border-radius:20px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:#475569;flex-wrap:wrap;gap:8px;">' +
+              '<span>問題一覧（回答済 ' + answeredCount + ' / ' + state.questions.length + ' · 未回答 ' + (state.questions.length - answeredCount) + '）</span>' +
+              '<button type="button" class="lx-tool-pill" id="btn-ek-submit">採点して提出</button>' +
+            '</div>' +
+            '<div class="teap-palette__grid">' +
+              state.questions.map(function (item, i) {
+                let c = 'teap-pal-btn';
+                if (i === state.idx) c += ' is-current';
+                if (state.flags[item.id]) c += ' is-flagged';
+                else if (state.answers[item.id] !== undefined) c += ' is-answered';
+                return '<button type="button" class="' + c + '" data-ek-jump="' + i + '" aria-label="第' + (i + 1) + '問">' + (i + 1) + '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>'
+        : '';
+
+      const mobileTabsHtml = hasStim
+        ? '<div class="teap-mobile-tabs" role="tablist" aria-label="本文と設問の切替">' +
+            '<button type="button" class="teap-mobile-tab' + (state.mobileView === 'passage' ? ' is-active' : '') + '" data-ek-mview="passage" role="tab" aria-selected="' + (state.mobileView === 'passage') + '">本文を読む</button>' +
+            '<button type="button" class="teap-mobile-tab' + (state.mobileView === 'question' ? ' is-active' : '') + '" data-ek-mview="question" role="tab" aria-selected="' + (state.mobileView === 'question') + '">設問を解く</button>' +
+          '</div>'
+        : '';
+
       root.innerHTML = [
         '<div class="lx-test-head">',
         '  <div class="lx-test-meta">',
@@ -181,9 +280,14 @@
         '</div>',
         '<div class="lx-flag-row">',
         '  <span class="lx-part-tag">' + esc(g.gradeName) + ' · ' + esc(q.part) + '（' + esc(q.partLabel) + '）</span>',
-        '  <button type="button" class="lx-flag-btn' + (isFlagged ? ' is-flagged' : '') + '" id="btn-ek-flag">' + (isFlagged ? '保存済み' : '迷った・保存') + '</button>',
+        '  <div class="lx-flag-actions">',
+        '    <button type="button" class="lx-flag-btn" id="btn-ek-palette">一覧 (' + answeredCount + '/' + state.questions.length + ')</button>',
+        '    <button type="button" class="lx-flag-btn' + (isFlagged ? ' is-flagged' : '') + '" id="btn-ek-flag">' + (isFlagged ? '保存済み' : '迷った・保存') + '</button>',
+        '  </div>',
         '</div>',
-        '<div class="teap-workspace' + (hasStim ? ' has-stim' : '') + '" style="margin-top:16px">',
+        paletteHtml,
+        mobileTabsHtml,
+        '<div class="teap-workspace' + (hasStim ? ' has-stim' : '') + '" style="margin-top:16px" data-mobile-view="' + esc(state.mobileView) + '">',
         stimHtml,
         '  <div class="teap-q-pane">',
         '    <p class="lx-q-stem" style="margin-top:0">' + esc(q.question) + '</p>',
@@ -199,8 +303,23 @@
         '    </div>',
         '    <p class="lx-kbd-hint" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> 選択 · <kbd>Enter</kbd> 次へ · <kbd>F</kbd> 保存</p>',
         '  </div>',
+        '</div>',
+        '<div class="teap-modal-backdrop" id="ek-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ek-modal-title">',
+        '  <div class="teap-modal">',
+        '    <h3 id="ek-modal-title">解答を提出して採点しますか？</h3>',
+        '    <p id="ek-modal-msg"></p>',
+        '    <div class="teap-modal__acts">',
+        '      <button type="button" class="teap-ctrl-btn" id="btn-ek-modal-cancel">見直す</button>',
+        '      <button type="button" class="teap-ctrl-btn is-primary" id="btn-ek-modal-ok">提出して採点する</button>',
+        '    </div>',
+        '  </div>',
         '</div>'
       ].join('\n');
+
+      if (savedScroll > 0) {
+        const nextPane = root.querySelector('.teap-stim-pane');
+        if (nextPane) nextPane.scrollTop = savedScroll;
+      }
 
       root.querySelectorAll('[data-ek-opt]').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -208,6 +327,32 @@
           render();
         });
       });
+      root.querySelectorAll('[data-ek-mview]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.mobileView = b.getAttribute('data-ek-mview');
+          const ws = root.querySelector('.teap-workspace');
+          if (ws) ws.setAttribute('data-mobile-view', state.mobileView);
+          root.querySelectorAll('[data-ek-mview]').forEach(function (btn) {
+            const act = btn.getAttribute('data-ek-mview') === state.mobileView;
+            btn.classList.toggle('is-active', act);
+            btn.setAttribute('aria-selected', String(act));
+          });
+        });
+      });
+      root.querySelectorAll('[data-ek-jump]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.idx = parseInt(b.getAttribute('data-ek-jump'), 10);
+          state.showPalette = false;
+          window.scrollTo(0, 0);
+          render();
+        });
+      });
+      root.querySelector('#btn-ek-palette').addEventListener('click', function () {
+        state.showPalette = !state.showPalette;
+        render();
+      });
+      const subBtn = root.querySelector('#btn-ek-submit');
+      if (subBtn) subBtn.addEventListener('click', openSubmitConfirm);
       root.querySelector('#btn-ek-flag').addEventListener('click', function () {
         state.flags[q.id] = !state.flags[q.id];
         render();
@@ -216,7 +361,7 @@
       if (prevBtn) prevBtn.addEventListener('click', function () { state.idx--; window.scrollTo(0, 0); render(); });
       root.querySelector('#btn-ek-next').addEventListener('click', function () {
         if (!isLast) { state.idx++; window.scrollTo(0, 0); render(); }
-        else { stopTimer(); state.view = 'results'; window.scrollTo(0, 0); render(); }
+        else openSubmitConfirm();
       });
       root.querySelector('#btn-ek-home').addEventListener('click', function () {
         const goHome = function () { stopTimer(); window.location.href = '/eiken/'; };
@@ -226,6 +371,16 @@
           goHome();
         }
       });
+      const modalEl = root.querySelector('#ek-confirm-modal');
+      root.querySelector('#btn-ek-modal-cancel').addEventListener('click', function () {
+        if (modalEl) modalEl.hidden = true;
+      });
+      if (modalEl) {
+        modalEl.addEventListener('click', function (e) {
+          if (e.target === modalEl) modalEl.hidden = true;
+        });
+      }
+      root.querySelector('#btn-ek-modal-ok').addEventListener('click', finishSession);
     }
 
     function renderResults() {
@@ -234,7 +389,6 @@
       const g = bank[state.grade];
       let correct = 0;
       const wrongQs = [];
-      const correctIds = [];
       const partStats = {};
 
       state.questions.forEach(function (q) {
@@ -243,7 +397,6 @@
         if (state.answers[q.id] === q.answer) {
           correct++;
           partStats[q.part].correct++;
-          correctIds.push(q.id);
         } else {
           wrongQs.push(q);
         }
@@ -260,21 +413,6 @@
         const pct = Math.round((partStats[p].correct / partStats[p].total) * 100);
         if (pct < weakestPct) { weakestPct = pct; weakestPart = p; }
       });
-
-      if (window.LexSophiaProgress) {
-        window.LexSophiaProgress.recordSession({
-          exam: 'eiken',
-          skill: 'reading',
-          mode: state.grade + '-' + state.mode,
-          title: g.gradeName,
-          correct: correct,
-          total: total,
-          acc: acc,
-          weakestPart: weakestPart,
-          wrongIds: wrongQs.map(function (q) { return q.id; }),
-          correctIds: correctIds
-        });
-      }
 
       const circum = 603.2;
       const offset = (circum * (1 - acc / 100)).toFixed(1);

@@ -68,6 +68,7 @@
 
     const state = {
       view: 'launcher', // launcher | editor | review
+      mobileView: 'passage', // passage | question
       task: null,
       draft: '',
       remainSec: 0,
@@ -84,6 +85,7 @@
       const t = bank.find(function (x) { return x.id === taskId; }) || bank[0];
       stopTimer();
       state.task = t;
+      state.mobileView = 'passage';
       state.draft = window.LexSophiaProgress ? window.LexSophiaProgress.loadDraft('teap:writing:' + t.id) : '';
       state.remainSec = t.minutes * 60;
       state.checks = {};
@@ -189,8 +191,12 @@
         '  <span class="lx-part-tag">' + esc(t.title) + '</span>',
         '  <span class="lx-flag-btn" style="cursor:default">目標：' + esc(t.targetLabel) + '</span>',
         '</div>',
-        '<div class="teap-workspace has-stim" style="margin-top:14px">',
-        '  <div>',
+        '<div class="teap-mobile-tabs" role="tablist" aria-label="課題と答案入力の切替">',
+        '  <button type="button" class="teap-mobile-tab' + (state.mobileView === 'passage' ? ' is-active' : '') + '" data-w-tab="passage" role="tab" aria-selected="' + (state.mobileView === 'passage') + '">課題・資料を見る</button>',
+        '  <button type="button" class="teap-mobile-tab' + (state.mobileView === 'question' ? ' is-active' : '') + '" data-w-tab="question" role="tab" aria-selected="' + (state.mobileView === 'question') + '">答案を書く</button>',
+        '</div>',
+        '<div class="teap-workspace has-stim" style="margin-top:14px" data-mobile-view="' + esc(state.mobileView) + '">',
+        '  <div class="lx-sources-pane">',
         '    <div class="lx-situation-note" style="margin-top:0"><strong>Directions:</strong> ' + esc(t.instruction) + '</div>',
         renderSources(t),
         '  </div>',
@@ -202,7 +208,7 @@
         '      <span class="lx-metric-pill" id="tw-m-copy">丸写し率 0%</span>',
         '    </div>',
         '    <textarea id="tw-textarea" class="lx-textarea" placeholder="ここに英語で答案を入力してください...">' + esc(state.draft) + '</textarea>',
-        '    <p style="margin:8px 0 0;font-size:12px;color:#8c959f">※ 入力内容はブラウザ内のみで処理され、外部には送信されません。</p>',
+        '    <p style="margin:8px 0 0;font-size:12px;color:#636c76">※ 入力内容はブラウザ内のみで処理され、外部には送信されません。</p>',
         '  </div>',
         '</div>',
         '<div class="lx-test-foot">',
@@ -213,6 +219,19 @@
         '  </div>',
         '</div>'
       ].join('\n');
+
+      root.querySelectorAll('[data-w-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.mobileView = tab.getAttribute('data-w-tab');
+          const ws = root.querySelector('.teap-workspace');
+          if (ws) ws.setAttribute('data-mobile-view', state.mobileView);
+          root.querySelectorAll('[data-w-tab]').forEach(function (b) {
+            const act = b.getAttribute('data-w-tab') === state.mobileView;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-selected', String(act));
+          });
+        });
+      });
 
       const ta = root.querySelector('#tw-textarea');
       ta.addEventListener('input', function () {
@@ -236,15 +255,17 @@
         stopTimer();
         if (window.LexSophiaProgress) {
           window.LexSophiaProgress.saveDraft('teap:writing:' + t.id, state.draft);
-          window.LexSophiaProgress.recordSession({
-            exam: 'teap',
-            skill: 'writing',
-            mode: t.task,
-            title: t.title,
-            correct: 1,
-            total: 1,
-            acc: 100
-          });
+          if (countWords(state.draft) > 0) {
+            window.LexSophiaProgress.recordSession({
+              exam: 'teap',
+              skill: 'writing',
+              mode: t.task,
+              title: t.title,
+              correct: 1,
+              total: 1,
+              acc: 100
+            });
+          }
         }
         state.view = 'review';
         window.scrollTo(0, 0);
@@ -352,20 +373,37 @@
         '</div>'
       ].join('\n');
 
+      function syncGauge() {
+        const cnt = t.rubric.filter(function (_, i) { return !!state.checks[i]; }).length;
+        const nextPct = Math.round((cnt / t.rubric.length) * 100);
+        const nextOffset = (circum * (1 - nextPct / 100)).toFixed(1);
+        const gauge = root.querySelector('.lx-gauge');
+        const fill = root.querySelector('.lx-gauge__fill');
+        const valEl = root.querySelector('.lx-gauge__val');
+        const subEl = root.querySelector('.lx-gauge__sub');
+        if (gauge) gauge.setAttribute('aria-label', '達成度 ' + nextPct + '%');
+        if (fill) fill.setAttribute('stroke-dashoffset', nextOffset);
+        if (valEl) valEl.innerHTML = nextPct + '<small>%</small>';
+        if (subEl) subEl.textContent = cnt + ' / ' + t.rubric.length + ' 項目達成';
+      }
+
       root.querySelectorAll('[data-tw-chk]').forEach(function (cb) {
         cb.addEventListener('change', function () {
           state.checks[cb.getAttribute('data-tw-chk')] = cb.checked;
-          render();
+          syncGauge();
         });
       });
-      root.querySelector('#btn-tw-copy-ai').addEventListener('click', function () {
+      const copyBtn = root.querySelector('#btn-tw-copy-ai');
+      copyBtn.addEventListener('click', function () {
         const promptText = buildAiPrompt(t, state.draft);
+        const markCopied = function () {
+          state.copied = true;
+          copyBtn.textContent = '✓ AI添削プロンプトをコピーしました！';
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(promptText).then(function () {
-            state.copied = true; render();
-          });
+          navigator.clipboard.writeText(promptText).then(markCopied);
         } else {
-          state.copied = true; render();
+          markCopied();
         }
       });
       root.querySelector('#btn-tw-back-edit').addEventListener('click', function () {

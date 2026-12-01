@@ -119,6 +119,7 @@
       idx: 0,
       showPalette: false,
       mobileView: 'passage', // passage | question
+      lastStimId: null,
       totalSec: 4200,
       remainSec: 4200,
       elapsedSec: 0,
@@ -167,6 +168,7 @@
       state.idx = 0;
       state.showPalette = false;
       state.mobileView = 'passage';
+      state.lastStimId = null;
       state.totalSec = totalSec;
       state.remainSec = totalSec;
       state.elapsedSec = 0;
@@ -196,6 +198,7 @@
 
       let correct = 0;
       const wrongIds = [];
+      const correctIds = [];
       const partStats = {};
       state.questions.forEach(q => {
         if (!partStats[q.part]) partStats[q.part] = { correct: 0, total: 0 };
@@ -203,11 +206,33 @@
         const chosen = state.answers[q.id];
         if (chosen === q.correctIndex) {
           correct += 1;
+          correctIds.push(q.id);
           partStats[q.part].correct += 1;
         } else {
           wrongIds.push(q.id);
         }
       });
+
+      const acc = Math.round((correct / Math.max(1, state.questions.length)) * 100);
+      const partRows = TEAP_CONFIG.reading.parts
+        .filter(p => partStats[p.id])
+        .map(p => ({ id: p.id, acc: Math.round((partStats[p.id].correct / partStats[p.id].total) * 100) }));
+      const weakest = partRows.length ? [...partRows].sort((a, b) => a.acc - b.acc)[0] : null;
+
+      if (window.LexSophiaProgress) {
+        window.LexSophiaProgress.recordSession({
+          exam: 'teap',
+          skill: 'reading',
+          mode: state.mode,
+          title: state.title,
+          correct: correct,
+          total: state.questions.length,
+          acc: acc,
+          weakestPart: weakest ? weakest.id : null,
+          wrongIds: wrongIds,
+          correctIds: correctIds
+        });
+      }
 
       // Persist TEAP history & weak IDs independently from TOEIC
       const hist = readJson(STORAGE_HISTORY, []);
@@ -216,7 +241,7 @@
         title: state.title,
         correct,
         total: state.questions.length,
-        pct: Math.round((correct / Math.max(1, state.questions.length)) * 100),
+        pct: acc,
         seconds: state.elapsedSec,
         parts: partStats,
         wrongIds,
@@ -289,6 +314,10 @@
       const stim = q.stimulusId ? TEAP_READING_STIMULI[q.stimulusId] : null;
       const chart = q.chartData || (stim && stim.chartData) || null;
       const hasStim = !!(stim || chart);
+      const curStimId = q.stimulusId || (chart ? q.id : null);
+      const prevPane = rootEl.querySelector('.teap-stim-pane');
+      const savedScroll = (prevPane && curStimId && state.lastStimId === curStimId) ? prevPane.scrollTop : 0;
+      state.lastStimId = curStimId;
       const chosen = state.answers[q.id];
       const isStudyRevealed = state.mode === 'study' && chosen !== undefined;
       const answeredCount = Object.keys(state.answers).length;
@@ -351,9 +380,9 @@
         : '';
 
       const mobileTabsHtml = hasStim
-        ? '<div class="teap-mobile-tabs" role="tablist" aria-label="本文と設問の切替" style="background:transparent;top:98px">' +
-            '<button type="button" class="teap-mobile-tab' + (state.mobileView === 'passage' ? ' is-active' : '') + '" data-mview="passage" role="tab">本文・図表を見る</button>' +
-            '<button type="button" class="teap-mobile-tab' + (state.mobileView === 'question' ? ' is-active' : '') + '" data-mview="question" role="tab">設問に答える</button>' +
+        ? '<div class="teap-mobile-tabs" role="tablist" aria-label="本文と設問の切替">' +
+            '<button type="button" class="teap-mobile-tab' + (state.mobileView === 'passage' ? ' is-active' : '') + '" data-mview="passage" role="tab" aria-selected="' + (state.mobileView === 'passage') + '">本文・図表を見る</button>' +
+            '<button type="button" class="teap-mobile-tab' + (state.mobileView === 'question' ? ' is-active' : '') + '" data-mview="question" role="tab" aria-selected="' + (state.mobileView === 'question') + '">設問に答える</button>' +
           '</div>'
         : '';
 
@@ -411,6 +440,11 @@
           '</div>' +
         '</div>';
 
+      if (savedScroll > 0) {
+        const nextPane = rootEl.querySelector('.teap-stim-pane');
+        if (nextPane) nextPane.scrollTop = savedScroll;
+      }
+
       rootEl.querySelectorAll('[data-opt-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.answers[q.id] = Number(btn.dataset.optIdx);
@@ -420,7 +454,13 @@
       rootEl.querySelectorAll('[data-mview]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.mobileView = btn.dataset.mview;
-          render();
+          const ws = rootEl.querySelector('.teap-workspace');
+          if (ws) ws.setAttribute('data-mobile-view', state.mobileView);
+          rootEl.querySelectorAll('[data-mview]').forEach(b => {
+            const act = b.dataset.mview === state.mobileView;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-selected', String(act));
+          });
         });
       });
       rootEl.querySelectorAll('[data-jump-idx]').forEach(btn => {
@@ -502,21 +542,6 @@
         });
 
       const weakest = partRows.length ? [...partRows].sort((a, b) => a.acc - b.acc)[0] : null;
-      if (window.LexSophiaProgress) {
-        const correctIds = state.questions.filter(q => state.answers[q.id] === q.correctIndex).map(q => q.id);
-        window.LexSophiaProgress.recordSession({
-          exam: 'teap',
-          skill: 'reading',
-          mode: state.mode,
-          title: state.title,
-          correct: correct,
-          total: state.questions.length,
-          acc: acc,
-          weakestPart: weakest ? weakest.id : null,
-          wrongIds: wrongQs.map(q => q.id),
-          correctIds: correctIds
-        });
-      }
 
       const partsHtml = partRows.map(p =>
         '<div class="teap-res-part-row">' +
@@ -635,7 +660,7 @@
     const qPart = params.get('part') || config.autoPart || null;
     if (qMode === 'weak' && window.LexSophiaProgress) {
       const weakIds = new Set(window.LexSophiaProgress.getWeakIds('teap', 'reading'));
-      const weakQs = TEAP_READING_QUESTIONS.filter(q => weakIds.has(q.id));
+      const weakQs = TEAP_READING_BANK.filter(q => weakIds.has(q.id));
       if (weakQs.length) {
         startSession('study', null, weakQs);
       } else {

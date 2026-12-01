@@ -296,10 +296,32 @@
       if (nextBtn) nextBtn.addEventListener('click', function () {
         stopTimer(); stopSpeech(); stopRecording(); state.partIdx++; window.scrollTo(0, 0); render();
       });
+      function finishSet() {
+        stopTimer(); stopSpeech(); stopRecording();
+        let total = 0;
+        let done = 0;
+        state.set.parts.forEach(function (p, pi) {
+          p.checklist.forEach(function (_, ci) {
+            total++;
+            if (state.checks[pi + '-' + ci]) done++;
+          });
+        });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        if (window.LexSophiaProgress) {
+          window.LexSophiaProgress.recordSession({
+            exam: 'teap',
+            skill: 'speaking',
+            mode: state.set.setId,
+            title: state.set.title,
+            correct: done,
+            total: total,
+            acc: pct
+          });
+        }
+        state.view = 'result'; window.scrollTo(0, 0); render();
+      }
       const finBtn = root.querySelector('#btn-ts-finish');
-      if (finBtn) finBtn.addEventListener('click', function () {
-        stopTimer(); stopSpeech(); stopRecording(); state.view = 'result'; window.scrollTo(0, 0); render();
-      });
+      if (finBtn) finBtn.addEventListener('click', finishSet);
     }
 
     function renderResult() {
@@ -313,17 +335,6 @@
         });
       });
       const pct = total ? Math.round((done / total) * 100) : 0;
-      if (window.LexSophiaProgress) {
-        window.LexSophiaProgress.recordSession({
-          exam: 'teap',
-          skill: 'speaking',
-          mode: state.set.setId,
-          title: state.set.title,
-          correct: done,
-          total: total,
-          acc: pct
-        });
-      }
       const circum = 603.2;
       const offset = (circum * (1 - pct / 100)).toFixed(1);
 

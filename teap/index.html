@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/seo-assets/style.css">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=20">
-<link rel="stylesheet" href="/teap/assets/teap.css">
+<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=21">
+<link rel="stylesheet" href="/teap/assets/teap.css?v=5">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="LexSophia">
 <meta property="og:locale" content="ja_JP">
@@ -42,6 +42,7 @@
       <a href="/teap/reading/" class="lx-keep">Reading 60問</a>
       <a href="/teap/listening/" class="lx-keep">Listening 50問</a>
       <a href="/teap/format/">試験形式</a>
+      <a href="/dashboard/">学習記録</a>
       <a class="lx-brand-cta" href="/teap/quick-test/">無料診断</a>
     </nav>
   </header>
@@ -51,7 +52,7 @@
       <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
       <a class="lx-exam-pill is-active" data-pill="teap" href="/teap/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
       <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
-      <button type="button" class="lx-exam-pill is-soon" data-pill="ielts"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS<span class="lx-soon-tag">Soon</span></button>
+      <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
     </nav>
   </div>
 
@@ -380,7 +381,7 @@
 </footer>
 
 <script src="/assets/lexsophia-progress.js"></script>
-<script src="/assets/lexsophia-shell.js?v=6" defer></script>
+<script src="/assets/lexsophia-shell.js?v=7" defer></script>
 <script>
 (function () {
   document.querySelectorAll('[data-drill-tab]').forEach(function (tab) {
@@ -403,7 +404,12 @@
     { q: 'The findings helped scientists ( ) a new theory about deep-sea ecosystems.', opts: ['develop', 'prevent', 'delay', 'borrow'], ans: 0, exp: 'develop a theory（理論を構築・発展させる）の定番表現です。' },
     { q: 'Students who actively recall material tend to ( ) information more effectively.', opts: ['retain', 'cancel', 'divide', 'expose'], ans: 0, exp: 'retain information（情報を記憶・保持する）は心理学・教育分野で頻出です。' },
     { q: 'The committee decided to ( ) the seminar until next Friday due to the storm.', opts: ['postpone', 'enforce', 'reveal', 'attain'], ans: 0, exp: 'postpone（延期する）は hold it at a later date の言い換えでもよく出ます。' }
-  ];
+  ].map(function (item, qIdx) {
+    var shift = (qIdx * 3 + 1) % item.opts.length;
+    var opts = item.opts.map(function (_, i) { return item.opts[(i + shift) % item.opts.length]; });
+    var ans = (item.ans - shift + item.opts.length) % item.opts.length;
+    return Object.assign({}, item, { opts: opts, ans: ans });
+  });
   var idx = 0;
   var box = document.getElementById('teap-micro-box');
   function renderMicro(chosen) {
@@ -411,7 +417,7 @@
     var item = MICRO[idx];
     var done = typeof chosen === 'number';
     box.innerHTML =
-      '<div class="lx-micro-top"><span class="teap-pill is-mint">Part 1 · 学術語彙（' + (idx + 1) + ' / ' + MICRO.length + '）</span><span style="font-size:12px;color:#8c959f;font-weight:600">1タップで即解説</span></div>' +
+      '<div class="lx-micro-top"><span class="teap-pill is-mint">Part 1 · 学術語彙（' + (idx + 1) + ' / ' + MICRO.length + '）</span><span style="font-size:12px;color:#636c76;font-weight:600">1タップで即解説</span></div>' +
       '<p class="lx-micro-q">' + item.q + '</p>' +
       '<div class="lx-micro-opts">' +
       item.opts.map(function (o, i) {

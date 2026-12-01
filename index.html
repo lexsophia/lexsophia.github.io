@@ -131,7 +131,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link rel="preload" as="script" href="assets/lexsophia-data.js">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=20">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=21">
 <style>
   :root {
     /* === Yoom Design System: Neutrals (UIの土台：70〜85%) === */
@@ -145,7 +145,7 @@
     --ink-primary: #24292f;
     --ink-primary-hover: #1c2024;
     --ink-secondary: #424a53;
-    --ink-muted: #8c959f;
+    --ink-muted: #636c76;
     --ink-micro: #777777;
     --ink-inverse: #ffffff;
 
@@ -242,6 +242,15 @@
   h3 { font-weight: 700; letter-spacing: -0.02em; color: var(--ink-primary); }
   button { font: inherit; color: inherit; cursor: pointer; }
   button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2.5px solid var(--pop-blue); outline-offset: 3px; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 200;
+    padding: 10px 18px; border-radius: var(--radius-pill);
+    background: var(--ink-primary); color: var(--ink-inverse);
+    font-size: 13.5px; font-weight: 700; text-decoration: none;
+    box-shadow: var(--shadow-btn);
+  }
+  .skip:focus { left: 16px; top: 16px; }
+  #main-app:focus { outline: none; }
 
   .screen { display: none; min-height: 100dvh; background: var(--surface-subtle); }
   .screen.is-active { display: block; }
@@ -318,7 +327,7 @@
   .wordmark {
     display: inline-flex; align-items: center; gap: 0;
     font-family: var(--font-num); font-size: 20px; line-height: 1; font-weight: 700;
-    letter-spacing: -0.045em; color: var(--ink-primary);
+    letter-spacing: -0.045em; color: var(--ink-primary); text-decoration: none;
   }
   .wordmark::before {
     content: ''; flex: 0 0 28px; width: 28px; height: 28px; margin-right: 10px;
@@ -559,6 +568,27 @@
     box-shadow: 0 -10px 32px rgba(24, 24, 27, 0.04), var(--shadow-ring-subtle);
     padding: clamp(48px, 6vw, 80px) clamp(22px, 5vw, 56px) clamp(40px, 5vw, 56px);
   }
+  .home-top-banners {
+    max-width: 1120px;
+    margin: 0 auto clamp(24px, 3vw, 36px);
+    display: grid;
+    gap: 16px;
+  }
+  .home-top-banners .resume-banner,
+  .home-top-banners .lx-progress-strip {
+    margin: 0;
+  }
+  .home-return-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .home-return-actions .lx-progress-strip__cta {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+  }
 
   /* Vivid Violet "All in One" Banner + Original LexSophia 4-Step TOEIC Matrix */
   .allinone-banner {
@@ -637,7 +667,7 @@
     line-height: 1; letter-spacing: -0.04em; color: var(--ink-primary);
     font-variant-numeric: tabular-nums;
   }
-  .aio-score-num small { font-size: 11px; font-weight: 600; color: var(--ink-tertiary); margin-left: 2px; }
+  .aio-score-num small { font-size: 11px; font-weight: 600; color: var(--ink-muted); margin-left: 2px; }
   .aio-score-range {
     font-family: var(--font-num); font-size: 10.5px; font-weight: 600;
     color: #d63384; background: #fdebf4; padding: 2px 7px; border-radius: var(--radius-pill);
@@ -673,7 +703,7 @@
   .aio-bar-fill.is-weak { background: #f5a623; }
   .aio-bar-fill.is-focus { background: #f056a8; }
   .aio-bar-col span {
-    font-family: var(--font-num); font-size: 9.5px; font-weight: 700; color: var(--ink-tertiary);
+    font-family: var(--font-num); font-size: 9.5px; font-weight: 700; color: var(--ink-muted);
     line-height: 1;
   }
   .aio-bar-col.is-alert span { color: #b77900; }
@@ -701,7 +731,7 @@
   .aio-part-tag.t-blue { background: #e8f3ff; color: #0176f0; }
   .aio-part-tag.t-violet { background: #f2ebff; color: #6d28d9; }
   .aio-part-foot {
-    font-size: 10.5px; font-weight: 600; color: var(--ink-tertiary);
+    font-size: 10.5px; font-weight: 600; color: var(--ink-muted);
     display: flex; align-items: center; gap: 6px;
   }
 
@@ -760,132 +790,6 @@
     .aio-card { min-height: auto; }
     .aio-hub, .aio-arrow { display: none; }
   }
-
-  /* Calm, Spacious Diagnosis Report Preview */
-  .home-showcase {
-    max-width: 1040px; margin: 0 auto;
-    padding-top: clamp(12px, 2vw, 24px);
-    display: grid; gap: clamp(40px, 6vw, 76px); align-items: center;
-  }
-  .showcase-kicker {
-    display: inline-flex; align-items: center;
-    padding: 5px 13px; border-radius: var(--radius-pill);
-    background: var(--tint-blue-bg); color: var(--ink-blue);
-    font-family: var(--font-num); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
-  }
-  .showcase-head h2 {
-    margin-top: 16px; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.35;
-    letter-spacing: -0.04em; color: var(--ink-primary);
-  }
-  .showcase-sub {
-    margin-top: 12px; font-size: 15px; line-height: 1.8; font-weight: 500;
-    color: var(--ink-secondary);
-  }
-
-  /* Single Simple Pill Switcher (clean, zero clutter) */
-  .report-tabs {
-    margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px;
-  }
-  .report-tab {
-    padding: 10px 20px; border: 0; border-radius: var(--radius-pill);
-    background: var(--surface-subtle); color: var(--ink-secondary);
-    font-size: 14px; font-weight: 700; cursor: pointer;
-    box-shadow: var(--shadow-ring-subtle);
-    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-ui), box-shadow 0.18s ease;
-  }
-  .report-tab:hover { background: var(--surface-hero); color: var(--ink-primary); transform: translateY(-1px); }
-  .report-tab.is-active {
-    background: var(--ink-primary); color: var(--ink-inverse);
-    box-shadow: var(--shadow-btn);
-  }
-  .showcase-cta {
-    margin-top: 28px; display: inline-flex; align-items: center; gap: 8px;
-    height: 48px; padding: 0 24px; border: 0; border-radius: var(--radius-pill);
-    background: var(--pop-blue); color: var(--ink-inverse);
-    font-size: 14.5px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 10px 24px rgba(1, 118, 240, 0.22);
-    transition: transform 0.2s var(--ease-ui), background-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .showcase-cta:hover { background: #0066d6; transform: translateY(-2px); box-shadow: 0 14px 28px rgba(1, 118, 240, 0.28); }
-
-  /* Single Airy White Report Card (no nested frame, generous padding) */
-  .report-stage {
-    width: 100%; display: flex; justify-content: center;
-  }
-  .report-card {
-    width: 100%; max-width: 440px;
-    background: var(--surface-canvas); border-radius: 32px;
-    padding: clamp(28px, 4vw, 38px) clamp(24px, 3.6vw, 36px);
-    box-shadow: var(--shadow-popup);
-    min-height: 286px; display: flex; flex-direction: column; justify-content: center;
-  }
-  .report-panel { display: none; animation: reportFadeIn 0.25s var(--ease-ui) forwards; }
-  .report-panel.is-active { display: block; }
-  @keyframes reportFadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Panel 01: Score View (minimal & spacious) */
-  .rp-score-head {
-    display: flex; align-items: center; gap: 24px;
-  }
-  .preview-ring { position: relative; flex: 0 0 104px; width: 104px; height: 104px; }
-  .preview-ring svg { width: 100%; height: 100%; overflow: visible; }
-  .preview-ring .t { fill: none; stroke: var(--surface-hero); stroke-width: 8.5; }
-  .preview-ring .f {
-    fill: none; stroke: var(--pop-blue); stroke-width: 8.5; stroke-linecap: round;
-    transform: rotate(-90deg); transform-origin: 50% 50%;
-  }
-  .preview-ring .n {
-    position: absolute; inset: 0; display: grid; place-items: center;
-    font-family: var(--font-num); font-size: 30px; font-weight: 700;
-    letter-spacing: -0.04em; color: var(--ink-primary); font-variant-numeric: tabular-nums;
-  }
-  .rp-score-lines { display: grid; gap: 14px; }
-  .rp-score-lines span { display: block; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
-  .rp-score-lines b {
-    display: block; margin-top: 2px; font-family: var(--font-num); font-size: 17px; font-weight: 700;
-    color: var(--ink-primary); font-variant-numeric: tabular-nums;
-  }
-  .preview-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
-    margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line);
-  }
-  .preview-grid > div { padding: 14px 16px; border-radius: 18px; background: var(--surface-subtle); }
-  .preview-grid .k { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
-  .preview-grid .v { font-size: 15px; font-weight: 700; color: var(--ink-primary); margin-top: 4px; }
-
-  /* Panel 02: Weakness View (3 roomy bars + 1 line) */
-  .rp-skills { display: grid; gap: 20px; }
-  .rp-skill-row { display: grid; gap: 8px; }
-  .rp-skill-top {
-    display: flex; align-items: baseline; justify-content: space-between;
-    font-size: 14px; font-weight: 700; color: var(--ink-primary);
-  }
-  .rp-skill-pct { font-family: var(--font-num); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-secondary); }
-  .rp-skill-bar { height: 8px; border-radius: 99px; background: var(--surface-hero); overflow: hidden; }
-  .rp-skill-bar i { display: block; height: 100%; border-radius: 99px; background: var(--pop-mint); }
-  .rp-skill-bar.is-amber i { background: #f5a623; }
-  .rp-skill-bar.is-pink i { background: #f056a8; }
-  .rp-insight {
-    margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
-    font-size: 13.5px; line-height: 1.75; color: var(--ink-secondary); font-weight: 500;
-  }
-
-  /* Panel 03: Next Step View (2 clean steps) */
-  .rp-plan-list { display: grid; gap: 16px; }
-  .rp-plan-item {
-    padding: 18px 20px; border-radius: 20px; background: var(--surface-subtle);
-  }
-  .rp-plan-rank {
-    display: inline-block; font-family: var(--font-num); font-size: 11px; font-weight: 700;
-    padding: 3px 10px; border-radius: var(--radius-pill);
-    background: var(--tint-blue-bg); color: var(--ink-blue);
-  }
-  .rp-plan-item:nth-child(2) .rp-plan-rank { background: var(--tint-mint-bg); color: var(--ink-mint); }
-  .rp-plan-item b { display: block; margin-top: 10px; font-size: 15.5px; font-weight: 700; color: var(--ink-primary); line-height: 1.4; }
-  .rp-plan-item small { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--ink-secondary); }
 
   /* Brand story: Yoom Signature Pop-Blue Bento Block with White Cards inside */
   .brand-story {
@@ -1260,7 +1164,6 @@
   @media (min-width: 860px) {
     #home .wrap { padding: 36px 56px 128px; }
     .wordmark { font-size: 21px; }
-    .home-showcase { grid-template-columns: 0.92fr 1.08fr; gap: clamp(40px, 5vw, 68px); }
     .learning-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1932,17 +1835,17 @@
   .sa-rx-t { margin-top: 4px; font-size: 15.5px; font-weight: 700; color: var(--ink-primary); line-height: 1.4; }
   .sa-rx-s { margin-top: 4px; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.5; }
   .sa-rx-btn { width: auto; flex-shrink: 0; white-space: nowrap; min-height: 46px; padding: 10px 22px; font-size: 14px; }
-  #btn-sa-export-card, #btn-daily-q-more, #btn-sa-print-weak { width: auto; min-height: 42px; padding: 8px 18px; font-size: 13.5px; }
+  #btn-sa-export-card, #btn-sa-print-weak { width: auto; min-height: 42px; padding: 8px 18px; font-size: 13.5px; }
   #btn-sa-start-diag { width: auto; min-width: 220px; }
   @media (max-width: 619px) {
     .sa-rx-btn { width: 100%; justify-content: center; }
   }
   @media (max-width: 520px) {
     .sa-card { padding: 18px 16px; }
-    #btn-sa-export-card, #btn-daily-q-more, #btn-sa-print-weak { width: 100%; }
+    #btn-sa-export-card, #btn-sa-print-weak { width: 100%; }
   }
   .weekly-goal-wrap {
-    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-subtle);
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
     display: grid; gap: 8px;
   }
   .weekly-goal-head {
@@ -1951,7 +1854,7 @@
   }
   .weekly-goal-chips { display: inline-flex; gap: 4px; }
   .weekly-chip {
-    padding: 3px 9px; border: 1px solid var(--line-subtle); border-radius: var(--radius-pill);
+    padding: 3px 9px; border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--surface-canvas); color: var(--ink-secondary);
     font-size: 11.5px; font-weight: 700; cursor: pointer;
   }
@@ -1969,55 +1872,6 @@
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   .sa-focus-item--btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-ring-subtle); }
-
-  /* ---------- Daily 1-Question Challenge (#home) ---------- */
-  .daily-q-card {
-    margin-top: 22px; padding: 24px 26px; border: 0; border-radius: var(--radius-card);
-    background: var(--surface-canvas); box-shadow: var(--shadow-card);
-    display: grid; gap: 14px;
-  }
-  .daily-q-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  }
-  .daily-q-kicker {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--pop-blue);
-  }
-  .daily-q-badge {
-    padding: 4px 10px; border-radius: var(--radius-pill);
-    font-size: 11.5px; font-weight: 700;
-    background: var(--surface-subtle); color: var(--ink-secondary);
-  }
-  .daily-q-badge.is-done { background: var(--tint-mint-bg); color: var(--ink-mint); }
-  .daily-q-stem {
-    font-size: 15.5px; line-height: 1.7; font-weight: 600; color: var(--ink-primary);
-  }
-  .daily-q-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  @media (min-width: 560px) { .daily-q-opts { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
-  .daily-q-opt {
-    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-    padding: 12px 14px; border: 1.5px solid var(--line-subtle); border-radius: 14px;
-    background: var(--surface-canvas); color: var(--ink-primary);
-    font-size: 14px; font-weight: 600; cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-  }
-  .daily-q-opt:hover:not(:disabled) { border-color: var(--pop-blue); background: var(--tint-blue-bg); transform: translateY(-1px); }
-  .daily-q-opt:disabled { cursor: default; }
-  .daily-q-opt.is-correct { border-color: var(--pop-mint); background: var(--tint-mint-bg); color: var(--ink-mint); }
-  .daily-q-opt.is-wrong { border-color: #d97706; background: var(--tint-amber-bg); color: var(--ink-amber); }
-  .daily-q-letter {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
-    background: var(--surface-subtle); font-family: var(--font-num); font-size: 12px; font-weight: 700;
-  }
-  .daily-q-fb {
-    padding: 14px 16px; border-radius: 14px; background: var(--surface-subtle);
-    display: grid; gap: 6px; font-size: 13px; line-height: 1.65; color: var(--ink-secondary);
-  }
-  .daily-q-fb[hidden] { display: none; }
-  .daily-q-fb b { color: var(--ink-primary); }
-  .daily-q-foot { display: flex; justify-content: flex-end; margin-top: 4px; }
-  @media (max-width: 520px) { .daily-q-card { padding: 20px 18px; } }
 
   .weak-part-card {
     margin: 0 0 18px; padding: 18px 20px; border-radius: var(--radius-card);
@@ -2968,21 +2822,21 @@
   }
   .vocab-band-btn.is-active { background: var(--ink-primary); color: #ffffff; }
   .vocab-stage {
-    margin-top: 14px; padding: 20px 20px 18px; border-radius: 22px;
+    margin-top: 0; padding: 22px 20px 18px; border-radius: 22px;
     background: var(--surface-subtle); box-shadow: var(--shadow-ring-subtle);
-    cursor: pointer; text-align: center; position: relative; min-height: 138px;
+    cursor: pointer; text-align: center; position: relative; min-height: 132px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     transition: background-color 0.15s ease, transform 0.15s var(--ease-ui);
   }
   .vocab-stage:hover { transform: translateY(-1px); }
   .vocab-stage.is-flipped { background: var(--tint-mint-bg); }
   .vocab-stage__top {
-    width: 100%; display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted);
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin: 14px 0 8px; padding: 0 2px; font-size: 12px; font-weight: 700; color: var(--ink-muted);
   }
   .vocab-audio-mini {
-    padding: 4px 10px; border: 0; border-radius: var(--radius-pill);
-    background: var(--surface-canvas); color: var(--ink-blue); font-size: 11.5px; font-weight: 700;
+    min-height: 32px; padding: 5px 12px; border: 0; border-radius: var(--radius-pill);
+    background: var(--surface-canvas); color: var(--ink-blue); font-size: 12px; font-weight: 700;
     box-shadow: var(--shadow-ring-subtle);
   }
   .vocab-word {
@@ -3471,6 +3325,8 @@
 </style>
 </head>
 <body data-exam="toeic">
+<a class="skip" href="#main-app">本文へスキップ</a>
+<main id="main-app" tabindex="-1">
 
 <!-- ============================================================ -->
 <!-- HOME                                                          -->
@@ -3479,7 +3335,7 @@
   <!-- Full-bleed Yoom #eaeef2 Hero Stage -->
   <div class="hero-stage">
     <header class="brandbar">
-      <p class="wordmark">Lex<span>Sophia</span></p>
+      <a class="wordmark" href="/">Lex<span>Sophia</span></a>
       <nav class="brand-nav" aria-label="ホームナビゲーション">
         <a href="#practice">Part別練習</a>
         <a href="#analytics" class="brand-nav__keep">自己分析</a>
@@ -3498,7 +3354,7 @@
         <a class="lx-exam-pill is-active" data-pill="toeic" href="/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
         <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
         <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
-        <button type="button" class="lx-exam-pill is-soon" data-pill="ielts"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS<span class="lx-soon-tag">Soon</span></button>
+        <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
       </nav>
     </div>
 
@@ -3577,6 +3433,41 @@
 
   <!-- Overlapping White Rounded Deck: All-in-One Violet Banner + Score Preview -->
   <section class="home-deck" aria-label="診断の特徴とスコア予測プレビュー">
+    <div class="home-top-banners" id="home-top-banners" hidden>
+      <!-- Auto-Saved Active Diagnosis Resume Banner -->
+      <div class="resume-banner" id="resume-banner" hidden>
+        <div class="resume-banner__left">
+          <img class="resume-banner__owl" src="img/owl-blue.png" alt="" width="229" height="320" loading="lazy" decoding="async">
+          <div>
+            <span class="resume-banner__kicker">AUTO-SAVED · 途中保存あり</span>
+            <p class="resume-banner__title" id="resume-banner-title">中断中の診断があります</p>
+            <p class="resume-banner__sub" id="resume-banner-sub">前回の続きからすぐに再開できます</p>
+          </div>
+        </div>
+        <div class="resume-banner__actions">
+          <button type="button" class="resume-banner__btn" id="btn-resume-test">続きから再開する →</button>
+          <button type="button" class="resume-banner__discard" id="btn-discard-resume">破棄</button>
+        </div>
+      </div>
+
+      <!-- Returning Learner Compact Progress Strip -->
+      <div class="lx-progress-strip" id="home-return-strip" hidden>
+        <div class="lx-progress-strip__head">
+          <span class="lx-progress-strip__title">TOEIC 学習状況</span>
+          <div class="home-return-actions">
+            <button type="button" class="lx-progress-strip__cta" id="btn-return-weak" hidden>苦手復習へ →</button>
+            <button type="button" class="lx-tool-pill" id="btn-return-history">自己分析・カルテ →</button>
+          </div>
+        </div>
+        <div class="lx-progress-strip__kpis">
+          <div class="lx-progress-kpi"><span class="k">連続学習</span><strong class="v" id="ret-streak">0日</strong></div>
+          <div class="lx-progress-kpi"><span class="k">直近スコア</span><strong class="v" id="ret-score">—</strong></div>
+          <div class="lx-progress-kpi"><span class="k">要復習</span><strong class="v" id="ret-weak">0問</strong></div>
+          <div class="lx-progress-kpi"><span class="k">目標まで</span><strong class="v" id="ret-goal">—</strong></div>
+        </div>
+      </div>
+    </div>
+
     <div class="allinone-banner" aria-labelledby="allinone-title">
       <div class="allinone-copy">
         <h2 id="allinone-title" class="allinone-title">All in One<br>TOEIC Prep</h2>
@@ -3705,98 +3596,10 @@
       <nav class="seo-entry-links" aria-label="診断ガイドと練習問題"><a href="/toeic-score-predictor/">スコア予測の仕組み →</a><a href="/toeic-free-test/">無料診断の受け方 →</a><a href="/toeic-part5/">Part 5 練習問題 →</a></nav>
     </section>
 
-    <div class="home-showcase" style="margin-top:clamp(56px,8vw,88px);margin-bottom:clamp(16px,3vw,32px);">
-      <div class="showcase-head">
-        <p class="showcase-kicker">DIAGNOSIS REPORT</p>
-        <h2>診断すると、<br>スコアと弱点がすぐわかる。</h2>
-
-        <div class="report-tabs" role="tablist" aria-label="診断レポートのプレビュー切替">
-          <button type="button" class="report-tab is-active" role="tab" aria-selected="true" data-report-tab="score">スコア予測</button>
-          <button type="button" class="report-tab" role="tab" aria-selected="false" data-report-tab="skill">弱点分析</button>
-          <button type="button" class="report-tab" role="tab" aria-selected="false" data-report-tab="plan">復習・対策</button>
-        </div>
-
-        <button type="button" class="showcase-cta" id="btn-showcase-start">無料診断を試してみる →</button>
-      </div>
-
-      <div class="report-stage">
-        <div class="report-card">
-          <!-- Panel 01: Score Prediction -->
-          <div class="report-panel is-active" data-report-panel="score">
-            <div class="rp-score-head">
-              <div class="preview-ring">
-                <svg viewBox="0 0 96 96"><circle class="t" cx="48" cy="48" r="42"/><circle class="f" cx="48" cy="48" r="42" style="stroke-dasharray:263.89;stroke-dashoffset:44.86"/></svg>
-                <div class="n">825</div>
-              </div>
-              <div class="rp-score-lines">
-                <div><span>予想スコア（10–990）</span><b>L 400 · R 425</b></div>
-                <div><span>目安レンジ</span><b>805 – 845</b></div>
-              </div>
-            </div>
-            <div class="preview-grid">
-              <div><p class="k">得意分野</p><p class="v">語彙</p></div>
-              <div><p class="k">優先対策</p><p class="v">Part 7 推測</p></div>
-            </div>
-          </div>
-
-          <!-- Panel 02: Weakness Analysis -->
-          <div class="report-panel" data-report-panel="skill">
-            <div class="rp-skills">
-              <div class="rp-skill-row">
-                <div class="rp-skill-top"><span>語彙</span><span class="rp-skill-pct">88%</span></div>
-                <div class="rp-skill-bar"><i style="width:88%"></i></div>
-              </div>
-              <div class="rp-skill-row">
-                <div class="rp-skill-top"><span>文法・品詞</span><span class="rp-skill-pct">58%</span></div>
-                <div class="rp-skill-bar is-amber"><i style="width:58%"></i></div>
-              </div>
-              <div class="rp-skill-row">
-                <div class="rp-skill-top"><span>読解・推測</span><span class="rp-skill-pct">44%</span></div>
-                <div class="rp-skill-bar is-pink"><i style="width:44%"></i></div>
-              </div>
-            </div>
-            <p class="rp-insight">まずは Part 7 の推測問題から対策するのが最短です。</p>
-          </div>
-
-          <!-- Panel 03: Review & Next Steps -->
-          <div class="report-panel" data-report-panel="plan">
-            <div class="rp-plan-list">
-              <div class="rp-plan-item">
-                <span class="rp-plan-rank">STEP 1</span>
-                <b>間違えた問題だけを復習</b>
-                <small>全問に和訳・日本語解説つき</small>
-              </div>
-              <div class="rp-plan-item">
-                <span class="rp-plan-rank">STEP 2</span>
-                <b>弱点パートを集中練習</b>
-                <small>1日5分・6問〜10問から取り組める</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <section class="home-learning" aria-labelledby="learning-title">
       <div class="learning-head">
         <div>
           <h2 id="learning-title">学習を続ける</h2>
-        </div>
-      </div>
-
-      <!-- Auto-Saved Active Diagnosis Resume Banner -->
-      <div class="resume-banner" id="resume-banner" hidden>
-        <div class="resume-banner__left">
-          <img class="resume-banner__owl" src="img/owl-blue.png" alt="" width="229" height="320" loading="lazy" decoding="async">
-          <div>
-            <span class="resume-banner__kicker">AUTO-SAVED · 途中保存あり</span>
-            <p class="resume-banner__title" id="resume-banner-title">中断中の診断があります</p>
-            <p class="resume-banner__sub" id="resume-banner-sub">前回の続きからすぐに再開できます</p>
-          </div>
-        </div>
-        <div class="resume-banner__actions">
-          <button type="button" class="resume-banner__btn" id="btn-resume-test">続きから再開する →</button>
-          <button type="button" class="resume-banner__discard" id="btn-discard-resume">破棄</button>
         </div>
       </div>
 
@@ -3863,24 +3666,6 @@
             <span id="home-heatmap-count">0 / 28日 学習</span>
           </div>
           <div class="heatmap-grid" id="home-heatmap-grid" aria-label="直近28日間の学習記録"></div>
-        </div>
-      </div>
-
-      <!-- Daily 1-Question TOEIC Challenge -->
-      <div class="daily-q-card" id="daily-q-card" aria-labelledby="daily-q-title">
-        <div class="daily-q-head">
-          <span class="daily-q-kicker" id="daily-q-title">DAILY 1 QUESTION · 今日の1問</span>
-          <span class="daily-q-badge" id="daily-q-badge">Part 5 · 30秒</span>
-        </div>
-        <p class="daily-q-stem" id="daily-q-stem"></p>
-        <div class="daily-q-opts" id="daily-q-opts"></div>
-        <div class="daily-q-fb" id="daily-q-fb" hidden>
-          <p><b id="daily-q-verdict"></b></p>
-          <p id="daily-q-trans"></p>
-          <p id="daily-q-exp"></p>
-          <div class="daily-q-foot">
-            <button type="button" class="btn btn--ghost" id="btn-daily-q-more">Part 5 をもっと解く →</button>
-          </div>
         </div>
       </div>
 
@@ -3960,7 +3745,10 @@
           <div class="daily-feedback" id="daily-quiz-feedback" hidden>
             <div class="daily-fb-head">
               <span class="daily-fb-status" id="daily-fb-status"></span>
-              <button type="button" class="daily-next-btn" id="btn-daily-another">もう1問解く ↻</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="daily-next-btn" id="btn-daily-another">もう1問解く ↻</button>
+                <button type="button" class="daily-next-btn" id="btn-daily-part5">Part 5 演習 →</button>
+              </div>
             </div>
             <p class="daily-fb-reason" id="daily-fb-reason"></p>
             <p class="daily-fb-tr" id="daily-fb-tr"></p>
@@ -3981,11 +3769,11 @@
             <button type="button" class="vocab-band-btn" data-vocab-band="860">860点</button>
             <button type="button" class="vocab-band-btn" data-vocab-band="review" id="vocab-band-review">要復習 ★</button>
           </div>
+          <div class="vocab-stage__top">
+            <span id="vocab-card-meta">500点帯 · 1 / 100</span>
+            <button type="button" class="vocab-audio-mini" id="btn-vocab-speak">発音</button>
+          </div>
           <div class="vocab-stage" id="vocab-stage" role="button" tabindex="0" aria-label="タップして意味を表示">
-            <div class="vocab-stage__top">
-              <span id="vocab-card-meta">500点帯 · 1 / 100</span>
-              <button type="button" class="vocab-audio-mini" id="btn-vocab-speak">発音</button>
-            </div>
             <div>
               <span class="vocab-word" id="vocab-word">confirm</span>
               <span class="vocab-pos" id="vocab-pos">（動）</span>
@@ -5013,6 +4801,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <!-- Test exit confirmation: rendered in-page so it also works in file previews -->
 <div class="exit-dialog" id="exit-dialog" role="dialog" aria-modal="true" aria-labelledby="exit-dialog-title" hidden>
@@ -5119,7 +4908,7 @@
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="assets/lexsophia-data.js"></script>
 <script>
 function listeningGraphicFor(q) {
@@ -6240,6 +6029,7 @@ function answerDailyQuiz(chosenIdx, persistAndRecord = true) {
     if (!prev || prev.date !== today) {
       writeStored(STORAGE_KEYS.daily, { date: today, qId: q.id, choice: chosenIdx });
     }
+    if (typeof addWeeklyExtraCount === 'function') addWeeklyExtraCount(1);
     recordStudyActivity();
     refreshHomeLearning();
   }
@@ -6272,6 +6062,10 @@ function initDailyQuiz() {
       $('daily-quiz-label').textContent = '✦ 今日の1問 · おかわり演習';
       renderDailyQuizQuestion(nextQ, null);
     });
+  }
+  const part5Btn = $('btn-daily-part5');
+  if (part5Btn) {
+    part5Btn.addEventListener('click', () => startListeningPractice(5));
   }
 }
 
@@ -6344,12 +6138,28 @@ let authModalMode = 'login';   // 'login' | 'signup'
 let authModalView = 'credentials'; // 'credentials' | 'reset' | 'newpass' | 'account'
 let authReturnFocus = null;
 let authBusy = false;
+let authUIBound = false;
+let cloudAuthConnected = false;
 let recoveryPending = /(?:^|[&#?])type=recovery(?:&|$)/.test(INITIAL_AUTH_HASH) || /(?:^|[?&])type=recovery(?:&|$)/.test(INITIAL_AUTH_SEARCH);
 let syncInFlight = null;
 
-try {
-  if (window.supabase) sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-} catch (e) { sbClient = null; }
+function syncModalBackdropState() {
+  const anyOpen = [$('exit-dialog'), $('auth-modal'), $('fb-overlay')].some(el => el && !el.hidden);
+  const main = $('main-app');
+  if (main && 'inert' in HTMLElement.prototype) main.inert = anyOpen;
+  const fab = $('fb-fab');
+  if (fab && 'inert' in HTMLElement.prototype) fab.inert = anyOpen;
+  document.body.style.overflow = anyOpen ? 'hidden' : '';
+}
+
+function ensureSupabaseClient() {
+  if (sbClient) return sbClient;
+  try {
+    if (window.supabase) sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  } catch (e) { sbClient = null; }
+  return sbClient;
+}
+ensureSupabaseClient();
 
 function getAuthRedirectUrl() {
   if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(window.location.origin)) {
@@ -6456,7 +6266,7 @@ function openAuthModal(preferredView) {
   setAuthModalView(targetView);
   updateAccountUI();
   modal.hidden = false;
-  document.body.style.overflow = 'hidden';
+  syncModalBackdropState();
   if ($('auth-dialog')) $('auth-dialog').focus();
 }
 
@@ -6464,7 +6274,7 @@ function closeAuthModal() {
   const modal = $('auth-modal');
   if (!modal || modal.hidden) return;
   modal.hidden = true;
-  document.body.style.overflow = '';
+  syncModalBackdropState();
   if (authReturnFocus && typeof authReturnFocus.focus === 'function') authReturnFocus.focus();
   authReturnFocus = null;
 }
@@ -6801,6 +6611,7 @@ function authErrorMessage(error) {
 }
 
 async function handleGoogleLogin() {
+  ensureSupabaseClient();
   if (!sbClient) {
     showModalStatus('クラウドに接続できませんでした。', 'err');
     setAccountStatus('クラウドに接続できませんでした。');
@@ -6834,6 +6645,7 @@ async function handleGoogleLogin() {
 async function handleCredentialsSubmit(e) {
   e.preventDefault();
   if (authBusy) return;
+  ensureSupabaseClient();
   if (!sbClient) { showModalStatus('クラウドに接続できませんでした。', 'err'); return; }
 
   const email = ($('auth-email') ? $('auth-email').value : '').trim();
@@ -6888,6 +6700,7 @@ async function handleCredentialsSubmit(e) {
 async function handleResetSubmit(e) {
   e.preventDefault();
   if (authBusy) return;
+  ensureSupabaseClient();
   if (!sbClient) { showModalStatus('クラウドに接続できませんでした。', 'err'); return; }
   const email = ($('auth-reset-email') ? $('auth-reset-email').value : '').trim();
   if (!email) { showModalStatus('登録済みのメールアドレスを入力してください。', 'err'); $('auth-reset-email').focus(); return; }
@@ -6908,6 +6721,7 @@ async function handleResetSubmit(e) {
 async function handleNewPasswordSubmit(e) {
   e.preventDefault();
   if (authBusy) return;
+  ensureSupabaseClient();
   if (!sbClient) { showModalStatus('クラウドに接続できませんでした。', 'err'); return; }
   const password = $('auth-new-password') ? $('auth-new-password').value : '';
   if (!password || password.length < 6) {
@@ -7040,9 +6854,22 @@ function bindAuthUIEvents() {
 }
 
 async function initCloud() {
-  bindAuthUIEvents();
+  if (!authUIBound) {
+    bindAuthUIEvents();
+    authUIBound = true;
+  }
   updateAccountUI();
-  if (!sbClient) return;
+  ensureSupabaseClient();
+  if (!sbClient) {
+    const cdn = $('supabase-cdn-js');
+    if (cdn && !cdn.dataset.lxBound) {
+      cdn.dataset.lxBound = '1';
+      cdn.addEventListener('load', () => { initCloud(); }, { once: true });
+    }
+    return;
+  }
+  if (cloudAuthConnected) return;
+  cloudAuthConnected = true;
 
   try {
     const { data } = await sbClient.auth.getSession();
@@ -7170,6 +6997,14 @@ function syncGoalChipActiveStates(targetScore) {
   });
 }
 
+function syncTopBannersWrap() {
+  const wrap = $('home-top-banners');
+  if (!wrap) return;
+  const hasResume = $('resume-banner') && !$('resume-banner').hidden;
+  const hasReturn = $('home-return-strip') && !$('home-return-strip').hidden;
+  wrap.hidden = !(hasResume || hasReturn);
+}
+
 function refreshHomeLearning() {
   const history = getHistory();
   const weak = activeWeakRecords();
@@ -7214,8 +7049,32 @@ function refreshHomeLearning() {
   if (typeof refreshBookmarksCard === 'function') refreshBookmarksCard();
   if (typeof renderStudyHeatmap === 'function') renderStudyHeatmap();
   if (typeof renderAchievementBadges === 'function') renderAchievementBadges();
-  if (typeof renderDailyOneQuestion === 'function') renderDailyOneQuestion();
   if (typeof refreshWeeklyGoal === 'function') refreshWeeklyGoal(history);
+
+  const returnStrip = $('home-return-strip');
+  if (returnStrip) {
+    const hasActivity = history.length > 0 || weak.length > 0 || streak.totalDays > 0;
+    returnStrip.hidden = !hasActivity;
+    if (hasActivity) {
+      if ($('ret-streak')) $('ret-streak').textContent = `${streak.streak}日`;
+      if ($('ret-score')) {
+        $('ret-score').textContent = history.length
+          ? `${history[0].score}${history[0].maxScore === 495 ? '/495' : '点'}`
+          : '未受験';
+      }
+      if ($('ret-weak')) $('ret-weak').textContent = `${weak.length}問`;
+      if ($('ret-goal')) {
+        $('ret-goal').textContent = (target && history.length)
+          ? goalInfo.value
+          : (target ? `目標${target}点` : '未設定');
+      }
+      if ($('btn-return-weak')) {
+        $('btn-return-weak').hidden = weak.length === 0;
+        if (weak.length > 0) $('btn-return-weak').textContent = `苦手${weak.length}問を復習 →`;
+      }
+    }
+  }
+  syncTopBannersWrap();
 }
 
 function formatShortChartDate(iso) {
@@ -7282,7 +7141,7 @@ function renderTrendChart(history) {
     const gridSvg = gridTicks.map(v => {
       const y = yAt(v).toFixed(1);
       return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#eaeef2" stroke-width="1"/>` +
-             `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#8c959f" font-size="10.5" font-weight="600">${v}</text>`;
+             `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#636c76" font-size="10.5" font-weight="600">${v}</text>`;
     }).join('');
 
     const targetSvg = target
@@ -7304,7 +7163,7 @@ function renderTrendChart(history) {
     const dots = coords.map(c =>
       `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#0176f0" stroke="#ffffff" stroke-width="2"/>` +
       `<text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 9).toFixed(1)}" text-anchor="middle" fill="#24292f" font-size="11" font-weight="700">${c.score}</text>` +
-      `<text x="${c.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#8c959f" font-size="10.5" font-weight="600">${escapeHtml(c.date)}</text>`
+      `<text x="${c.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#636c76" font-size="10.5" font-weight="600">${escapeHtml(c.date)}</text>`
     ).join('');
 
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="総合スコア推移グラフ">` +
@@ -7330,7 +7189,7 @@ function renderTrendChart(history) {
   const gridSvg = [150, 250, 350, 495].map(v => {
     const y = yAt(v).toFixed(1);
     return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#eaeef2" stroke-width="1"/>` +
-           `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#8c959f" font-size="10.5" font-weight="600">${v}</text>`;
+           `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#636c76" font-size="10.5" font-weight="600">${v}</text>`;
   }).join('');
 
   const drawSeries = (pts, color, labelOffset) => {
@@ -7339,9 +7198,10 @@ function renderTrendChart(history) {
     const cs = pts.map((p, i) => ({ x: xAt(i, pts.length), y: yAt(p.score), score: p.score, date: formatShortChartDate(p.takenAt) }));
     const poly = cs.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
     const line = cs.length > 1 ? `<polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>` : '';
+    const labelColor = color === '#00a87e' ? '#007a5a' : '#0058b8';
     const dots = cs.map(c =>
       `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="${color}" stroke="#ffffff" stroke-width="2"/>` +
-      `<text x="${c.x.toFixed(1)}" y="${clamp(c.y + labelOffset, 12, padT + plotH - 4).toFixed(1)}" text-anchor="middle" fill="${color}" font-size="10.5" font-weight="700">${c.score}</text>`
+      `<text x="${c.x.toFixed(1)}" y="${clamp(c.y + labelOffset, 12, padT + plotH - 4).toFixed(1)}" text-anchor="middle" fill="${labelColor}" font-size="10.5" font-weight="700">${c.score}</text>`
     ).join('');
     return line + dots;
   };
@@ -7349,7 +7209,7 @@ function renderTrendChart(history) {
   const baseForDates = lSlice.length >= rSlice.length ? lSlice : rSlice;
   const dateLabels = baseForDates.map((p, i) => {
     const x = baseForDates.length === 1 ? padL + plotW / 2 : padL + (i / (baseForDates.length - 1)) * plotW;
-    return `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#8c959f" font-size="10.5" font-weight="600">${escapeHtml(formatShortChartDate(p.takenAt))}</text>`;
+    return `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#636c76" font-size="10.5" font-weight="600">${escapeHtml(formatShortChartDate(p.takenAt))}</text>`;
   }).join('');
 
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Listening・Reading推移グラフ">` +
@@ -7905,98 +7765,6 @@ function launchFocusDrill(focusKey) {
   if (/infer|multi|detail|purpose|not_true|synonym|reading|part7/i.test(f)) { startPinpointDrill('p7multi'); return; }
   const sample = ALL_QUESTION_BANK.find(q => q.focus === f || q.skill === f);
   startListeningPractice(sample ? sample.part : 5);
-}
-
-function getDailyOneQuestion() {
-  const p5 = QUESTION_BANK.filter(q => q && q.part === 5 && Array.isArray(q.choices) && q.choices.length === 4);
-  if (!p5.length) return null;
-  const now = new Date();
-  const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  let hash = 0;
-  for (let i = 0; i < dateKey.length; i++) hash = ((hash * 31) + dateKey.charCodeAt(i)) >>> 0;
-  return { dateKey, q: p5[hash % p5.length] };
-}
-
-function renderDailyOneQuestion() {
-  const card = $('daily-q-card');
-  const stemEl = $('daily-q-stem');
-  const optsEl = $('daily-q-opts');
-  const fbEl = $('daily-q-fb');
-  const badgeEl = $('daily-q-badge');
-  if (!card || !stemEl || !optsEl || !fbEl) return;
-
-  const picked = getDailyOneQuestion();
-  if (!picked) { card.hidden = true; return; }
-  card.hidden = false;
-
-  const { dateKey, q } = picked;
-  const saved = readStored('lexsophia.dailyq.v1', null);
-  const answeredIdx = (saved && saved.dateKey === dateKey && saved.qId === q.id && Number.isInteger(saved.choice))
-    ? saved.choice
-    : null;
-
-  stemEl.textContent = q.text || q.stem || '';
-  const letters = ['A', 'B', 'C', 'D'];
-
-  const applyAnswerView = (chosenIdx) => {
-    const isCorrect = chosenIdx === q.answer;
-    if (badgeEl) {
-      badgeEl.textContent = '本日クリア ✓';
-      badgeEl.classList.add('is-done');
-    }
-    optsEl.querySelectorAll('.daily-q-opt').forEach((btn, i) => {
-      btn.disabled = true;
-      btn.classList.toggle('is-correct', i === q.answer);
-      btn.classList.toggle('is-wrong', i === chosenIdx && i !== q.answer);
-    });
-    if ($('daily-q-verdict')) {
-      $('daily-q-verdict').textContent = isCorrect
-        ? `正解（${letters[q.answer]}）· 今日の学習カウントに記録されました`
-        : `不正解 — 正解は（${letters[q.answer]}）${q.choices[q.answer]}`;
-    }
-    const transObj = (typeof QUESTION_TRANSLATIONS !== 'undefined' && QUESTION_TRANSLATIONS[q.id]) ? QUESTION_TRANSLATIONS[q.id] : null;
-    const trans = transObj ? (typeof transObj === 'string' ? transObj : (transObj.text || '')) : '';
-    const exp = (typeof QUESTION_EXPLANATIONS !== 'undefined' && QUESTION_EXPLANATIONS[q.id])
-      ? QUESTION_EXPLANATIONS[q.id]
-      : `${FOCUS_LABELS[q.focus] || '文構造'}と文脈から判断します。`;
-    if ($('daily-q-trans')) {
-      $('daily-q-trans').textContent = trans ? `和訳：${trans}` : '';
-      $('daily-q-trans').hidden = !trans;
-    }
-    if ($('daily-q-exp')) $('daily-q-exp').textContent = `解説：${exp}`;
-    fbEl.hidden = false;
-  };
-
-  if (badgeEl) {
-    badgeEl.textContent = `${dateKey.slice(5).replace('-', '/')} · Part 5`;
-    badgeEl.classList.remove('is-done');
-  }
-  fbEl.hidden = true;
-
-  optsEl.innerHTML = q.choices.map((c, i) =>
-    `<button type="button" class="daily-q-opt" data-dq-idx="${i}"><span class="daily-q-letter">${letters[i]}</span><span>${escapeHtml(c)}</span></button>`
-  ).join('');
-
-  if (answeredIdx !== null) {
-    applyAnswerView(answeredIdx);
-  } else {
-    optsEl.querySelectorAll('.daily-q-opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.dqIdx);
-        writeStored('lexsophia.dailyq.v1', { dateKey, qId: q.id, choice: idx, correct: idx === q.answer });
-        if (typeof addWeeklyExtraCount === 'function') addWeeklyExtraCount(1);
-        recordStudyActivity();
-        applyAnswerView(idx);
-        // Update streak & heatmap smoothly without re-rendering opts
-        const streak = getStreakStats();
-        if ($('home-streak-pill')) $('home-streak-pill').classList.toggle('is-active', streak.streak > 0);
-        if ($('home-streak-text')) $('home-streak-text').textContent = `${streak.streak}日連続学習中`;
-        if ($('home-streak-done')) $('home-streak-done').hidden = false;
-        if (typeof renderStudyHeatmap === 'function') renderStudyHeatmap();
-        if (typeof refreshWeeklyGoal === 'function') refreshWeeklyGoal(getHistory());
-      });
-    });
-  }
 }
 
 function getCurrentWeekMondayIso() {
@@ -10127,13 +9895,13 @@ function abortTestToHome() {
       : 'ここまでの回答を破棄してホームに戻ってもよろしいですか？';
   }
   $('exit-dialog').hidden = false;
-  document.body.style.overflow = 'hidden';
+  syncModalBackdropState();
   $('exit-dialog-card').focus();
 }
 
 function closeExitDialog() {
   $('exit-dialog').hidden = true;
-  document.body.style.overflow = '';
+  syncModalBackdropState();
   if (exitReturnFocus && typeof exitReturnFocus.focus === 'function') exitReturnFocus.focus();
   exitReturnFocus = null;
 }
@@ -10575,26 +10343,6 @@ $('btn-start').addEventListener('click', () => showScreen('mode-select'));
     else showScreen('mode-select');
   });
 })();
-(function initShowcaseReportTabs() {
-  const triggers = document.querySelectorAll('[data-report-tab]');
-  const panels = document.querySelectorAll('[data-report-panel]');
-  if (!triggers.length || !panels.length) return;
-  const activate = key => {
-    triggers.forEach(btn => {
-      const active = btn.dataset.reportTab === key;
-      btn.classList.toggle('is-active', active);
-      if (btn.getAttribute('role') === 'tab') btn.setAttribute('aria-selected', String(active));
-    });
-    panels.forEach(panel => {
-      panel.classList.toggle('is-active', panel.dataset.reportPanel === key);
-    });
-  };
-  triggers.forEach(btn => {
-    btn.addEventListener('click', () => activate(btn.dataset.reportTab));
-  });
-  const showcaseCta = $('btn-showcase-start');
-  if (showcaseCta) showcaseCta.addEventListener('click', () => showScreen('mode-select'));
-})();
 function startDiagnosticDirect(startFn) {
   const saved = readStored(QUALIFICATION_KEY, null);
   diagnosticQualificationProfile = (saved && Array.isArray(saved.qualifications) && saved.qualifications.length) ? saved : null;
@@ -10659,8 +10407,11 @@ document.querySelectorAll('[data-weekly-target]').forEach(btn => {
     refreshWeeklyGoal(getHistory());
   });
 });
-if ($('btn-daily-q-more')) {
-  $('btn-daily-q-more').addEventListener('click', () => startListeningPractice(5));
+if ($('btn-return-weak')) {
+  $('btn-return-weak').addEventListener('click', startWeakPractice);
+}
+if ($('btn-return-history')) {
+  $('btn-return-history').addEventListener('click', () => openHistory('home'));
 }
 if ($('btn-sa-rx')) {
   $('btn-sa-rx').addEventListener('click', () => {
@@ -10882,12 +10633,14 @@ function refreshResumeBanner() {
   const saved = getValidSavedSession();
   if (!saved) {
     banner.hidden = true;
+    syncTopBannersWrap();
     return;
   }
   const label = assessmentModeLabel(saved.assessmentMode, saved.isQuick);
   $('resume-banner-title').textContent = `中断中の「${label}診断」があります（${saved.index} / ${saved.questions.length}問 回答済み）`;
   $('resume-banner-sub').textContent = `経過 ${fmtDuration(saved.elapsedSeconds || 0)} · 回答データを保持しています`;
   banner.hidden = false;
+  syncTopBannersWrap();
 }
 
 function resumeSavedSession() {
@@ -12587,7 +12340,7 @@ initCloud();
   .fb-close:hover { background: var(--surface-hero, #eaeef2); transform: scale(1.04); }
   .fb-field { margin-top: 18px; }
   .fb-label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-primary, #24292f); }
-  .fb-label small { margin-left: 6px; font-weight: 500; color: var(--ink-muted, #8c959f); }
+  .fb-label small { margin-left: 6px; font-weight: 500; color: var(--ink-muted, #636c76); }
   .fb-select, .fb-text, .fb-input {
     width: 100%; margin-top: 7px; padding: 12px 14px; font: inherit; font-size: 15px; color: var(--ink-primary, #24292f);
     border: 0; border-radius: 16px; background: var(--surface-subtle, #f6f8fa);
@@ -12599,7 +12352,7 @@ initCloud();
     outline: none; background: #ffffff;
     box-shadow: 0 8px 20px rgba(1, 118, 240, 0.12), 0 0 0 2px var(--pop-blue, #0176f0);
   }
-  .fb-count { margin-top: 4px; text-align: right; font-family: var(--font-num); font-size: 11.5px; color: var(--ink-muted, #8c959f); font-variant-numeric: tabular-nums; }
+  .fb-count { margin-top: 4px; text-align: right; font-family: var(--font-num); font-size: 11.5px; color: var(--ink-muted, #636c76); font-variant-numeric: tabular-nums; }
   .fb-count.is-over { color: var(--ink-amber, #945d00); font-weight: 700; }
   .fb-stars { display: flex; gap: 8px; margin-top: 8px; }
   .fb-star {
@@ -12612,7 +12365,7 @@ initCloud();
   .fb-star[aria-pressed="true"] { border-color: var(--pop-blue, #0176f0); background: var(--tint-blue-bg, #e8f3ff); color: var(--ink-blue, #0058b8); }
   .fb-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
   .fb-error { margin-top: 14px; color: var(--ink-amber, #945d00); font-size: 13px; font-weight: 600; line-height: 1.6; }
-  .fb-note { margin-top: 12px; color: var(--ink-muted, #8c959f); font-size: 11.5px; line-height: 1.65; }
+  .fb-note { margin-top: 12px; color: var(--ink-muted, #636c76); font-size: 11.5px; line-height: 1.65; }
   .fb-submit { margin-top: 18px; }
   .fb-done { padding: 26px 4px 8px; text-align: center; }
   .fb-done .ic { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--tint-mint-bg, #e3f9f2); color: var(--ink-mint, #007a5a); font-size: 24px; font-weight: 700; }
@@ -12760,13 +12513,15 @@ const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxiEHd4hZIC8G
       returnFocus = document.activeElement;
       if (!done.hidden) { done.hidden = true; form.hidden = false; resetForm(); }
       overlay.hidden = false;
-      document.body.style.overflow = 'hidden';
+      if (typeof syncModalBackdropState === 'function') syncModalBackdropState();
+      else document.body.style.overflow = 'hidden';
       openedAt = Date.now();
       card.focus();
     }
     function closeFeedback() {
       overlay.hidden = true;
-      document.body.style.overflow = '';
+      if (typeof syncModalBackdropState === 'function') syncModalBackdropState();
+      else document.body.style.overflow = '';
       if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
       returnFocus = null;
     }
@@ -12894,6 +12649,6 @@ const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxiEHd4hZIC8G
   }
 })();
 </script>
-<script src="/assets/lexsophia-shell.js?v=6" defer></script>
+<script src="/assets/lexsophia-shell.js?v=7" defer></script>
 </body>
 </html>
