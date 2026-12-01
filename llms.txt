@@ -7,6 +7,8 @@
 - [TEAP 4技能対策トップ](https://mylexsophia.com/teap/): 通常版TEAP の Reading（60問）・Listening（50問・録音音声つき模試3セット）・Writing（Task A/B）・Speaking（模擬面接2セット）の無料演習。
 - [英検 準1級・2級 対策トップ](https://mylexsophia.com/eiken/): 英検 準1級・2級の15問レベル診断、録音音声＆和訳スクリプトつきリスニング演習（各10問）、2024年度新形式ライティング（英文要約・意見論述）演習。
 - [4試験スコア換算・比較シミュレーター](https://mylexsophia.com/toeic-eiken-ielts/): TOEIC L&R・TEAP・英検・IELTS・CEFR の目安対照と使い分けガイド。
+- [TOEICとTEAPの違い・使い分けガイド](https://mylexsophia.com/toeic-vs-teap/): ビジネス2技能と大学アカデミック4技能の違い・移行ポイント。
+- [IELTS Academic 試験形式・対策ガイド](https://mylexsophia.com/ielts/): IELTS Academic の4技能構成・バンドスコア目安・対策ガイド。
 - [マイ学習ダッシュボード](https://mylexsophia.com/dashboard/): 複数試験の学習履歴・連続学習日数・要復習問題を横断管理。
 
 ## TEAP 演習・対策ガイド
@@ -36,6 +38,7 @@
 - [英検準1級ライティング（要約・意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/pre1/)
 - [英検2級ライティング（要約・意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/grade2/)
 - [英検準1級と2級の違い・ステップアップ勉強法](https://mylexsophia.com/eiken/pre1-vs-grade2/)
+- [英検CSEスコアの仕組みと4技能バランス対策](https://mylexsophia.com/eiken/cse-score/)
 - [英検準1級・2級 二次試験（面接・スピーキング）対策ガイド](https://mylexsophia.com/eiken/speaking-guide/)
 
 ## サイトポリシー・サイトマップ

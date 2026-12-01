@@ -11,7 +11,7 @@
     { id: 'toeic', label: 'TOEIC', href: '/', status: 'live' },
     { id: 'teap', label: 'TEAP', href: '/teap/', status: 'live' },
     { id: 'eiken', label: '英検', href: '/eiken/', status: 'live' },
-    { id: 'ielts', label: 'IELTS', href: null, status: 'soon' }
+    { id: 'ielts', label: 'IELTS', href: '/ielts/', status: 'live' }
   ];
 
   const SOON_INFO = {
@@ -68,8 +68,8 @@
       '  <p id="lx-soon-desc"></p>',
       '  <ul class="lx-soon-list" id="lx-soon-list"></ul>',
       '  <div class="lx-soon-actions">',
-      '    <a class="lx-soon-btn lx-soon-btn--primary" href="/teap/">TEAP対策を見る</a>',
-      '    <a class="lx-soon-btn lx-soon-btn--ghost" href="/">TOEIC診断を見る</a>',
+      '    <a class="lx-soon-btn lx-soon-btn--primary" href="/ielts/">IELTS 試験ガイドを見る</a>',
+      '    <a class="lx-soon-btn lx-soon-btn--ghost" href="/toeic-eiken-ielts/">4試験スコア換算を見る</a>',
       '  </div>',
       '</div>'
     ].join('\n');
@@ -272,6 +272,45 @@
     wrap.appendChild(a);
   }
 
+  function mountArticleToc() {
+    if (!document.body || document.body.classList.contains('lx-hub-body')) return;
+    if (document.querySelector('.teap-app') || document.querySelector('.lx-toc')) return;
+    const main = document.querySelector('main.container');
+    if (!main) return;
+    const sections = Array.prototype.slice.call(main.querySelectorAll(':scope > section.section'));
+    const headings = [];
+    sections.forEach(function (sec, idx) {
+      const h2 = sec.querySelector(':scope > h2');
+      if (!h2) return;
+      const text = (h2.textContent || '').trim();
+      if (!text) return;
+      if (!h2.id) h2.id = 'sec-' + (idx + 1);
+      headings.push({ id: h2.id, text: text });
+    });
+    if (headings.length < 3) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'lx-toc';
+    nav.setAttribute('aria-label', 'この記事の目次');
+    const title = document.createElement('p');
+    title.className = 'lx-toc__title';
+    title.textContent = 'この記事の目次';
+    nav.appendChild(title);
+
+    const ol = document.createElement('ol');
+    ol.className = 'lx-toc__list';
+    headings.forEach(function (item) {
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + item.id;
+      link.textContent = item.text;
+      li.appendChild(link);
+      ol.appendChild(li);
+    });
+    nav.appendChild(ol);
+    main.insertBefore(nav, sections[0]);
+  }
+
   window.LexSophiaShell = {
     confirmExit: confirmExit
   };
@@ -281,6 +320,7 @@
     initCommandBoxes();
     mountFeedbackFab();
     enhanceSubpageBackLink();
+    mountArticleToc();
   }
 
   if (document.readyState === 'loading') {

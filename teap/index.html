@@ -10,11 +10,12 @@
 <link rel="icon" href="/teap/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/teap/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/teap/apple-touch-icon.png">
+<link rel="preload" as="image" href="/img/lexsophia-owls-hero-sm.png" imagesrcset="/img/lexsophia-owls-hero-sm.png 840w, /img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-assets/style.css">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=19">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=20">
 <link rel="stylesheet" href="/teap/assets/teap.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="LexSophia">
@@ -127,7 +128,7 @@
           <path d="M16 34L19 42L27 45L19 48L16 56L13 48L5 45L13 42L16 34Z" fill="#f5c749"/>
           <circle cx="31" cy="54" r="3.5" fill="#7d3bff"/>
         </svg>
-        <img src="/img/lexsophia-owls-hero.png" alt="" width="1080" height="426" decoding="async">
+        <img src="/img/lexsophia-owls-hero-sm.png" srcset="/img/lexsophia-owls-hero-sm.png 840w, /img/lexsophia-owls-hero.png 1080w" sizes="(max-width: 680px) 340px, 520px" alt="" width="1080" height="426" decoding="async" fetchpriority="high">
         <svg class="lx-hero-owls__spark lx-hero-owls__spark--right" viewBox="0 0 46 68" fill="none">
           <path d="M14 14L30 30M30 14L14 30" stroke="#19c6ec" stroke-width="9" stroke-linecap="round"/>
           <circle cx="24" cy="52" r="7" fill="#00a87e"/>
@@ -352,7 +353,9 @@
           <h3>LexSophia</h3>
           <ul>
             <li><a href="/">TOEIC 無料スコア診断</a></li>
+            <li><a href="/toeic-vs-teap/">TOEICとTEAPの違い・使い分け</a></li>
             <li><a href="/eiken/">英検 準1級・2級 診断</a></li>
+            <li><a href="/ielts/">IELTS Academic 対策ガイド</a></li>
             <li><a href="/dashboard/">マイ学習ダッシュボード</a></li>
             <li><a href="/toeic-eiken-ielts/">4試験スコア換算シミュレーター</a></li>
           </ul>
@@ -374,7 +377,7 @@
 </footer>
 
 <script src="/assets/lexsophia-progress.js"></script>
-<script src="/assets/lexsophia-shell.js?v=5" defer></script>
+<script src="/assets/lexsophia-shell.js?v=6" defer></script>
 <script>
 (function () {
   document.querySelectorAll('[data-drill-tab]').forEach(function (tab) {

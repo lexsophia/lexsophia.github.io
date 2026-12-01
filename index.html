@@ -128,10 +128,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/lexsophia-owls-hero.png" fetchpriority="high">
+<link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link rel="preload" as="script" href="assets/lexsophia-data.js">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=19">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=20">
 <style>
   :root {
     /* === Yoom Design System: Neutrals (UIの土台：70〜85%) === */
@@ -3546,7 +3546,7 @@
             <path d="M16 34L19 42L27 45L19 48L16 56L13 48L5 45L13 42L16 34Z" fill="#f5c749"/>
             <circle cx="31" cy="54" r="3.5" fill="#7d3bff"/>
           </svg>
-          <img class="hero-owls__img" src="img/lexsophia-owls-hero.png" alt="" width="1080" height="426" decoding="async" fetchpriority="high">
+          <img class="hero-owls__img" src="img/lexsophia-owls-hero-sm.png" srcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" sizes="(max-width: 680px) 340px, 520px" alt="" width="1080" height="426" decoding="async" fetchpriority="high">
           <svg class="hero-owls__spark hero-owls__spark--right" viewBox="0 0 46 68" fill="none">
             <path d="M14 14L30 30M30 14L14 30" stroke="#19c6ec" stroke-width="9" stroke-linecap="round"/>
             <circle cx="24" cy="52" r="7" fill="#0176f0"/>
@@ -12892,6 +12892,6 @@ const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxiEHd4hZIC8G
   }
 })();
 </script>
-<script src="/assets/lexsophia-shell.js?v=5" defer></script>
+<script src="/assets/lexsophia-shell.js?v=6" defer></script>
 </body>
 </html>
