@@ -1,0 +1,43 @@
+# LexSophia（レクソフィア）
+
+> 上智発の無料英語学習プラットフォーム。TOEIC L&R・通常版TEAP・英検（準1級・2級）の独自オリジナル問題による無料診断・問題演習・解説ガイドを、登録不要でブラウザから利用できます。すべての問題・スコア目安は LexSophia が独自に作成した非公式の学習コンテンツです。
+
+## 主要トップページ・共通ツール
+- [TOEIC 無料スコア診断・練習トップ](https://mylexsophia.com/): TOEIC L&R 形式の無料診断（クイック20問・Reading 20問・Listening 20問・総合40問）、パート別演習、弱点分析。
+- [TEAP 4技能対策トップ](https://mylexsophia.com/teap/): 通常版TEAP の Reading（60問）・Listening（50問・録音音声つき模試3セット）・Writing（Task A/B）・Speaking（模擬面接2セット）の無料演習。
+- [英検 準1級・2級 対策トップ](https://mylexsophia.com/eiken/): 英検 準1級・2級の15問レベル診断、録音音声＆和訳スクリプトつきリスニング演習（各10問）、2024年度新形式ライティング（英文要約・意見論述）演習。
+- [4試験スコア換算・比較シミュレーター](https://mylexsophia.com/toeic-eiken-ielts/): TOEIC L&R・TEAP・英検・IELTS・CEFR の目安対照と使い分けガイド。
+- [マイ学習ダッシュボード](https://mylexsophia.com/dashboard/): 複数試験の学習履歴・連続学習日数・要復習問題を横断管理。
+
+## TEAP 演習・対策ガイド
+- [TEAP Reading 60問フル模試](https://mylexsophia.com/teap/reading/)
+- [TEAP Reading クイック診断（12問）](https://mylexsophia.com/teap/quick-test/)
+- [TEAP Listening 50問演習（録音音声つき3セット）](https://mylexsophia.com/teap/listening/)
+- [TEAP Writing 演習（Task A 要約・Task B 統合論述）](https://mylexsophia.com/teap/writing/)
+- [TEAP Speaking 模擬面接（Part 1–4・2セット）](https://mylexsophia.com/teap/speaking/)
+- [TEAP 試験形式・問題数・時間配分ガイド](https://mylexsophia.com/teap/format/)
+- [TEAP Listening Part 1（1A・1B・1C）対策ガイド](https://mylexsophia.com/teap/listening/part-1/)
+- [TEAP Listening Part 2（2A・2B）対策とメモの取り方](https://mylexsophia.com/teap/listening/part-2/)
+- [TEAP Writing（Task A・Task B）対策ガイド](https://mylexsophia.com/teap/writing-guide/)
+- [TEAP Speaking（Part 1–4）形式解説・面接対策ガイド](https://mylexsophia.com/teap/speaking-guide/)
+- [TEAP 4技能の勉強順・対策ロードマップ](https://mylexsophia.com/teap/study-plan/)
+- [TEAP と英検（準1級・2級）の違い・選び方](https://mylexsophia.com/teap/vs-eiken/)
+- [通常版TEAP と TEAP CBT の違い](https://mylexsophia.com/teap/vs-cbt/)
+- [TEAP 公式見本問題・過去問の案内](https://mylexsophia.com/teap/past-papers/)
+
+## 英検（準1級・2級）演習・対策ガイド
+- [英検 準1級・2級 Reading 15問診断＆演習](https://mylexsophia.com/eiken/practice/)
+- [英検 準1級・2級 Listening 演習（各10問・録音音声＆和訳つき）](https://mylexsophia.com/eiken/listening/)
+- [英検 準1級・2級 新形式ライティング演習（要約＆意見論述）](https://mylexsophia.com/eiken/writing/)
+- [英検準1級リーディング 形式解説・対策ガイド](https://mylexsophia.com/eiken/reading/pre1/)
+- [英検2級リーディング 形式解説・対策ガイド](https://mylexsophia.com/eiken/reading/grade2/)
+- [英検準1級リスニング 形式解説・対策ガイド](https://mylexsophia.com/eiken/listening/pre1/)
+- [英検2級リスニング 形式解説・対策ガイド](https://mylexsophia.com/eiken/listening/grade2/)
+- [英検準1級ライティング（要約・意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/pre1/)
+- [英検2級ライティング（要約・意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/grade2/)
+- [英検準1級と2級の違い・ステップアップ勉強法](https://mylexsophia.com/eiken/pre1-vs-grade2/)
+- [英検準1級・2級 二次試験（面接・スピーキング）対策ガイド](https://mylexsophia.com/eiken/speaking-guide/)
+
+## サイトポリシー・サイトマップ
+- [プライバシーポリシー・利用規約](https://mylexsophia.com/privacy/)
+- [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)

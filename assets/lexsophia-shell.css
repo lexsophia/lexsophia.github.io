@@ -2570,13 +2570,27 @@ body[data-exam="eiken"] .lx-choice.is-selected {
     gap: 4px;
   }
   body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav:not(:has(.cta)) {
-    justify-content: flex-start;
-    padding-right: 16px;
-    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent);
-    mask-image: linear-gradient(to right, #000 86%, transparent);
+    justify-content: flex-end;
+  }
+  body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav:not(:has(.cta)) a:not(:first-child) {
+    display: none;
+  }
+  body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav:not(:has(.cta)) a:first-child {
+    background: var(--lx-ink);
+    color: #ffffff !important;
+    border-radius: 9999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
   }
   body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav:has(.cta) a:not(.cta) {
     display: none;
+  }
+  body:not(.lx-hub-body) main table:not(.teap-table) {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
   }
   body:not(.lx-hub-body) header:not(.brandbar):not(.lx-brandbar) nav::-webkit-scrollbar {
     display: none;
