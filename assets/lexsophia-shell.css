@@ -2618,6 +2618,52 @@ body[data-exam="eiken"] .lx-choice.is-selected {
     padding: 7px 12px;
     font-size: 11.5px;
   }
+  .lx-fb-fab__ext {
+    display: none;
+  }
+  /* Mobile above-the-fold tightening for guide & subpages */
+  .lx-subpage-bar {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .lx-subpage-back {
+    padding: 5px 11px;
+    font-size: 11.5px;
+  }
+  body:not(.lx-hub-body) main.container h1 {
+    font-size: clamp(21px, 5.8vw, 28px);
+    line-height: 1.32;
+    margin: 8px 0 10px;
+  }
+  body:not(.lx-hub-body) main.container .lede {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .teap-pill-row {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .teap-pill-row .teap-pill {
+    font-size: 11.5px;
+    padding: 4px 10px;
+  }
+  /* Mobile comparison table & Bento sub-card polish */
+  .teap-table th,
+  .teap-table td {
+    padding: 9px 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .teap-table th {
+    white-space: nowrap;
+  }
+  .lx-aio-card {
+    padding: 12px 13px;
+  }
+  .lx-aio-card__val small {
+    font-size: 10.5px;
+  }
 }
 
 /* Subpage Breadcrumb + Return Pill Row */

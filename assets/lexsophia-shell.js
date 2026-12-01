@@ -226,7 +226,8 @@
     fab.type = 'button';
     fab.className = 'lx-fb-fab';
     fab.setAttribute('aria-haspopup', 'dialog');
-    fab.innerHTML = '<span>ご意見・不具合報告</span>';
+    fab.setAttribute('aria-label', 'ご意見・不具合報告');
+    fab.innerHTML = '<span>ご意見<span class="lx-fb-fab__ext">・不具合報告</span></span>';
     fab.addEventListener('click', function () {
       const backdrop = ensureModal();
       const badge = backdrop.querySelector('#lx-soon-badge');
