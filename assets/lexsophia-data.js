@@ -54,207 +54,468 @@ const PART_NAMES = {
    ===================================================================== */
 
 const PASSAGES = {
-  p6_relocation: {
-    part: 6, type: "email",
-    header: "Dear Mr. Lindqvist,",
-    body: "Thank you for choosing Northgate Business Solutions for your office relocation. We are writing to confirm that your move has been scheduled for Saturday, August 22, [11] at 8:00 A.M.\n\nOur crew will arrive with all of the necessary packing materials. [12] Items that have not been boxed by the time the crew arrives may be subject to an additional packing fee.\n\nPlease note that our standard insurance covers damage of up to $5,000 at no extra charge. [13], this coverage does not apply to electronic equipment valued at more than $5,000. Customers transporting such items are advised to purchase supplementary coverage, which can be added to your contract at any time before the move date.\n\nIf you have any questions or need to [14] the schedule, please contact your move coordinator, Amelia Ruiz, at 555-0142.\n\nSincerely,\nNorthgate Business Solutions"
-  },
-  p7_expense: {
-    part: 7, type: "notice",
-    header: "Kestrel Analytics\nNotice to all employees: New travel reimbursement procedure",
-    body: "Beginning July 1, all requests for travel reimbursement must be submitted through the ExpenseHub portal rather than on paper forms. Receipts should be photographed and uploaded at the time each expense is incurred. Requests submitted more than 30 days after the travel date will not be approved without written authorization from a department head.\n\nEmployees who have not yet activated their ExpenseHub accounts should do so before their next business trip. Activation instructions were sent to all staff on June 3; anyone who did not receive them should contact the IT Service Desk. Training sessions will be held in Conference Room 2B on June 18 and June 25 at 10:00 A.M. Attendance is optional but strongly recommended for employees who travel frequently.\n\nPaper forms received after July 1 will be returned to the sender unprocessed."
-  },
-  p7_print: {
-    part: 7, type: "double email",
-    sections: [
-      { header: "From: Lena Brandt, Events Coordinator, Verve Media\nTo: Solstice Print Group\nSubject: Quote request: conference brochures\nDate: March 2", body: "Verve Media is preparing brochures for the Coastal Marketing Summit on April 14. We need 1,500 copies of a 12-page, full-color brochure printed on recycled paper and delivered to our Bristol office no later than April 7. Could you send a quote by March 6? We would also like to know whether a discount is available for orders of more than 1,000 copies." },
-      { header: "From: Tomas Rivera, Account Manager, Solstice Print Group\nTo: Lena Brandt\nSubject: RE: Quote request: conference brochures\nDate: March 4", body: "Thank you for your inquiry. The price includes free delivery to Bristol, and orders of 1,000 copies or more automatically qualify for a 10 percent discount, which has already been applied. Our recycled stock is on back order and is not expected until March 27. Because printing takes five business days, we cannot guarantee delivery before April 7 on that paper. Standard coated stock is available immediately at the same price. Please let us know your choice by March 11." }
-    ]
-  },
-  p6_training: {
-    part: 6, type: "memo",
-    header: "To: All Branch Managers\nSubject: Customer-service workshop",
-    body: "Next month, Blue Harbor Bank will introduce a new customer-service training program for all branch employees. Each branch manager is responsible for selecting two employees to attend the first workshop, [71] on October 8 at the central training center.\n\nThe session will focus on handling difficult customer situations and explaining new digital-banking services clearly. [72] Participants will also practice responding to common questions through short role-play activities.\n\nBecause space is limited, managers should submit the names of their selected employees no later than September 25. [73], any substitutions made after that date must be approved by the training coordinator.\n\nManagers who need additional information should [74] the Human Resources portal, where a detailed schedule and preparation guide are available."
-  },
-  p6_subscription: {
-    part: 6, type: "customer email",
-    header: "Subject: Renewal of your DataScope subscription",
-    body: "Dear Ms. Anders,\n\nThank you for using DataScope Professional. Your annual subscription is scheduled to expire on November 30. To ensure uninterrupted access, we recommend [75] your account before that date.\n\nCustomers who renew for another full year will receive a 15 percent discount. [76] The discounted price will appear automatically when you sign in to your account and select the annual plan.\n\nPlease note that payment information stored in your account may need to be updated if your credit card has recently expired. [77], the renewal cannot be processed until valid payment information is provided.\n\nIf you have questions about your subscription, please [78] our customer support team through the online help center.\n\nSincerely,\nDataScope Customer Care"
-  },
-  p6_facility: {
-    part: 6, type: "announcement",
-    header: "Facilities Department Announcement",
-    body: "The east entrance of the Hawthorne Office Center will be closed from January 12 through January 16 while new security gates are installed. During this period, all employees and visitors should [79] the west entrance on Pine Street.\n\nSecurity staff will be stationed there throughout business hours to assist visitors. [80] Employees are advised to allow a few extra minutes when arriving in the morning because temporary lines may form.\n\nDelivery drivers should continue to use the loading area behind the building. [81], large deliveries scheduled for January 13 must be moved to another date because the rear access road will be resurfaced that day.\n\nWe apologize for any inconvenience and appreciate your [82] during this temporary closure."
-  },
-  p7_library_event: {
-    part: 7, type: "web notice",
-    header: "Riverton Public Library — Evening Author Talk",
-    body: "On Thursday, May 21, the Riverton Public Library will host novelist Dana Cole for a discussion of her newest book, The Quiet Crossing. The event begins at 6:30 P.M. in the second-floor lecture room and is free to the public. Seating is limited to 120 people, so advance registration is recommended.\n\nRegistered guests should arrive by 6:20 P.M. After that time, unclaimed seats may be offered to walk-in visitors. Copies of Ms. Cole's books will be available for purchase in the lobby before and after the talk. The author will sign books only after the discussion has ended.\n\nBecause the library parking lot is being resurfaced, visitors are encouraged to use the municipal garage on King Street, where parking is free after 6:00 P.M."
-  },
-  p7_vendor_invoice: {
-    part: 7, type: "double passage",
-    sections: [
-      { header: "From: Mira Shah, Office Manager\nTo: Accounts Payable\nSubject: Invoice 8841", body: "I reviewed the attached invoice from GreenLine Office Supply. Most of the order arrived on Tuesday, but the six adjustable monitor stands listed on the invoice were not included in the delivery. GreenLine told me this morning that the stands are temporarily out of stock and will be shipped separately next week. Please process payment for the items we received, but hold payment for the stands until they arrive." },
-      { header: "Invoice 8841 — GreenLine Office Supply", body: "Printer paper: 20 boxes — delivered\nDesk organizers: 12 — delivered\nAdjustable monitor stands: 6 — back ordered\nDelivery fee: waived for orders over $500\nPayment terms: due within 30 days of delivery" }
-    ]
-  },
-  p7_train_schedule: {
-    part: 7, type: "schedule notice",
-    header: "North Coast Rail — Weekend Service Update",
-    body: "Due to bridge maintenance, trains between Harbor City and Milltown will operate on a revised schedule this Saturday and Sunday. The 8:10 A.M. express from Harbor City will depart at 8:35 A.M. and will make all local stops. The 9:20 A.M. express is canceled.\n\nPassengers traveling from Harbor City to Lakeside before 10:00 A.M. should use the 7:40 A.M. local or the revised 8:35 A.M. service. Normal service is expected to resume on Monday.\n\nTickets for canceled trains may be used on any other North Coast Rail service on the same day without an additional fee. Passengers who decide not to travel may request a refund through the company's website."
-  },
-  p7_hotel_reviews: {
-    part: 7, type: "double passage",
-    sections: [
-      { header: "Harbor View Hotel — Spring Business Package", body: "Book a two-night stay between March 1 and May 31 and receive complimentary breakfast, late checkout at 2:00 P.M., and one free airport shuttle ride. The package is available only for reservations made directly through the hotel's website. Meeting-room rental is not included." },
-      { header: "From: Claire Morgan\nTo: Harbor View Hotel\nSubject: Reservation H4821", body: "I booked two nights for April 18–20 through your website using the Spring Business Package. My flight arrives at 9:15 P.M. on April 18. Could you confirm whether the complimentary shuttle operates that late? I will also need a small meeting room for three hours on April 19. Please let me know the rental price." }
-    ]
-  },
-  p7_software_update: {
-    part: 7, type: "internal memo",
-    header: "Internal Memo — Orion Project Software Update",
-    body: "Beginning next Tuesday, all employees in the design department must use version 6.4 of Orion Project Software. The update includes a new file-sharing feature and several security improvements. Computers connected to the company network will install the update automatically overnight on Monday.\n\nEmployees working remotely should open the Orion updater before Tuesday morning and follow the on-screen instructions. The installation takes approximately 15 minutes and requires the computer to restart once. Any unsaved work will be lost during the restart.\n\nA short online tutorial covering the new sharing feature will be available on the Learning Portal beginning Monday afternoon. Staff members who experience installation problems should contact Technical Support rather than reinstalling the program themselves."
-  },
-  p7_job_fair: {
-    part: 7, type: "double passage",
-    sections: [
-      { header: "Metro Career Expo — September 12", body: "Riverside Convention Hall, 10:00 A.M.–4:00 P.M.\nMore than 60 employers from technology, finance, retail, and hospitality will attend. Admission is free for students and recent graduates who register online by September 10. Walk-in admission is $8. Resume-review appointments are available in 20-minute time slots and must be booked in advance." },
-      { header: "From: Elena Park, Campus Recruiter\nTo: Marketing Club Members\nSubject: Metro Career Expo", body: "Our company will have a booth at the Metro Career Expo next Saturday. I will be there from 10:00 A.M. until 1:30 P.M., and my colleague Jordan Lee will take over afterward. If you plan to stop by, bring a printed résumé; we can give brief feedback between scheduled interviews. Please note that our company is not participating in the official resume-review appointments listed on the event website." }
-    ]
-  },
-  p7_bakery: {     part: 7, type: "article",     header: "Golden Crust Bakery to Open Three New Locations",     body: "Golden Crust Bakery, a regional chain known for its sourdough bread, will open three new locations by the end of this year, the company announced on Tuesday. The expansion will bring the total number of shops to seven and includes the company's first location outside Oregon, in Austin, Texas.\n\nFounder and CEO Maria Chen started Golden Crust in 2011, selling loaves from a stall at a Portland farmers market. The business has grown steadily since then, with sales rising 18 percent last year as demand for its baked goods increased among both retail and wholesale customers.\n\nUnlike the existing shops, the new locations will include small classroom spaces where customers can take baking courses taught by the company's bakers. The company also plans to hire about sixty additional employees across the three sites. Applications for the Austin store open next month, and the company says it will give priority to applicants with experience in food service."   },   p7_delivery: {     part: 7, type: "double email",     sections: [       { header: "From: Daniel Osei, Operations Manager, Hartley Furniture\nTo: Grace Liu, SwiftLine Logistics\nSubject: Change to Saturday delivery schedule\nDate: October 14", body: "Dear Ms. Liu,\n\nI am writing to request a change to our regular delivery arrangement. Beginning in November, our showroom will be closed on Saturdays for approximately two months while the building is renovated. We would therefore like to move our weekly delivery of display furniture from Saturday to Friday, starting the first week of November.\n\nCould you let me know whether Friday delivery is possible, and whether the change would affect the delivery fees we currently pay? We would like to keep the same morning time slot if it is available.\n\nThank you for your help.\n\nDaniel Osei" },       { header: "From: Grace Liu, SwiftLine Logistics\nTo: Daniel Osei, Operations Manager, Hartley Furniture\nSubject: Re: Change to Saturday delivery schedule\nDate: October 15", body: "Dear Mr. Osei,\n\nThank you for your message. We can move your deliveries to Fridays beginning November 7. If you confirm the new schedule by October 28, there will be no additional charge for the change.\n\nOne point to note: because of heavy traffic on Fridays, deliveries scheduled after 2:00 P.M. sometimes arrive later than planned. Since you prefer a morning slot, this should not affect you. Your usual arrival time of between 9:00 and 10:00 A.M. is available on Fridays.\n\nPlease reply by October 28 to confirm.\n\nGrace Liu" }     ]   }
-,
-  p6_workshop: {     part: 6, type: "notice",     header: "Riverton Community Center — Weekend Photography Workshop",     body: "Riverton Community Center will offer a two-day photography workshop on Saturday, November 21, and Sunday, November 22. The workshop is intended for beginners who want to learn how to take better photographs with a digital camera.\n\nParticipants will practice taking photographs indoors and outdoors, and [91] will receive individual comments from the instructor, Ms. Paula Grant, at the end of each day. [92]\n\nBecause the class is limited to fifteen people, early registration is recommended. To register, please visit the center's front desk [93] November 14. The fee of $45 includes all course materials.\n\nWe look forward to your [94] in this popular program."   },
-  p7_marathon: {     part: 7, type: "web notice",     header: "City Marathon: Road Closures and Event Information",     body: "The annual Riverside City Marathon will take place on Sunday, October 18, starting at 8:00 A.M. in Central Park. Approximately 12,000 runners are expected to participate in this year's event.\n\nTo ensure the safety of the runners, several roads in the city center will be closed to traffic between 7:00 A.M. and 2:00 P.M. These include River Road, Bridge Street, and the northern section of Harbor Avenue. Drivers who normally use these roads are advised to use the East Bypass instead. Bus routes 4 and 9 will also be detoured during the closure.\n\nResidents who live along the marathon route and need to travel on Sunday morning should contact the event office by October 12 to request a temporary parking permit for the garage on Fifth Street, where spaces will be available free of charge."   },
-  p7_course: {     part: 7, type: "double passage",     sections: [       { header: "Sakura Cooking Studio — Weekend Courses (November)", body: "Sakura Cooking Studio offers two weekend courses in November. The Baking Basics course meets on Saturdays from 10:00 A.M. to 1:00 P.M. and covers breads, cakes, and pastries. The World Cuisine course meets on Sundays from 11:00 A.M. to 2:00 P.M.; each week focuses on the dishes of a different country. Both courses run for four weeks and cost $160, including ingredients. Students must bring their own aprons." },       { header: "From: Emily Ross\nTo: Sakura Cooking Studio\nSubject: Course inquiry\nDate: October 20", body: "Hello,\n\nI am interested in joining one of your November courses, but I work on Saturday mornings, so I can only attend a class held on another day. Also, I am allergic to nuts. Could you tell me whether the dishes in the course I can take include nuts, and whether substitutions are possible?\n\nThank you,\nEmily Ross" }     ]   },
-  p7_apartment: {     part: 7, type: "advertisement",     header: "Sunnyvale Apartments — Now Leasing",     body: "Sunnyvale Apartments is now leasing one- and two-bedroom units for occupancy starting December 1. Monthly rent starts at $950 for a one-bedroom unit and $1,300 for a two-bedroom unit, including water and parking.\n\nAll units feature a modern kitchen, in-unit laundry facilities, and access to a shared fitness center. A community room can be reserved free of charge by residents for private events.\n\nAn open house will be held on Saturday, November 14, from 10:00 A.M. to 4:00 P.M. Visitors can tour model units and speak with the leasing staff. Applications submitted during the open house will have the $50 application fee waived."   },
-  p7_deadline: {     part: 7, type: "email",     header: "From: Ken Watanabe, Project Manager\nTo: Project Team\nSubject: Change to the Atlas Project Deadline\nDate: November 2",     body: "Hi everyone,\n\nI'm writing to let you know that the client has agreed to extend the deadline for the Atlas project by one week. Our final report is now due on November 20 instead of November 13.\n\nBecause of this change, the review meeting scheduled for this Friday will be moved to next Tuesday at 10:00 A.M. Please use the extra time to check your sections carefully rather than rushing to finish.\n\nIf the new deadline causes any problems with your other assignments, please let me know by Wednesday so we can adjust workloads.\n\nBest regards,\nKen Watanabe"   },
-  p7_hiring: {     part: 7, type: "double passage",     sections: [       { header: "Job Posting: Bilingual Customer Support Representative — NovaTel Communications", body: "NovaTel Communications is seeking a customer support representative for its international help desk. Applicants must have at least three years of customer service experience and be able to communicate fluently in English and Spanish. The position involves answering customer inquiries by phone and e-mail in both languages. Working hours are Monday to Friday, 9:00 A.M. to 5:00 P.M. Interested candidates should apply online by November 25." },       { header: "From: Lucia Fernandez\nTo: NovaTel Hiring Team\nSubject: Application for Customer Support Representative\nDate: November 5", body: "Dear Hiring Team,\n\nI would like to apply for the customer support representative position. For the past four years, I have worked at a hotel front desk, where I assisted guests from many countries. I grew up in Mexico and speak Spanish at home, and I use English at work every day.\n\nI am available to start in early December and would welcome the opportunity to discuss my application in an interview.\n\nSincerely,\nLucia Fernandez" }     ]   },
-  p7_market: {     part: 7, type: "article",     header: "Hillcrest Farmers Market Marks Ten Years",     body: "The Hillcrest Farmers Market celebrated its tenth anniversary on Saturday, with more than forty local vendors and an estimated 3,000 visitors attending the special event. What began in 2016 as a small weekend market with eight stalls has grown into one of the city's most popular weekly attractions.\n\nOrganizers announced on Saturday that, starting next spring, the market will also open on Wednesday evenings at a second location in the Riverside district, in response to requests from residents who cannot visit on weekends.\n\nThe market is known for its fresh produce, baked goods, and handmade crafts. Admission is free, and parking is available at the community center next to the market site."   },
-"p6_conference": {
+ "p6_relocation": {
+  "part": 6,
+  "type": "email",
+  "header": "Dear Mr. Lindqvist,",
+  "body": "Thank you for choosing Northgate Business Solutions for your office relocation. We are writing to confirm that your move has been scheduled for Saturday, August 22, [11] at 8:00 A.M.\n\nOur crew will arrive with all of the necessary packing materials. [12] Items that have not been boxed by the time the crew arrives may be subject to an additional packing fee.\n\nPlease note that our standard insurance covers damage of up to $5,000 at no extra charge. [13], this coverage does not apply to electronic equipment valued at more than $5,000. Customers transporting such items are advised to purchase supplementary coverage, which can be added to your contract at any time before the move date.\n\nIf you have any questions or need to [14] the schedule, please contact your move coordinator, Amelia Ruiz, at 555-0142.\n\nSincerely,\nNorthgate Business Solutions"
+ },
+ "p7_expense": {
+  "part": 7,
+  "type": "notice",
+  "header": "Kestrel Analytics\nNotice to all employees: New travel reimbursement procedure",
+  "body": "Beginning July 1, all requests for travel reimbursement must be submitted through the ExpenseHub portal rather than on paper forms. Receipts should be photographed and uploaded at the time each expense is incurred. Requests submitted more than 30 days after the travel date will not be approved without written authorization from a department head.\n\nEmployees who have not yet activated their ExpenseHub accounts should do so before their next business trip. Activation instructions were sent to all staff on June 3; anyone who did not receive them should contact the IT Service Desk. Training sessions will be held in Conference Room 2B on June 18 and June 25 at 10:00 A.M. Attendance is optional but strongly recommended for employees who travel frequently.\n\nPaper forms received after July 1 will be returned to the sender unprocessed."
+ },
+ "p7_print": {
+  "part": 7,
+  "type": "double email",
+  "sections": [
+   {
+    "header": "From: Lena Brandt, Events Coordinator, Verve Media\nTo: Solstice Print Group\nSubject: Quote request: conference brochures\nDate: March 2",
+    "body": "Verve Media is preparing brochures for the Coastal Marketing Summit on April 14. We need 1,500 copies of a 12-page, full-color brochure printed on recycled paper and delivered to our Bristol office no later than April 7. Could you send a quote by March 6? We would also like to know whether a discount is available for orders of more than 1,000 copies."
+   },
+   {
+    "header": "From: Tomas Rivera, Account Manager, Solstice Print Group\nTo: Lena Brandt\nSubject: RE: Quote request: conference brochures\nDate: March 4",
+    "body": "Thank you for your inquiry. The price includes free delivery to Bristol, and orders of 1,000 copies or more automatically qualify for a 10 percent discount, which has already been applied. Our recycled stock is on back order and is not expected until March 27. Because printing takes five business days, we cannot guarantee delivery before April 7 on that paper. Standard coated stock is available immediately at the same price. Please let us know your choice by March 11."
+   }
+  ]
+ },
+ "p6_training": {
+  "part": 6,
+  "type": "memo",
+  "header": "To: All Branch Managers\nSubject: Customer-service workshop",
+  "body": "Next month, Blue Harbor Bank will introduce a new customer-service training program for all branch employees. Each branch manager is responsible for selecting two employees to attend the first workshop, [71] on October 8 at the central training center.\n\nThe session will focus on handling difficult customer situations and explaining new digital-banking services clearly. [72] Participants will also practice responding to common questions through short role-play activities.\n\nBecause space is limited, managers should submit the names of their selected employees no later than September 25. [73], any substitutions made after that date must be approved by the training coordinator.\n\nManagers who need additional information should [74] the Human Resources portal, where a detailed schedule and preparation guide are available."
+ },
+ "p6_subscription": {
+  "part": 6,
+  "type": "customer email",
+  "header": "Subject: Renewal of your DataScope subscription",
+  "body": "Dear Ms. Anders,\n\nThank you for using DataScope Professional. Your annual subscription is scheduled to expire on November 30. To ensure uninterrupted access, we recommend [75] your account before that date.\n\nCustomers who renew for another full year will receive a 15 percent discount. [76] The discounted price will appear automatically when you sign in to your account and select the annual plan.\n\nPlease note that payment information stored in your account may need to be updated if your credit card has recently expired. [77], the renewal cannot be processed until valid payment information is provided.\n\nIf you have questions about your subscription, please [78] our customer support team through the online help center.\n\nSincerely,\nDataScope Customer Care"
+ },
+ "p6_facility": {
+  "part": 6,
+  "type": "announcement",
+  "header": "Facilities Department Announcement",
+  "body": "The east entrance of the Hawthorne Office Center will be closed from January 12 through January 16 while new security gates are installed. During this period, all employees and visitors should [79] the west entrance on Pine Street.\n\nSecurity staff will be stationed there throughout business hours to assist visitors. [80] Employees are advised to allow a few extra minutes when arriving in the morning because temporary lines may form.\n\nDelivery drivers should continue to use the loading area behind the building. [81], large deliveries scheduled for January 13 must be moved to another date because the rear access road will be resurfaced that day.\n\nWe apologize for any inconvenience and appreciate your [82] during this temporary closure."
+ },
+ "p7_library_event": {
+  "part": 7,
+  "type": "web notice",
+  "header": "Riverton Public Library — Evening Author Talk",
+  "body": "On Thursday, May 21, the Riverton Public Library will host novelist Dana Cole for a discussion of her newest book, The Quiet Crossing. The event begins at 6:30 P.M. in the second-floor lecture room and is free to the public. Seating is limited to 120 people, so advance registration is recommended.\n\nRegistered guests should arrive by 6:20 P.M. After that time, unclaimed seats may be offered to walk-in visitors. Copies of Ms. Cole's books will be available for purchase in the lobby before and after the talk. The author will sign books only after the discussion has ended.\n\nBecause the library parking lot is being resurfaced, visitors are encouraged to use the municipal garage on King Street, where parking is free after 6:00 P.M."
+ },
+ "p7_vendor_invoice": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "From: Mira Shah, Office Manager\nTo: Accounts Payable\nSubject: Invoice 8841",
+    "body": "I reviewed the attached invoice from GreenLine Office Supply. Most of the order arrived on Tuesday, but the six adjustable monitor stands listed on the invoice were not included in the delivery. GreenLine told me this morning that the stands are temporarily out of stock and will be shipped separately next week. Please process payment for the items we received, but hold payment for the stands until they arrive."
+   },
+   {
+    "header": "Invoice 8841 — GreenLine Office Supply",
+    "body": "Printer paper: 20 boxes — delivered\nDesk organizers: 12 — delivered\nAdjustable monitor stands: 6 — back ordered\nDelivery fee: waived for orders over $500\nPayment terms: due within 30 days of delivery"
+   }
+  ]
+ },
+ "p7_train_schedule": {
+  "part": 7,
+  "type": "schedule notice",
+  "header": "North Coast Rail — Weekend Service Update",
+  "body": "Due to bridge maintenance, trains between Harbor City and Milltown will operate on a revised schedule this Saturday and Sunday. The 8:10 A.M. express from Harbor City will depart at 8:35 A.M. and will make all local stops. The 9:20 A.M. express is canceled.\n\nPassengers traveling from Harbor City to Lakeside before 10:00 A.M. should use the 7:40 A.M. local or the revised 8:35 A.M. service. Normal service is expected to resume on Monday.\n\nTickets for canceled trains may be used on any other North Coast Rail service on the same day without an additional fee. Passengers who decide not to travel may request a refund through the company's website."
+ },
+ "p7_hotel_reviews": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Harbor View Hotel — Spring Business Package",
+    "body": "Book a two-night stay between March 1 and May 31 and receive complimentary breakfast, late checkout at 2:00 P.M., and one free airport shuttle ride. The package is available only for reservations made directly through the hotel's website. Meeting-room rental is not included."
+   },
+   {
+    "header": "From: Claire Morgan\nTo: Harbor View Hotel\nSubject: Reservation H4821",
+    "body": "I booked two nights for April 18–20 through your website using the Spring Business Package. My flight arrives at 9:15 P.M. on April 18. Could you confirm whether the complimentary shuttle operates that late? I will also need a small meeting room for three hours on April 19. Please let me know the rental price."
+   }
+  ]
+ },
+ "p7_software_update": {
+  "part": 7,
+  "type": "internal memo",
+  "header": "Internal Memo — Orion Project Software Update",
+  "body": "Beginning next Tuesday, all employees in the design department must use version 6.4 of Orion Project Software. The update includes a new file-sharing feature and several security improvements. Computers connected to the company network will install the update automatically overnight on Monday.\n\nEmployees working remotely should open the Orion updater before Tuesday morning and follow the on-screen instructions. The installation takes approximately 15 minutes and requires the computer to restart once. Any unsaved work will be lost during the restart.\n\nA short online tutorial covering the new sharing feature will be available on the Learning Portal beginning Monday afternoon. Staff members who experience installation problems should contact Technical Support rather than reinstalling the program themselves."
+ },
+ "p7_job_fair": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Metro Career Expo — September 12",
+    "body": "Riverside Convention Hall, 10:00 A.M.–4:00 P.M.\nMore than 60 employers from technology, finance, retail, and hospitality will attend. Admission is free for students and recent graduates who register online by September 10. Walk-in admission is $8. Resume-review appointments are available in 20-minute time slots and must be booked in advance."
+   },
+   {
+    "header": "From: Elena Park, Campus Recruiter\nTo: Marketing Club Members\nSubject: Metro Career Expo",
+    "body": "Our company will have a booth at the Metro Career Expo next Saturday. I will be there from 10:00 A.M. until 1:30 P.M., and my colleague Jordan Lee will take over afterward. If you plan to stop by, bring a printed résumé; we can give brief feedback between scheduled interviews. Please note that our company is not participating in the official resume-review appointments listed on the event website."
+   }
+  ]
+ },
+ "p7_bakery": {
+  "part": 7,
+  "type": "article",
+  "header": "Golden Crust Bakery to Open Three New Locations",
+  "body": "Golden Crust Bakery, a regional chain known for its sourdough bread, will open three new locations by the end of this year, the company announced on Tuesday. The expansion will bring the total number of shops to seven and includes the company's first location outside Oregon, in Austin, Texas.\n\nFounder and CEO Maria Chen started Golden Crust in 2011, selling loaves from a stall at a Portland farmers market. The business has grown steadily since then, with sales rising 18 percent last year as demand for its baked goods increased among both retail and wholesale customers.\n\nUnlike the existing shops, the new locations will include small classroom spaces where customers can take baking courses taught by the company's bakers. The company also plans to hire about sixty additional employees across the three sites. Applications for the Austin store open next month, and the company says it will give priority to applicants with experience in food service."
+ },
+ "p7_delivery": {
+  "part": 7,
+  "type": "double email",
+  "sections": [
+   {
+    "header": "From: Daniel Osei, Operations Manager, Hartley Furniture\nTo: Grace Liu, SwiftLine Logistics\nSubject: Change to Saturday delivery schedule\nDate: October 14",
+    "body": "Dear Ms. Liu,\n\nI am writing to request a change to our regular delivery arrangement. Beginning in November, our showroom will be closed on Saturdays for approximately two months while the building is renovated. We would therefore like to move our weekly delivery of display furniture from Saturday to Friday, starting the first week of November.\n\nCould you let me know whether Friday delivery is possible, and whether the change would affect the delivery fees we currently pay? We would like to keep the same morning time slot if it is available.\n\nThank you for your help.\n\nDaniel Osei"
+   },
+   {
+    "header": "From: Grace Liu, SwiftLine Logistics\nTo: Daniel Osei, Operations Manager, Hartley Furniture\nSubject: Re: Change to Saturday delivery schedule\nDate: October 15",
+    "body": "Dear Mr. Osei,\n\nThank you for your message. We can move your deliveries to Fridays beginning November 7. If you confirm the new schedule by October 28, there will be no additional charge for the change.\n\nOne point to note: because of heavy traffic on Fridays, deliveries scheduled after 2:00 P.M. sometimes arrive later than planned. Since you prefer a morning slot, this should not affect you. Your usual arrival time of between 9:00 and 10:00 A.M. is available on Fridays.\n\nPlease reply by October 28 to confirm.\n\nGrace Liu"
+   }
+  ]
+ },
+ "p6_workshop": {
+  "part": 6,
+  "type": "notice",
+  "header": "Riverton Community Center — Weekend Photography Workshop",
+  "body": "Riverton Community Center will offer a two-day photography workshop on Saturday, November 21, and Sunday, November 22. The workshop is intended for beginners who want to learn how to take better photographs with a digital camera.\n\nParticipants will practice taking photographs indoors and outdoors, and [91] will receive individual comments from the instructor, Ms. Paula Grant, at the end of each day. [92]\n\nBecause the class is limited to fifteen people, early registration is recommended. To register, please visit the center's front desk [93] November 14. The fee of $45 includes all course materials.\n\nWe look forward to your [94] in this popular program."
+ },
+ "p7_marathon": {
+  "part": 7,
+  "type": "web notice",
+  "header": "City Marathon: Road Closures and Event Information",
+  "body": "The annual Riverside City Marathon will take place on Sunday, October 18, starting at 8:00 A.M. in Central Park. Approximately 12,000 runners are expected to participate in this year's event.\n\nTo ensure the safety of the runners, several roads in the city center will be closed to traffic between 7:00 A.M. and 2:00 P.M. These include River Road, Bridge Street, and the northern section of Harbor Avenue. Drivers who normally use these roads are advised to use the East Bypass instead. Bus routes 4 and 9 will also be detoured during the closure.\n\nResidents who live along the marathon route and need to travel on Sunday morning should contact the event office by October 12 to request a temporary parking permit for the garage on Fifth Street, where spaces will be available free of charge."
+ },
+ "p7_course": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Sakura Cooking Studio — Weekend Courses (November)",
+    "body": "Sakura Cooking Studio offers two weekend courses in November. The Baking Basics course meets on Saturdays from 10:00 A.M. to 1:00 P.M. and covers breads, cakes, and pastries. The World Cuisine course meets on Sundays from 11:00 A.M. to 2:00 P.M.; each week focuses on the dishes of a different country. Both courses run for four weeks and cost $160, including ingredients. Students must bring their own aprons."
+   },
+   {
+    "header": "From: Emily Ross\nTo: Sakura Cooking Studio\nSubject: Course inquiry\nDate: October 20",
+    "body": "Hello,\n\nI am interested in joining one of your November courses, but I work on Saturday mornings, so I can only attend a class held on another day. Also, I am allergic to nuts. Could you tell me whether the dishes in the course I can take include nuts, and whether substitutions are possible?\n\nThank you,\nEmily Ross"
+   }
+  ]
+ },
+ "p7_apartment": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Sunnyvale Apartments — Now Leasing",
+  "body": "Sunnyvale Apartments is now leasing one- and two-bedroom units for occupancy starting December 1. Monthly rent starts at $950 for a one-bedroom unit and $1,300 for a two-bedroom unit, including water and parking.\n\nAll units feature a modern kitchen, in-unit laundry facilities, and access to a shared fitness center. A community room can be reserved free of charge by residents for private events.\n\nAn open house will be held on Saturday, November 14, from 10:00 A.M. to 4:00 P.M. Visitors can tour model units and speak with the leasing staff. Applications submitted during the open house will have the $50 application fee waived."
+ },
+ "p7_deadline": {
+  "part": 7,
+  "type": "email",
+  "header": "From: Ken Watanabe, Project Manager\nTo: Project Team\nSubject: Change to the Atlas Project Deadline\nDate: November 2",
+  "body": "Hi everyone,\n\nI'm writing to let you know that the client has agreed to extend the deadline for the Atlas project by one week. Our final report is now due on November 20 instead of November 13.\n\nBecause of this change, the review meeting scheduled for this Friday will be moved to next Tuesday at 10:00 A.M. Please use the extra time to check your sections carefully rather than rushing to finish.\n\nIf the new deadline causes any problems with your other assignments, please let me know by Wednesday so we can adjust workloads.\n\nBest regards,\nKen Watanabe"
+ },
+ "p7_hiring": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Job Posting: Bilingual Customer Support Representative — NovaTel Communications",
+    "body": "NovaTel Communications is seeking a customer support representative for its international help desk. Applicants must have at least three years of customer service experience and be able to communicate fluently in English and Spanish. The position involves answering customer inquiries by phone and e-mail in both languages. Working hours are Monday to Friday, 9:00 A.M. to 5:00 P.M. Interested candidates should apply online by November 25."
+   },
+   {
+    "header": "From: Lucia Fernandez\nTo: NovaTel Hiring Team\nSubject: Application for Customer Support Representative\nDate: November 5",
+    "body": "Dear Hiring Team,\n\nI would like to apply for the customer support representative position. For the past four years, I have worked at a hotel front desk, where I assisted guests from many countries. I grew up in Mexico and speak Spanish at home, and I use English at work every day.\n\nI am available to start in early December and would welcome the opportunity to discuss my application in an interview.\n\nSincerely,\nLucia Fernandez"
+   }
+  ]
+ },
+ "p7_market": {
+  "part": 7,
+  "type": "article",
+  "header": "Hillcrest Farmers Market Marks Ten Years",
+  "body": "The Hillcrest Farmers Market celebrated its tenth anniversary on Saturday, with more than forty local vendors and an estimated 3,000 visitors attending the special event. What began in 2016 as a small weekend market with eight stalls has grown into one of the city's most popular weekly attractions.\n\nOrganizers announced on Saturday that, starting next spring, the market will also open on Wednesday evenings at a second location in the Riverside district, in response to requests from residents who cannot visit on weekends.\n\nThe market is known for its fresh produce, baked goods, and handmade crafts. Admission is free, and parking is available at the community center next to the market site."
+ },
+ "p6_conference": {
   "part": 6,
   "type": "email",
   "header": "To: Dr. Alan Reyes\nFrom: Sofia Marchetti, Program Coordinator\nSubject: Your session at the Regional Marketing Conference",
   "body": "Dear Dr. Reyes,\n\nThank you for agreeing to speak at the Regional Marketing Conference on October 17. Your session [95] for 10:00 A.M. in Room 3 of the Harbor Convention Center, immediately after the opening address.\n\n[96] the venue has changed from last year, the overall schedule remains the same, and we expect about 200 people to attend your session. A technician will be available to assist you [97] the session, so please arrive at least twenty minutes early to check your slides and microphone.\n\nCould you send us a copy of your presentation slides by October 10? [98] If you need any additional equipment, please let me know by the same date.\n\nWe look forward to welcoming you.\n\nSincerely,\nSofia Marchetti"
-},
-"p7_office_move": {
+ },
+ "p7_office_move": {
   "part": 7,
   "type": "notice",
   "header": "NOTICE TO ALL EMPLOYEES: OFFICE RELOCATION",
   "body": "We are pleased to announce that Hartwell Financial Group will relocate its headquarters from 210 King Street to the Meridian Tower at 88 Harbor Avenue. The move will take place over the weekend of March 14–15, and normal operations will resume at the new location on Monday, March 16.\n\nTo help the moving company work efficiently, all employees are asked to remove every personal item from their desks by 5:00 P.M. on Friday, March 13. Boxes and labels will be distributed by the Facilities Department on March 9. Any items left behind after the deadline will be discarded.\n\nThe Meridian Tower is a five-minute walk from Central Station, and a company shuttle will also run between the station and the building every fifteen minutes during the morning and evening rush hours. Employee parking will be available in the underground garage for a monthly fee of $60.\n\nPlease direct any questions about the relocation to Ms. Dana Whitfield in the Facilities Department at extension 4421."
-},
-"p7_language_school": {
+ },
+ "p7_language_school": {
   "part": 7,
   "type": "advertisement",
   "header": "BRIGHTPATH LANGUAGE SCHOOL — NEW TERM STARTS FEBRUARY 10",
   "body": "Would you like to speak a new language with confidence? BrightPath Language School is now accepting registrations for the spring term. We offer courses in Spanish, French, Mandarin, and Korean for adult learners of all levels, from complete beginners to advanced speakers.\n\nOur most popular course, Evening Conversation, meets every Tuesday and Thursday from 7:00 P.M. to 8:30 P.M. To ensure that every student has plenty of speaking practice, each class is limited to eight students. For those who prefer to study during the day, Weekend Intensive classes are held on Saturdays from 9:00 A.M. to 1:00 P.M.\n\nTuition for the ten-week term is $420, plus a one-time enrollment fee of $30. Register by January 31 and receive a 15 percent discount on tuition. All course materials are included in the price.\n\nVisit our school at 512 Elm Street or register online at www.brightpathlanguage.example.com."
-},
-"p7_delivery_inquiry": {
+ },
+ "p7_delivery_inquiry": {
   "part": 7,
   "type": "email",
   "header": "To: customer.service@furnishpro.com / From: m.alvarez@brightline-events.com / Subject: Delivery of Order #88412",
   "body": "Dear Customer Service Team,\n\nI am writing to ask about order #88412, which I placed on April 2 for twenty office chairs and five desks. When I placed the order, your Web site indicated that delivery would take five to seven business days. However, it is now April 16, and the items have still not arrived.\n\nThis is a serious problem for us because we are preparing for a company training event on April 24, and the furniture is needed for the event room. Could you please check the status of my order and let me know exactly when the delivery will take place? If the full order cannot be delivered by April 22, I would like to know whether a partial delivery of the chairs is possible.\n\nWhen you reply, I would appreciate it if you could confirm the delivery schedule in writing. I have attached a copy of my purchase receipt to this e-mail for your reference.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\nMaria Alvarez\nOffice Manager, BrightLine Events"
-},
-"p7_cafe_opening": {
+ },
+ "p7_cafe_opening": {
   "part": 7,
   "type": "article",
   "header": "New Café Brings Fresh Bread to Maple Street",
   "body": "Residents of the Maple Street neighborhood welcomed a new business on Saturday as Hoshino Bakery Café opened its doors at 14 Maple Street. More than one hundred customers visited on the first day, and by noon the café had sold out of its popular melon bread.\n\nThe café is owned by Kenji Hoshino, who spent twelve years working as a baker at several well-known hotels in the city before deciding to start his own business. \"I wanted to create a place where neighbors can relax and enjoy bread that is baked fresh every morning,\" Mr. Hoshino said.\n\nIn addition to bread and pastries, the café serves coffee made from beans roasted at the Tanaka Farm, located just outside the city. The menu also includes sandwiches and a daily soup made with seasonal vegetables.\n\nHoshino Bakery Café is open from 7:00 A.M. to 7:00 P.M. Tuesday through Sunday and is closed on Mondays. The café has seating for thirty customers, as well as a small terrace that will open in the spring."
-},
-"p7_museum_exhibition": {
+ },
+ "p7_museum_exhibition": {
   "part": 7,
   "type": "information",
   "header": "SPECIAL EXHIBITION: \"Colors of the Sea — Maritime Art from the 19th Century\"",
   "body": "The Riverdale Museum of Art is proud to present \"Colors of the Sea,\" a special exhibition featuring more than eighty paintings and drawings by European maritime artists of the nineteenth century. The exhibition will run from Saturday, October 4, through Sunday, December 21, in the museum's East Wing.\n\nAdmission to the special exhibition is 1,200 yen for adults and 600 yen for children aged 6 to 12. Children under 6 are admitted free of charge. Please note that on weekdays, adult tickets are discounted to 1,000 yen. Tickets may be purchased at the museum entrance or in advance through the museum's Web site.\n\nOn Saturdays and Sundays, visitors can join a free hands-on workshop in which they can try traditional watercolor techniques. Workshops begin at 11:00 A.M. and 2:00 P.M. and are limited to twenty participants each, on a first-come, first-served basis.\n\nThe museum is open from 9:30 A.M. to 5:30 P.M. and is closed on Mondays. Last admission is thirty minutes before closing."
-},
-"p7_driver_recruitment": {
+ },
+ "p7_driver_recruitment": {
   "part": 7,
   "type": "job posting",
   "header": "NOW HIRING: DELIVERY DRIVERS — SwiftHaul Logistics Co.",
   "body": "SwiftHaul Logistics Co. is seeking full-time delivery drivers to join our Osaka distribution center. Drivers will deliver packages to homes and businesses within the city using company vehicles and will typically complete 60 to 80 deliveries per day.\n\nRequirements:\n• A valid commercial driver's license (Class B or above)\n• At least two years of driving experience\n• The ability to lift packages weighing up to 25 kilograms\n• A clean driving record for the past three years\n\nWe offer a starting monthly salary of 290,000 yen, plus overtime pay and a transportation allowance. Shifts are five days per week, and drivers may choose either an early shift (6:00 A.M.–3:00 P.M.) or a late shift (1:00 P.M.–10:00 P.M.).\n\nNew drivers receive two weeks of paid training, during which they ride with an experienced driver to learn routes and delivery procedures. Uniforms and safety equipment are provided free of charge.\n\nTo apply, please send your resume to careers@swifthaul.example.co.jp by May 30. Selected applicants will be contacted for an interview within two weeks."
-},
-"p7_meeting_reschedule": {
+ },
+ "p7_meeting_reschedule": {
   "part": 7,
   "type": "email",
   "header": "Subject: Marketing Meeting Rescheduled to Friday, March 13",
   "body": "Dear Team,\n\nI am writing to let you know that our weekly marketing meeting, originally scheduled for Thursday, March 12 at 10:00 a.m., has been moved to Friday, March 13 at 2:00 p.m. The change is necessary because Ms. Alvarez, our regional sales director, will be visiting the head office on Friday and would like to join the discussion.\n\nThe meeting will still be held in Conference Room B on the fourth floor, and it is expected to last about ninety minutes. Please bring the updated sales figures for February, as Ms. Alvarez will review the quarterly targets with us. If you have not yet submitted your monthly report, please send it to me by Wednesday afternoon so that I can prepare the summary documents.\n\nIf the new time conflicts with another appointment, please contact me as soon as possible so that we can make alternative arrangements.\n\nThank you for your understanding.\n\nBest regards,\nDaniel Kim\nMarketing Manager"
-},
-"p7_fare_revision": {
+ },
+ "p7_fare_revision": {
   "part": 7,
   "type": "notice",
   "header": "Notice: Fare Changes Effective April 1",
   "body": "City Transit Authority — Notice to Passengers\n\nThe City Transit Authority will revise fares on all bus and subway services beginning Wednesday, April 1. The changes are being made to cover rising fuel and maintenance costs.\n\nUnder the new rates, a standard one-way fare will increase from $2.50 to $2.75. A ten-trip ticket will cost $24.00, up from $22.50. The monthly pass will rise from $80.00 to $88.00.\n\nFares for seniors and students will remain unchanged, and children under six will continue to ride free when accompanied by an adult. Passengers who purchased a monthly pass before April 1 may continue to use it until it expires.\n\nNew fare charts will be posted at all stations by March 20. For details, visit www.citytransit.example or call the information line at 555-0147."
-},
-"p7_restaurant_review": {
+ },
+ "p7_restaurant_review": {
   "part": 7,
   "type": "review",
   "header": "The Olive Branch — ★★★★☆ (4 out of 5 stars)",
   "body": "The Olive Branch, a Mediterranean restaurant that opened on Harbor Street last spring, has quickly become one of the most talked-about dining spots in the neighborhood.\n\nOn my visit last Saturday, the dining room was nearly full by seven o'clock, yet the staff remained calm and attentive. Our server explained the specials in detail and happily adjusted a dish for my companion, who cannot eat nuts.\n\nThe grilled sea bass, served with lemon and herbs, was excellent — fresh, light, and generously portioned. The lamb kebabs were flavorful, though slightly overcooked. For dessert, the baklava was crisp and not overly sweet.\n\nPrices are reasonable for the quality: most main courses cost between $18 and $26. My only complaint concerns parking; the small lot behind the restaurant fills up quickly, and street parking nearby is limited.\n\nOverall, The Olive Branch is well worth a visit. I recommend booking a table in advance, especially on weekends."
-},
-"p7_charity_walk": {
+ },
+ "p7_charity_walk": {
   "part": 7,
   "type": "article",
   "header": "Record Turnout at Eighth Annual Walk for Hope",
   "body": "More than 1,200 people gathered at Riverside Park on Sunday morning for the eighth annual Walk for Hope, a charity event held to raise money for the city's children's hospital.\n\nParticipants walked a five-kilometer course along the river, cheered on by local bands and volunteers handing out water. This year's event raised a record $54,000 through registration fees and donations, exceeding last year's total by $9,000.\n\n'We are grateful to everyone who took part,' said event organizer Maria Santos. 'The money will be used to buy new equipment for the hospital's children's ward and to fund its weekend play program.'\n\nLocal businesses also supported the event. Harbor Bakery provided free breakfast for the volunteers, and City Sports donated 200 T-shirts for the first walkers to register.\n\nThe ninth Walk for Hope is scheduled for next October, and registration will open in August through the hospital's website."
-},
-"p7_furniture_sale": {
+ },
+ "p7_furniture_sale": {
   "part": 7,
   "type": "advertisement",
   "header": "Comfort Living Furniture — Winter Clearance Sale",
   "body": "Comfort Living Furniture is holding its biggest clearance sale of the year from January 16 to January 25 at our downtown store on Fifth Avenue.\n\nSave up to 40 percent on selected sofas, dining sets, and bedroom furniture. Our popular three-seat Haven sofa, originally priced at $1,500, is now available for $900. Dining tables are reduced by 25 percent, and all lamps and rugs are half price while supplies last.\n\nCustomers who spend $499 or more will receive free delivery within the city. In addition, anyone who opens a Comfort Living store card during the sale will receive an extra 10 percent off their first purchase.\n\nThe store will be open extended hours during the sale, from 9:00 a.m. to 9:00 p.m. daily. Visit us soon — once these items are gone, they will not be restocked."
-},
-"p7_airport_shuttle": {
+ },
+ "p7_airport_shuttle": {
   "part": 7,
   "type": "information",
   "header": "Blue Line Shuttle: Airport Service Timetable and Information",
   "body": "The Blue Line Shuttle provides direct service between Central Station and Westfield International Airport. The trip takes approximately 45 minutes, depending on traffic.\n\nBuses depart from Central Station every 30 minutes. The first bus leaves at 5:00 a.m., and the last bus leaves at 11:00 p.m. Buses also depart from the airport every 30 minutes, beginning at 6:00 a.m.\n\nA one-way ticket costs $12 for adults and $6 for children under 12. Tickets must be purchased in advance through our website or at the ticket machines at Central Station; drivers do not sell tickets and cannot accept cash.\n\nEach passenger may bring one large suitcase and one small carry-on bag free of charge. Additional bags cost $5 each. Passengers traveling with bicycles or other oversized items should contact us at least 24 hours in advance, as space is limited.\n\nPlease arrive at the stop at least 10 minutes before departure. Buses cannot wait for late passengers."
-},
-"p7_venue_booking": {
+ },
+ "p7_venue_booking": {
   "part": 7,
   "type": "double email",
   "sections": [
-    {
-      "header": "E-mail from Dana Whitfield to Kenji Mori — February 10",
-      "body": "Dear Mr. Mori,\nI am writing to reserve a room at Sakura Hall for a one-day training seminar for our staff. We would like to hold the event on Friday, March 13, from 9:00 A.M. to 5:00 P.M., and we expect about 60 employees to attend. We will need a projector and screen for presentations, and we would also like to arrange a buffet lunch for all participants.\nOur keynote speaker, Dr. Alan Reyes, will be joining us from overseas, and Friday is the only day he is available that week. Could you please let me know whether a suitable room is free on that date, and send me an estimate of the total cost?\nThank you.\nDana Whitfield\nBrightpath Consulting"
-    },
-    {
-      "header": "E-mail from Kenji Mori to Dana Whitfield — February 12",
-      "body": "Dear Ms. Whitfield,\nThank you for your inquiry. Unfortunately, both of our large rooms are already booked on Friday, March 13. However, Room A, which seats up to 120 people, is available on Saturday, March 14, and Friday, March 20.\nThe rental fee for Room A is ¥85,000 for a full day, and this includes the use of a projector and screen. Our buffet lunch is ¥1,800 per person. If you confirm a booking, we ask that you pay a deposit of 30 percent of the total cost within five business days.\nPlease let me know which date you prefer, and I will prepare a detailed estimate.\nKenji Mori\nSakura Hall"
-    }
+   {
+    "header": "E-mail from Dana Whitfield to Kenji Mori — February 10",
+    "body": "Dear Mr. Mori,\nI am writing to reserve a room at Sakura Hall for a one-day training seminar for our staff. We would like to hold the event on Friday, March 13, from 9:00 A.M. to 5:00 P.M., and we expect about 60 employees to attend. We will need a projector and screen for presentations, and we would also like to arrange a buffet lunch for all participants.\nOur keynote speaker, Dr. Alan Reyes, will be joining us from overseas, and Friday is the only day he is available that week. Could you please let me know whether a suitable room is free on that date, and send me an estimate of the total cost?\nThank you.\nDana Whitfield\nBrightpath Consulting"
+   },
+   {
+    "header": "E-mail from Kenji Mori to Dana Whitfield — February 12",
+    "body": "Dear Ms. Whitfield,\nThank you for your inquiry. Unfortunately, both of our large rooms are already booked on Friday, March 13. However, Room A, which seats up to 120 people, is available on Saturday, March 14, and Friday, March 20.\nThe rental fee for Room A is ¥85,000 for a full day, and this includes the use of a projector and screen. Our buffet lunch is ¥1,800 per person. If you confirm a booking, we ask that you pay a deposit of 30 percent of the total cost within five business days.\nPlease let me know which date you prefer, and I will prepare a detailed estimate.\nKenji Mori\nSakura Hall"
+   }
   ]
-},
-"p7_kyoto_tour": {
+ },
+ "p7_kyoto_tour": {
   "part": 7,
   "type": "double advertisement and email",
   "sections": [
-    {
-      "header": "Advertisement — Highland Trails Travel",
-      "body": "Discover the colors of autumn with our Kyoto Autumn Leaves Tour! This three-day, two-night trip runs from November 21 to 23 and costs ¥68,000 per person. The price includes round-trip bus transportation from Kyoto Station, two nights at the Arashiyama Riverside Hotel, and breakfast each morning. Book by October 31 and receive a 10 percent early-booking discount. For an additional ¥4,000 per person, you can join a traditional tea ceremony led by a local tea master. The tour departs Kyoto Station at 8:30 A.M. on November 21, and a minimum of ten participants is required. Reserve your seats today!"
-    },
-    {
-      "header": "E-mail from Paul Andersen to Highland Trails Travel — October 28",
-      "body": "Dear Highland Trails staff,\nI saw your advertisement for the Kyoto Autumn Leaves Tour and would like to book two seats, for myself and my wife, for the November 21 departure. Since I am writing before the end of October, I understand that the early-booking discount will apply. Please add the tea ceremony for both of us as well.\nBefore I send my payment, I have one question: my wife does not eat meat, so could you tell me whether vegetarian meals can be arranged at the hotel? Also, please confirm the total amount I should pay.\nThank you.\nPaul Andersen"
-    }
+   {
+    "header": "Advertisement — Highland Trails Travel",
+    "body": "Discover the colors of autumn with our Kyoto Autumn Leaves Tour! This three-day, two-night trip runs from November 21 to 23 and costs ¥68,000 per person. The price includes round-trip bus transportation from Kyoto Station, two nights at the Arashiyama Riverside Hotel, and breakfast each morning. Book by October 31 and receive a 10 percent early-booking discount. For an additional ¥4,000 per person, you can join a traditional tea ceremony led by a local tea master. The tour departs Kyoto Station at 8:30 A.M. on November 21, and a minimum of ten participants is required. Reserve your seats today!"
+   },
+   {
+    "header": "E-mail from Paul Andersen to Highland Trails Travel — October 28",
+    "body": "Dear Highland Trails staff,\nI saw your advertisement for the Kyoto Autumn Leaves Tour and would like to book two seats, for myself and my wife, for the November 21 departure. Since I am writing before the end of October, I understand that the early-booking discount will apply. Please add the tea ceremony for both of us as well.\nBefore I send my payment, I have one question: my wife does not eat meat, so could you tell me whether vegetarian meals can be arranged at the hotel? Also, please confirm the total amount I should pay.\nThank you.\nPaul Andersen"
+   }
   ]
-},
-"p7_training_program": {
+ },
+ "p7_training_program": {
   "part": 7,
   "type": "triple",
   "sections": [
-    {
-      "header": "Notice from the Human Resources Department — March 10",
-      "body": "The Human Resources Department is pleased to announce this year's Spring Skills Training Program. Four workshops will be offered in April: Excel Basics, Presentation Skills, Project Management, and Data Analysis. Each employee may enroll in a maximum of two workshops, and enrollment must be completed through the company portal by Friday, March 28. All workshops were originally scheduled to be held in Seminar Room B; however, please check the final schedule below, as some rooms have been changed. Employees who complete a workshop will receive a certificate of completion. Department managers have been asked to adjust work schedules so that interested staff can attend."
-    },
-    {
-      "header": "E-mail from Ryo Nakamura to the Human Resources Department — March 20",
-      "body": "Dear HR team,\nI have enrolled in two workshops through the portal: Project Management and Data Analysis. I am writing because my supervisor has scheduled a meeting with an important client on the afternoon of April 15, and I am worried that it may overlap with one of my workshops. Could you tell me whether I will still be able to attend the full session?\nAlso, if there are still seats available, I would like to join Excel Basics as well. Please let me know if that is possible.\nThank you.\nRyo Nakamura\nSales Department"
-    },
-    {
-      "header": "Spring Skills Training Program — Final Schedule (updated March 24)",
-      "body": "Excel Basics — Wednesday, April 8, 9:30 A.M.–12:30 P.M., Room 301, Instructor: Ms. Ito\nPresentation Skills — Friday, April 10, 1:00 P.M.–4:00 P.M., Room 301, Instructor: Mr. Grant\nProject Management — Wednesday, April 15, 9:30 A.M.–4:30 P.M., Room 402, Instructor: Ms. Park\nData Analysis — Friday, April 17, 9:30 A.M.–4:30 P.M., Room 402, Instructor: Mr. Osei\nNote: All rooms were changed from Seminar Room B on March 24.\nEnrollment is through the company portal only, and the deadline is March 28. Please arrive at least ten minutes before the start of each session and bring your employee ID card. Questions should be directed to the Human Resources Department at extension 2140."
-    }
+   {
+    "header": "Notice from the Human Resources Department — March 10",
+    "body": "The Human Resources Department is pleased to announce this year's Spring Skills Training Program. Four workshops will be offered in April: Excel Basics, Presentation Skills, Project Management, and Data Analysis. Each employee may enroll in a maximum of two workshops, and enrollment must be completed through the company portal by Friday, March 28. All workshops were originally scheduled to be held in Seminar Room B; however, please check the final schedule below, as some rooms have been changed. Employees who complete a workshop will receive a certificate of completion. Department managers have been asked to adjust work schedules so that interested staff can attend."
+   },
+   {
+    "header": "E-mail from Ryo Nakamura to the Human Resources Department — March 20",
+    "body": "Dear HR team,\nI have enrolled in two workshops through the portal: Project Management and Data Analysis. I am writing because my supervisor has scheduled a meeting with an important client on the afternoon of April 15, and I am worried that it may overlap with one of my workshops. Could you tell me whether I will still be able to attend the full session?\nAlso, if there are still seats available, I would like to join Excel Basics as well. Please let me know if that is possible.\nThank you.\nRyo Nakamura\nSales Department"
+   },
+   {
+    "header": "Spring Skills Training Program — Final Schedule (updated March 24)",
+    "body": "Excel Basics — Wednesday, April 8, 9:30 A.M.–12:30 P.M., Room 301, Instructor: Ms. Ito\nPresentation Skills — Friday, April 10, 1:00 P.M.–4:00 P.M., Room 301, Instructor: Mr. Grant\nProject Management — Wednesday, April 15, 9:30 A.M.–4:30 P.M., Room 402, Instructor: Ms. Park\nData Analysis — Friday, April 17, 9:30 A.M.–4:30 P.M., Room 402, Instructor: Mr. Osei\nNote: All rooms were changed from Seminar Room B on March 24.\nEnrollment is through the company portal only, and the deadline is March 28. Please arrive at least ten minutes before the start of each session and bring your employee ID card. Questions should be directed to the Human Resources Department at extension 2140."
+   }
   ]
-}
+ },
+ "p6_hotel": {
+  "part": 6,
+  "type": "email",
+  "header": "To: Ms. Linda Okafor, Brightpath Consulting\nFrom: Daniel Whitfield, Group Sales Manager, Seabrook Grand Hotel\nSubject: Your group booking, March 12-14",
+  "body": "Dear Ms. Okafor,\n\nThank you for choosing the Seabrook Grand Hotel for your company's annual training retreat next March. We [99] your request for a block of forty-five rooms from March 12 to March 14, and a summary of the reservation is attached to this message for your records.\n\n[100] your group will be arriving in several smaller parties throughout the afternoon, we will keep a dedicated check-in desk staffed until 10:00 P.M. on the first evening. Each guest will receive a welcome packet containing a map of the hotel and the weekend's schedule.\n\nOur banquet team can also arrange a private dinner in the Harbor Room at a [101] rate for groups of forty or more. [102] Please let me know by February 20 whether you would like us to hold the room for your group.\n\nI will call you next week to confirm the final numbers.\n\nWarm regards,\nDaniel Whitfield\nGroup Sales Manager"
+ },
+ "p6_recycling": {
+  "part": 6,
+  "type": "memo",
+  "header": "To: All Staff\nFrom: Facilities Management\nSubject: New Office Recycling Program",
+  "body": "Beginning Monday, June 2, a new recycling program [103] in all departments on the third and fourth floors. The program replaces the single mixed-waste bins currently in use. Blue bins for paper and clear bins for bottles and cans will be placed next to the elevators on each floor. Collection of the bins will take place every Tuesday and Friday morning.\n\n[104] participation in the program is voluntary, we hope that every employee will take part, because the building's waste collection charges are calculated by the container. Please rinse bottles and cans before putting them in the clear bins, as food residue can [105] an entire batch of otherwise usable material.\n\nA short guide explaining which items can and cannot be recycled is attached to this memo. [106] Questions about the program should be directed to Facilities Management at extension 214."
+ },
+ "p6_grant": {
+  "part": 6,
+  "type": "letter",
+  "header": "Riverbend Community Foundation\nGrants Office",
+  "body": "Dear Ms. Alvarez,\n\nThank you for your interest in the Neighborhood Improvement Grant offered by the Riverbend Community Foundation. This letter outlines the steps that your organization must complete [107] its application can be considered for review.\n\nFirst, all applications [108] through our online portal, which will open for submissions on March 3; paper forms will no longer be accepted. As part of the application, please [109] a copy of your organization's most recent financial statement and a list of its board members.\n\nCompleted applications must reach us no later than 5:00 P.M. on Friday, April 18. [110] We expect to announce this year's recipients in early June and will notify all applicants by e-mail.\n\nIf you have questions about the process, please call the Grants Office at 555-0148.\n\nSincerely,\nMargaret Ellison\nGrants Coordinator"
+ },
+ "p6_parking": {
+  "part": 6,
+  "type": "notice",
+  "header": "NOTICE - Parking Permit Renewals, Harborview Office Tower",
+  "body": "All current parking permits for the Harborview Office Tower garage expire on September 30. The renewal window opens on September 1, and permits [111] online through the tenant portal or in person at the management office on the first floor.\n\n[112] you renew online or in person, you will need to present your vehicle registration and pay the annual fee of $120. A receipt will be issued for every payment. If your vehicle changes during the year, please inform the office so that your permit record can be [113].\n\nAfter renewing, attach the new permit sticker to the lower left corner of your windshield. [114] Vehicles parked in the garage without a valid permit displayed will be towed at the owner's expense.\n\nQuestions about renewals should be directed to the management office at extension 305."
+ },
+ "p7_zoo_exhibit": {
+  "part": 7,
+  "type": "article",
+  "header": "City Zoo Opens New Red Panda Habitat",
+  "body": "The Riverside City Zoo officially opened its new red panda habitat, called Bamboo Grove, to the public on Saturday, June 14. The spacious habitat is now home to Mei and Tao, a pair of red pandas that arrived at the zoo earlier this spring. Hundreds of visitors lined up on the opening morning to see the animals explore their new home for the first time.\n\nBamboo Grove was designed to copy the cool mountain forests where red pandas live in the wild. It features tall climbing trees, a small waterfall, and a large grove of bamboo that keepers harvest daily for the pandas' meals. On warm days, the animals can also rest inside a cooled indoor area with viewing windows.\n\nA raised wooden walkway allows visitors to watch the pandas at tree level, and zoo keepers give talks about the animals at 11:00 A.M. and 2:30 P.M. every day. Admission to Bamboo Grove is included in the regular zoo ticket. Zoo members were invited to preview the habitat on June 12 and 13, before the public opening."
+ },
+ "p7_tax_seminar": {
+  "part": 7,
+  "type": "web notice",
+  "header": "Free Tax-Filing Seminar at Maplewood Community Center",
+  "body": "Do you find filing your annual tax return confusing? The Maplewood Community Center will host a free seminar, Tax Filing Basics, to help local residents prepare their own returns with confidence. The seminar will be offered twice: on Saturday, February 8, and again on Saturday, February 15. Both sessions run from 10:00 A.M. to noon in Room 204 of the community center.\n\nEach session is limited to forty participants, and advance registration is required. To register, call the community center at 555-0148 or sign up through the center's Web site. Registration closes three days before each session, or earlier if all seats are filled.\n\nThe sessions will be led by volunteer accountants from the State Association of Certified Public Accountants. They will explain common deductions, demonstrate how to complete the basic forms, and answer questions from participants.\n\nPlease bring a copy of last year's tax return and a photo ID, as these will be used in the practice exercises. The seminar is intended for individuals filing personal returns; business owners who need advice about company taxes should contact the association directly."
+ },
+ "p7_pet_grooming": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Paws & Bubbles Pet Grooming — Now Open on Willow Street",
+  "body": "Paws & Bubbles, a brand-new pet grooming salon, has opened at 230 Willow Street. Our trained groomers provide gentle, professional care for dogs of all sizes, and every new customer receives a free bandana for their pet.\n\nOur services and prices are as follows. A Bath & Brush costs $35 for small dogs, $45 for medium dogs, and $55 for large dogs. A Full Groom, which includes a bath, a haircut, and a nail trim, costs $60 for small dogs, $75 for medium dogs, and $90 for large dogs. Owners may also add teeth cleaning for $10 or a de-shedding treatment for $20 to any grooming service.\n\nAppointments are required for Bath & Brush and Full Groom services, and they can be made by phone or through our Web site. Nail trims alone, priced at $15, are available on a walk-in basis, with no appointment needed.\n\nPaws & Bubbles is open Tuesday through Saturday from 9:00 A.M. to 6:00 P.M. Call us at 555-0192 to book your pet's first visit."
+ },
+ "p7_concert_season": {
+  "part": 7,
+  "type": "information",
+  "header": "Harborview Orchestra — Season Tickets Now on Sale",
+  "body": "The Harborview Orchestra is pleased to announce that season tickets for its upcoming concert season are now on sale. The season runs from September through May and includes eight concerts at the Harborview Concert Hall, featuring works by Beethoven, Brahms, and several contemporary composers.\n\nA full season ticket costs $240. By comparison, a single ticket for each concert costs $40, so attending all eight concerts without a season ticket would cost $320. Season ticket holders therefore enjoy the complete season at a significant saving.\n\nSeason ticket holders receive several additional benefits. They keep the same seats for every concert, receive a free printed program at each performance, and may exchange any ticket for a different concert date at no charge when they contact the box office at least one week in advance. Holders are also invited to an open rehearsal in October.\n\nCurrent subscribers who renew by July 31 are guaranteed their existing seats for the new season. To purchase or renew, visit the box office or the orchestra's Web site."
+ },
+ "p7_heater_recall": {
+  "part": 7,
+  "type": "notice",
+  "header": "IMPORTANT SAFETY NOTICE: Recall of SafeHeat SH-2000 Space Heater",
+  "body": "ComfortHome Appliances is voluntarily recalling its SafeHeat SH-2000 portable space heater because a defect in the heating element can cause the unit to overheat, creating a risk of fire. The company has received two reports of heaters overheating and damaging nearby furniture, although no injuries have been reported.\n\nThe recalled heaters were sold at home improvement stores nationwide and through the company's Web site between November 2023 and January 2025. The model number SH-2000 is printed on a label on the back of each unit.\n\nIf you own one of these heaters, stop using it immediately and unplug it from the wall outlet. Do not attempt to open or repair the unit yourself.\n\nTo receive a full refund, return the heater, together with your proof of purchase, to the store where you bought it. Customers who purchased the heater online should call ComfortHome at 1-800-555-0164 to arrange a return and refund. The company apologizes for any inconvenience this recall may cause."
+ },
+ "p7_internship_posting": {
+  "part": 7,
+  "type": "job posting",
+  "header": "Summer Internships at BrightLeaf Publishing",
+  "body": "BrightLeaf Publishing, a publisher of children's and young adult books, is accepting applications for its summer internship program. The program runs from June 2 to August 22, and positions are available in three departments: Editorial, Marketing, and Design.\n\nInterns work twenty hours per week at our Chicago office and are paid $18 per hour. Interns assist staff with daily projects, attend weekly publishing seminars, and complete a final project that they present to senior editors at the end of the summer.\n\nApplicants must be currently enrolled in a university or have graduated within the past twelve months. Editorial applicants should have strong writing and proofreading skills, Marketing applicants should be familiar with social media platforms, and Design applicants should know basic illustration software.\n\nTo apply, send a résumé and a cover letter to internships@brightleaf.example.com by April 15. Editorial applicants must also submit a writing sample of up to 1,000 words, and Design applicants must include a link to an online portfolio. Selected candidates will be invited to interviews in early May."
+ },
+ "p7_community_garden": {
+  "part": 7,
+  "type": "article",
+  "header": "Community Garden Plot Registration Opens March 1",
+  "body": "Registration for plots at the Greenfield Community Garden will open on March 1, the garden committee announced this week. The garden, located behind the Greenfield Public Library, offers sixty plots for residents who want to grow their own vegetables and flowers during the spring and summer season.\n\nA standard plot, measuring ten by twenty feet, costs $30 for the season, while a limited number of larger plots are available for $45. The fee includes access to the garden's water supply and a shared storage shed for tools. Gardeners must supply their own seeds and tools.\n\nBecause the garden is popular, plots are expected to fill quickly. If applications received by March 15 exceed the number of available plots, the committee will assign plots by lottery and notify all applicants of the results by March 22.\n\nGardeners agree to follow a few simple rules: only organic fertilizers may be used, each gardener must keep the path beside their plot clear, and plots that remain unplanted by May 1 will be reassigned. An orientation meeting for new gardeners will be held at the garden on April 5 at 10:00 A.M."
+ },
+ "p7_airline_sale": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "SkyJet Airlines Spring Sale — Save Up to 30% on Domestic Flights",
+  "body": "Spring is the perfect time to travel, and SkyJet Airlines is making it more affordable with its annual Spring Sale. Book by February 28 to save up to 30 percent on domestic flights across our network, with one-way fares starting as low as $59.\n\nSample one-way fares include New York to Chicago for $79, Denver to Phoenix for $69, and Seattle to Portland for $59. Sale fares are available for travel between April 1 and May 31, and seats at the lowest prices are limited on each flight.\n\nPlease note the following conditions. Sale tickets are nonrefundable, and changes to travel dates are not permitted. The discount does not apply to travel on April 29 through May 5, our busiest holiday period. Fares shown include all taxes and fees, but checked baggage is charged separately at the standard rate.\n\nTo book, visit www.skyjet.example.com or call 1-800-555-0117. Travelers who join the SkyJet Miles program before booking will also earn double miles on all sale flights."
+ },
+ "p7_cooking_contest": {
+  "part": 7,
+  "type": "web notice",
+  "header": "Enter the City Harvest Cooking Contest",
+  "body": "Calling all home cooks! The City Parks and Recreation Department invites residents to enter the annual City Harvest Cooking Contest, which will be held on Sunday, August 17, at the Riverside Community Kitchen. This year's theme celebrates fresh local produce, and every entry must feature locally grown vegetables as its main ingredient.\n\nThe contest is open to amateur cooks aged sixteen and older who live in the city. Professional chefs are not eligible to enter. Contestants must submit an entry form, together with their recipe, through the department's Web site by July 20. An entry fee of $10 is payable when the form is submitted.\n\nOn the day of the contest, participants will have ninety minutes to prepare their dish in the community kitchen. A panel of judges will score each dish on taste, creativity, and presentation.\n\nThe first-place winner will receive a cash prize of $500, and the second- and third-place winners will receive $200 and $100 respectively. Winning recipes will be published in the department's autumn newsletter."
+ },
+ "p7_party_rsvp": {
+  "part": 7,
+  "type": "email",
+  "header": "To: All Staff / From: Dana Lee, Office Manager / Subject: Annual Holiday Party — Please RSVP by December 2",
+  "body": "Dear Colleagues,\n\nI am delighted to invite you to our company's annual holiday party, which will be held on Friday, December 13, from 6:00 P.M. to 9:00 P.M. in the Grand Hall on the second floor of our office building. Dinner, drinks, and live music will be provided, and each employee is welcome to bring one guest.\n\nTo help us plan the food and seating, please let us know whether you will attend by completing the short RSVP form on the company intranet by Monday, December 2. When you respond, please indicate the name of your guest, if you are bringing one, and any dietary requirements that you or your guest may have, so that we can ask the caterer to prepare suitable dishes.\n\nAs in previous years, we will hold an optional gift exchange during the party. If you would like to take part, please bring a wrapped gift worth no more than $15.\n\nI hope to see you all there as we celebrate another successful year together.\n\nBest regards,\nDana Lee"
+ },
+ "p7_swim_lessons": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Swimming Lessons at the City Aquatic Center — Summer Registration Open",
+  "body": "The City Aquatic Center is now accepting registrations for its summer swimming lessons for children aged five and older. Lessons are offered at three levels. Beginner lessons teach basic water safety and floating. To join the Intermediate level, students must be able to swim 25 meters using freestyle, while Advanced lessons focus on stroke technique and endurance for students who can already swim 100 meters.\n\nEach session consists of eight classes, held either on Mondays and Wednesdays or on Tuesdays and Thursdays. Group classes cost $15 per class, and a one-time registration fee of $10 applies to each session. Families who register by May 20 will receive an early-bird discount of $20 off the total cost of the session.\n\nAll lessons are taught by certified instructors, and classes are limited to six students per instructor. Private lessons are also available at $30 per class for students who prefer individual instruction.\n\nTo register, visit the Aquatic Center front desk or sign up online. The first summer session begins on June 2."
+ },
+ "p7_school_trip": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Grade 6 School Trip — Itinerary for Friday, October 18",
+    "body": "Our sixth-grade students will visit the City Science Museum and the Bayview Aquarium on Friday, October 18. Please review the schedule below so that everyone knows where to be throughout the day.\n\nThe bus will leave the school at 8:30 A.M., so students should arrive at the main entrance by 8:15 A.M. We will reach the City Science Museum at 9:30 A.M. and tour the science exhibits in small groups until 11:30 A.M. Students will then eat lunch in the museum's picnic area from 11:30 A.M. to 12:15 P.M.\n\nAfter lunch, the bus will take us to the Bayview Aquarium, where we will watch the dolphin show at 1:30 P.M. and explore the aquarium until 3:30 P.M. The bus will depart the aquarium at 3:45 P.M., and we expect to arrive back at the school at 4:30 P.M. Parents should wait for their children at the main entrance."
+   },
+   {
+    "header": "Notice to Parents: Payment and What to Bring",
+    "body": "Dear Parents,\n\nThe cost of the October 18 school trip is $25 per student. This fee covers bus transportation and admission to both the science museum and the aquarium. Please pay the fee through the school office by October 10. If the fee is not received by that date, we may not be able to reserve a seat for your child.\n\nA signed permission form, which was sent home with students last week, must also be returned to the homeroom teacher by October 10.\n\nLunch is not included in the trip fee, so please give your child either a packed lunch or money to buy lunch at the museum cafeteria. Students should also bring a rain jacket, a water bottle, and a small backpack. If your child needs to take any medication during the day, please hand it to the homeroom teacher before departure, together with written instructions.\n\nThank you for your cooperation."
+   }
+  ]
+ },
+ "p7_cooling_centers": {
+  "part": 7,
+  "type": "information",
+  "header": "City Cooling Centers Open During Heat Wave",
+  "body": "With temperatures expected to exceed 38 degrees Celsius this week, the City of Fairview will open five cooling centers where residents can escape the heat in air-conditioned comfort. The centers will operate from Saturday, July 20, through Friday, July 26.\n\nThe centers are located at the Central Library, the North Community Center, the Eastside Senior Center, the Westfield Recreation Center, and the South District Hall. All five centers will be open every day from 9:00 A.M. to 8:00 P.M. during this period.\n\nFree drinking water will be available at every center, and staff will be on hand to help visitors. Residents are welcome to bring books, games, and electronic devices, and charging stations are provided. At the Central Library only, visitors may also bring small pets, provided the animals stay in carriers.\n\nFree city bus rides to the cooling centers will be offered throughout the week; simply tell the driver your destination. Residents are encouraged to check on elderly neighbors during the heat wave and to call 555-0139 if they need assistance."
+ },
+ "p7_car_rental": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Summit Car Rentals — Rental Terms and Charges",
+    "body": "Thank you for choosing Summit Car Rentals. The rates below apply to rentals at all of our city locations. A compact car costs $38 per day, a standard sedan costs $52 per day, and a minivan costs $74 per day. All rates include unlimited mileage and basic liability insurance. An optional Collision Damage Waiver is available for $14 per day; it reduces the renter's responsibility for damage to the vehicle to $300.\n\nAll vehicles are provided with a full tank of fuel. If a vehicle is returned with less fuel than it had at pickup, a refueling charge of $9.50 per gallon, plus a $20 service fee, will be added to the final bill.\n\nVehicles must be returned by the time stated on the rental agreement. A grace period of 59 minutes is allowed. After that, a late-return fee of $13 per hour applies, up to a maximum of one additional day's rental charge."
+   },
+   {
+    "header": "To: service@summitcarrentals.com / From: s.mitchell@mail.com / Subject: Refueling Charge on Agreement No. 55231",
+    "body": "Dear Customer Service Team,\n\nI rented a standard sedan from your Harbor Street location from June 8 to June 11 (Agreement No. 55231). The car was due back at 10:00 A.M. on June 11, and I returned it at 10:05 A.M. that morning.\n\nWhen I received my final bill, I was surprised to find a refueling charge of $48.50. According to the bill, three gallons of fuel were added to the car. However, I stopped at a gas station on Harbor Street at 9:35 A.M., just before returning the car, and filled the tank completely. I have attached the gas station receipt to this e-mail as proof.\n\nCould you please review this charge and remove it from my bill if it was added in error? I would appreciate receiving a corrected statement by e-mail.\n\nSincerely,\nSarah Mitchell"
+   }
+  ]
+ },
+ "p7_renovation_quote": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "BrightHome Renovations — Written Estimate No. 2084",
+    "body": "Prepared for: Ms. Laura Bennett\nDate: September 5\n\nThank you for asking BrightHome Renovations to estimate the cost of remodeling your kitchen. The items and charges are as follows:\n\n• Removal of old cabinets and countertops: $1,200\n• Installation of new oak cabinets: $6,800\n• Quartz countertop: $3,400\n• Tile backsplash: $950\n• Sink and faucet installation: $750\n• Painting of walls and ceiling: $600\n\nTotal: $13,700\n\nIf you would prefer a granite countertop instead of quartz, the granite option costs $3,900. Material changes requested by September 20 will not affect the work schedule.\n\nWork is scheduled to begin on Monday, October 6, and to be completed by Friday, October 17. A deposit of 30 percent of the total is due before work begins, and the remaining balance is payable upon completion. This estimate is valid for 30 days."
+   },
+   {
+    "header": "To: estimates@brighthome.com / From: laura.bennett@mail.com / Subject: Re: Estimate No. 2084",
+    "body": "Dear BrightHome Renovations Team,\n\nThank you for sending Estimate No. 2084, dated September 5, for our kitchen renovation. I am writing on September 12 in reply. I am happy with the items and prices overall, and I would like to confirm that the work will start on Monday, October 6, as scheduled.\n\nI would like to make one change. After looking at samples at your showroom, my husband and I have decided that we prefer the granite countertop to the quartz one listed in the estimate. Please replace the quartz countertop with the granite option.\n\nCould you confirm the revised total cost with this change, and let me know whether the finishing date of October 17 will stay the same? I will transfer the deposit next week once I receive your reply.\n\nThank you very much.\n\nBest regards,\nLaura Bennett"
+   }
+  ]
+ },
+ "p7_scholarship": {
+  "part": 7,
+  "type": "triple",
+  "sections": [
+   {
+    "header": "The Meridian Foundation Scholarship — Applications Now Open",
+    "body": "The Meridian Foundation is pleased to announce its annual scholarship program for students beginning their undergraduate studies. Up to twenty scholarships will be awarded this year. Each scholarship provides $5,000 per year and may be renewed for up to four years, provided that the recipient maintains a grade point average (GPA) of at least 3.0 at university.\n\nTo be eligible, applicants must meet all of the following conditions: they must plan to enroll as first-year undergraduate students in fall 2027; they must not have previously enrolled in any degree program; they must have achieved a GPA of at least 3.5 in their final year of secondary school; and they must demonstrate financial need. The scholarship may be used at any accredited university in the student's home country."
+   },
+   {
+    "header": "How to Apply for the Meridian Foundation Scholarship",
+    "body": "All applications must be submitted through the Meridian Foundation's online portal no later than March 15, 2027. Late applications will not be accepted under any circumstances.\n\nApplicants must upload the following documents: a completed application form; an official transcript from the most recent school attended; two letters of recommendation from teachers; a personal essay of no more than 500 words describing the applicant's academic goals; and proof of household income, such as a tax return.\n\nPlease note that incomplete applications will not be considered, and documents submitted by e-mail or postal mail cannot be accepted. All applicants will be notified of the results by e-mail on May 1, 2027. Questions about the application process may be sent to scholarships@meridianfoundation.org."
+   },
+   {
+    "header": "To: scholarships@meridianfoundation.org / From: yuki.tanaka@mail.com / Subject: Question About Eligibility",
+    "body": "Dear Scholarship Committee,\n\nMy name is Yuki Tanaka, and I am writing to ask a question about my eligibility for the Meridian Foundation Scholarship.\n\nI graduated from high school in March 2025 with a final GPA of 3.8. Since then, I have spent a gap year volunteering at a community center in my hometown. I have never enrolled in a degree program, and I plan to begin my studies as a first-year undergraduate student in fall 2027.\n\nBecause I graduated in 2025 rather than this year, I am not sure whether I am still eligible to apply. If I am eligible, should I submit my high school transcript from 2025, even though it is not from this year?\n\nThank you for your time. I look forward to your reply.\n\nSincerely,\nYuki Tanaka"
+   }
+  ]
+ }
 };
 
 /* =====================================================================
@@ -271,1205 +532,4034 @@ const PASSAGES = {
    ===================================================================== */
 
 const QUESTION_BANK = [
-  /* ---------------- Part 5: Incomplete sentences (60) ---------------- */
-  { id: "p5-01", part: 5, focus: "parts of speech", skill: "grammar", difficulty: "easy",
-    text: "The quarterly financial report must be reviewed ___ before it is distributed to shareholders.",
-    choices: ["thorough", "thoroughly", "thoroughness", "more thorough"], answer: 1 },
-  { id: "p5-02", part: 5, focus: "verb tense", skill: "grammar", difficulty: "medium",
-    text: "By the time the auditors arrive next Monday, the finance team ___ all of the expense records.",
-    choices: ["compiled", "has compiled", "will have compiled", "is compiling"], answer: 2 },
-  { id: "p5-03", part: 5, focus: "prepositions", skill: "grammar", difficulty: "medium",
-    text: "Travel expense claims must be submitted ___ 30 days of the employee's return from the trip.",
-    choices: ["within", "until", "since", "among"], answer: 0 },
-  { id: "p5-04", part: 5, focus: "conjunctions", skill: "structure", difficulty: "medium",
-    text: "___ the company's profits rose last year, its share price fell by nearly 12 percent.",
-    choices: ["Despite", "However", "Although", "Because of"], answer: 2 },
-  { id: "p5-05", part: 5, focus: "relative pronouns", skill: "grammar", difficulty: "medium",
-    text: "Applicants ___ résumés are received after the deadline will not be considered for the position.",
-    choices: ["who", "whose", "which", "whom"], answer: 1 },
-  { id: "p5-06", part: 5, focus: "vocabulary", skill: "vocabulary", difficulty: "medium",
-    text: "The new supplier was selected primarily because of its ___ delivery record and competitive pricing.",
-    choices: ["reliable", "capable", "probable", "available"], answer: 0 },
-  { id: "p5-07", part: 5, focus: "collocations", skill: "vocabulary", difficulty: "easy",
-    text: "Please ___ the attached form and return it to Human Resources by the end of the week.",
-    choices: ["complete", "fulfill", "achieve", "conduct"], answer: 0 },
-  { id: "p5-08", part: 5, focus: "sentence structure", skill: "structure", difficulty: "hard",
-    text: "The board members considered ___ the merger vote until the legal review was finished.",
-    choices: ["to postpone", "postponed", "postpone", "postponing"], answer: 3 },
-  { id: "p5-09", part: 5, focus: "vocabulary", skill: "vocabulary", difficulty: "hard",
-    text: "Because the two departments' budget estimates were ___, the finance director requested a full reconciliation.",
-    choices: ["inconsistent", "incapable", "indifferent", "inconvenient"], answer: 0 },
-  { id: "p5-10", part: 5, focus: "parts of speech", skill: "grammar", difficulty: "easy",
-    text: "The ___ of the revised employee handbook has been delayed until the legal team finishes its review.",
-    choices: ["distribute", "distributed", "distribution", "distributable"], answer: 2 },
-
-  /* ---------------- Part 6: Text completion (16, four 4-question sets) ---------------- */
-  { id: "p6-11", part: 6, passageId: "p6_relocation", blank: 11, focus: "verb form", skill: "grammar", difficulty: "medium",
-    text: "Choose the best answer for blank (11).",
-    choices: ["begin", "beginning", "begun", "to beginning"], answer: 1 },
-  { id: "p6-12", part: 6, passageId: "p6_relocation", blank: 12, focus: "sentence insertion", skill: "reading", difficulty: "hard",
-    text: "Choose the best sentence for blank (12).",
-    choices: ["However, we ask that the contents of all desks be packed in advance by your staff.", "Our new warehouse opened in downtown Portland last spring.", "The invoice for your previous move is attached for your records.", "Many of our crew members have been with the company for over a decade."], answer: 0 },
-  { id: "p6-13", part: 6, passageId: "p6_relocation", blank: 13, focus: "transition words", skill: "structure", difficulty: "medium",
-    text: "Choose the best answer for blank (13).",
-    choices: ["Therefore", "Similarly", "However", "Otherwise"], answer: 2 },
-  { id: "p6-14", part: 6, passageId: "p6_relocation", blank: 14, focus: "vocabulary", skill: "vocabulary", difficulty: "medium",
-    text: "Choose the best answer for blank (14).",
-    choices: ["notify", "modify", "apply", "remind"], answer: 1 },
-
-  /* ---------------- Part 7: Reading comprehension (24, eight 3-question sets) ---------------- */
-  { id: "p7-15", part: 7, passageId: "p7_expense", focus: "purpose", skill: "reading", difficulty: "easy",
-    text: "What is the purpose of the notice?",
-    choices: ["To announce a change in how expenses are submitted", "To remind employees of the annual travel budget", "To introduce a new department head", "To explain how to book business trips"], answer: 0 },
-  { id: "p7-16", part: 7, passageId: "p7_expense", focus: "paraphrased detail", skill: "reading", difficulty: "medium",
-    text: "According to the notice, when should receipts be uploaded?",
-    choices: ["Within 30 days of the trip", "At the end of each month", "When the expense occurs", "After a department head approves them"], answer: 2 },
-  { id: "p7-17", part: 7, passageId: "p7_expense", focus: "inference", skill: "reading", difficulty: "hard",
-    text: "What is suggested about the training sessions?",
-    choices: ["They are mandatory for all staff.", "They will be led by the IT Service Desk.", "They are most useful for employees who travel often.", "They will be repeated in July."], answer: 2 },
-  { id: "p7-18", part: 7, passageId: "p7_print", focus: "paraphrased detail", skill: "reading", difficulty: "medium",
-    text: "What does Ms. Brandt ask about in her e-mail?",
-    choices: ["Whether the printer can deliver to more than one location", "Whether reduced pricing applies to large orders", "Whether a design service is available", "Whether the brochures can be printed in two languages"], answer: 1 },
-  { id: "p7-19", part: 7, passageId: "p7_print", focus: "cross-passage inference", skill: "reading", difficulty: "medium",
-    text: "What is suggested about the quoted price?",
-    choices: ["It is higher than Verve Media's budget.", "It does not include delivery charges.", "It already reflects the discount Ms. Brandt asked about.", "It is valid only until March 11."], answer: 2 },
-  { id: "p7-20", part: 7, passageId: "p7_print", focus: "inference", skill: "reading", difficulty: "hard",
-    text: "What will most likely happen if Ms. Brandt chooses the recycled paper?",
-    choices: ["The brochures may arrive after the requested date.", "The 10 percent discount will no longer apply.", "Delivery to Bristol will incur an extra charge.", "The order will need to be reduced to 1,000 copies."], answer: 0 },
-
-  /* ---------------- Part 5: Incomplete sentences (60) ---------------- */
-  { id: "p5-21", part: 5, focus: "parts of speech", skill: "grammar", difficulty: "easy",
-    text: "The marketing team responded ___ to the unexpected increase in customer inquiries.",
-    choices: ["prompt", "promptly", "promptness", "prompting"], answer: 1 },
-  { id: "p5-22", part: 5, focus: "verb tense", skill: "grammar", difficulty: "medium",
-    text: "Ms. Ortiz ___ three client meetings before she left for the airport yesterday afternoon.",
-    choices: ["conducts", "has conducted", "had conducted", "will conduct"], answer: 2 },
-  { id: "p5-23", part: 5, focus: "prepositions", skill: "grammar", difficulty: "easy",
-    text: "The conference room is available ___ 2:00 P.M. and 5:00 P.M. on Thursday.",
-    choices: ["between", "during", "through", "along"], answer: 0 },
-  { id: "p5-24", part: 5, focus: "conjunctions", skill: "structure", difficulty: "medium",
-    text: "The shipment will leave today ___ the final inspection is completed by noon.",
-    choices: ["unless", "provided that", "despite", "whereas"], answer: 1 },
-  { id: "p5-25", part: 5, focus: "relative pronouns", skill: "grammar", difficulty: "medium",
-    text: "The consultant with ___ we discussed the expansion plan will return next week.",
-    choices: ["who", "whose", "whom", "which"], answer: 2 },
-  { id: "p5-26", part: 5, focus: "vocabulary", skill: "vocabulary", difficulty: "easy",
-    text: "Customers may request a full ___ if the product is returned within 14 days.",
-    choices: ["refund", "renewal", "receipt", "revenue"], answer: 0 },
-  { id: "p5-27", part: 5, focus: "collocations", skill: "vocabulary", difficulty: "medium",
-    text: "The director will ___ a decision after reviewing the final proposal.",
-    choices: ["do", "make", "take", "set"], answer: 1 },
-  { id: "p5-28", part: 5, focus: "sentence structure", skill: "structure", difficulty: "hard",
-    text: "Only after the safety inspection ___ permission to reopen the factory.",
-    choices: ["the manager received", "did the manager receive", "the manager did receive", "received the manager"], answer: 1 },
-  { id: "p5-29", part: 5, focus: "pronouns", skill: "grammar", difficulty: "easy",
-    text: "Each department is responsible for updating ___ own contact list by Friday.",
-    choices: ["its", "their", "his", "our"], answer: 0 },
-  { id: "p5-30", part: 5, focus: "subject-verb agreement", skill: "grammar", difficulty: "medium",
-    text: "A series of workshops on workplace safety ___ scheduled for next month.",
-    choices: ["are", "were", "is", "have"], answer: 2 },
-  { id: "p5-31", part: 5, focus: "parts of speech", skill: "grammar", difficulty: "medium",
-    text: "The company will provide ___ assistance to employees relocating overseas.",
-    choices: ["finance", "financial", "financially", "financed"], answer: 1 },
-  { id: "p5-32", part: 5, focus: "verb tense", skill: "grammar", difficulty: "easy",
-    text: "The museum ___ at 9:30 A.M. every day except Monday.",
-    choices: ["opens", "opened", "has opened", "will have opened"], answer: 0 },
-  { id: "p5-33", part: 5, focus: "prepositions", skill: "grammar", difficulty: "medium",
-    text: "All applicants must submit two references ___ addition to the completed application form.",
-    choices: ["at", "in", "on", "for"], answer: 1 },
-  { id: "p5-34", part: 5, focus: "conjunctions", skill: "structure", difficulty: "easy",
-    text: "Please contact the help desk ___ you experience any difficulty installing the update.",
-    choices: ["if", "despite", "until", "whereas"], answer: 0 },
-  { id: "p5-35", part: 5, focus: "relative pronouns", skill: "grammar", difficulty: "hard",
-    text: "The research facility, several rooms of ___ were renovated last year, will host the delegation.",
-    choices: ["that", "which", "what", "whom"], answer: 1 },
-  { id: "p5-36", part: 5, focus: "vocabulary", skill: "vocabulary", difficulty: "medium",
-    text: "The new accounting software is designed to ___ the amount of time spent processing invoices.",
-    choices: ["reduce", "decline", "lowering", "decreaseable"], answer: 0 },
-  { id: "p5-37", part: 5, focus: "collocations", skill: "vocabulary", difficulty: "easy",
-    text: "Employees are encouraged to ___ advantage of the free training sessions.",
-    choices: ["make", "take", "have", "use"], answer: 1 },
-  { id: "p5-38", part: 5, focus: "sentence structure", skill: "structure", difficulty: "medium",
-    text: "The maintenance crew expects ___ the repairs by the end of the day.",
-    choices: ["complete", "completing", "to complete", "completed"], answer: 2 },
-  { id: "p5-39", part: 5, focus: "determiners", skill: "grammar", difficulty: "medium",
-    text: "There are only ___ seats remaining for Friday's presentation, so early registration is recommended.",
-    choices: ["few", "a few", "little", "a little"], answer: 1 },
-  { id: "p5-40", part: 5, focus: "subject-verb agreement", skill: "grammar", difficulty: "hard",
-    text: "Neither the regional manager nor the sales representatives ___ available for comment yesterday.",
-    choices: ["was", "were", "has been", "is"], answer: 1 },
-  { id: "p5-41", part: 5, focus: "parts of speech", skill: "grammar", difficulty: "easy",
-    text: "The hotel lobby has been ___ redesigned to improve accessibility.",
-    choices: ["complete", "completion", "completely", "completedly"], answer: 2 },
-  { id: "p5-42", part: 5, focus: "verb tense", skill: "grammar", difficulty: "medium",
-    text: "Since joining the company in 2023, Mr. Lee ___ several major software projects.",
-    choices: ["leads", "led", "has led", "will lead"], answer: 2 },
-  { id: "p5-43", part: 5, focus: "prepositions", skill: "grammar", difficulty: "medium",
-    text: "The revised policy will remain in effect ___ further notice.",
-    choices: ["by", "until", "since", "during"], answer: 1 },
-  { id: "p5-44", part: 5, focus: "conjunctions", skill: "structure", difficulty: "hard",
-    text: "___ the weather improves, the outdoor product demonstration will be moved indoors.",
-    choices: ["Unless", "Because of", "While", "In spite of"], answer: 0 },
-  { id: "p5-45", part: 5, focus: "relative pronouns", skill: "grammar", difficulty: "easy",
-    text: "The employee ___ submitted the winning design will receive a special award.",
-    choices: ["which", "whose", "who", "whom"], answer: 2 },
-  { id: "p5-46", part: 5, focus: "vocabulary", skill: "vocabulary", difficulty: "medium",
-    text: "Because demand has been stronger than expected, the manufacturer plans to ___ production next quarter.",
-    choices: ["expand", "extendable", "enlarge on", "spread out"], answer: 0 },
-  { id: "p5-47", part: 5, focus: "collocations", skill: "vocabulary", difficulty: "medium",
-    text: "Before making a purchase, customers should ___ the terms of the warranty carefully.",
-    choices: ["review", "watch", "look", "inspect on"], answer: 0 },
-  { id: "p5-48", part: 5, focus: "sentence structure", skill: "structure", difficulty: "easy",
-    text: "Ms. Chen asked the receptionist ___ the meeting room for two hours.",
-    choices: ["reserve", "to reserve", "reserving", "reserved"], answer: 1 },
-  { id: "p5-49", part: 5, focus: "parts of speech", skill: "grammar", difficulty: "hard",
-    text: "The committee questioned the ___ of expanding into a market with such high distribution costs.",
-    choices: ["feasible", "feasibly", "feasibility", "feasibleness"], answer: 2 },
-  { id: "p5-50", part: 5, focus: "verb tense", skill: "grammar", difficulty: "hard",
-    text: "If the supplier had informed us earlier, we ___ an alternative shipment in time.",
-    choices: ["arrange", "would arrange", "would have arranged", "had arranged"], answer: 2 },
-  { id: "p5-51", part: 5, focus: "prepositions", skill: "grammar", difficulty: "easy",
-    text: "The annual report is available ___ the company's website.",
-    choices: ["on", "at", "to", "with"], answer: 0 },
-  { id: "p5-52", part: 5, focus: "conjunctions", skill: "structure", difficulty: "medium",
-    text: "Mr. Patel will lead the presentation, ___ Ms. Gomez will answer questions from the audience.",
-    choices: ["whereas", "because of", "despite", "unless"], answer: 0 },
-  { id: "p5-53", part: 5, focus: "relative pronouns", skill: "grammar", difficulty: "medium",
-    text: "The warehouse ___ the replacement parts are stored is located near the airport.",
-    choices: ["who", "where", "whose", "whom"], answer: 1 },
-  { id: "p5-54", part: 5, focus: "vocabulary", skill: "vocabulary", difficulty: "easy",
-    text: "The restaurant will be closed temporarily while the kitchen is being ___.",
-    choices: ["renovated", "reserved", "recruited", "repeated"], answer: 0 },
-  { id: "p5-55", part: 5, focus: "collocations", skill: "vocabulary", difficulty: "hard",
-    text: "The board agreed to ___ responsibility for the additional costs caused by the delay.",
-    choices: ["hold", "take", "carry on", "bring"], answer: 1 },
-  { id: "p5-56", part: 5, focus: "sentence structure", skill: "structure", difficulty: "medium",
-    text: "We recommend that all visitors ___ their identification badges at all times.",
-    choices: ["wear", "wears", "wore", "wearing"], answer: 0 },
-  { id: "p5-57", part: 5, focus: "parts of speech", skill: "grammar", difficulty: "medium",
-    text: "The CEO gave a remarkably ___ explanation of the company's long-term strategy.",
-    choices: ["clarity", "clear", "clearly", "clearing"], answer: 1 },
-  { id: "p5-58", part: 5, focus: "verb tense", skill: "grammar", difficulty: "easy",
-    text: "The customer service team usually ___ within one business day.",
-    choices: ["responds", "responded", "has responded", "will have responded"], answer: 0 },
-  { id: "p5-59", part: 5, focus: "prepositions", skill: "grammar", difficulty: "medium",
-    text: "The discount applies only ___ orders placed before September 30.",
-    choices: ["for", "to", "with", "from"], answer: 1 },
-  { id: "p5-60", part: 5, focus: "conjunctions", skill: "structure", difficulty: "easy",
-    text: "The office will remain open ___ the renovation work is being completed on another floor.",
-    choices: ["while", "unless", "because of", "despite"], answer: 0 },
-  { id: "p5-61", part: 5, focus: "vocabulary", skill: "vocabulary", difficulty: "hard",
-    text: "The committee decided that the proposed timeline was too ___ to allow for proper testing.",
-    choices: ["ambitious", "obedient", "generous", "steady"], answer: 0 },
-  { id: "p5-62", part: 5, focus: "collocations", skill: "vocabulary", difficulty: "medium",
-    text: "The company plans to ___ a survey to learn more about customer preferences.",
-    choices: ["conduct", "perform to", "make out", "operate"], answer: 0 },
-  { id: "p5-63", part: 5, focus: "sentence structure", skill: "structure", difficulty: "hard",
-    text: "Not until the contract was signed ___ the construction team begin work on the site.",
-    choices: ["could", "the team could", "could the team", "the team can"], answer: 2 },
-  { id: "p5-64", part: 5, focus: "parts of speech", skill: "grammar", difficulty: "easy",
-    text: "The new security system can be installed ___ without interrupting normal business operations.",
-    choices: ["easy", "easier", "easily", "ease"], answer: 2 },
-  { id: "p5-65", part: 5, focus: "verb tense", skill: "grammar", difficulty: "medium",
-    text: "The engineering team ___ the prototype for six months before presenting it to investors.",
-    choices: ["develops", "had been developing", "will develop", "has developed"], answer: 1 },
-  { id: "p5-66", part: 5, focus: "vocabulary", skill: "vocabulary", difficulty: "medium",
-    text: "The hotel offers a ___ shuttle service between the airport and the city center.",
-    choices: ["complimentary", "temporary", "alternative", "considerable"], answer: 0 },
-  { id: "p5-67", part: 5, focus: "collocations", skill: "vocabulary", difficulty: "easy",
-    text: "Visitors are asked to ___ attention to the safety instructions posted near the entrance.",
-    choices: ["give", "pay", "make", "bring"], answer: 1 },
-  { id: "p5-68", part: 5, focus: "parts of speech", skill: "grammar", difficulty: "medium",
-    text: "The success of the campaign depends largely on the ___ of the information provided to customers.",
-    choices: ["accurate", "accurately", "accuracy", "accurateness"], answer: 2 },
-  { id: "p5-69", part: 5, focus: "vocabulary", skill: "vocabulary", difficulty: "hard",
-    text: "To avoid delays, managers were asked to ___ any staffing concerns before the holiday period began.",
-    choices: ["address", "locate", "attend", "face toward"], answer: 0 },
-  { id: "p5-70", part: 5, focus: "sentence structure", skill: "structure", difficulty: "medium",
-    text: "The revised schedule allows employees ___ their training sessions at more convenient times.",
-    choices: ["attend", "attending", "to attend", "attended"], answer: 2 },
-
-  /* ---------------- Part 6: Text completion (16, four 4-question sets) ---------------- */
-  { id: "p6-15", part: 6, passageId: "p6_training", blank: 71, focus: "verb form", skill: "grammar", difficulty: "medium",
-    text: "Choose the best answer for blank (71).",
-    choices: ["held", "holding", "which will be held", "has held"], answer: 2 },
-  { id: "p6-16", part: 6, passageId: "p6_training", blank: 72, focus: "sentence insertion", skill: "reading", difficulty: "hard",
-    text: "Choose the best sentence for blank (72).",
-    choices: ["The bank opened its newest branch in June.", "The program was developed after a review of recent customer feedback.", "Several managers have already changed departments.", "The central training center is closed on Sundays."], answer: 1 },
-  { id: "p6-17", part: 6, passageId: "p6_training", blank: 73, focus: "transition words", skill: "structure", difficulty: "medium",
-    text: "Choose the best answer for blank (73).",
-    choices: ["In addition", "For example", "However", "Otherwise"], answer: 2 },
-  { id: "p6-18", part: 6, passageId: "p6_training", blank: 74, focus: "vocabulary", skill: "vocabulary", difficulty: "easy",
-    text: "Choose the best answer for blank (74).",
-    choices: ["consult", "borrow", "receive", "divide"], answer: 0 },
-  { id: "p6-19", part: 6, passageId: "p6_subscription", blank: 75, focus: "gerund/infinitive", skill: "grammar", difficulty: "medium",
-    text: "Choose the best answer for blank (75).",
-    choices: ["renew", "renewing", "renewed", "renewal"], answer: 1 },
-  { id: "p6-20", part: 6, passageId: "p6_subscription", blank: 76, focus: "sentence insertion", skill: "reading", difficulty: "hard",
-    text: "Choose the best sentence for blank (76).",
-    choices: ["Monthly plans are not eligible for this offer.", "Our headquarters recently moved to a larger building.", "Most customers use the service on mobile devices.", "The help center closes at 6:00 P.M. on Fridays."], answer: 0 },
-  { id: "p6-21", part: 6, passageId: "p6_subscription", blank: 77, focus: "transition words", skill: "structure", difficulty: "medium",
-    text: "Choose the best answer for blank (77).",
-    choices: ["Nevertheless", "Otherwise", "Likewise", "Meanwhile"], answer: 1 },
-  { id: "p6-22", part: 6, passageId: "p6_subscription", blank: 78, focus: "vocabulary", skill: "vocabulary", difficulty: "easy",
-    text: "Choose the best answer for blank (78).",
-    choices: ["contact", "combine", "approach to", "arrive"], answer: 0 },
-  { id: "p6-23", part: 6, passageId: "p6_facility", blank: 79, focus: "vocabulary", skill: "vocabulary", difficulty: "medium",
-    text: "Choose the best answer for blank (79).",
-    choices: ["use", "carry", "apply", "pass"], answer: 0 },
-  { id: "p6-24", part: 6, passageId: "p6_facility", blank: 80, focus: "sentence insertion", skill: "reading", difficulty: "hard",
-    text: "Choose the best sentence for blank (80).",
-    choices: ["The security gates were purchased from a local manufacturer.", "Temporary signs will direct people from the parking area to the correct doors.", "The cafeteria menu will also change next week.", "Employees may request new parking permits in February."], answer: 1 },
-  { id: "p6-25", part: 6, passageId: "p6_facility", blank: 81, focus: "transition words", skill: "structure", difficulty: "hard",
-    text: "Choose the best answer for blank (81).",
-    choices: ["As a result", "Similarly", "For instance", "In contrast"], answer: 0 },
-  { id: "p6-26", part: 6, passageId: "p6_facility", blank: 82, focus: "vocabulary", skill: "vocabulary", difficulty: "medium",
-    text: "Choose the best answer for blank (82).",
-    choices: ["patience", "permission", "arrival", "operation"], answer: 0 },
-
-  /* ---------------- Part 7: Reading comprehension (24, eight 3-question sets) ---------------- */
-  { id: "p7-21", part: 7, passageId: "p7_library_event", focus: "purpose", skill: "reading", difficulty: "easy",
-    text: "What is the main purpose of the notice?",
-    choices: ["To promote a library event", "To announce new library membership fees", "To recruit volunteers for a book sale", "To explain changes to library opening hours"], answer: 0 },
-  { id: "p7-22", part: 7, passageId: "p7_library_event", focus: "detail", skill: "reading", difficulty: "medium",
-    text: "What may happen after 6:20 P.M.?",
-    choices: ["The author may begin signing books.", "Reserved seats may be given to walk-in visitors.", "The lecture room may be moved downstairs.", "The municipal garage may begin charging a fee."], answer: 1 },
-  { id: "p7-23", part: 7, passageId: "p7_library_event", focus: "inference", skill: "reading", difficulty: "hard",
-    text: "What is suggested about visitors who drive to the event?",
-    choices: ["They should arrive before 6:00 P.M.", "They may need to park away from the library.", "They must register their vehicles in advance.", "They will receive a parking voucher from the author."], answer: 1 },
-  { id: "p7-24", part: 7, passageId: "p7_vendor_invoice", focus: "detail", skill: "reading", difficulty: "easy",
-    text: "Which item has not yet arrived?",
-    choices: ["Printer paper", "Desk organizers", "Monitor stands", "Shipping labels"], answer: 2 },
-  { id: "p7-25", part: 7, passageId: "p7_vendor_invoice", focus: "cross-passage inference", skill: "reading", difficulty: "medium",
-    text: "Why will payment for part of the invoice be delayed?",
-    choices: ["The invoice total is incorrect.", "Some goods are still on back order.", "The delivery fee was not waived.", "The payment deadline has already passed."], answer: 1 },
-  { id: "p7-26", part: 7, passageId: "p7_vendor_invoice", focus: "cross-passage detail", skill: "reading", difficulty: "hard",
-    text: "What can be inferred about the order total?",
-    choices: ["It is more than $500.", "It includes an express-delivery charge.", "It was paid before the delivery arrived.", "It contains fewer than six different products."], answer: 0 },
-  { id: "p7-27", part: 7, passageId: "p7_train_schedule", focus: "detail", skill: "reading", difficulty: "medium",
-    text: "What will happen to the 8:10 A.M. express?",
-    choices: ["It will depart earlier than usual.", "It will leave at 8:35 A.M. and make local stops.", "It will operate only on Sunday.", "It will terminate at Lakeside."], answer: 1 },
-  { id: "p7-28", part: 7, passageId: "p7_train_schedule", focus: "paraphrase", skill: "reading", difficulty: "medium",
-    text: "What may passengers do with a ticket for a canceled train?",
-    choices: ["Use it on another service that day", "Exchange it only at Harbor City Station", "Use it on Monday instead", "Receive a meal voucher"], answer: 0 },
-  { id: "p7-29", part: 7, passageId: "p7_train_schedule", focus: "inference", skill: "reading", difficulty: "hard",
-    text: "Who would most likely need to change travel plans?",
-    choices: ["A passenger planning to take the 9:20 A.M. express on Saturday", "A passenger traveling on Monday afternoon", "A passenger leaving Harbor City at 7:40 A.M.", "A passenger using the municipal bus system"], answer: 0 },
-  { id: "p7-30", part: 7, passageId: "p7_hotel_reviews", focus: "detail", skill: "reading", difficulty: "easy",
-    text: "Which benefit is included in the Spring Business Package?",
-    choices: ["Free meeting-room rental", "Complimentary breakfast", "Two airport shuttle rides", "A room upgrade"], answer: 1 },
-  { id: "p7-31", part: 7, passageId: "p7_hotel_reviews", focus: "cross-passage inference", skill: "reading", difficulty: "medium",
-    text: "Why does Ms. Morgan contact the hotel?",
-    choices: ["To cancel a reservation", "To ask about two services related to her stay", "To request a discount on a longer stay", "To complain about a shuttle delay"], answer: 1 },
-  { id: "p7-32", part: 7, passageId: "p7_hotel_reviews", focus: "cross-passage detail", skill: "reading", difficulty: "hard",
-    text: "Which request from Ms. Morgan is not covered by the package?",
-    choices: ["Breakfast during her stay", "A late checkout", "Use of an airport shuttle", "A meeting room on April 19"], answer: 3 },
-  { id: "p7-33", part: 7, passageId: "p7_software_update", focus: "purpose", skill: "reading", difficulty: "medium",
-    text: "Why was the memo written?",
-    choices: ["To announce a required software update", "To introduce a new design department", "To request feedback about a training course", "To explain a change in remote-work policy"], answer: 0 },
-  { id: "p7-34", part: 7, passageId: "p7_software_update", focus: "detail", skill: "reading", difficulty: "medium",
-    text: "What should remote employees do before Tuesday morning?",
-    choices: ["Back up files to an external drive", "Open the Orion updater and follow the instructions", "Contact Technical Support for a password", "Visit the office to install the update"], answer: 1 },
-  { id: "p7-35", part: 7, passageId: "p7_software_update", focus: "inference", skill: "reading", difficulty: "hard",
-    text: "Why are employees advised to save their work before installation?",
-    choices: ["The update removes older project files.", "The computer must restart during installation.", "The tutorial requires a separate login.", "The network will be unavailable on Monday."], answer: 1 },
-  { id: "p7-36", part: 7, passageId: "p7_job_fair", focus: "detail", skill: "reading", difficulty: "medium",
-    text: "Who can enter the expo for free?",
-    choices: ["Anyone who arrives before 10:00 A.M.", "Students and recent graduates who register by September 10", "Only members of university career clubs", "People with resume-review appointments"], answer: 1 },
-  { id: "p7-37", part: 7, passageId: "p7_job_fair", focus: "cross-passage inference", skill: "reading", difficulty: "medium",
-    text: "What does Ms. Park suggest Marketing Club members bring?",
-    choices: ["A printed résumé", "A student ID card", "An $8 admission fee", "A list of references"], answer: 0 },
-  { id: "p7-38", part: 7, passageId: "p7_job_fair", focus: "cross-passage distinction", skill: "reading", difficulty: "hard",
-    text: "What is indicated about Ms. Park's company?",
-    choices: ["It will leave the expo at 1:30 P.M.", "It charges for résumé feedback.", "It is not part of the expo's official résumé-review program.", "It accepts only candidates from the technology field."], answer: 2 }
-,   { id: "p7-45", part: 7, passageId: "p7_bakery", focus: "main purpose", skill: "reading", difficulty: "easy",     text: "What is the article mainly about?",     choices: ["The expansion of a bakery business", "A new type of bread developed by a bakery", "A change in the ownership of a bakery chain", "The history of farmers markets in Portland"], answer: 0 },   { id: "p7-46", part: 7, passageId: "p7_bakery", focus: "detail", skill: "reading", difficulty: "medium",     text: "According to the article, what will the new locations offer that the existing shops do not?",     choices: ["Baking courses", "Free samples of new products", "Online ordering", "Extended opening hours"], answer: 0 },   { id: "p7-47", part: 7, passageId: "p7_bakery", focus: "detail", skill: "reading", difficulty: "medium",     text: "What is indicated about Maria Chen?",     choices: ["She opened the first shop in Austin.", "She plans to retire at the end of this year.", "She began by selling bread at a farmers market.", "She previously worked for a supermarket chain."], answer: 2 },   { id: "p7-48", part: 7, passageId: "p7_delivery", focus: "purpose", skill: "reading", difficulty: "easy",     text: "What is the purpose of the first e-mail?",     choices: ["To request a change to a delivery schedule", "To complain about damaged furniture", "To order new furniture for a showroom", "To cancel a delivery contract"], answer: 0 },   { id: "p7-49", part: 7, passageId: "p7_delivery", focus: "detail", skill: "reading", difficulty: "medium",     text: "According to the second e-mail, what should Mr. Osei do by October 28?",     choices: ["Confirm the new schedule to avoid an extra charge", "Pay an additional delivery fee", "Complete the showroom renovation", "Choose a morning delivery slot"], answer: 0 },   { id: "p7-50", part: 7, passageId: "p7_delivery", focus: "cross-passage inference", skill: "reading", difficulty: "hard",     text: "What is suggested about Friday deliveries?",     choices: ["Afternoon deliveries may arrive later than planned.", "They cost more than Saturday deliveries.", "They are unavailable during the renovation.", "They require two drivers for each delivery."], answer: 0 }
-,   { id: "p6-35", part: 6, passageId: "p6_workshop", blank: 91, focus: "grammar / pronoun", skill: "grammar", difficulty: "medium",     text: "Choose the best answer for blank (91).",     choices: ["their", "they", "themselves", "them"], answer: 1 },   { id: "p6-36", part: 6, passageId: "p6_workshop", blank: 92, focus: "sentence insertion", skill: "reading", difficulty: "hard",     text: "Choose the best sentence for blank (92).",     choices: ["Participants should bring their own cameras because only a few can be borrowed from the center.", "The center also offers swimming lessons for children on weekends.", "Ms. Grant has exhibited her photographs in three countries.", "Last year's workshop was canceled because of bad weather."], answer: 0 },   { id: "p6-37", part: 6, passageId: "p6_workshop", blank: 93, focus: "vocabulary / preposition", skill: "vocabulary", difficulty: "medium",     text: "Choose the best answer for blank (93).",     choices: ["during", "since", "until", "by"], answer: 3 },   { id: "p6-38", part: 6, passageId: "p6_workshop", blank: 94, focus: "word form", skill: "grammar", difficulty: "medium",     text: "Choose the best answer for blank (94).",     choices: ["participant", "participation", "participate", "participated"], answer: 1 },   { id: "p7-51", part: 7, passageId: "p7_marathon", focus: "purpose", skill: "reading", difficulty: "easy",     text: "What is the main purpose of the notice?",     choices: ["To inform residents about road closures during an event", "To recruit volunteers for a marathon", "To announce the results of a race", "To sell tickets for a sporting event"], answer: 0 },   { id: "p7-52", part: 7, passageId: "p7_marathon", focus: "detail", skill: "reading", difficulty: "medium",     text: "According to the notice, what should drivers do on October 18?",     choices: ["Contact the event office for a parking permit", "Use the East Bypass instead of the closed roads", "Take bus routes 4 and 9", "Park in the garage on Fifth Street"], answer: 1 },   { id: "p7-53", part: 7, passageId: "p7_marathon", focus: "detail", skill: "reading", difficulty: "medium",     text: "Who is advised to contact the event office by October 12?",     choices: ["Bus drivers on routes 4 and 9", "Residents along the route who need to travel on Sunday morning", "Runners who have not yet registered", "Visitors arriving from outside the city"], answer: 1 },   { id: "p7-54", part: 7, passageId: "p7_course", focus: "detail", skill: "reading", difficulty: "easy",     text: "According to the course description, what must students bring?",     choices: ["Their own ingredients", "Their own aprons", "A notebook", "The course fee in cash"], answer: 1 },   { id: "p7-55", part: 7, passageId: "p7_course", focus: "purpose", skill: "reading", difficulty: "easy",     text: "Why does Ms. Ross write to the studio?",     choices: ["To ask whether a course fits her schedule and dietary needs", "To register for the Baking Basics course", "To request a refund for a course", "To apply for a teaching position"], answer: 0 },   { id: "p7-56", part: 7, passageId: "p7_course", focus: "cross-passage inference", skill: "reading", difficulty: "hard",     text: "Which course is Ms. Ross able to take?",     choices: ["The Baking Basics course", "The World Cuisine course", "Both courses", "Neither course"], answer: 1 }
-,   { id: "p7-57", part: 7, passageId: "p7_apartment", focus: "purpose", skill: "reading", difficulty: "easy",     text: "What is the purpose of the advertisement?",     choices: ["To advertise apartments available for rent", "To announce a rent increase", "To recruit leasing staff", "To describe rules for current residents"], answer: 0 },   { id: "p7-58", part: 7, passageId: "p7_apartment", focus: "detail", skill: "reading", difficulty: "medium",     text: "What is included in the monthly rent?",     choices: ["Electricity and Internet service", "Water and parking", "Fitness center access for guests", "Furniture for the units"], answer: 1 },   { id: "p7-59", part: 7, passageId: "p7_apartment", focus: "detail", skill: "reading", difficulty: "medium",     text: "What is offered to people who apply during the open house?",     choices: ["A reduced first month's rent", "A free parking space", "The application fee will be waived", "A tour of the fitness center"], answer: 2 },   { id: "p7-60", part: 7, passageId: "p7_deadline", focus: "purpose", skill: "reading", difficulty: "easy",     text: "Why did Mr. Watanabe write the e-mail?",     choices: ["To announce a change to a project deadline", "To ask the client for an extension", "To cancel a team meeting", "To assign new projects to the team"], answer: 0 },   { id: "p7-61", part: 7, passageId: "p7_deadline", focus: "detail", skill: "reading", difficulty: "medium",     text: "When will the review meeting be held?",     choices: ["This Friday", "Next Tuesday at 10:00 A.M.", "November 20", "Wednesday morning"], answer: 1 },   { id: "p7-62", part: 7, passageId: "p7_deadline", focus: "detail", skill: "reading", difficulty: "medium",     text: "What are team members asked to do by Wednesday?",     choices: ["Submit the final report", "Finish checking their sections", "Inform the manager of any schedule problems", "Meet with the client"], answer: 2 },   { id: "p7-63", part: 7, passageId: "p7_hiring", focus: "detail", skill: "reading", difficulty: "medium",     text: "What is required of applicants for the position?",     choices: ["A degree in communications", "At least three years of customer service experience", "Experience working at a hotel", "Availability to work on weekends"], answer: 1 },   { id: "p7-64", part: 7, passageId: "p7_hiring", focus: "purpose", skill: "reading", difficulty: "easy",     text: "Why did Ms. Fernandez write the e-mail?",     choices: ["To apply for a position", "To ask about working hours", "To request an interview in Spanish", "To complain about a phone service"], answer: 0 },   { id: "p7-65", part: 7, passageId: "p7_hiring", focus: "cross-passage inference", skill: "reading", difficulty: "hard",     text: "Which requirement in the posting does Ms. Fernandez clearly meet?",     choices: ["She has a university degree", "She has more customer service experience than required", "She has a technical support certificate", "She is available to start immediately"], answer: 1 },   { id: "p7-66", part: 7, passageId: "p7_market", focus: "main idea", skill: "reading", difficulty: "easy",     text: "What is the article mainly about?",     choices: ["The anniversary and expansion of a farmers market", "The history of farming in Hillcrest", "A competition among market vendors", "New parking rules at a community center"], answer: 0 },   { id: "p7-67", part: 7, passageId: "p7_market", focus: "detail", skill: "reading", difficulty: "medium",     text: "How many vendors took part in the anniversary event?",     choices: ["Eight", "More than forty", "About three thousand", "Ten"], answer: 1 },   { id: "p7-68", part: 7, passageId: "p7_market", focus: "detail", skill: "reading", difficulty: "medium",     text: "What change will take place next spring?",     choices: ["The market will move to the Riverside district", "Admission will no longer be free", "The market will also open on Wednesday evenings at another location", "The market will be held indoors"], answer: 2 }
-,
-{
+ {
+  "id": "p5-01",
+  "part": 5,
+  "focus": "parts of speech",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The quarterly financial report must be reviewed ___ before it is distributed to shareholders.",
+  "choices": [
+   "thorough",
+   "thoroughly",
+   "thoroughness",
+   "more thorough"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-02",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "By the time the auditors arrive next Monday, the finance team ___ all of the expense records.",
+  "choices": [
+   "compiled",
+   "has compiled",
+   "will have compiled",
+   "is compiling"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-03",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Travel expense claims must be submitted ___ 30 days of the employee's return from the trip.",
+  "choices": [
+   "within",
+   "until",
+   "since",
+   "among"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-04",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "structure",
+  "difficulty": "medium",
+  "text": "___ the company's profits rose last year, its share price fell by nearly 12 percent.",
+  "choices": [
+   "Despite",
+   "However",
+   "Although",
+   "Because of"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-05",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Applicants ___ résumés are received after the deadline will not be considered for the position.",
+  "choices": [
+   "who",
+   "whose",
+   "which",
+   "whom"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-06",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The new supplier was selected primarily because of its ___ delivery record and competitive pricing.",
+  "choices": [
+   "reliable",
+   "capable",
+   "probable",
+   "available"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-07",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Please ___ the attached form and return it to Human Resources by the end of the week.",
+  "choices": [
+   "complete",
+   "fulfill",
+   "achieve",
+   "conduct"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-08",
+  "part": 5,
+  "focus": "sentence structure",
+  "skill": "structure",
+  "difficulty": "hard",
+  "text": "The board members considered ___ the merger vote until the legal review was finished.",
+  "choices": [
+   "to postpone",
+   "postponed",
+   "postpone",
+   "postponing"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-09",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "hard",
+  "text": "Because the two departments' budget estimates were ___, the finance director requested a full reconciliation.",
+  "choices": [
+   "inconsistent",
+   "incapable",
+   "indifferent",
+   "inconvenient"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-10",
+  "part": 5,
+  "focus": "parts of speech",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The ___ of the revised employee handbook has been delayed until the legal team finishes its review.",
+  "choices": [
+   "distribute",
+   "distributed",
+   "distribution",
+   "distributable"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-11",
+  "part": 6,
+  "passageId": "p6_relocation",
+  "blank": 11,
+  "focus": "verb form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (11).",
+  "choices": [
+   "begin",
+   "beginning",
+   "begun",
+   "to beginning"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-12",
+  "part": 6,
+  "passageId": "p6_relocation",
+  "blank": 12,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (12).",
+  "choices": [
+   "However, we ask that the contents of all desks be packed in advance by your staff.",
+   "Our new warehouse opened in downtown Portland last spring.",
+   "The invoice for your previous move is attached for your records.",
+   "Many of our crew members have been with the company for over a decade."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-13",
+  "part": 6,
+  "passageId": "p6_relocation",
+  "blank": 13,
+  "focus": "transition words",
+  "skill": "structure",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (13).",
+  "choices": [
+   "Therefore",
+   "Similarly",
+   "However",
+   "Otherwise"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-14",
+  "part": 6,
+  "passageId": "p6_relocation",
+  "blank": 14,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (14).",
+  "choices": [
+   "notify",
+   "modify",
+   "apply",
+   "remind"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-15",
+  "part": 7,
+  "passageId": "p7_expense",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the notice?",
+  "choices": [
+   "To announce a change in how expenses are submitted",
+   "To remind employees of the annual travel budget",
+   "To introduce a new department head",
+   "To explain how to book business trips"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-16",
+  "part": 7,
+  "passageId": "p7_expense",
+  "focus": "paraphrased detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "According to the notice, when should receipts be uploaded?",
+  "choices": [
+   "Within 30 days of the trip",
+   "At the end of each month",
+   "When the expense occurs",
+   "After a department head approves them"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-17",
+  "part": 7,
+  "passageId": "p7_expense",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is suggested about the training sessions?",
+  "choices": [
+   "They are mandatory for all staff.",
+   "They will be led by the IT Service Desk.",
+   "They are most useful for employees who travel often.",
+   "They will be repeated in July."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-18",
+  "part": 7,
+  "passageId": "p7_print",
+  "focus": "paraphrased detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does Ms. Brandt ask about in her e-mail?",
+  "choices": [
+   "Whether the printer can deliver to more than one location",
+   "Whether reduced pricing applies to large orders",
+   "Whether a design service is available",
+   "Whether the brochures can be printed in two languages"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-19",
+  "part": 7,
+  "passageId": "p7_print",
+  "focus": "cross-passage inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is suggested about the quoted price?",
+  "choices": [
+   "It is higher than Verve Media's budget.",
+   "It does not include delivery charges.",
+   "It already reflects the discount Ms. Brandt asked about.",
+   "It is valid only until March 11."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-20",
+  "part": 7,
+  "passageId": "p7_print",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What will most likely happen if Ms. Brandt chooses the recycled paper?",
+  "choices": [
+   "The brochures may arrive after the requested date.",
+   "The 10 percent discount will no longer apply.",
+   "Delivery to Bristol will incur an extra charge.",
+   "The order will need to be reduced to 1,000 copies."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-21",
+  "part": 5,
+  "focus": "parts of speech",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The marketing team responded ___ to the unexpected increase in customer inquiries.",
+  "choices": [
+   "prompt",
+   "promptly",
+   "promptness",
+   "prompting"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-22",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Ms. Ortiz ___ three client meetings before she left for the airport yesterday afternoon.",
+  "choices": [
+   "conducts",
+   "has conducted",
+   "had conducted",
+   "will conduct"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-23",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The conference room is available ___ 2:00 P.M. and 5:00 P.M. on Thursday.",
+  "choices": [
+   "between",
+   "during",
+   "through",
+   "along"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-24",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "structure",
+  "difficulty": "medium",
+  "text": "The shipment will leave today ___ the final inspection is completed by noon.",
+  "choices": [
+   "unless",
+   "provided that",
+   "despite",
+   "whereas"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-25",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The consultant with ___ we discussed the expansion plan will return next week.",
+  "choices": [
+   "who",
+   "whose",
+   "whom",
+   "which"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-26",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Customers may request a full ___ if the product is returned within 14 days.",
+  "choices": [
+   "refund",
+   "renewal",
+   "receipt",
+   "revenue"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-27",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The director will ___ a decision after reviewing the final proposal.",
+  "choices": [
+   "do",
+   "make",
+   "take",
+   "set"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-28",
+  "part": 5,
+  "focus": "sentence structure",
+  "skill": "structure",
+  "difficulty": "hard",
+  "text": "Only after the safety inspection ___ permission to reopen the factory.",
+  "choices": [
+   "the manager received",
+   "did the manager receive",
+   "the manager did receive",
+   "received the manager"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-29",
+  "part": 5,
+  "focus": "pronouns",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Each department is responsible for updating ___ own contact list by Friday.",
+  "choices": [
+   "its",
+   "their",
+   "his",
+   "our"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-30",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "A series of workshops on workplace safety ___ scheduled for next month.",
+  "choices": [
+   "are",
+   "were",
+   "is",
+   "have"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-31",
+  "part": 5,
+  "focus": "parts of speech",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The company will provide ___ assistance to employees relocating overseas.",
+  "choices": [
+   "finance",
+   "financial",
+   "financially",
+   "financed"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-32",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The museum ___ at 9:30 A.M. every day except Monday.",
+  "choices": [
+   "opens",
+   "opened",
+   "has opened",
+   "will have opened"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-33",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "All applicants must submit two references ___ addition to the completed application form.",
+  "choices": [
+   "at",
+   "in",
+   "on",
+   "for"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-34",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "structure",
+  "difficulty": "easy",
+  "text": "Please contact the help desk ___ you experience any difficulty installing the update.",
+  "choices": [
+   "if",
+   "despite",
+   "until",
+   "whereas"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-35",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "The research facility, several rooms of ___ were renovated last year, will host the delegation.",
+  "choices": [
+   "that",
+   "which",
+   "what",
+   "whom"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-36",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The new accounting software is designed to ___ the amount of time spent processing invoices.",
+  "choices": [
+   "reduce",
+   "decline",
+   "lowering",
+   "decreaseable"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-37",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Employees are encouraged to ___ advantage of the free training sessions.",
+  "choices": [
+   "make",
+   "take",
+   "have",
+   "use"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-38",
+  "part": 5,
+  "focus": "sentence structure",
+  "skill": "structure",
+  "difficulty": "medium",
+  "text": "The maintenance crew expects ___ the repairs by the end of the day.",
+  "choices": [
+   "complete",
+   "completing",
+   "to complete",
+   "completed"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-39",
+  "part": 5,
+  "focus": "determiners",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "There are only ___ seats remaining for Friday's presentation, so early registration is recommended.",
+  "choices": [
+   "few",
+   "a few",
+   "little",
+   "a little"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-40",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "Neither the regional manager nor the sales representatives ___ available for comment yesterday.",
+  "choices": [
+   "was",
+   "were",
+   "has been",
+   "is"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-41",
+  "part": 5,
+  "focus": "parts of speech",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The hotel lobby has been ___ redesigned to improve accessibility.",
+  "choices": [
+   "complete",
+   "completion",
+   "completely",
+   "completedly"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-42",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Since joining the company in 2023, Mr. Lee ___ several major software projects.",
+  "choices": [
+   "leads",
+   "led",
+   "has led",
+   "will lead"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-43",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The revised policy will remain in effect ___ further notice.",
+  "choices": [
+   "by",
+   "until",
+   "since",
+   "during"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-44",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "structure",
+  "difficulty": "hard",
+  "text": "___ the weather improves, the outdoor product demonstration will be moved indoors.",
+  "choices": [
+   "Unless",
+   "Because of",
+   "While",
+   "In spite of"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-45",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The employee ___ submitted the winning design will receive a special award.",
+  "choices": [
+   "which",
+   "whose",
+   "who",
+   "whom"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-46",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Because demand has been stronger than expected, the manufacturer plans to ___ production next quarter.",
+  "choices": [
+   "expand",
+   "extendable",
+   "enlarge on",
+   "spread out"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-47",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Before making a purchase, customers should ___ the terms of the warranty carefully.",
+  "choices": [
+   "review",
+   "watch",
+   "look",
+   "inspect on"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-48",
+  "part": 5,
+  "focus": "sentence structure",
+  "skill": "structure",
+  "difficulty": "easy",
+  "text": "Ms. Chen asked the receptionist ___ the meeting room for two hours.",
+  "choices": [
+   "reserve",
+   "to reserve",
+   "reserving",
+   "reserved"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-49",
+  "part": 5,
+  "focus": "parts of speech",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "The committee questioned the ___ of expanding into a market with such high distribution costs.",
+  "choices": [
+   "feasible",
+   "feasibly",
+   "feasibility",
+   "feasibleness"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-50",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "If the supplier had informed us earlier, we ___ an alternative shipment in time.",
+  "choices": [
+   "arrange",
+   "would arrange",
+   "would have arranged",
+   "had arranged"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-51",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The annual report is available ___ the company's website.",
+  "choices": [
+   "on",
+   "at",
+   "to",
+   "with"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-52",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "structure",
+  "difficulty": "medium",
+  "text": "Mr. Patel will lead the presentation, ___ Ms. Gomez will answer questions from the audience.",
+  "choices": [
+   "whereas",
+   "because of",
+   "despite",
+   "unless"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-53",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The warehouse ___ the replacement parts are stored is located near the airport.",
+  "choices": [
+   "who",
+   "where",
+   "whose",
+   "whom"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-54",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "The restaurant will be closed temporarily while the kitchen is being ___.",
+  "choices": [
+   "renovated",
+   "reserved",
+   "recruited",
+   "repeated"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-55",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "hard",
+  "text": "The board agreed to ___ responsibility for the additional costs caused by the delay.",
+  "choices": [
+   "hold",
+   "take",
+   "carry on",
+   "bring"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-56",
+  "part": 5,
+  "focus": "sentence structure",
+  "skill": "structure",
+  "difficulty": "medium",
+  "text": "We recommend that all visitors ___ their identification badges at all times.",
+  "choices": [
+   "wear",
+   "wears",
+   "wore",
+   "wearing"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-57",
+  "part": 5,
+  "focus": "parts of speech",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The CEO gave a remarkably ___ explanation of the company's long-term strategy.",
+  "choices": [
+   "clarity",
+   "clear",
+   "clearly",
+   "clearing"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-58",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The customer service team usually ___ within one business day.",
+  "choices": [
+   "responds",
+   "responded",
+   "has responded",
+   "will have responded"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-59",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The discount applies only ___ orders placed before September 30.",
+  "choices": [
+   "for",
+   "to",
+   "with",
+   "from"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-60",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "structure",
+  "difficulty": "easy",
+  "text": "The office will remain open ___ the renovation work is being completed on another floor.",
+  "choices": [
+   "while",
+   "unless",
+   "because of",
+   "despite"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-61",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "hard",
+  "text": "The committee decided that the proposed timeline was too ___ to allow for proper testing.",
+  "choices": [
+   "ambitious",
+   "obedient",
+   "generous",
+   "steady"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-62",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The company plans to ___ a survey to learn more about customer preferences.",
+  "choices": [
+   "conduct",
+   "perform to",
+   "make out",
+   "operate"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-63",
+  "part": 5,
+  "focus": "sentence structure",
+  "skill": "structure",
+  "difficulty": "hard",
+  "text": "Not until the contract was signed ___ the construction team begin work on the site.",
+  "choices": [
+   "could",
+   "the team could",
+   "could the team",
+   "the team can"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-64",
+  "part": 5,
+  "focus": "parts of speech",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The new security system can be installed ___ without interrupting normal business operations.",
+  "choices": [
+   "easy",
+   "easier",
+   "easily",
+   "ease"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-65",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The engineering team ___ the prototype for six months before presenting it to investors.",
+  "choices": [
+   "develops",
+   "had been developing",
+   "will develop",
+   "has developed"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-66",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The hotel offers a ___ shuttle service between the airport and the city center.",
+  "choices": [
+   "complimentary",
+   "temporary",
+   "alternative",
+   "considerable"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-67",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Visitors are asked to ___ attention to the safety instructions posted near the entrance.",
+  "choices": [
+   "give",
+   "pay",
+   "make",
+   "bring"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-68",
+  "part": 5,
+  "focus": "parts of speech",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The success of the campaign depends largely on the ___ of the information provided to customers.",
+  "choices": [
+   "accurate",
+   "accurately",
+   "accuracy",
+   "accurateness"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-69",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "hard",
+  "text": "To avoid delays, managers were asked to ___ any staffing concerns before the holiday period began.",
+  "choices": [
+   "address",
+   "locate",
+   "attend",
+   "face toward"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-70",
+  "part": 5,
+  "focus": "sentence structure",
+  "skill": "structure",
+  "difficulty": "medium",
+  "text": "The revised schedule allows employees ___ their training sessions at more convenient times.",
+  "choices": [
+   "attend",
+   "attending",
+   "to attend",
+   "attended"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-15",
+  "part": 6,
+  "passageId": "p6_training",
+  "blank": 71,
+  "focus": "verb form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (71).",
+  "choices": [
+   "held",
+   "holding",
+   "which will be held",
+   "has held"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-16",
+  "part": 6,
+  "passageId": "p6_training",
+  "blank": 72,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (72).",
+  "choices": [
+   "The bank opened its newest branch in June.",
+   "The program was developed after a review of recent customer feedback.",
+   "Several managers have already changed departments.",
+   "The central training center is closed on Sundays."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-17",
+  "part": 6,
+  "passageId": "p6_training",
+  "blank": 73,
+  "focus": "transition words",
+  "skill": "structure",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (73).",
+  "choices": [
+   "In addition",
+   "For example",
+   "However",
+   "Otherwise"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-18",
+  "part": 6,
+  "passageId": "p6_training",
+  "blank": 74,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (74).",
+  "choices": [
+   "consult",
+   "borrow",
+   "receive",
+   "divide"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-19",
+  "part": 6,
+  "passageId": "p6_subscription",
+  "blank": 75,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (75).",
+  "choices": [
+   "renew",
+   "renewing",
+   "renewed",
+   "renewal"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-20",
+  "part": 6,
+  "passageId": "p6_subscription",
+  "blank": 76,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (76).",
+  "choices": [
+   "Monthly plans are not eligible for this offer.",
+   "Our headquarters recently moved to a larger building.",
+   "Most customers use the service on mobile devices.",
+   "The help center closes at 6:00 P.M. on Fridays."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-21",
+  "part": 6,
+  "passageId": "p6_subscription",
+  "blank": 77,
+  "focus": "transition words",
+  "skill": "structure",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (77).",
+  "choices": [
+   "Nevertheless",
+   "Otherwise",
+   "Likewise",
+   "Meanwhile"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-22",
+  "part": 6,
+  "passageId": "p6_subscription",
+  "blank": 78,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (78).",
+  "choices": [
+   "contact",
+   "combine",
+   "approach to",
+   "arrive"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-23",
+  "part": 6,
+  "passageId": "p6_facility",
+  "blank": 79,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (79).",
+  "choices": [
+   "use",
+   "carry",
+   "apply",
+   "pass"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-24",
+  "part": 6,
+  "passageId": "p6_facility",
+  "blank": 80,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (80).",
+  "choices": [
+   "The security gates were purchased from a local manufacturer.",
+   "Temporary signs will direct people from the parking area to the correct doors.",
+   "The cafeteria menu will also change next week.",
+   "Employees may request new parking permits in February."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-25",
+  "part": 6,
+  "passageId": "p6_facility",
+  "blank": 81,
+  "focus": "transition words",
+  "skill": "structure",
+  "difficulty": "hard",
+  "text": "Choose the best answer for blank (81).",
+  "choices": [
+   "As a result",
+   "Similarly",
+   "For instance",
+   "In contrast"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-26",
+  "part": 6,
+  "passageId": "p6_facility",
+  "blank": 82,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (82).",
+  "choices": [
+   "patience",
+   "permission",
+   "arrival",
+   "operation"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-21",
+  "part": 7,
+  "passageId": "p7_library_event",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the main purpose of the notice?",
+  "choices": [
+   "To promote a library event",
+   "To announce new library membership fees",
+   "To recruit volunteers for a book sale",
+   "To explain changes to library opening hours"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-22",
+  "part": 7,
+  "passageId": "p7_library_event",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What may happen after 6:20 P.M.?",
+  "choices": [
+   "The author may begin signing books.",
+   "Reserved seats may be given to walk-in visitors.",
+   "The lecture room may be moved downstairs.",
+   "The municipal garage may begin charging a fee."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-23",
+  "part": 7,
+  "passageId": "p7_library_event",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is suggested about visitors who drive to the event?",
+  "choices": [
+   "They should arrive before 6:00 P.M.",
+   "They may need to park away from the library.",
+   "They must register their vehicles in advance.",
+   "They will receive a parking voucher from the author."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-24",
+  "part": 7,
+  "passageId": "p7_vendor_invoice",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Which item has not yet arrived?",
+  "choices": [
+   "Printer paper",
+   "Desk organizers",
+   "Monitor stands",
+   "Shipping labels"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-25",
+  "part": 7,
+  "passageId": "p7_vendor_invoice",
+  "focus": "cross-passage inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why will payment for part of the invoice be delayed?",
+  "choices": [
+   "The invoice total is incorrect.",
+   "Some goods are still on back order.",
+   "The delivery fee was not waived.",
+   "The payment deadline has already passed."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-26",
+  "part": 7,
+  "passageId": "p7_vendor_invoice",
+  "focus": "cross-passage detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What can be inferred about the order total?",
+  "choices": [
+   "It is more than $500.",
+   "It includes an express-delivery charge.",
+   "It was paid before the delivery arrived.",
+   "It contains fewer than six different products."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-27",
+  "part": 7,
+  "passageId": "p7_train_schedule",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen to the 8:10 A.M. express?",
+  "choices": [
+   "It will depart earlier than usual.",
+   "It will leave at 8:35 A.M. and make local stops.",
+   "It will operate only on Sunday.",
+   "It will terminate at Lakeside."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-28",
+  "part": 7,
+  "passageId": "p7_train_schedule",
+  "focus": "paraphrase",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What may passengers do with a ticket for a canceled train?",
+  "choices": [
+   "Use it on another service that day",
+   "Exchange it only at Harbor City Station",
+   "Use it on Monday instead",
+   "Receive a meal voucher"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-29",
+  "part": 7,
+  "passageId": "p7_train_schedule",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Who would most likely need to change travel plans?",
+  "choices": [
+   "A passenger planning to take the 9:20 A.M. express on Saturday",
+   "A passenger traveling on Monday afternoon",
+   "A passenger leaving Harbor City at 7:40 A.M.",
+   "A passenger using the municipal bus system"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-30",
+  "part": 7,
+  "passageId": "p7_hotel_reviews",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Which benefit is included in the Spring Business Package?",
+  "choices": [
+   "Free meeting-room rental",
+   "Complimentary breakfast",
+   "Two airport shuttle rides",
+   "A room upgrade"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-31",
+  "part": 7,
+  "passageId": "p7_hotel_reviews",
+  "focus": "cross-passage inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why does Ms. Morgan contact the hotel?",
+  "choices": [
+   "To cancel a reservation",
+   "To ask about two services related to her stay",
+   "To request a discount on a longer stay",
+   "To complain about a shuttle delay"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-32",
+  "part": 7,
+  "passageId": "p7_hotel_reviews",
+  "focus": "cross-passage detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Which request from Ms. Morgan is not covered by the package?",
+  "choices": [
+   "Breakfast during her stay",
+   "A late checkout",
+   "Use of an airport shuttle",
+   "A meeting room on April 19"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-33",
+  "part": 7,
+  "passageId": "p7_software_update",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why was the memo written?",
+  "choices": [
+   "To announce a required software update",
+   "To introduce a new design department",
+   "To request feedback about a training course",
+   "To explain a change in remote-work policy"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-34",
+  "part": 7,
+  "passageId": "p7_software_update",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should remote employees do before Tuesday morning?",
+  "choices": [
+   "Back up files to an external drive",
+   "Open the Orion updater and follow the instructions",
+   "Contact Technical Support for a password",
+   "Visit the office to install the update"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-35",
+  "part": 7,
+  "passageId": "p7_software_update",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Why are employees advised to save their work before installation?",
+  "choices": [
+   "The update removes older project files.",
+   "The computer must restart during installation.",
+   "The tutorial requires a separate login.",
+   "The network will be unavailable on Monday."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-36",
+  "part": 7,
+  "passageId": "p7_job_fair",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Who can enter the expo for free?",
+  "choices": [
+   "Anyone who arrives before 10:00 A.M.",
+   "Students and recent graduates who register by September 10",
+   "Only members of university career clubs",
+   "People with resume-review appointments"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-37",
+  "part": 7,
+  "passageId": "p7_job_fair",
+  "focus": "cross-passage inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does Ms. Park suggest Marketing Club members bring?",
+  "choices": [
+   "A printed résumé",
+   "A student ID card",
+   "An $8 admission fee",
+   "A list of references"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-38",
+  "part": 7,
+  "passageId": "p7_job_fair",
+  "focus": "cross-passage distinction",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is indicated about Ms. Park's company?",
+  "choices": [
+   "It will leave the expo at 1:30 P.M.",
+   "It charges for résumé feedback.",
+   "It is not part of the expo's official résumé-review program.",
+   "It accepts only candidates from the technology field."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-45",
+  "part": 7,
+  "passageId": "p7_bakery",
+  "focus": "main purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the article mainly about?",
+  "choices": [
+   "The expansion of a bakery business",
+   "A new type of bread developed by a bakery",
+   "A change in the ownership of a bakery chain",
+   "The history of farmers markets in Portland"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-46",
+  "part": 7,
+  "passageId": "p7_bakery",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "According to the article, what will the new locations offer that the existing shops do not?",
+  "choices": [
+   "Baking courses",
+   "Free samples of new products",
+   "Online ordering",
+   "Extended opening hours"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-47",
+  "part": 7,
+  "passageId": "p7_bakery",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is indicated about Maria Chen?",
+  "choices": [
+   "She opened the first shop in Austin.",
+   "She plans to retire at the end of this year.",
+   "She began by selling bread at a farmers market.",
+   "She previously worked for a supermarket chain."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-48",
+  "part": 7,
+  "passageId": "p7_delivery",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the first e-mail?",
+  "choices": [
+   "To request a change to a delivery schedule",
+   "To complain about damaged furniture",
+   "To order new furniture for a showroom",
+   "To cancel a delivery contract"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-49",
+  "part": 7,
+  "passageId": "p7_delivery",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "According to the second e-mail, what should Mr. Osei do by October 28?",
+  "choices": [
+   "Confirm the new schedule to avoid an extra charge",
+   "Pay an additional delivery fee",
+   "Complete the showroom renovation",
+   "Choose a morning delivery slot"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-50",
+  "part": 7,
+  "passageId": "p7_delivery",
+  "focus": "cross-passage inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is suggested about Friday deliveries?",
+  "choices": [
+   "Afternoon deliveries may arrive later than planned.",
+   "They cost more than Saturday deliveries.",
+   "They are unavailable during the renovation.",
+   "They require two drivers for each delivery."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-35",
+  "part": 6,
+  "passageId": "p6_workshop",
+  "blank": 91,
+  "focus": "grammar / pronoun",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (91).",
+  "choices": [
+   "their",
+   "they",
+   "themselves",
+   "them"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-36",
+  "part": 6,
+  "passageId": "p6_workshop",
+  "blank": 92,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (92).",
+  "choices": [
+   "Participants should bring their own cameras because only a few can be borrowed from the center.",
+   "The center also offers swimming lessons for children on weekends.",
+   "Ms. Grant has exhibited her photographs in three countries.",
+   "Last year's workshop was canceled because of bad weather."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-37",
+  "part": 6,
+  "passageId": "p6_workshop",
+  "blank": 93,
+  "focus": "vocabulary / preposition",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (93).",
+  "choices": [
+   "during",
+   "since",
+   "until",
+   "by"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-38",
+  "part": 6,
+  "passageId": "p6_workshop",
+  "blank": 94,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (94).",
+  "choices": [
+   "participant",
+   "participation",
+   "participate",
+   "participated"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-51",
+  "part": 7,
+  "passageId": "p7_marathon",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the main purpose of the notice?",
+  "choices": [
+   "To inform residents about road closures during an event",
+   "To recruit volunteers for a marathon",
+   "To announce the results of a race",
+   "To sell tickets for a sporting event"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-52",
+  "part": 7,
+  "passageId": "p7_marathon",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "According to the notice, what should drivers do on October 18?",
+  "choices": [
+   "Contact the event office for a parking permit",
+   "Use the East Bypass instead of the closed roads",
+   "Take bus routes 4 and 9",
+   "Park in the garage on Fifth Street"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-53",
+  "part": 7,
+  "passageId": "p7_marathon",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Who is advised to contact the event office by October 12?",
+  "choices": [
+   "Bus drivers on routes 4 and 9",
+   "Residents along the route who need to travel on Sunday morning",
+   "Runners who have not yet registered",
+   "Visitors arriving from outside the city"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-54",
+  "part": 7,
+  "passageId": "p7_course",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "According to the course description, what must students bring?",
+  "choices": [
+   "Their own ingredients",
+   "Their own aprons",
+   "A notebook",
+   "The course fee in cash"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-55",
+  "part": 7,
+  "passageId": "p7_course",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Why does Ms. Ross write to the studio?",
+  "choices": [
+   "To ask whether a course fits her schedule and dietary needs",
+   "To register for the Baking Basics course",
+   "To request a refund for a course",
+   "To apply for a teaching position"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-56",
+  "part": 7,
+  "passageId": "p7_course",
+  "focus": "cross-passage inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Which course is Ms. Ross able to take?",
+  "choices": [
+   "The Baking Basics course",
+   "The World Cuisine course",
+   "Both courses",
+   "Neither course"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-57",
+  "part": 7,
+  "passageId": "p7_apartment",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the advertisement?",
+  "choices": [
+   "To advertise apartments available for rent",
+   "To announce a rent increase",
+   "To recruit leasing staff",
+   "To describe rules for current residents"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-58",
+  "part": 7,
+  "passageId": "p7_apartment",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in the monthly rent?",
+  "choices": [
+   "Electricity and Internet service",
+   "Water and parking",
+   "Fitness center access for guests",
+   "Furniture for the units"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-59",
+  "part": 7,
+  "passageId": "p7_apartment",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is offered to people who apply during the open house?",
+  "choices": [
+   "A reduced first month's rent",
+   "A free parking space",
+   "The application fee will be waived",
+   "A tour of the fitness center"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-60",
+  "part": 7,
+  "passageId": "p7_deadline",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Why did Mr. Watanabe write the e-mail?",
+  "choices": [
+   "To announce a change to a project deadline",
+   "To ask the client for an extension",
+   "To cancel a team meeting",
+   "To assign new projects to the team"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-61",
+  "part": 7,
+  "passageId": "p7_deadline",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When will the review meeting be held?",
+  "choices": [
+   "This Friday",
+   "Next Tuesday at 10:00 A.M.",
+   "November 20",
+   "Wednesday morning"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-62",
+  "part": 7,
+  "passageId": "p7_deadline",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What are team members asked to do by Wednesday?",
+  "choices": [
+   "Submit the final report",
+   "Finish checking their sections",
+   "Inform the manager of any schedule problems",
+   "Meet with the client"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-63",
+  "part": 7,
+  "passageId": "p7_hiring",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is required of applicants for the position?",
+  "choices": [
+   "A degree in communications",
+   "At least three years of customer service experience",
+   "Experience working at a hotel",
+   "Availability to work on weekends"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-64",
+  "part": 7,
+  "passageId": "p7_hiring",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Why did Ms. Fernandez write the e-mail?",
+  "choices": [
+   "To apply for a position",
+   "To ask about working hours",
+   "To request an interview in Spanish",
+   "To complain about a phone service"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-65",
+  "part": 7,
+  "passageId": "p7_hiring",
+  "focus": "cross-passage inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Which requirement in the posting does Ms. Fernandez clearly meet?",
+  "choices": [
+   "She has a university degree",
+   "She has more customer service experience than required",
+   "She has a technical support certificate",
+   "She is available to start immediately"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-66",
+  "part": 7,
+  "passageId": "p7_market",
+  "focus": "main idea",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the article mainly about?",
+  "choices": [
+   "The anniversary and expansion of a farmers market",
+   "The history of farming in Hillcrest",
+   "A competition among market vendors",
+   "New parking rules at a community center"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-67",
+  "part": 7,
+  "passageId": "p7_market",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How many vendors took part in the anniversary event?",
+  "choices": [
+   "Eight",
+   "More than forty",
+   "About three thousand",
+   "Ten"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-68",
+  "part": 7,
+  "passageId": "p7_market",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What change will take place next spring?",
+  "choices": [
+   "The market will move to the Riverside district",
+   "Admission will no longer be free",
+   "The market will also open on Wednesday evenings at another location",
+   "The market will be held indoors"
+  ],
+  "answer": 2
+ },
+ {
   "id": "p6-39",
   "part": 6,
   "passageId": "p6_conference",
   "blank": 95,
   "text": "Choose the best answer for blank (95).",
   "choices": [
-    "schedules",
-    "is scheduled",
-    "schedule",
-    "scheduling"
+   "schedules",
+   "is scheduled",
+   "schedule",
+   "scheduling"
   ],
   "answer": 1,
   "skill": "grammar",
   "focus": "verb form",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p6-40",
   "part": 6,
   "passageId": "p6_conference",
   "blank": 96,
   "text": "Choose the best answer for blank (96).",
   "choices": [
-    "Despite",
-    "Because of",
-    "Although",
-    "Unless"
+   "Despite",
+   "Because of",
+   "Although",
+   "Unless"
   ],
   "answer": 2,
   "skill": "grammar",
   "focus": "connector",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p6-41",
   "part": 6,
   "passageId": "p6_conference",
   "blank": 97,
   "text": "Choose the best answer for blank (97).",
   "choices": [
-    "among",
-    "between",
-    "within",
-    "during"
+   "among",
+   "between",
+   "within",
+   "during"
   ],
   "answer": 3,
   "skill": "vocabulary",
   "focus": "preposition",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p6-42",
   "part": 6,
   "passageId": "p6_conference",
   "blank": 98,
   "text": "Choose the best answer for blank (98).",
   "choices": [
-    "The conference dinner will be held at a restaurant near the venue.",
-    "Slides received after that date cannot be included in the printed program.",
-    "Registration fees are refundable until the end of this month.",
-    "Last year's conference attracted more than three hundred participants."
+   "The conference dinner will be held at a restaurant near the venue.",
+   "Slides received after that date cannot be included in the printed program.",
+   "Registration fees are refundable until the end of this month.",
+   "Last year's conference attracted more than three hundred participants."
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "sentence insertion",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-72",
   "part": 7,
   "passageId": "p7_office_move",
   "text": "What is the main purpose of the notice?",
   "choices": [
-    "To announce a change in the company's office location",
-    "To introduce new employees to the staff",
-    "To explain the company's holiday schedule",
-    "To request volunteers for a cleaning day"
+   "To announce a change in the company's office location",
+   "To introduce new employees to the staff",
+   "To explain the company's holiday schedule",
+   "To request volunteers for a cleaning day"
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-73",
   "part": 7,
   "passageId": "p7_office_move",
   "text": "What are employees asked to do by Friday, March 13?",
   "choices": [
-    "Reserve a parking space in the new building",
-    "Attend an orientation session on the fifth floor",
-    "Remove all personal items from their desks",
-    "Update their contact information online"
+   "Reserve a parking space in the new building",
+   "Attend an orientation session on the fifth floor",
+   "Remove all personal items from their desks",
+   "Update their contact information online"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-74",
   "part": 7,
   "passageId": "p7_office_move",
   "text": "What can be inferred about the new office?",
   "choices": [
-    "It is smaller than the current office.",
-    "It can be reached by public transportation.",
-    "It will open later than originally planned.",
-    "It does not have space for client meetings."
+   "It is smaller than the current office.",
+   "It can be reached by public transportation.",
+   "It will open later than originally planned.",
+   "It does not have space for client meetings."
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "inference",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-75",
   "part": 7,
   "passageId": "p7_language_school",
   "text": "What is being advertised?",
   "choices": [
-    "Private tutoring for high school students",
-    "Translation services for businesses",
-    "Language courses for adults",
-    "Study-abroad programs in Europe"
+   "Private tutoring for high school students",
+   "Translation services for businesses",
+   "Language courses for adults",
+   "Study-abroad programs in Europe"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-76",
   "part": 7,
   "passageId": "p7_language_school",
   "text": "What is true about the evening conversation class?",
   "choices": [
-    "It is limited to eight students.",
-    "It requires an advanced test score.",
-    "It is held on Saturday mornings.",
-    "It costs more than the other classes."
+   "It is limited to eight students.",
+   "It requires an advanced test score.",
+   "It is held on Saturday mornings.",
+   "It costs more than the other classes."
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-77",
   "part": 7,
   "passageId": "p7_language_school",
   "text": "What will happen if a student registers by January 31?",
   "choices": [
-    "The student will receive a free textbook.",
-    "The enrollment fee will be waived.",
-    "The student can attend a trial lesson.",
-    "The tuition will be reduced by 15 percent."
+   "The student will receive a free textbook.",
+   "The enrollment fee will be waived.",
+   "The student can attend a trial lesson.",
+   "The tuition will be reduced by 15 percent."
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-78",
   "part": 7,
   "passageId": "p7_delivery_inquiry",
   "text": "Why did Ms. Alvarez write the e-mail?",
   "choices": [
-    "To place a new order for office chairs",
-    "To ask about an order that has not arrived",
-    "To request a refund for a damaged product",
-    "To change the items in a recent order"
+   "To place a new order for office chairs",
+   "To ask about an order that has not arrived",
+   "To request a refund for a damaged product",
+   "To change the items in a recent order"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-79",
   "part": 7,
   "passageId": "p7_delivery_inquiry",
   "text": "What does Ms. Alvarez say about the delivery date?",
   "choices": [
-    "It was changed without her knowledge.",
-    "It falls after her company's event.",
-    "It was confirmed by a sales representative.",
-    "It is later than the date she was originally given."
+   "It was changed without her knowledge.",
+   "It falls after her company's event.",
+   "It was confirmed by a sales representative.",
+   "It is later than the date she was originally given."
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-80",
   "part": 7,
   "passageId": "p7_delivery_inquiry",
   "text": "What has Ms. Alvarez included with her e-mail?",
   "choices": [
-    "A photograph of the event room",
-    "A copy of her purchase receipt",
-    "A list of alternative products",
-    "A map showing her office location"
+   "A photograph of the event room",
+   "A copy of her purchase receipt",
+   "A list of alternative products",
+   "A map showing her office location"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-81",
   "part": 7,
   "passageId": "p7_cafe_opening",
   "text": "What is the article mainly about?",
   "choices": [
-    "The history of a popular bakery chain",
-    "Renovation plans for a train station",
-    "A competition for local coffee roasters",
-    "The opening of a new café in a neighborhood"
+   "The history of a popular bakery chain",
+   "Renovation plans for a train station",
+   "A competition for local coffee roasters",
+   "The opening of a new café in a neighborhood"
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-82",
   "part": 7,
   "passageId": "p7_cafe_opening",
   "text": "According to the article, what is special about Hoshino Bakery Café?",
   "choices": [
-    "It stays open twenty-four hours a day.",
-    "It sells bread made at a famous hotel.",
-    "It uses beans roasted at a nearby farm.",
-    "It offers free drinks to first-time visitors."
+   "It stays open twenty-four hours a day.",
+   "It sells bread made at a famous hotel.",
+   "It uses beans roasted at a nearby farm.",
+   "It offers free drinks to first-time visitors."
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-83",
   "part": 7,
   "passageId": "p7_cafe_opening",
   "text": "What can be inferred about Mr. Hoshino?",
   "choices": [
-    "He previously worked as a baker.",
-    "He plans to open a second location soon.",
-    "He learned baking while living abroad.",
-    "He inherited the café from his parents."
+   "He previously worked as a baker.",
+   "He plans to open a second location soon.",
+   "He learned baking while living abroad.",
+   "He inherited the café from his parents."
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "inference",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-84",
   "part": 7,
   "passageId": "p7_museum_exhibition",
   "text": "What is the purpose of the notice?",
   "choices": [
-    "To recruit volunteers for a museum",
-    "To explain changes to membership fees",
-    "To describe recent museum renovations",
-    "To announce a special exhibition"
+   "To recruit volunteers for a museum",
+   "To explain changes to membership fees",
+   "To describe recent museum renovations",
+   "To announce a special exhibition"
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-85",
   "part": 7,
   "passageId": "p7_museum_exhibition",
   "text": "What is NOT mentioned about the exhibition?",
   "choices": [
-    "The dates it will run",
-    "The price of admission for children",
-    "The name of the exhibition curator",
-    "A workshop offered on weekends"
+   "The dates it will run",
+   "The price of admission for children",
+   "The name of the exhibition curator",
+   "A workshop offered on weekends"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "negative",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-86",
   "part": 7,
   "passageId": "p7_museum_exhibition",
   "text": "How much would two adults and one child pay to enter the exhibition on a weekday?",
   "choices": [
-    "2,400 yen",
-    "2,600 yen",
-    "3,000 yen",
-    "3,300 yen"
+   "2,400 yen",
+   "2,600 yen",
+   "3,000 yen",
+   "3,300 yen"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-87",
   "part": 7,
   "passageId": "p7_driver_recruitment",
   "text": "What kind of position is being advertised?",
   "choices": [
-    "Warehouse supervisor",
-    "Vehicle mechanic",
-    "Delivery driver",
-    "Customer service representative"
+   "Warehouse supervisor",
+   "Vehicle mechanic",
+   "Delivery driver",
+   "Customer service representative"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-88",
   "part": 7,
   "passageId": "p7_driver_recruitment",
   "text": "Which of the following is a requirement for the position?",
   "choices": [
-    "Experience working in a warehouse",
-    "A commercial driver's license",
-    "Availability to work on weekends only",
-    "A degree in logistics management"
+   "Experience working in a warehouse",
+   "A commercial driver's license",
+   "Availability to work on weekends only",
+   "A degree in logistics management"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-89",
   "part": 7,
   "passageId": "p7_driver_recruitment",
   "text": "What does the company offer to new drivers during their first month?",
   "choices": [
-    "A company vehicle for personal use",
-    "A uniform allowance of 10,000 yen",
-    "Paid training with an experienced driver",
-    "A guaranteed bonus of 50,000 yen"
+   "A company vehicle for personal use",
+   "A uniform allowance of 10,000 yen",
+   "Paid training with an experienced driver",
+   "A guaranteed bonus of 50,000 yen"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-90",
   "part": 7,
   "passageId": "p7_meeting_reschedule",
   "text": "Why was this e-mail sent?",
   "choices": [
-    "To announce a change to a meeting schedule",
-    "To introduce a new regional director",
-    "To request monthly sales reports",
-    "To reserve a conference room"
+   "To announce a change to a meeting schedule",
+   "To introduce a new regional director",
+   "To request monthly sales reports",
+   "To reserve a conference room"
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-91",
   "part": 7,
   "passageId": "p7_meeting_reschedule",
   "text": "When will the meeting now take place?",
   "choices": [
-    "Thursday, March 12 at 10:00 a.m.",
-    "Friday, March 13 at 10:00 a.m.",
-    "Friday, March 13 at 2:00 p.m.",
-    "Wednesday, March 11 in the afternoon"
+   "Thursday, March 12 at 10:00 a.m.",
+   "Friday, March 13 at 10:00 a.m.",
+   "Friday, March 13 at 2:00 p.m.",
+   "Wednesday, March 11 in the afternoon"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-92",
   "part": 7,
   "passageId": "p7_meeting_reschedule",
   "text": "What are the recipients asked to bring to the meeting?",
   "choices": [
-    "Their appointment calendars",
-    "A summary of the quarterly targets",
-    "Their monthly reports",
-    "The updated February sales figures"
+   "Their appointment calendars",
+   "A summary of the quarterly targets",
+   "Their monthly reports",
+   "The updated February sales figures"
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-93",
   "part": 7,
   "passageId": "p7_fare_revision",
   "text": "When will the new fares take effect?",
   "choices": [
-    "March 20",
-    "April 1",
-    "Immediately",
-    "When current passes expire"
+   "March 20",
+   "April 1",
+   "Immediately",
+   "When current passes expire"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-94",
   "part": 7,
   "passageId": "p7_fare_revision",
   "text": "How much will a passenger save on each trip by using a ten-trip ticket instead of paying the standard one-way fare?",
   "choices": [
-    "$0.25",
-    "$1.50",
-    "$0.15",
-    "$0.35"
+   "$0.25",
+   "$1.50",
+   "$0.15",
+   "$0.35"
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "calculation",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-95",
   "part": 7,
   "passageId": "p7_fare_revision",
   "text": "Which of the following will NOT change under the new fares?",
   "choices": [
-    "Fares for senior citizens",
-    "The price of a ten-trip ticket",
-    "The cost of a monthly pass",
-    "The standard one-way fare"
+   "Fares for senior citizens",
+   "The price of a ten-trip ticket",
+   "The cost of a monthly pass",
+   "The standard one-way fare"
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "negative",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-96",
   "part": 7,
   "passageId": "p7_restaurant_review",
   "text": "What did the reviewer say about the grilled sea bass?",
   "choices": [
-    "It was slightly overcooked.",
-    "It was too expensive.",
-    "It was fresh and excellent.",
-    "It was served without herbs."
+   "It was slightly overcooked.",
+   "It was too expensive.",
+   "It was fresh and excellent.",
+   "It was served without herbs."
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-97",
   "part": 7,
   "passageId": "p7_restaurant_review",
   "text": "What can be inferred about The Olive Branch?",
   "choices": [
-    "It does not take reservations.",
-    "It has become popular since it opened.",
-    "It is busiest at lunchtime.",
-    "It mainly serves seafood."
+   "It does not take reservations.",
+   "It has become popular since it opened.",
+   "It is busiest at lunchtime.",
+   "It mainly serves seafood."
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "inference",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-98",
   "part": 7,
   "passageId": "p7_restaurant_review",
   "text": "Which of the following is NOT true according to the review?",
   "choices": [
-    "The restaurant opened last spring.",
-    "Most main courses cost between $18 and $26.",
-    "The dining room was nearly full by seven o'clock.",
-    "The baklava was overly sweet."
+   "The restaurant opened last spring.",
+   "Most main courses cost between $18 and $26.",
+   "The dining room was nearly full by seven o'clock.",
+   "The baklava was overly sweet."
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "negative",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-99",
   "part": 7,
   "passageId": "p7_charity_walk",
   "text": "How many people participated in the Walk for Hope?",
   "choices": [
-    "More than 1,200",
-    "Exactly 200",
-    "About 900",
-    "More than 5,000"
+   "More than 1,200",
+   "Exactly 200",
+   "About 900",
+   "More than 5,000"
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-100",
   "part": 7,
   "passageId": "p7_charity_walk",
   "text": "How much money did the event raise last year?",
   "choices": [
-    "$9,000",
-    "$40,500",
-    "$45,000",
-    "$63,000"
+   "$9,000",
+   "$40,500",
+   "$45,000",
+   "$63,000"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "calculation",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-101",
   "part": 7,
   "passageId": "p7_charity_walk",
   "text": "According to the article, the money raised will be used to",
   "choices": [
-    "build a new children's hospital",
-    "pay for next year's event",
-    "provide breakfast for volunteers",
-    "buy equipment and support a play program"
+   "build a new children's hospital",
+   "pay for next year's event",
+   "provide breakfast for volunteers",
+   "buy equipment and support a play program"
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-102",
   "part": 7,
   "passageId": "p7_furniture_sale",
   "text": "When does the clearance sale end?",
   "choices": [
-    "January 16",
-    "January 25",
-    "February 1",
-    "When all items are sold"
+   "January 16",
+   "January 25",
+   "February 1",
+   "When all items are sold"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-103",
   "part": 7,
   "passageId": "p7_furniture_sale",
   "text": "A customer buys the Haven sofa at its sale price and opens a store card to receive the additional discount. How much does the customer pay for the sofa?",
   "choices": [
-    "$810",
-    "$900",
-    "$990",
-    "$1,350"
+   "$810",
+   "$900",
+   "$990",
+   "$1,350"
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "calculation",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-104",
   "part": 7,
   "passageId": "p7_furniture_sale",
   "text": "What does Comfort Living offer free of charge?",
   "choices": [
-    "A store card",
-    "Gift wrapping for all purchases",
-    "Delivery for orders of $499 or more",
-    "Furniture assembly"
+   "A store card",
+   "Gift wrapping for all purchases",
+   "Delivery for orders of $499 or more",
+   "Furniture assembly"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-105",
   "part": 7,
   "passageId": "p7_airport_shuttle",
   "text": "A passenger needs to arrive at the airport by 9:30 a.m. What is the latest shuttle the passenger can take from Central Station?",
   "choices": [
-    "8:00 a.m.",
-    "8:30 a.m.",
-    "9:00 a.m.",
-    "9:45 a.m."
+   "8:00 a.m.",
+   "8:30 a.m.",
+   "9:00 a.m.",
+   "9:45 a.m."
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "calculation",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-106",
   "part": 7,
   "passageId": "p7_airport_shuttle",
   "text": "How much is a one-way ticket for a child under 12?",
   "choices": [
-    "$5",
-    "$6",
-    "$12",
-    "Free of charge"
+   "$5",
+   "$6",
+   "$12",
+   "Free of charge"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-107",
   "part": 7,
   "passageId": "p7_airport_shuttle",
   "text": "Which of the following is NOT true about the shuttle service?",
   "choices": [
-    "Buses leave Central Station every 30 minutes.",
-    "The trip takes about 45 minutes.",
-    "Tickets can be bought from the driver.",
-    "One large suitcase is carried free of charge."
+   "Buses leave Central Station every 30 minutes.",
+   "The trip takes about 45 minutes.",
+   "Tickets can be bought from the driver.",
+   "One large suitcase is carried free of charge."
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "negative",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-108",
   "part": 7,
   "passageId": "p7_venue_booking",
   "text": "What is the purpose of Ms. Whitfield's e-mail?",
   "choices": [
-    "To apply for a job at Sakura Hall",
-    "To ask about reserving a room for a company event",
-    "To confirm the menu for a buffet lunch",
-    "To invite Dr. Reyes to speak at a seminar"
+   "To apply for a job at Sakura Hall",
+   "To ask about reserving a room for a company event",
+   "To confirm the menu for a buffet lunch",
+   "To invite Dr. Reyes to speak at a seminar"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-109",
   "part": 7,
   "passageId": "p7_venue_booking",
   "text": "How many people does Ms. Whitfield expect to attend the seminar?",
   "choices": [
-    "30",
-    "85",
-    "60",
-    "120"
+   "30",
+   "85",
+   "60",
+   "120"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-110",
   "part": 7,
   "passageId": "p7_venue_booking",
   "text": "Which date will Ms. Whitfield most likely choose for the seminar?",
   "choices": [
-    "Saturday, March 14",
-    "Friday, March 13",
-    "Saturday, March 21",
-    "Friday, March 20"
+   "Saturday, March 14",
+   "Friday, March 13",
+   "Saturday, March 21",
+   "Friday, March 20"
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "cross-reference",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-111",
   "part": 7,
   "passageId": "p7_venue_booking",
   "text": "If Ms. Whitfield books Room A and orders the buffet lunch for all 60 participants, what will the total cost be?",
   "choices": [
-    "¥193,000",
-    "¥108,000",
-    "¥85,000",
-    "¥175,000"
+   "¥193,000",
+   "¥108,000",
+   "¥85,000",
+   "¥175,000"
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "cross-reference",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-112",
   "part": 7,
   "passageId": "p7_venue_booking",
   "text": "What is NOT mentioned in Mr. Mori's reply?",
   "choices": [
-    "The capacity of Room A",
-    "A discount for weekday bookings",
-    "The deadline for paying a deposit",
-    "The price of the buffet lunch"
+   "The capacity of Room A",
+   "A discount for weekday bookings",
+   "The deadline for paying a deposit",
+   "The price of the buffet lunch"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "negative",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-113",
   "part": 7,
   "passageId": "p7_kyoto_tour",
   "text": "What is the main purpose of the advertisement?",
   "choices": [
-    "To recruit tour guides for the autumn season",
-    "To announce a discount on hotel rooms in Kyoto",
-    "To promote a guided trip to see autumn leaves",
-    "To explain how to book a tea ceremony"
+   "To recruit tour guides for the autumn season",
+   "To announce a discount on hotel rooms in Kyoto",
+   "To promote a guided trip to see autumn leaves",
+   "To explain how to book a tea ceremony"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-114",
   "part": 7,
   "passageId": "p7_kyoto_tour",
   "text": "What is included in the tour price?",
   "choices": [
-    "Breakfast each morning",
-    "Lunch and dinner each day",
-    "A traditional tea ceremony",
-    "Train tickets to Kyoto Station"
+   "Breakfast each morning",
+   "Lunch and dinner each day",
+   "A traditional tea ceremony",
+   "Train tickets to Kyoto Station"
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-115",
   "part": 7,
   "passageId": "p7_kyoto_tour",
   "text": "Why does Mr. Andersen believe he qualifies for the early-booking discount?",
   "choices": [
-    "He is a returning customer of the company",
-    "He is booking seats for two people",
-    "He works for a travel magazine",
-    "He is making his booking before the October deadline"
+   "He is a returning customer of the company",
+   "He is booking seats for two people",
+   "He works for a travel magazine",
+   "He is making his booking before the October deadline"
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "cross-reference",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-116",
   "part": 7,
   "passageId": "p7_kyoto_tour",
   "text": "How much should Mr. Andersen pay in total?",
   "choices": [
-    "¥136,400",
-    "¥130,400",
-    "¥122,400",
-    "¥144,000"
+   "¥136,400",
+   "¥130,400",
+   "¥122,400",
+   "¥144,000"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "cross-reference",
   "difficulty": "hard"
-},
-{
+ },
+ {
   "id": "p7-117",
   "part": 7,
   "passageId": "p7_kyoto_tour",
   "text": "What can be inferred from Mr. Andersen's question about meals?",
   "choices": [
-    "He wants to change hotels",
-    "He has already paid for the tour",
-    "The advertisement does not say whether vegetarian meals are available",
-    "His wife will not join the tea ceremony"
+   "He wants to change hotels",
+   "He has already paid for the tour",
+   "The advertisement does not say whether vegetarian meals are available",
+   "His wife will not join the tea ceremony"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "inference",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-118",
   "part": 7,
   "passageId": "p7_training_program",
   "text": "What is the purpose of the notice?",
   "choices": [
-    "To announce a series of training workshops for employees",
-    "To introduce new employees to the company",
-    "To explain changes to the company portal",
-    "To ask managers to evaluate their staff"
+   "To announce a series of training workshops for employees",
+   "To introduce new employees to the company",
+   "To explain changes to the company portal",
+   "To ask managers to evaluate their staff"
   ],
   "answer": 0,
   "skill": "reading",
   "focus": "purpose",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-119",
   "part": 7,
   "passageId": "p7_training_program",
   "text": "By what date must employees enroll in the workshops?",
   "choices": [
-    "March 10",
-    "March 20",
-    "March 24",
-    "March 28"
+   "March 10",
+   "March 20",
+   "March 24",
+   "March 28"
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "detail",
   "difficulty": "easy"
-},
-{
+ },
+ {
   "id": "p7-120",
   "part": 7,
   "passageId": "p7_training_program",
   "text": "In which room will the Data Analysis workshop be held?",
   "choices": [
-    "Seminar Room B",
-    "Room 402",
-    "Room 301",
-    "Room 204"
+   "Seminar Room B",
+   "Room 402",
+   "Room 301",
+   "Room 204"
   ],
   "answer": 1,
   "skill": "reading",
   "focus": "cross-reference",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-121",
   "part": 7,
   "passageId": "p7_training_program",
   "text": "Will Mr. Nakamura be able to join Excel Basics in addition to the two workshops he has already chosen?",
   "choices": [
-    "Yes, because seats are still available",
-    "Yes, if his supervisor approves it",
-    "No, because employees may take no more than two workshops",
-    "No, because enrollment closed on March 20"
+   "Yes, because seats are still available",
+   "Yes, if his supervisor approves it",
+   "No, because employees may take no more than two workshops",
+   "No, because enrollment closed on March 20"
   ],
   "answer": 2,
   "skill": "reading",
   "focus": "cross-reference",
   "difficulty": "medium"
-},
-{
+ },
+ {
   "id": "p7-122",
   "part": 7,
   "passageId": "p7_training_program",
   "text": "What problem does Mr. Nakamura have with the Project Management workshop?",
   "choices": [
-    "He has not yet enrolled in it",
-    "It is held in a room that is too small",
-    "Its instructor has not been decided",
-    "It runs at the same time as his client meeting"
+   "He has not yet enrolled in it",
+   "It is held in a room that is too small",
+   "Its instructor has not been decided",
+   "It runs at the same time as his client meeting"
   ],
   "answer": 3,
   "skill": "reading",
   "focus": "inference",
   "difficulty": "hard"
-}
+ },
+ {
+  "id": "p6-43",
+  "part": 6,
+  "passageId": "p6_hotel",
+  "blank": 99,
+  "text": "Choose the best answer for blank (99).",
+  "choices": [
+   "receive",
+   "have received",
+   "receiving",
+   "receives"
+  ],
+  "answer": 1,
+  "skill": "grammar",
+  "focus": "verb form",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p6-44",
+  "part": 6,
+  "passageId": "p6_hotel",
+  "blank": 100,
+  "text": "Choose the best answer for blank (100).",
+  "choices": [
+   "Unless",
+   "Even though",
+   "Since",
+   "Despite"
+  ],
+  "answer": 2,
+  "skill": "grammar",
+  "focus": "connector",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p6-45",
+  "part": 6,
+  "passageId": "p6_hotel",
+  "blank": 101,
+  "text": "Choose the best answer for blank (101).",
+  "choices": [
+   "reduced",
+   "narrowed",
+   "shortened",
+   "weakened"
+  ],
+  "answer": 0,
+  "skill": "vocabulary",
+  "focus": "collocation",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p6-46",
+  "part": 6,
+  "passageId": "p6_hotel",
+  "blank": 102,
+  "text": "Choose the best sentence for blank (102).",
+  "choices": [
+   "Breakfast is served each morning in the main dining hall from 6:30.",
+   "Our hotel completed a full renovation of its lobby two years ago.",
+   "Complimentary parking is available in the garage beneath the hotel.",
+   "The room seats up to sixty guests and offers a view of the harbor."
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "sentence insertion",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p6-47",
+  "part": 6,
+  "passageId": "p6_recycling",
+  "blank": 103,
+  "text": "Choose the best answer for blank (103).",
+  "choices": [
+   "introduces",
+   "will introduce",
+   "will be introduced",
+   "is introducing"
+  ],
+  "answer": 2,
+  "skill": "grammar",
+  "focus": "verb form",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p6-48",
+  "part": 6,
+  "passageId": "p6_recycling",
+  "blank": 104,
+  "text": "Choose the best answer for blank (104).",
+  "choices": [
+   "Because",
+   "Although",
+   "Unless",
+   "So that"
+  ],
+  "answer": 1,
+  "skill": "grammar",
+  "focus": "connector",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p6-49",
+  "part": 6,
+  "passageId": "p6_recycling",
+  "blank": 105,
+  "text": "Choose the best answer for blank (105).",
+  "choices": [
+   "label",
+   "separate",
+   "decorate",
+   "contaminate"
+  ],
+  "answer": 3,
+  "skill": "vocabulary",
+  "focus": "vocabulary",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p6-50",
+  "part": 6,
+  "passageId": "p6_recycling",
+  "blank": 106,
+  "text": "Choose the best sentence for blank (106).",
+  "choices": [
+   "Please keep it posted near your desk for quick reference.",
+   "The old bins will be collected from the copy room on Friday afternoon.",
+   "Our company has recycled office paper for more than ten years.",
+   "Additional bins will be installed in the parking garage next month."
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "sentence insertion",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p6-51",
+  "part": 6,
+  "passageId": "p6_grant",
+  "blank": 107,
+  "text": "Choose the best answer for blank (107).",
+  "choices": [
+   "until",
+   "during",
+   "by",
+   "before"
+  ],
+  "answer": 3,
+  "skill": "structure",
+  "focus": "connector",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p6-52",
+  "part": 6,
+  "passageId": "p6_grant",
+  "blank": 108,
+  "text": "Choose the best answer for blank (108).",
+  "choices": [
+   "must be submitted",
+   "must submit",
+   "submitting",
+   "have submitted"
+  ],
+  "answer": 0,
+  "skill": "grammar",
+  "focus": "verb form",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p6-53",
+  "part": 6,
+  "passageId": "p6_grant",
+  "blank": 109,
+  "text": "Choose the best answer for blank (109).",
+  "choices": [
+   "connect",
+   "attach",
+   "join",
+   "fasten"
+  ],
+  "answer": 1,
+  "skill": "vocabulary",
+  "focus": "collocation",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p6-54",
+  "part": 6,
+  "passageId": "p6_grant",
+  "blank": 110,
+  "text": "Choose the best sentence for blank (110).",
+  "choices": [
+   "The foundation was established in 1987 by a group of local business owners.",
+   "Last year, twelve neighborhood organizations received grants totaling $240,000.",
+   "Applications received after the deadline will not be considered under any circumstances.",
+   "Our office is open to visitors on weekdays between 9:00 A.M. and 4:00 P.M."
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "sentence insertion",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p6-55",
+  "part": 6,
+  "passageId": "p6_parking",
+  "blank": 111,
+  "text": "Choose the best answer for blank (111).",
+  "choices": [
+   "can renew",
+   "renewing",
+   "can be renewed",
+   "has renewed"
+  ],
+  "answer": 2,
+  "skill": "grammar",
+  "focus": "verb form",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p6-56",
+  "part": 6,
+  "passageId": "p6_parking",
+  "blank": 112,
+  "text": "Choose the best answer for blank (112).",
+  "choices": [
+   "Unless",
+   "Whether",
+   "Because",
+   "While"
+  ],
+  "answer": 1,
+  "skill": "grammar",
+  "focus": "connector",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p6-57",
+  "part": 6,
+  "passageId": "p6_parking",
+  "blank": 113,
+  "text": "Choose the best answer for blank (113).",
+  "choices": [
+   "updated",
+   "renewed",
+   "replaced",
+   "corrected"
+  ],
+  "answer": 0,
+  "skill": "vocabulary",
+  "focus": "collocation",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p6-58",
+  "part": 6,
+  "passageId": "p6_parking",
+  "blank": 114,
+  "text": "Choose the best sentence for blank (114).",
+  "choices": [
+   "The garage remains open twenty-four hours a day, seven days a week.",
+   "Monthly tenants are charged under a different fee schedule.",
+   "The management office will relocate to the second floor in October.",
+   "Old stickers must be removed before the new one is attached."
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "sentence insertion",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-123",
+  "part": 7,
+  "passageId": "p7_zoo_exhibit",
+  "text": "What is the article mainly about?",
+  "choices": [
+   "The opening of a new animal habitat at a zoo",
+   "A fundraising campaign for endangered animals",
+   "The arrival of two elephants at a zoo",
+   "A research project on animal behavior"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-124",
+  "part": 7,
+  "passageId": "p7_zoo_exhibit",
+  "text": "According to the article, when can visitors hear the keeper talks?",
+  "choices": [
+   "At 9:00 A.M. and 1:00 P.M.",
+   "At 11:00 A.M. and 2:30 P.M.",
+   "At 10:30 A.M. and 4:00 P.M.",
+   "At noon and 3:30 P.M."
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-125",
+  "part": 7,
+  "passageId": "p7_zoo_exhibit",
+  "text": "What can be inferred about zoo members?",
+  "choices": [
+   "They receive a discount on food at the zoo.",
+   "They designed the new habitat.",
+   "They must pay an extra fee to enter the habitat.",
+   "They can visit the habitat before it opens to the public."
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "inference",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-126",
+  "part": 7,
+  "passageId": "p7_tax_seminar",
+  "text": "What is the purpose of the notice?",
+  "choices": [
+   "To recruit volunteer tax accountants",
+   "To announce a change in tax laws",
+   "To invite residents to a free tax-filing seminar",
+   "To remind residents of a tax payment deadline"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-127",
+  "part": 7,
+  "passageId": "p7_tax_seminar",
+  "text": "How many people can attend each seminar session?",
+  "choices": [
+   "Forty",
+   "Twenty-five",
+   "Sixty",
+   "One hundred"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-128",
+  "part": 7,
+  "passageId": "p7_tax_seminar",
+  "text": "What is NOT mentioned in the notice?",
+  "choices": [
+   "The documents participants should bring",
+   "Childcare services for participants",
+   "The dates of the seminar sessions",
+   "How to register for a session"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "negative",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-129",
+  "part": 7,
+  "passageId": "p7_pet_grooming",
+  "text": "What is the purpose of the advertisement?",
+  "choices": [
+   "To announce a sale on pet food",
+   "To recruit staff for a veterinary clinic",
+   "To advertise jobs for dog trainers",
+   "To promote the services of a new grooming salon"
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-130",
+  "part": 7,
+  "passageId": "p7_pet_grooming",
+  "text": "Mr. Lopez brings his medium-sized dog in for a Full Groom and adds both teeth cleaning and a de-shedding treatment. How much will he pay in total?",
+  "choices": [
+   "$85",
+   "$95",
+   "$105",
+   "$120"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-131",
+  "part": 7,
+  "passageId": "p7_pet_grooming",
+  "text": "In the advertisement, the phrase \"walk-in\" most likely describes a customer who",
+  "choices": [
+   "arrives without an appointment",
+   "brings more than one pet",
+   "pays in cash only",
+   "lives within walking distance"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "vocabulary",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-132",
+  "part": 7,
+  "passageId": "p7_concert_season",
+  "text": "How many concerts are included in the orchestra's season?",
+  "choices": [
+   "Six",
+   "Eight",
+   "Ten",
+   "Twelve"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-133",
+  "part": 7,
+  "passageId": "p7_concert_season",
+  "text": "What is one benefit of buying season tickets?",
+  "choices": [
+   "Free parking at the concert hall",
+   "A backstage tour after each concert",
+   "The ability to exchange tickets for another date at no charge",
+   "A discount on recordings by the orchestra"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-134",
+  "part": 7,
+  "passageId": "p7_concert_season",
+  "text": "What can be inferred about season ticket holders?",
+  "choices": [
+   "They attend concerts in a different hall.",
+   "They must buy their tickets at the box office.",
+   "They receive new seats every season.",
+   "They pay less than people who buy tickets for each concert separately."
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "inference",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-135",
+  "part": 7,
+  "passageId": "p7_heater_recall",
+  "text": "What is the main purpose of the notice?",
+  "choices": [
+   "To warn owners about a product safety problem",
+   "To advertise a new line of space heaters",
+   "To explain how to repair a heater at home",
+   "To announce a seasonal discount on heaters"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-136",
+  "part": 7,
+  "passageId": "p7_heater_recall",
+  "text": "What should owners of the recalled heater do first?",
+  "choices": [
+   "Contact the manufacturer for a replacement part",
+   "Return the heater to any electronics store",
+   "Send the heater to the company by mail",
+   "Stop using the heater and unplug it"
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "next action",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-137",
+  "part": 7,
+  "passageId": "p7_heater_recall",
+  "text": "What is NOT mentioned in the notice?",
+  "choices": [
+   "The model number of the recalled heater",
+   "A service that repairs the heater in the owner's home",
+   "The period during which the heater was sold",
+   "How owners can receive a refund"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "negative",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-138",
+  "part": 7,
+  "passageId": "p7_internship_posting",
+  "text": "What is the purpose of the posting?",
+  "choices": [
+   "To announce a book fair hosted by a publisher",
+   "To describe a training course for editors",
+   "To advertise summer internship positions",
+   "To promote newly published books"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-139",
+  "part": 7,
+  "passageId": "p7_internship_posting",
+  "text": "What must applicants for the editorial internship submit in addition to a résumé and cover letter?",
+  "choices": [
+   "A writing sample",
+   "A letter of recommendation",
+   "A university transcript",
+   "A portfolio of design work"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-140",
+  "part": 7,
+  "passageId": "p7_internship_posting",
+  "text": "By when must applications be submitted?",
+  "choices": [
+   "By May 1",
+   "By June 2",
+   "By March 30",
+   "By April 15"
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-141",
+  "part": 7,
+  "passageId": "p7_community_garden",
+  "text": "What is the article mainly about?",
+  "choices": [
+   "A cooking class that uses garden vegetables",
+   "Registration opening for community garden plots",
+   "A competition for the best vegetable garden",
+   "The history of a neighborhood park"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-142",
+  "part": 7,
+  "passageId": "p7_community_garden",
+  "text": "How much does a standard garden plot cost for the season?",
+  "choices": [
+   "$15",
+   "$45",
+   "$30",
+   "$60"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-143",
+  "part": 7,
+  "passageId": "p7_community_garden",
+  "text": "What can be inferred about the garden plots?",
+  "choices": [
+   "They may be assigned by lottery if demand is high.",
+   "They are available only to experienced gardeners.",
+   "They can be shared by up to four families.",
+   "They include free gardening tools."
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "inference",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-144",
+  "part": 7,
+  "passageId": "p7_airline_sale",
+  "text": "What is the purpose of the advertisement?",
+  "choices": [
+   "To introduce a new international route",
+   "To recruit flight attendants",
+   "To announce a new baggage policy",
+   "To promote discounted spring airfares"
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-145",
+  "part": 7,
+  "passageId": "p7_airline_sale",
+  "text": "According to the advertisement, what is true about the sale fares?",
+  "choices": [
+   "They include a free checked bag.",
+   "They cannot be refunded.",
+   "They apply to first-class seats.",
+   "They can be changed without a fee."
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-146",
+  "part": 7,
+  "passageId": "p7_airline_sale",
+  "text": "By when must tickets be purchased to receive the sale price?",
+  "choices": [
+   "By March 31",
+   "By May 31",
+   "By February 28",
+   "By April 1"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-147",
+  "part": 7,
+  "passageId": "p7_cooking_contest",
+  "text": "What is the purpose of the notice?",
+  "choices": [
+   "To announce a cooking contest and invite entries",
+   "To advertise a new farmers market",
+   "To recruit judges for a food festival",
+   "To promote a restaurant's new menu"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-148",
+  "part": 7,
+  "passageId": "p7_cooking_contest",
+  "text": "What will the first-place winner receive?",
+  "choices": [
+   "A set of professional knives",
+   "A cooking course at a local school",
+   "A feature in a national magazine",
+   "A cash prize of $500"
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-149",
+  "part": 7,
+  "passageId": "p7_cooking_contest",
+  "text": "What is NOT mentioned in the notice?",
+  "choices": [
+   "The entry fee for the contest",
+   "The names of the contest judges",
+   "The deadline for submitting an entry",
+   "The main ingredient dishes must use"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "negative",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-150",
+  "part": 7,
+  "passageId": "p7_party_rsvp",
+  "text": "Why did Ms. Lee write the e-mail?",
+  "choices": [
+   "To ask staff to work overtime in December",
+   "To announce the retirement of a colleague",
+   "To invite staff to a holiday party and request RSVPs",
+   "To remind staff about the office cleaning schedule"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-151",
+  "part": 7,
+  "passageId": "p7_party_rsvp",
+  "text": "By when are employees asked to respond to the invitation?",
+  "choices": [
+   "By November 25",
+   "By December 13",
+   "By December 6",
+   "By December 2"
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-152",
+  "part": 7,
+  "passageId": "p7_party_rsvp",
+  "text": "What are employees asked to indicate when they respond?",
+  "choices": [
+   "Any dietary requirements they have",
+   "Whether they can help set up the room",
+   "The name of the gift they will bring",
+   "Whether they need a parking permit"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-153",
+  "part": 7,
+  "passageId": "p7_swim_lessons",
+  "text": "What is the advertisement mainly about?",
+  "choices": [
+   "A summer swim meet for children",
+   "Swimming lesson programs at a city pool",
+   "Lifeguard training courses",
+   "Renovations to a city swimming pool"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-154",
+  "part": 7,
+  "passageId": "p7_swim_lessons",
+  "text": "Mrs. Chen registers her son for one eight-class group session before the early-bird deadline. Including the registration fee and the early-bird discount, how much will she pay in total?",
+  "choices": [
+   "$100",
+   "$110",
+   "$120",
+   "$130"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-155",
+  "part": 7,
+  "passageId": "p7_swim_lessons",
+  "text": "What must students be able to do to join the intermediate level?",
+  "choices": [
+   "Dive from a starting block",
+   "Swim underwater for ten meters",
+   "Swim 25 meters using freestyle",
+   "Float on their backs for one minute"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-156",
+  "part": 7,
+  "passageId": "p7_school_trip",
+  "text": "What is the main purpose of the first passage?",
+  "choices": [
+   "To describe the exhibits at a science museum",
+   "To explain how to book a school bus",
+   "To recruit parent volunteers for a trip",
+   "To present the schedule for a school trip"
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-157",
+  "part": 7,
+  "passageId": "p7_school_trip",
+  "text": "According to the passages, what time will the bus leave the school?",
+  "choices": [
+   "At 8:30 A.M.",
+   "At 9:15 A.M.",
+   "At 10:00 A.M.",
+   "At 4:30 P.M."
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-158",
+  "part": 7,
+  "passageId": "p7_school_trip",
+  "text": "According to the notice to parents, by when must the trip fee be paid?",
+  "choices": [
+   "By October 18",
+   "By October 10",
+   "By September 30",
+   "By October 25"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-159",
+  "part": 7,
+  "passageId": "p7_cooling_centers",
+  "text": "What is the purpose of the notice?",
+  "choices": [
+   "To warn residents about a power outage",
+   "To announce swimming pool closures",
+   "To inform residents about places to stay cool during hot weather",
+   "To recruit volunteers for a summer festival"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-160",
+  "part": 7,
+  "passageId": "p7_cooling_centers",
+  "text": "Until what time will the cooling centers stay open each day?",
+  "choices": [
+   "6:00 P.M.",
+   "7:00 P.M.",
+   "9:00 P.M.",
+   "8:00 P.M."
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-161",
+  "part": 7,
+  "passageId": "p7_cooling_centers",
+  "text": "What is NOT mentioned in the notice?",
+  "choices": [
+   "Free meals served at the centers",
+   "The locations of the centers",
+   "Free drinking water at the centers",
+   "The dates the centers will operate"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "negative",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-162",
+  "part": 7,
+  "passageId": "p7_car_rental",
+  "text": "What is the main purpose of the first passage?",
+  "choices": [
+   "To allow customers to reserve a car online",
+   "To explain rental rates and policies",
+   "To announce the opening of new rental locations",
+   "To recruit employees for a rental company"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-163",
+  "part": 7,
+  "passageId": "p7_car_rental",
+  "text": "According to the terms, what happens if a car is returned more than 59 minutes late?",
+  "choices": [
+   "The renter must pay for an additional week.",
+   "The renter loses the Collision Damage Waiver.",
+   "A fee of $13 per hour is charged.",
+   "A $20 service fee is added to the bill."
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-164",
+  "part": 7,
+  "passageId": "p7_car_rental",
+  "text": "Why did Ms. Mitchell write the e-mail?",
+  "choices": [
+   "To ask the company to remove a charge from her bill",
+   "To extend her rental period by one day",
+   "To report damage to the car she rented",
+   "To change the location where she will return the car"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-165",
+  "part": 7,
+  "passageId": "p7_car_rental",
+  "text": "Why does Ms. Mitchell believe the refueling charge on her bill is incorrect?",
+  "choices": [
+   "She returned the car with more fuel than it had at pickup.",
+   "She paid for the fuel in cash at the rental counter.",
+   "The Collision Damage Waiver was supposed to cover fuel costs.",
+   "She filled the tank completely shortly before returning the car, and the charge applies only when a car is returned with less fuel than at pickup."
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "cross-passage detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-166",
+  "part": 7,
+  "passageId": "p7_car_rental",
+  "text": "What can be inferred about Ms. Mitchell's return of the car?",
+  "choices": [
+   "She will be charged for three additional hours.",
+   "She will not have to pay a late-return fee.",
+   "She returned the car to a different location.",
+   "She kept the car one day longer than agreed."
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "cross-passage inference",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-167",
+  "part": 7,
+  "passageId": "p7_renovation_quote",
+  "text": "What is the purpose of the first passage?",
+  "choices": [
+   "To advertise a kitchen design contest",
+   "To confirm the completion of a renovation",
+   "To give a customer a detailed cost estimate for renovation work",
+   "To offer a discount on kitchen appliances"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-168",
+  "part": 7,
+  "passageId": "p7_renovation_quote",
+  "text": "According to the estimate, what must Ms. Bennett do before the work begins?",
+  "choices": [
+   "Pay a deposit of 30 percent of the total cost",
+   "Remove all furniture from the kitchen herself",
+   "Choose the color of the wall paint",
+   "Sign a separate contract for the painting work"
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-169",
+  "part": 7,
+  "passageId": "p7_renovation_quote",
+  "text": "What change does Ms. Bennett request in her e-mail?",
+  "choices": [
+   "She wants the work to start one week earlier.",
+   "She wants to cancel the tile backsplash work.",
+   "She wants oak cabinets instead of painted cabinets.",
+   "She wants a granite countertop instead of a quartz countertop."
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-170",
+  "part": 7,
+  "passageId": "p7_renovation_quote",
+  "text": "If Ms. Bennett makes the change she requests, what will the new total cost of the renovation be?",
+  "choices": [
+   "$13,200",
+   "$14,200",
+   "$17,600",
+   "$14,750"
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "cross-passage detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-171",
+  "part": 7,
+  "passageId": "p7_renovation_quote",
+  "text": "What can be inferred about the renovation schedule?",
+  "choices": [
+   "The work will finish one week later than planned.",
+   "The start date must be moved because of the material change.",
+   "The requested change should not affect the planned start and finish dates.",
+   "The contractor cannot begin until the estimate expires."
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "cross-passage inference",
+  "difficulty": "hard"
+ },
+ {
+  "id": "p7-172",
+  "part": 7,
+  "passageId": "p7_scholarship",
+  "text": "What is the purpose of the first passage?",
+  "choices": [
+   "To congratulate last year's scholarship winners",
+   "To ask former students for donations",
+   "To describe the history of the Meridian Foundation",
+   "To announce a scholarship and invite students to apply"
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "purpose",
+  "difficulty": "easy"
+ },
+ {
+  "id": "p7-173",
+  "part": 7,
+  "passageId": "p7_scholarship",
+  "text": "What is stated about the scholarship award?",
+  "choices": [
+   "It provides $5,000 per year and can be renewed for up to four years.",
+   "It covers the full cost of tuition for one year only.",
+   "It is paid directly to the student in a single payment of $20,000.",
+   "It can be used only at universities outside the student's home country."
+  ],
+  "answer": 0,
+  "skill": "reading",
+  "focus": "detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-174",
+  "part": 7,
+  "passageId": "p7_scholarship",
+  "text": "Which of the following is NOT listed as a required application document?",
+  "choices": [
+   "An official transcript",
+   "Two letters of recommendation",
+   "A copy of the applicant's passport",
+   "Proof of household income"
+  ],
+  "answer": 2,
+  "skill": "reading",
+  "focus": "negative",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-175",
+  "part": 7,
+  "passageId": "p7_scholarship",
+  "text": "Based on the announcement and her e-mail, which conditions for eligibility does Ms. Tanaka already meet?",
+  "choices": [
+   "She has previously completed one year of a degree program.",
+   "She has a final school GPA of 3.8 and will enroll as a first-year undergraduate in fall 2027.",
+   "She has already received an admission offer from a university abroad.",
+   "She maintained a GPA of 3.0 while at university."
+  ],
+  "answer": 1,
+  "skill": "reading",
+  "focus": "cross-passage detail",
+  "difficulty": "medium"
+ },
+ {
+  "id": "p7-176",
+  "part": 7,
+  "passageId": "p7_scholarship",
+  "text": "What is the most likely answer to Ms. Tanaka's question?",
+  "choices": [
+   "She is not eligible because she graduated more than one year ago.",
+   "She must wait until she has completed her first year of university.",
+   "She should submit a transcript from a school she has not yet attended.",
+   "She is eligible, and she should submit her most recent official transcript, which is her 2025 high school transcript."
+  ],
+  "answer": 3,
+  "skill": "reading",
+  "focus": "cross-passage inference",
+  "difficulty": "hard"
+ }
 ];
 
 /* =====================================================================
@@ -1491,1615 +4581,2990 @@ const QUESTION_BANK = [
    ===================================================================== */
 
 const QUESTION_TRANSLATIONS = {
-
-  /* ---- Part 5 ---- */
-  "p5-01": {
-    text: "四半期の財務報告書は、株主に配布される前に＿＿＿＿確認されなければならない。",
-    choices: [
-      "徹底的な",
-      "徹底的に",
-      "徹底していること",
-      "より徹底的な"
-    ],
-    explanation: ''
-  },
-  "p5-02": {
-    text: "監査担当者が来週の月曜日に到着するまでに、財務チームは経費記録をすべて＿＿＿＿。",
-    choices: [
-      "まとめた",
-      "まとめ終えている",
-      "まとめ終えているだろう",
-      "まとめているところだ"
-    ],
-    explanation: ''
-  },
-  "p5-03": {
-    text: "出張費の請求は、従業員が出張から戻って30日＿＿＿＿提出しなければならない。",
-    choices: [ "以内に", "までずっと", "以来", "の中で" ],
-    explanation: ''
-  },
-  "p5-04": {
-    text: "昨年、その会社の利益は増加した＿＿＿＿、株価は12パーセント近く下落した。",
-    choices: [ "にもかかわらず（後ろは名詞句）", "しかしながら", "にもかかわらず（後ろは文）", "ことが原因で" ],
-    explanation: ''
-  },
-  "p5-05": {
-    text: "＿＿＿＿履歴書が締め切り後に届いた応募者は、その職の選考対象とならない。",
-    choices: [ "（人・主格）", "（人・所有格）", "（物）", "（人・目的格）" ],
-    explanation: ''
-  },
-  "p5-06": {
-    text: "その新しい供給業者が選ばれた主な理由は、＿＿＿＿納品実績と競争力のある価格設定であった。",
-    choices: [
-      "信頼できる",
-      "有能な",
-      "ありそうな",
-      "入手できる"
-    ],
-    explanation: ''
-  },
-  "p5-07": {
-    text: "添付の用紙に＿＿＿＿、今週末までに人事部へ返送してください。",
-    choices: [
-      "記入して",
-      "果たして",
-      "達成して",
-      "実施して"
-    ],
-    explanation: ''
-  },
-  "p5-08": {
-    text: "役員たちは、法務レビューが終わるまで合併の採決を＿＿＿＿ことを検討した。",
-    choices: [
-      "延期する",
-      "延期した",
-      "延期する",
-      "延期する"
-    ],
-    explanation: ''
-  },
-  "p5-09": {
-    text: "二つの部署の予算見積もりに＿＿＿＿があったため、財務部長は全面的な照合を要請した。",
-    choices: [ "食い違い", "能力不足", "無関心", "不便" ],
-    explanation: ''
-  },
-  "p5-10": {
-    text: "改訂された従業員ハンドブックの＿＿＿＿は、法務チームのレビューが終わるまで延期されている。",
-    choices: [
-      "配布する",
-      "配布された",
-      "配布",
-      "配布できる"
-    ],
-    explanation: ''
-  },
-
-  /* ---- Part 6 ---- */
-  "p6-11": {
-    text: "空欄(11)に最も適した語句を選んでください。",
-    choices: [
-      "始まる",
-      "始まること",
-      "始まった",
-      "（誤った語形）to beginning"
-    ],
-    explanation: ''
-  },
-  "p6-12": {
-    text: "空欄(12)に最も適した文を選んでください。",
-    choices: [
-      "ただし、すべての机の中身については、事前に御社のスタッフの方で梱包していただくようお願いいたします。",
-      "当社の新しい倉庫は昨年の春にポートランド中心部に開設されました。",
-      "前回の引っ越しの請求書を、記録用に添付いたします。",
-      "当社の作業員の多くは、10年以上にわたって勤務しています。"
-    ],
-    explanation: ''
-  },
-  "p6-13": {
-    text: "空欄(13)に最も適した語句を選んでください。",
-    choices: [
-      "したがって",
-      "同様に",
-      "しかしながら",
-      "そうでなければ"
-    ],
-    explanation: ''
-  },
-  "p6-14": {
-    text: "空欄(14)に最も適した語句を選んでください。",
-    choices: [
-      "知らせる",
-      "変更する",
-      "申し込む",
-      "思い出させる"
-    ],
-    explanation: ''
-  },
-
-  /* ---- Part 7 ---- */
-  "p7-15": {
-    text: "この通知の目的は何ですか。",
-    choices: [
-      "経費の提出方法の変更を知らせること",
-      "従業員に年間の出張予算を思い出させること",
-      "新しい部長を紹介すること",
-      "出張の予約方法を説明すること"
-    ],
-    explanation: ''
-  },
-  "p7-16": {
-    text: "通知によると、領収書はいつアップロードすべきですか。",
-    choices: [
-      "出張から30日以内",
-      "毎月末",
-      "その費用が発生したとき",
-      "部長が承認した後"
-    ],
-    explanation: ''
-  },
-  "p7-17": {
-    text: "研修会について何が示唆されていますか。",
-    choices: [
-      "全職員に義務づけられている。",
-      "IT サービスデスクが担当する。",
-      "出張の多い従業員にとって最も役立つ。",
-      "7月にもう一度実施される。"
-    ],
-    explanation: ''
-  },
-  "p7-18": {
-    text: "Brandtさんはメールで何について尋ねていますか。",
-    choices: [
-      "その印刷会社が複数の場所に配送できるかどうか",
-      "大口注文に割引価格が適用されるかどうか",
-      "デザインサービスが利用できるかどうか",
-      "パンフレットを2言語で印刷できるかどうか"
-    ],
-    explanation: ''
-  },
-  "p7-19": {
-    text: "提示された価格について何が示唆されていますか。",
-    choices: [
-      "Verve Media の予算を上回っている。",
-      "配送料が含まれていない。",
-      "Brandtさんが尋ねた割引がすでに反映されている。",
-      "3月11日までしか有効でない。"
-    ],
-    explanation: ''
-  },
-  "p7-20": {
-    text: "Brandtさんが再生紙を選んだ場合、何が起こる可能性が高いですか。",
-    choices: [
-      "パンフレットの到着が希望日より遅くなるかもしれない。",
-      "10パーセントの割引が適用されなくなる。",
-      "ブリストルへの配送に追加料金がかかる。",
-      "注文を1,000部に減らす必要が生じる。"
-    ],
-    explanation: ''
-  },
-
-  /* ---- Part 5 ---- */
-  "p5-21": {
-    text: "マーケティングチームは、顧客からの問い合わせが予想外に増えたことに＿＿＿＿対応した。",
-    choices: [
-      "迅速な",
-      "迅速に",
-      "迅速さ",
-      "促すこと"
-    ],
-    explanation: ''
-  },
-  "p5-22": {
-    text: "Ortizさんは、昨日の午後に空港へ向かう前に、3件の顧客との打ち合わせを＿＿＿＿。",
-    choices: [
-      "行う",
-      "行ってきた",
-      "行い終えていた",
-      "行う予定だ"
-    ],
-    explanation: ''
-  },
-  "p5-23": {
-    text: "その会議室は木曜日の午後2時と5時＿＿＿＿利用できる。",
-    choices: [ "の間に", "の間中", "を通して", "に沿って" ],
-    explanation: ''
-  },
-  "p5-24": {
-    text: "最終検査が正午までに完了＿＿＿＿、その荷物は本日出荷される。",
-    choices: [ "しない限り", "すれば", "にもかかわらず", "である一方で" ],
-    explanation: ''
-  },
-  "p5-25": {
-    text: "私たちが拡大計画について話し合った＿＿＿＿コンサルタントは、来週戻ってくる。",
-    choices: [ "（人・主格）", "（人・所有格）", "（人・目的格）", "（物）" ],
-    explanation: ''
-  },
-  "p5-26": {
-    text: "商品が14日以内に返品された場合、顧客は全額の＿＿＿＿を請求できる。",
-    choices: [
-      "返金",
-      "更新",
-      "領収書",
-      "収益"
-    ],
-    explanation: ''
-  },
-  "p5-27": {
-    text: "部長は最終提案を検討したうえで決定を＿＿＿＿だろう。",
-    choices: [
-      "する",
-      "下す",
-      "取る",
-      "定める"
-    ],
-    explanation: ''
-  },
-  "p5-28": {
-    text: "安全検査の後になって初めて、マネージャーは工場の再開許可を＿＿＿＿。",
-    choices: [ "受け取った（通常の語順）", "受け取った（倒置した語順）", "確かに受け取った", "受け取られた" ],
-    explanation: ''
-  },
-  "p5-29": {
-    text: "各部署は、金曜日までに＿＿＿＿連絡先リストを更新する責任がある。",
-    choices: [ "自部署の", "彼らの", "彼の", "私たちの" ],
-    explanation: ''
-  },
-  "p5-30": {
-    text: "職場の安全に関する一連の研修が、来月に＿＿＿＿。",
-    choices: [ "予定されている（複数扱い）", "予定されていた", "予定されている（単数扱い）", "予定を持っている" ],
-    explanation: ''
-  },
-  "p5-31": {
-    text: "その会社は、海外へ転勤する従業員に＿＿＿＿支援を提供する予定だ。",
-    choices: [
-      "財務",
-      "金銭的な",
-      "金銭的に",
-      "資金を提供された"
-    ],
-    explanation: ''
-  },
-  "p5-32": {
-    text: "その美術館は月曜日を除く毎日、午前9時30分に＿＿＿＿。",
-    choices: [
-      "開館する",
-      "開館した",
-      "開館したところだ",
-      "開館し終えているだろう"
-    ],
-    explanation: ''
-  },
-  "p5-33": {
-    text: "応募者は全員、記入済みの応募用紙＿＿＿＿、推薦状を2通提出しなければならない。",
-    choices: [ "だけで", "に加えて", "の上で", "のために" ],
-    explanation: ''
-  },
-  "p5-34": {
-    text: "アップデートのインストールで問題が発生＿＿＿＿、ヘルプデスクにご連絡ください。",
-    choices: [ "した場合は", "したにもかかわらず", "するまで", "する一方で" ],
-    explanation: ''
-  },
-  "p5-35": {
-    text: "その研究施設は、いくつかの部屋が昨年改装された＿＿＿＿だが、代表団を迎える予定だ。",
-    choices: [ "というもの（that）", "というもの（which）", "すること（what）", "誰か（whom）" ],
-    explanation: ''
-  },
-  "p5-36": {
-    text: "その新しい会計ソフトは、請求書の処理にかかる時間を＿＿＿＿ように設計されている。",
-    choices: [
-      "減らす",
-      "減少する",
-      "下げること",
-      "decreaseable"
-    ],
-    explanation: ''
-  },
-  "p5-37": {
-    text: "従業員は無料の研修を＿＿＿＿ことが奨励されている。",
-    choices: [
-      "作る",
-      "利用する",
-      "持つ",
-      "使う"
-    ],
-    explanation: ''
-  },
-  "p5-38": {
-    text: "保守作業班は、その日の終わりまでに修理を完了＿＿＿＿見込みだ。",
-    choices: [ "する", "しながら", "できる", "された" ],
-    explanation: ''
-  },
-  "p5-39": {
-    text: "金曜日の発表会には残席が＿＿＿＿しかないため、早めの登録をお勧めします。",
-    choices: [ "ほとんど", "わずか", "ほとんど（数えられない名詞用）", "わずか（数えられない名詞用）" ],
-    explanation: ''
-  },
-  "p5-40": {
-    text: "地域統括責任者も営業担当者たちも、昨日はコメントを出せる状態＿＿＿＿。",
-    choices: [ "だった（単数扱い）", "だった（複数扱い）", "であり続けている", "である" ],
-    explanation: ''
-  },
-  "p5-41": {
-    text: "ホテルのロビーは、利用しやすさを高めるために＿＿＿＿改装された。",
-    choices: [ "完全な", "完了", "完全に", "completedly" ],
-    explanation: ''
-  },
-  "p5-42": {
-    text: "2023年に入社して以来、Leeさんは大規模なソフトウェア開発案件をいくつか＿＿＿＿。",
-    choices: [
-      "率いる",
-      "率いた",
-      "率いてきた",
-      "率いる予定だ"
-    ],
-    explanation: ''
-  },
-  "p5-43": {
-    text: "改訂された方針は、追って通知がある＿＿＿＿有効である。",
-    choices: [ "までに", "まで", "以来", "の期間中" ],
-    explanation: ''
-  },
-  "p5-44": {
-    text: "天候が回復＿＿＿＿、屋外での製品実演は屋内に移される。",
-    choices: [ "しない限り", "が原因で", "する間に", "にもかかわらず" ],
-    explanation: ''
-  },
-  "p5-45": {
-    text: "入賞したデザインを提出した＿＿＿＿従業員は、特別賞を受け取る。",
-    choices: [ "（物）", "（人・所有格）", "（人・主格）", "（人・目的格）" ],
-    explanation: ''
-  },
-  "p5-46": {
-    text: "需要が予想を上回っているため、その製造業者は来四半期に生産を＿＿＿＿予定だ。",
-    choices: [
-      "拡大する",
-      "延長できる",
-      "enlarge on",
-      "spread out"
-    ],
-    explanation: ''
-  },
-  "p5-47": {
-    text: "購入する前に、顧客は保証の条件を注意深く＿＿＿＿べきである。",
-    choices: [ "確認する", "見る", "見る", "inspect on" ],
-    explanation: ''
-  },
-  "p5-48": {
-    text: "Chenさんは受付係に、会議室を2時間＿＿＿＿よう頼んだ。",
-    choices: [
-      "予約する",
-      "予約する",
-      "予約する",
-      "予約する"
-    ],
-    explanation: ''
-  },
-  "p5-49": {
-    text: "委員会は、これほど流通コストの高い市場へ進出することの＿＿＿＿に疑問を呈した。",
-    choices: [
-      "実現可能な",
-      "実現可能なように",
-      "実現可能性",
-      "feasibleness"
-    ],
-    explanation: ''
-  },
-  "p5-50": {
-    text: "もし供給業者がもっと早く知らせてくれていたら、私たちは代わりの出荷を間に合うように＿＿＿＿。",
-    choices: [
-      "手配する",
-      "手配するだろう",
-      "手配できていただろう",
-      "手配してしまっていた"
-    ],
-    explanation: ''
-  },
-  "p5-51": {
-    text: "年次報告書は会社のウェブサイト＿＿＿＿入手できる。",
-    choices: [ "上で", "のところで", "へ", "とともに" ],
-    explanation: ''
-  },
-  "p5-52": {
-    text: "Patelさんが発表を担当し、＿＿＿＿Gomezさんが聴衆からの質問に答える。",
-    choices: [ "一方で", "が原因で", "にもかかわらず", "でない限り" ],
-    explanation: ''
-  },
-  "p5-53": {
-    text: "交換部品が保管されている＿＿＿＿倉庫は、空港の近くにある。",
-    choices: [ "（人・主格）", "（場所）", "（人・所有格）", "（人・目的格）" ],
-    explanation: ''
-  },
-  "p5-54": {
-    text: "厨房が＿＿＿＿間、そのレストランは一時的に閉店する。",
-    choices: [
-      "改装されている",
-      "予約されている",
-      "採用されている",
-      "繰り返されている"
-    ],
-    explanation: ''
-  },
-  "p5-55": {
-    text: "取締役会は、遅延によって生じた追加費用の責任を＿＿＿＿ことに合意した。",
-    choices: [
-      "保持する",
-      "引き受ける",
-      "続ける",
-      "持ってくる"
-    ],
-    explanation: ''
-  },
-  "p5-56": {
-    text: "来訪者は全員、常に身分証バッジを＿＿＿＿ことをお勧めします。",
-    choices: [
-      "着用する",
-      "着用する",
-      "着用した",
-      "着用すること"
-    ],
-    explanation: ''
-  },
-  "p5-57": {
-    text: "最高経営責任者は、会社の長期戦略について際立って＿＿＿＿説明を行った。",
-    choices: [
-      "明確さ",
-      "明確な",
-      "明確に",
-      "clearing"
-    ],
-    explanation: ''
-  },
-  "p5-58": {
-    text: "顧客サービスチームは通常、1営業日以内に＿＿＿＿。",
-    choices: [
-      "返答する",
-      "返答した",
-      "返答してきた",
-      "返答し終えているだろう"
-    ],
-    explanation: ''
-  },
-  "p5-59": {
-    text: "その割引は、9月30日より前に行われた注文＿＿＿＿のみ適用される。",
-    choices: [ "のために", "に対して", "とともに", "から" ],
-    explanation: ''
-  },
-  "p5-60": {
-    text: "別の階で改装工事が行われている＿＿＿＿、そのオフィスは開いたままとなる。",
-    choices: [ "間も", "でない限り", "が原因で", "にもかかわらず" ],
-    explanation: ''
-  },
-  "p5-61": {
-    text: "委員会は、提案された日程は適切なテストを行うには＿＿＿＿すぎると判断した。",
-    choices: [
-      "野心的",
-      "従順",
-      "気前がよい",
-      "安定している"
-    ],
-    explanation: ''
-  },
-  "p5-62": {
-    text: "その会社は、顧客の好みをより詳しく知るために調査を＿＿＿＿予定だ。",
-    choices: [
-      "実施する",
-      "perform to",
-      "make out",
-      "運営する"
-    ],
-    explanation: ''
-  },
-  "p5-63": {
-    text: "契約が結ばれて初めて、建設チームは現場での作業を＿＿＿＿。",
-    choices: [ "始める（助動詞なし）", "始めることができた（通常の語順）", "始めることができた（倒置した語順）", "始めることができる" ],
-    explanation: ''
-  },
-  "p5-64": {
-    text: "その新しいセキュリティシステムは、通常の業務を中断することなく＿＿＿＿設置できる。",
-    choices: [
-      "簡単な",
-      "より簡単な",
-      "簡単に",
-      "容易さ"
-    ],
-    explanation: ''
-  },
-  "p5-65": {
-    text: "技術チームは、投資家に披露する前の6か月間、その試作品を＿＿＿＿。",
-    choices: [
-      "開発する",
-      "開発し続けていた",
-      "開発する予定だ",
-      "開発してきた"
-    ],
-    explanation: ''
-  },
-  "p5-66": {
-    text: "そのホテルは、空港と市街地の間で＿＿＿＿送迎サービスを提供している。",
-    choices: [
-      "無料の",
-      "一時的な",
-      "代わりの",
-      "かなりの"
-    ],
-    explanation: ''
-  },
-  "p5-67": {
-    text: "来訪者は、入口付近に掲示された安全上の指示に注意を＿＿＿＿よう求められている。",
-    choices: [
-      "与える",
-      "払う",
-      "作る",
-      "持ってくる"
-    ],
-    explanation: ''
-  },
-  "p5-68": {
-    text: "そのキャンペーンの成否は、顧客に提供される情報の＿＿＿＿に大きく左右される。",
-    choices: [
-      "正確な",
-      "正確に",
-      "正確さ",
-      "accurateness"
-    ],
-    explanation: ''
-  },
-  "p5-69": {
-    text: "遅延を避けるため、管理職は休暇期間が始まる前に人員配置上の懸念に＿＿＿＿よう求められた。",
-    choices: [
-      "対処する",
-      "位置を突き止める",
-      "付き添う",
-      "face toward"
-    ],
-    explanation: ''
-  },
-  "p5-70": {
-    text: "改訂された予定表により、従業員はより都合のよい時間に研修を＿＿＿＿ことができる。",
-    choices: [
-      "受講する",
-      "受講する",
-      "受講する",
-      "受講する"
-    ],
-    explanation: ''
-  },
-
-  /* ---- Part 6 ---- */
-  "p6-15": {
-    text: "空欄(71)に最も適した語句を選んでください。",
-    choices: [
-      "開催された",
-      "開催すること",
-      "開催される予定である",
-      "開催してきた"
-    ],
-    explanation: ''
-  },
-  "p6-16": {
-    text: "空欄(72)に最も適した文を選んでください。",
-    choices: [
-      "その銀行は6月に最新の支店を開設しました。",
-      "このプログラムは、最近の顧客からの意見を検討したうえで作成されました。",
-      "すでに何人かの管理職が部署を異動しています。",
-      "中央研修センターは日曜日は閉まっています。"
-    ],
-    explanation: ''
-  },
-  "p6-17": {
-    text: "空欄(73)に最も適した語句を選んでください。",
-    choices: [
-      "さらに",
-      "例えば",
-      "しかしながら",
-      "そうでなければ"
-    ],
-    explanation: ''
-  },
-  "p6-18": {
-    text: "空欄(74)に最も適した語句を選んでください。",
-    choices: [
-      "参照する",
-      "借りる",
-      "受け取る",
-      "分ける"
-    ],
-    explanation: ''
-  },
-  "p6-19": {
-    text: "空欄(75)に最も適した語句を選んでください。",
-    choices: [
-      "更新する",
-      "更新すること",
-      "更新された",
-      "更新"
-    ],
-    explanation: ''
-  },
-  "p6-20": {
-    text: "空欄(76)に最も適した文を選んでください。",
-    choices: [
-      "月額プランはこの特典の対象外です。",
-      "当社の本社は最近、より大きな建物に移転しました。",
-      "ほとんどのお客様はモバイル端末でこのサービスをご利用です。",
-      "ヘルプセンターは金曜日は午後6時に閉まります。"
-    ],
-    explanation: ''
-  },
-  "p6-21": {
-    text: "空欄(77)に最も適した語句を選んでください。",
-    choices: [
-      "それにもかかわらず",
-      "そうでなければ",
-      "同様に",
-      "その一方で"
-    ],
-    explanation: ''
-  },
-  "p6-22": {
-    text: "空欄(78)に最も適した語句を選んでください。",
-    choices: [
-      "連絡する",
-      "組み合わせる",
-      "approach to",
-      "到着する"
-    ],
-    explanation: ''
-  },
-  "p6-23": {
-    text: "空欄(79)に最も適した語句を選んでください。",
-    choices: [
-      "利用する",
-      "運ぶ",
-      "申し込む",
-      "通り過ぎる"
-    ],
-    explanation: ''
-  },
-  "p6-24": {
-    text: "空欄(80)に最も適した文を選んでください。",
-    choices: [
-      "そのセキュリティゲートは地元の製造業者から購入されました。",
-      "駐車場から適切な入口まで案内する臨時の掲示が設置されます。",
-      "食堂のメニューも来週変更されます。",
-      "従業員は2月に新しい駐車許可証を申請できます。"
-    ],
-    explanation: ''
-  },
-  "p6-25": {
-    text: "空欄(81)に最も適した語句を選んでください。",
-    choices: [
-      "その結果",
-      "同様に",
-      "例えば",
-      "対照的に"
-    ],
-    explanation: ''
-  },
-  "p6-26": {
-    text: "空欄(82)に最も適した語句を選んでください。",
-    choices: [
-      "ご辛抱",
-      "許可",
-      "到着",
-      "運用"
-    ],
-    explanation: ''
-  },
-
-  /* ---- Part 7 ---- */
-  "p7-21": {
-    text: "この通知の主な目的は何ですか。",
-    choices: [
-      "図書館の催しを知らせること",
-      "図書館の新しい会費を発表すること",
-      "古本市のボランティアを募集すること",
-      "図書館の開館時間の変更を説明すること"
-    ],
-    explanation: ''
-  },
-  "p7-22": {
-    text: "午後6時20分以降に何が起こる可能性がありますか。",
-    choices: [
-      "著者が本へのサインを始めるかもしれない。",
-      "確保された席が当日来場者に提供されるかもしれない。",
-      "講演室が階下に変更されるかもしれない。",
-      "市営駐車場が料金を取り始めるかもしれない。"
-    ],
-    explanation: ''
-  },
-  "p7-23": {
-    text: "車で来場する人について何が示唆されていますか。",
-    choices: [
-      "午後6時前に到着すべきである。",
-      "図書館から離れた場所に駐車する必要があるかもしれない。",
-      "事前に車両を登録しなければならない。",
-      "著者から駐車券を受け取る。"
-    ],
-    explanation: ''
-  },
-  "p7-24": {
-    text: "まだ届いていない品目はどれですか。",
-    choices: [
-      "プリンター用紙",
-      "デスクオーガナイザー",
-      "モニタースタンド",
-      "配送ラベル"
-    ],
-    explanation: ''
-  },
-  "p7-25": {
-    text: "請求書の一部の支払いが保留されるのはなぜですか。",
-    choices: [
-      "請求書の合計金額が誤っているため。",
-      "一部の商品がまだ入荷待ちであるため。",
-      "配送料が免除されなかったため。",
-      "支払期限がすでに過ぎているため。"
-    ],
-    explanation: ''
-  },
-  "p7-26": {
-    text: "注文の合計金額について何が推測できますか。",
-    choices: [
-      "500ドルを超えている。",
-      "速達の配送料が含まれている。",
-      "配送が到着する前に支払われた。",
-      "6種類未満の商品しか含まれていない。"
-    ],
-    explanation: ''
-  },
-  "p7-27": {
-    text: "午前8時10分発の急行はどうなりますか。",
-    choices: [
-      "いつもより早く出発する。",
-      "午前8時35分に出発し、各駅に停車する。",
-      "日曜日のみ運行する。",
-      "レイクサイドが終点となる。"
-    ],
-    explanation: ''
-  },
-  "p7-28": {
-    text: "運休した列車の切符について、乗客は何ができますか。",
-    choices: [
-      "同じ日の別の便で使う",
-      "ハーバーシティ駅でのみ交換する",
-      "代わりに月曜日に使う",
-      "食事券を受け取る"
-    ],
-    explanation: ''
-  },
-  "p7-29": {
-    text: "旅行の予定を変更する必要が最もありそうなのは誰ですか。",
-    choices: [
-      "土曜日の午前9時20分発の急行に乗る予定の乗客",
-      "月曜日の午後に移動する乗客",
-      "午前7時40分にハーバーシティを出発する乗客",
-      "市営バスを利用する乗客"
-    ],
-    explanation: ''
-  },
-  "p7-30": {
-    text: "春のビジネスパッケージに含まれている特典はどれですか。",
-    choices: [
-      "会議室の無料利用",
-      "無料の朝食",
-      "空港送迎2回分",
-      "客室のアップグレード"
-    ],
-    explanation: ''
-  },
-  "p7-31": {
-    text: "Morganさんがホテルに連絡したのはなぜですか。",
-    choices: [
-      "予約を取り消すため",
-      "滞在に関わる2つのサービスについて尋ねるため",
-      "長期滞在の割引を求めるため",
-      "送迎の遅延について苦情を言うため"
-    ],
-    explanation: ''
-  },
-  "p7-32": {
-    text: "Morganさんの要望のうち、パッケージに含まれないものはどれですか。",
-    choices: [
-      "滞在中の朝食",
-      "レイトチェックアウト",
-      "空港送迎の利用",
-      "4月19日の会議室"
-    ],
-    explanation: ''
-  },
-  "p7-33": {
-    text: "この社内連絡はなぜ書かれましたか。",
-    choices: [
-      "必要なソフトウェアの更新を知らせるため",
-      "新しいデザイン部門を紹介するため",
-      "研修講座についての意見を求めるため",
-      "在宅勤務規定の変更を説明するため"
-    ],
-    explanation: ''
-  },
-  "p7-34": {
-    text: "在宅勤務の従業員は火曜日の朝までに何をすべきですか。",
-    choices: [
-      "外付けドライブにファイルをバックアップする",
-      "Orion の更新プログラムを開き、画面の指示に従う",
-      "パスワードについて技術サポートに連絡する",
-      "更新のためにオフィスへ行く"
-    ],
-    explanation: ''
-  },
-  "p7-35": {
-    text: "インストール前に作業を保存するよう勧められているのはなぜですか。",
-    choices: [
-      "更新によって古いプロジェクトファイルが削除されるため。",
-      "インストール中にコンピューターを再起動する必要があるため。",
-      "チュートリアルに別のログインが必要なため。",
-      "月曜日はネットワークが利用できないため。"
-    ],
-    explanation: ''
-  },
-  "p7-36": {
-    text: "誰が無料で入場できますか。",
-    choices: [
-      "午前10時前に到着した人全員",
-      "9月10日までに登録した学生と卒業して間もない人",
-      "大学のキャリアクラブの会員のみ",
-      "履歴書添削の予約をしている人"
-    ],
-    explanation: ''
-  },
-  "p7-37": {
-    text: "Parkさんはマーケティングクラブの会員に何を持ってくるよう勧めていますか。",
-    choices: [
-      "印刷した履歴書",
-      "学生証",
-      "8ドルの入場料",
-      "推薦者の一覧"
-    ],
-    explanation: ''
-  },
-  "p7-38": {
-    text: "Parkさんの会社について何が示されていますか。",
-    choices: [
-      "午後1時30分に会場を離れる。",
-      "履歴書への助言に料金を課している。",
-      "会場の公式な履歴書添削プログラムには参加していない。",
-      "技術分野の候補者しか受け付けない。"
-    ],
-    explanation: ''
-  },   "p7-45": {     text: "この記事の主な内容は何ですか。",     choices: ["ベーカリー事業の拡大", "新しい種類のパンの紹介", "ベーカリーの経営者の交代", "ファーマーズマーケットの歴史"],     explanation: ''   },   "p7-46": {     text: "記事によると、新店舗が既存店にないものとして提供するのは何ですか。",     choices: ["製パン講座", "無料の試食", "オンライン注文", "延長営業"],     explanation: ''   },   "p7-47": {     text: "Maria Chen について示されていることは何ですか。",     choices: ["オースティンに最初の店を開いた", "今年引退する予定である", "ファーマーズマーケットでパンを売ることから始めた", "以前はスーパーマーケットチェーンで働いていた"],     explanation: ''   },   "p7-48": {     text: "最初のメールの目的は何ですか。",     choices: ["配送スケジュールの変更を依頼すること", "破損した家具について苦情を言うこと", "ショールーム用の新しい家具を注文すること", "配送契約を解約すること"],     explanation: ''   },   "p7-49": {     text: "2通目のメールによると、Osei氏は10月28日までに何をしなければなりませんか。",     choices: ["追加料金なしで変更できるよう、新しいスケジュールを確認すること", "追加料金を支払うこと", "ショールームを改装すること", "午前の配送枠を選ぶこと"],     explanation: ''   },   "p7-50": {     text: "金曜日の配送について示唆されていることは何ですか。",     choices: ["午後の配送は通常より遅れる場合がある", "土曜日の配送より料金が高い", "改装期間中は利用できない", "運転手が2人必要である"],     explanation: ''   }
-,   "p6-35": {     text: "空欄(91)に最も適した語句を選んでください。",     choices: ["彼らの", "彼らは", "彼ら自身を", "彼らを"],     explanation: ''   },   "p6-36": {     text: "空欄(92)に最も適した文を選んでください。",     choices: ["センターから借りられるカメラは数台しかないため、参加者は自分のカメラを持参してください。", "センターでは週末に子ども向けの水泳レッスンも開いています。", "Grant氏は3か国で写真を展示したことがあります。", "昨年のワークショップは悪天候のため中止されました。"],     explanation: ''   },   "p6-37": {     text: "空欄(93)に最も適した語句を選んでください。",     choices: ["〜の間", "〜以来", "〜まで（ずっと）", "〜までに"],     explanation: ''   },   "p6-38": {     text: "空欄(94)に最も適した語句を選んでください。",     choices: ["参加者", "参加（すること）", "参加する", "参加した"],     explanation: ''   },   "p7-51": {     text: "この通知の主な目的は何ですか。",     choices: ["イベント中の通行止めについて住民に知らせること", "マラソンのボランティアを募集すること", "レースの結果を発表すること", "スポーツイベントのチケットを販売すること"],     explanation: ''   },   "p7-52": {     text: "通知によると、10月18日にドライバーは何をすべきですか。",     choices: ["駐車許可証についてイベント事務所に連絡する", "通行止めの道路の代わりに East Bypass を使う", "バスの4番と9番路線を利用する", "Fifth Street の駐車場に駐車する"],     explanation: ''   },   "p7-53": {     text: "10月12日までにイベント事務所へ連絡するよう勧められているのは誰ですか。",     choices: ["4番と9番路線のバス運転手", "コース沿いに住み、日曜の朝に移動が必要な住民", "まだ登録していないランナー", "市外から来る来訪者"],     explanation: ''   },   "p7-54": {     text: "コース案内によると、受講者が持参しなければならないものは何ですか。",     choices: ["自分の材料", "自分のエプロン", "ノート", "現金での受講料"],     explanation: ''   },   "p7-55": {     text: "Ross氏がスタジオに書いたのはなぜですか。",     choices: ["自分の日程と食事の事情にコースが合うか尋ねるため", "Baking Basics コースに申し込むため", "コースの返金を求めるため", "講師の仕事に応募するため"],     explanation: ''   },   "p7-56": {     text: "Ross氏が参加できるコースはどれですか。",     choices: ["Baking Basics コース", "World Cuisine コース", "両方のコース", "どちらのコースも参加できない"],     explanation: ''   },   "p7-57": {     text: "この広告の目的は何ですか。",     choices: ["賃貸可能なアパートを紹介すること", "家賃の値上げを告知すること", "賃貸スタッフを募集すること", "現入居者向けのルールを説明すること"],     explanation: ''   },   "p7-58": {     text: "毎月の家賃に含まれているのは何ですか。",     choices: ["電気代とインターネット代", "水道代と駐車場代", "ゲストのフィットネスセンター利用", "部屋の家具"],     explanation: ''   },   "p7-59": {     text: "内見会当日に申し込んだ人に提供されるものは何ですか。",     choices: ["初月の家賃の割引", "無料の駐車スペース", "申込手数料の免除", "フィットネスセンターの見学"],     explanation: ''   },   "p7-60": {     text: "Watanabe氏がメールを書いたのはなぜですか。",     choices: ["プロジェクトの期限変更を知らせるため", "クライアントに延長を依頼するため", "チーム会議を中止するため", "チームに新しいプロジェクトを割り当てるため"],     explanation: ''   },   "p7-61": {     text: "レビュー会議はいつ開かれますか。",     choices: ["今週の金曜日", "来週火曜日の午前10時", "11月20日", "水曜日の午前中"],     explanation: ''   },   "p7-62": {     text: "チームメンバーは水曜までに何をするよう求められていますか。",     choices: ["最終レポートを提出すること", "自分の担当部分の確認を終えること", "日程上の問題があればマネージャーに知らせること", "クライアントと面会すること"],     explanation: ''   },   "p7-63": {     text: "この職の応募者に求められる条件は何ですか。",     choices: ["コミュニケーション学の学位", "少なくとも3年のカスタマーサービス経験", "ホテルでの勤務経験", "週末勤務が可能であること"],     explanation: ''   },   "p7-64": {     text: "Fernandez氏がメールを書いたのはなぜですか。",     choices: ["職に応募するため", "勤務時間について尋ねるため", "スペイン語での面接を希望するため", "電話サービスについて苦情を言うため"],     explanation: ''   },   "p7-65": {     text: "求人に挙げられた条件のうち、Fernandez氏が明確に満たしているものはどれですか。",     choices: ["大学の学位を持っている", "求められる以上のカスタマーサービス経験がある", "技術サポートの資格を持っている", "すぐに勤務を開始できる"],     explanation: ''   },   "p7-66": {     text: "この記事の主題は何ですか。",     choices: ["ファーマーズマーケットの周年と拡大", "Hillcrest の農業の歴史", "市場の出店者同士の競争", "コミュニティセンターの新しい駐車ルール"],     explanation: ''   },   "p7-67": {     text: "周年イベントに参加した出店者はいくつですか。",     choices: ["8つ", "40を超える数", "約3,000", "10"],     explanation: ''   },   "p7-68": {     text: "来春に起こる変化は何ですか。",     choices: ["市場が Riverside 地区へ移転する", "入場が無料でなくなる", "市場が別の場所で水曜の夜にも開かれる", "市場が屋内で開催される"],     explanation: ''   },
-"p6-39": {
-  "text": "空欄 (95) に入る最適な答えを選んでください。",
+ "p5-01": {
+  "text": "四半期の財務報告書は、株主に配布される前に＿＿＿＿確認されなければならない。",
   "choices": [
-    "予定する",
-    "予定されている",
-    "予定",
-    "予定すること"
-  ]
-},
-"p6-40": {
-  "text": "空欄 (96) に入る最適な答えを選んでください。",
+   "徹底的な",
+   "徹底的に",
+   "徹底していること",
+   "より徹底的な"
+  ],
+  "explanation": ""
+ },
+ "p5-02": {
+  "text": "監査担当者が来週の月曜日に到着するまでに、財務チームは経費記録をすべて＿＿＿＿。",
   "choices": [
-    "〜にもかかわらず（名詞用）",
-    "〜のために（名詞用）",
-    "〜だけれども",
-    "〜しない限り"
-  ]
-},
-"p6-41": {
-  "text": "空欄 (97) に入る最適な答えを選んでください。",
+   "まとめた",
+   "まとめ終えている",
+   "まとめ終えているだろう",
+   "まとめているところだ"
+  ],
+  "explanation": ""
+ },
+ "p5-03": {
+  "text": "出張費の請求は、従業員が出張から戻って30日＿＿＿＿提出しなければならない。",
   "choices": [
-    "〜の間（3つ以上）",
-    "〜の間（2つ）",
-    "〜以内に",
-    "〜の間（期間）"
-  ]
-},
-"p6-42": {
-  "text": "空欄 (98) に入る最適な答えを選んでください。",
+   "以内に",
+   "までずっと",
+   "以来",
+   "の中で"
+  ],
+  "explanation": ""
+ },
+ "p5-04": {
+  "text": "昨年、その会社の利益は増加した＿＿＿＿、株価は12パーセント近く下落した。",
   "choices": [
-    "カンファレンスの夕食会は会場近くのレストランで開かれます。",
-    "その日を過ぎて届いたスライドは、印刷プログラムに掲載できません。",
-    "登録料は今月末まで返金可能です。",
-    "昨年のカンファレンスには300人以上の参加者が集まりました。"
-  ]
-},
-"p7-72": {
-  "text": "この通知の主な目的は何ですか。",
+   "にもかかわらず（後ろは名詞句）",
+   "しかしながら",
+   "にもかかわらず（後ろは文）",
+   "ことが原因で"
+  ],
+  "explanation": ""
+ },
+ "p5-05": {
+  "text": "＿＿＿＿履歴書が締め切り後に届いた応募者は、その職の選考対象とならない。",
   "choices": [
-    "会社のオフィス移転を発表すること",
-    "新入社員をスタッフに紹介すること",
-    "会社の休日スケジュールを説明すること",
-    "清掃日のボランティアを募集すること"
-  ]
-},
-"p7-73": {
-  "text": "従業員は3月13日（金）までに何をするよう求められていますか。",
+   "（人・主格）",
+   "（人・所有格）",
+   "（物）",
+   "（人・目的格）"
+  ],
+  "explanation": ""
+ },
+ "p5-06": {
+  "text": "その新しい供給業者が選ばれた主な理由は、＿＿＿＿納品実績と競争力のある価格設定であった。",
   "choices": [
-    "新しいビルの駐車スペースを予約すること",
-    "5階でのオリエンテーションに出席すること",
-    "机から私物をすべて片づけること",
-    "オンラインで連絡先情報を更新すること"
-  ]
-},
-"p7-74": {
-  "text": "新しいオフィスについて推測できることは何ですか。",
+   "信頼できる",
+   "有能な",
+   "ありそうな",
+   "入手できる"
+  ],
+  "explanation": ""
+ },
+ "p5-07": {
+  "text": "添付の用紙に＿＿＿＿、今週末までに人事部へ返送してください。",
   "choices": [
-    "現在のオフィスより狭い",
-    "公共交通機関で通うことができる",
-    "当初の予定より遅れて開業する",
-    "顧客との会議用のスペースがない"
-  ]
-},
-"p7-75": {
-  "text": "何が宣伝されていますか。",
+   "記入して",
+   "果たして",
+   "達成して",
+   "実施して"
+  ],
+  "explanation": ""
+ },
+ "p5-08": {
+  "text": "役員たちは、法務レビューが終わるまで合併の採決を＿＿＿＿ことを検討した。",
   "choices": [
-    "高校生向けの個別指導",
-    "企業向けの翻訳サービス",
-    "大人向けの語学講座",
-    "ヨーロッパへの留学プログラム"
-  ]
-},
-"p7-76": {
-  "text": "夜間の会話クラスについて正しいものはどれですか。",
+   "延期する",
+   "延期した",
+   "延期する",
+   "延期する"
+  ],
+  "explanation": ""
+ },
+ "p5-09": {
+  "text": "二つの部署の予算見積もりに＿＿＿＿があったため、財務部長は全面的な照合を要請した。",
   "choices": [
-    "定員は8名に限られている",
-    "上級レベルのテストスコアが必要である",
-    "土曜日の午前中に開催される",
-    "他のクラスより料金が高い"
-  ]
-},
-"p7-77": {
-  "text": "受講生が1月31日までに申し込むとどうなりますか。",
+   "食い違い",
+   "能力不足",
+   "無関心",
+   "不便"
+  ],
+  "explanation": ""
+ },
+ "p5-10": {
+  "text": "改訂された従業員ハンドブックの＿＿＿＿は、法務チームのレビューが終わるまで延期されている。",
   "choices": [
-    "無料のテキストがもらえる",
-    "入学金が免除される",
-    "体験レッスンを受けることができる",
-    "授業料が15パーセント割引になる"
-  ]
-},
-"p7-78": {
-  "text": "アルバレスさんがこのメールを書いた理由は何ですか。",
+   "配布する",
+   "配布された",
+   "配布",
+   "配布できる"
+  ],
+  "explanation": ""
+ },
+ "p6-11": {
+  "text": "空欄(11)に最も適した語句を選んでください。",
   "choices": [
-    "オフィスチェアを新規に注文するため",
-    "届いていない注文について尋ねるため",
-    "破損した商品の返金を求めるため",
-    "最近の注文の商品を変更するため"
-  ]
-},
-"p7-79": {
-  "text": "配送日について、アルバレスさんは何と言っていますか。",
+   "始まる",
+   "始まること",
+   "始まった",
+   "（誤った語形）to beginning"
+  ],
+  "explanation": ""
+ },
+ "p6-12": {
+  "text": "空欄(12)に最も適した文を選んでください。",
   "choices": [
-    "知らないうちに変更されていた",
-    "彼女の会社のイベントの後になる",
-    "営業担当者によって確認されていた",
-    "当初伝えられた日付より遅れている"
-  ]
-},
-"p7-80": {
-  "text": "アルバレスさんはメールに何を添付しましたか。",
+   "ただし、すべての机の中身については、事前に御社のスタッフの方で梱包していただくようお願いいたします。",
+   "当社の新しい倉庫は昨年の春にポートランド中心部に開設されました。",
+   "前回の引っ越しの請求書を、記録用に添付いたします。",
+   "当社の作業員の多くは、10年以上にわたって勤務しています。"
+  ],
+  "explanation": ""
+ },
+ "p6-13": {
+  "text": "空欄(13)に最も適した語句を選んでください。",
   "choices": [
-    "イベント会場の写真",
-    "購入時の領収書のコピー",
-    "代替商品のリスト",
-    "彼女のオフィスの場所を示す地図"
-  ]
-},
-"p7-81": {
-  "text": "この記事は主に何について書かれていますか。",
+   "したがって",
+   "同様に",
+   "しかしながら",
+   "そうでなければ"
+  ],
+  "explanation": ""
+ },
+ "p6-14": {
+  "text": "空欄(14)に最も適した語句を選んでください。",
   "choices": [
-    "人気ベーカリーチェーンの歴史",
-    "駅の改修計画",
-    "地元のコーヒー焙煎業者のコンテスト",
-    "ある地域における新しいカフェの開店"
-  ]
-},
-"p7-82": {
-  "text": "記事によると、ホシノ・ベーカリー・カフェの特徴は何ですか。",
-  "choices": [
-    "24時間営業している",
-    "有名ホテルで作られたパンを販売している",
-    "近郊の農園で焙煎された豆を使っている",
-    "初めての来店客に無料ドリンクを提供している"
-  ]
-},
-"p7-83": {
-  "text": "星野さんについて推測できることは何ですか。",
-  "choices": [
-    "以前パン職人として働いていた",
-    "近いうちに2号店を開く予定である",
-    "海外在住中にパン作りを学んだ",
-    "両親からカフェを受け継いだ"
-  ]
-},
-"p7-84": {
-  "text": "この案内の目的は何ですか。",
-  "choices": [
-    "美術館のボランティアを募集すること",
-    "会員料金の変更を説明すること",
-    "美術館の最近の改修について説明すること",
-    "特別展を告知すること"
-  ]
-},
-"p7-85": {
-  "text": "この特別展について言及されていないものはどれですか。",
-  "choices": [
-    "開催される日程",
-    "子どもの入場料",
-    "展示のキュレーター（学芸員）の名前",
-    "週末に提供されるワークショップ"
-  ]
-},
-"p7-86": {
-  "text": "大人2名と子ども1名が平日にこの特別展に入場すると、合計いくらになりますか。",
-  "choices": [
-    "2,400円",
-    "2,600円",
-    "3,000円",
-    "3,300円"
-  ]
-},
-"p7-87": {
-  "text": "どのような職種が募集されていますか。",
-  "choices": [
-    "倉庫管理者",
-    "自動車整備士",
-    "配送ドライバー",
-    "カスタマーサービス担当者"
-  ]
-},
-"p7-88": {
-  "text": "この職種の応募要件はどれですか。",
-  "choices": [
-    "倉庫での勤務経験",
-    "商用運転免許",
-    "週末のみ勤務可能であること",
-    "物流管理の学位"
-  ]
-},
-"p7-89": {
-  "text": "この会社は新しいドライバーに対して最初の1か月間何を提供しますか。",
-  "choices": [
-    "私的使用が可能な社用車",
-    "10,000円の制服手当",
-    "経験豊富なドライバーによる有給研修",
-    "50,000円の保証ボーナス"
-  ]
-},
-"p7-90": {
-  "text": "このメールが送られた目的は何ですか。",
-  "choices": [
-    "会議のスケジュールの変更を知らせるため",
-    "新しい地域部長を紹介するため",
-    "月次売上報告書の提出を求めるため",
-    "会議室を予約するため"
-  ]
-},
-"p7-91": {
-  "text": "会議は変更後、いつ開催されますか。",
-  "choices": [
-    "3月12日（木）午前10時",
-    "3月13日（金）午前10時",
-    "3月13日（金）午後2時",
-    "3月11日（水）の午後"
-  ]
-},
-"p7-92": {
-  "text": "受信者は会議に何を持参するよう求められていますか。",
-  "choices": [
-    "自分の予定表",
-    "四半期目標の概要",
-    "月次報告書",
-    "2月の最新の売上数字"
-  ]
-},
-"p7-93": {
-  "text": "新しい運賃はいつから適用されますか。",
-  "choices": [
-    "3月20日",
-    "4月1日",
-    "直ちに",
-    "現在の定期券の期限が切れたとき"
-  ]
-},
-"p7-94": {
-  "text": "10回券を使うと、通常の片道運賃を払う場合と比べて、1回あたりいくら節約できますか。",
-  "choices": [
-    "0.25ドル",
-    "1.50ドル",
-    "0.15ドル",
-    "0.35ドル"
-  ]
-},
-"p7-95": {
-  "text": "新しい運賃でも変更されないのはどれですか。",
-  "choices": [
-    "高齢者の運賃",
-    "10回券の価格",
-    "1か月定期券の価格",
-    "通常の片道運賃"
-  ]
-},
-"p7-96": {
-  "text": "レビュアーはスズキのグリルについてどう述べていますか。",
-  "choices": [
-    "少し火が通り過ぎていた",
-    "高すぎた",
-    "新鮮で絶品だった",
-    "ハーブなしで提供された"
-  ]
-},
-"p7-97": {
-  "text": "ジ・オリーブ・ブランチについて推測できることは何ですか。",
-  "choices": [
-    "予約は受け付けていない",
-    "オープン以来人気が出ている",
-    "最も混むのは昼食時である",
-    "主に魚介類を提供している"
-  ]
-},
-"p7-98": {
-  "text": "レビューによれば、正しくないのはどれですか。",
-  "choices": [
-    "レストランは昨年の春にオープンした",
-    "メインコースのほとんどは18ドルから26ドルである",
-    "午後7時には店内はほぼ満席だった",
-    "バクラヴァは甘すぎた"
-  ]
-},
-"p7-99": {
-  "text": "ウォーク・フォー・ホープには何人が参加しましたか。",
-  "choices": [
-    "1,200人以上",
-    "ちょうど200人",
-    "約900人",
-    "5,000人以上"
-  ]
-},
-"p7-100": {
-  "text": "昨年のイベントではいくら集まりましたか。",
-  "choices": [
-    "9,000ドル",
-    "40,500ドル",
-    "45,000ドル",
-    "63,000ドル"
-  ]
-},
-"p7-101": {
-  "text": "記事によれば、集まったお金は何に使われますか。",
-  "choices": [
-    "新しい子ども病院を建設する",
-    "来年のイベントの費用をまかなう",
-    "ボランティアに朝食を提供する",
-    "機器を購入し、遊びプログラムを支援する"
-  ]
-},
-"p7-102": {
-  "text": "クリアランスセールはいつ終わりますか。",
-  "choices": [
-    "1月16日",
-    "1月25日",
-    "2月1日",
-    "全商品が売り切れたとき"
-  ]
-},
-"p7-103": {
-  "text": "ある客がセール価格でヘイブンソファを買い、追加割引を受けるためにストアカードを新規で作った。この客がソファに支払う金額はいくらですか。",
-  "choices": [
-    "810ドル",
-    "900ドル",
-    "990ドル",
-    "1,350ドル"
-  ]
-},
-"p7-104": {
-  "text": "コンフォート・リビングが無料で提供するのはどれですか。",
-  "choices": [
-    "ストアカード",
-    "全購入品のギフト包装",
-    "499ドル以上の注文の配送",
-    "家具の組み立て"
-  ]
-},
-"p7-105": {
-  "text": "乗客は午前9時30分までに空港に到着しなければなりません。中央駅から乗れる最も遅いシャトルはどれですか。",
-  "choices": [
-    "午前8時",
-    "午前8時30分",
-    "午前9時",
-    "午前9時45分"
-  ]
-},
-"p7-106": {
-  "text": "12歳未満の子どもの片道料金はいくらですか。",
-  "choices": [
-    "5ドル",
-    "6ドル",
-    "12ドル",
-    "無料"
-  ]
-},
-"p7-107": {
-  "text": "シャトルサービスについて、正しくないのはどれですか。",
-  "choices": [
-    "バスは中央駅を30分ごとに出発する",
-    "所要時間は約45分である",
-    "チケットは運転手から買える",
-    "大きなスーツケース1個は無料で持ち込める"
-  ]
-},
-"p7-108": {
-  "text": "Whitfieldさんがメールを送った目的は何ですか。",
-  "choices": [
-    "Sakura Hallに就職を申し込むこと",
-    "会社のイベントのために部屋を予約できるか問い合わせること",
-    "ビュッフェランチのメニューを確定すること",
-    "Reyes博士をセミナーの講演に招待すること"
-  ]
-},
-"p7-109": {
-  "text": "Whitfieldさんは、セミナーに何人の参加を見込んでいますか。",
-  "choices": [
-    "30人",
-    "85人",
-    "60人",
-    "120人"
-  ]
-},
-"p7-110": {
-  "text": "Whitfieldさんがセミナーの日程として最も選びそうなのはどれですか。",
-  "choices": [
-    "3月14日（土）",
-    "3月13日（金）",
-    "3月21日（土）",
-    "3月20日（金）"
-  ]
-},
-"p7-111": {
-  "text": "WhitfieldさんがRoom Aを予約し、参加者60人全員分のビュッフェランチを注文した場合、総額はいくらになりますか。",
-  "choices": [
-    "193,000円",
-    "108,000円",
-    "85,000円",
-    "175,000円"
-  ]
-},
-"p7-112": {
-  "text": "Moriさんの返信に言及されていないのはどれですか。",
-  "choices": [
-    "Room Aの収容人数",
-    "平日予約の割引",
-    "デポジットの支払期限",
-    "ビュッフェランチの料金"
-  ]
-},
-"p7-113": {
-  "text": "この広告の主な目的は何ですか。",
-  "choices": [
-    "秋シーズンのツアーガイドを募集すること",
-    "京都のホテルの割引を告知すること",
-    "紅葉を見るガイド付き旅行を宣伝すること",
-    "茶道体験の予約方法を説明すること"
-  ]
-},
-"p7-114": {
-  "text": "ツアー料金に含まれているのはどれですか。",
-  "choices": [
-    "毎朝の朝食",
-    "毎日の昼食と夕食",
-    "伝統的な茶道体験",
-    "京都駅までの電車チケット"
-  ]
-},
-"p7-115": {
-  "text": "Andersenさんが早期予約割引の対象になると考えている理由はどれですか。",
-  "choices": [
-    "同社のリピーターだから",
-    "2人分を予約するから",
-    "旅行雑誌で働いているから",
-    "10月の締切前に予約するから"
-  ]
-},
-"p7-116": {
-  "text": "Andersenさんが支払うべき総額はいくらですか。",
-  "choices": [
-    "136,400円",
-    "130,400円",
-    "122,400円",
-    "144,000円"
-  ]
-},
-"p7-117": {
-  "text": "Andersenさんの食事に関する質問から推測できることはどれですか。",
-  "choices": [
-    "ホテルを変更したいと思っている",
-    "すでにツアー代金を支払った",
-    "広告にはベジタリアン食が用意できるかどうか書かれていない",
-    "彼の妻は茶道体験に参加しない"
-  ]
-},
-"p7-118": {
+   "知らせる",
+   "変更する",
+   "申し込む",
+   "思い出させる"
+  ],
+  "explanation": ""
+ },
+ "p7-15": {
   "text": "この通知の目的は何ですか。",
   "choices": [
-    "社員向けの研修ワークショップの開催を告知すること",
-    "新入社員を会社に紹介すること",
-    "社内ポータルの変更点を説明すること",
-    "管理職に部下の評価を求めること"
+   "経費の提出方法の変更を知らせること",
+   "従業員に年間の出張予算を思い出させること",
+   "新しい部長を紹介すること",
+   "出張の予約方法を説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-16": {
+  "text": "通知によると、領収書はいつアップロードすべきですか。",
+  "choices": [
+   "出張から30日以内",
+   "毎月末",
+   "その費用が発生したとき",
+   "部長が承認した後"
+  ],
+  "explanation": ""
+ },
+ "p7-17": {
+  "text": "研修会について何が示唆されていますか。",
+  "choices": [
+   "全職員に義務づけられている。",
+   "IT サービスデスクが担当する。",
+   "出張の多い従業員にとって最も役立つ。",
+   "7月にもう一度実施される。"
+  ],
+  "explanation": ""
+ },
+ "p7-18": {
+  "text": "Brandtさんはメールで何について尋ねていますか。",
+  "choices": [
+   "その印刷会社が複数の場所に配送できるかどうか",
+   "大口注文に割引価格が適用されるかどうか",
+   "デザインサービスが利用できるかどうか",
+   "パンフレットを2言語で印刷できるかどうか"
+  ],
+  "explanation": ""
+ },
+ "p7-19": {
+  "text": "提示された価格について何が示唆されていますか。",
+  "choices": [
+   "Verve Media の予算を上回っている。",
+   "配送料が含まれていない。",
+   "Brandtさんが尋ねた割引がすでに反映されている。",
+   "3月11日までしか有効でない。"
+  ],
+  "explanation": ""
+ },
+ "p7-20": {
+  "text": "Brandtさんが再生紙を選んだ場合、何が起こる可能性が高いですか。",
+  "choices": [
+   "パンフレットの到着が希望日より遅くなるかもしれない。",
+   "10パーセントの割引が適用されなくなる。",
+   "ブリストルへの配送に追加料金がかかる。",
+   "注文を1,000部に減らす必要が生じる。"
+  ],
+  "explanation": ""
+ },
+ "p5-21": {
+  "text": "マーケティングチームは、顧客からの問い合わせが予想外に増えたことに＿＿＿＿対応した。",
+  "choices": [
+   "迅速な",
+   "迅速に",
+   "迅速さ",
+   "促すこと"
+  ],
+  "explanation": ""
+ },
+ "p5-22": {
+  "text": "Ortizさんは、昨日の午後に空港へ向かう前に、3件の顧客との打ち合わせを＿＿＿＿。",
+  "choices": [
+   "行う",
+   "行ってきた",
+   "行い終えていた",
+   "行う予定だ"
+  ],
+  "explanation": ""
+ },
+ "p5-23": {
+  "text": "その会議室は木曜日の午後2時と5時＿＿＿＿利用できる。",
+  "choices": [
+   "の間に",
+   "の間中",
+   "を通して",
+   "に沿って"
+  ],
+  "explanation": ""
+ },
+ "p5-24": {
+  "text": "最終検査が正午までに完了＿＿＿＿、その荷物は本日出荷される。",
+  "choices": [
+   "しない限り",
+   "すれば",
+   "にもかかわらず",
+   "である一方で"
+  ],
+  "explanation": ""
+ },
+ "p5-25": {
+  "text": "私たちが拡大計画について話し合った＿＿＿＿コンサルタントは、来週戻ってくる。",
+  "choices": [
+   "（人・主格）",
+   "（人・所有格）",
+   "（人・目的格）",
+   "（物）"
+  ],
+  "explanation": ""
+ },
+ "p5-26": {
+  "text": "商品が14日以内に返品された場合、顧客は全額の＿＿＿＿を請求できる。",
+  "choices": [
+   "返金",
+   "更新",
+   "領収書",
+   "収益"
+  ],
+  "explanation": ""
+ },
+ "p5-27": {
+  "text": "部長は最終提案を検討したうえで決定を＿＿＿＿だろう。",
+  "choices": [
+   "する",
+   "下す",
+   "取る",
+   "定める"
+  ],
+  "explanation": ""
+ },
+ "p5-28": {
+  "text": "安全検査の後になって初めて、マネージャーは工場の再開許可を＿＿＿＿。",
+  "choices": [
+   "受け取った（通常の語順）",
+   "受け取った（倒置した語順）",
+   "確かに受け取った",
+   "受け取られた"
+  ],
+  "explanation": ""
+ },
+ "p5-29": {
+  "text": "各部署は、金曜日までに＿＿＿＿連絡先リストを更新する責任がある。",
+  "choices": [
+   "自部署の",
+   "彼らの",
+   "彼の",
+   "私たちの"
+  ],
+  "explanation": ""
+ },
+ "p5-30": {
+  "text": "職場の安全に関する一連の研修が、来月に＿＿＿＿。",
+  "choices": [
+   "予定されている（複数扱い）",
+   "予定されていた",
+   "予定されている（単数扱い）",
+   "予定を持っている"
+  ],
+  "explanation": ""
+ },
+ "p5-31": {
+  "text": "その会社は、海外へ転勤する従業員に＿＿＿＿支援を提供する予定だ。",
+  "choices": [
+   "財務",
+   "金銭的な",
+   "金銭的に",
+   "資金を提供された"
+  ],
+  "explanation": ""
+ },
+ "p5-32": {
+  "text": "その美術館は月曜日を除く毎日、午前9時30分に＿＿＿＿。",
+  "choices": [
+   "開館する",
+   "開館した",
+   "開館したところだ",
+   "開館し終えているだろう"
+  ],
+  "explanation": ""
+ },
+ "p5-33": {
+  "text": "応募者は全員、記入済みの応募用紙＿＿＿＿、推薦状を2通提出しなければならない。",
+  "choices": [
+   "だけで",
+   "に加えて",
+   "の上で",
+   "のために"
+  ],
+  "explanation": ""
+ },
+ "p5-34": {
+  "text": "アップデートのインストールで問題が発生＿＿＿＿、ヘルプデスクにご連絡ください。",
+  "choices": [
+   "した場合は",
+   "したにもかかわらず",
+   "するまで",
+   "する一方で"
+  ],
+  "explanation": ""
+ },
+ "p5-35": {
+  "text": "その研究施設は、いくつかの部屋が昨年改装された＿＿＿＿だが、代表団を迎える予定だ。",
+  "choices": [
+   "というもの（that）",
+   "というもの（which）",
+   "すること（what）",
+   "誰か（whom）"
+  ],
+  "explanation": ""
+ },
+ "p5-36": {
+  "text": "その新しい会計ソフトは、請求書の処理にかかる時間を＿＿＿＿ように設計されている。",
+  "choices": [
+   "減らす",
+   "減少する",
+   "下げること",
+   "decreaseable"
+  ],
+  "explanation": ""
+ },
+ "p5-37": {
+  "text": "従業員は無料の研修を＿＿＿＿ことが奨励されている。",
+  "choices": [
+   "作る",
+   "利用する",
+   "持つ",
+   "使う"
+  ],
+  "explanation": ""
+ },
+ "p5-38": {
+  "text": "保守作業班は、その日の終わりまでに修理を完了＿＿＿＿見込みだ。",
+  "choices": [
+   "する",
+   "しながら",
+   "できる",
+   "された"
+  ],
+  "explanation": ""
+ },
+ "p5-39": {
+  "text": "金曜日の発表会には残席が＿＿＿＿しかないため、早めの登録をお勧めします。",
+  "choices": [
+   "ほとんど",
+   "わずか",
+   "ほとんど（数えられない名詞用）",
+   "わずか（数えられない名詞用）"
+  ],
+  "explanation": ""
+ },
+ "p5-40": {
+  "text": "地域統括責任者も営業担当者たちも、昨日はコメントを出せる状態＿＿＿＿。",
+  "choices": [
+   "だった（単数扱い）",
+   "だった（複数扱い）",
+   "であり続けている",
+   "である"
+  ],
+  "explanation": ""
+ },
+ "p5-41": {
+  "text": "ホテルのロビーは、利用しやすさを高めるために＿＿＿＿改装された。",
+  "choices": [
+   "完全な",
+   "完了",
+   "完全に",
+   "completedly"
+  ],
+  "explanation": ""
+ },
+ "p5-42": {
+  "text": "2023年に入社して以来、Leeさんは大規模なソフトウェア開発案件をいくつか＿＿＿＿。",
+  "choices": [
+   "率いる",
+   "率いた",
+   "率いてきた",
+   "率いる予定だ"
+  ],
+  "explanation": ""
+ },
+ "p5-43": {
+  "text": "改訂された方針は、追って通知がある＿＿＿＿有効である。",
+  "choices": [
+   "までに",
+   "まで",
+   "以来",
+   "の期間中"
+  ],
+  "explanation": ""
+ },
+ "p5-44": {
+  "text": "天候が回復＿＿＿＿、屋外での製品実演は屋内に移される。",
+  "choices": [
+   "しない限り",
+   "が原因で",
+   "する間に",
+   "にもかかわらず"
+  ],
+  "explanation": ""
+ },
+ "p5-45": {
+  "text": "入賞したデザインを提出した＿＿＿＿従業員は、特別賞を受け取る。",
+  "choices": [
+   "（物）",
+   "（人・所有格）",
+   "（人・主格）",
+   "（人・目的格）"
+  ],
+  "explanation": ""
+ },
+ "p5-46": {
+  "text": "需要が予想を上回っているため、その製造業者は来四半期に生産を＿＿＿＿予定だ。",
+  "choices": [
+   "拡大する",
+   "延長できる",
+   "enlarge on",
+   "spread out"
+  ],
+  "explanation": ""
+ },
+ "p5-47": {
+  "text": "購入する前に、顧客は保証の条件を注意深く＿＿＿＿べきである。",
+  "choices": [
+   "確認する",
+   "見る",
+   "見る",
+   "inspect on"
+  ],
+  "explanation": ""
+ },
+ "p5-48": {
+  "text": "Chenさんは受付係に、会議室を2時間＿＿＿＿よう頼んだ。",
+  "choices": [
+   "予約する",
+   "予約する",
+   "予約する",
+   "予約する"
+  ],
+  "explanation": ""
+ },
+ "p5-49": {
+  "text": "委員会は、これほど流通コストの高い市場へ進出することの＿＿＿＿に疑問を呈した。",
+  "choices": [
+   "実現可能な",
+   "実現可能なように",
+   "実現可能性",
+   "feasibleness"
+  ],
+  "explanation": ""
+ },
+ "p5-50": {
+  "text": "もし供給業者がもっと早く知らせてくれていたら、私たちは代わりの出荷を間に合うように＿＿＿＿。",
+  "choices": [
+   "手配する",
+   "手配するだろう",
+   "手配できていただろう",
+   "手配してしまっていた"
+  ],
+  "explanation": ""
+ },
+ "p5-51": {
+  "text": "年次報告書は会社のウェブサイト＿＿＿＿入手できる。",
+  "choices": [
+   "上で",
+   "のところで",
+   "へ",
+   "とともに"
+  ],
+  "explanation": ""
+ },
+ "p5-52": {
+  "text": "Patelさんが発表を担当し、＿＿＿＿Gomezさんが聴衆からの質問に答える。",
+  "choices": [
+   "一方で",
+   "が原因で",
+   "にもかかわらず",
+   "でない限り"
+  ],
+  "explanation": ""
+ },
+ "p5-53": {
+  "text": "交換部品が保管されている＿＿＿＿倉庫は、空港の近くにある。",
+  "choices": [
+   "（人・主格）",
+   "（場所）",
+   "（人・所有格）",
+   "（人・目的格）"
+  ],
+  "explanation": ""
+ },
+ "p5-54": {
+  "text": "厨房が＿＿＿＿間、そのレストランは一時的に閉店する。",
+  "choices": [
+   "改装されている",
+   "予約されている",
+   "採用されている",
+   "繰り返されている"
+  ],
+  "explanation": ""
+ },
+ "p5-55": {
+  "text": "取締役会は、遅延によって生じた追加費用の責任を＿＿＿＿ことに合意した。",
+  "choices": [
+   "保持する",
+   "引き受ける",
+   "続ける",
+   "持ってくる"
+  ],
+  "explanation": ""
+ },
+ "p5-56": {
+  "text": "来訪者は全員、常に身分証バッジを＿＿＿＿ことをお勧めします。",
+  "choices": [
+   "着用する",
+   "着用する",
+   "着用した",
+   "着用すること"
+  ],
+  "explanation": ""
+ },
+ "p5-57": {
+  "text": "最高経営責任者は、会社の長期戦略について際立って＿＿＿＿説明を行った。",
+  "choices": [
+   "明確さ",
+   "明確な",
+   "明確に",
+   "clearing"
+  ],
+  "explanation": ""
+ },
+ "p5-58": {
+  "text": "顧客サービスチームは通常、1営業日以内に＿＿＿＿。",
+  "choices": [
+   "返答する",
+   "返答した",
+   "返答してきた",
+   "返答し終えているだろう"
+  ],
+  "explanation": ""
+ },
+ "p5-59": {
+  "text": "その割引は、9月30日より前に行われた注文＿＿＿＿のみ適用される。",
+  "choices": [
+   "のために",
+   "に対して",
+   "とともに",
+   "から"
+  ],
+  "explanation": ""
+ },
+ "p5-60": {
+  "text": "別の階で改装工事が行われている＿＿＿＿、そのオフィスは開いたままとなる。",
+  "choices": [
+   "間も",
+   "でない限り",
+   "が原因で",
+   "にもかかわらず"
+  ],
+  "explanation": ""
+ },
+ "p5-61": {
+  "text": "委員会は、提案された日程は適切なテストを行うには＿＿＿＿すぎると判断した。",
+  "choices": [
+   "野心的",
+   "従順",
+   "気前がよい",
+   "安定している"
+  ],
+  "explanation": ""
+ },
+ "p5-62": {
+  "text": "その会社は、顧客の好みをより詳しく知るために調査を＿＿＿＿予定だ。",
+  "choices": [
+   "実施する",
+   "perform to",
+   "make out",
+   "運営する"
+  ],
+  "explanation": ""
+ },
+ "p5-63": {
+  "text": "契約が結ばれて初めて、建設チームは現場での作業を＿＿＿＿。",
+  "choices": [
+   "始める（助動詞なし）",
+   "始めることができた（通常の語順）",
+   "始めることができた（倒置した語順）",
+   "始めることができる"
+  ],
+  "explanation": ""
+ },
+ "p5-64": {
+  "text": "その新しいセキュリティシステムは、通常の業務を中断することなく＿＿＿＿設置できる。",
+  "choices": [
+   "簡単な",
+   "より簡単な",
+   "簡単に",
+   "容易さ"
+  ],
+  "explanation": ""
+ },
+ "p5-65": {
+  "text": "技術チームは、投資家に披露する前の6か月間、その試作品を＿＿＿＿。",
+  "choices": [
+   "開発する",
+   "開発し続けていた",
+   "開発する予定だ",
+   "開発してきた"
+  ],
+  "explanation": ""
+ },
+ "p5-66": {
+  "text": "そのホテルは、空港と市街地の間で＿＿＿＿送迎サービスを提供している。",
+  "choices": [
+   "無料の",
+   "一時的な",
+   "代わりの",
+   "かなりの"
+  ],
+  "explanation": ""
+ },
+ "p5-67": {
+  "text": "来訪者は、入口付近に掲示された安全上の指示に注意を＿＿＿＿よう求められている。",
+  "choices": [
+   "与える",
+   "払う",
+   "作る",
+   "持ってくる"
+  ],
+  "explanation": ""
+ },
+ "p5-68": {
+  "text": "そのキャンペーンの成否は、顧客に提供される情報の＿＿＿＿に大きく左右される。",
+  "choices": [
+   "正確な",
+   "正確に",
+   "正確さ",
+   "accurateness"
+  ],
+  "explanation": ""
+ },
+ "p5-69": {
+  "text": "遅延を避けるため、管理職は休暇期間が始まる前に人員配置上の懸念に＿＿＿＿よう求められた。",
+  "choices": [
+   "対処する",
+   "位置を突き止める",
+   "付き添う",
+   "face toward"
+  ],
+  "explanation": ""
+ },
+ "p5-70": {
+  "text": "改訂された予定表により、従業員はより都合のよい時間に研修を＿＿＿＿ことができる。",
+  "choices": [
+   "受講する",
+   "受講する",
+   "受講する",
+   "受講する"
+  ],
+  "explanation": ""
+ },
+ "p6-15": {
+  "text": "空欄(71)に最も適した語句を選んでください。",
+  "choices": [
+   "開催された",
+   "開催すること",
+   "開催される予定である",
+   "開催してきた"
+  ],
+  "explanation": ""
+ },
+ "p6-16": {
+  "text": "空欄(72)に最も適した文を選んでください。",
+  "choices": [
+   "その銀行は6月に最新の支店を開設しました。",
+   "このプログラムは、最近の顧客からの意見を検討したうえで作成されました。",
+   "すでに何人かの管理職が部署を異動しています。",
+   "中央研修センターは日曜日は閉まっています。"
+  ],
+  "explanation": ""
+ },
+ "p6-17": {
+  "text": "空欄(73)に最も適した語句を選んでください。",
+  "choices": [
+   "さらに",
+   "例えば",
+   "しかしながら",
+   "そうでなければ"
+  ],
+  "explanation": ""
+ },
+ "p6-18": {
+  "text": "空欄(74)に最も適した語句を選んでください。",
+  "choices": [
+   "参照する",
+   "借りる",
+   "受け取る",
+   "分ける"
+  ],
+  "explanation": ""
+ },
+ "p6-19": {
+  "text": "空欄(75)に最も適した語句を選んでください。",
+  "choices": [
+   "更新する",
+   "更新すること",
+   "更新された",
+   "更新"
+  ],
+  "explanation": ""
+ },
+ "p6-20": {
+  "text": "空欄(76)に最も適した文を選んでください。",
+  "choices": [
+   "月額プランはこの特典の対象外です。",
+   "当社の本社は最近、より大きな建物に移転しました。",
+   "ほとんどのお客様はモバイル端末でこのサービスをご利用です。",
+   "ヘルプセンターは金曜日は午後6時に閉まります。"
+  ],
+  "explanation": ""
+ },
+ "p6-21": {
+  "text": "空欄(77)に最も適した語句を選んでください。",
+  "choices": [
+   "それにもかかわらず",
+   "そうでなければ",
+   "同様に",
+   "その一方で"
+  ],
+  "explanation": ""
+ },
+ "p6-22": {
+  "text": "空欄(78)に最も適した語句を選んでください。",
+  "choices": [
+   "連絡する",
+   "組み合わせる",
+   "approach to",
+   "到着する"
+  ],
+  "explanation": ""
+ },
+ "p6-23": {
+  "text": "空欄(79)に最も適した語句を選んでください。",
+  "choices": [
+   "利用する",
+   "運ぶ",
+   "申し込む",
+   "通り過ぎる"
+  ],
+  "explanation": ""
+ },
+ "p6-24": {
+  "text": "空欄(80)に最も適した文を選んでください。",
+  "choices": [
+   "そのセキュリティゲートは地元の製造業者から購入されました。",
+   "駐車場から適切な入口まで案内する臨時の掲示が設置されます。",
+   "食堂のメニューも来週変更されます。",
+   "従業員は2月に新しい駐車許可証を申請できます。"
+  ],
+  "explanation": ""
+ },
+ "p6-25": {
+  "text": "空欄(81)に最も適した語句を選んでください。",
+  "choices": [
+   "その結果",
+   "同様に",
+   "例えば",
+   "対照的に"
+  ],
+  "explanation": ""
+ },
+ "p6-26": {
+  "text": "空欄(82)に最も適した語句を選んでください。",
+  "choices": [
+   "ご辛抱",
+   "許可",
+   "到着",
+   "運用"
+  ],
+  "explanation": ""
+ },
+ "p7-21": {
+  "text": "この通知の主な目的は何ですか。",
+  "choices": [
+   "図書館の催しを知らせること",
+   "図書館の新しい会費を発表すること",
+   "古本市のボランティアを募集すること",
+   "図書館の開館時間の変更を説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-22": {
+  "text": "午後6時20分以降に何が起こる可能性がありますか。",
+  "choices": [
+   "著者が本へのサインを始めるかもしれない。",
+   "確保された席が当日来場者に提供されるかもしれない。",
+   "講演室が階下に変更されるかもしれない。",
+   "市営駐車場が料金を取り始めるかもしれない。"
+  ],
+  "explanation": ""
+ },
+ "p7-23": {
+  "text": "車で来場する人について何が示唆されていますか。",
+  "choices": [
+   "午後6時前に到着すべきである。",
+   "図書館から離れた場所に駐車する必要があるかもしれない。",
+   "事前に車両を登録しなければならない。",
+   "著者から駐車券を受け取る。"
+  ],
+  "explanation": ""
+ },
+ "p7-24": {
+  "text": "まだ届いていない品目はどれですか。",
+  "choices": [
+   "プリンター用紙",
+   "デスクオーガナイザー",
+   "モニタースタンド",
+   "配送ラベル"
+  ],
+  "explanation": ""
+ },
+ "p7-25": {
+  "text": "請求書の一部の支払いが保留されるのはなぜですか。",
+  "choices": [
+   "請求書の合計金額が誤っているため。",
+   "一部の商品がまだ入荷待ちであるため。",
+   "配送料が免除されなかったため。",
+   "支払期限がすでに過ぎているため。"
+  ],
+  "explanation": ""
+ },
+ "p7-26": {
+  "text": "注文の合計金額について何が推測できますか。",
+  "choices": [
+   "500ドルを超えている。",
+   "速達の配送料が含まれている。",
+   "配送が到着する前に支払われた。",
+   "6種類未満の商品しか含まれていない。"
+  ],
+  "explanation": ""
+ },
+ "p7-27": {
+  "text": "午前8時10分発の急行はどうなりますか。",
+  "choices": [
+   "いつもより早く出発する。",
+   "午前8時35分に出発し、各駅に停車する。",
+   "日曜日のみ運行する。",
+   "レイクサイドが終点となる。"
+  ],
+  "explanation": ""
+ },
+ "p7-28": {
+  "text": "運休した列車の切符について、乗客は何ができますか。",
+  "choices": [
+   "同じ日の別の便で使う",
+   "ハーバーシティ駅でのみ交換する",
+   "代わりに月曜日に使う",
+   "食事券を受け取る"
+  ],
+  "explanation": ""
+ },
+ "p7-29": {
+  "text": "旅行の予定を変更する必要が最もありそうなのは誰ですか。",
+  "choices": [
+   "土曜日の午前9時20分発の急行に乗る予定の乗客",
+   "月曜日の午後に移動する乗客",
+   "午前7時40分にハーバーシティを出発する乗客",
+   "市営バスを利用する乗客"
+  ],
+  "explanation": ""
+ },
+ "p7-30": {
+  "text": "春のビジネスパッケージに含まれている特典はどれですか。",
+  "choices": [
+   "会議室の無料利用",
+   "無料の朝食",
+   "空港送迎2回分",
+   "客室のアップグレード"
+  ],
+  "explanation": ""
+ },
+ "p7-31": {
+  "text": "Morganさんがホテルに連絡したのはなぜですか。",
+  "choices": [
+   "予約を取り消すため",
+   "滞在に関わる2つのサービスについて尋ねるため",
+   "長期滞在の割引を求めるため",
+   "送迎の遅延について苦情を言うため"
+  ],
+  "explanation": ""
+ },
+ "p7-32": {
+  "text": "Morganさんの要望のうち、パッケージに含まれないものはどれですか。",
+  "choices": [
+   "滞在中の朝食",
+   "レイトチェックアウト",
+   "空港送迎の利用",
+   "4月19日の会議室"
+  ],
+  "explanation": ""
+ },
+ "p7-33": {
+  "text": "この社内連絡はなぜ書かれましたか。",
+  "choices": [
+   "必要なソフトウェアの更新を知らせるため",
+   "新しいデザイン部門を紹介するため",
+   "研修講座についての意見を求めるため",
+   "在宅勤務規定の変更を説明するため"
+  ],
+  "explanation": ""
+ },
+ "p7-34": {
+  "text": "在宅勤務の従業員は火曜日の朝までに何をすべきですか。",
+  "choices": [
+   "外付けドライブにファイルをバックアップする",
+   "Orion の更新プログラムを開き、画面の指示に従う",
+   "パスワードについて技術サポートに連絡する",
+   "更新のためにオフィスへ行く"
+  ],
+  "explanation": ""
+ },
+ "p7-35": {
+  "text": "インストール前に作業を保存するよう勧められているのはなぜですか。",
+  "choices": [
+   "更新によって古いプロジェクトファイルが削除されるため。",
+   "インストール中にコンピューターを再起動する必要があるため。",
+   "チュートリアルに別のログインが必要なため。",
+   "月曜日はネットワークが利用できないため。"
+  ],
+  "explanation": ""
+ },
+ "p7-36": {
+  "text": "誰が無料で入場できますか。",
+  "choices": [
+   "午前10時前に到着した人全員",
+   "9月10日までに登録した学生と卒業して間もない人",
+   "大学のキャリアクラブの会員のみ",
+   "履歴書添削の予約をしている人"
+  ],
+  "explanation": ""
+ },
+ "p7-37": {
+  "text": "Parkさんはマーケティングクラブの会員に何を持ってくるよう勧めていますか。",
+  "choices": [
+   "印刷した履歴書",
+   "学生証",
+   "8ドルの入場料",
+   "推薦者の一覧"
+  ],
+  "explanation": ""
+ },
+ "p7-38": {
+  "text": "Parkさんの会社について何が示されていますか。",
+  "choices": [
+   "午後1時30分に会場を離れる。",
+   "履歴書への助言に料金を課している。",
+   "会場の公式な履歴書添削プログラムには参加していない。",
+   "技術分野の候補者しか受け付けない。"
+  ],
+  "explanation": ""
+ },
+ "p7-45": {
+  "text": "この記事の主な内容は何ですか。",
+  "choices": [
+   "ベーカリー事業の拡大",
+   "新しい種類のパンの紹介",
+   "ベーカリーの経営者の交代",
+   "ファーマーズマーケットの歴史"
+  ],
+  "explanation": ""
+ },
+ "p7-46": {
+  "text": "記事によると、新店舗が既存店にないものとして提供するのは何ですか。",
+  "choices": [
+   "製パン講座",
+   "無料の試食",
+   "オンライン注文",
+   "延長営業"
+  ],
+  "explanation": ""
+ },
+ "p7-47": {
+  "text": "Maria Chen について示されていることは何ですか。",
+  "choices": [
+   "オースティンに最初の店を開いた",
+   "今年引退する予定である",
+   "ファーマーズマーケットでパンを売ることから始めた",
+   "以前はスーパーマーケットチェーンで働いていた"
+  ],
+  "explanation": ""
+ },
+ "p7-48": {
+  "text": "最初のメールの目的は何ですか。",
+  "choices": [
+   "配送スケジュールの変更を依頼すること",
+   "破損した家具について苦情を言うこと",
+   "ショールーム用の新しい家具を注文すること",
+   "配送契約を解約すること"
+  ],
+  "explanation": ""
+ },
+ "p7-49": {
+  "text": "2通目のメールによると、Osei氏は10月28日までに何をしなければなりませんか。",
+  "choices": [
+   "追加料金なしで変更できるよう、新しいスケジュールを確認すること",
+   "追加料金を支払うこと",
+   "ショールームを改装すること",
+   "午前の配送枠を選ぶこと"
+  ],
+  "explanation": ""
+ },
+ "p7-50": {
+  "text": "金曜日の配送について示唆されていることは何ですか。",
+  "choices": [
+   "午後の配送は通常より遅れる場合がある",
+   "土曜日の配送より料金が高い",
+   "改装期間中は利用できない",
+   "運転手が2人必要である"
+  ],
+  "explanation": ""
+ },
+ "p6-35": {
+  "text": "空欄(91)に最も適した語句を選んでください。",
+  "choices": [
+   "彼らの",
+   "彼らは",
+   "彼ら自身を",
+   "彼らを"
+  ],
+  "explanation": ""
+ },
+ "p6-36": {
+  "text": "空欄(92)に最も適した文を選んでください。",
+  "choices": [
+   "センターから借りられるカメラは数台しかないため、参加者は自分のカメラを持参してください。",
+   "センターでは週末に子ども向けの水泳レッスンも開いています。",
+   "Grant氏は3か国で写真を展示したことがあります。",
+   "昨年のワークショップは悪天候のため中止されました。"
+  ],
+  "explanation": ""
+ },
+ "p6-37": {
+  "text": "空欄(93)に最も適した語句を選んでください。",
+  "choices": [
+   "〜の間",
+   "〜以来",
+   "〜まで（ずっと）",
+   "〜までに"
+  ],
+  "explanation": ""
+ },
+ "p6-38": {
+  "text": "空欄(94)に最も適した語句を選んでください。",
+  "choices": [
+   "参加者",
+   "参加（すること）",
+   "参加する",
+   "参加した"
+  ],
+  "explanation": ""
+ },
+ "p7-51": {
+  "text": "この通知の主な目的は何ですか。",
+  "choices": [
+   "イベント中の通行止めについて住民に知らせること",
+   "マラソンのボランティアを募集すること",
+   "レースの結果を発表すること",
+   "スポーツイベントのチケットを販売すること"
+  ],
+  "explanation": ""
+ },
+ "p7-52": {
+  "text": "通知によると、10月18日にドライバーは何をすべきですか。",
+  "choices": [
+   "駐車許可証についてイベント事務所に連絡する",
+   "通行止めの道路の代わりに East Bypass を使う",
+   "バスの4番と9番路線を利用する",
+   "Fifth Street の駐車場に駐車する"
+  ],
+  "explanation": ""
+ },
+ "p7-53": {
+  "text": "10月12日までにイベント事務所へ連絡するよう勧められているのは誰ですか。",
+  "choices": [
+   "4番と9番路線のバス運転手",
+   "コース沿いに住み、日曜の朝に移動が必要な住民",
+   "まだ登録していないランナー",
+   "市外から来る来訪者"
+  ],
+  "explanation": ""
+ },
+ "p7-54": {
+  "text": "コース案内によると、受講者が持参しなければならないものは何ですか。",
+  "choices": [
+   "自分の材料",
+   "自分のエプロン",
+   "ノート",
+   "現金での受講料"
+  ],
+  "explanation": ""
+ },
+ "p7-55": {
+  "text": "Ross氏がスタジオに書いたのはなぜですか。",
+  "choices": [
+   "自分の日程と食事の事情にコースが合うか尋ねるため",
+   "Baking Basics コースに申し込むため",
+   "コースの返金を求めるため",
+   "講師の仕事に応募するため"
+  ],
+  "explanation": ""
+ },
+ "p7-56": {
+  "text": "Ross氏が参加できるコースはどれですか。",
+  "choices": [
+   "Baking Basics コース",
+   "World Cuisine コース",
+   "両方のコース",
+   "どちらのコースも参加できない"
+  ],
+  "explanation": ""
+ },
+ "p7-57": {
+  "text": "この広告の目的は何ですか。",
+  "choices": [
+   "賃貸可能なアパートを紹介すること",
+   "家賃の値上げを告知すること",
+   "賃貸スタッフを募集すること",
+   "現入居者向けのルールを説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-58": {
+  "text": "毎月の家賃に含まれているのは何ですか。",
+  "choices": [
+   "電気代とインターネット代",
+   "水道代と駐車場代",
+   "ゲストのフィットネスセンター利用",
+   "部屋の家具"
+  ],
+  "explanation": ""
+ },
+ "p7-59": {
+  "text": "内見会当日に申し込んだ人に提供されるものは何ですか。",
+  "choices": [
+   "初月の家賃の割引",
+   "無料の駐車スペース",
+   "申込手数料の免除",
+   "フィットネスセンターの見学"
+  ],
+  "explanation": ""
+ },
+ "p7-60": {
+  "text": "Watanabe氏がメールを書いたのはなぜですか。",
+  "choices": [
+   "プロジェクトの期限変更を知らせるため",
+   "クライアントに延長を依頼するため",
+   "チーム会議を中止するため",
+   "チームに新しいプロジェクトを割り当てるため"
+  ],
+  "explanation": ""
+ },
+ "p7-61": {
+  "text": "レビュー会議はいつ開かれますか。",
+  "choices": [
+   "今週の金曜日",
+   "来週火曜日の午前10時",
+   "11月20日",
+   "水曜日の午前中"
+  ],
+  "explanation": ""
+ },
+ "p7-62": {
+  "text": "チームメンバーは水曜までに何をするよう求められていますか。",
+  "choices": [
+   "最終レポートを提出すること",
+   "自分の担当部分の確認を終えること",
+   "日程上の問題があればマネージャーに知らせること",
+   "クライアントと面会すること"
+  ],
+  "explanation": ""
+ },
+ "p7-63": {
+  "text": "この職の応募者に求められる条件は何ですか。",
+  "choices": [
+   "コミュニケーション学の学位",
+   "少なくとも3年のカスタマーサービス経験",
+   "ホテルでの勤務経験",
+   "週末勤務が可能であること"
+  ],
+  "explanation": ""
+ },
+ "p7-64": {
+  "text": "Fernandez氏がメールを書いたのはなぜですか。",
+  "choices": [
+   "職に応募するため",
+   "勤務時間について尋ねるため",
+   "スペイン語での面接を希望するため",
+   "電話サービスについて苦情を言うため"
+  ],
+  "explanation": ""
+ },
+ "p7-65": {
+  "text": "求人に挙げられた条件のうち、Fernandez氏が明確に満たしているものはどれですか。",
+  "choices": [
+   "大学の学位を持っている",
+   "求められる以上のカスタマーサービス経験がある",
+   "技術サポートの資格を持っている",
+   "すぐに勤務を開始できる"
+  ],
+  "explanation": ""
+ },
+ "p7-66": {
+  "text": "この記事の主題は何ですか。",
+  "choices": [
+   "ファーマーズマーケットの周年と拡大",
+   "Hillcrest の農業の歴史",
+   "市場の出店者同士の競争",
+   "コミュニティセンターの新しい駐車ルール"
+  ],
+  "explanation": ""
+ },
+ "p7-67": {
+  "text": "周年イベントに参加した出店者はいくつですか。",
+  "choices": [
+   "8つ",
+   "40を超える数",
+   "約3,000",
+   "10"
+  ],
+  "explanation": ""
+ },
+ "p7-68": {
+  "text": "来春に起こる変化は何ですか。",
+  "choices": [
+   "市場が Riverside 地区へ移転する",
+   "入場が無料でなくなる",
+   "市場が別の場所で水曜の夜にも開かれる",
+   "市場が屋内で開催される"
+  ],
+  "explanation": ""
+ },
+ "p6-39": {
+  "text": "空欄 (95) に入る最適な答えを選んでください。",
+  "choices": [
+   "予定する",
+   "予定されている",
+   "予定",
+   "予定すること"
   ]
-},
-"p7-119": {
+ },
+ "p6-40": {
+  "text": "空欄 (96) に入る最適な答えを選んでください。",
+  "choices": [
+   "〜にもかかわらず（名詞用）",
+   "〜のために（名詞用）",
+   "〜だけれども",
+   "〜しない限り"
+  ]
+ },
+ "p6-41": {
+  "text": "空欄 (97) に入る最適な答えを選んでください。",
+  "choices": [
+   "〜の間（3つ以上）",
+   "〜の間（2つ）",
+   "〜以内に",
+   "〜の間（期間）"
+  ]
+ },
+ "p6-42": {
+  "text": "空欄 (98) に入る最適な答えを選んでください。",
+  "choices": [
+   "カンファレンスの夕食会は会場近くのレストランで開かれます。",
+   "その日を過ぎて届いたスライドは、印刷プログラムに掲載できません。",
+   "登録料は今月末まで返金可能です。",
+   "昨年のカンファレンスには300人以上の参加者が集まりました。"
+  ]
+ },
+ "p7-72": {
+  "text": "この通知の主な目的は何ですか。",
+  "choices": [
+   "会社のオフィス移転を発表すること",
+   "新入社員をスタッフに紹介すること",
+   "会社の休日スケジュールを説明すること",
+   "清掃日のボランティアを募集すること"
+  ]
+ },
+ "p7-73": {
+  "text": "従業員は3月13日（金）までに何をするよう求められていますか。",
+  "choices": [
+   "新しいビルの駐車スペースを予約すること",
+   "5階でのオリエンテーションに出席すること",
+   "机から私物をすべて片づけること",
+   "オンラインで連絡先情報を更新すること"
+  ]
+ },
+ "p7-74": {
+  "text": "新しいオフィスについて推測できることは何ですか。",
+  "choices": [
+   "現在のオフィスより狭い",
+   "公共交通機関で通うことができる",
+   "当初の予定より遅れて開業する",
+   "顧客との会議用のスペースがない"
+  ]
+ },
+ "p7-75": {
+  "text": "何が宣伝されていますか。",
+  "choices": [
+   "高校生向けの個別指導",
+   "企業向けの翻訳サービス",
+   "大人向けの語学講座",
+   "ヨーロッパへの留学プログラム"
+  ]
+ },
+ "p7-76": {
+  "text": "夜間の会話クラスについて正しいものはどれですか。",
+  "choices": [
+   "定員は8名に限られている",
+   "上級レベルのテストスコアが必要である",
+   "土曜日の午前中に開催される",
+   "他のクラスより料金が高い"
+  ]
+ },
+ "p7-77": {
+  "text": "受講生が1月31日までに申し込むとどうなりますか。",
+  "choices": [
+   "無料のテキストがもらえる",
+   "入学金が免除される",
+   "体験レッスンを受けることができる",
+   "授業料が15パーセント割引になる"
+  ]
+ },
+ "p7-78": {
+  "text": "アルバレスさんがこのメールを書いた理由は何ですか。",
+  "choices": [
+   "オフィスチェアを新規に注文するため",
+   "届いていない注文について尋ねるため",
+   "破損した商品の返金を求めるため",
+   "最近の注文の商品を変更するため"
+  ]
+ },
+ "p7-79": {
+  "text": "配送日について、アルバレスさんは何と言っていますか。",
+  "choices": [
+   "知らないうちに変更されていた",
+   "彼女の会社のイベントの後になる",
+   "営業担当者によって確認されていた",
+   "当初伝えられた日付より遅れている"
+  ]
+ },
+ "p7-80": {
+  "text": "アルバレスさんはメールに何を添付しましたか。",
+  "choices": [
+   "イベント会場の写真",
+   "購入時の領収書のコピー",
+   "代替商品のリスト",
+   "彼女のオフィスの場所を示す地図"
+  ]
+ },
+ "p7-81": {
+  "text": "この記事は主に何について書かれていますか。",
+  "choices": [
+   "人気ベーカリーチェーンの歴史",
+   "駅の改修計画",
+   "地元のコーヒー焙煎業者のコンテスト",
+   "ある地域における新しいカフェの開店"
+  ]
+ },
+ "p7-82": {
+  "text": "記事によると、ホシノ・ベーカリー・カフェの特徴は何ですか。",
+  "choices": [
+   "24時間営業している",
+   "有名ホテルで作られたパンを販売している",
+   "近郊の農園で焙煎された豆を使っている",
+   "初めての来店客に無料ドリンクを提供している"
+  ]
+ },
+ "p7-83": {
+  "text": "星野さんについて推測できることは何ですか。",
+  "choices": [
+   "以前パン職人として働いていた",
+   "近いうちに2号店を開く予定である",
+   "海外在住中にパン作りを学んだ",
+   "両親からカフェを受け継いだ"
+  ]
+ },
+ "p7-84": {
+  "text": "この案内の目的は何ですか。",
+  "choices": [
+   "美術館のボランティアを募集すること",
+   "会員料金の変更を説明すること",
+   "美術館の最近の改修について説明すること",
+   "特別展を告知すること"
+  ]
+ },
+ "p7-85": {
+  "text": "この特別展について言及されていないものはどれですか。",
+  "choices": [
+   "開催される日程",
+   "子どもの入場料",
+   "展示のキュレーター（学芸員）の名前",
+   "週末に提供されるワークショップ"
+  ]
+ },
+ "p7-86": {
+  "text": "大人2名と子ども1名が平日にこの特別展に入場すると、合計いくらになりますか。",
+  "choices": [
+   "2,400円",
+   "2,600円",
+   "3,000円",
+   "3,300円"
+  ]
+ },
+ "p7-87": {
+  "text": "どのような職種が募集されていますか。",
+  "choices": [
+   "倉庫管理者",
+   "自動車整備士",
+   "配送ドライバー",
+   "カスタマーサービス担当者"
+  ]
+ },
+ "p7-88": {
+  "text": "この職種の応募要件はどれですか。",
+  "choices": [
+   "倉庫での勤務経験",
+   "商用運転免許",
+   "週末のみ勤務可能であること",
+   "物流管理の学位"
+  ]
+ },
+ "p7-89": {
+  "text": "この会社は新しいドライバーに対して最初の1か月間何を提供しますか。",
+  "choices": [
+   "私的使用が可能な社用車",
+   "10,000円の制服手当",
+   "経験豊富なドライバーによる有給研修",
+   "50,000円の保証ボーナス"
+  ]
+ },
+ "p7-90": {
+  "text": "このメールが送られた目的は何ですか。",
+  "choices": [
+   "会議のスケジュールの変更を知らせるため",
+   "新しい地域部長を紹介するため",
+   "月次売上報告書の提出を求めるため",
+   "会議室を予約するため"
+  ]
+ },
+ "p7-91": {
+  "text": "会議は変更後、いつ開催されますか。",
+  "choices": [
+   "3月12日（木）午前10時",
+   "3月13日（金）午前10時",
+   "3月13日（金）午後2時",
+   "3月11日（水）の午後"
+  ]
+ },
+ "p7-92": {
+  "text": "受信者は会議に何を持参するよう求められていますか。",
+  "choices": [
+   "自分の予定表",
+   "四半期目標の概要",
+   "月次報告書",
+   "2月の最新の売上数字"
+  ]
+ },
+ "p7-93": {
+  "text": "新しい運賃はいつから適用されますか。",
+  "choices": [
+   "3月20日",
+   "4月1日",
+   "直ちに",
+   "現在の定期券の期限が切れたとき"
+  ]
+ },
+ "p7-94": {
+  "text": "10回券を使うと、通常の片道運賃を払う場合と比べて、1回あたりいくら節約できますか。",
+  "choices": [
+   "0.25ドル",
+   "1.50ドル",
+   "0.15ドル",
+   "0.35ドル"
+  ]
+ },
+ "p7-95": {
+  "text": "新しい運賃でも変更されないのはどれですか。",
+  "choices": [
+   "高齢者の運賃",
+   "10回券の価格",
+   "1か月定期券の価格",
+   "通常の片道運賃"
+  ]
+ },
+ "p7-96": {
+  "text": "レビュアーはスズキのグリルについてどう述べていますか。",
+  "choices": [
+   "少し火が通り過ぎていた",
+   "高すぎた",
+   "新鮮で絶品だった",
+   "ハーブなしで提供された"
+  ]
+ },
+ "p7-97": {
+  "text": "ジ・オリーブ・ブランチについて推測できることは何ですか。",
+  "choices": [
+   "予約は受け付けていない",
+   "オープン以来人気が出ている",
+   "最も混むのは昼食時である",
+   "主に魚介類を提供している"
+  ]
+ },
+ "p7-98": {
+  "text": "レビューによれば、正しくないのはどれですか。",
+  "choices": [
+   "レストランは昨年の春にオープンした",
+   "メインコースのほとんどは18ドルから26ドルである",
+   "午後7時には店内はほぼ満席だった",
+   "バクラヴァは甘すぎた"
+  ]
+ },
+ "p7-99": {
+  "text": "ウォーク・フォー・ホープには何人が参加しましたか。",
+  "choices": [
+   "1,200人以上",
+   "ちょうど200人",
+   "約900人",
+   "5,000人以上"
+  ]
+ },
+ "p7-100": {
+  "text": "昨年のイベントではいくら集まりましたか。",
+  "choices": [
+   "9,000ドル",
+   "40,500ドル",
+   "45,000ドル",
+   "63,000ドル"
+  ]
+ },
+ "p7-101": {
+  "text": "記事によれば、集まったお金は何に使われますか。",
+  "choices": [
+   "新しい子ども病院を建設する",
+   "来年のイベントの費用をまかなう",
+   "ボランティアに朝食を提供する",
+   "機器を購入し、遊びプログラムを支援する"
+  ]
+ },
+ "p7-102": {
+  "text": "クリアランスセールはいつ終わりますか。",
+  "choices": [
+   "1月16日",
+   "1月25日",
+   "2月1日",
+   "全商品が売り切れたとき"
+  ]
+ },
+ "p7-103": {
+  "text": "ある客がセール価格でヘイブンソファを買い、追加割引を受けるためにストアカードを新規で作った。この客がソファに支払う金額はいくらですか。",
+  "choices": [
+   "810ドル",
+   "900ドル",
+   "990ドル",
+   "1,350ドル"
+  ]
+ },
+ "p7-104": {
+  "text": "コンフォート・リビングが無料で提供するのはどれですか。",
+  "choices": [
+   "ストアカード",
+   "全購入品のギフト包装",
+   "499ドル以上の注文の配送",
+   "家具の組み立て"
+  ]
+ },
+ "p7-105": {
+  "text": "乗客は午前9時30分までに空港に到着しなければなりません。中央駅から乗れる最も遅いシャトルはどれですか。",
+  "choices": [
+   "午前8時",
+   "午前8時30分",
+   "午前9時",
+   "午前9時45分"
+  ]
+ },
+ "p7-106": {
+  "text": "12歳未満の子どもの片道料金はいくらですか。",
+  "choices": [
+   "5ドル",
+   "6ドル",
+   "12ドル",
+   "無料"
+  ]
+ },
+ "p7-107": {
+  "text": "シャトルサービスについて、正しくないのはどれですか。",
+  "choices": [
+   "バスは中央駅を30分ごとに出発する",
+   "所要時間は約45分である",
+   "チケットは運転手から買える",
+   "大きなスーツケース1個は無料で持ち込める"
+  ]
+ },
+ "p7-108": {
+  "text": "Whitfieldさんがメールを送った目的は何ですか。",
+  "choices": [
+   "Sakura Hallに就職を申し込むこと",
+   "会社のイベントのために部屋を予約できるか問い合わせること",
+   "ビュッフェランチのメニューを確定すること",
+   "Reyes博士をセミナーの講演に招待すること"
+  ]
+ },
+ "p7-109": {
+  "text": "Whitfieldさんは、セミナーに何人の参加を見込んでいますか。",
+  "choices": [
+   "30人",
+   "85人",
+   "60人",
+   "120人"
+  ]
+ },
+ "p7-110": {
+  "text": "Whitfieldさんがセミナーの日程として最も選びそうなのはどれですか。",
+  "choices": [
+   "3月14日（土）",
+   "3月13日（金）",
+   "3月21日（土）",
+   "3月20日（金）"
+  ]
+ },
+ "p7-111": {
+  "text": "WhitfieldさんがRoom Aを予約し、参加者60人全員分のビュッフェランチを注文した場合、総額はいくらになりますか。",
+  "choices": [
+   "193,000円",
+   "108,000円",
+   "85,000円",
+   "175,000円"
+  ]
+ },
+ "p7-112": {
+  "text": "Moriさんの返信に言及されていないのはどれですか。",
+  "choices": [
+   "Room Aの収容人数",
+   "平日予約の割引",
+   "デポジットの支払期限",
+   "ビュッフェランチの料金"
+  ]
+ },
+ "p7-113": {
+  "text": "この広告の主な目的は何ですか。",
+  "choices": [
+   "秋シーズンのツアーガイドを募集すること",
+   "京都のホテルの割引を告知すること",
+   "紅葉を見るガイド付き旅行を宣伝すること",
+   "茶道体験の予約方法を説明すること"
+  ]
+ },
+ "p7-114": {
+  "text": "ツアー料金に含まれているのはどれですか。",
+  "choices": [
+   "毎朝の朝食",
+   "毎日の昼食と夕食",
+   "伝統的な茶道体験",
+   "京都駅までの電車チケット"
+  ]
+ },
+ "p7-115": {
+  "text": "Andersenさんが早期予約割引の対象になると考えている理由はどれですか。",
+  "choices": [
+   "同社のリピーターだから",
+   "2人分を予約するから",
+   "旅行雑誌で働いているから",
+   "10月の締切前に予約するから"
+  ]
+ },
+ "p7-116": {
+  "text": "Andersenさんが支払うべき総額はいくらですか。",
+  "choices": [
+   "136,400円",
+   "130,400円",
+   "122,400円",
+   "144,000円"
+  ]
+ },
+ "p7-117": {
+  "text": "Andersenさんの食事に関する質問から推測できることはどれですか。",
+  "choices": [
+   "ホテルを変更したいと思っている",
+   "すでにツアー代金を支払った",
+   "広告にはベジタリアン食が用意できるかどうか書かれていない",
+   "彼の妻は茶道体験に参加しない"
+  ]
+ },
+ "p7-118": {
+  "text": "この通知の目的は何ですか。",
+  "choices": [
+   "社員向けの研修ワークショップの開催を告知すること",
+   "新入社員を会社に紹介すること",
+   "社内ポータルの変更点を説明すること",
+   "管理職に部下の評価を求めること"
+  ]
+ },
+ "p7-119": {
   "text": "社員はいつまでにワークショップに申し込まなければなりませんか。",
   "choices": [
-    "3月10日",
-    "3月20日",
-    "3月24日",
-    "3月28日"
+   "3月10日",
+   "3月20日",
+   "3月24日",
+   "3月28日"
   ]
-},
-"p7-120": {
+ },
+ "p7-120": {
   "text": "Data Analysisのワークショップはどの部屋で開催されますか。",
   "choices": [
-    "Seminar Room B",
-    "402号室",
-    "301号室",
-    "204号室"
+   "Seminar Room B",
+   "402号室",
+   "301号室",
+   "204号室"
   ]
-},
-"p7-121": {
+ },
+ "p7-121": {
   "text": "Nakamuraさんは、すでに選んだ2つのワークショップに加えてExcel Basicsにも参加できますか。",
   "choices": [
-    "はい、まだ席が空いているから",
-    "はい、上司が承認すれば可能である",
-    "いいえ、社員は2つまでしか受講できないから",
-    "いいえ、申込は3月20日に締め切られたから"
+   "はい、まだ席が空いているから",
+   "はい、上司が承認すれば可能である",
+   "いいえ、社員は2つまでしか受講できないから",
+   "いいえ、申込は3月20日に締め切られたから"
   ]
-},
-"p7-122": {
+ },
+ "p7-122": {
   "text": "Project Managementのワークショップについて、Nakamuraさんが抱えている問題はどれですか。",
   "choices": [
-    "まだ申し込んでいない",
-    "開催される部屋が狭すぎる",
-    "講師がまだ決まっていない",
-    "彼の顧客との会議と時間が重なっている"
+   "まだ申し込んでいない",
+   "開催される部屋が狭すぎる",
+   "講師がまだ決まっていない",
+   "彼の顧客との会議と時間が重なっている"
   ]
-}
+ },
+ "p6-43": {
+  "text": "空欄 (99) に入る最適な答えを選んでください。",
+  "choices": [
+   "受け取る",
+   "受け取った（完了）",
+   "受け取ること",
+   "受け取る（三人称単数）"
+  ]
+ },
+ "p6-44": {
+  "text": "空欄 (100) に入る最適な答えを選んでください。",
+  "choices": [
+   "〜しない限り",
+   "〜にもかかわらず（文が続く）",
+   "〜なので",
+   "〜にもかかわらず（名詞用）"
+  ]
+ },
+ "p6-45": {
+  "text": "空欄 (101) に入る最適な答えを選んでください。",
+  "choices": [
+   "割引された",
+   "狭められた",
+   "短縮された",
+   "弱められた"
+  ]
+ },
+ "p6-46": {
+  "text": "空欄 (102) に入る最適な文を選んでください。",
+  "choices": [
+   "朝食は毎朝6時30分からメインダイニングホールで提供されます。",
+   "当ホテルは2年前にロビーの全面改装を終えました。",
+   "ホテルの地下ガレージでは無料駐車が可能です。",
+   "その部屋は最大60名まで収容でき、港の眺めが楽しめます。"
+  ]
+ },
+ "p6-47": {
+  "text": "空欄 (103) に入る最適な答えを選んでください。",
+  "choices": [
+   "導入する",
+   "導入する（未来・能動）",
+   "導入される（未来・受動）",
+   "導入しているところだ"
+  ]
+ },
+ "p6-48": {
+  "text": "空欄 (104) に入る最適な答えを選んでください。",
+  "choices": [
+   "〜だから",
+   "〜だけれども",
+   "〜しない限り",
+   "〜するために"
+  ]
+ },
+ "p6-49": {
+  "text": "空欄 (105) に入る最適な答えを選んでください。",
+  "choices": [
+   "ラベルを貼る",
+   "分ける",
+   "飾る",
+   "汚染する"
+  ]
+ },
+ "p6-50": {
+  "text": "空欄 (106) に入る最適な文を選んでください。",
+  "choices": [
+   "すぐに参照できるよう、デスクの近くに掲示しておいてください。",
+   "古いゴミ箱は金曜日の午後にコピー室から回収されます。",
+   "当社は10年以上オフィス紙のリサイクルを行っています。",
+   "来月、駐車場にも追加のゴミ箱が設置されます。"
+  ]
+ },
+ "p6-51": {
+  "text": "空欄 (107) に入る最適な答えを選んでください。",
+  "choices": [
+   "〜までずっと",
+   "〜の間",
+   "〜までに",
+   "〜する前に"
+  ]
+ },
+ "p6-52": {
+  "text": "空欄 (108) に入る最適な答えを選んでください。",
+  "choices": [
+   "提出されなければならない",
+   "提出しなければならない（能動）",
+   "提出すること",
+   "提出した"
+  ]
+ },
+ "p6-53": {
+  "text": "空欄 (109) に入る最適な答えを選んでください。",
+  "choices": [
+   "つなぐ",
+   "添付する",
+   "結ぶ",
+   "留める"
+  ]
+ },
+ "p6-54": {
+  "text": "空欄 (110) に入る最適な文を選んでください。",
+  "choices": [
+   "この財団は1987年に地元実業家のグループによって設立されました。",
+   "昨年は12の地域団体が合計24万ドルの助成金を受け取りました。",
+   "締切後に届いた申請は、いかなる事情があっても審査されません。",
+   "当事務所は平日の午前9時から午後4時まで来訪者を受け付けています。"
+  ]
+ },
+ "p6-55": {
+  "text": "空欄 (111) に入る最適な答えを選んでください。",
+  "choices": [
+   "更新できる（能動）",
+   "更新すること",
+   "更新できる（受動）",
+   "更新した"
+  ]
+ },
+ "p6-56": {
+  "text": "空欄 (112) に入る最適な答えを選んでください。",
+  "choices": [
+   "〜しない限り",
+   "〜であれ〜であれ",
+   "〜だから",
+   "〜する間に"
+  ]
+ },
+ "p6-57": {
+  "text": "空欄 (113) に入る最適な答えを選んでください。",
+  "choices": [
+   "最新の状態に更新する",
+   "（許可を）更新する",
+   "交換する",
+   "訂正する"
+  ]
+ },
+ "p6-58": {
+  "text": "空欄 (114) に入る最適な文を選んでください。",
+  "choices": [
+   "ガレージは週7日、24時間開いています。",
+   "月極めの利用者には別の料金体系が適用されます。",
+   "管理事務所は10月に2階へ移転します。",
+   "新しいステッカーを貼る前に、古いステッカーをはがさなければなりません。"
+  ]
+ },
+ "p7-123": {
+  "text": "この記事は主に何について書かれていますか。",
+  "choices": [
+   "動物園における新しい動物の生息エリアのオープン",
+   "絶滅危惧種のための募金キャンペーン",
+   "動物園へのゾウ2頭の到着",
+   "動物の行動に関する研究プロジェクト"
+  ],
+  "explanation": ""
+ },
+ "p7-124": {
+  "text": "記事によると、来園者は飼育員による解説をいつ聞くことができますか。",
+  "choices": [
+   "午前9時と午後1時",
+   "午前11時と午後2時30分",
+   "午前10時30分と午後4時",
+   "正午と午後3時30分"
+  ],
+  "explanation": ""
+ },
+ "p7-125": {
+  "text": "動物園の会員について推測できることは何ですか。",
+  "choices": [
+   "園内の食事の割引を受けられる",
+   "新しい生息エリアを設計した",
+   "生息エリアへの入場に追加料金を払わなければならない",
+   "一般公開前に生息エリアを見学できる"
+  ],
+  "explanation": ""
+ },
+ "p7-126": {
+  "text": "この案内の目的は何ですか。",
+  "choices": [
+   "税務ボランティアの会計士を募集すること",
+   "税法の変更を発表すること",
+   "住民を無料の確定申告セミナーに招くこと",
+   "納税期限を住民に知らせること"
+  ],
+  "explanation": ""
+ },
+ "p7-127": {
+  "text": "各セミナー回に参加できるのは何人までですか。",
+  "choices": [
+   "40人",
+   "25人",
+   "60人",
+   "100人"
+  ],
+  "explanation": ""
+ },
+ "p7-128": {
+  "text": "案内に言及されていないものはどれですか。",
+  "choices": [
+   "参加者が持参すべき書類",
+   "参加者向けの託児サービス",
+   "セミナーの開催日",
+   "回への申し込み方法"
+  ],
+  "explanation": ""
+ },
+ "p7-129": {
+  "text": "この広告の目的は何ですか。",
+  "choices": [
+   "ペットフードのセールを告知すること",
+   "動物病院のスタッフを募集すること",
+   "ドッグトレーナーの求人を宣伝すること",
+   "新しいグルーミングサロンのサービスを宣伝すること"
+  ],
+  "explanation": ""
+ },
+ "p7-130": {
+  "text": "ロペスさんは中型犬にフルグルームを依頼し、歯のクリーニングと抜け毛ケアの両方を追加しました。合計はいくらになりますか。",
+  "choices": [
+   "85ドル",
+   "95ドル",
+   "105ドル",
+   "120ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-131": {
+  "text": "広告の中で「walk-in」という表現が最もよく表す客とは、どのような客ですか。",
+  "choices": [
+   "予約なしに来店する客",
+   "ペットを複数連れてくる客",
+   "現金でのみ支払う客",
+   "徒歩圏内に住んでいる客"
+  ],
+  "explanation": ""
+ },
+ "p7-132": {
+  "text": "オーケストラのシーズンには何回のコンサートが含まれていますか。",
+  "choices": [
+   "6回",
+   "8回",
+   "10回",
+   "12回"
+  ],
+  "explanation": ""
+ },
+ "p7-133": {
+  "text": "シーズンチケットを購入する特典の1つはどれですか。",
+  "choices": [
+   "コンサートホールの無料駐車",
+   "各コンサート後の舞台裏ツアー",
+   "無料でチケットを別の日付に交換できること",
+   "オーケストラの録音作品の割引"
+  ],
+  "explanation": ""
+ },
+ "p7-134": {
+  "text": "シーズンチケット保有者について推測できることは何ですか。",
+  "choices": [
+   "別のホールでコンサートに参加する",
+   "チケット窓口でチケットを買わなければならない",
+   "シーズンごとに新しい座席になる",
+   "コンサートごとに別々にチケットを買う人より支払額が少ない"
+  ],
+  "explanation": ""
+ },
+ "p7-135": {
+  "text": "この通知の主な目的は何ですか。",
+  "choices": [
+   "製品の安全上の問題について所有者に警告すること",
+   "新しい電気ヒーター製品ラインを宣伝すること",
+   "自宅でのヒーターの修理方法を説明すること",
+   "ヒーターの季節割引を発表すること"
+  ],
+  "explanation": ""
+ },
+ "p7-136": {
+  "text": "リコール対象ヒーターの所有者はまず何をすべきですか。",
+  "choices": [
+   "交換部品について製造元に連絡する",
+   "ヒーターをどの電器店にも返品する",
+   "ヒーターを会社へ郵送する",
+   "ヒーターの使用をやめてプラグを抜く"
+  ],
+  "explanation": ""
+ },
+ "p7-137": {
+  "text": "通知に言及されていないものはどれですか。",
+  "choices": [
+   "リコール対象ヒーターの型番",
+   "所有者の自宅でヒーターを修理するサービス",
+   "ヒーターが販売された期間",
+   "所有者が返金を受ける方法"
+  ],
+  "explanation": ""
+ },
+ "p7-138": {
+  "text": "この募集の目的は何ですか。",
+  "choices": [
+   "出版社が主催するブックフェアを告知すること",
+   "編集者向けの研修コースを説明すること",
+   "夏季インターンシップの職種を募集すること",
+   "新刊書籍を宣伝すること"
+  ],
+  "explanation": ""
+ },
+ "p7-139": {
+  "text": "編集部門インターンの応募者は、履歴書とカバーレターに加えて何を提出しなければなりませんか。",
+  "choices": [
+   "ライティングサンプル",
+   "推薦状",
+   "大学の成績証明書",
+   "デザイン作品のポートフォリオ"
+  ],
+  "explanation": ""
+ },
+ "p7-140": {
+  "text": "応募はいつまでに提出しなければなりませんか。",
+  "choices": [
+   "5月1日まで",
+   "6月2日まで",
+   "3月30日まで",
+   "4月15日まで"
+  ],
+  "explanation": ""
+ },
+ "p7-141": {
+  "text": "この記事は主に何について書かれていますか。",
+  "choices": [
+   "庭の野菜を使う料理教室",
+   "市民農園の区画登録の開始",
+   "最優秀野菜畑のコンテスト",
+   "地域の公園の歴史"
+  ],
+  "explanation": ""
+ },
+ "p7-142": {
+  "text": "標準的な農園区画の1シーズンの料金はいくらですか。",
+  "choices": [
+   "15ドル",
+   "45ドル",
+   "30ドル",
+   "60ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-143": {
+  "text": "農園の区画について推測できることは何ですか。",
+  "choices": [
+   "需要が高い場合は抽選で割り当てられる可能性がある",
+   "経験豊富な園芸家のみが利用できる",
+   "最大4家族まで共有できる",
+   "無料の園芸道具が含まれている"
+  ],
+  "explanation": ""
+ },
+ "p7-144": {
+  "text": "この広告の目的は何ですか。",
+  "choices": [
+   "新しい国際線を紹介すること",
+   "客室乗務員を募集すること",
+   "新しい手荷物ポリシーを発表すること",
+   "割引された春の航空運賃を宣伝すること"
+  ],
+  "explanation": ""
+ },
+ "p7-145": {
+  "text": "広告によると、セール運賃について正しいものはどれですか。",
+  "choices": [
+   "無料の受託手荷物が含まれている",
+   "払い戻しができない",
+   "ファーストクラスの座席に適用される",
+   "手数料なしで変更できる"
+  ],
+  "explanation": ""
+ },
+ "p7-146": {
+  "text": "セール価格を受けるためには、いつまでにチケットを購入しなければなりませんか。",
+  "choices": [
+   "3月31日まで",
+   "5月31日まで",
+   "2月28日まで",
+   "4月1日まで"
+  ],
+  "explanation": ""
+ },
+ "p7-147": {
+  "text": "この案内の目的は何ですか。",
+  "choices": [
+   "料理コンテストを告知し、参加を募ること",
+   "新しいファーマーズマーケットを宣伝すること",
+   "食の祭典の審査員を募集すること",
+   "レストランの新メニューを宣伝すること"
+  ],
+  "explanation": ""
+ },
+ "p7-148": {
+  "text": "優勝者は何を受け取りますか。",
+  "choices": [
+   "プロ仕様の包丁セット",
+   "地元の学校での料理講座",
+   "全国誌への掲載",
+   "現金500ドルの賞金"
+  ],
+  "explanation": ""
+ },
+ "p7-149": {
+  "text": "案内に言及されていないものはどれですか。",
+  "choices": [
+   "コンテストの参加費",
+   "コンテスト審査員の名前",
+   "応募の締切",
+   "料理に使わなければならない主材料"
+  ],
+  "explanation": ""
+ },
+ "p7-150": {
+  "text": "リーさんがこのメールを書いた理由は何ですか。",
+  "choices": [
+   "スタッフに12月の残業を求めるため",
+   "同僚の退職を発表するため",
+   "スタッフをホリデーパーティーに招待し、出欠の返信を求めるため",
+   "オフィスの清掃スケジュールを知らせるため"
+  ],
+  "explanation": ""
+ },
+ "p7-151": {
+  "text": "従業員はいつまでに招待への返信を求められていますか。",
+  "choices": [
+   "11月25日まで",
+   "12月13日まで",
+   "12月6日まで",
+   "12月2日まで"
+  ],
+  "explanation": ""
+ },
+ "p7-152": {
+  "text": "従業員は返信の際に何を示すよう求められていますか。",
+  "choices": [
+   "自分に食事制限があるかどうか",
+   "部屋の準備を手伝えるかどうか",
+   "持参するギフトの名前",
+   "駐車許可証が必要かどうか"
+  ],
+  "explanation": ""
+ },
+ "p7-153": {
+  "text": "この広告は主に何について書かれていますか。",
+  "choices": [
+   "子ども向けの夏の水泳大会",
+   "市営プールの水泳レッスンプログラム",
+   "ライフガード養成コース",
+   "市営プールの改修"
+  ],
+  "explanation": ""
+ },
+ "p7-154": {
+  "text": "チェンさんは早期割引期限前に息子を8回のグループレッスン1セッションに登録します。登録料と早期割引を含めて、合計はいくらになりますか。",
+  "choices": [
+   "100ドル",
+   "110ドル",
+   "120ドル",
+   "130ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-155": {
+  "text": "中級レベルに参加するために、生徒は何ができなければなりませんか。",
+  "choices": [
+   "スタート台から飛び込むこと",
+   "10メートル潜水すること",
+   "自由形で25メートル泳ぐこと",
+   "1分間背浮きすること"
+  ],
+  "explanation": ""
+ },
+ "p7-156": {
+  "text": "第1のパッセージの主な目的は何ですか。",
+  "choices": [
+   "科学博物館の展示を説明すること",
+   "スクールバスの予約方法を説明すること",
+   "遠足の保護者ボランティアを募集すること",
+   "学校遠足のスケジュールを示すこと"
+  ],
+  "explanation": ""
+ },
+ "p7-157": {
+  "text": "パッセージによると、バスは学校を何時に出発しますか。",
+  "choices": [
+   "午前8時30分",
+   "午前9時15分",
+   "午前10時",
+   "午後4時30分"
+  ],
+  "explanation": ""
+ },
+ "p7-158": {
+  "text": "保護者へのお知らせによると、遠足費はいつまでに支払わなければなりませんか。",
+  "choices": [
+   "10月18日まで",
+   "10月10日まで",
+   "9月30日まで",
+   "10月25日まで"
+  ],
+  "explanation": ""
+ },
+ "p7-159": {
+  "text": "この案内の目的は何ですか。",
+  "choices": [
+   "停電について住民に警告すること",
+   "プールの閉鎖を発表すること",
+   "暑い天候の際に涼しく過ごせる場所を住民に知らせること",
+   "夏祭りのボランティアを募集すること"
+  ],
+  "explanation": ""
+ },
+ "p7-160": {
+  "text": "クーリングセンターは毎日何時まで開いていますか。",
+  "choices": [
+   "午後6時",
+   "午後7時",
+   "午後9時",
+   "午後8時"
+  ],
+  "explanation": ""
+ },
+ "p7-161": {
+  "text": "案内に言及されていないものはどれですか。",
+  "choices": [
+   "センターで提供される無料の食事",
+   "センターの所在地",
+   "センターの無料の飲料水",
+   "センターの運営日程"
+  ],
+  "explanation": ""
+ },
+ "p7-162": {
+  "text": "最初の文章の主な目的は何ですか。",
+  "choices": [
+   "顧客がオンラインで車を予約できるようにすること",
+   "レンタル料金と規定を説明すること",
+   "新しいレンタル店舗の開店を発表すること",
+   "レンタカー会社の従業員を募集すること"
+  ],
+  "explanation": ""
+ },
+ "p7-163": {
+  "text": "規定によると、車を59分以上遅れて返却した場合どうなりますか。",
+  "choices": [
+   "借り手は追加で1週間分を支払わなければならない",
+   "借り手は車両損害免責補償（CDW）を失う",
+   "1時間あたり13ドルの料金が請求される",
+   "20ドルのサービス料が請求書に加算される"
+  ],
+  "explanation": ""
+ },
+ "p7-164": {
+  "text": "ミッチェルさんがこのメールを書いた理由は何ですか。",
+  "choices": [
+   "会社に請求書からある料金を取り除くよう求めるため",
+   "レンタル期間を1日延長するため",
+   "借りた車の損傷を報告するため",
+   "車を返却する店舗を変更するため"
+  ],
+  "explanation": ""
+ },
+ "p7-165": {
+  "text": "ミッチェルさんが、請求書の給油料金が間違っていると考える理由は何ですか。",
+  "choices": [
+   "借りたときより燃料を多く入れて車を返却したから",
+   "レンタルカウンターで燃料代を現金で支払ったから",
+   "車両損害免責補償（CDW）が燃料代をカバーするはずだったから",
+   "返却直前にタンクを満タンにし、その料金は借りたときより燃料が少ない状態で返却した場合にのみ適用されるから"
+  ],
+  "explanation": ""
+ },
+ "p7-166": {
+  "text": "ミッチェルさんの車の返却について推測できることは何ですか。",
+  "choices": [
+   "追加で3時間分を請求されるだろう",
+   "返却遅延料金を支払う必要はないだろう",
+   "別の店舗に車を返却した",
+   "約束より1日長く車を借りていた"
+  ],
+  "explanation": ""
+ },
+ "p7-167": {
+  "text": "最初の文章の目的は何ですか。",
+  "choices": [
+   "キッチンデザインコンテストを宣伝すること",
+   "リフォームの完了を確認すること",
+   "顧客にリフォーム工事の詳細な費用見積もりを提示すること",
+   "キッチン家電の割引を提供すること"
+  ],
+  "explanation": ""
+ },
+ "p7-168": {
+  "text": "見積もりによると、ベネットさんは工事が始まる前に何をしなければなりませんか。",
+  "choices": [
+   "総費用の30パーセントの手付金を支払うこと",
+   "自分でキッチンから家具をすべて運び出すこと",
+   "壁のペンキの色を選ぶこと",
+   "塗装工事について別途契約を結ぶこと"
+  ],
+  "explanation": ""
+ },
+ "p7-169": {
+  "text": "ベネットさんはメールでどのような変更を求めていますか。",
+  "choices": [
+   "工事を1週間早く始めること",
+   "タイルのバックスプラッシュ工事をキャンセルすること",
+   "塗装仕上げのキャビネットではなくオーク材のキャビネットにすること",
+   "石英（クォーツ）のカウンタートップではなく花崗岩（グラニット）のカウンタートップにすること"
+  ],
+  "explanation": ""
+ },
+ "p7-170": {
+  "text": "ベネットさんが求める変更をした場合、リフォームの新しい総費用はいくらになりますか。",
+  "choices": [
+   "13,200ドル",
+   "14,200ドル",
+   "17,600ドル",
+   "14,750ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-171": {
+  "text": "リフォームのスケジュールについて推測できることは何ですか。",
+  "choices": [
+   "工事は予定より1週間遅く終わるだろう",
+   "素材の変更のため開始日を移さなければならない",
+   "求められた変更は、予定された開始日と終了日に影響しないはずである",
+   "見積もりの有効期限が切れるまで業者は着工できない"
+  ],
+  "explanation": ""
+ },
+ "p7-172": {
+  "text": "最初の文章の目的は何ですか。",
+  "choices": [
+   "昨年の奨学金受給者を祝福すること",
+   "卒業生に寄付を求めること",
+   "メリディアン財団の歴史を説明すること",
+   "奨学金を告知し、学生に応募を呼びかけること"
+  ],
+  "explanation": ""
+ },
+ "p7-173": {
+  "text": "奨学金の給付について述べられていることは何ですか。",
+  "choices": [
+   "年5,000ドルが給付され、最長4年間更新できる",
+   "1年間のみ授業料の全額をカバーする",
+   "学生に20,000ドルが一括で直接支払われる",
+   "学生の母国以外の大学でのみ使用できる"
+  ],
+  "explanation": ""
+ },
+ "p7-174": {
+  "text": "応募書類として挙げられていないものはどれですか。",
+  "choices": [
+   "公式の成績証明書",
+   "推薦状2通",
+   "応募者のパスポートのコピー",
+   "世帯収入の証明"
+  ],
+  "explanation": ""
+ },
+ "p7-175": {
+  "text": "告知文と彼女のメールに基づくと、田中さんがすでに満たしている応募資格の条件はどれですか。",
+  "choices": [
+   "学位プログラムの1年目をすでに修了していること",
+   "最終学年のGPAが3.8であり、2027年秋に学部1年生として入学予定であること",
+   "海外の大学からすでに合格通知を受け取っていること",
+   "大学でGPA3.0を維持したこと"
+  ],
+  "explanation": ""
+ },
+ "p7-176": {
+  "text": "田中さんの質問に対する最も可能性の高い答えはどれですか。",
+  "choices": [
+   "卒業してから1年以上経っているため応募資格はない",
+   "大学の1年目を終えるまで待たなければならない",
+   "まだ通っていない学校の成績証明書を提出すべきである",
+   "応募資格があり、最も最近の公式成績証明書、すなわち2025年の高校の成績証明書を提出すべきである"
+  ],
+  "explanation": ""
+ }
 };
 
 const PASSAGE_TRANSLATIONS = {
-  p6_relocation: {
-    sections: [
-      { header: "Lindqvist様",
-        body: "このたびはオフィス移転に Northgate Business Solutions をお選びいただきありがとうございます。お客様の移転が8月22日（土）午前8時[11]予定されておりますことを、確認のためご連絡いたします。\n\n当社の作業員は必要な梱包資材をすべて持参いたします。[12] 作業員の到着時点で箱詰めされていない品物については、追加の梱包料金が発生する場合があります。\n\n当社の標準保険は、追加料金なしで5,000ドルまでの損害を補償いたします。[13]、この補償は5,000ドルを超える電子機器には適用されません。そうした品物を運搬されるお客様には、追加補償のご購入をお勧めしております。追加補償は移転日前であればいつでも契約に加えることができます。\n\nご不明な点がある場合、または日程を[14]必要がある場合は、移転コーディネーターの Amelia Ruiz（555-0142）までご連絡ください。\n\n敬具\nNorthgate Business Solutions" }
-    ]
-  },
-  p7_expense: {
-    sections: [
-      { header: "Kestrel Analytics\n全従業員へのお知らせ: 新しい出張費精算手続き",
-        body: "7月1日より、出張費の精算申請はすべて、紙の用紙ではなく ExpenseHub のポータルから提出しなければなりません。領収書は、各費用が発生した時点で撮影してアップロードしてください。出張日から30日を超えて提出された申請は、部門長による書面での承認がない限り承認されません。\n\nまだ ExpenseHub のアカウントを有効にしていない従業員は、次回の出張より前に手続きを行ってください。有効化の手順は6月3日に全職員へ送付されています。受け取っていない場合は IT サービスデスクにご連絡ください。研修会は6月18日と6月25日の午前10時に会議室2Bで実施されます。参加は任意ですが、出張の多い従業員には強くお勧めします。\n\n7月1日以降に届いた紙の用紙は、処理されずに差出人へ返送されます。" }
-    ]
-  },
-  p7_print: {
-    sections: [
-      { header: "差出人: Lena Brandt（イベント担当、Verve Media）\n宛先: Solstice Print Group\n件名: 見積依頼: 会議用パンフレット\n日付: 3月2日",
-        body: "Verve Media では、4月14日開催の Coastal Marketing Summit 用のパンフレットを準備しています。12ページのフルカラーのパンフレットを再生紙に印刷したものを1,500部、遅くとも4月7日までにブリストルの事務所へ納品していただく必要があります。3月6日までに見積書をお送りいただけますか。また、1,000部を超える注文に割引が適用されるかどうかも知りたいと思っています。" },
-      { header: "差出人: Tomas Rivera（アカウントマネージャー、Solstice Print Group）\n宛先: Lena Brandt\n件名: RE: 見積依頼: 会議用パンフレット\n日付: 3月4日",
-        body: "お問い合わせありがとうございます。価格にはブリストルへの無料配送が含まれており、1,000部以上のご注文は自動的に10パーセントの割引の対象となります。この割引はすでに適用済みです。当社の再生紙は現在入荷待ちで、3月27日まで入荷の見込みがありません。印刷に5営業日かかるため、その用紙では4月7日より前の納品を保証できません。標準のコート紙であれば同じ価格ですぐにご用意できます。3月11日までにご希望をお知らせください。" }
-    ]
-  },
-  p6_training: {
-    sections: [
-      { header: "宛先: 支店長各位\n件名: 顧客対応研修",
-        body: "来月、Blue Harbor Bank は全支店の従業員を対象とした新しい顧客対応研修プログラムを導入します。各支店長は、10月8日に中央研修センターで[71]第1回研修に参加する従業員を2名選ぶ責任があります。\n\nこの研修では、難しい顧客対応への対処と、新しいデジタルバンキングサービスを分かりやすく説明する方法に重点を置きます。[72] 参加者は、短いロールプレイを通じてよくある質問への応答も練習します。\n\n定員に限りがあるため、支店長は選んだ従業員の氏名を9月25日までに提出してください。[73]、その日以降の変更については研修コーディネーターの承認が必要です。\n\n追加の情報が必要な支店長は、人事部のポータルを[74]ください。詳細な日程と準備の手引きが掲載されています。" }
-    ]
-  },
-  p6_subscription: {
-    sections: [
-      { header: "件名: DataScope のご契約更新について\nAnders様",
-        body: "DataScope Professional をご利用いただきありがとうございます。お客様の年間契約は11月30日に満了する予定です。中断なくご利用いただくため、その日より前にアカウントを[75]ことをお勧めいたします。\n\nさらに1年間の更新をされたお客様は15パーセントの割引を受けられます。[76] 割引後の価格は、アカウントにサインインして年間プランを選択すると自動的に表示されます。\n\nなお、クレジットカードの有効期限が最近切れている場合は、アカウントに登録されたお支払い情報の更新が必要になることがあります。[77]、有効なお支払い情報が提供されるまで更新手続きを進めることはできません。\n\nご契約についてご質問がある場合は、オンラインヘルプセンターからカスタマーサポートチームに[78]ください。\n\n敬具\nDataScope カスタマーケア" }
-    ]
-  },
-  p6_facility: {
-    sections: [
-      { header: "施設部からのお知らせ",
-        body: "Hawthorne Office Center の東口は、新しいセキュリティゲートの設置のため、1月12日から1月16日まで閉鎖されます。この期間中、従業員および来訪者の皆様は、Pine Street 側の西口を[79]ください。\n\n営業時間中は警備員が常駐し、来訪者の対応にあたります。[80] 一時的に列ができる可能性があるため、従業員の皆様は朝の到着時に数分の余裕を持つことをお勧めします。\n\n配送業者の方は、引き続き建物裏の荷降ろし場所をご利用ください。[81]、1月13日に予定されている大口配送については、裏手の通路がその日に再舗装されるため、別の日に変更していただく必要があります。\n\nご不便をおかけして申し訳ございません。この一時的な閉鎖の間、皆様の[82]に感謝いたします。" }
-    ]
-  },
-  p7_library_event: {
-    sections: [
-      { header: "Riverton 公共図書館 — 夜の著者トーク",
-        body: "5月21日（木）、Riverton 公共図書館は小説家 Dana Cole 氏を迎え、最新作『The Quiet Crossing』についての対談を開催します。イベントは午後6時30分に2階の講演室で始まり、どなたでも無料でご参加いただけます。席数は120名までのため、事前登録をお勧めします。\n\n登録済みのお客様は午後6時20分までにご来場ください。その時刻を過ぎると、確保されていない席は当日来場者に提供される場合があります。Cole 氏の著書は、トークの前後にロビーで購入できます。著者によるサインは、対談の終了後にのみ行われます。\n\n図書館の駐車場は再舗装中のため、King Street の市営駐車場のご利用をお勧めします。同駐車場は午後6時以降は無料です。" }
-    ]
-  },
-  p7_vendor_invoice: {
-    sections: [
-      { header: "差出人: Mira Shah（オフィスマネージャー）\n宛先: 買掛金担当\n件名: 請求書8841",
-        body: "GreenLine Office Supply からの添付の請求書を確認しました。注文の大半は火曜日に届きましたが、請求書に記載されている高さ調節可能なモニタースタンド6台は配送に含まれていませんでした。GreenLine から今朝、そのスタンドは一時的に在庫切れで、来週別便で発送されると連絡がありました。受領した品目については支払いを進め、スタンドの分は到着するまで支払いを保留してください。" },
-      { header: "請求書8841 — GreenLine Office Supply",
-        body: "プリンター用紙: 20箱 — 納品済み\nデスクオーガナイザー: 12点 — 納品済み\n高さ調節可能なモニタースタンド: 6台 — 入荷待ち\n配送料: 500ドルを超える注文は免除\n支払条件: 納品から30日以内" }
-    ]
-  },
-  p7_train_schedule: {
-    sections: [
-      { header: "North Coast Rail — 週末の運行情報",
-        body: "橋の保守作業のため、今週の土曜日と日曜日、ハーバーシティとミルタウンの間の列車は変更された時刻表で運行します。ハーバーシティ発午前8時10分の急行は午前8時35分発となり、各駅に停車します。午前9時20分発の急行は運休します。\n\n午前10時より前にハーバーシティからレイクサイドへ向かうお客様は、午前7時40分発の普通列車または変更後の午前8時35分発をご利用ください。通常の運行は月曜日に再開する見込みです。\n\n運休した列車の切符は、追加料金なしで同じ日の North Coast Rail の他の便でご利用いただけます。ご乗車を取りやめるお客様は、当社のウェブサイトから払い戻しを申請できます。" }
-    ]
-  },
-  p7_hotel_reviews: {
-    sections: [
-      { header: "Harbor View Hotel — 春のビジネスパッケージ",
-        body: "3月1日から5月31日までの間に2泊のご予約をいただくと、無料の朝食、午後2時までのレイトチェックアウト、および空港送迎1回分が無料で付いてきます。このパッケージは、ホテルのウェブサイトから直接ご予約いただいた場合にのみ適用されます。会議室の利用料は含まれません。" },
-      { header: "差出人: Claire Morgan\n宛先: Harbor View Hotel\n件名: 予約 H4821",
-        body: "春のビジネスパッケージを利用して、御社のウェブサイトから4月18日から20日までの2泊を予約しました。私の便は4月18日の午後9時15分に到着します。無料の送迎がその時間まで運行しているかどうか、ご確認いただけますか。また、4月19日に3時間、小さな会議室が必要になります。利用料をお知らせください。" }
-    ]
-  },
-  p7_software_update: {
-    sections: [
-      { header: "社内連絡 — Orion Project ソフトウェアの更新",
-        body: "来週の火曜日から、デザイン部門の全従業員は Orion Project Software のバージョン6.4を使用しなければなりません。この更新には、新しいファイル共有機能といくつかのセキュリティ改善が含まれます。社内ネットワークに接続されたコンピューターは、月曜日の夜間に自動的に更新をインストールします。\n\n在宅で勤務する従業員は、火曜日の朝より前に Orion の更新プログラムを開き、画面の指示に従ってください。インストールには約15分かかり、コンピューターを一度再起動する必要があります。保存していない作業は再起動中に失われます。\n\n新しい共有機能を扱う短いオンラインチュートリアルが、月曜日の午後から Learning Portal で利用できるようになります。インストールで問題が生じた職員は、自分でプログラムを再インストールせず、技術サポートにご連絡ください。" }
-    ]
-  },
-  p7_job_fair: {
-    sections: [
-      { header: "Metro Career Expo — 9月12日\nRiverside Convention Hall、午前10時〜午後4時",
-        body: "技術、金融、小売、接客の各分野から60社を超える企業が参加します。9月10日までにオンラインで登録した学生および卒業して間もない方は入場無料です。当日入場は8ドルです。履歴書添削の予約は20分単位で、事前予約が必要です。" },
-      { header: "差出人: Elena Park（採用担当）\n宛先: マーケティングクラブ会員各位\n件名: Metro Career Expo",
-        body: "当社は来週の土曜日、Metro Career Expo にブースを出展します。私は午前10時から午後1時30分まで会場におり、その後は同僚の Jordan Lee が引き継ぎます。立ち寄る予定がある方は、印刷した履歴書をお持ちください。予定されている面談の合間に簡単な助言ができます。なお、当社はイベントのウェブサイトに掲載されている公式の履歴書添削の予約には参加しておりませんのでご了承ください。" }
-    ]
-  },
-  p7_bakery: { sections: [ { header: "Golden Crust Bakery、新たに3店舗をオープンへ", body: "サワードウブレッドで知られる地域チェーンの Golden Crust Bakery は、火曜日の発表によると、今年末までに新たに3店舗をオープンする。今回の拡大により店舗数は合計7店舗となり、オレゴン州外では初となるテキサス州オースティンの店舗も含まれる。\n\n創業者でCEOの Maria Chen は2011年、ポートランドのファーマーズマーケットの屋台でパンを売ることから Golden Crust を始めた。それ以来事業は着実に成長し、昨年は小売・卸売の両方で焼き菓子への需要が高まり、売上は18%増加した。\n\n既存店と異なり、新店舗には、同社のパン職人が教える製パン講座を受けられる小規模な教室スペースが設けられる。また同社は、3店舗合わせて約60人の従業員を追加で採用する計画だ。オースティン店への応募は来月開始され、飲食サービス業の経験がある応募者が優先される。" } ] },   p7_delivery: {     part: 7, type: "double email",     sections: [       { header: "差出人: Daniel Osei、Hartley Furniture 運営マネージャー\n宛先: Grace Liu、SwiftLine Logistics\n件名: 土曜日の配送スケジュールの変更\n日付: 10月14日", body: "Liu様\n\n通常の配送手配の変更をお願いしたく、ご連絡いたします。11月から、当社のショールームは、建物の改装のため約2か月間、土曜日は閉店いたします。そのため、展示用家具の週1回の配送を、11月の第1週から土曜日ではなく金曜日に変更していただきたいと考えております。\n\n金曜日への配送が可能かどうか、また変更によって現在の配送料金に影響があるかどうかをお知らせください。可能であれば、現在の午前の時間帯のままでお願いしたいと思います。\n\nご対応ありがとうございます。\n\nDaniel Osei" },       { header: "差出人: Grace Liu、SwiftLine Logistics\n宛先: Daniel Osei、Hartley Furniture 運営マネージャー\n件名: Re: 土曜日の配送スケジュールの変更\n日付: 10月15日", body: "Osei様\n\nご連絡ありがとうございます。11月7日から、配送を金曜日に変更することが可能です。10月28日までに新しいスケジュールをご確認いただければ、変更に追加料金はかかりません。\n\nなお、金曜日は交通量が多いため、午後2時以降に予定された配送は、予定より遅れる場合があります。お客様は午前中の枠をご希望ですので、影響はないと思われます。通常の到着時間である午前9時から10時の間は、金曜日でもご利用いただけます。\n\n10月28日までに、ご確認の返信をお願いいたします。\n\nGrace Liu" }     ]   }
-,
-  p6_workshop: {     sections: [       { header: "Riverton Community Center — 週末写真ワークショップ",         body: "Riverton Community Center では、11月21日（土）と22日（日）に2日間の写真ワークショップを開催します。このワークショップは、デジタルカメラでより良い写真を撮る方法を学びたい初心者の方を対象としています。\n\n参加者は室内と屋外で撮影の練習を行い、[91]各日の終わりに講師の Paula Grant 氏から個別のコメントを受けます。[92]\n\n定員は15名のため、早めの登録をお勧めします。登録は、11月14日[93]にセンターの受付までお越しください。受講料45ドルには、教材費がすべて含まれています。\n\nこの人気プログラムへの皆様の[94]を心よりお待ちしております。" }     ]   },
-  p7_marathon: {     sections: [       { header: "シティマラソン：通行止めとイベント情報",         body: "年に一度の Riverside City Marathon は、10月18日（日）午前8時に Central Park をスタートして開催されます。今年は約12,000人のランナーが参加する見込みです。\n\nランナーの安全確保のため、市中心部のいくつかの道路が午前7時から午後2時まで通行止めになります。対象は River Road、Bridge Street、Harbor Avenue の北側区間です。これらの道路を通常利用するドライバーは、代わりに East Bypass のご利用をお願いします。バスの4番と9番路線も、通行止めの間は迂回運行となります。\n\nマラソンコース沿いに住んでいて日曜の朝に移動が必要な住民の方は、10月12日までにイベント事務所へ連絡し、Fifth Street の駐車場の一時許可証を申請してください。スペースは無料でご利用いただけます。" }     ]   },
-  p7_course: {     sections: [       { header: "Sakura Cooking Studio — 週末コース（11月）",         body: "Sakura Cooking Studio では、11月に2つの週末コースを開講します。Baking Basics コースは土曜日の午前10時から午後1時までで、パン、ケーキ、ペイストリーを扱います。World Cuisine コースは日曜日の午前11時から午後2時までで、毎週異なる国の料理を取り上げます。どちらのコースも4週間で、受講料は材料費込みで160ドルです。受講者は自分のエプロンを持参してください。" },       { header: "差出人: Emily Ross\n宛先: Sakura Cooking Studio\n件名: コースについてのお問い合わせ\n日付: 10月20日",         body: "こんにちは。\n\n11月のコースのいずれかに参加したいのですが、土曜の午前中は仕事があるため、別の曜日のクラスしか参加できません。また、私はナッツアレルギーがあります。私が参加できるコースの料理にナッツが含まれるかどうか、また代替が可能かどうかを教えていただけますか。\n\nよろしくお願いいたします。\nEmily Ross" }     ]   },
-  p7_apartment: {     sections: [       { header: "Sunnyvale Apartments — 入居者募集中",         body: "Sunnyvale Apartments では、12月1日から入居可能な1ベッドルームおよび2ベッドルームの物件を募集しています。家賃は1ベッドルームが月950ドルから、2ベッドルームが月1,300ドルからで、水道代と駐車場代が含まれています。\n\n全戸にモダンなキッチンと室内洗濯設備を備え、共用フィットネスセンターも利用できます。コミュニティルームは、住民の方がプライベートイベントのために無料で予約できます。\n\n11月14日（土）午前10時から午後4時まで、内見会を開催します。モデルルームの見学や、賃貸スタッフへの相談が可能です。内見会当日に申し込んだ方は、50ドルの申込手数料が免除されます。" }     ]   },
-  p7_deadline: {     sections: [       { header: "差出人: Ken Watanabe、プロジェクトマネージャー\n宛先: プロジェクトチーム\n件名: Atlas プロジェクトの期限変更について\n日付: 11月2日",         body: "皆さん\n\nAtlas プロジェクトの期限を1週間延長することに、クライアントが同意してくれたことをお知らせします。最終レポートの提出期限は11月13日から11月20日に変更されました。\n\nこの変更に伴い、今週金曜日に予定されていたレビュー会議は、来週火曜日の午前10時に移ります。急いで終わらせようとせず、余った時間を使って自分の担当部分をしっかり確認してください。\n\n新しい期限によって他の業務に支障が出る場合は、水曜までに知らせてください。業務量を調整します。\n\nよろしくお願いいたします。\nKen Watanabe" }     ]   },
-  p7_hiring: {     sections: [       { header: "求人：バイリンガル・カスタマーサポート担当 — NovaTel Communications",         body: "NovaTel Communications では、国際ヘルプデスクのカスタマーサポート担当を募集しています。応募者は、カスタマーサービスの経験が少なくとも3年あり、英語とスペイン語の両方で流暢にコミュニケーションできることが条件です。業務は、両言語での電話およびメールによる顧客対応です。勤務時間は月曜から金曜の午前9時から午後5時まで。希望者は11月25日までにオンラインで応募してください。" },       { header: "差出人: Lucia Fernandez\n宛先: NovaTel 採用チーム\n件名: カスタマーサポート職への応募\n日付: 11月5日",         body: "採用チームの皆様\n\nカスタマーサポート担当の職に応募いたします。私は過去4年間、ホテルのフロントデスクで働き、多くの国のゲストの対応をしてきました。メキシコで育ち、家庭ではスペイン語を話し、仕事では毎日英語を使っています。\n\n12月初めから勤務可能です。面接で私の応募についてお話しする機会をいただければ幸いです。\n\n敬具\nLucia Fernandez" }     ]   },
-  p7_market: {     sections: [       { header: "Hillcrest Farmers Market、10周年を迎える",         body: "Hillcrest Farmers Market は土曜日に10周年を祝い、地元の出店者40以上と推定3,000人の来場者が特別イベントに参加しました。2016年に8つの屋台から始まった小さな週末市場は、今では市で最も人気のある毎週の名物の一つに成長しました。\n\n主催者は土曜日、来春から、週末に来られない住民からの要望に応えて、Riverside 地区の第2会場で水曜の夜にも市場を開くと発表しました。\n\nこの市場は新鮮な農産物、焼き菓子、手作りの工芸品で知られています。入場は無料で、市場に隣接するコミュニティセンターに駐車場があります。" }     ]   },
-"p6_conference": {
+ "p6_relocation": {
   "sections": [
-    {
-      "header": "宛先：Alan Reyes博士\n差出人：プログラムコーディネーター Sofia Marchetti\n件名：地域マーケティング会議でのあなたのセッションについて",
-      "body": "Reyes博士\n\n10月17日の地域マーケティング会議で講演を引き受けてくださりありがとうございます。あなたのセッションは、開会のあいさつの直後、ハーバーコンベンションセンターの3号室で午前10時に[95]。\n\n会場は昨年から変更になりました[96]、全体の日程は変わらず、あなたのセッションには約200人の参加が見込まれます。セッション[97]は技術スタッフがサポートしますので、スライドとマイクの確認のため、少なくとも20分前にはお越しください。\n\n10月10日までに発表スライドのコピーをお送りいただけますか。[98] 追加の機材が必要な場合は、同じ日までにご連絡ください。\n\nお迎えできるのを楽しみにしています。\n\n敬具\nSofia Marchetti"
-    }
+   {
+    "header": "Lindqvist様",
+    "body": "このたびはオフィス移転に Northgate Business Solutions をお選びいただきありがとうございます。お客様の移転が8月22日（土）午前8時[11]予定されておりますことを、確認のためご連絡いたします。\n\n当社の作業員は必要な梱包資材をすべて持参いたします。[12] 作業員の到着時点で箱詰めされていない品物については、追加の梱包料金が発生する場合があります。\n\n当社の標準保険は、追加料金なしで5,000ドルまでの損害を補償いたします。[13]、この補償は5,000ドルを超える電子機器には適用されません。そうした品物を運搬されるお客様には、追加補償のご購入をお勧めしております。追加補償は移転日前であればいつでも契約に加えることができます。\n\nご不明な点がある場合、または日程を[14]必要がある場合は、移転コーディネーターの Amelia Ruiz（555-0142）までご連絡ください。\n\n敬具\nNorthgate Business Solutions"
+   }
   ]
-},
-"p7_office_move": {
+ },
+ "p7_expense": {
   "sections": [
-    {
-      "header": "全従業員へのお知らせ：オフィス移転について",
-      "body": "ハートウェル・ファイナンシャル・グループは、本社をキングストリート210番地から、ハーバーアベニュー88番地のメリディアン・タワーへ移転することをお知らせいたします。移転は3月14日（土）から15日（日）の週末に行われ、通常業務は3月16日（月）より新所在地で再開されます。\n\n引っ越し業者が効率よく作業できるよう、全従業員は3月13日（金）午後5時までに、机から私物をすべて片づけるようお願いいたします。段ボール箱とラベルは、3月9日に総務部より配布されます。期限後に残された物品は廃棄されます。\n\nメリディアン・タワーは中央駅から徒歩5分で、朝夕のラッシュ時には駅とビルの間を15分間隔で会社のシャトルバスも運行します。従業員用駐車場は地下ガレージに月額60ドルで利用できます。\n\n移転に関するご質問は、総務部のデイナ・ウィットフィールド（内線4421）までお問い合わせください。"
-    }
+   {
+    "header": "Kestrel Analytics\n全従業員へのお知らせ: 新しい出張費精算手続き",
+    "body": "7月1日より、出張費の精算申請はすべて、紙の用紙ではなく ExpenseHub のポータルから提出しなければなりません。領収書は、各費用が発生した時点で撮影してアップロードしてください。出張日から30日を超えて提出された申請は、部門長による書面での承認がない限り承認されません。\n\nまだ ExpenseHub のアカウントを有効にしていない従業員は、次回の出張より前に手続きを行ってください。有効化の手順は6月3日に全職員へ送付されています。受け取っていない場合は IT サービスデスクにご連絡ください。研修会は6月18日と6月25日の午前10時に会議室2Bで実施されます。参加は任意ですが、出張の多い従業員には強くお勧めします。\n\n7月1日以降に届いた紙の用紙は、処理されずに差出人へ返送されます。"
+   }
   ]
-},
-"p7_language_school": {
+ },
+ "p7_print": {
   "sections": [
-    {
-      "header": "ブライトパス語学学校 — 新学期は2月10日開始",
-      "body": "自信を持って新しい言語を話せるようになりませんか。ブライトパス語学学校では、春学期の受講登録を受け付けています。完全な初心者から上級者まで、大人の学習者を対象に、スペイン語、フランス語、中国語、韓国語の講座を開講しています。\n\n最も人気のある講座「夜間会話」は、毎週火曜日と木曜日の午後7時から8時30分まで行われます。すべての受講生が十分に話す練習ができるよう、各クラスの定員は8名に限られています。日中に学びたい方には、土曜日の午前9時から午後1時までの「週末集中」クラスもあります。\n\n10週間コースの授業料は420ドルで、別途、入学金30ドルが1回のみかかります。1月31日までにお申し込みいただくと、授業料が15パーセント割引になります。教材費はすべて料金に含まれています。\n\nエルムストリート512番地の当校にお越しいただくか、www.brightpathlanguage.example.com からオンラインでお申し込みください。"
-    }
+   {
+    "header": "差出人: Lena Brandt（イベント担当、Verve Media）\n宛先: Solstice Print Group\n件名: 見積依頼: 会議用パンフレット\n日付: 3月2日",
+    "body": "Verve Media では、4月14日開催の Coastal Marketing Summit 用のパンフレットを準備しています。12ページのフルカラーのパンフレットを再生紙に印刷したものを1,500部、遅くとも4月7日までにブリストルの事務所へ納品していただく必要があります。3月6日までに見積書をお送りいただけますか。また、1,000部を超える注文に割引が適用されるかどうかも知りたいと思っています。"
+   },
+   {
+    "header": "差出人: Tomas Rivera（アカウントマネージャー、Solstice Print Group）\n宛先: Lena Brandt\n件名: RE: 見積依頼: 会議用パンフレット\n日付: 3月4日",
+    "body": "お問い合わせありがとうございます。価格にはブリストルへの無料配送が含まれており、1,000部以上のご注文は自動的に10パーセントの割引の対象となります。この割引はすでに適用済みです。当社の再生紙は現在入荷待ちで、3月27日まで入荷の見込みがありません。印刷に5営業日かかるため、その用紙では4月7日より前の納品を保証できません。標準のコート紙であれば同じ価格ですぐにご用意できます。3月11日までにご希望をお知らせください。"
+   }
   ]
-},
-"p7_delivery_inquiry": {
+ },
+ "p6_training": {
   "sections": [
-    {
-      "header": "宛先：customer.service@furnishpro.com／差出人：m.alvarez@brightline-events.com／件名：注文 #88412 の配送について",
-      "body": "カスタマーサービスチーム 御中\n\n4月2日に注文した注文番号 #88412（オフィスチェア20脚と机5台）についてお問い合わせいたします。注文した際、貴社のウェブサイトには配送に5〜7営業日かかると表示されていました。しかし、現在は4月16日ですが、商品はまだ届いていません。\n\n4月24日に会社の研修イベントを予定しており、そのイベント会場にこの家具が必要なため、これは深刻な問題です。注文の状況を確認し、配送が正確にいつ行われるのか教えていただけますか。4月22日までに注文全体を配送できない場合は、椅子だけの部分配送が可能かどうかも知りたいと思います。\n\nご返信の際には、配送スケジュールを書面で確認していただけると幸いです。参考までに、購入時の領収書のコピーをこのメールに添付いたします。\n\n本件への迅速なご対応をよろしくお願いいたします。\n\n敬具\nマリア・アルバレス\nブライトライン・イベンツ オフィスマネージャー"
-    }
+   {
+    "header": "宛先: 支店長各位\n件名: 顧客対応研修",
+    "body": "来月、Blue Harbor Bank は全支店の従業員を対象とした新しい顧客対応研修プログラムを導入します。各支店長は、10月8日に中央研修センターで[71]第1回研修に参加する従業員を2名選ぶ責任があります。\n\nこの研修では、難しい顧客対応への対処と、新しいデジタルバンキングサービスを分かりやすく説明する方法に重点を置きます。[72] 参加者は、短いロールプレイを通じてよくある質問への応答も練習します。\n\n定員に限りがあるため、支店長は選んだ従業員の氏名を9月25日までに提出してください。[73]、その日以降の変更については研修コーディネーターの承認が必要です。\n\n追加の情報が必要な支店長は、人事部のポータルを[74]ください。詳細な日程と準備の手引きが掲載されています。"
+   }
   ]
-},
-"p7_cafe_opening": {
+ },
+ "p6_subscription": {
   "sections": [
-    {
-      "header": "新しいカフェがメープルストリートに新鮮なパンを届ける",
-      "body": "メープルストリート地区の住民たちは、土曜日、ホシノ・ベーカリー・カフェがメープルストリート14番地に開店し、新しい店を歓迎しました。初日には100人を超える客が訪れ、正午までには人気のメロンパンが売り切れました。\n\nこのカフェのオーナーは星野健司さんで、自分の店を持つことを決める前、市内の有名ホテル数軒で12年間パン職人として働いていました。「近所の人たちがくつろいで、毎朝焼きたてのパンを楽しめる場所を作りたかったのです」と星野さんは語りました。\n\nパンやペストリーに加えて、このカフェでは、市外にある田中農園で焙煎された豆を使ったコーヒーを提供しています。メニューにはサンドイッチや、旬の野菜を使った日替わりスープもあります。\n\nホシノ・ベーカリー・カフェは、火曜日から日曜日の午前7時から午後7時まで営業し、月曜日は定休日です。店内には30席があり、春にオープン予定の小さなテラス席もあります。"
-    }
+   {
+    "header": "件名: DataScope のご契約更新について\nAnders様",
+    "body": "DataScope Professional をご利用いただきありがとうございます。お客様の年間契約は11月30日に満了する予定です。中断なくご利用いただくため、その日より前にアカウントを[75]ことをお勧めいたします。\n\nさらに1年間の更新をされたお客様は15パーセントの割引を受けられます。[76] 割引後の価格は、アカウントにサインインして年間プランを選択すると自動的に表示されます。\n\nなお、クレジットカードの有効期限が最近切れている場合は、アカウントに登録されたお支払い情報の更新が必要になることがあります。[77]、有効なお支払い情報が提供されるまで更新手続きを進めることはできません。\n\nご契約についてご質問がある場合は、オンラインヘルプセンターからカスタマーサポートチームに[78]ください。\n\n敬具\nDataScope カスタマーケア"
+   }
   ]
-},
-"p7_museum_exhibition": {
+ },
+ "p6_facility": {
   "sections": [
-    {
-      "header": "特別展：「海の色彩 — 19世紀の海洋美術」",
-      "body": "リバーデール美術館は、19世紀ヨーロッパの海洋画家による絵画と素描80点以上を展示する特別展「海の色彩」を開催いたします。本展は10月4日（土）から12月21日（日）まで、美術館の東棟で開催されます。\n\n特別展の入場料は、大人1,200円、6歳から12歳の子ども600円です。6歳未満の子どもは無料です。なお、平日は大人料金が1,000円に割引されます。チケットは美術館の入口、または美術館のウェブサイトで事前に購入できます。\n\n土曜日と日曜日には、伝統的な水彩画の技法を体験できる無料のハンズオンワークショップに参加できます。ワークショップは午前11時と午後2時に始まり、各回先着20名までです。\n\n美術館は午前9時30分から午後5時30分まで開館し、月曜日は休館です。最終入場は閉館の30分前です。"
-    }
+   {
+    "header": "施設部からのお知らせ",
+    "body": "Hawthorne Office Center の東口は、新しいセキュリティゲートの設置のため、1月12日から1月16日まで閉鎖されます。この期間中、従業員および来訪者の皆様は、Pine Street 側の西口を[79]ください。\n\n営業時間中は警備員が常駐し、来訪者の対応にあたります。[80] 一時的に列ができる可能性があるため、従業員の皆様は朝の到着時に数分の余裕を持つことをお勧めします。\n\n配送業者の方は、引き続き建物裏の荷降ろし場所をご利用ください。[81]、1月13日に予定されている大口配送については、裏手の通路がその日に再舗装されるため、別の日に変更していただく必要があります。\n\nご不便をおかけして申し訳ございません。この一時的な閉鎖の間、皆様の[82]に感謝いたします。"
+   }
   ]
-},
-"p7_driver_recruitment": {
+ },
+ "p7_library_event": {
   "sections": [
-    {
-      "header": "急募：配送ドライバー — スウィフトホール・ロジスティクス株式会社",
-      "body": "スウィフトホール・ロジスティクス株式会社では、大阪配送センターで勤務する正社員の配送ドライバーを募集しています。ドライバーは社用車を使用して市内の家庭や事業所に荷物を配送し、通常1日に60〜80件の配送を行います。\n\n応募要件：\n• 有効な商用運転免許（クラスB以上）\n• 2年以上の運転経験\n• 25キログラムまでの荷物を持ち上げられること\n• 過去3年間、無事故・無違反の運転記録であること\n\n初任給は月給290,000円で、残業代と交通手当が加算されます。勤務は週5日で、早番（午前6時〜午後3時）か遅番（午後1時〜午後10時）のいずれかを選択できます。\n\n新しいドライバーには2週間の有給研修があり、その間、経験豊富なドライバーに同乗して配送ルートと手順を学びます。制服と安全装備は無料で支給されます。\n\n応募をご希望の方は、5月30日までに履歴書を careers@swifthaul.example.co.jp までお送りください。書類選考を通過した方には、2週間以内に面接のご連絡をいたします。"
-    }
+   {
+    "header": "Riverton 公共図書館 — 夜の著者トーク",
+    "body": "5月21日（木）、Riverton 公共図書館は小説家 Dana Cole 氏を迎え、最新作『The Quiet Crossing』についての対談を開催します。イベントは午後6時30分に2階の講演室で始まり、どなたでも無料でご参加いただけます。席数は120名までのため、事前登録をお勧めします。\n\n登録済みのお客様は午後6時20分までにご来場ください。その時刻を過ぎると、確保されていない席は当日来場者に提供される場合があります。Cole 氏の著書は、トークの前後にロビーで購入できます。著者によるサインは、対談の終了後にのみ行われます。\n\n図書館の駐車場は再舗装中のため、King Street の市営駐車場のご利用をお勧めします。同駐車場は午後6時以降は無料です。"
+   }
   ]
-},
-"p7_meeting_reschedule": {
+ },
+ "p7_vendor_invoice": {
   "sections": [
-    {
-      "header": "件名：マーケティング会議を3月13日（金）に変更します",
-      "body": "チームの皆様へ\n\nお知らせいたします。毎週のマーケティング会議は、当初3月12日（木）午前10時に予定されていましたが、3月13日（金）午後2時に変更となりました。これは、地域営業部長のアルバレス氏が金曜日に本社を訪問し、会議に参加したいと希望しているためです。\n\n会議はこれまで通り4階の会議室Bで行われ、約90分の予定です。アルバレス氏が四半期目標について確認しますので、2月の最新の売上数字をお持ちください。月次報告書をまだ提出していない方は、水曜日の午後までに私までお送りください。概要資料を準備します。\n\n新しい時間が別の予定と重なる場合は、できるだけ早くご連絡ください。代替案を調整します。\n\nご理解ありがとうございます。\n\n敬具\nダニエル・キム\nマーケティング・マネージャー"
-    }
+   {
+    "header": "差出人: Mira Shah（オフィスマネージャー）\n宛先: 買掛金担当\n件名: 請求書8841",
+    "body": "GreenLine Office Supply からの添付の請求書を確認しました。注文の大半は火曜日に届きましたが、請求書に記載されている高さ調節可能なモニタースタンド6台は配送に含まれていませんでした。GreenLine から今朝、そのスタンドは一時的に在庫切れで、来週別便で発送されると連絡がありました。受領した品目については支払いを進め、スタンドの分は到着するまで支払いを保留してください。"
+   },
+   {
+    "header": "請求書8841 — GreenLine Office Supply",
+    "body": "プリンター用紙: 20箱 — 納品済み\nデスクオーガナイザー: 12点 — 納品済み\n高さ調節可能なモニタースタンド: 6台 — 入荷待ち\n配送料: 500ドルを超える注文は免除\n支払条件: 納品から30日以内"
+   }
   ]
-},
-"p7_fare_revision": {
+ },
+ "p7_train_schedule": {
   "sections": [
-    {
-      "header": "お知らせ：4月1日より運賃を改定します",
-      "body": "市交通局 ― 乗客の皆様へのお知らせ\n\n市交通局は、4月1日（水）より、すべてのバスおよび地下鉄の運賃を改定します。この改定は、燃料費と維持費の上昇に対応するためのものです。\n\n新しい料金では、通常の片道運賃は2.50ドルから2.75ドルに値上がりします。10回券は22.50ドルから24.00ドルになります。1か月定期券は80.00ドルから88.00ドルに値上がりします。\n\n高齢者および学生の運賃は変更されず、6歳未満の子どもは大人の同伴があれば引き続き無料で乗車できます。4月1日より前に定期券を購入した乗客は、有効期限が切れるまでそのまま使用できます。\n\n新しい運賃表は3月20日までに全駅に掲示されます。詳細は www.citytransit.example をご覧いただくか、案内ダイヤル 555-0147 までお電話ください。"
-    }
+   {
+    "header": "North Coast Rail — 週末の運行情報",
+    "body": "橋の保守作業のため、今週の土曜日と日曜日、ハーバーシティとミルタウンの間の列車は変更された時刻表で運行します。ハーバーシティ発午前8時10分の急行は午前8時35分発となり、各駅に停車します。午前9時20分発の急行は運休します。\n\n午前10時より前にハーバーシティからレイクサイドへ向かうお客様は、午前7時40分発の普通列車または変更後の午前8時35分発をご利用ください。通常の運行は月曜日に再開する見込みです。\n\n運休した列車の切符は、追加料金なしで同じ日の North Coast Rail の他の便でご利用いただけます。ご乗車を取りやめるお客様は、当社のウェブサイトから払い戻しを申請できます。"
+   }
   ]
-},
-"p7_restaurant_review": {
+ },
+ "p7_hotel_reviews": {
   "sections": [
-    {
-      "header": "ジ・オリーブ・ブランチ ― ★★★★☆（5つ星中4つ）",
-      "body": "昨年の春、ハーバー通りにオープンした地中海料理レストラン『ジ・オリーブ・ブランチ』は、早くも近隣で最も話題の飲食店の一つになりました。\n\n先週の土曜日に訪れたところ、午後7時には店内はほぼ満席でしたが、スタッフは落ち着いて丁寧に対応していました。サーバーは本日のおすすめを詳しく説明し、ナッツが食べられない私の同伴者のために、料理を快く調整してくれました。\n\nレモンとハーブを添えたスズキのグリルは絶品で、新鮮で軽く、量もたっぷりでした。ラムのケバブは風味豊かでしたが、少し火が通り過ぎていました。デザートのバクラヴァはパリッとしていて、甘すぎませんでした。\n\n価格は質に見合って手頃で、メインコースのほとんどは18ドルから26ドルです。唯一の不満は駐車場で、店の裏の小さな駐車場はすぐに満車になり、近くの路上駐車も限られています。\n\n全体として、ジ・オリーブ・ブランチは訪れる価値が十分にあります。特に週末は、事前に予約することをお勧めします。"
-    }
+   {
+    "header": "Harbor View Hotel — 春のビジネスパッケージ",
+    "body": "3月1日から5月31日までの間に2泊のご予約をいただくと、無料の朝食、午後2時までのレイトチェックアウト、および空港送迎1回分が無料で付いてきます。このパッケージは、ホテルのウェブサイトから直接ご予約いただいた場合にのみ適用されます。会議室の利用料は含まれません。"
+   },
+   {
+    "header": "差出人: Claire Morgan\n宛先: Harbor View Hotel\n件名: 予約 H4821",
+    "body": "春のビジネスパッケージを利用して、御社のウェブサイトから4月18日から20日までの2泊を予約しました。私の便は4月18日の午後9時15分に到着します。無料の送迎がその時間まで運行しているかどうか、ご確認いただけますか。また、4月19日に3時間、小さな会議室が必要になります。利用料をお知らせください。"
+   }
   ]
-},
-"p7_charity_walk": {
+ },
+ "p7_software_update": {
   "sections": [
-    {
-      "header": "第8回『ウォーク・フォー・ホープ』に過去最多の参加者",
-      "body": "日曜日の朝、市内の子ども病院のための資金を集めるチャリティーイベント、第8回『ウォーク・フォー・ホープ』に、リバーサイド公園に1,200人以上が集まりました。\n\n参加者は川沿いの5キロのコースを歩き、地元のバンドや、水を配るボランティアの応援を受けました。今年のイベントでは参加費と寄付で過去最高の54,000ドルが集まり、昨年の総額を9,000ドル上回りました。\n\n「参加してくださった皆さんに感謝します」と、主催者のマリア・サントス氏は語りました。「このお金は、病院の小児病棟の新しい機器の購入と、週末の遊びプログラムの資金に使われます。」\n\n地元企業もイベントを支援しました。ハーバー・ベーカリーはボランティアに無料の朝食を提供し、シティ・スポーツは最初に申し込んだ参加者のためにTシャツ200枚を寄付しました。\n\n第9回は来年10月に予定されており、申し込みは8月から病院のウェブサイトで始まります。"
-    }
+   {
+    "header": "社内連絡 — Orion Project ソフトウェアの更新",
+    "body": "来週の火曜日から、デザイン部門の全従業員は Orion Project Software のバージョン6.4を使用しなければなりません。この更新には、新しいファイル共有機能といくつかのセキュリティ改善が含まれます。社内ネットワークに接続されたコンピューターは、月曜日の夜間に自動的に更新をインストールします。\n\n在宅で勤務する従業員は、火曜日の朝より前に Orion の更新プログラムを開き、画面の指示に従ってください。インストールには約15分かかり、コンピューターを一度再起動する必要があります。保存していない作業は再起動中に失われます。\n\n新しい共有機能を扱う短いオンラインチュートリアルが、月曜日の午後から Learning Portal で利用できるようになります。インストールで問題が生じた職員は、自分でプログラムを再インストールせず、技術サポートにご連絡ください。"
+   }
   ]
-},
-"p7_furniture_sale": {
+ },
+ "p7_job_fair": {
   "sections": [
-    {
-      "header": "コンフォート・リビング家具 ― 冬のクリアランスセール",
-      "body": "コンフォート・リビング家具は、1月16日から1月25日まで、五番街のダウンタウン店で今年最大のクリアランスセールを開催します。\n\n厳選されたソファ、ダイニングセット、寝室用家具が最大40％オフ。人気の3人掛け『ヘイブン』ソファは、通常価格1,500ドルが今なら900ドルです。ダイニングテーブルは25％オフ、ランプとラグはすべて在庫限り半額です。\n\n499ドル以上お買い上げのお客様には、市内への配送が無料になります。さらに、セール期間中にコンフォート・リビングのストアカードを新規でお作りいただくと、初回購入がさらに10％オフになります。\n\nセール期間中は営業時間を延長し、毎日午前9時から午後9時まで営業します。お早めにお越しください。在庫がなくなり次第終了し、再入荷はありません。"
-    }
+   {
+    "header": "Metro Career Expo — 9月12日\nRiverside Convention Hall、午前10時〜午後4時",
+    "body": "技術、金融、小売、接客の各分野から60社を超える企業が参加します。9月10日までにオンラインで登録した学生および卒業して間もない方は入場無料です。当日入場は8ドルです。履歴書添削の予約は20分単位で、事前予約が必要です。"
+   },
+   {
+    "header": "差出人: Elena Park（採用担当）\n宛先: マーケティングクラブ会員各位\n件名: Metro Career Expo",
+    "body": "当社は来週の土曜日、Metro Career Expo にブースを出展します。私は午前10時から午後1時30分まで会場におり、その後は同僚の Jordan Lee が引き継ぎます。立ち寄る予定がある方は、印刷した履歴書をお持ちください。予定されている面談の合間に簡単な助言ができます。なお、当社はイベントのウェブサイトに掲載されている公式の履歴書添削の予約には参加しておりませんのでご了承ください。"
+   }
   ]
-},
-"p7_airport_shuttle": {
+ },
+ "p7_bakery": {
   "sections": [
-    {
-      "header": "ブルーライン・シャトル：空港行き時刻表とご案内",
-      "body": "ブルーライン・シャトルは、中央駅とウェストフィールド国際空港の間を直行で結びます。所要時間は交通状況により約45分です。\n\nバスは中央駅を30分ごとに出発します。始発は午前5時、最終は午後11時です。空港からのバスも30分ごとに出発し、午前6時から始まります。\n\n片道料金は大人が12ドル、12歳未満の子どもが6ドルです。チケットは当社のウェブサイトか中央駅の券売機で事前に購入してください。運転手はチケットを販売しておらず、現金も扱えません。\n\n乗客は大きなスーツケース1個と小さな手荷物1個を無料で持ち込めます。追加の荷物は1個につき5ドルです。自転車などの大型の荷物をお持ちの方は、スペースに限りがあるため、少なくとも24時間前までにご連絡ください。\n\n出発の10分前までにはバス停にお越しください。バスは遅れた乗客を待つことはできません。"
-    }
+   {
+    "header": "Golden Crust Bakery、新たに3店舗をオープンへ",
+    "body": "サワードウブレッドで知られる地域チェーンの Golden Crust Bakery は、火曜日の発表によると、今年末までに新たに3店舗をオープンする。今回の拡大により店舗数は合計7店舗となり、オレゴン州外では初となるテキサス州オースティンの店舗も含まれる。\n\n創業者でCEOの Maria Chen は2011年、ポートランドのファーマーズマーケットの屋台でパンを売ることから Golden Crust を始めた。それ以来事業は着実に成長し、昨年は小売・卸売の両方で焼き菓子への需要が高まり、売上は18%増加した。\n\n既存店と異なり、新店舗には、同社のパン職人が教える製パン講座を受けられる小規模な教室スペースが設けられる。また同社は、3店舗合わせて約60人の従業員を追加で採用する計画だ。オースティン店への応募は来月開始され、飲食サービス業の経験がある応募者が優先される。"
+   }
   ]
-},
-"p7_venue_booking": {
+ },
+ "p7_delivery": {
+  "part": 7,
+  "type": "double email",
   "sections": [
-    {
-      "header": "Dana WhitfieldからKenji Moriへのメール — 2月10日",
-      "body": "Mori様\n当社スタッフ向けの1日研修セミナーのため、Sakura Hallの部屋を予約したくご連絡いたします。3月13日（金）の午前9時から午後5時に開催したいと考えており、約60人の社員の参加を見込んでいます。発表用にプロジェクターとスクリーンが必要で、参加者全員分のビュッフェランチも手配したいと思っています。\n基調講演者のAlan Reyes博士は海外から来日し、その週は金曜日しか都合がつきません。その日程で適した部屋が空いているかどうかをお知らせいただき、総額の見積もりをお送りいただけますか。\nよろしくお願いいたします。\nDana Whitfield\nBrightpath Consulting"
-    },
-    {
-      "header": "Kenji MoriからDana Whitfieldへのメール — 2月12日",
-      "body": "Whitfield様\nお問い合わせありがとうございます。あいにく、3月13日（金）は当ホールの大きな部屋が両方ともすでに予約済みです。ただし、最大120名まで収容できるRoom Aは、3月14日（土）と3月20日（金）に空きがございます。\nRoom Aの利用料は1日85,000円で、プロジェクターとスクリーンの使用料も含まれています。ビュッフェランチはお一人様1,800円です。ご予約が確定しましたら、5営業日以内に総額の30％をデポジットとしてお支払いください。\nご希望の日程をお知らせいただければ、詳細な見積もりを作成いたします。\nKenji Mori\nSakura Hall"
-    }
+   {
+    "header": "差出人: Daniel Osei、Hartley Furniture 運営マネージャー\n宛先: Grace Liu、SwiftLine Logistics\n件名: 土曜日の配送スケジュールの変更\n日付: 10月14日",
+    "body": "Liu様\n\n通常の配送手配の変更をお願いしたく、ご連絡いたします。11月から、当社のショールームは、建物の改装のため約2か月間、土曜日は閉店いたします。そのため、展示用家具の週1回の配送を、11月の第1週から土曜日ではなく金曜日に変更していただきたいと考えております。\n\n金曜日への配送が可能かどうか、また変更によって現在の配送料金に影響があるかどうかをお知らせください。可能であれば、現在の午前の時間帯のままでお願いしたいと思います。\n\nご対応ありがとうございます。\n\nDaniel Osei"
+   },
+   {
+    "header": "差出人: Grace Liu、SwiftLine Logistics\n宛先: Daniel Osei、Hartley Furniture 運営マネージャー\n件名: Re: 土曜日の配送スケジュールの変更\n日付: 10月15日",
+    "body": "Osei様\n\nご連絡ありがとうございます。11月7日から、配送を金曜日に変更することが可能です。10月28日までに新しいスケジュールをご確認いただければ、変更に追加料金はかかりません。\n\nなお、金曜日は交通量が多いため、午後2時以降に予定された配送は、予定より遅れる場合があります。お客様は午前中の枠をご希望ですので、影響はないと思われます。通常の到着時間である午前9時から10時の間は、金曜日でもご利用いただけます。\n\n10月28日までに、ご確認の返信をお願いいたします。\n\nGrace Liu"
+   }
   ]
-},
-"p7_kyoto_tour": {
+ },
+ "p6_workshop": {
   "sections": [
-    {
-      "header": "広告 — Highland Trails Travel",
-      "body": "当社の京都紅葉ツアーで秋の彩りを満喫しませんか。この3日間・2泊の旅は11月21日から23日までで、お一人様68,000円です。料金には京都駅からの往復バス送迎、嵐山リバーサイドホテルでの2泊、毎朝の朝食が含まれています。10月31日までにお申し込みいただくと、早期予約割引として10％オフになります。お一人様追加4,000円で、地元の茶道家が指導する伝統的な茶道体験にもご参加いただけます。ツアーは11月21日午前8時30分に京都駅を出発し、最少催行人数は10名です。今すぐお席をご予約ください。"
-    },
-    {
-      "header": "Paul AndersenからHighland Trails Travelへのメール — 10月28日",
-      "body": "Highland Trailsのご担当者様\n京都紅葉ツアーの広告を拝見し、11月21日出発分を、私と妻の2名分で予約したいと思います。10月末より前にご連絡していますので、早期予約割引が適用されると理解しています。茶道体験も2人分追加してください。\nお支払いの前に1つ質問があります。妻は肉を食べないのですが、ホテルでベジタリアン食を用意してもらうことは可能でしょうか。また、支払うべき総額もご確認いただけますか。\nよろしくお願いいたします。\nPaul Andersen"
-    }
+   {
+    "header": "Riverton Community Center — 週末写真ワークショップ",
+    "body": "Riverton Community Center では、11月21日（土）と22日（日）に2日間の写真ワークショップを開催します。このワークショップは、デジタルカメラでより良い写真を撮る方法を学びたい初心者の方を対象としています。\n\n参加者は室内と屋外で撮影の練習を行い、[91]各日の終わりに講師の Paula Grant 氏から個別のコメントを受けます。[92]\n\n定員は15名のため、早めの登録をお勧めします。登録は、11月14日[93]にセンターの受付までお越しください。受講料45ドルには、教材費がすべて含まれています。\n\nこの人気プログラムへの皆様の[94]を心よりお待ちしております。"
+   }
   ]
-},
-"p7_training_program": {
+ },
+ "p7_marathon": {
   "sections": [
-    {
-      "header": "人事部からの通知 — 3月10日",
-      "body": "人事部は、今年度の春季スキル研修プログラムの開催をお知らせいたします。4月には、Excel Basics、Presentation Skills、Project Management、Data Analysisの4つのワークショップが開かれます。各社員が申し込めるのは最大2つまでで、申込は3月28日（金）までに社内ポータルで完了させてください。すべてのワークショップは当初Seminar Room Bで開催される予定でしたが、一部の部屋が変更されていますので、下記の最終日程表をご確認ください。ワークショップを修了した社員には修了証が授与されます。各部門の管理職には、希望する社員が参加できるよう業務日程の調整をお願いしています。"
-    },
-    {
-      "header": "Ryo Nakamuraから人事部へのメール — 3月20日",
-      "body": "人事部ご担当者様\nポータルを通じて、Project ManagementとData Analysisの2つのワークショップに申し込みました。ご連絡したのは、上司が4月15日の午後に重要な顧客との会議を設定したため、私のワークショップのどちらかと重なってしまうのではないかと心配しているからです。セッションの全時間に参加できるかどうか教えていただけますか。\nまた、まだ席に空きがあれば、Excel Basicsにも参加したいのですが、可能でしょうか。\nよろしくお願いいたします。\nRyo Nakamura\n営業部"
-    },
-    {
-      "header": "春季スキル研修プログラム — 最終日程表（3月24日更新）",
-      "body": "Excel Basics — 4月8日（水）午前9時30分〜午後12時30分、301号室、講師：Ito氏\nPresentation Skills — 4月10日（金）午後1時〜4時、301号室、講師：Grant氏\nProject Management — 4月15日（水）午前9時30分〜午後4時30分、402号室、講師：Park氏\nData Analysis — 4月17日（金）午前9時30分〜午後4時30分、402号室、講師：Osei氏\n注：すべての部屋は3月24日にSeminar Room Bから変更されました。\n申込は社内ポータルからのみ受け付け、締切は3月28日です。各セッションの開始10分前までにお越しのうえ、社員証をお持ちください。お問い合わせは人事部（内線2140）までお願いします。"
-    }
+   {
+    "header": "シティマラソン：通行止めとイベント情報",
+    "body": "年に一度の Riverside City Marathon は、10月18日（日）午前8時に Central Park をスタートして開催されます。今年は約12,000人のランナーが参加する見込みです。\n\nランナーの安全確保のため、市中心部のいくつかの道路が午前7時から午後2時まで通行止めになります。対象は River Road、Bridge Street、Harbor Avenue の北側区間です。これらの道路を通常利用するドライバーは、代わりに East Bypass のご利用をお願いします。バスの4番と9番路線も、通行止めの間は迂回運行となります。\n\nマラソンコース沿いに住んでいて日曜の朝に移動が必要な住民の方は、10月12日までにイベント事務所へ連絡し、Fifth Street の駐車場の一時許可証を申請してください。スペースは無料でご利用いただけます。"
+   }
   ]
-}
+ },
+ "p7_course": {
+  "sections": [
+   {
+    "header": "Sakura Cooking Studio — 週末コース（11月）",
+    "body": "Sakura Cooking Studio では、11月に2つの週末コースを開講します。Baking Basics コースは土曜日の午前10時から午後1時までで、パン、ケーキ、ペイストリーを扱います。World Cuisine コースは日曜日の午前11時から午後2時までで、毎週異なる国の料理を取り上げます。どちらのコースも4週間で、受講料は材料費込みで160ドルです。受講者は自分のエプロンを持参してください。"
+   },
+   {
+    "header": "差出人: Emily Ross\n宛先: Sakura Cooking Studio\n件名: コースについてのお問い合わせ\n日付: 10月20日",
+    "body": "こんにちは。\n\n11月のコースのいずれかに参加したいのですが、土曜の午前中は仕事があるため、別の曜日のクラスしか参加できません。また、私はナッツアレルギーがあります。私が参加できるコースの料理にナッツが含まれるかどうか、また代替が可能かどうかを教えていただけますか。\n\nよろしくお願いいたします。\nEmily Ross"
+   }
+  ]
+ },
+ "p7_apartment": {
+  "sections": [
+   {
+    "header": "Sunnyvale Apartments — 入居者募集中",
+    "body": "Sunnyvale Apartments では、12月1日から入居可能な1ベッドルームおよび2ベッドルームの物件を募集しています。家賃は1ベッドルームが月950ドルから、2ベッドルームが月1,300ドルからで、水道代と駐車場代が含まれています。\n\n全戸にモダンなキッチンと室内洗濯設備を備え、共用フィットネスセンターも利用できます。コミュニティルームは、住民の方がプライベートイベントのために無料で予約できます。\n\n11月14日（土）午前10時から午後4時まで、内見会を開催します。モデルルームの見学や、賃貸スタッフへの相談が可能です。内見会当日に申し込んだ方は、50ドルの申込手数料が免除されます。"
+   }
+  ]
+ },
+ "p7_deadline": {
+  "sections": [
+   {
+    "header": "差出人: Ken Watanabe、プロジェクトマネージャー\n宛先: プロジェクトチーム\n件名: Atlas プロジェクトの期限変更について\n日付: 11月2日",
+    "body": "皆さん\n\nAtlas プロジェクトの期限を1週間延長することに、クライアントが同意してくれたことをお知らせします。最終レポートの提出期限は11月13日から11月20日に変更されました。\n\nこの変更に伴い、今週金曜日に予定されていたレビュー会議は、来週火曜日の午前10時に移ります。急いで終わらせようとせず、余った時間を使って自分の担当部分をしっかり確認してください。\n\n新しい期限によって他の業務に支障が出る場合は、水曜までに知らせてください。業務量を調整します。\n\nよろしくお願いいたします。\nKen Watanabe"
+   }
+  ]
+ },
+ "p7_hiring": {
+  "sections": [
+   {
+    "header": "求人：バイリンガル・カスタマーサポート担当 — NovaTel Communications",
+    "body": "NovaTel Communications では、国際ヘルプデスクのカスタマーサポート担当を募集しています。応募者は、カスタマーサービスの経験が少なくとも3年あり、英語とスペイン語の両方で流暢にコミュニケーションできることが条件です。業務は、両言語での電話およびメールによる顧客対応です。勤務時間は月曜から金曜の午前9時から午後5時まで。希望者は11月25日までにオンラインで応募してください。"
+   },
+   {
+    "header": "差出人: Lucia Fernandez\n宛先: NovaTel 採用チーム\n件名: カスタマーサポート職への応募\n日付: 11月5日",
+    "body": "採用チームの皆様\n\nカスタマーサポート担当の職に応募いたします。私は過去4年間、ホテルのフロントデスクで働き、多くの国のゲストの対応をしてきました。メキシコで育ち、家庭ではスペイン語を話し、仕事では毎日英語を使っています。\n\n12月初めから勤務可能です。面接で私の応募についてお話しする機会をいただければ幸いです。\n\n敬具\nLucia Fernandez"
+   }
+  ]
+ },
+ "p7_market": {
+  "sections": [
+   {
+    "header": "Hillcrest Farmers Market、10周年を迎える",
+    "body": "Hillcrest Farmers Market は土曜日に10周年を祝い、地元の出店者40以上と推定3,000人の来場者が特別イベントに参加しました。2016年に8つの屋台から始まった小さな週末市場は、今では市で最も人気のある毎週の名物の一つに成長しました。\n\n主催者は土曜日、来春から、週末に来られない住民からの要望に応えて、Riverside 地区の第2会場で水曜の夜にも市場を開くと発表しました。\n\nこの市場は新鮮な農産物、焼き菓子、手作りの工芸品で知られています。入場は無料で、市場に隣接するコミュニティセンターに駐車場があります。"
+   }
+  ]
+ },
+ "p6_conference": {
+  "sections": [
+   {
+    "header": "宛先：Alan Reyes博士\n差出人：プログラムコーディネーター Sofia Marchetti\n件名：地域マーケティング会議でのあなたのセッションについて",
+    "body": "Reyes博士\n\n10月17日の地域マーケティング会議で講演を引き受けてくださりありがとうございます。あなたのセッションは、開会のあいさつの直後、ハーバーコンベンションセンターの3号室で午前10時に[95]。\n\n会場は昨年から変更になりました[96]、全体の日程は変わらず、あなたのセッションには約200人の参加が見込まれます。セッション[97]は技術スタッフがサポートしますので、スライドとマイクの確認のため、少なくとも20分前にはお越しください。\n\n10月10日までに発表スライドのコピーをお送りいただけますか。[98] 追加の機材が必要な場合は、同じ日までにご連絡ください。\n\nお迎えできるのを楽しみにしています。\n\n敬具\nSofia Marchetti"
+   }
+  ]
+ },
+ "p7_office_move": {
+  "sections": [
+   {
+    "header": "全従業員へのお知らせ：オフィス移転について",
+    "body": "ハートウェル・ファイナンシャル・グループは、本社をキングストリート210番地から、ハーバーアベニュー88番地のメリディアン・タワーへ移転することをお知らせいたします。移転は3月14日（土）から15日（日）の週末に行われ、通常業務は3月16日（月）より新所在地で再開されます。\n\n引っ越し業者が効率よく作業できるよう、全従業員は3月13日（金）午後5時までに、机から私物をすべて片づけるようお願いいたします。段ボール箱とラベルは、3月9日に総務部より配布されます。期限後に残された物品は廃棄されます。\n\nメリディアン・タワーは中央駅から徒歩5分で、朝夕のラッシュ時には駅とビルの間を15分間隔で会社のシャトルバスも運行します。従業員用駐車場は地下ガレージに月額60ドルで利用できます。\n\n移転に関するご質問は、総務部のデイナ・ウィットフィールド（内線4421）までお問い合わせください。"
+   }
+  ]
+ },
+ "p7_language_school": {
+  "sections": [
+   {
+    "header": "ブライトパス語学学校 — 新学期は2月10日開始",
+    "body": "自信を持って新しい言語を話せるようになりませんか。ブライトパス語学学校では、春学期の受講登録を受け付けています。完全な初心者から上級者まで、大人の学習者を対象に、スペイン語、フランス語、中国語、韓国語の講座を開講しています。\n\n最も人気のある講座「夜間会話」は、毎週火曜日と木曜日の午後7時から8時30分まで行われます。すべての受講生が十分に話す練習ができるよう、各クラスの定員は8名に限られています。日中に学びたい方には、土曜日の午前9時から午後1時までの「週末集中」クラスもあります。\n\n10週間コースの授業料は420ドルで、別途、入学金30ドルが1回のみかかります。1月31日までにお申し込みいただくと、授業料が15パーセント割引になります。教材費はすべて料金に含まれています。\n\nエルムストリート512番地の当校にお越しいただくか、www.brightpathlanguage.example.com からオンラインでお申し込みください。"
+   }
+  ]
+ },
+ "p7_delivery_inquiry": {
+  "sections": [
+   {
+    "header": "宛先：customer.service@furnishpro.com／差出人：m.alvarez@brightline-events.com／件名：注文 #88412 の配送について",
+    "body": "カスタマーサービスチーム 御中\n\n4月2日に注文した注文番号 #88412（オフィスチェア20脚と机5台）についてお問い合わせいたします。注文した際、貴社のウェブサイトには配送に5〜7営業日かかると表示されていました。しかし、現在は4月16日ですが、商品はまだ届いていません。\n\n4月24日に会社の研修イベントを予定しており、そのイベント会場にこの家具が必要なため、これは深刻な問題です。注文の状況を確認し、配送が正確にいつ行われるのか教えていただけますか。4月22日までに注文全体を配送できない場合は、椅子だけの部分配送が可能かどうかも知りたいと思います。\n\nご返信の際には、配送スケジュールを書面で確認していただけると幸いです。参考までに、購入時の領収書のコピーをこのメールに添付いたします。\n\n本件への迅速なご対応をよろしくお願いいたします。\n\n敬具\nマリア・アルバレス\nブライトライン・イベンツ オフィスマネージャー"
+   }
+  ]
+ },
+ "p7_cafe_opening": {
+  "sections": [
+   {
+    "header": "新しいカフェがメープルストリートに新鮮なパンを届ける",
+    "body": "メープルストリート地区の住民たちは、土曜日、ホシノ・ベーカリー・カフェがメープルストリート14番地に開店し、新しい店を歓迎しました。初日には100人を超える客が訪れ、正午までには人気のメロンパンが売り切れました。\n\nこのカフェのオーナーは星野健司さんで、自分の店を持つことを決める前、市内の有名ホテル数軒で12年間パン職人として働いていました。「近所の人たちがくつろいで、毎朝焼きたてのパンを楽しめる場所を作りたかったのです」と星野さんは語りました。\n\nパンやペストリーに加えて、このカフェでは、市外にある田中農園で焙煎された豆を使ったコーヒーを提供しています。メニューにはサンドイッチや、旬の野菜を使った日替わりスープもあります。\n\nホシノ・ベーカリー・カフェは、火曜日から日曜日の午前7時から午後7時まで営業し、月曜日は定休日です。店内には30席があり、春にオープン予定の小さなテラス席もあります。"
+   }
+  ]
+ },
+ "p7_museum_exhibition": {
+  "sections": [
+   {
+    "header": "特別展：「海の色彩 — 19世紀の海洋美術」",
+    "body": "リバーデール美術館は、19世紀ヨーロッパの海洋画家による絵画と素描80点以上を展示する特別展「海の色彩」を開催いたします。本展は10月4日（土）から12月21日（日）まで、美術館の東棟で開催されます。\n\n特別展の入場料は、大人1,200円、6歳から12歳の子ども600円です。6歳未満の子どもは無料です。なお、平日は大人料金が1,000円に割引されます。チケットは美術館の入口、または美術館のウェブサイトで事前に購入できます。\n\n土曜日と日曜日には、伝統的な水彩画の技法を体験できる無料のハンズオンワークショップに参加できます。ワークショップは午前11時と午後2時に始まり、各回先着20名までです。\n\n美術館は午前9時30分から午後5時30分まで開館し、月曜日は休館です。最終入場は閉館の30分前です。"
+   }
+  ]
+ },
+ "p7_driver_recruitment": {
+  "sections": [
+   {
+    "header": "急募：配送ドライバー — スウィフトホール・ロジスティクス株式会社",
+    "body": "スウィフトホール・ロジスティクス株式会社では、大阪配送センターで勤務する正社員の配送ドライバーを募集しています。ドライバーは社用車を使用して市内の家庭や事業所に荷物を配送し、通常1日に60〜80件の配送を行います。\n\n応募要件：\n• 有効な商用運転免許（クラスB以上）\n• 2年以上の運転経験\n• 25キログラムまでの荷物を持ち上げられること\n• 過去3年間、無事故・無違反の運転記録であること\n\n初任給は月給290,000円で、残業代と交通手当が加算されます。勤務は週5日で、早番（午前6時〜午後3時）か遅番（午後1時〜午後10時）のいずれかを選択できます。\n\n新しいドライバーには2週間の有給研修があり、その間、経験豊富なドライバーに同乗して配送ルートと手順を学びます。制服と安全装備は無料で支給されます。\n\n応募をご希望の方は、5月30日までに履歴書を careers@swifthaul.example.co.jp までお送りください。書類選考を通過した方には、2週間以内に面接のご連絡をいたします。"
+   }
+  ]
+ },
+ "p7_meeting_reschedule": {
+  "sections": [
+   {
+    "header": "件名：マーケティング会議を3月13日（金）に変更します",
+    "body": "チームの皆様へ\n\nお知らせいたします。毎週のマーケティング会議は、当初3月12日（木）午前10時に予定されていましたが、3月13日（金）午後2時に変更となりました。これは、地域営業部長のアルバレス氏が金曜日に本社を訪問し、会議に参加したいと希望しているためです。\n\n会議はこれまで通り4階の会議室Bで行われ、約90分の予定です。アルバレス氏が四半期目標について確認しますので、2月の最新の売上数字をお持ちください。月次報告書をまだ提出していない方は、水曜日の午後までに私までお送りください。概要資料を準備します。\n\n新しい時間が別の予定と重なる場合は、できるだけ早くご連絡ください。代替案を調整します。\n\nご理解ありがとうございます。\n\n敬具\nダニエル・キム\nマーケティング・マネージャー"
+   }
+  ]
+ },
+ "p7_fare_revision": {
+  "sections": [
+   {
+    "header": "お知らせ：4月1日より運賃を改定します",
+    "body": "市交通局 ― 乗客の皆様へのお知らせ\n\n市交通局は、4月1日（水）より、すべてのバスおよび地下鉄の運賃を改定します。この改定は、燃料費と維持費の上昇に対応するためのものです。\n\n新しい料金では、通常の片道運賃は2.50ドルから2.75ドルに値上がりします。10回券は22.50ドルから24.00ドルになります。1か月定期券は80.00ドルから88.00ドルに値上がりします。\n\n高齢者および学生の運賃は変更されず、6歳未満の子どもは大人の同伴があれば引き続き無料で乗車できます。4月1日より前に定期券を購入した乗客は、有効期限が切れるまでそのまま使用できます。\n\n新しい運賃表は3月20日までに全駅に掲示されます。詳細は www.citytransit.example をご覧いただくか、案内ダイヤル 555-0147 までお電話ください。"
+   }
+  ]
+ },
+ "p7_restaurant_review": {
+  "sections": [
+   {
+    "header": "ジ・オリーブ・ブランチ ― ★★★★☆（5つ星中4つ）",
+    "body": "昨年の春、ハーバー通りにオープンした地中海料理レストラン『ジ・オリーブ・ブランチ』は、早くも近隣で最も話題の飲食店の一つになりました。\n\n先週の土曜日に訪れたところ、午後7時には店内はほぼ満席でしたが、スタッフは落ち着いて丁寧に対応していました。サーバーは本日のおすすめを詳しく説明し、ナッツが食べられない私の同伴者のために、料理を快く調整してくれました。\n\nレモンとハーブを添えたスズキのグリルは絶品で、新鮮で軽く、量もたっぷりでした。ラムのケバブは風味豊かでしたが、少し火が通り過ぎていました。デザートのバクラヴァはパリッとしていて、甘すぎませんでした。\n\n価格は質に見合って手頃で、メインコースのほとんどは18ドルから26ドルです。唯一の不満は駐車場で、店の裏の小さな駐車場はすぐに満車になり、近くの路上駐車も限られています。\n\n全体として、ジ・オリーブ・ブランチは訪れる価値が十分にあります。特に週末は、事前に予約することをお勧めします。"
+   }
+  ]
+ },
+ "p7_charity_walk": {
+  "sections": [
+   {
+    "header": "第8回『ウォーク・フォー・ホープ』に過去最多の参加者",
+    "body": "日曜日の朝、市内の子ども病院のための資金を集めるチャリティーイベント、第8回『ウォーク・フォー・ホープ』に、リバーサイド公園に1,200人以上が集まりました。\n\n参加者は川沿いの5キロのコースを歩き、地元のバンドや、水を配るボランティアの応援を受けました。今年のイベントでは参加費と寄付で過去最高の54,000ドルが集まり、昨年の総額を9,000ドル上回りました。\n\n「参加してくださった皆さんに感謝します」と、主催者のマリア・サントス氏は語りました。「このお金は、病院の小児病棟の新しい機器の購入と、週末の遊びプログラムの資金に使われます。」\n\n地元企業もイベントを支援しました。ハーバー・ベーカリーはボランティアに無料の朝食を提供し、シティ・スポーツは最初に申し込んだ参加者のためにTシャツ200枚を寄付しました。\n\n第9回は来年10月に予定されており、申し込みは8月から病院のウェブサイトで始まります。"
+   }
+  ]
+ },
+ "p7_furniture_sale": {
+  "sections": [
+   {
+    "header": "コンフォート・リビング家具 ― 冬のクリアランスセール",
+    "body": "コンフォート・リビング家具は、1月16日から1月25日まで、五番街のダウンタウン店で今年最大のクリアランスセールを開催します。\n\n厳選されたソファ、ダイニングセット、寝室用家具が最大40％オフ。人気の3人掛け『ヘイブン』ソファは、通常価格1,500ドルが今なら900ドルです。ダイニングテーブルは25％オフ、ランプとラグはすべて在庫限り半額です。\n\n499ドル以上お買い上げのお客様には、市内への配送が無料になります。さらに、セール期間中にコンフォート・リビングのストアカードを新規でお作りいただくと、初回購入がさらに10％オフになります。\n\nセール期間中は営業時間を延長し、毎日午前9時から午後9時まで営業します。お早めにお越しください。在庫がなくなり次第終了し、再入荷はありません。"
+   }
+  ]
+ },
+ "p7_airport_shuttle": {
+  "sections": [
+   {
+    "header": "ブルーライン・シャトル：空港行き時刻表とご案内",
+    "body": "ブルーライン・シャトルは、中央駅とウェストフィールド国際空港の間を直行で結びます。所要時間は交通状況により約45分です。\n\nバスは中央駅を30分ごとに出発します。始発は午前5時、最終は午後11時です。空港からのバスも30分ごとに出発し、午前6時から始まります。\n\n片道料金は大人が12ドル、12歳未満の子どもが6ドルです。チケットは当社のウェブサイトか中央駅の券売機で事前に購入してください。運転手はチケットを販売しておらず、現金も扱えません。\n\n乗客は大きなスーツケース1個と小さな手荷物1個を無料で持ち込めます。追加の荷物は1個につき5ドルです。自転車などの大型の荷物をお持ちの方は、スペースに限りがあるため、少なくとも24時間前までにご連絡ください。\n\n出発の10分前までにはバス停にお越しください。バスは遅れた乗客を待つことはできません。"
+   }
+  ]
+ },
+ "p7_venue_booking": {
+  "sections": [
+   {
+    "header": "Dana WhitfieldからKenji Moriへのメール — 2月10日",
+    "body": "Mori様\n当社スタッフ向けの1日研修セミナーのため、Sakura Hallの部屋を予約したくご連絡いたします。3月13日（金）の午前9時から午後5時に開催したいと考えており、約60人の社員の参加を見込んでいます。発表用にプロジェクターとスクリーンが必要で、参加者全員分のビュッフェランチも手配したいと思っています。\n基調講演者のAlan Reyes博士は海外から来日し、その週は金曜日しか都合がつきません。その日程で適した部屋が空いているかどうかをお知らせいただき、総額の見積もりをお送りいただけますか。\nよろしくお願いいたします。\nDana Whitfield\nBrightpath Consulting"
+   },
+   {
+    "header": "Kenji MoriからDana Whitfieldへのメール — 2月12日",
+    "body": "Whitfield様\nお問い合わせありがとうございます。あいにく、3月13日（金）は当ホールの大きな部屋が両方ともすでに予約済みです。ただし、最大120名まで収容できるRoom Aは、3月14日（土）と3月20日（金）に空きがございます。\nRoom Aの利用料は1日85,000円で、プロジェクターとスクリーンの使用料も含まれています。ビュッフェランチはお一人様1,800円です。ご予約が確定しましたら、5営業日以内に総額の30％をデポジットとしてお支払いください。\nご希望の日程をお知らせいただければ、詳細な見積もりを作成いたします。\nKenji Mori\nSakura Hall"
+   }
+  ]
+ },
+ "p7_kyoto_tour": {
+  "sections": [
+   {
+    "header": "広告 — Highland Trails Travel",
+    "body": "当社の京都紅葉ツアーで秋の彩りを満喫しませんか。この3日間・2泊の旅は11月21日から23日までで、お一人様68,000円です。料金には京都駅からの往復バス送迎、嵐山リバーサイドホテルでの2泊、毎朝の朝食が含まれています。10月31日までにお申し込みいただくと、早期予約割引として10％オフになります。お一人様追加4,000円で、地元の茶道家が指導する伝統的な茶道体験にもご参加いただけます。ツアーは11月21日午前8時30分に京都駅を出発し、最少催行人数は10名です。今すぐお席をご予約ください。"
+   },
+   {
+    "header": "Paul AndersenからHighland Trails Travelへのメール — 10月28日",
+    "body": "Highland Trailsのご担当者様\n京都紅葉ツアーの広告を拝見し、11月21日出発分を、私と妻の2名分で予約したいと思います。10月末より前にご連絡していますので、早期予約割引が適用されると理解しています。茶道体験も2人分追加してください。\nお支払いの前に1つ質問があります。妻は肉を食べないのですが、ホテルでベジタリアン食を用意してもらうことは可能でしょうか。また、支払うべき総額もご確認いただけますか。\nよろしくお願いいたします。\nPaul Andersen"
+   }
+  ]
+ },
+ "p7_training_program": {
+  "sections": [
+   {
+    "header": "人事部からの通知 — 3月10日",
+    "body": "人事部は、今年度の春季スキル研修プログラムの開催をお知らせいたします。4月には、Excel Basics、Presentation Skills、Project Management、Data Analysisの4つのワークショップが開かれます。各社員が申し込めるのは最大2つまでで、申込は3月28日（金）までに社内ポータルで完了させてください。すべてのワークショップは当初Seminar Room Bで開催される予定でしたが、一部の部屋が変更されていますので、下記の最終日程表をご確認ください。ワークショップを修了した社員には修了証が授与されます。各部門の管理職には、希望する社員が参加できるよう業務日程の調整をお願いしています。"
+   },
+   {
+    "header": "Ryo Nakamuraから人事部へのメール — 3月20日",
+    "body": "人事部ご担当者様\nポータルを通じて、Project ManagementとData Analysisの2つのワークショップに申し込みました。ご連絡したのは、上司が4月15日の午後に重要な顧客との会議を設定したため、私のワークショップのどちらかと重なってしまうのではないかと心配しているからです。セッションの全時間に参加できるかどうか教えていただけますか。\nまた、まだ席に空きがあれば、Excel Basicsにも参加したいのですが、可能でしょうか。\nよろしくお願いいたします。\nRyo Nakamura\n営業部"
+   },
+   {
+    "header": "春季スキル研修プログラム — 最終日程表（3月24日更新）",
+    "body": "Excel Basics — 4月8日（水）午前9時30分〜午後12時30分、301号室、講師：Ito氏\nPresentation Skills — 4月10日（金）午後1時〜4時、301号室、講師：Grant氏\nProject Management — 4月15日（水）午前9時30分〜午後4時30分、402号室、講師：Park氏\nData Analysis — 4月17日（金）午前9時30分〜午後4時30分、402号室、講師：Osei氏\n注：すべての部屋は3月24日にSeminar Room Bから変更されました。\n申込は社内ポータルからのみ受け付け、締切は3月28日です。各セッションの開始10分前までにお越しのうえ、社員証をお持ちください。お問い合わせは人事部（内線2140）までお願いします。"
+   }
+  ]
+ },
+ "p6_hotel": {
+  "sections": [
+   {
+    "header": "宛先：Linda Okafor様（Brightpath Consulting）\n差出人：シーブルック・グランドホテル グループセールスマネージャー Daniel Whitfield\n件名：3月12日〜14日の団体予約について",
+    "body": "Okafor様\n\n来年3月の貴社の年次研修合宿にシーブルック・グランドホテルをお選びいただきありがとうございます。3月12日から14日までの45室のブロックのご依頼を[99]、ご記録用に予約の概要をこのメッセージに添付いたしました。\n\n皆様は午後の間に数組に分かれて到着されます[100]、初日の夜は午後10時まで専用のチェックインデスクにスタッフを配置いたします。各ゲストには、ホテルの地図と週末のスケジュールが入ったウェルカムパケットをお渡しします。\n\nバンケットチームは、40名以上のグループ向けにハーバールームでのプライベートディナーを[101]料金で手配することもできます。[102] グループのためにその部屋を押さえておくご希望の場合は、2月20日までにご連絡ください。\n\n最終人数の確認のため、来週お電話いたします。\n\n敬具\nグループセールスマネージャー Daniel Whitfield"
+   }
+  ]
+ },
+ "p6_recycling": {
+  "sections": [
+   {
+    "header": "宛先：全スタッフ\n差出人：施設管理部門\n件名：新しいオフィスリサイクルプログラムについて",
+    "body": "6月2日（月）より、3階と4階の全部署で新しいリサイクルプログラムが[103]。このプログラムは、現在使用されている混合ゴミ用の単一のゴミ箱に代わるものです。紙用の青い箱と、瓶・缶用の透明な箱が各階のエレベーター横に設置されます。箱の回収は毎週火曜日と金曜日の朝に行われます。\n\nプログラムへの参加は任意です[104]、ビルの廃棄物回収料金がコンテナ単位で計算されるため、全従業員の参加を期待しています。瓶や缶は透明な箱に入れる前にすすいでください。食品の残りかすが、本来使える材料ひと山全体を[105]おそれがあります。\n\nリサイクルできるものとできないものを説明した短いガイドをこのメモに添付しています。[106] プログラムに関する質問は、施設管理部門（内線214）までお問い合わせください。"
+   }
+  ]
+ },
+ "p6_grant": {
+  "sections": [
+   {
+    "header": "リバーベンド地域財団\n助成金事務局",
+    "body": "Alvarez様\n\nリバーベンド地域財団が提供する地域改善助成金に関心をお寄せいただきありがとうございます。この手紙では、貴団体の申請が審査の対象となる[107]、貴団体が完了しなければならない手順を説明します。\n\nまず、すべての申請は、3月3日に受付を開始するオンラインポータルを通じて[108]。紙の申請書は今後受け付けません。申請の一環として、貴団体の最新の財務諸表のコピーと役員一覧を[109]ください。\n\n完成した申請は、4月18日（金）午後5時までに当方へ届かなければなりません。[110] 今年の助成先は6月上旬に発表する予定で、すべての申請者にメールで通知します。\n\n手続きについてご質問がある場合は、助成金事務局（555-0148）までお電話ください。\n\n敬具\n助成金コーディネーター Margaret Ellison"
+   }
+  ]
+ },
+ "p6_parking": {
+  "sections": [
+   {
+    "header": "お知らせ − ハーバービュー・オフィスタワー 駐車許可証の更新について",
+    "body": "ハーバービュー・オフィスタワーのガレージの現在の駐車許可証はすべて9月30日に失効します。更新受付は9月1日に始まり、許可証はテナントポータルを通じたオンライン、または1階の管理事務所での対面手続きで[111]。\n\nオンラインで更新する場合も対面で更新する場合[112]、車両登録証の提示と年額120ドルの料金の支払いが必要です。すべての支払いに対して領収書が発行されます。年度の途中で車両が変わった場合は、許可証の記録が[113]よう、事務所までお知らせください。\n\n更新後は、新しい許可ステッカーをフロントガラスの左下隅に貼ってください。[114] 有効な許可証を表示せずにガレージに駐車している車両は、所有者の費用負担でレッカー移動されます。\n\n更新に関する質問は、管理事務所（内線305）までお問い合わせください。"
+   }
+  ]
+ },
+ "p7_zoo_exhibit": {
+  "sections": [
+   {
+    "header": "市立動物園、新しいレッサーパンダの生息エリアを開設",
+    "body": "リバーサイド市立動物園は、バンブー・グローブと名づけられた新しいレッサーパンダの生息エリアを、6月14日（土）に正式に一般公開しました。広々としたこのエリアは、この春に動物園にやって来たレッサーパンダのペア、メイとタオの新しい住まいです。開園初日の朝には、何百人もの来園者が、動物たちが新しい住まいを探検する様子を初めて見ようと列を作りました。\n\nバンブー・グローブは、レッサーパンダが野生で暮らす涼しい山林を再現するよう設計されています。高い木登り用の木、小さな滝、そして飼育員がパンダの食事のために毎日収穫する大きな竹林があります。暑い日には、動物たちは観覧窓のある冷房の効いた屋内エリアで休むこともできます。\n\n高く設けられた木製の歩道から、来園者は木の高さでパンダを観察でき、飼育員による動物の解説が毎日午前11時と午後2時30分に行われます。バンブー・グローブへの入場は通常の動物園チケットに含まれています。動物園の会員は、一般公開に先立ち、6月12日と13日にプレビュー見学へ招待されました。"
+   }
+  ]
+ },
+ "p7_tax_seminar": {
+  "sections": [
+   {
+    "header": "メープルウッド・コミュニティセンターで無料の確定申告セミナーを開催",
+    "body": "毎年の確定申告書の作成に戸惑っていませんか。メープルウッド・コミュニティセンターでは、地域の住民が自信を持って自分で申告書を作成できるよう支援する無料セミナー「確定申告の基礎」を開催します。セミナーは2回実施され、2月8日（土）と、再度2月15日（土）です。両回ともコミュニティセンターの204号室で午前10時から正午まで行われます。\n\n各回は定員40名で、事前登録が必要です。登録は、コミュニティセンター（555-0148）への電話、またはセンターのウェブサイトから行えます。登録は各回の3日前に締め切られますが、満席になった場合はそれより早く締め切られます。\n\nセッションは、州公認会計士協会のボランティア会計士が担当します。一般的な控除の説明、基本的な申告書の記入方法の実演、参加者からの質問への回答を行います。\n\n昨年の確定申告書のコピーと写真付き身分証明書をお持ちください。これらは実習演習で使用します。このセミナーは個人の申告を行う方を対象としており、会社の税金について助言が必要な事業主は、協会に直接お問い合わせください。"
+   }
+  ]
+ },
+ "p7_pet_grooming": {
+  "sections": [
+   {
+    "header": "ペットグルーミング「Paws & Bubbles」— ウィローストリートにオープン",
+    "body": "真新しいペットグルーミングサロン「Paws & Bubbles」が、ウィローストリート230番地にオープンしました。訓練を受けたグルーマーがあらゆるサイズの犬に優しくプロフェッショナルなケアを提供し、新規のお客様全員にペット用のバンダナを無料でプレゼントします。\n\nサービスと料金は以下のとおりです。バス＆ブラッシュは、小型犬35ドル、中型犬45ドル、大型犬55ドルです。入浴、カット、爪切りを含むフルグルームは、小型犬60ドル、中型犬75ドル、大型犬90ドルです。また、どのグルーミングサービスにも、歯のクリーニングを10ドル、抜け毛ケアを20ドルで追加できます。\n\nバス＆ブラッシュとフルグルームのサービスは予約が必要で、電話またはウェブサイトから予約できます。15ドルの爪切りのみであれば、予約なしの飛び込みでも利用できます。\n\nPaws & Bubblesは火曜日から土曜日の午前9時から午後6時まで営業しています。ペットの初回ご利用のご予約は555-0192までお電話ください。"
+   }
+  ]
+ },
+ "p7_concert_season": {
+  "sections": [
+   {
+    "header": "ハーバービュー・オーケストラ — シーズンチケット発売中",
+    "body": "ハーバービュー・オーケストラは、今シーズンのシーズンチケットが発売中であることをお知らせいたします。シーズンは9月から5月までで、ハーバービュー・コンサートホールにて、ベートーヴェンやブラームス、そして現代の作曲家数名の作品を特集する8回のコンサートが含まれます。\n\nフルシーズンチケットは240ドルです。これに対して、各コンサートの単券は40ドルですから、シーズンチケットなしで8回すべてに参加すると320ドルかかります。したがって、シーズンチケット保有者はシーズン全体を大幅な節約で楽しめます。\n\nシーズンチケット保有者には、さらにいくつかの特典があります。全コンサートで同じ座席が確保され、各公演で印刷プログラムが無料で配られ、少なくとも1週間前にチケット窓口へ連絡すれば、無料でチケットを別のコンサート日に交換できます。また、10月の公開リハーサルにも招待されます。\n\n現在の定期会員が7月31日までに更新すれば、新シーズンでも現在の座席が保証されます。購入・更新はチケット窓口またはオーケストラのウェブサイトでどうぞ。"
+   }
+  ]
+ },
+ "p7_heater_recall": {
+  "sections": [
+   {
+    "header": "重要な安全のお知らせ：SafeHeat SH-2000 電気ヒーターのリコール",
+    "body": "コンフォートホーム・アプライアンシズ社は、同社のSafeHeat SH-2000ポータブル電気ヒーターを自主回収いたします。発熱体の欠陥により本体が過熱し、火災の危険があるためです。同社には、ヒーターが過熱して近くの家具を損傷したという報告が2件寄せられていますが、けがの報告はありません。\n\nリコール対象のヒーターは、2023年11月から2025年1月にかけて、全国のホームセンターおよび同社のウェブサイトで販売されました。型番SH-2000は、各本体背面のラベルに印刷されています。\n\nこのヒーターをお持ちの方は、直ちに使用を中止し、コンセントからプラグを抜いてください。自分で本体を開けたり修理したりしないでください。\n\n全額返金を受けるには、購入証明とともにヒーターを購入店へ返品してください。オンラインで購入したお客様は、コンフォートホーム（1-800-555-0164）へ電話して返品と返金の手配をしてください。このリコールによりご不便をおかけすることをお詫び申し上げます。"
+   }
+  ]
+ },
+ "p7_internship_posting": {
+  "sections": [
+   {
+    "header": "ブライトリーフ出版の夏季インターンシップ",
+    "body": "児童書とヤングアダルト書籍の出版社であるブライトリーフ出版では、夏季インターンシッププログラムの応募を受け付けています。プログラムは6月2日から8月22日までで、編集、マーケティング、デザインの3部門で募集しています。\n\nインターンはシカゴのオフィスで週20時間勤務し、時給18ドルが支払われます。インターンは日常業務のプロジェクトでスタッフを支援し、毎週の出版セミナーに参加し、夏の終わりに上級編集者へ発表する最終プロジェクトを完成させます。\n\n応募者は、現在大学に在籍しているか、過去12か月以内に卒業している必要があります。編集部門の応募者は優れたライティングと校正のスキル、マーケティング部門の応募者はソーシャルメディアプラットフォームへの精通、デザイン部門の応募者は基本的なイラストレーションソフトの知識が求められます。\n\n応募は、履歴書とカバーレターを4月15日までに internships@brightleaf.example.com へお送りください。編集部門の応募者は1,000語までのライティングサンプルも提出しなければならず、デザイン部門の応募者はオンラインポートフォリオへのリンクを含めなければなりません。選考された候補者は5月初旬に面接へ招待されます。"
+   }
+  ]
+ },
+ "p7_community_garden": {
+  "sections": [
+   {
+    "header": "市民農園の区画登録が3月1日に開始",
+    "body": "グリーンフィールド市民農園の区画登録が3月1日に始まると、農園委員会が今週発表しました。グリーンフィールド公共図書館の裏にあるこの農園では、春から夏のシーズンに自分で野菜や花を育てたい住民向けに60区画を提供しています。\n\n標準区画（10フィート×20フィート）は1シーズン30ドルで、より大きな区画も少数ながら45ドルで利用できます。料金には、農園の給水設備と道具用の共有収納小屋の使用が含まれます。種や道具は各自で用意してください。\n\nこの農園は人気があるため、区画はすぐに埋まると予想されます。3月15日までに受け付けた申込数が利用可能区画数を超えた場合、委員会は抽選で区画を割り当て、3月22日までに全申込者へ結果を通知します。\n\n園芸家は簡単なルールをいくつか守ることに同意します。有機肥料のみ使用できること、自分の区画の横の通路を空けておくこと、5月1日までに植え付けが行われていない区画は再割り当てされることです。新規園芸家向けのオリエンテーションは4月5日午前10時に農園で開催されます。"
+   }
+  ]
+ },
+ "p7_airline_sale": {
+  "sections": [
+   {
+    "header": "スカイジェット航空 春のセール — 国内線が最大30％オフ",
+    "body": "春は旅行に最適な季節です。スカイジェット航空は毎年恒例の春のセールで、その旅をさらにお得にします。2月28日までに予約すると、当社の路線網全体の国内線が最大30パーセント割引になり、片道運賃は59ドルからご用意しています。\n\n片道運賃の例として、ニューヨーク〜シカゴ79ドル、デンバー〜フェニックス69ドル、シアトル〜ポートランド59ドルがあります。セール運賃は4月1日から5月31日までの旅行に利用でき、最も安い価格の座席は各便で限られています。\n\n以下の条件にご注意ください。セールチケットは払い戻し不可で、旅行日の変更もできません。割引は、当社で最も混雑するホリデー期間である4月29日から5月5日の旅行には適用されません。表示運賃にはすべての税金と手数料が含まれますが、受託手荷物は標準料金で別途請求されます。\n\nご予約は www.skyjet.example.com または1-800-555-0117までどうぞ。予約前にスカイジェット・マイルズプログラムに加入した旅行者は、すべてのセール便で2倍のマイルを獲得できます。"
+   }
+  ]
+ },
+ "p7_cooking_contest": {
+  "sections": [
+   {
+    "header": "シティ・ハーベスト料理コンテストに参加しよう",
+    "body": "家庭料理が得意な方、集まれ！市公園・レクリエーション局は、8月17日（日）にリバーサイド・コミュニティキッチンで開催される毎年恒例のシティ・ハーベスト料理コンテストへの参加者を募集しています。今年のテーマは新鮮な地元農産物で、すべての応募作品は地元産の野菜を主材料としなければなりません。\n\nこのコンテストは、市内に住む16歳以上のアマチュア料理人が対象です。プロのシェフは参加できません。参加者は7月20日までに、局のウェブサイトからレシピとともに応募フォームを提出しなければなりません。参加費10ドルはフォーム提出時に支払います。\n\nコンテスト当日、参加者はコミュニティキッチンで90分以内に料理を作ります。審査員団が味、創造性、盛り付けの観点で各料理を採点します。\n\n優勝者には現金500ドル、2位と3位にはそれぞれ200ドルと100ドルの賞金が贈られます。受賞レシピは同局の秋のニュースレターに掲載されます。"
+   }
+  ]
+ },
+ "p7_party_rsvp": {
+  "sections": [
+   {
+    "header": "宛先：全スタッフ／差出人：オフィスマネージャー ダナ・リー／件名：恒例ホリデーパーティー — 12月2日までに出欠をご返信ください",
+    "body": "同僚の皆様へ\n\n当社の恒例ホリデーパーティーに皆様をご招待できることを嬉しく思います。パーティーは12月13日（金）午後6時から9時まで、当社オフィスビル2階のグランドホールで開催されます。夕食、飲み物、生演奏が用意され、各従業員はゲスト1名を同伴できます。\n\n食事と座席の準備のため、12月2日（月）までに社内イントラネットの短い出欠フォームに記入して、出席するかどうかをお知らせください。返信の際には、同伴する場合はゲストの名前と、あなたやゲストに食事制限がある場合はその内容を記入してください。ケータリング業者に適切な料理を用意してもらうためです。\n\n例年どおり、パーティーの最中に任意参加のギフト交換を行います。参加を希望する方は、15ドル以下のラッピングしたギフトをお持ちください。\n\nまた成功した1年を一緒にお祝いできることを楽しみにしています。\n\n敬具\nダナ・リー"
+   }
+  ]
+ },
+ "p7_swim_lessons": {
+  "sections": [
+   {
+    "header": "市立アクアティックセンターの水泳レッスン — 夏の登録受付中",
+    "body": "市立アクアティックセンターでは、5歳以上の子どもを対象とした夏の水泳レッスンの登録を受け付けています。レッスンは3つのレベルで提供されます。初心者レベルでは基本的な水の安全と浮き方を教えます。中級レベルに参加するには、自由形で25メートル泳げなければならず、上級レベルはすでに100メートル泳げる生徒を対象に泳法技術と持久力に重点を置きます。\n\n各セッションは8回のクラスで構成され、月曜・水曜、または火曜・木曜に開催されます。グループクラスは1回15ドルで、各セッションには1回限りの登録料10ドルがかかります。5月20日までに登録したご家庭には、セッション総額から20ドルの早期割引が適用されます。\n\nすべてのレッスンは資格を持つインストラクターが担当し、クラスはインストラクター1人につき生徒6人までに限られています。個別指導を希望する生徒向けに、1回30ドルのプライベートレッスンも用意しています。\n\n登録はアクアティックセンターの受付、またはオンラインでどうぞ。最初の夏セッションは6月2日に始まります。"
+   }
+  ]
+ },
+ "p7_school_trip": {
+  "sections": [
+   {
+    "header": "6年生の学校遠足 — 10月18日（金）の日程",
+    "body": "6年生の児童は、10月18日（金）に市立科学博物館とベイビュー水族館を訪れます。1日を通して全員がどこにいるべきか分かるよう、以下のスケジュールをご確認ください。\n\nバスは午前8時30分に学校を出発しますので、児童は午前8時15分までに正面玄関に集合してください。午前9時30分に市立科学博物館に到着し、午前11時30分まで少人数グループで科学展示を見学します。その後、午前11時30分から午後12時15分まで博物館のピクニックエリアで昼食を取ります。\n\n昼食後、バスでベイビュー水族館へ移動し、午後1時30分のイルカショーを見て、午後3時30分まで水族館を探索します。バスは午後3時45分に水族館を出発し、午後4時30分に学校へ戻る予定です。保護者の方は正面玄関でお子様をお待ちください。"
+   },
+   {
+    "header": "保護者へのお知らせ：支払いと持ち物について",
+    "body": "保護者の皆様へ\n\n10月18日の学校遠足の費用は児童1人あたり25ドルです。この料金にはバス交通費と、科学博物館・水族館の両方の入場料が含まれます。10月10日までに学校事務室でお支払いください。その日までに料金が届かない場合、お子様の座席を確保できない可能性があります。\n\n先週児童が持ち帰った署名済みの許可書も、10月10日までに担任教師へ返却しなければなりません。\n\n昼食は遠足費に含まれていませんので、お弁当を持たせるか、博物館のカフェテリアで昼食を買うためのお金をお子様に持たせてください。また、レインジャケット、水筒、小さなリュックサックも持たせてください。お子様が日中に薬を服用する必要がある場合は、出発前に服用指示書とともに担任教師へお渡しください。\n\nご協力ありがとうございます。"
+   }
+  ]
+ },
+ "p7_cooling_centers": {
+  "sections": [
+   {
+    "header": "猛暑の中、市がクーリングセンターを開設",
+    "body": "今週は気温が摂氏38度を超えると予想されるため、フェアビュー市は、住民が冷房の効いた快適な環境で暑さをしのげるクーリングセンターを5か所開設します。センターは7月20日（土）から7月26日（金）まで運営されます。\n\nセンターは中央図書館、北コミュニティセンター、イーストサイド・シニアセンター、ウェストフィールド・レクリエーションセンター、南区役所に設置されます。5か所すべて、この期間中は毎日午前9時から午後8時まで開いています。\n\nすべてのセンターで無料の飲料水が用意され、スタッフが来訪者をサポートします。本、ゲーム、電子機器の持ち込みが可能で、充電ステーションも用意されています。中央図書館でのみ、キャリーケースに入れた状態であれば小型ペットも同伴できます。\n\nクーリングセンターへの市バスは今週を通じて無料で利用できます。運転手に行き先を伝えるだけです。猛暑の間は高齢の近隣住民に声をかけ、支援が必要な場合は555-0139まで電話するよう、住民に呼びかけています。"
+   }
+  ]
+ },
+ "p7_car_rental": {
+  "sections": [
+   {
+    "header": "サミット・カーレンタル — レンタル条件と料金",
+    "body": "サミット・カーレンタルをご利用いただきありがとうございます。以下の料金は、当社のすべての市内店舗でのレンタルに適用されます。コンパクトカーは1日38ドル、標準セダンは1日52ドル、ミニバンは1日74ドルです。すべての料金には、走行距離無制限と基本的な賠償責任保険が含まれています。任意の車両損害免責補償（CDW）は1日14ドルで利用でき、車両への損傷に対する借り手の負担額を300ドルまで軽減します。\n\nすべての車両は燃料満タンの状態で提供されます。借りたときより燃料が少ない状態で車両が返却された場合、1ガロンあたり9.50ドルの給油料金に、20ドルのサービス料を加えた額が最終請求書に加算されます。\n\n車両はレンタル契約書に記載された時刻までに返却しなければなりません。59分の猶予期間が認められています。それを過ぎると、最大で追加1日分のレンタル料金を上限として、1時間あたり13ドルの返却遅延料金が適用されます。"
+   },
+   {
+    "header": "宛先：service@summitcarrentals.com／差出人：s.mitchell@mail.com／件名：契約番号55231の給油料金について",
+    "body": "カスタマーサービスチーム 御中\n\n6月8日から6月11日まで、ハーバーストリート店で標準セダンを借りました（契約番号55231）。車は6月11日午前10時までに返却する約束で、私はその日の午前10時5分に返却しました。\n\n最終請求書を受け取ったとき、48.50ドルの給油料金が含まれていて驚きました。請求書によると、3ガロンの燃料が車に入れられたとのことです。しかし、私は車を返却する直前の午前9時35分にハーバーストリートのガソリンスタンドに立ち寄り、タンクを満タンにしました。証拠として、ガソリンスタンドの領収書をこのメールに添付しています。\n\nこの料金を確認していただき、誤って加算されたものであれば請求書から取り除いていただけますか。訂正された明細書をメールで送っていただけると幸いです。\n\n敬具\nサラ・ミッチェル"
+   }
+  ]
+ },
+ "p7_renovation_quote": {
+  "sections": [
+   {
+    "header": "ブライトホーム・リノベーション — 見積書 No. 2084",
+    "body": "宛先：ローラ・ベネット様\n日付：9月5日\n\nブライトホーム・リノベーションにキッチンの改装の見積もりをご依頼いただきありがとうございます。項目と料金は以下のとおりです。\n\n• 古いキャビネットとカウンタートップの撤去：1,200ドル\n• 新しいオーク材キャビネットの設置：6,800ドル\n• 石英（クォーツ）のカウンタートップ：3,400ドル\n• タイルのバックスプラッシュ：950ドル\n• シンクと蛇口の設置：750ドル\n• 壁と天井の塗装：600ドル\n\n合計：13,700ドル\n\n石英の代わりに花崗岩（グラニット）のカウンタートップをご希望の場合、グラニットのオプションは3,900ドルです。9月20日までにご依頼いただいた素材の変更は、工事スケジュールに影響しません。\n\n工事は10月6日（月）に開始し、10月17日（金）までに完了する予定です。総額の30パーセントの手付金が工事開始前に必要で、残金は完了時にお支払いいただきます。この見積もりは30日間有効です。"
+   },
+   {
+    "header": "宛先：estimates@brighthome.com／差出人：laura.bennett@mail.com／件名：Re: 見積書 No. 2084",
+    "body": "ブライトホーム・リノベーション 御中\n\n9月5日付けのキッチンリフォームの見積書No. 2084をお送りいただきありがとうございます。9月12日に返信いたします。項目と価格全体に満足しており、工事が予定どおり10月6日（月）に始まることを確認させていただきます。\n\n1点変更をお願いしたいと思います。ショールームでサンプルを見た結果、夫と私は、見積もりに記載された石英（クォーツ）よりも花崗岩（グラニット）のカウンタートップの方が気に入りました。石英のカウンタートップをグラニットのオプションに変更してください。\n\nこの変更を加えた改定後の総費用をご確認いただき、10月17日の完了日がそのままかどうかも教えていただけますか。ご返信をいただいたら、来週手付金を振り込みます。\n\nよろしくお願いいたします。\n\n敬具\nローラ・ベネット"
+   }
+  ]
+ },
+ "p7_scholarship": {
+  "sections": [
+   {
+    "header": "メリディアン財団奨学金 — 応募受付開始",
+    "body": "メリディアン財団は、学部での学びを始める学生を対象とした年次奨学金プログラムを発表いたします。今年は最大20名に奨学金が授与されます。各奨学金は年5,000ドルを給付し、受給者が大学でGPA3.0以上を維持することを条件に、最長4年間更新できます。\n\n応募資格を得るには、応募者は以下の条件をすべて満たさなければなりません。2027年秋に学部1年生として入学する予定であること。これまでにいかなる学位プログラムにも在籍したことがないこと。中等教育の最終学年でGPA3.5以上を取得していること。そして経済的支援の必要性を証明できること。この奨学金は、学生の母国にある認定大学であればどこでも使用できます。"
+   },
+   {
+    "header": "メリディアン財団奨学金への応募方法",
+    "body": "すべての応募は、2027年3月15日までにメリディアン財団のオンラインポータルを通じて提出しなければなりません。期限を過ぎた応募はいかなる事情があっても受け付けられません。\n\n応募者は以下の書類をアップロードしなければなりません。記入済みの申請書。最も最近通った学校の公式成績証明書。教師からの推薦状2通。応募者の学業上の目標を述べた500語以内の小論文。そして、納税申告書などの世帯収入の証明。\n\nなお、書類に不備のある応募は審査されず、メールや郵便で提出された書類は受け付けられませんのでご注意ください。すべての応募者には、2027年5月1日にメールで結果が通知されます。応募手続きに関する質問は scholarships@meridianfoundation.org までお送りください。"
+   },
+   {
+    "header": "宛先：scholarships@meridianfoundation.org／差出人：yuki.tanaka@mail.com／件名：応募資格についての質問",
+    "body": "奨学金委員会 御中\n\n私の名前は田中優希と申します。メリディアン財団奨学金への応募資格について質問があり、メールを差し上げています。\n\n私は2025年3月に高校を卒業し、最終GPAは3.8でした。それ以来、地元のコミュニティセンターでボランティアをするギャップイヤーを過ごしてきました。学位プログラムに在籍したことは一度もなく、2027年秋に学部1年生として学び始める予定です。\n\n今年ではなく2025年に卒業したため、まだ応募資格があるのかどうか分かりません。もし資格がある場合、今年のものではなくても、2025年の高校の成績証明書を提出すべきでしょうか。\n\nお時間をいただきありがとうございます。ご返信をお待ちしております。\n\n敬具\n田中優希"
+   }
+  ]
+ }
 };
 
 /* =====================================================================
@@ -3110,162 +7575,259 @@ const PASSAGE_TRANSLATIONS = {
    ===================================================================== */
 
 const QUESTION_EXPLANATIONS = {
-  "p5-01": "reviewed は動詞なので、動作の程度を表す副詞 thoroughly が入ります。thorough は形容詞、thoroughness は名詞です。",
-  "p5-02": "by the time＋現在形が未来の期限を示しており、その時点までの完了を表す未来完了 will have compiled が適切です。",
-  "p5-03": "within＋期間で「その期間以内に」という意味になります。within 30 days は『30日以内に』です。",
-  "p5-04": "後ろに主語＋動詞の完全な節が続き、前後が逆接なので接続詞 Although が入ります。Despite と Because of の後ろには名詞が必要です。",
-  "p5-05": "空欄は applicants と résumés の所有関係を表すため whose が適切です。whose résumés で『履歴書が～である応募者』となります。",
-  "p5-06": "delivery record と自然に結びつき『信頼できる納品実績』を表す reliable が文脈に合います。",
-  "p5-07": "complete a form は『用紙に記入する』という定番の組み合わせです。fulfill や achieve は form を目的語に取りません。",
-  "p5-08": "consider は目的語に動名詞を取るため、consider postponing の形が正解です。",
-  "p5-09": "照合を求めた理由は二つの予算見積もりが一致していなかったことなので、inconsistent『不一致の』が適切です。",
-  "p5-10": "The ___ of ... が主語になっているため名詞 distribution が必要です。",
-  "p6-11": "Saturday, August 22 を後ろから説明する分詞構文で、beginning at 8:00 A.M.『午前8時開始で』が自然です。",
-  "p6-12": "直後に『箱詰めされていない品には追加料金』とあるため、事前に机の中身を梱包するよう依頼する文が最も自然につながります。",
-  "p6-13": "標準保険で損害を補償する内容と、高額な電子機器には適用されない内容が対比されるため However が適切です。",
-  "p6-14": "modify the schedule で『予定を変更する』という意味になり、連絡先を案内する文脈に合います。",
-  "p7-15": "冒頭で7月1日から経費精算を紙ではなく ExpenseHub で行うと説明しているため、提出方法の変更を知らせることが目的です。",
-  "p7-16": "本文の at the time each expense is incurred が『各経費が発生した時』を意味します。",
-  "p7-17": "参加は任意ですが、頻繁に出張する社員には strongly recommended とされているため、そうした社員に最も有用だと分かります。",
-  "p7-18": "Ms. Brandt は1,000部を超える注文に割引があるか尋ねています。reduced pricing は discount の言い換えです。",
-  "p7-19": "返信には10％割引が already been applied とあり、提示価格には依頼した割引がすでに反映されています。",
-  "p7-20": "再生紙の入荷は3月27日予定で印刷に5営業日かかり、4月7日までの配送を保証できないため、希望日より遅れる可能性があります。",
-  "p5-21": "responded を修飾する副詞 promptly『迅速に』が必要です。prompt は形容詞です。",
-  "p5-22": "空港へ出発した時点より前に3件の会議を終えていたため、過去の基準点より前の完了を表す過去完了 had conducted が適切です。",
-  "p5-23": "between A and B で『AとBの間』を表します。between 2:00 P.M. and 5:00 P.M. が正しい形です。",
-  "p5-24": "provided that は『～という条件で』を表し、正午までに検査が終われば出荷するという条件関係に合います。",
-  "p5-25": "前置詞 with の目的語になる関係代名詞が必要なので whom が適切です。with whom の形で使います。",
-  "p5-26": "request a full refund は『全額返金を求める』という定番表現です。空欄には名詞が必要です。",
-  "p5-27": "make a decision で『決定する』という固定表現になります。",
-  "p5-28": "Only after を文頭に置くと主節が倒置になり、助動詞 did が主語 the manager の前に出ます。",
-  "p5-29": "Each department は単数扱いなので、対応する所有格は its です。",
-  "p5-30": "主語の中心は単数の A series なので動詞は is になります。workshops に引っ張られないことがポイントです。",
-  "p5-31": "名詞 assistance を修飾する形容詞 financial が必要です。financial assistance で『金銭的支援』です。",
-  "p5-32": "every day が習慣・通常の時刻表を示すため、現在形 opens が適切です。",
-  "p5-33": "in addition to は『～に加えて』という固定表現です。",
-  "p5-34": "『インストールで問題が起きた場合は連絡してください』という条件を表す if が適切です。",
-  "p5-35": "前置詞 of の目的語として施設を受ける関係代名詞 which が必要です。several rooms of which の形になります。",
-  "p5-36": "be designed to の後ろには動詞の原形が入り、reduce the amount of time で『時間を減らす』となります。",
-  "p5-37": "take advantage of は『～を活用する』という固定表現です。",
-  "p5-38": "expect to do の形を取るため、to complete が適切です。",
-  "p5-39": "seats は数えられる複数名詞で、残数が少ないことを表す a few が適切です。a little は数えられない名詞に使います。",
-  "p5-40": "neither A nor B では通常、動詞を近い主語 B に一致させます。sales representatives が複数で、yesterday が過去なので were です。",
-  "p5-41": "redesigned を修飾する副詞 completely が必要です。",
-  "p5-42": "Since joining ... が過去から現在までの期間を示すため、現在完了 has led が適切です。",
-  "p5-43": "until further notice は『追って通知があるまで』という定番表現です。",
-  "p5-44": "『天候が改善しない限り屋内へ移す』という意味なので Unless が適切です。unless は if ... not に相当します。",
-  "p5-45": "空欄は人 employee を受け、後ろの submitted の主語になるため who が適切です。",
-  "p5-46": "需要増加を受けて生産を増やす文脈なので、動詞 expand『拡大する』が適切です。",
-  "p5-47": "review the terms で『条件をよく確認する』という自然な組み合わせになります。",
-  "p5-48": "ask 人 to do『人に～するよう頼む』の形なので to reserve が入ります。",
-  "p5-49": "the ___ of の空欄には名詞が必要で、feasibility『実現可能性』が適切です。",
-  "p5-50": "If＋過去完了は過去の事実に反する条件を表し、主節は would have＋過去分詞になります。",
-  "p5-51": "ウェブサイト上を表すときは前置詞 on を使い、on the company's website となります。",
-  "p5-52": "Patel氏とGomez氏の異なる役割を対比しているため whereas『一方で』が適切です。",
-  "p5-53": "warehouse を場所として受け、そこで部品が保管されることを示す関係副詞 where が適切です。",
-  "p5-54": "kitchen is being renovated で『厨房が改装されている』という受動進行形になります。",
-  "p5-55": "take responsibility for は『～の責任を負う』という固定表現です。",
-  "p5-56": "recommend that＋主語＋動詞の原形という形なので wear が正解です。",
-  "p5-57": "名詞 explanation を修飾する形容詞 clear が必要です。remarkably はその形容詞をさらに修飾しています。",
-  "p5-58": "usually が習慣を示し、主語 The customer service team は単数なので三人称単数現在の responds が適切です。",
-  "p5-59": "apply to は『～に適用される』という固定表現です。",
-  "p5-60": "改装工事が別の階で進んでいる間も営業するという同時進行を表す while が適切です。",
-  "p5-61": "十分なテスト期間を確保できないほど計画が野心的だった、という意味なので ambitious が適切です。",
-  "p5-62": "conduct a survey は『調査を実施する』という定番の組み合わせです。",
-  "p5-63": "否定的な Not until が文頭に出ると主節は倒置になり、could the team begin の語順になります。",
-  "p5-64": "installed を修飾する副詞 easily が必要です。easy は形容詞です。",
-  "p5-65": "提示した時点まで6か月間開発を続けていたので、過去完了進行形 had been developing が適切です。",
-  "p5-66": "complimentary はホテルなどで『無料の』を意味し、complimentary shuttle service で無料送迎サービスとなります。",
-  "p5-67": "pay attention to は『～に注意を払う』という固定表現です。",
-  "p5-68": "the ___ of の空欄には名詞が必要で、accuracy『正確さ』が適切です。",
-  "p5-69": "address concerns は『懸念に対処する』という自然な組み合わせです。",
-  "p5-70": "allow 人 to do『人が～することを可能にする』の形なので to attend が入ります。",
-  "p6-15": "カンマの後ろから workshop を補足説明する非制限用法の関係節で、which will be held『開催される予定の』が適切です。",
-  "p6-16": "前文の研修内容につながり、後文のロールプレイにも自然につながるのは、顧客フィードバックを基にプログラムを開発したという文です。",
-  "p6-17": "9月25日までの提出を求めた後、その日以降の変更には承認が必要という制限を加えるため However が適切です。",
-  "p6-18": "consult the portal で『ポータルを参照する』という意味になり、詳細情報の確認方法として自然です。",
-  "p6-19": "recommend の後ろには動名詞を取れるため、recommend renewing『更新することを勧める』が適切です。",
-  "p6-20": "前文の15％割引が年間更新者向けであることを補足するため、月額プランは対象外という文が自然です。",
-  "p6-21": "有効な支払い情報を提供しない場合は更新できない、という結果を表す Otherwise『そうでなければ』が適切です。",
-  "p6-22": "contact our customer support team で『顧客サポートに連絡する』という自然な表現になります。",
-  "p6-23": "入口を利用するという意味なので use the west entrance が最も自然です。",
-  "p6-24": "西側入口を使う来訪者への案内として、駐車場から正しい入口へ誘導する仮設標識の文が自然につながります。",
-  "p6-25": "後方道路が舗装工事される結果、大型配送を別日に移す必要があるため As a result が適切です。",
-  "p6-26": "不便を詫びた後に appreciate your patience『ご理解・ご辛抱に感謝します』と結ぶのが定番です。",
-  "p7-21": "日時、会場、参加方法、著者サイン会などを案内しているため、図書館イベントの告知が主目的です。",
-  "p7-22": "本文に After that time, unclaimed seats may be offered to walk-in visitors と明記されています。",
-  "p7-23": "図書館の駐車場が工事中で、市営ガレージの利用を勧めているため、図書館から離れた場所に駐車する可能性があります。",
-  "p7-24": "メールと請求書の両方で adjustable monitor stands が未着・back ordered と示されています。",
-  "p7-25": "Mira は未着のスタンドが届くまで、その分の支払いを保留するよう依頼しています。",
-  "p7-26": "請求書で500ドルを超える注文は配送料免除とあり、実際に delivery fee が waived なので合計は500ドル超と推測できます。",
-  "p7-27": "本文に8時10分発は8時35分に出発し、すべての各駅に停車すると明記されています。",
-  "p7-28": "本文の may be used on any other ... service on the same day が『同日の別便に使える』ことを示します。",
-  "p7-29": "土曜日の9時20分発の急行は canceled とあるため、その便を予定していた乗客が変更を必要とします。",
-  "p7-30": "パッケージ特典として complimentary breakfast が明記されています。meeting-room rental は含まれません。",
-  "p7-31": "Ms. Morgan は無料シャトルの運行時間と、会議室のレンタル料金という二つのサービスについて尋ねています。",
-  "p7-32": "パッケージ案内に Meeting-room rental is not included と明記されているため、4月19日の会議室は対象外です。",
-  "p7-33": "全デザイン部門社員がバージョン6.4を使う必要があることと更新方法を案内しているため、必須更新の告知が目的です。",
-  "p7-34": "リモート勤務者は火曜朝までに updater を開き、画面の指示に従うよう本文に明記されています。",
-  "p7-35": "インストール中にコンピューターが再起動し、未保存の作業が失われるため、事前保存が必要です。",
-  "p7-36": "9月10日までにオンライン登録した学生と卒業して間もない人は無料と案内されています。",
-  "p7-37": "Ms. Park はクラブ会員に bring a printed résumé と直接伝えています。",
-  "p7-38": "イベント案内の公式履歴書添削と、Park氏の会社による非公式な助言は別であり、同社は公式プログラムに参加していません。",   "p7-45": "冒頭で will open three new locations とあり、記事全体が店舗拡大の発表を伝えているため、ベーカリー事業の拡大が主題です。",   "p7-46": "Unlike the existing shops, the new locations will include small classroom spaces where customers can take baking courses と明示されています。",   "p7-47": "Founder and CEO Maria Chen started Golden Crust in 2011, selling loaves from a stall at a Portland farmers market とあります。オースティンは初の州外店舗であり、最初の店ではありません。",   "p7-48": "I am writing to request a change to our regular delivery arrangement と冒頭で述べ、土曜から金曜への変更を依頼しています。",   "p7-49": "If you confirm the new schedule by October 28, there will be no additional charge とあり、28日までの確認が追加料金なしの条件です。",   "p7-50": "2通目に、金曜の交通量のため deliveries scheduled after 2:00 P.M. sometimes arrive later than planned とあります。午前の枠は通常どおり利用可能です。"
-,   "p6-35": "主語の位置なので主格の they が必要です。their は所有格、them は目的格、themselves は再帰代名詞です。",   "p6-36": "直前が講師からのコメント、直後が登録の案内という流れの中で、持ち物に関する注意事項が最も自然につながります。他の選択肢は話題がずれています。",   "p6-37": "期限を表すのは by（〜までに）です。until は継続の終点を表すため、visit のような一時的な動作の期限には使えません。",   "p6-38": "your の後ろには名詞が必要です。participation は「参加」という名詞、participant は人を表す名詞で文意に合いません。",   "p7-51": "通知はマラソン当日の通行止め対象道路と時間帯を中心に伝えており、住民への周知が目的です。",   "p7-52": "Drivers who normally use these roads are advised to use the East Bypass instead とあります。駐車許可証が必要なのはコース沿いの住民です。",   "p7-53": "Residents who live along the marathon route and need to travel on Sunday morning should contact the event office by October 12 と明示されています。",   "p7-54": "Students must bring their own aprons とあります。材料費は受講料に含まれています。",   "p7-55": "メールでは、土曜午前は仕事で参加できないことと、ナッツアレルギーがあることを伝え、参加可能なコースについて尋ねています。",   "p7-56": "Ross氏は土曜午前に仕事があるため、土曜開催の Baking Basics には参加できません。日曜開催の World Cuisine が唯一参加可能なコースです。",   "p7-57": "Now leasing ... units とあり、賃貸物件の募集広告です。",   "p7-58": "including water and parking と明示されています。電気・インターネット・家具については記載がありません。",   "p7-59": "Applications submitted during the open house will have the $50 application fee waived とあります。",   "p7-60": "メールの主旨は、クライアントの同意で期限が1週間延びたことの通知です。延長を依頼するメールではありません。",   "p7-61": "the review meeting ... will be moved to next Tuesday at 10:00 A.M. とあります。11月20日はレポートの期限です。",   "p7-62": "If the new deadline causes any problems ..., please let me know by Wednesday とあります。担当部分の確認は期限を切られていません。",   "p7-63": "Applicants must have at least three years of customer service experience が条件です。ホテル経験や学位は条件ではありません。",   "p7-64": "I would like to apply for the customer support representative position と、応募のメールです。",   "p7-65": "求人は3年以上の経験を要求し、Fernandez氏はホテルのフロント（顧客対応）を4年経験しています。学位や資格の記載はありません。",   "p7-66": "記事は10周年のイベントと、来春からの第2会場・水曜夜間開催という拡大計画が中心です。",   "p7-67": "more than forty local vendors とあります。3,000は来場者数、8は2016年当初の屋台数です。",   "p7-68": "starting next spring, the market will also open on Wednesday evenings at a second location とあります。移転ではなく追加開催です。",
-"p6-39": "主語 Your session は「予定される」側なので受動態 is scheduled が正解。",
-"p6-40": "後ろが完全な文なので接続詞が必要。会場変更と日程不変は対比の関係で Although が正解（Despite / Because of は名詞句用）。",
-"p6-41": "「セッションの間ずっと」サポートするという意味で、期間を表す during が正解。",
-"p6-42": "直前が「10月10日までにスライドを送ってください」という文なので、その期限を過ぎた場合の扱いを述べる文が入る。",
-"p7-72": "通知の冒頭で本社移転（relocation）が発表されており、文書全体がその日程と準備についての案内であるため、目的はオフィス移転の発表である。",
-"p7-73": "本文に「all employees are asked to remove every personal item from their desks by 5:00 P.M. on Friday, March 13」と明記されている。",
-"p7-74": "新オフィスは中央駅から徒歩5分で、駅との間にシャトルバスも運行するとあるため、公共交通機関で通えることが推測できる。",
-"p7-75": "広告は語学学校の講座登録の案内で、対象は「adult learners（大人の学習者）」と明記されている。",
-"p7-76": "「each class is limited to eight students」と、夜間会話クラスの定員が8名に限られていることが明記されている。",
-"p7-77": "「Register by January 31 and receive a 15 percent discount on tuition」と、1月31日までの登録で授業料が15%割引になると明記されている。",
-"p7-78": "件名が「Delivery of Order #88412」で、本文でも届いていない注文の状況を尋ねているため、未着の注文についての問い合わせである。",
-"p7-79": "注文時は「5〜7営業日」で届くと表示されていたのに、4月2日の注文が4月16日になっても届いていないと述べており、当初の予定より遅れていることが分かる。",
-"p7-80": "本文の「I have attached a copy of my purchase receipt to this e-mail」と、購入時の領収書のコピーを添付したことが明記されている。",
-"p7-81": "記事はメープルストリートに開店したホシノ・ベーカリー・カフェの初日の様子を報じており、主題は新しいカフェの開店である。",
-"p7-82": "「coffee made from beans roasted at the Tanaka Farm, located just outside the city」と、近郊の農園で焙煎された豆を使うことが明記されている。",
-"p7-83": "星野さんは「spent twelve years working as a baker at several well-known hotels」とあり、以前パン職人として働いていたことが推測できる。",
-"p7-84": "案内は特別展「Colors of the Sea」の会期・料金・ワークショップを告知するもので、目的は特別展の発表である。",
-"p7-85": "会期、子どもの料金、週末のワークショップには言及があるが、キュレーター（学芸員）の名前は本文のどこにも出てこない。",
-"p7-86": "平日は大人料金が1,200円から1,000円に割引されるため、大人2名で2,000円、子ども（6〜12歳）は600円で、合計は2,600円になる。",
-"p7-87": "求人広告の見出しが「DELIVERY DRIVERS」の募集であり、職種は配送ドライバーである。",
-"p7-88": "Requirements の筆頭に「A valid commercial driver's license (Class B or above)」とあり、商用運転免許が必須要件である。",
-"p7-89": "「New drivers receive two weeks of paid training, during which they ride with an experienced driver」と、経験者同乗の有給研修が最初の期間に提供されることが明記されている。",
-"p7-90": "冒頭で、木曜日の会議が金曜日に変更されたことが明記されており、このメールの目的は日程変更の連絡である。",
-"p7-91": "本文に 'moved to Friday, March 13 at 2:00 p.m.' とあり、変更後の日時は3月13日（金）午後2時である。",
-"p7-92": "本文に 'Please bring the updated sales figures for February' とあり、持参するよう求められているのは2月の最新の売上数字である。",
-"p7-93": "冒頭に 'revise fares ... beginning Wednesday, April 1' とあり、新運賃の適用開始は4月1日である。",
-"p7-94": "10回券は24ドルなので1回あたり2.40ドル。通常の片道運賃2.75ドルとの差額は0.35ドルになる。",
-"p7-95": "本文に 'Fares for seniors and students will remain unchanged' とあり、高齢者（と学生）の運賃は変更されない。",
-"p7-96": "スズキのグリルは 'excellent — fresh, light' と評されており、新鮮で絶品だったと述べられている。",
-"p7-97": "本文に 'has quickly become one of the most talked-about dining spots' とあり、開店以来話題、すなわち人気が出ていると推測できる。",
-"p7-98": "バクラヴァについては 'not overly sweet'（甘すぎなかった）と書かれており、「甘すぎた」という選択肢が誤りである。",
-"p7-99": "冒頭に 'More than 1,200 people gathered' とあり、参加者は1,200人以上である。",
-"p7-100": "今年の総額は54,000ドルで、昨年を9,000ドル上回った。よって昨年は 54,000 − 9,000 ＝ 45,000ドルである。",
-"p7-101": "主催者の発言として 'buy new equipment ... and to fund its weekend play program' とあり、お金は機器の購入と遊びプログラムの資金に使われる。",
-"p7-102": "セール期間は 'from January 16 to January 25' とあり、終了日は1月25日である。",
-"p7-103": "ヘイブンソファのセール価格は900ドル。新規カードの追加10％オフを適用すると 900 × 0.9 ＝ 810ドルになる。",
-"p7-104": "本文に 'spend $499 or more will receive free delivery' とあり、499ドル以上の注文は配送が無料になる。",
-"p7-105": "所要時間は約45分なので、9時30分までに着くには8時45分までに出発する必要がある。30分間隔の便では、8時30分発（9時15分着）が最も遅い便である。",
-"p7-106": "本文に '$6 for children under 12' とあり、12歳未満の子どもの片道料金は6ドルである。",
-"p7-107": "本文に 'drivers do not sell tickets' と明記されており、チケットを運転手から買うことはできない。",
-"p7-108": "1通目でWhitfieldさんは、研修セミナーのためにSakura Hallの部屋を予約したいと述べ、日程の空き状況と見積もりを尋ねている。",
-"p7-109": "1通目に「約60人の社員が参加する見込み」と明記されている。",
-"p7-110": "1通目では講演者のReyes博士は金曜日しか都合がつかないとされ、2通目では3月13日（金）は満室で、空いているのは3月14日（土）と3月20日（金）とあるため、条件に合うのは3月20日である。",
-"p7-111": "2通目のRoom A料金85,000円と、1通目の参加者60人に2通目のランチ1人1,800円を掛けた108,000円を合計すると193,000円になる。",
-"p7-112": "2通目には収容人数（120人）、デポジットの期限（5営業日以内）、ランチ料金（1,800円）への言及があるが、平日割引については書かれていない。",
-"p7-113": "広告は京都紅葉ツアーの日程・料金・特典を挙げて、参加を呼びかける内容である。",
-"p7-114": "広告には、料金に往復バス送迎、ホテル2泊、毎朝の朝食が含まれるとある。茶道体験は追加料金が必要である。",
-"p7-115": "広告には10月31日までの予約で10％の早期予約割引とあり、Andersenさんのメールは10月28日付であるため、締切前の予約だと分かる。",
-"p7-116": "広告の料金68,000円×2人＝136,000円に早期割引10％を適用すると122,400円となり、メールで希望した茶道体験4,000円×2人＝8,000円を加えると130,400円になる。",
-"p7-117": "Andersenさんはメールでベジタリアン食の可否をわざわざ尋ねており、広告には食事の選択肢についての記載がないことが分かる。",
-"p7-118": "通知は人事部が、4月に開かれる4つの研修ワークショップとその申込方法を社員に知らせる内容である。",
-"p7-119": "通知に、申込は3月28日（金）までに社内ポータルで完了させることと明記されている。",
-"p7-120": "通知では全ワークショップがSeminar Room Bで開催される予定だったが、3月24日更新の最終日程表ではData Analysisは402号室に変更されている。",
-"p7-121": "通知に「各社員が申し込めるのは最大2つまで」とあり、メールによればNakamuraさんはすでに2つ申し込んでいるため、3つ目の追加はできない。",
-"p7-122": "メールでNakamuraさんは4月15日午後に顧客との会議があると述べており、日程表ではProject Managementが4月15日午前9時30分から午後4時30分に開催されるため、時間が重なっている。"
+ "p5-01": "reviewed は動詞なので、動作の程度を表す副詞 thoroughly が入ります。thorough は形容詞、thoroughness は名詞です。",
+ "p5-02": "by the time＋現在形が未来の期限を示しており、その時点までの完了を表す未来完了 will have compiled が適切です。",
+ "p5-03": "within＋期間で「その期間以内に」という意味になります。within 30 days は『30日以内に』です。",
+ "p5-04": "後ろに主語＋動詞の完全な節が続き、前後が逆接なので接続詞 Although が入ります。Despite と Because of の後ろには名詞が必要です。",
+ "p5-05": "空欄は applicants と résumés の所有関係を表すため whose が適切です。whose résumés で『履歴書が～である応募者』となります。",
+ "p5-06": "delivery record と自然に結びつき『信頼できる納品実績』を表す reliable が文脈に合います。",
+ "p5-07": "complete a form は『用紙に記入する』という定番の組み合わせです。fulfill や achieve は form を目的語に取りません。",
+ "p5-08": "consider は目的語に動名詞を取るため、consider postponing の形が正解です。",
+ "p5-09": "照合を求めた理由は二つの予算見積もりが一致していなかったことなので、inconsistent『不一致の』が適切です。",
+ "p5-10": "The ___ of ... が主語になっているため名詞 distribution が必要です。",
+ "p6-11": "Saturday, August 22 を後ろから説明する分詞構文で、beginning at 8:00 A.M.『午前8時開始で』が自然です。",
+ "p6-12": "直後に『箱詰めされていない品には追加料金』とあるため、事前に机の中身を梱包するよう依頼する文が最も自然につながります。",
+ "p6-13": "標準保険で損害を補償する内容と、高額な電子機器には適用されない内容が対比されるため However が適切です。",
+ "p6-14": "modify the schedule で『予定を変更する』という意味になり、連絡先を案内する文脈に合います。",
+ "p7-15": "冒頭で7月1日から経費精算を紙ではなく ExpenseHub で行うと説明しているため、提出方法の変更を知らせることが目的です。",
+ "p7-16": "本文の at the time each expense is incurred が『各経費が発生した時』を意味します。",
+ "p7-17": "参加は任意ですが、頻繁に出張する社員には strongly recommended とされているため、そうした社員に最も有用だと分かります。",
+ "p7-18": "Ms. Brandt は1,000部を超える注文に割引があるか尋ねています。reduced pricing は discount の言い換えです。",
+ "p7-19": "返信には10％割引が already been applied とあり、提示価格には依頼した割引がすでに反映されています。",
+ "p7-20": "再生紙の入荷は3月27日予定で印刷に5営業日かかり、4月7日までの配送を保証できないため、希望日より遅れる可能性があります。",
+ "p5-21": "responded を修飾する副詞 promptly『迅速に』が必要です。prompt は形容詞です。",
+ "p5-22": "空港へ出発した時点より前に3件の会議を終えていたため、過去の基準点より前の完了を表す過去完了 had conducted が適切です。",
+ "p5-23": "between A and B で『AとBの間』を表します。between 2:00 P.M. and 5:00 P.M. が正しい形です。",
+ "p5-24": "provided that は『～という条件で』を表し、正午までに検査が終われば出荷するという条件関係に合います。",
+ "p5-25": "前置詞 with の目的語になる関係代名詞が必要なので whom が適切です。with whom の形で使います。",
+ "p5-26": "request a full refund は『全額返金を求める』という定番表現です。空欄には名詞が必要です。",
+ "p5-27": "make a decision で『決定する』という固定表現になります。",
+ "p5-28": "Only after を文頭に置くと主節が倒置になり、助動詞 did が主語 the manager の前に出ます。",
+ "p5-29": "Each department は単数扱いなので、対応する所有格は its です。",
+ "p5-30": "主語の中心は単数の A series なので動詞は is になります。workshops に引っ張られないことがポイントです。",
+ "p5-31": "名詞 assistance を修飾する形容詞 financial が必要です。financial assistance で『金銭的支援』です。",
+ "p5-32": "every day が習慣・通常の時刻表を示すため、現在形 opens が適切です。",
+ "p5-33": "in addition to は『～に加えて』という固定表現です。",
+ "p5-34": "『インストールで問題が起きた場合は連絡してください』という条件を表す if が適切です。",
+ "p5-35": "前置詞 of の目的語として施設を受ける関係代名詞 which が必要です。several rooms of which の形になります。",
+ "p5-36": "be designed to の後ろには動詞の原形が入り、reduce the amount of time で『時間を減らす』となります。",
+ "p5-37": "take advantage of は『～を活用する』という固定表現です。",
+ "p5-38": "expect to do の形を取るため、to complete が適切です。",
+ "p5-39": "seats は数えられる複数名詞で、残数が少ないことを表す a few が適切です。a little は数えられない名詞に使います。",
+ "p5-40": "neither A nor B では通常、動詞を近い主語 B に一致させます。sales representatives が複数で、yesterday が過去なので were です。",
+ "p5-41": "redesigned を修飾する副詞 completely が必要です。",
+ "p5-42": "Since joining ... が過去から現在までの期間を示すため、現在完了 has led が適切です。",
+ "p5-43": "until further notice は『追って通知があるまで』という定番表現です。",
+ "p5-44": "『天候が改善しない限り屋内へ移す』という意味なので Unless が適切です。unless は if ... not に相当します。",
+ "p5-45": "空欄は人 employee を受け、後ろの submitted の主語になるため who が適切です。",
+ "p5-46": "需要増加を受けて生産を増やす文脈なので、動詞 expand『拡大する』が適切です。",
+ "p5-47": "review the terms で『条件をよく確認する』という自然な組み合わせになります。",
+ "p5-48": "ask 人 to do『人に～するよう頼む』の形なので to reserve が入ります。",
+ "p5-49": "the ___ of の空欄には名詞が必要で、feasibility『実現可能性』が適切です。",
+ "p5-50": "If＋過去完了は過去の事実に反する条件を表し、主節は would have＋過去分詞になります。",
+ "p5-51": "ウェブサイト上を表すときは前置詞 on を使い、on the company's website となります。",
+ "p5-52": "Patel氏とGomez氏の異なる役割を対比しているため whereas『一方で』が適切です。",
+ "p5-53": "warehouse を場所として受け、そこで部品が保管されることを示す関係副詞 where が適切です。",
+ "p5-54": "kitchen is being renovated で『厨房が改装されている』という受動進行形になります。",
+ "p5-55": "take responsibility for は『～の責任を負う』という固定表現です。",
+ "p5-56": "recommend that＋主語＋動詞の原形という形なので wear が正解です。",
+ "p5-57": "名詞 explanation を修飾する形容詞 clear が必要です。remarkably はその形容詞をさらに修飾しています。",
+ "p5-58": "usually が習慣を示し、主語 The customer service team は単数なので三人称単数現在の responds が適切です。",
+ "p5-59": "apply to は『～に適用される』という固定表現です。",
+ "p5-60": "改装工事が別の階で進んでいる間も営業するという同時進行を表す while が適切です。",
+ "p5-61": "十分なテスト期間を確保できないほど計画が野心的だった、という意味なので ambitious が適切です。",
+ "p5-62": "conduct a survey は『調査を実施する』という定番の組み合わせです。",
+ "p5-63": "否定的な Not until が文頭に出ると主節は倒置になり、could the team begin の語順になります。",
+ "p5-64": "installed を修飾する副詞 easily が必要です。easy は形容詞です。",
+ "p5-65": "提示した時点まで6か月間開発を続けていたので、過去完了進行形 had been developing が適切です。",
+ "p5-66": "complimentary はホテルなどで『無料の』を意味し、complimentary shuttle service で無料送迎サービスとなります。",
+ "p5-67": "pay attention to は『～に注意を払う』という固定表現です。",
+ "p5-68": "the ___ of の空欄には名詞が必要で、accuracy『正確さ』が適切です。",
+ "p5-69": "address concerns は『懸念に対処する』という自然な組み合わせです。",
+ "p5-70": "allow 人 to do『人が～することを可能にする』の形なので to attend が入ります。",
+ "p6-15": "カンマの後ろから workshop を補足説明する非制限用法の関係節で、which will be held『開催される予定の』が適切です。",
+ "p6-16": "前文の研修内容につながり、後文のロールプレイにも自然につながるのは、顧客フィードバックを基にプログラムを開発したという文です。",
+ "p6-17": "9月25日までの提出を求めた後、その日以降の変更には承認が必要という制限を加えるため However が適切です。",
+ "p6-18": "consult the portal で『ポータルを参照する』という意味になり、詳細情報の確認方法として自然です。",
+ "p6-19": "recommend の後ろには動名詞を取れるため、recommend renewing『更新することを勧める』が適切です。",
+ "p6-20": "前文の15％割引が年間更新者向けであることを補足するため、月額プランは対象外という文が自然です。",
+ "p6-21": "有効な支払い情報を提供しない場合は更新できない、という結果を表す Otherwise『そうでなければ』が適切です。",
+ "p6-22": "contact our customer support team で『顧客サポートに連絡する』という自然な表現になります。",
+ "p6-23": "入口を利用するという意味なので use the west entrance が最も自然です。",
+ "p6-24": "西側入口を使う来訪者への案内として、駐車場から正しい入口へ誘導する仮設標識の文が自然につながります。",
+ "p6-25": "後方道路が舗装工事される結果、大型配送を別日に移す必要があるため As a result が適切です。",
+ "p6-26": "不便を詫びた後に appreciate your patience『ご理解・ご辛抱に感謝します』と結ぶのが定番です。",
+ "p7-21": "日時、会場、参加方法、著者サイン会などを案内しているため、図書館イベントの告知が主目的です。",
+ "p7-22": "本文に After that time, unclaimed seats may be offered to walk-in visitors と明記されています。",
+ "p7-23": "図書館の駐車場が工事中で、市営ガレージの利用を勧めているため、図書館から離れた場所に駐車する可能性があります。",
+ "p7-24": "メールと請求書の両方で adjustable monitor stands が未着・back ordered と示されています。",
+ "p7-25": "Mira は未着のスタンドが届くまで、その分の支払いを保留するよう依頼しています。",
+ "p7-26": "請求書で500ドルを超える注文は配送料免除とあり、実際に delivery fee が waived なので合計は500ドル超と推測できます。",
+ "p7-27": "本文に8時10分発は8時35分に出発し、すべての各駅に停車すると明記されています。",
+ "p7-28": "本文の may be used on any other ... service on the same day が『同日の別便に使える』ことを示します。",
+ "p7-29": "土曜日の9時20分発の急行は canceled とあるため、その便を予定していた乗客が変更を必要とします。",
+ "p7-30": "パッケージ特典として complimentary breakfast が明記されています。meeting-room rental は含まれません。",
+ "p7-31": "Ms. Morgan は無料シャトルの運行時間と、会議室のレンタル料金という二つのサービスについて尋ねています。",
+ "p7-32": "パッケージ案内に Meeting-room rental is not included と明記されているため、4月19日の会議室は対象外です。",
+ "p7-33": "全デザイン部門社員がバージョン6.4を使う必要があることと更新方法を案内しているため、必須更新の告知が目的です。",
+ "p7-34": "リモート勤務者は火曜朝までに updater を開き、画面の指示に従うよう本文に明記されています。",
+ "p7-35": "インストール中にコンピューターが再起動し、未保存の作業が失われるため、事前保存が必要です。",
+ "p7-36": "9月10日までにオンライン登録した学生と卒業して間もない人は無料と案内されています。",
+ "p7-37": "Ms. Park はクラブ会員に bring a printed résumé と直接伝えています。",
+ "p7-38": "イベント案内の公式履歴書添削と、Park氏の会社による非公式な助言は別であり、同社は公式プログラムに参加していません。",
+ "p7-45": "冒頭で will open three new locations とあり、記事全体が店舗拡大の発表を伝えているため、ベーカリー事業の拡大が主題です。",
+ "p7-46": "Unlike the existing shops, the new locations will include small classroom spaces where customers can take baking courses と明示されています。",
+ "p7-47": "Founder and CEO Maria Chen started Golden Crust in 2011, selling loaves from a stall at a Portland farmers market とあります。オースティンは初の州外店舗であり、最初の店ではありません。",
+ "p7-48": "I am writing to request a change to our regular delivery arrangement と冒頭で述べ、土曜から金曜への変更を依頼しています。",
+ "p7-49": "If you confirm the new schedule by October 28, there will be no additional charge とあり、28日までの確認が追加料金なしの条件です。",
+ "p7-50": "2通目に、金曜の交通量のため deliveries scheduled after 2:00 P.M. sometimes arrive later than planned とあります。午前の枠は通常どおり利用可能です。",
+ "p6-35": "主語の位置なので主格の they が必要です。their は所有格、them は目的格、themselves は再帰代名詞です。",
+ "p6-36": "直前が講師からのコメント、直後が登録の案内という流れの中で、持ち物に関する注意事項が最も自然につながります。他の選択肢は話題がずれています。",
+ "p6-37": "期限を表すのは by（〜までに）です。until は継続の終点を表すため、visit のような一時的な動作の期限には使えません。",
+ "p6-38": "your の後ろには名詞が必要です。participation は「参加」という名詞、participant は人を表す名詞で文意に合いません。",
+ "p7-51": "通知はマラソン当日の通行止め対象道路と時間帯を中心に伝えており、住民への周知が目的です。",
+ "p7-52": "Drivers who normally use these roads are advised to use the East Bypass instead とあります。駐車許可証が必要なのはコース沿いの住民です。",
+ "p7-53": "Residents who live along the marathon route and need to travel on Sunday morning should contact the event office by October 12 と明示されています。",
+ "p7-54": "Students must bring their own aprons とあります。材料費は受講料に含まれています。",
+ "p7-55": "メールでは、土曜午前は仕事で参加できないことと、ナッツアレルギーがあることを伝え、参加可能なコースについて尋ねています。",
+ "p7-56": "Ross氏は土曜午前に仕事があるため、土曜開催の Baking Basics には参加できません。日曜開催の World Cuisine が唯一参加可能なコースです。",
+ "p7-57": "Now leasing ... units とあり、賃貸物件の募集広告です。",
+ "p7-58": "including water and parking と明示されています。電気・インターネット・家具については記載がありません。",
+ "p7-59": "Applications submitted during the open house will have the $50 application fee waived とあります。",
+ "p7-60": "メールの主旨は、クライアントの同意で期限が1週間延びたことの通知です。延長を依頼するメールではありません。",
+ "p7-61": "the review meeting ... will be moved to next Tuesday at 10:00 A.M. とあります。11月20日はレポートの期限です。",
+ "p7-62": "If the new deadline causes any problems ..., please let me know by Wednesday とあります。担当部分の確認は期限を切られていません。",
+ "p7-63": "Applicants must have at least three years of customer service experience が条件です。ホテル経験や学位は条件ではありません。",
+ "p7-64": "I would like to apply for the customer support representative position と、応募のメールです。",
+ "p7-65": "求人は3年以上の経験を要求し、Fernandez氏はホテルのフロント（顧客対応）を4年経験しています。学位や資格の記載はありません。",
+ "p7-66": "記事は10周年のイベントと、来春からの第2会場・水曜夜間開催という拡大計画が中心です。",
+ "p7-67": "more than forty local vendors とあります。3,000は来場者数、8は2016年当初の屋台数です。",
+ "p7-68": "starting next spring, the market will also open on Wednesday evenings at a second location とあります。移転ではなく追加開催です。",
+ "p6-39": "主語 Your session は「予定される」側なので受動態 is scheduled が正解。",
+ "p6-40": "後ろが完全な文なので接続詞が必要。会場変更と日程不変は対比の関係で Although が正解（Despite / Because of は名詞句用）。",
+ "p6-41": "「セッションの間ずっと」サポートするという意味で、期間を表す during が正解。",
+ "p6-42": "直前が「10月10日までにスライドを送ってください」という文なので、その期限を過ぎた場合の扱いを述べる文が入る。",
+ "p7-72": "通知の冒頭で本社移転（relocation）が発表されており、文書全体がその日程と準備についての案内であるため、目的はオフィス移転の発表である。",
+ "p7-73": "本文に「all employees are asked to remove every personal item from their desks by 5:00 P.M. on Friday, March 13」と明記されている。",
+ "p7-74": "新オフィスは中央駅から徒歩5分で、駅との間にシャトルバスも運行するとあるため、公共交通機関で通えることが推測できる。",
+ "p7-75": "広告は語学学校の講座登録の案内で、対象は「adult learners（大人の学習者）」と明記されている。",
+ "p7-76": "「each class is limited to eight students」と、夜間会話クラスの定員が8名に限られていることが明記されている。",
+ "p7-77": "「Register by January 31 and receive a 15 percent discount on tuition」と、1月31日までの登録で授業料が15%割引になると明記されている。",
+ "p7-78": "件名が「Delivery of Order #88412」で、本文でも届いていない注文の状況を尋ねているため、未着の注文についての問い合わせである。",
+ "p7-79": "注文時は「5〜7営業日」で届くと表示されていたのに、4月2日の注文が4月16日になっても届いていないと述べており、当初の予定より遅れていることが分かる。",
+ "p7-80": "本文の「I have attached a copy of my purchase receipt to this e-mail」と、購入時の領収書のコピーを添付したことが明記されている。",
+ "p7-81": "記事はメープルストリートに開店したホシノ・ベーカリー・カフェの初日の様子を報じており、主題は新しいカフェの開店である。",
+ "p7-82": "「coffee made from beans roasted at the Tanaka Farm, located just outside the city」と、近郊の農園で焙煎された豆を使うことが明記されている。",
+ "p7-83": "星野さんは「spent twelve years working as a baker at several well-known hotels」とあり、以前パン職人として働いていたことが推測できる。",
+ "p7-84": "案内は特別展「Colors of the Sea」の会期・料金・ワークショップを告知するもので、目的は特別展の発表である。",
+ "p7-85": "会期、子どもの料金、週末のワークショップには言及があるが、キュレーター（学芸員）の名前は本文のどこにも出てこない。",
+ "p7-86": "平日は大人料金が1,200円から1,000円に割引されるため、大人2名で2,000円、子ども（6〜12歳）は600円で、合計は2,600円になる。",
+ "p7-87": "求人広告の見出しが「DELIVERY DRIVERS」の募集であり、職種は配送ドライバーである。",
+ "p7-88": "Requirements の筆頭に「A valid commercial driver's license (Class B or above)」とあり、商用運転免許が必須要件である。",
+ "p7-89": "「New drivers receive two weeks of paid training, during which they ride with an experienced driver」と、経験者同乗の有給研修が最初の期間に提供されることが明記されている。",
+ "p7-90": "冒頭で、木曜日の会議が金曜日に変更されたことが明記されており、このメールの目的は日程変更の連絡である。",
+ "p7-91": "本文に 'moved to Friday, March 13 at 2:00 p.m.' とあり、変更後の日時は3月13日（金）午後2時である。",
+ "p7-92": "本文に 'Please bring the updated sales figures for February' とあり、持参するよう求められているのは2月の最新の売上数字である。",
+ "p7-93": "冒頭に 'revise fares ... beginning Wednesday, April 1' とあり、新運賃の適用開始は4月1日である。",
+ "p7-94": "10回券は24ドルなので1回あたり2.40ドル。通常の片道運賃2.75ドルとの差額は0.35ドルになる。",
+ "p7-95": "本文に 'Fares for seniors and students will remain unchanged' とあり、高齢者（と学生）の運賃は変更されない。",
+ "p7-96": "スズキのグリルは 'excellent — fresh, light' と評されており、新鮮で絶品だったと述べられている。",
+ "p7-97": "本文に 'has quickly become one of the most talked-about dining spots' とあり、開店以来話題、すなわち人気が出ていると推測できる。",
+ "p7-98": "バクラヴァについては 'not overly sweet'（甘すぎなかった）と書かれており、「甘すぎた」という選択肢が誤りである。",
+ "p7-99": "冒頭に 'More than 1,200 people gathered' とあり、参加者は1,200人以上である。",
+ "p7-100": "今年の総額は54,000ドルで、昨年を9,000ドル上回った。よって昨年は 54,000 − 9,000 ＝ 45,000ドルである。",
+ "p7-101": "主催者の発言として 'buy new equipment ... and to fund its weekend play program' とあり、お金は機器の購入と遊びプログラムの資金に使われる。",
+ "p7-102": "セール期間は 'from January 16 to January 25' とあり、終了日は1月25日である。",
+ "p7-103": "ヘイブンソファのセール価格は900ドル。新規カードの追加10％オフを適用すると 900 × 0.9 ＝ 810ドルになる。",
+ "p7-104": "本文に 'spend $499 or more will receive free delivery' とあり、499ドル以上の注文は配送が無料になる。",
+ "p7-105": "所要時間は約45分なので、9時30分までに着くには8時45分までに出発する必要がある。30分間隔の便では、8時30分発（9時15分着）が最も遅い便である。",
+ "p7-106": "本文に '$6 for children under 12' とあり、12歳未満の子どもの片道料金は6ドルである。",
+ "p7-107": "本文に 'drivers do not sell tickets' と明記されており、チケットを運転手から買うことはできない。",
+ "p7-108": "1通目でWhitfieldさんは、研修セミナーのためにSakura Hallの部屋を予約したいと述べ、日程の空き状況と見積もりを尋ねている。",
+ "p7-109": "1通目に「約60人の社員が参加する見込み」と明記されている。",
+ "p7-110": "1通目では講演者のReyes博士は金曜日しか都合がつかないとされ、2通目では3月13日（金）は満室で、空いているのは3月14日（土）と3月20日（金）とあるため、条件に合うのは3月20日である。",
+ "p7-111": "2通目のRoom A料金85,000円と、1通目の参加者60人に2通目のランチ1人1,800円を掛けた108,000円を合計すると193,000円になる。",
+ "p7-112": "2通目には収容人数（120人）、デポジットの期限（5営業日以内）、ランチ料金（1,800円）への言及があるが、平日割引については書かれていない。",
+ "p7-113": "広告は京都紅葉ツアーの日程・料金・特典を挙げて、参加を呼びかける内容である。",
+ "p7-114": "広告には、料金に往復バス送迎、ホテル2泊、毎朝の朝食が含まれるとある。茶道体験は追加料金が必要である。",
+ "p7-115": "広告には10月31日までの予約で10％の早期予約割引とあり、Andersenさんのメールは10月28日付であるため、締切前の予約だと分かる。",
+ "p7-116": "広告の料金68,000円×2人＝136,000円に早期割引10％を適用すると122,400円となり、メールで希望した茶道体験4,000円×2人＝8,000円を加えると130,400円になる。",
+ "p7-117": "Andersenさんはメールでベジタリアン食の可否をわざわざ尋ねており、広告には食事の選択肢についての記載がないことが分かる。",
+ "p7-118": "通知は人事部が、4月に開かれる4つの研修ワークショップとその申込方法を社員に知らせる内容である。",
+ "p7-119": "通知に、申込は3月28日（金）までに社内ポータルで完了させることと明記されている。",
+ "p7-120": "通知では全ワークショップがSeminar Room Bで開催される予定だったが、3月24日更新の最終日程表ではData Analysisは402号室に変更されている。",
+ "p7-121": "通知に「各社員が申し込めるのは最大2つまで」とあり、メールによればNakamuraさんはすでに2つ申し込んでいるため、3つ目の追加はできない。",
+ "p7-122": "メールでNakamuraさんは4月15日午後に顧客との会議があると述べており、日程表ではProject Managementが4月15日午前9時30分から午後4時30分に開催されるため、時間が重なっている。",
+ "p6-43": "予約の概要がすでに添付されている文脈なので、依頼を「受け取った」ことを示す現在完了 have received が正解。",
+ "p6-44": "後ろが完全な文で、理由を表す接続詞が必要。到着が分散することが専用デスクを置く理由なので Since が正解（Despite は名詞句用、Even though は対比で意味が合わない）。",
+ "p6-45": "料金（rate）を下げる意味で結びつくのは reduced で、a reduced rate（割引料金）が定番の組み合わせ。narrowed / shortened / weakened は rate と結びつかない。",
+ "p6-46": "直前がハーバールームでのディナーの話、直後が「その部屋を押さえるか」の確認なので、部屋の収容人数と眺めを説明する文が入る。",
+ "p6-47": "主語のプログラムは「導入される」側であり、6月2日開始という未来の話なので、未来の受動態 will be introduced が正解。",
+ "p6-48": "「参加は任意だが、全員の参加を期待する」という譲歩の関係なので Although が正解。",
+ "p6-49": "食品の残りかすが再利用可能な材料全体を使えなくするという意味では contaminate（汚染する）が正解。",
+ "p6-50": "直前で添付された「ガイド」に言及しているので、そのガイド（it）をデスク近くに掲示するよう求める文が入る。",
+ "p6-51": "「申請が審査対象になる前に、手順を完了しなければならない」という順序関係なので before が正解（until だと意味が逆になる）。",
+ "p6-52": "主語の applications は「提出される」側なので、受動態 must be submitted が正解。",
+ "p6-53": "書類のコピーを申請に添える動作は attach が定番で、connect / join / fasten は物理的につなぐ意味で書類には使わない。",
+ "p6-54": "直前が「4月18日午後5時必着」という締切の文なので、締切を過ぎた申請の扱いを述べる文が入る。",
+ "p6-55": "主語の permits は「更新される」側なので、受動態 can be renewed が正解。",
+ "p6-56": "後ろに or in person と選択肢が並ぶので、「〜であれ〜であれ」を表す Whether が正解。",
+ "p6-57": "記録（record）を新しい情報に合わせて直すのは update で、renew は許可証自体、correct は誤りの訂正、replace は交換を指すため合わない。",
+ "p6-58": "直前が新しいステッカーを貼る指示、直後が無許可駐車への警告なので、古いステッカーをはがすよう求める文が入る。",
+ "p7-123": "記事は6月14日に一般公開されたレッサーパンダの生息エリア「Bamboo Grove」の開設を報じており、主題は新しい生息エリアのオープンである。",
+ "p7-124": "本文に飼育員の解説が「at 11:00 A.M. and 2:30 P.M. every day」と明記されている。",
+ "p7-125": "会員は一般公開（6月14日）に先立つ6月12日と13日にプレビューへ招待されたとあるため、公開前に見学できることが推測できる。",
+ "p7-126": "案内は住民が自分で申告書を作成できるよう支援する「free seminar（無料セミナー）」への参加を呼びかけるものである。",
+ "p7-127": "「Each session is limited to forty participants」と、各回は40名までと明記されている。",
+ "p7-128": "持参書類、開催日、登録方法には言及があるが、託児サービスについては本文のどこにも書かれていない。",
+ "p7-129": "広告は新規開店したグルーミングサロンのサービスと料金を紹介しており、目的はそのサービス宣伝である。",
+ "p7-130": "中型犬のフルグルームは75ドル、歯のクリーニング10ドル、抜け毛ケア20ドルで、合計は75＋10＋20＝105ドルになる。",
+ "p7-131": "爪切りは「on a walk-in basis, with no appointment needed（予約不要）」と説明されており、walk-inは予約なしに来店する客を指す。",
+ "p7-132": "本文にシーズンには「eight concerts（8回のコンサート）」が含まれると明記されている。",
+ "p7-133": "特典として、1週間前までに連絡すれば「exchange any ticket for a different concert date at no charge（無料で別の日付へ交換可）」と明記されている。",
+ "p7-134": "シーズンチケットは240ドルで、単券で8回分買うと320ドルになるため、保有者の方が支払額は少ないと推測できる。",
+ "p7-135": "通知は過熱して火災の危険があるヒーターのリコールを伝えるもので、目的は安全上の問題への警告である。",
+ "p7-136": "「stop using it immediately and unplug it」と、直ちに使用を中止してプラグを抜くことが最初にすべきこととして明記されている。",
+ "p7-137": "型番、販売期間、返金方法には言及があるが、自宅で修理するサービスについては本文のどこにも書かれていない。",
+ "p7-138": "募集は出版社での夏季インターンシップの職種を募るもので、目的はインターン募集の広告である。",
+ "p7-139": "「Editorial applicants must also submit a writing sample」と、編集部門の応募者にはライティングサンプルの提出が必須と明記されている。",
+ "p7-140": "応募先とともに「by April 15」と、締切が4月15日であると明記されている。",
+ "p7-141": "記事は市民農園の区画登録が3月1日に始まることを伝えており、主題は区画登録の開始である。",
+ "p7-142": "「A standard plot ... costs $30 for the season」と、標準区画は1シーズン30ドルと明記されている。",
+ "p7-143": "3月15日までの申込が区画数を超えた場合は抽選で割り当てるとあるため、抽選になる可能性があることが推測できる。",
+ "p7-144": "広告は2月28日までの予約で国内線が最大30％割引になる春のセールを宣伝するものである。",
+ "p7-145": "条件として「Sale tickets are nonrefundable（セールチケットは払い戻し不可）」と明記されている。",
+ "p7-146": "「Book by February 28 to save up to 30 percent」と、割引には2月28日までの予約が必要と明記されている。",
+ "p7-147": "案内は市内のアマチュア料理人に料理コンテストへの参加を呼びかけるもので、目的はコンテストの告知と参加募集である。",
+ "p7-148": "「The first-place winner will receive a cash prize of $500」と、優勝者には現金500ドルが贈られると明記されている。",
+ "p7-149": "参加費、締切、主材料には言及があるが、審査員の名前は本文のどこにも出てこない。",
+ "p7-150": "メールはホリデーパーティーへの招待と、12月2日までの出欠返信の依頼が主題である。",
+ "p7-151": "「by completing the short RSVP form ... by Monday, December 2」と、返信期限が12月2日と明記されている。",
+ "p7-152": "返信時にゲストの名前と「any dietary requirements（食事制限）」を示すよう求められている。",
+ "p7-153": "広告は市立アクアティックセンターの水泳レッスンのレベル・日程・料金を紹介するものである。",
+ "p7-154": "グループクラスは1回15ドル×8回＝120ドル、登録料10ドルを加え、早期割引20ドルを引くと、120＋10－20＝110ドルになる。",
+ "p7-155": "「To join the Intermediate level, students must be able to swim 25 meters using freestyle」と、中級の条件が明記されている。",
+ "p7-156": "第1のパッセージは出発から帰校までの時刻を並べた遠足の日程表であり、目的はスケジュールの提示である。",
+ "p7-157": "日程表に「The bus will leave the school at 8:30 A.M.」と、バスの出発時刻が明記されている。",
+ "p7-158": "保護者へのお知らせに「Please pay the fee through the school office by October 10」と、支払期限が10月10日と明記されている。",
+ "p7-159": "案内は猛暑の期間に開設されるクーリングセンターの場所と時間を住民に知らせるものである。",
+ "p7-160": "「open every day from 9:00 A.M. to 8:00 P.M.」と、閉館時刻が午後8時と明記されている。",
+ "p7-161": "所在地、無料の飲料水、運営日程には言及があるが、無料の食事の提供については本文のどこにも書かれていない。",
+ "p7-162": "第1セクションは料金・保険・燃料・返却遅延の規定を列挙した文書であり、目的はレンタル料金と規定の説明である。",
+ "p7-163": "第1セクションに「After that, a late-return fee of $13 per hour applies」と、59分の猶予を過ぎると1時間13ドルの料金がかかると明記されている。",
+ "p7-164": "第2セクションのメールで、ミッチェルさんは誤って加算されたと思われる給油料金を請求書から取り除くよう求めている。",
+ "p7-165": "第1セクションでは給油料金は「借りたときより燃料が少ない状態で返却された場合」にのみ適用されるとされ、第2セクションでは彼女が返却直前に満タンにしたと述べているため、この料金は誤りだと考えている。",
+ "p7-166": "第1セクションの猶予期間は59分で、第2セクションによれば彼女の返却は午前10時5分（期限の5分後）だったため、返却遅延料金は発生しないと推測できる。",
+ "p7-167": "第1セクションはベネットさん宛ての見積書で、キッチン改装の項目と料金を詳細に提示している。",
+ "p7-168": "第1セクションに「A deposit of 30 percent of the total is due before work begins」と、工事開始前に総額の30%の手付金が必要だと明記されている。",
+ "p7-169": "第2セクションのメールで、ベネットさんは石英（クォーツ）のカウンタートップを花崗岩（グラニット）のオプションに変更するよう求めている。",
+ "p7-170": "第1セクションの合計13,700ドルから石英の3,400ドルを差し引き、花崗岩の3,900ドルを加えると14,200ドルになる。",
+ "p7-171": "第1セクションには9月20日までに依頼された素材変更はスケジュールに影響しないとあり、第2セクションの変更依頼は9月12日付けのメールによるものなので期限内であり、開始日と終了日は変わらないと推測できる。",
+ "p7-172": "第1セクションはメリディアン財団の奨学金プログラムを発表し、学生に応募を呼びかける告知文である。",
+ "p7-173": "第1セクションに「Each scholarship provides $5,000 per year and may be renewed for up to four years」と明記されている。",
+ "p7-174": "第2セクションの必要書類リストには成績証明書、推薦状2通、世帯収入の証明が含まれるが、パスポートのコピーは挙げられていない。",
+ "p7-175": "第1セクションの資格条件は最終学年GPA3.5以上と2027年秋の1年生入学であり、第3セクションで田中さんはGPA3.8で卒業し2027年秋に入学予定だと述べている。",
+ "p7-176": "第1セクションの資格に卒業年度の制限はなく学位プログラムへの在籍歴がないことが条件であり、第2セクションでは「最も最近通った学校」の成績証明書の提出が求められているため、彼女には資格があり2025年の高校の成績証明書を提出すべきだと推測できる。"
 };
 
 /* =====================================================================
@@ -6161,6 +10723,1150 @@ const LISTENING_AUDIO = {
    "特別な介助が必要なお客様は、できるだけ早く18番ゲートのカウンターへお越しください。",
    "ご不便をおかけして申し訳ありません。ノーザン航空をご利用いただきありがとうございます。"
   ]
+ },
+ "lx-p1-19": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "A. A woman is planting seeds in a garden. B. A woman is watering plants with a watering can. C. A woman is picking vegetables from a plant. D. A woman is spraying water with a hose."
+   }
+  ],
+  "jaSegments": [
+   "A. 女性が庭に種をまいています。 B. 女性がじょうろで植物に水をやっています。 C. 女性が植物から野菜を摘んでいます。 D. 女性がホースで水をまいています。"
+  ]
+ },
+ "lx-p1-20": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "A. A man is singing into a microphone on a stage. B. A man is listening to music through headphones. C. A man is playing a guitar outdoors. D. A man is carrying a guitar case down a street."
+   }
+  ],
+  "jaSegments": [
+   "A. 男性がステージでマイクに向かって歌っています。 B. 男性がヘッドホンで音楽を聞いています。 C. 男性が屋外でギターを弾いています。 D. 男性がギターケースを持って通りを歩いています。"
+  ]
+ },
+ "lx-p1-21": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "A. People are waiting at a bus stop. B. People are getting on a bus. C. People are crossing a street at a crosswalk. D. People are sitting at tables outside a café."
+   }
+  ],
+  "jaSegments": [
+   "A. 人々がバス停で待っています。 B. 人々がバスに乗り込んでいます。 C. 人々が横断歩道で通りを渡っています。 D. 人々がカフェの外のテーブルに座っています。"
+  ]
+ },
+ "lx-p1-22": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "A. A woman is typing on a computer keyboard. B. A woman is reading a book at her desk. C. A woman is writing in a planner. D. A woman is talking on the telephone at her desk."
+   }
+  ],
+  "jaSegments": [
+   "A. 女性がコンピューターのキーボードを打っています。 B. 女性がデスクで本を読んでいます。 C. 女性が手帳に書き込んでいます。 D. 女性がデスクで電話で話しています。"
+  ]
+ },
+ "lx-p1-23": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "A. A man is repairing a car's tire. B. A man is spraying water on a car. C. A man is driving a car out of a garage. D. A man is putting fuel into a car."
+   }
+  ],
+  "jaSegments": [
+   "A. 男性が車のタイヤを修理しています。 B. 男性が車に水をかけています。 C. 男性が車をガレージから運転して出しています。 D. 男性が車に燃料を入れています。"
+  ]
+ },
+ "lx-p1-24": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "A. A woman is pushing a shopping cart down an aisle. B. A woman is choosing vegetables from a shelf. C. A woman is standing behind a checkout counter. D. A woman is paying for groceries with a credit card."
+   }
+  ],
+  "jaSegments": [
+   "A. 女性が通路でショッピングカートを押しています。 B. 女性が棚から野菜を選んでいます。 C. 女性がレジカウンターの後ろに立っています。 D. 女性がクレジットカードで食料品の支払いをしています。"
+  ]
+ },
+ "l2-76": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Where should I park my car? A. In the lot behind the building. B. I parked there yesterday. C. It is a blue sedan."
+   }
+  ],
+  "jaSegments": [
+   "車はどこに停めればいいですか。A. 建物の裏の駐車場です。 B. 昨日そこに停めました。 C. 青いセダンです。"
+  ]
+ },
+ "l2-77": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Have you met the new branch manager yet? A. He manages the sales team. B. The branch is in Osaka. C. Yes, I was introduced to her this morning."
+   }
+  ],
+  "jaSegments": [
+   "新しい支店長にはもう会いましたか。A. 彼は営業チームを管理しています。 B. 支店は大阪にあります。 C. はい、今朝紹介されました。"
+  ]
+ },
+ "l2-78": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Could you print ten copies of this handout? A. The printer is on the third floor. B. Sure, I will have them ready in five minutes. C. I copied the file to my computer."
+   }
+  ],
+  "jaSegments": [
+   "この資料を10部印刷してもらえますか。A. プリンターは3階にあります。 B. もちろん、5分で用意します。 C. ファイルをパソコンにコピーしました。"
+  ]
+ },
+ "l2-79": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Would you prefer a window seat or an aisle seat? A. Yes, I would. B. A window seat, please. C. The flight leaves at noon."
+   }
+  ],
+  "jaSegments": [
+   "窓側の席と通路側の席、どちらがいいですか。A. はい、そうします。 B. 窓側をお願いします。 C. フライトは正午に出発します。"
+  ]
+ },
+ "l2-80": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "How about ordering lunch for the whole team today? A. The team has twelve members. B. I had lunch at noon. C. That is a great idea — I will call the deli."
+   }
+  ],
+  "jaSegments": [
+   "今日はチーム全員分のランチを注文しませんか。A. チームは12人です。 B. 正午にランチを食べました。 C. いいですね。デリに電話します。"
+  ]
+ },
+ "l2-81": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Don’t you think this report is a little too long? A. You are right — I will cut the last section. B. I reported the problem to my boss. C. It took a long time to write."
+   }
+  ],
+  "jaSegments": [
+   "この報告書、少し長すぎると思いませんか。A. おっしゃる通りです。最後の章を削ります。 B. 上司に問題を報告しました。 C. 書くのに長い時間がかかりました。"
+  ]
+ },
+ "l2-82": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "The meeting was moved to Thursday, wasn’t it? A. I moved my desk last week. B. Thursday is a national holiday. C. Yes, it is now at two in the afternoon."
+   }
+  ],
+  "jaSegments": [
+   "会議は木曜日に変更されましたよね。A. 先週机を移動しました。 B. 木曜日は祝日です。 C. はい、今は午後2時からです。"
+  ]
+ },
+ "l2-83": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "I just found out that I passed the certification exam. A. Congratulations! All that studying paid off. B. The exam was held last month. C. You should take the exam again."
+   }
+  ],
+  "jaSegments": [
+   "資格試験に合格したことが分かったんです。A. おめでとうございます！あれだけ勉強した甲斐がありましたね。 B. 試験は先月行われました。 C. もう一度試験を受けた方がいいですよ。"
+  ]
+ },
+ "l2-84": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Would you like me to carry one of those bags for you? A. That would be a big help, thanks. B. The bag is made of leather. C. I bought it at the airport."
+   }
+  ],
+  "jaSegments": [
+   "その荷物を1つ持ちましょうか。A. とても助かります、ありがとう。 B. そのバッグは革製です。 C. 空港で買いました。"
+  ]
+ },
+ "l2-85": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "How much is a one-way ticket to Nagoya? A. About eight thousand yen. B. The train departs from Platform 5. C. It takes two hours by bullet train."
+   }
+  ],
+  "jaSegments": [
+   "名古屋までの片道切符はいくらですか。A. 約8,000円です。 B. 電車は5番ホームから出ます。 C. 新幹線で2時間かかります。"
+  ]
+ },
+ "l2-86": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Who called while I was out of the office? A. I called him twice yesterday. B. A supplier named Mr. Tanaka did. C. The phone is on your desk."
+   }
+  ],
+  "jaSegments": [
+   "私が外出している間に誰が電話してきましたか。A. 昨日彼に2回電話しました。 B. 田中さんという業者さんです。 C. 電話はあなたの机の上にあります。"
+  ]
+ },
+ "l2-87": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Would you mind covering my shift on Saturday? A. The shift starts at nine. B. Not at all — I owe you a favor anyway. C. I covered the table with a cloth."
+   }
+  ],
+  "jaSegments": [
+   "土曜日、私のシフトを代わってもらえませんか。A. シフトは9時に始まります。 B. もちろん構いません。どうせ借りがありますから。 C. テーブルに布をかけました。"
+  ]
+ },
+ "l2-88": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Do you know if the bank is open on Saturdays? A. The bank is across from the post office. B. Yes, but only until one in the afternoon. C. I opened an account last year."
+   }
+  ],
+  "jaSegments": [
+   "その銀行は土曜日も開いているか知っていますか。A. 銀行は郵便局の向かいにあります。 B. はい、ただし午後1時までです。 C. 昨年口座を開きました。"
+  ]
+ },
+ "l2-89": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Will you pay by cash or by credit card? A. By credit card, please. B. It costs forty dollars. C. Yes, I will pay now."
+   }
+  ],
+  "jaSegments": [
+   "現金で払いますか、それともクレジットカードですか。A. クレジットカードでお願いします。 B. 40ドルです。 C. はい、今払います。"
+  ]
+ },
+ "l2-90": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "What caused the power outage last night? A. We lost power for an hour. B. A fallen tree damaged the power lines. C. The lights are very bright."
+   }
+  ],
+  "jaSegments": [
+   "昨夜の停電の原因は何でしたか。A. 1時間停電しました。 B. 倒れた木が電線を傷つけたんです。 C. 明かりがとても明るいです。"
+  ]
+ },
+ "l2-91": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Let’s leave a little early to avoid the rush-hour traffic. A. Good thinking — I will finish up quickly. B. Traffic was heavy yesterday. C. I left my umbrella on the train."
+   }
+  ],
+  "jaSegments": [
+   "ラッシュの渋滞を避けるため、少し早めに出ましょう。A. いい考えですね。急いで片付けます。 B. 昨日は渋滞がひどかったです。 C. 電車に傘を忘れました。"
+  ]
+ },
+ "l2-92": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "You haven’t seen my reading glasses, have you? A. I read the report this morning. B. Glasses are on sale at that store. C. Actually, I think you left them in the break room."
+   }
+  ],
+  "jaSegments": [
+   "私の老眼鏡、見ていませんよね。A. 今朝報告書を読みました。 B. あの店で眼鏡がセール中です。 C. 実は、休憩室に置いてきたと思いますよ。"
+  ]
+ },
+ "l2-93": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Shall I reserve a taxi to take you to the airport? A. The airport is about an hour away. B. I reserved a hotel room. C. Yes, please — for six tomorrow morning."
+   }
+  ],
+  "jaSegments": [
+   "空港までのタクシーを予約しましょうか。A. 空港まで約1時間です。 B. ホテルの部屋を予約しました。 C. お願いします。明日の朝6時に。"
+  ]
+ },
+ "l2-94": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "The elevator is out of order, so we will have to take the stairs. A. The stairs are made of marble. B. I ordered a new elevator. C. That is fine — our office is only on the second floor."
+   }
+  ],
+  "jaSegments": [
+   "エレベーターが故障しているので、階段を使わないといけません。A. 階段は大理石でできています。 B. 新しいエレベーターを注文しました。 C. 大丈夫ですよ。うちのオフィスは2階ですから。"
+  ]
+ },
+ "l2-95": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "When does the department store close tonight? A. At nine, but the restaurant floor stays open until ten. B. It is a five-story building. C. I bought a jacket there."
+   }
+  ],
+  "jaSegments": [
+   "今夜、そのデパートは何時に閉まりますか。A. 9時ですが、レストラン街は10時まで開いています。 B. 5階建ての建物です。 C. そこでジャケットを買いました。"
+  ]
+ },
+ "l2-96": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Could you pass me the salt, please? A. The food tastes great already. B. I passed the test last week. C. Here you are."
+   }
+  ],
+  "jaSegments": [
+   "塩を取ってもらえますか。A. 料理はすでに十分おいしいです。 B. 先週テストに合格しました。 C. はい、どうぞ。"
+  ]
+ },
+ "l2-97": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Isn’t this the wrong invoice for the March order? A. We ordered them in March. B. The invoice is on the desk. C. You are right — the total does not match our quote."
+   }
+  ],
+  "jaSegments": [
+   "これは3月分の注文の請求書ではないのですか（間違っていませんか）。A. 3月に注文しました。 B. 請求書は机の上にあります。 C. おっしゃる通りです。合計が見積もりと合いません。"
+  ]
+ },
+ "l2-98": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Should we take a direct flight or one with a stopover in Seoul? A. Seoul is a beautiful city. B. Yes, we should book soon. C. A direct flight — it will save us several hours."
+   }
+  ],
+  "jaSegments": [
+   "直行便にしますか、それともソウル経由の便にしますか。A. ソウルは美しい街です。 B. はい、早めに予約すべきです。 C. 直行便で。何時間も節約できます。"
+  ]
+ },
+ "l2-99": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "Which size fits me better, the medium or the large? A. It comes in three colors. B. The fitting room is over there. C. The medium looks just right on you."
+   }
+  ],
+  "jaSegments": [
+   "MサイズとLサイズ、どちらの方が私に合いますか。A. 3色展開です。 B. 試着室はあちらです。 C. Mサイズがちょうどいいと思います。"
+  ]
+ },
+ "l2-100": {
+  "segments": [
+   {
+    "role": "narrator",
+    "text": "I am starving — I skipped lunch today. A. Let’s grab something to eat right now, then. B. Lunch is served at noon. C. He skips breakfast every day."
+   }
+  ],
+  "jaSegments": [
+   "お腹がペコペコです。今日は昼食を抜いたんです。A. では、今すぐ何か食べに行きましょう。 B. 昼食は正午に出されます。 C. 彼は毎日朝食を抜いています。"
+  ]
+ },
+ "lx-p3-set40": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Welcome to Chapter and Co. Booksellers. How can I help you today?"
+   },
+   {
+    "role": "speakerB",
+    "text": "I am looking for a novel called The Glass Harbor by Elena Ruiz. Do you have it in stock?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Let me check the computer. I am afraid we sold our last copy yesterday."
+   },
+   {
+    "role": "speakerB",
+    "text": "Oh, that is disappointing. Is there any way I can get a copy?"
+   },
+   {
+    "role": "speakerA",
+    "text": "I can order it for you. It would arrive on Thursday, and the paperback costs eighteen dollars."
+   },
+   {
+    "role": "speakerB",
+    "text": "Thursday works for me. Could you hold it at the front counter under my name, Karen Doyle?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Of course. I will reserve it under your name and call you when it arrives."
+   }
+  ],
+  "jaSegments": [
+   "男性：チャプター・アンド・コー書店へようこそ。本日はどのようなご用件でしょうか。",
+   "女性：エレナ・ルイスの『The Glass Harbor』という小説を探しています。在庫はありますか。",
+   "男性：コンピューターで確認します。申し訳ありませんが、最後の1冊が昨日売れてしまいました。",
+   "女性：あら、それは残念です。手に入れる方法はありますか。",
+   "男性：取り寄せることができます。木曜日に届く予定で、ペーパーバックは18ドルです。",
+   "女性：木曜日で大丈夫です。フロントカウンターで、カレン・ドイルの名前で取り置きしてもらえますか。",
+   "男性：もちろんです。お名前で取り置きして、届いたらお電話します。"
+  ]
+ },
+ "lx-p3-set41": {
+  "segments": [
+   {
+    "role": "speakerB",
+    "text": "Tom, our charity bake sale is set for Friday, May fifteenth, in the main lobby, right?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Yes. I booked the lobby tables from ten to two. I will bring forty chocolate chip cookies."
+   },
+   {
+    "role": "speakerB",
+    "text": "Great. I will bring three lemon cakes and some paper bags for the customers."
+   },
+   {
+    "role": "speakerA",
+    "text": "How much should we charge for each item?"
+   },
+   {
+    "role": "speakerB",
+    "text": "Let us keep it simple: two dollars for a cookie and three dollars for a slice of cake."
+   },
+   {
+    "role": "speakerA",
+    "text": "Perfect. Maria from accounting also said she would bring twenty blueberry muffins."
+   }
+  ],
+  "jaSegments": [
+   "女性：トム、私たちのチャリティ・ベイクセールは5月15日金曜日にメインロビーで開催、ですよね。",
+   "男性：はい。10時から2時までロビーのテーブルを予約しました。私はチョコチップクッキーを40枚持ってきます。",
+   "女性：いいですね。私はレモンケーキを3台と、お客さん用の紙袋を持ってきます。",
+   "男性：それぞれいくらにしましょうか。",
+   "女性：シンプルにしましょう。クッキーは2ドル、ケーキ1切れは3ドルで。",
+   "男性：完璧です。経理のマリアもブルーベリーマフィンを20個持ってくると言っていました。"
+  ]
+ },
+ "lx-p3-set42": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Hello, this is David Chen. My kitchen sink is leaking under the cabinet, and water is pooling on the floor."
+   },
+   {
+    "role": "speakerB",
+    "text": "I am sorry to hear that. I can send a plumber tomorrow morning between eight and nine. Would that work for you?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Yes, please. Is there a charge just for the visit?"
+   },
+   {
+    "role": "speakerB",
+    "text": "There is a sixty-dollar service fee, but it is waived if you have us do the repair."
+   },
+   {
+    "role": "speakerA",
+    "text": "That sounds fair. My address is 214 Oak Street, apartment five."
+   },
+   {
+    "role": "speakerB",
+    "text": "Got it. Please turn off the water valve under the sink until the plumber arrives."
+   }
+  ],
+  "jaSegments": [
+   "男性：こんにちは、デイビッド・チェンです。台所のシンクがキャビネットの下で水漏れしていて、床に水がたまっています。",
+   "女性：それはお困りですね。明日の朝8時から9時の間に配管工を派遣できます。ご都合はいかがですか。",
+   "男性：はい、お願いします。訪問だけでも料金はかかりますか。",
+   "女性：60ドルの出張サービス料がかかりますが、当社で修理をご依頼いただければ無料になります。",
+   "男性：それなら納得です。住所はオーク通り214番地、5号室です。",
+   "女性：承知しました。配管工が到着するまで、シンク下の止水栓を閉めておいてください。"
+  ]
+ },
+ "lx-p3-set43": {
+  "segments": [
+   {
+    "role": "speakerB",
+    "text": "Hi, I have a flat tire, and I think my brakes need checking too. They have been squeaking lately."
+   },
+   {
+    "role": "speakerA",
+    "text": "Let me take a look. The rear tire has a small puncture, and the brake pads are quite worn out."
+   },
+   {
+    "role": "speakerB",
+    "text": "Can you fix both problems? How much will it cost?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Yes. A new tube is twelve dollars, and new brake pads are twenty dollars, plus labor."
+   },
+   {
+    "role": "speakerB",
+    "text": "That sounds fine. When will the bike be ready?"
+   },
+   {
+    "role": "speakerA",
+    "text": "If you leave it with us today, it will be ready for pickup by Saturday morning."
+   }
+  ],
+  "jaSegments": [
+   "女性：こんにちは、タイヤがパンクしていて、ブレーキも点検が必要だと思います。最近キーキー音がするんです。",
+   "男性：見てみますね。後輪に小さな穴が開いていて、ブレーキパッドがかなりすり減っています。",
+   "女性：両方直せますか。いくらかかりますか。",
+   "男性：はい。新しいチューブが12ドル、ブレーキパッドが20ドルで、別途工賃がかかります。",
+   "女性：それでお願いします。自転車はいつ出来上がりますか。",
+   "男性：今日お預けいただければ、土曜日の朝までに受け取り可能になります。"
+  ]
+ },
+ "lx-p3-set44": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "We need a study room for our group project on Tuesday. How about Room 204 at three o’clock?"
+   },
+   {
+    "role": "speakerB",
+    "text": "I just checked the booking system. Room 204 is fully booked from two to five on Tuesday."
+   },
+   {
+    "role": "speakerA",
+    "text": "Hmm. Is anything available later that day? Our presentation is on Wednesday morning."
+   },
+   {
+    "role": "speakerB",
+    "text": "Room 207 is free from five thirty to seven. That gives us ninety minutes."
+   },
+   {
+    "role": "speakerA",
+    "text": "That works. Let us book Room 207, and I will bring the printed charts."
+   },
+   {
+    "role": "speakerB",
+    "text": "And I will bring my laptop so we can finish the slides."
+   }
+  ],
+  "jaSegments": [
+   "男性：火曜日にグループプロジェクトのために勉強室が必要です。3時に204号室はどうですか。",
+   "女性：今、予約システムを確認しました。火曜日は204号室は2時から5時まで満室です。",
+   "男性：うーん。その日の遅い時間に空きはありますか。発表は水曜日の朝なのですが。",
+   "女性：207号室が5時半から7時まで空いています。90分使えますね。",
+   "男性：それでいきましょう。207号室を予約して、私は印刷した図表を持ってきます。",
+   "女性：私はノートパソコンを持ってくるので、スライドを仕上げられますね。"
+  ]
+ },
+ "lx-p3-set45": {
+  "segments": [
+   {
+    "role": "speakerB",
+    "text": "Good afternoon. How can I help you today?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Hello, I am Mark Ellis. I dropped off my prescription this morning. When will it be ready?"
+   },
+   {
+    "role": "speakerB",
+    "text": "Let me check. The medication has to be ordered from our central pharmacy, so it will be ready tomorrow afternoon after two."
+   },
+   {
+    "role": "speakerA",
+    "text": "Tomorrow afternoon is fine. Do I need to bring anything when I pick it up?"
+   },
+   {
+    "role": "speakerB",
+    "text": "Yes, please bring your insurance card and a photo ID."
+   },
+   {
+    "role": "speakerA",
+    "text": "All right. I will come by around three tomorrow with both of them."
+   }
+  ],
+  "jaSegments": [
+   "女性：こんにちは。本日はどのようなご用件でしょうか。",
+   "男性：こんにちは、マーク・エリスです。今朝、処方箋を預けたのですが、いつ出来上がりますか。",
+   "女性：確認します。この薬は中央薬局から取り寄せる必要があるため、明日の午後2時以降の出来上がりになります。",
+   "男性：明日の午後で大丈夫です。受け取りの際に何か持っていく必要がありますか。",
+   "女性：はい、保険証と写真付き身分証明書をお持ちください。",
+   "男性：分かりました。明日3時ごろに両方を持って来ます。"
+  ]
+ },
+ "lx-p3-set46": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Hi, Sarah. Can we change our carpool schedule next week? My car will be in the repair shop on Wednesday."
+   },
+   {
+    "role": "speakerB",
+    "text": "Sure, Mark. I can drive on Wednesday instead. So I will drive on Monday and Wednesday, and you drive on Tuesday and Thursday?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Exactly. And on Friday we both work from home, so no driving is needed."
+   },
+   {
+    "role": "speakerB",
+    "text": "Where should I pick you up on Monday? The usual corner by the station?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Actually, let us meet at the parking lot behind the library. It is closer to my apartment this month."
+   },
+   {
+    "role": "speakerB",
+    "text": "No problem. I will be there at seven forty-five."
+   }
+  ],
+  "jaSegments": [
+   "男性：こんにちは、サラ。来週のカープールの予定を変更できますか。水曜日に私の車が修理工場に入るんです。",
+   "女性：いいですよ、マーク。代わりに水曜日は私が運転します。つまり月曜と水曜は私、火曜と木曜はあなたが運転ですね。",
+   "男性：その通りです。金曜日は2人とも在宅勤務なので、運転は不要です。",
+   "女性：月曜日はどこで拾えばいいですか。いつもの駅前の角ですか。",
+   "男性：実は、図書館の裏の駐車場で会いましょう。今月は私のアパートからそちらの方が近いんです。",
+   "女性：分かりました。7時45分にそこに着きます。"
+  ]
+ },
+ "lx-p3-set47": {
+  "segments": [
+   {
+    "role": "speakerB",
+    "text": "Hello, I would like to book a vaccination appointment for my dog, Milo."
+   },
+   {
+    "role": "speakerA",
+    "text": "Certainly. Is this for his annual booster shot?"
+   },
+   {
+    "role": "speakerB",
+    "text": "Yes, that is right. He is a three-year-old poodle, and his last shot was about a year ago."
+   },
+   {
+    "role": "speakerA",
+    "text": "We have an opening this Thursday at ten thirty in the morning. The fee is forty-five dollars."
+   },
+   {
+    "role": "speakerB",
+    "text": "Thursday at ten thirty works for me. Please book it under my name, Karen Ellis."
+   },
+   {
+    "role": "speakerA",
+    "text": "You are all set, Ms. Ellis. Please remember to bring Milo's vaccination record with you on Thursday."
+   }
+  ],
+  "jaSegments": [
+   "女性：こんにちは、犬のミロの予防接種の予約をしたいのですが。",
+   "男性：かしこまりました。毎年の追加接種でしょうか。",
+   "女性：はい、そうです。3歳のプードルで、前回の接種は約1年前でした。",
+   "男性：今週の木曜日、午前10時半に空きがあります。料金は45ドルです。",
+   "女性：木曜の10時半で大丈夫です。カレン・エリスの名前で予約してください。",
+   "男性：予約が完了しました、エリスさん。木曜日はミロの予防接種記録を忘れずにお持ちください。"
+  ]
+ },
+ "lx-p3-set48": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Good morning, Grand View Hotel front desk. How may I help you?"
+   },
+   {
+    "role": "speakerB",
+    "text": "Good morning. Could you tell me about your airport shuttle service? I have a flight tomorrow."
+   },
+   {
+    "role": "speakerA",
+    "text": "Of course. Shuttles leave the hotel every hour on the hour, from five A.M. to ten P.M. The ride takes about forty minutes."
+   },
+   {
+    "role": "speakerB",
+    "text": "Then I would like to reserve two seats on the seven A.M. shuttle, under the name Parker."
+   },
+   {
+    "role": "speakerA",
+    "text": "Two seats on the seven A.M. shuttle are reserved for you, Ms. Parker."
+   },
+   {
+    "role": "speakerB",
+    "text": "Thank you. Should we wait anywhere in particular?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Please be in the lobby by six forty-five, fifteen minutes before departure."
+   }
+  ],
+  "jaSegments": [
+   "男性：おはようございます、グランドビューホテルのフロントです。ご用件をお伺いします。",
+   "女性：おはようございます。空港シャトルについて教えてください。明日飛行機に乗る予定です。",
+   "男性：もちろんです。シャトルは午前5時から午後10時まで、毎時ちょうどに出発します。所要時間は約40分です。",
+   "女性：では、午前7時のシャトルにパーカーの名前で2席予約してください。",
+   "男性：パーカー様、午前7時のシャトルに2席ご予約を承りました。",
+   "女性：ありがとうございます。どこで待てばいいですか。",
+   "男性：出発の15分前、6時45分までにロビーにお越しください。"
+  ]
+ },
+ "lx-p3-set49": {
+  "segments": [
+   {
+    "role": "speakerB",
+    "text": "Hi, Tom. For our camping trip next weekend, I found a campsite by Lake Serene that still has sites available."
+   },
+   {
+    "role": "speakerA",
+    "text": "That sounds great. Neither of us owns a tent, though. Where can we get one?"
+   },
+   {
+    "role": "speakerB",
+    "text": "We can rent one from Outdoor Rentals downtown for forty dollars for the whole weekend."
+   },
+   {
+    "role": "speakerA",
+    "text": "Perfect. I will reserve the campsite online tonight, and you can pick up the tent on Friday."
+   },
+   {
+    "role": "speakerB",
+    "text": "Deal. By the way, I checked the weather forecast — it is supposed to rain on Saturday afternoon."
+   },
+   {
+    "role": "speakerA",
+    "text": "Then let us pack rain jackets and leave on Friday morning so we can set up before the rain."
+   }
+  ],
+  "jaSegments": [
+   "女性：こんにちは、トム。来週末のキャンプ旅行ですが、セリーン湖のそばにまだ空きのあるキャンプ場を見つけました。",
+   "男性：いいですね。でも、二人ともテントを持っていません。どこで用意できますか。",
+   "女性：ダウンタウンのアウトドアレンタルズで、週末いっぱいで40ドルで借りられますよ。",
+   "男性：完璧です。今夜オンラインでキャンプ場を予約するので、金曜日にテントを受け取ってください。",
+   "女性：決まりですね。ところで、天気予報を確認したのですが、土曜日の午後に雨が降るそうです。",
+   "男性：それなら、レインジャケットを持って、金曜日の朝に出発して雨の前に設営しましょう。"
+  ]
+ },
+ "lx-p3-set50": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Thank you for calling Style Point Salon. How can I help you?"
+   },
+   {
+    "role": "speakerB",
+    "text": "Hi, this is Anna Reed. I have a haircut appointment this Saturday at two, but I need to move it to Sunday."
+   },
+   {
+    "role": "speakerA",
+    "text": "Let me check. On Sunday we have an opening at eleven in the morning. However, your usual stylist, Ms. Tanaka, does not work on Sundays."
+   },
+   {
+    "role": "speakerB",
+    "text": "I see. I really need my hair cut this weekend, so I am fine with another stylist this time."
+   },
+   {
+    "role": "speakerA",
+    "text": "Then I will book you with Mr. Lopez at eleven on Sunday. He is very experienced with short styles."
+   },
+   {
+    "role": "speakerB",
+    "text": "That works for me. Thank you for your help."
+   }
+  ],
+  "jaSegments": [
+   "男性：スタイルポイント美容室にお電話ありがとうございます。ご用件をお伺いします。",
+   "女性：こんにちは、アンナ・リードです。今週土曜日の2時にカットの予約があるのですが、日曜日に変更したいのです。",
+   "男性：確認します。日曜日は午前11時に空きがあります。ただし、いつもの担当の田中さんは日曜日はお休みです。",
+   "女性：そうですか。今週末にどうしても切りたいので、今回は別の美容師さんで大丈夫です。",
+   "男性：では、日曜日の11時にロペスさんで予約します。ショートスタイルがとても得意な美容師です。",
+   "女性：それでお願いします。ありがとうございました。"
+  ]
+ },
+ "lx-p3-set51": {
+  "segments": [
+   {
+    "role": "speakerB",
+    "text": "IT help desk, this is Grace. How can I help you?"
+   },
+   {
+    "role": "speakerA",
+    "text": "Hi, this is Daniel from the accounting department. My laptop will not connect to the office Wi-Fi this morning."
+   },
+   {
+    "role": "speakerB",
+    "text": "I see. First, please turn the Wi-Fi off and back on, and then select the office network again."
+   },
+   {
+    "role": "speakerA",
+    "text": "I tried that, but it keeps asking for a password, and my usual one does not work."
+   },
+   {
+    "role": "speakerB",
+    "text": "That is because the Wi-Fi password was changed last Friday for security reasons. The new password is posted on the company intranet."
+   },
+   {
+    "role": "speakerA",
+    "text": "I found it. I am connected now. Thank you so much."
+   },
+   {
+    "role": "speakerB",
+    "text": "Glad to hear that. If it disconnects again, please restart the laptop before calling us back."
+   }
+  ],
+  "jaSegments": [
+   "女性：ITヘルプデスクのグレースです。ご用件をお伺いします。",
+   "男性：こんにちは、経理部のダニエルです。今朝からノートパソコンがオフィスのWi-Fiに接続できないのです。",
+   "女性：承知しました。まずWi-Fiを一度オフにしてからオンに戻し、オフィスのネットワークを選び直してください。",
+   "男性：それは試したのですが、パスワードを求められて、いつものものでは通らないのです。",
+   "女性：それは、先週の金曜日にセキュリティ上の理由でWi-Fiのパスワードが変更されたためです。新しいパスワードは社内イントラネットに掲載されています。",
+   "男性：見つかりました。今つながりました。ありがとうございます。",
+   "女性：よかったです。もしまた切れるようでしたら、お電話の前にパソコンを再起動してみてください。"
+  ]
+ },
+ "lx-p3-set52": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Hello, I would like to order a bouquet for my wedding anniversary this week."
+   },
+   {
+    "role": "speakerB",
+    "text": "Congratulations! Do you have any particular flowers in mind?"
+   },
+   {
+    "role": "speakerA",
+    "text": "My wife loves peonies. Could you make a bouquet with pink peonies?"
+   },
+   {
+    "role": "speakerB",
+    "text": "I am sorry, but peonies are out of season right now. I recommend pink garden roses instead — they look very similar."
+   },
+   {
+    "role": "speakerA",
+    "text": "That sounds fine. Please go ahead with the roses, and I would like it delivered to my home this Friday."
+   },
+   {
+    "role": "speakerB",
+    "text": "Certainly. The bouquet with delivery will be sixty-five dollars, and it will arrive on Friday morning."
+   }
+  ],
+  "jaSegments": [
+   "男性：こんにちは、今週の結婚記念日用に花束を注文したいのですが。",
+   "女性：おめでとうございます。ご希望のお花はありますか。",
+   "男性：妻はシャクヤクが大好きなのです。ピンクのシャクヤクで花束を作ってもらえますか。",
+   "女性：申し訳ありませんが、シャクヤクは今は季節外れなのです。代わりにピンクのガーデンローズをお勧めします。見た目がとても似ています。",
+   "男性：それで結構です。バラでお願いします。それと、今週の金曜日に自宅へ配達してください。",
+   "女性：かしこまりました。配達込みで65ドル、花束は金曜日の朝にお届けします。"
+  ]
+ },
+ "lx-p4-set31": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Welcome to the Greenfield Science Museum. This is a recorded announcement about today’s planetarium shows."
+   },
+   {
+    "role": "speakerA",
+    "text": "Shows are presented three times a day, at eleven o’clock, one thirty, and three thirty, in the Sky Theater on the second floor."
+   },
+   {
+    "role": "speakerA",
+    "text": "Tickets are twelve dollars for adults and seven dollars for children under twelve, and they can be purchased at the information desk or online."
+   },
+   {
+    "role": "speakerA",
+    "text": "On Fridays only, we offer a special evening show, “Stars Over the Ocean,” beginning at seven thirty. A separate ticket is required for this show."
+   },
+   {
+    "role": "speakerA",
+    "text": "Seats often sell out on weekends, so please arrive at least fifteen minutes before the show you wish to attend. Thank you."
+   }
+  ],
+  "jaSegments": [
+   "グリーンフィールド科学博物館へようこそ。今日のプラネタリウム番組についての録音案内です。",
+   "番組は1日3回、11時、1時30分、3時30分に、2階のスカイシアターで上映されます。",
+   "チケットは大人12ドル、12歳未満の子どもは7ドルで、インフォメーションデスクまたはオンラインで購入できます。",
+   "金曜日のみ、7時30分開始の特別な夜の番組「海の上の星空」を上映します。この番組には別途チケットが必要です。",
+   "週末は席が売り切れることが多いので、ご希望の番組の少なくとも15分前にはお越しください。ありがとうございました。"
+  ]
+ },
+ "lx-p4-set32": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "This weekend, come to Home Comfort Furniture for our biggest warehouse clearance sale of the year."
+   },
+   {
+    "role": "speakerA",
+    "text": "The sale runs from Saturday, June 14, through Sunday, June 22, at our warehouse store on Elm Street."
+   },
+   {
+    "role": "speakerA",
+    "text": "You will save up to sixty percent on sofas and armchairs, and forty percent on all dining room sets."
+   },
+   {
+    "role": "speakerA",
+    "text": "Plus, delivery is free on any order over four hundred ninety-nine dollars within thirty miles of the store."
+   },
+   {
+    "role": "speakerA",
+    "text": "Our warehouse doors open at nine in the morning, but quantities are limited, so come early for the best selection."
+   }
+  ],
+  "jaSegments": [
+   "今週末は、ホームコンフォート家具の今年最大の倉庫一掃セールへお越しください。",
+   "セールは6月14日土曜日から6月22日日曜日まで、エルム通りの倉庫店で開催されます。",
+   "ソファとアームチェアは最大60パーセント引き、ダイニングセットはすべて40パーセント引きです。",
+   "さらに、店舗から30マイル以内であれば、499ドルを超えるご注文は配送料が無料です。",
+   "倉庫は午前9時に開店しますが、数量に限りがありますので、お早めにお越しください。"
+  ]
+ },
+ "lx-p4-set33": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Good morning, everyone, and welcome to Sunny Hill Winery. My name is Daniel, and I will be your guide for today’s tour."
+   },
+   {
+    "role": "speakerA",
+    "text": "We will begin here at the visitor center, walk through the vineyards, and then visit the barrel cellar where our wines are aged."
+   },
+   {
+    "role": "speakerA",
+    "text": "After that, we will return to the tasting room, where you will have the chance to sample three of our wines, including our award-winning red."
+   },
+   {
+    "role": "speakerA",
+    "text": "The whole tour will last about two hours, so please wear comfortable shoes and bring a bottle of water."
+   },
+   {
+    "role": "speakerA",
+    "text": "When the tour ends, please meet me at the gift shop next to the parking lot, where you can purchase any of the wines you tasted today."
+   }
+  ],
+  "jaSegments": [
+   "皆さん、おはようございます。サニーヒル・ワイナリーへようこそ。私はダニエル、本日のツアーガイドを務めます。",
+   "ここビジターセンターから始めて、ブドウ畑を歩き、その後ワインを熟成させる樽の貯蔵庫を訪れます。",
+   "その後テイスティングルームに戻り、受賞歴のある赤ワインを含む3種類のワインを試飲していただけます。",
+   "ツアー全体は約2時間ですので、歩きやすい靴を履いて、水のボトルをお持ちください。",
+   "ツアー終了後は、駐車場の隣のギフトショップで私とお会いしましょう。今日試飲したワインはそこで購入できます。"
+  ]
+ },
+ "lx-p4-set34": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Hello, Ms. Carter. This is Mr. Alvarez, your landlord, calling about the scheduled maintenance visit for your apartment."
+   },
+   {
+    "role": "speakerA",
+    "text": "A technician will come to inspect the water heater on Wednesday, October 8, sometime between nine in the morning and noon."
+   },
+   {
+    "role": "speakerA",
+    "text": "You do not need to be home, as I will let the technician in, but please clear the area around the water heater before he arrives."
+   },
+   {
+    "role": "speakerA",
+    "text": "Also, if you have a dog, please keep it in another room during the visit so the technician can work safely."
+   },
+   {
+    "role": "speakerA",
+    "text": "If you have any questions, please call me back at 555-0143. Thank you for your cooperation."
+   }
+  ],
+  "jaSegments": [
+   "こんにちは、カーターさん。家主のアルバレスです。お部屋の定期メンテナンス訪問についてお電話しています。",
+   "技術者が10月8日水曜日の午前9時から正午の間のどこかで、給湯器の点検に伺います。",
+   "私が技術者を中に入れますので、ご在宅の必要はありませんが、到着前に給湯器の周りを片付けておいてください。",
+   "また、犬を飼っている場合は、技術者が安全に作業できるよう、訪問中は別の部屋に入れておいてください。",
+   "ご質問があれば、555-0143まで折り返しお電話ください。ご協力ありがとうございます。"
+  ]
+ },
+ "lx-p4-set35": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Attention, please. This is an announcement for passengers waiting for the eight oh five commuter train to Portland."
+   },
+   {
+    "role": "speakerA",
+    "text": "Due to track work, this train will now depart from Platform 7 instead of Platform 4."
+   },
+   {
+    "role": "speakerA",
+    "text": "The train is also running approximately ten minutes behind schedule, and it is now expected to arrive at eight fifteen."
+   },
+   {
+    "role": "speakerA",
+    "text": "Passengers are asked to move to Platform 7 and wait behind the yellow line until the train comes to a complete stop."
+   },
+   {
+    "role": "speakerA",
+    "text": "We apologize for the delay and thank you for your patience. Please listen for further announcements."
+   }
+  ],
+  "jaSegments": [
+   "ご案内いたします。8時5分発のポートランド行き通勤列車をお待ちのお客様へのお知らせです。",
+   "線路工事のため、この列車は4番ホームではなく7番ホームから出発します。",
+   "この列車は約10分遅れており、現在8時15分に到着する見込みです。",
+   "お客様は7番ホームへ移動し、列車が完全に止まるまで黄色い線の後ろでお待ちください。",
+   "遅れをお詫びし、ご辛抱に感謝いたします。今後の案内にもご注意ください。"
+  ]
+ },
+ "lx-p4-set36": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Good morning, everyone, and welcome to Greenfield Technologies. My name is Sarah Mitchell, and I work in the Human Resources department."
+   },
+   {
+    "role": "speakerA",
+    "text": "First, let me go over today’s schedule. We will begin with a company overview at nine o’clock, followed by introductions from each department at ten thirty."
+   },
+   {
+    "role": "speakerA",
+    "text": "Lunch will be provided in the cafeteria on the second floor at noon, and this afternoon you will tour the office and set up your workstations."
+   },
+   {
+    "role": "speakerA",
+    "text": "During the lunch break, please stop by the security desk on the first floor to pick up your employee ID badges. You will need them to enter the building starting tomorrow."
+   },
+   {
+    "role": "speakerA",
+    "text": "Finally, each of you will be paired with an experienced employee who will act as your mentor for the first three months. You will meet your mentors at three o’clock in this room."
+   }
+  ],
+  "jaSegments": [
+   "おはようございます。グリーンフィールド・テクノロジーズへようこそ。人事部のサラ・ミッチェルと申します。",
+   "まず、本日のスケジュールをご案内します。9時に会社概要の説明から始まり、10時30分から各部門の紹介が続きます。",
+   "昼食は正午に2階の食堂で用意されます。午後はオフィスを見学し、自分のワークステーションをセットアップします。",
+   "昼休みの間に、1階の警備デスクに立ち寄って社員IDバッジを受け取ってください。明日から建物に入る際に必要になります。",
+   "最後に、皆さん一人ひとりに、最初の3か月間メンターを務める経験豊富な社員がつきます。午後3時にこの部屋でメンターと顔合わせをします。"
+  ]
+ },
+ "lx-p4-set37": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Hello, this is Daniel Reed calling from Northgate Bank. This message is for Ms. Laura Bennett."
+   },
+   {
+    "role": "speakerA",
+    "text": "We are calling to let you know that your current debit card has been deactivated as a security precaution, after we detected an unusual transaction on your account."
+   },
+   {
+    "role": "speakerA",
+    "text": "A replacement card has already been issued, and it will arrive by mail within five business days."
+   },
+   {
+    "role": "speakerA",
+    "text": "When your new card arrives, you can activate it by calling the number printed on the sticker on the front of the card, or by using our mobile banking app."
+   },
+   {
+    "role": "speakerA",
+    "text": "Your PIN will remain the same, so there is no need to choose a new one. If you have any questions, please visit your local branch or call us at 555-0142."
+   }
+  ],
+  "jaSegments": [
+   "こんにちは、ノースゲート銀行のダニエル・リードです。ローラ・ベネット様へのメッセージです。",
+   "お客様の口座で不審な取引を検出したため、安全対策として現在お使いのデビットカードを無効化しましたのでお知らせします。",
+   "再発行された新しいカードはすでに手配済みで、5営業日以内に郵送で届きます。",
+   "新しいカードが届きましたら、カード表面のステッカーに記載された番号に電話するか、当行のモバイルバンキングアプリを使って有効化できます。",
+   "暗証番号は今までと同じですので、新しく設定する必要はありません。ご不明な点があれば、最寄りの支店にお越しいただくか、555-0142までお電話ください。"
+  ]
+ },
+ "lx-p4-set38": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Welcome back to Kitchen Corner. I’m Chef Anna Lopez, and today I’ll show you how to make a simple homemade tomato soup."
+   },
+   {
+    "role": "speakerA",
+    "text": "You will need two cans of chopped tomatoes, one onion, two cloves of garlic, two tablespoons of olive oil, and one cup of vegetable stock."
+   },
+   {
+    "role": "speakerA",
+    "text": "First, heat the olive oil in a large pot and cook the chopped onion and garlic for about five minutes, until they are soft."
+   },
+   {
+    "role": "speakerA",
+    "text": "Next, add the tomatoes and the vegetable stock, bring everything to a boil, and then let it simmer for twenty minutes."
+   },
+   {
+    "role": "speakerA",
+    "text": "Finally, blend the soup until it is smooth, and season it with salt and pepper."
+   },
+   {
+    "role": "speakerA",
+    "text": "For a finishing touch, serve the soup with a spoonful of cream and some fresh basil leaves on top."
+   }
+  ],
+  "jaSegments": [
+   "キッチンコーナーへお帰りなさい。シェフのアナ・ロペスです。今日はシンプルな自家製トマトスープの作り方をご紹介します。",
+   "材料は、カットトマト2缶、玉ねぎ1個、にんにく2片、オリーブオイル大さじ2、野菜ストック1カップです。",
+   "まず、大きな鍋にオリーブオイルを熱し、刻んだ玉ねぎとにんにくを柔らかくなるまで約5分炒めます。",
+   "次に、トマトと野菜ストックを加えて沸騰させ、その後20分間弱火で煮込みます。",
+   "最後に、スープをなめらかになるまでブレンドし、塩とこしょうで味を調えます。",
+   "仕上げに、スープにスプーン1杯のクリームと新鮮なバジルの葉をのせてお召し上がりください。"
+  ]
+ },
+ "lx-p4-set39": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Hello, everyone. Registration is now open for this year’s Riverside Community Fun Run, which will take place on Sunday, October 19."
+   },
+   {
+    "role": "speakerA",
+    "text": "The five-kilometer course starts at Riverside Park, follows the river path, and finishes back at the park’s main gate."
+   },
+   {
+    "role": "speakerA",
+    "text": "The entry fee is twenty dollars for adults and ten dollars for children under twelve."
+   },
+   {
+    "role": "speakerA",
+    "text": "The registration deadline is October 10, and you can sign up online or at the community center."
+   },
+   {
+    "role": "speakerA",
+    "text": "The run itself will begin at nine in the morning, and water stations will be set up along the course."
+   },
+   {
+    "role": "speakerA",
+    "text": "And here is one more reason to sign up early: if you register by September 30, you will receive a free event T-shirt."
+   }
+  ],
+  "jaSegments": [
+   "皆さん、こんにちは。今年のリバーサイド・コミュニティ・ファンランの参加登録が始まりました。開催は10月19日日曜日です。",
+   "5キロメートルのコースはリバーサイド公園をスタートし、川沿いの道を進んで、公園の正門に戻ってゴールします。",
+   "参加費は大人20ドル、12歳未満の子どもは10ドルです。",
+   "登録締切は10月10日で、オンラインまたはコミュニティセンターで申し込めます。",
+   "ラン自体は午前9時にスタートし、コース沿いには給水所が設置されます。",
+   "さらに、早めに申し込むもう一つの理由があります。9月30日までに登録すると、イベントTシャツが無料でもらえます。"
+  ]
+ },
+ "lx-p4-set40": {
+  "segments": [
+   {
+    "role": "speakerA",
+    "text": "Good morning, and welcome to the Maple Street Farmers Market. I have a few announcements about changes for the winter season, starting next Saturday, December 6."
+   },
+   {
+    "role": "speakerA",
+    "text": "First, our opening hours will change. Instead of opening at eight, the market will open at nine in the morning and close at one in the afternoon."
+   },
+   {
+    "role": "speakerA",
+    "text": "Second, we are pleased to welcome two new vendors this winter. Sunny Acres Bakery will be selling fresh bread and pastries, and Green Valley Farms will offer homemade jams and honey."
+   },
+   {
+    "role": "speakerA",
+    "text": "Finally, a note about parking. The lot behind the community hall will be closed for repairs this winter, so please use the free parking area next to the library on Oak Street."
+   },
+   {
+    "role": "speakerA",
+    "text": "Thank you for supporting your local farmers, and we look forward to seeing you throughout the winter."
+   }
+  ],
+  "jaSegments": [
+   "おはようございます。メープルストリート・ファーマーズマーケットへようこそ。来週土曜日12月6日から始まる冬季シーズンの変更点について、いくつかお知らせします。",
+   "まず、開場時間が変わります。8時開場ではなく、午前9時に開場し、午後1時に閉場します。",
+   "次に、この冬は2つの新しい出店者を迎えます。サニーエーカーズ・ベーカリーは焼きたてのパンとペストリーを販売し、グリーンバレー・ファームズは自家製ジャムと蜂蜜を提供します。",
+   "最後に、駐車場についてです。コミュニティホールの裏の駐車場はこの冬、修理のため閉鎖されますので、オークストリートの図書館の隣にある無料駐車場をご利用ください。",
+   "地元の農家を応援してくださりありがとうございます。冬の間も皆さんにお会いできるのを楽しみにしています。"
+  ]
  }
 };
 
@@ -8605,6 +14311,942 @@ const HQ_LISTENING_AUDIO = {
   ],
   "question": [
    "audio/p4-set30-q03.mp3"
+  ]
+ },
+ "l1-19": {
+  "question": [
+   "audio/p1-19.mp3"
+  ]
+ },
+ "l1-20": {
+  "question": [
+   "audio/p1-20.mp3"
+  ]
+ },
+ "l1-21": {
+  "question": [
+   "audio/p1-21.mp3"
+  ]
+ },
+ "l1-22": {
+  "question": [
+   "audio/p1-22.mp3"
+  ]
+ },
+ "l1-23": {
+  "question": [
+   "audio/p1-23.mp3"
+  ]
+ },
+ "l1-24": {
+  "question": [
+   "audio/p1-24.mp3"
+  ]
+ },
+ "l2-76": {
+  "question": [
+   "audio/p2-76-question.mp3",
+   "audio/p2-76-answers.mp3"
+  ]
+ },
+ "l2-77": {
+  "question": [
+   "audio/p2-77-question.mp3",
+   "audio/p2-77-answers.mp3"
+  ]
+ },
+ "l2-78": {
+  "question": [
+   "audio/p2-78-question.mp3",
+   "audio/p2-78-answers.mp3"
+  ]
+ },
+ "l2-79": {
+  "question": [
+   "audio/p2-79-question.mp3",
+   "audio/p2-79-answers.mp3"
+  ]
+ },
+ "l2-80": {
+  "question": [
+   "audio/p2-80-question.mp3",
+   "audio/p2-80-answers.mp3"
+  ]
+ },
+ "l2-81": {
+  "question": [
+   "audio/p2-81-question.mp3",
+   "audio/p2-81-answers.mp3"
+  ]
+ },
+ "l2-82": {
+  "question": [
+   "audio/p2-82-question.mp3",
+   "audio/p2-82-answers.mp3"
+  ]
+ },
+ "l2-83": {
+  "question": [
+   "audio/p2-83-question.mp3",
+   "audio/p2-83-answers.mp3"
+  ]
+ },
+ "l2-84": {
+  "question": [
+   "audio/p2-84-question.mp3",
+   "audio/p2-84-answers.mp3"
+  ]
+ },
+ "l2-85": {
+  "question": [
+   "audio/p2-85-question.mp3",
+   "audio/p2-85-answers.mp3"
+  ]
+ },
+ "l2-86": {
+  "question": [
+   "audio/p2-86-question.mp3",
+   "audio/p2-86-answers.mp3"
+  ]
+ },
+ "l2-87": {
+  "question": [
+   "audio/p2-87-question.mp3",
+   "audio/p2-87-answers.mp3"
+  ]
+ },
+ "l2-88": {
+  "question": [
+   "audio/p2-88-question.mp3",
+   "audio/p2-88-answers.mp3"
+  ]
+ },
+ "l2-89": {
+  "question": [
+   "audio/p2-89-question.mp3",
+   "audio/p2-89-answers.mp3"
+  ]
+ },
+ "l2-90": {
+  "question": [
+   "audio/p2-90-question.mp3",
+   "audio/p2-90-answers.mp3"
+  ]
+ },
+ "l2-91": {
+  "question": [
+   "audio/p2-91-question.mp3",
+   "audio/p2-91-answers.mp3"
+  ]
+ },
+ "l2-92": {
+  "question": [
+   "audio/p2-92-question.mp3",
+   "audio/p2-92-answers.mp3"
+  ]
+ },
+ "l2-93": {
+  "question": [
+   "audio/p2-93-question.mp3",
+   "audio/p2-93-answers.mp3"
+  ]
+ },
+ "l2-94": {
+  "question": [
+   "audio/p2-94-question.mp3",
+   "audio/p2-94-answers.mp3"
+  ]
+ },
+ "l2-95": {
+  "question": [
+   "audio/p2-95-question.mp3",
+   "audio/p2-95-answers.mp3"
+  ]
+ },
+ "l2-96": {
+  "question": [
+   "audio/p2-96-question.mp3",
+   "audio/p2-96-answers.mp3"
+  ]
+ },
+ "l2-97": {
+  "question": [
+   "audio/p2-97-question.mp3",
+   "audio/p2-97-answers.mp3"
+  ]
+ },
+ "l2-98": {
+  "question": [
+   "audio/p2-98-question.mp3",
+   "audio/p2-98-answers.mp3"
+  ]
+ },
+ "l2-99": {
+  "question": [
+   "audio/p2-99-question.mp3",
+   "audio/p2-99-answers.mp3"
+  ]
+ },
+ "l2-100": {
+  "question": [
+   "audio/p2-100-question.mp3",
+   "audio/p2-100-answers.mp3"
+  ]
+ },
+ "l3-118": {
+  "passage": [
+   "audio/p3-set40-line01.mp3",
+   "audio/p3-set40-line02.mp3",
+   "audio/p3-set40-line03.mp3",
+   "audio/p3-set40-line04.mp3",
+   "audio/p3-set40-line05.mp3",
+   "audio/p3-set40-line06.mp3",
+   "audio/p3-set40-line07.mp3"
+  ],
+  "question": [
+   "audio/p3-set40-q01.mp3"
+  ]
+ },
+ "l3-119": {
+  "passage": [
+   "audio/p3-set40-line01.mp3",
+   "audio/p3-set40-line02.mp3",
+   "audio/p3-set40-line03.mp3",
+   "audio/p3-set40-line04.mp3",
+   "audio/p3-set40-line05.mp3",
+   "audio/p3-set40-line06.mp3",
+   "audio/p3-set40-line07.mp3"
+  ],
+  "question": [
+   "audio/p3-set40-q02.mp3"
+  ]
+ },
+ "l3-120": {
+  "passage": [
+   "audio/p3-set40-line01.mp3",
+   "audio/p3-set40-line02.mp3",
+   "audio/p3-set40-line03.mp3",
+   "audio/p3-set40-line04.mp3",
+   "audio/p3-set40-line05.mp3",
+   "audio/p3-set40-line06.mp3",
+   "audio/p3-set40-line07.mp3"
+  ],
+  "question": [
+   "audio/p3-set40-q03.mp3"
+  ]
+ },
+ "l3-121": {
+  "passage": [
+   "audio/p3-set41-line01.mp3",
+   "audio/p3-set41-line02.mp3",
+   "audio/p3-set41-line03.mp3",
+   "audio/p3-set41-line04.mp3",
+   "audio/p3-set41-line05.mp3",
+   "audio/p3-set41-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set41-q01.mp3"
+  ]
+ },
+ "l3-122": {
+  "passage": [
+   "audio/p3-set41-line01.mp3",
+   "audio/p3-set41-line02.mp3",
+   "audio/p3-set41-line03.mp3",
+   "audio/p3-set41-line04.mp3",
+   "audio/p3-set41-line05.mp3",
+   "audio/p3-set41-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set41-q02.mp3"
+  ]
+ },
+ "l3-123": {
+  "passage": [
+   "audio/p3-set41-line01.mp3",
+   "audio/p3-set41-line02.mp3",
+   "audio/p3-set41-line03.mp3",
+   "audio/p3-set41-line04.mp3",
+   "audio/p3-set41-line05.mp3",
+   "audio/p3-set41-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set41-q03.mp3"
+  ]
+ },
+ "l3-124": {
+  "passage": [
+   "audio/p3-set42-line01.mp3",
+   "audio/p3-set42-line02.mp3",
+   "audio/p3-set42-line03.mp3",
+   "audio/p3-set42-line04.mp3",
+   "audio/p3-set42-line05.mp3",
+   "audio/p3-set42-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set42-q01.mp3"
+  ]
+ },
+ "l3-125": {
+  "passage": [
+   "audio/p3-set42-line01.mp3",
+   "audio/p3-set42-line02.mp3",
+   "audio/p3-set42-line03.mp3",
+   "audio/p3-set42-line04.mp3",
+   "audio/p3-set42-line05.mp3",
+   "audio/p3-set42-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set42-q02.mp3"
+  ]
+ },
+ "l3-126": {
+  "passage": [
+   "audio/p3-set42-line01.mp3",
+   "audio/p3-set42-line02.mp3",
+   "audio/p3-set42-line03.mp3",
+   "audio/p3-set42-line04.mp3",
+   "audio/p3-set42-line05.mp3",
+   "audio/p3-set42-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set42-q03.mp3"
+  ]
+ },
+ "l3-127": {
+  "passage": [
+   "audio/p3-set43-line01.mp3",
+   "audio/p3-set43-line02.mp3",
+   "audio/p3-set43-line03.mp3",
+   "audio/p3-set43-line04.mp3",
+   "audio/p3-set43-line05.mp3",
+   "audio/p3-set43-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set43-q01.mp3"
+  ]
+ },
+ "l3-128": {
+  "passage": [
+   "audio/p3-set43-line01.mp3",
+   "audio/p3-set43-line02.mp3",
+   "audio/p3-set43-line03.mp3",
+   "audio/p3-set43-line04.mp3",
+   "audio/p3-set43-line05.mp3",
+   "audio/p3-set43-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set43-q02.mp3"
+  ]
+ },
+ "l3-129": {
+  "passage": [
+   "audio/p3-set43-line01.mp3",
+   "audio/p3-set43-line02.mp3",
+   "audio/p3-set43-line03.mp3",
+   "audio/p3-set43-line04.mp3",
+   "audio/p3-set43-line05.mp3",
+   "audio/p3-set43-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set43-q03.mp3"
+  ]
+ },
+ "l3-130": {
+  "passage": [
+   "audio/p3-set44-line01.mp3",
+   "audio/p3-set44-line02.mp3",
+   "audio/p3-set44-line03.mp3",
+   "audio/p3-set44-line04.mp3",
+   "audio/p3-set44-line05.mp3",
+   "audio/p3-set44-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set44-q01.mp3"
+  ]
+ },
+ "l3-131": {
+  "passage": [
+   "audio/p3-set44-line01.mp3",
+   "audio/p3-set44-line02.mp3",
+   "audio/p3-set44-line03.mp3",
+   "audio/p3-set44-line04.mp3",
+   "audio/p3-set44-line05.mp3",
+   "audio/p3-set44-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set44-q02.mp3"
+  ]
+ },
+ "l3-132": {
+  "passage": [
+   "audio/p3-set44-line01.mp3",
+   "audio/p3-set44-line02.mp3",
+   "audio/p3-set44-line03.mp3",
+   "audio/p3-set44-line04.mp3",
+   "audio/p3-set44-line05.mp3",
+   "audio/p3-set44-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set44-q03.mp3"
+  ]
+ },
+ "l3-133": {
+  "passage": [
+   "audio/p3-set45-line01.mp3",
+   "audio/p3-set45-line02.mp3",
+   "audio/p3-set45-line03.mp3",
+   "audio/p3-set45-line04.mp3",
+   "audio/p3-set45-line05.mp3",
+   "audio/p3-set45-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set45-q01.mp3"
+  ]
+ },
+ "l3-134": {
+  "passage": [
+   "audio/p3-set45-line01.mp3",
+   "audio/p3-set45-line02.mp3",
+   "audio/p3-set45-line03.mp3",
+   "audio/p3-set45-line04.mp3",
+   "audio/p3-set45-line05.mp3",
+   "audio/p3-set45-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set45-q02.mp3"
+  ]
+ },
+ "l3-135": {
+  "passage": [
+   "audio/p3-set45-line01.mp3",
+   "audio/p3-set45-line02.mp3",
+   "audio/p3-set45-line03.mp3",
+   "audio/p3-set45-line04.mp3",
+   "audio/p3-set45-line05.mp3",
+   "audio/p3-set45-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set45-q03.mp3"
+  ]
+ },
+ "l3-136": {
+  "passage": [
+   "audio/p3-set46-line01.mp3",
+   "audio/p3-set46-line02.mp3",
+   "audio/p3-set46-line03.mp3",
+   "audio/p3-set46-line04.mp3",
+   "audio/p3-set46-line05.mp3",
+   "audio/p3-set46-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set46-q01.mp3"
+  ]
+ },
+ "l3-137": {
+  "passage": [
+   "audio/p3-set46-line01.mp3",
+   "audio/p3-set46-line02.mp3",
+   "audio/p3-set46-line03.mp3",
+   "audio/p3-set46-line04.mp3",
+   "audio/p3-set46-line05.mp3",
+   "audio/p3-set46-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set46-q02.mp3"
+  ]
+ },
+ "l3-138": {
+  "passage": [
+   "audio/p3-set46-line01.mp3",
+   "audio/p3-set46-line02.mp3",
+   "audio/p3-set46-line03.mp3",
+   "audio/p3-set46-line04.mp3",
+   "audio/p3-set46-line05.mp3",
+   "audio/p3-set46-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set46-q03.mp3"
+  ]
+ },
+ "l3-139": {
+  "passage": [
+   "audio/p3-set47-line01.mp3",
+   "audio/p3-set47-line02.mp3",
+   "audio/p3-set47-line03.mp3",
+   "audio/p3-set47-line04.mp3",
+   "audio/p3-set47-line05.mp3",
+   "audio/p3-set47-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set47-q01.mp3"
+  ]
+ },
+ "l3-140": {
+  "passage": [
+   "audio/p3-set47-line01.mp3",
+   "audio/p3-set47-line02.mp3",
+   "audio/p3-set47-line03.mp3",
+   "audio/p3-set47-line04.mp3",
+   "audio/p3-set47-line05.mp3",
+   "audio/p3-set47-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set47-q02.mp3"
+  ]
+ },
+ "l3-141": {
+  "passage": [
+   "audio/p3-set47-line01.mp3",
+   "audio/p3-set47-line02.mp3",
+   "audio/p3-set47-line03.mp3",
+   "audio/p3-set47-line04.mp3",
+   "audio/p3-set47-line05.mp3",
+   "audio/p3-set47-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set47-q03.mp3"
+  ]
+ },
+ "l3-142": {
+  "passage": [
+   "audio/p3-set48-line01.mp3",
+   "audio/p3-set48-line02.mp3",
+   "audio/p3-set48-line03.mp3",
+   "audio/p3-set48-line04.mp3",
+   "audio/p3-set48-line05.mp3",
+   "audio/p3-set48-line06.mp3",
+   "audio/p3-set48-line07.mp3"
+  ],
+  "question": [
+   "audio/p3-set48-q01.mp3"
+  ]
+ },
+ "l3-143": {
+  "passage": [
+   "audio/p3-set48-line01.mp3",
+   "audio/p3-set48-line02.mp3",
+   "audio/p3-set48-line03.mp3",
+   "audio/p3-set48-line04.mp3",
+   "audio/p3-set48-line05.mp3",
+   "audio/p3-set48-line06.mp3",
+   "audio/p3-set48-line07.mp3"
+  ],
+  "question": [
+   "audio/p3-set48-q02.mp3"
+  ]
+ },
+ "l3-144": {
+  "passage": [
+   "audio/p3-set48-line01.mp3",
+   "audio/p3-set48-line02.mp3",
+   "audio/p3-set48-line03.mp3",
+   "audio/p3-set48-line04.mp3",
+   "audio/p3-set48-line05.mp3",
+   "audio/p3-set48-line06.mp3",
+   "audio/p3-set48-line07.mp3"
+  ],
+  "question": [
+   "audio/p3-set48-q03.mp3"
+  ]
+ },
+ "l3-145": {
+  "passage": [
+   "audio/p3-set49-line01.mp3",
+   "audio/p3-set49-line02.mp3",
+   "audio/p3-set49-line03.mp3",
+   "audio/p3-set49-line04.mp3",
+   "audio/p3-set49-line05.mp3",
+   "audio/p3-set49-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set49-q01.mp3"
+  ]
+ },
+ "l3-146": {
+  "passage": [
+   "audio/p3-set49-line01.mp3",
+   "audio/p3-set49-line02.mp3",
+   "audio/p3-set49-line03.mp3",
+   "audio/p3-set49-line04.mp3",
+   "audio/p3-set49-line05.mp3",
+   "audio/p3-set49-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set49-q02.mp3"
+  ]
+ },
+ "l3-147": {
+  "passage": [
+   "audio/p3-set49-line01.mp3",
+   "audio/p3-set49-line02.mp3",
+   "audio/p3-set49-line03.mp3",
+   "audio/p3-set49-line04.mp3",
+   "audio/p3-set49-line05.mp3",
+   "audio/p3-set49-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set49-q03.mp3"
+  ]
+ },
+ "l3-148": {
+  "passage": [
+   "audio/p3-set50-line01.mp3",
+   "audio/p3-set50-line02.mp3",
+   "audio/p3-set50-line03.mp3",
+   "audio/p3-set50-line04.mp3",
+   "audio/p3-set50-line05.mp3",
+   "audio/p3-set50-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set50-q01.mp3"
+  ]
+ },
+ "l3-149": {
+  "passage": [
+   "audio/p3-set50-line01.mp3",
+   "audio/p3-set50-line02.mp3",
+   "audio/p3-set50-line03.mp3",
+   "audio/p3-set50-line04.mp3",
+   "audio/p3-set50-line05.mp3",
+   "audio/p3-set50-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set50-q02.mp3"
+  ]
+ },
+ "l3-150": {
+  "passage": [
+   "audio/p3-set50-line01.mp3",
+   "audio/p3-set50-line02.mp3",
+   "audio/p3-set50-line03.mp3",
+   "audio/p3-set50-line04.mp3",
+   "audio/p3-set50-line05.mp3",
+   "audio/p3-set50-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set50-q03.mp3"
+  ]
+ },
+ "l3-151": {
+  "passage": [
+   "audio/p3-set51-line01.mp3",
+   "audio/p3-set51-line02.mp3",
+   "audio/p3-set51-line03.mp3",
+   "audio/p3-set51-line04.mp3",
+   "audio/p3-set51-line05.mp3",
+   "audio/p3-set51-line06.mp3",
+   "audio/p3-set51-line07.mp3"
+  ],
+  "question": [
+   "audio/p3-set51-q01.mp3"
+  ]
+ },
+ "l3-152": {
+  "passage": [
+   "audio/p3-set51-line01.mp3",
+   "audio/p3-set51-line02.mp3",
+   "audio/p3-set51-line03.mp3",
+   "audio/p3-set51-line04.mp3",
+   "audio/p3-set51-line05.mp3",
+   "audio/p3-set51-line06.mp3",
+   "audio/p3-set51-line07.mp3"
+  ],
+  "question": [
+   "audio/p3-set51-q02.mp3"
+  ]
+ },
+ "l3-153": {
+  "passage": [
+   "audio/p3-set51-line01.mp3",
+   "audio/p3-set51-line02.mp3",
+   "audio/p3-set51-line03.mp3",
+   "audio/p3-set51-line04.mp3",
+   "audio/p3-set51-line05.mp3",
+   "audio/p3-set51-line06.mp3",
+   "audio/p3-set51-line07.mp3"
+  ],
+  "question": [
+   "audio/p3-set51-q03.mp3"
+  ]
+ },
+ "l3-154": {
+  "passage": [
+   "audio/p3-set52-line01.mp3",
+   "audio/p3-set52-line02.mp3",
+   "audio/p3-set52-line03.mp3",
+   "audio/p3-set52-line04.mp3",
+   "audio/p3-set52-line05.mp3",
+   "audio/p3-set52-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set52-q01.mp3"
+  ]
+ },
+ "l3-155": {
+  "passage": [
+   "audio/p3-set52-line01.mp3",
+   "audio/p3-set52-line02.mp3",
+   "audio/p3-set52-line03.mp3",
+   "audio/p3-set52-line04.mp3",
+   "audio/p3-set52-line05.mp3",
+   "audio/p3-set52-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set52-q02.mp3"
+  ]
+ },
+ "l3-156": {
+  "passage": [
+   "audio/p3-set52-line01.mp3",
+   "audio/p3-set52-line02.mp3",
+   "audio/p3-set52-line03.mp3",
+   "audio/p3-set52-line04.mp3",
+   "audio/p3-set52-line05.mp3",
+   "audio/p3-set52-line06.mp3"
+  ],
+  "question": [
+   "audio/p3-set52-q03.mp3"
+  ]
+ },
+ "l4-91": {
+  "passage": [
+   "audio/p4-set31-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set31-q01.mp3"
+  ]
+ },
+ "l4-92": {
+  "passage": [
+   "audio/p4-set31-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set31-q02.mp3"
+  ]
+ },
+ "l4-93": {
+  "passage": [
+   "audio/p4-set31-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set31-q03.mp3"
+  ]
+ },
+ "l4-94": {
+  "passage": [
+   "audio/p4-set32-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set32-q01.mp3"
+  ]
+ },
+ "l4-95": {
+  "passage": [
+   "audio/p4-set32-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set32-q02.mp3"
+  ]
+ },
+ "l4-96": {
+  "passage": [
+   "audio/p4-set32-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set32-q03.mp3"
+  ]
+ },
+ "l4-97": {
+  "passage": [
+   "audio/p4-set33-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set33-q01.mp3"
+  ]
+ },
+ "l4-98": {
+  "passage": [
+   "audio/p4-set33-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set33-q02.mp3"
+  ]
+ },
+ "l4-99": {
+  "passage": [
+   "audio/p4-set33-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set33-q03.mp3"
+  ]
+ },
+ "l4-100": {
+  "passage": [
+   "audio/p4-set34-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set34-q01.mp3"
+  ]
+ },
+ "l4-101": {
+  "passage": [
+   "audio/p4-set34-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set34-q02.mp3"
+  ]
+ },
+ "l4-102": {
+  "passage": [
+   "audio/p4-set34-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set34-q03.mp3"
+  ]
+ },
+ "l4-103": {
+  "passage": [
+   "audio/p4-set35-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set35-q01.mp3"
+  ]
+ },
+ "l4-104": {
+  "passage": [
+   "audio/p4-set35-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set35-q02.mp3"
+  ]
+ },
+ "l4-105": {
+  "passage": [
+   "audio/p4-set35-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set35-q03.mp3"
+  ]
+ },
+ "l4-106": {
+  "passage": [
+   "audio/p4-set36-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set36-q01.mp3"
+  ]
+ },
+ "l4-107": {
+  "passage": [
+   "audio/p4-set36-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set36-q02.mp3"
+  ]
+ },
+ "l4-108": {
+  "passage": [
+   "audio/p4-set36-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set36-q03.mp3"
+  ]
+ },
+ "l4-109": {
+  "passage": [
+   "audio/p4-set37-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set37-q01.mp3"
+  ]
+ },
+ "l4-110": {
+  "passage": [
+   "audio/p4-set37-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set37-q02.mp3"
+  ]
+ },
+ "l4-111": {
+  "passage": [
+   "audio/p4-set37-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set37-q03.mp3"
+  ]
+ },
+ "l4-112": {
+  "passage": [
+   "audio/p4-set38-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set38-q01.mp3"
+  ]
+ },
+ "l4-113": {
+  "passage": [
+   "audio/p4-set38-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set38-q02.mp3"
+  ]
+ },
+ "l4-114": {
+  "passage": [
+   "audio/p4-set38-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set38-q03.mp3"
+  ]
+ },
+ "l4-115": {
+  "passage": [
+   "audio/p4-set39-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set39-q01.mp3"
+  ]
+ },
+ "l4-116": {
+  "passage": [
+   "audio/p4-set39-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set39-q02.mp3"
+  ]
+ },
+ "l4-117": {
+  "passage": [
+   "audio/p4-set39-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set39-q03.mp3"
+  ]
+ },
+ "l4-118": {
+  "passage": [
+   "audio/p4-set40-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set40-q01.mp3"
+  ]
+ },
+ "l4-119": {
+  "passage": [
+   "audio/p4-set40-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set40-q02.mp3"
+  ]
+ },
+ "l4-120": {
+  "passage": [
+   "audio/p4-set40-talk.mp3"
+  ],
+  "question": [
+   "audio/p4-set40-q03.mp3"
   ]
  }
 };
@@ -12675,6 +19317,1718 @@ const LISTENING_BANK = [
    "Passengers in first class"
   ],
   "answer": 2
+ },
+ {
+  "id": "l1-19",
+  "section": "listening",
+  "part": 1,
+  "audioId": "lx-p1-19",
+  "photo": "img/l1-19.webp",
+  "hideChoiceText": true,
+  "skill": "photo",
+  "focus": "photo action",
+  "difficulty": "easy",
+  "text": "Look at the picture and select the statement that best describes it.",
+  "choices": [
+   "A woman is planting seeds in a garden.",
+   "A woman is watering plants with a watering can.",
+   "A woman is picking vegetables from a plant.",
+   "A woman is spraying water with a hose."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l1-20",
+  "section": "listening",
+  "part": 1,
+  "audioId": "lx-p1-20",
+  "photo": "img/l1-20.webp",
+  "hideChoiceText": true,
+  "skill": "photo",
+  "focus": "photo action",
+  "difficulty": "easy",
+  "text": "Look at the picture and select the statement that best describes it.",
+  "choices": [
+   "A man is singing into a microphone on a stage.",
+   "A man is listening to music through headphones.",
+   "A man is playing a guitar outdoors.",
+   "A man is carrying a guitar case down a street."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l1-21",
+  "section": "listening",
+  "part": 1,
+  "audioId": "lx-p1-21",
+  "photo": "img/l1-21.webp",
+  "hideChoiceText": true,
+  "skill": "photo",
+  "focus": "photo scene",
+  "difficulty": "easy",
+  "text": "Look at the picture and select the statement that best describes it.",
+  "choices": [
+   "People are waiting at a bus stop.",
+   "People are getting on a bus.",
+   "People are crossing a street at a crosswalk.",
+   "People are sitting at tables outside a café."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l1-22",
+  "section": "listening",
+  "part": 1,
+  "audioId": "lx-p1-22",
+  "photo": "img/l1-22.webp",
+  "hideChoiceText": true,
+  "skill": "photo",
+  "focus": "photo action",
+  "difficulty": "medium",
+  "text": "Look at the picture and select the statement that best describes it.",
+  "choices": [
+   "A woman is typing on a computer keyboard.",
+   "A woman is reading a book at her desk.",
+   "A woman is writing in a planner.",
+   "A woman is talking on the telephone at her desk."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l1-23",
+  "section": "listening",
+  "part": 1,
+  "audioId": "lx-p1-23",
+  "photo": "img/l1-23.webp",
+  "hideChoiceText": true,
+  "skill": "photo",
+  "focus": "photo action",
+  "difficulty": "easy",
+  "text": "Look at the picture and select the statement that best describes it.",
+  "choices": [
+   "A man is repairing a car's tire.",
+   "A man is spraying water on a car.",
+   "A man is driving a car out of a garage.",
+   "A man is putting fuel into a car."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l1-24",
+  "section": "listening",
+  "part": 1,
+  "audioId": "lx-p1-24",
+  "photo": "img/l1-24.webp",
+  "hideChoiceText": true,
+  "skill": "photo",
+  "focus": "photo scene",
+  "difficulty": "medium",
+  "text": "Look at the picture and select the statement that best describes it.",
+  "choices": [
+   "A woman is pushing a shopping cart down an aisle.",
+   "A woman is choosing vegetables from a shelf.",
+   "A woman is standing behind a checkout counter.",
+   "A woman is paying for groceries with a credit card."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-76",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-76",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "wh-question",
+  "difficulty": "easy",
+  "text": "Select the best response.",
+  "choices": [
+   "In the lot behind the building.",
+   "I parked there yesterday.",
+   "It is a blue sedan."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l2-77",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-77",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "yes-no question",
+  "difficulty": "easy",
+  "text": "Select the best response.",
+  "choices": [
+   "He manages the sales team.",
+   "The branch is in Osaka.",
+   "Yes, I was introduced to her this morning."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-78",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-78",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "request",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "The printer is on the third floor.",
+   "Sure, I will have them ready in five minutes.",
+   "I copied the file to my computer."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l2-79",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-79",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "choice question",
+  "difficulty": "easy",
+  "text": "Select the best response.",
+  "choices": [
+   "Yes, I would.",
+   "A window seat, please.",
+   "The flight leaves at noon."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l2-80",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-80",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "suggestion",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "The team has twelve members.",
+   "I had lunch at noon.",
+   "That is a great idea — I will call the deli."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-81",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-81",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "negative question",
+  "difficulty": "hard",
+  "text": "Select the best response.",
+  "choices": [
+   "You are right — I will cut the last section.",
+   "I reported the problem to my boss.",
+   "It took a long time to write."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l2-82",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-82",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "tag question",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "I moved my desk last week.",
+   "Thursday is a national holiday.",
+   "Yes, it is now at two in the afternoon."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-83",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-83",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "statement response",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "Congratulations! All that studying paid off.",
+   "The exam was held last month.",
+   "You should take the exam again."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l2-84",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-84",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "offer",
+  "difficulty": "easy",
+  "text": "Select the best response.",
+  "choices": [
+   "That would be a big help, thanks.",
+   "The bag is made of leather.",
+   "I bought it at the airport."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l2-85",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-85",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "wh-question",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "About eight thousand yen.",
+   "The train departs from Platform 5.",
+   "It takes two hours by bullet train."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l2-86",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-86",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "wh-question",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "I called him twice yesterday.",
+   "A supplier named Mr. Tanaka did.",
+   "The phone is on your desk."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l2-87",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-87",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "request",
+  "difficulty": "hard",
+  "text": "Select the best response.",
+  "choices": [
+   "The shift starts at nine.",
+   "Not at all — I owe you a favor anyway.",
+   "I covered the table with a cloth."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l2-88",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-88",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "yes-no question",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "The bank is across from the post office.",
+   "Yes, but only until one in the afternoon.",
+   "I opened an account last year."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l2-89",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-89",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "choice question",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "By credit card, please.",
+   "It costs forty dollars.",
+   "Yes, I will pay now."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l2-90",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-90",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "wh-question",
+  "difficulty": "hard",
+  "text": "Select the best response.",
+  "choices": [
+   "We lost power for an hour.",
+   "A fallen tree damaged the power lines.",
+   "The lights are very bright."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l2-91",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-91",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "suggestion",
+  "difficulty": "easy",
+  "text": "Select the best response.",
+  "choices": [
+   "Good thinking — I will finish up quickly.",
+   "Traffic was heavy yesterday.",
+   "I left my umbrella on the train."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l2-92",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-92",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "tag question",
+  "difficulty": "hard",
+  "text": "Select the best response.",
+  "choices": [
+   "I read the report this morning.",
+   "Glasses are on sale at that store.",
+   "Actually, I think you left them in the break room."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-93",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-93",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "offer",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "The airport is about an hour away.",
+   "I reserved a hotel room.",
+   "Yes, please — for six tomorrow morning."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-94",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-94",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "statement response",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "The stairs are made of marble.",
+   "I ordered a new elevator.",
+   "That is fine — our office is only on the second floor."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-95",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-95",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "wh-question",
+  "difficulty": "easy",
+  "text": "Select the best response.",
+  "choices": [
+   "At nine, but the restaurant floor stays open until ten.",
+   "It is a five-story building.",
+   "I bought a jacket there."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l2-96",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-96",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "request",
+  "difficulty": "easy",
+  "text": "Select the best response.",
+  "choices": [
+   "The food tastes great already.",
+   "I passed the test last week.",
+   "Here you are."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-97",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-97",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "negative question",
+  "difficulty": "hard",
+  "text": "Select the best response.",
+  "choices": [
+   "We ordered them in March.",
+   "The invoice is on the desk.",
+   "You are right — the total does not match our quote."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-98",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-98",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "choice question",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "Seoul is a beautiful city.",
+   "Yes, we should book soon.",
+   "A direct flight — it will save us several hours."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-99",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-99",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "wh-question",
+  "difficulty": "medium",
+  "text": "Select the best response.",
+  "choices": [
+   "It comes in three colors.",
+   "The fitting room is over there.",
+   "The medium looks just right on you."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l2-100",
+  "section": "listening",
+  "part": 2,
+  "audioId": "l2-100",
+  "hideChoiceText": true,
+  "skill": "response",
+  "focus": "statement response",
+  "difficulty": "easy",
+  "text": "Select the best response.",
+  "choices": [
+   "Let’s grab something to eat right now, then.",
+   "Lunch is served at noon.",
+   "He skips breakfast every day."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-118",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set40",
+  "skill": "conversation",
+  "focus": "conversation purpose",
+  "difficulty": "easy",
+  "text": "Why is the woman at the bookstore?",
+  "choices": [
+   "To return a damaged book",
+   "To apply for a part-time job",
+   "To ask about store hours",
+   "To find a copy of a novel"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-119",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set40",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "When will the ordered book arrive?",
+  "choices": [
+   "On Friday",
+   "On Thursday",
+   "On Wednesday",
+   "On Tuesday"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-120",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set40",
+  "skill": "conversation",
+  "focus": "next action",
+  "difficulty": "hard",
+  "text": "What will the man do when the book arrives?",
+  "choices": [
+   "Mail the book to the woman’s home",
+   "Charge the woman a delivery fee",
+   "Call the woman to let her know",
+   "Ask the woman to pay in advance"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l3-121",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set41",
+  "skill": "conversation",
+  "focus": "gist",
+  "difficulty": "easy",
+  "text": "What are the speakers mainly planning?",
+  "choices": [
+   "A charity bake sale",
+   "An office farewell party",
+   "A company picnic",
+   "A cooking class"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-122",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set41",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "What will the woman bring to the sale?",
+  "choices": [
+   "Chocolate chip cookies",
+   "Blueberry muffins",
+   "Paper cups and napkins",
+   "Lemon cakes and paper bags"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-123",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set41",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "How much will a slice of cake cost?",
+  "choices": [
+   "Five dollars",
+   "Three dollars",
+   "Two dollars",
+   "Four dollars"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-124",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set42",
+  "skill": "conversation",
+  "focus": "conversation purpose",
+  "difficulty": "easy",
+  "text": "Why is the man calling?",
+  "choices": [
+   "To order a new kitchen sink",
+   "To get help with a leaking sink",
+   "To apply for a plumber’s job",
+   "To complain about a water bill"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-125",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set42",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "When will the plumber come?",
+  "choices": [
+   "Tomorrow morning",
+   "On Saturday morning",
+   "Tomorrow evening",
+   "This afternoon"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-126",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set42",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "Under what condition is the service fee waived?",
+  "choices": [
+   "If the man pays in advance",
+   "If the man is a regular customer",
+   "If the leak gets worse",
+   "If the man hires the company for the repair"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-127",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set43",
+  "skill": "conversation",
+  "focus": "conversation purpose",
+  "difficulty": "easy",
+  "text": "Why is the woman at the repair shop?",
+  "choices": [
+   "To sell her old bicycle",
+   "To have her bicycle repaired",
+   "To buy a new bicycle",
+   "To rent a bicycle for the weekend"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-128",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set43",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "What did the man find wrong with the bicycle?",
+  "choices": [
+   "The gears are stuck.",
+   "The chain is broken.",
+   "The rear tire has a puncture.",
+   "The front light does not work."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l3-129",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set43",
+  "skill": "conversation",
+  "focus": "next action",
+  "difficulty": "hard",
+  "text": "What will the woman most likely do?",
+  "choices": [
+   "Buy new brake pads at another store",
+   "Leave the bike and collect it on Saturday",
+   "Fix the tire herself at home",
+   "Come back later today to get the bike"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-130",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set44",
+  "skill": "conversation",
+  "focus": "problem",
+  "difficulty": "easy",
+  "text": "What problem do the students have?",
+  "choices": [
+   "Their first-choice room is fully booked.",
+   "Their presentation was postponed.",
+   "The library closes early on Tuesday.",
+   "One group member cannot attend."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-131",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set44",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "Which room and time do the students finally choose?",
+  "choices": [
+   "Room 207 at seven o’clock",
+   "Room 204 at five thirty",
+   "Room 207 at five thirty",
+   "Room 204 at three o’clock"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l3-132",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set44",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "What will the man bring to the study session?",
+  "choices": [
+   "The printed charts",
+   "A laptop computer",
+   "Copies of a textbook",
+   "Snacks for the group"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-133",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set45",
+  "skill": "conversation",
+  "focus": "conversation purpose",
+  "difficulty": "easy",
+  "text": "Why is the man at the pharmacy?",
+  "choices": [
+   "To report a problem with his medication",
+   "To buy vitamins for his family",
+   "To change his prescription",
+   "To ask when his prescription will be ready"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-134",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set45",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "When can the man pick up his medication?",
+  "choices": [
+   "This evening",
+   "Tomorrow morning",
+   "At noon tomorrow",
+   "After two o’clock tomorrow afternoon"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-135",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set45",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "What is the man asked to bring when he picks up the medication?",
+  "choices": [
+   "Cash for the payment",
+   "His insurance card and a photo ID",
+   "A doctor’s note",
+   "His prescription form"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-136",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set46",
+  "skill": "conversation",
+  "focus": "conversation purpose",
+  "difficulty": "easy",
+  "text": "Why is the man talking to the woman?",
+  "choices": [
+   "To ask for a ride to the airport",
+   "To sell her his old car",
+   "To invite her to a work dinner",
+   "To change their carpool schedule"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-137",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set46",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "On which days will the woman drive next week?",
+  "choices": [
+   "Monday and Wednesday",
+   "Tuesday and Thursday",
+   "Wednesday and Friday",
+   "Monday and Friday"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-138",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set46",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "Where will the woman pick the man up on Monday?",
+  "choices": [
+   "In the parking lot behind the library",
+   "In front of his office",
+   "Outside her apartment building",
+   "At the corner by the station"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-139",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set47",
+  "skill": "conversation",
+  "focus": "conversation purpose",
+  "difficulty": "easy",
+  "text": "Why is the woman calling the clinic?",
+  "choices": [
+   "To ask about boarding services",
+   "To report that her dog is lost",
+   "To buy pet food",
+   "To book a vaccination appointment"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-140",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set47",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "What is the woman told to bring to the appointment?",
+  "choices": [
+   "Her insurance card",
+   "A leash and a collar",
+   "Her dog's vaccination record",
+   "A payment receipt"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l3-141",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set47",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "When is the appointment scheduled?",
+  "choices": [
+   "Thursday at 3:30 P.M.",
+   "Friday at 3:00 P.M.",
+   "Thursday at 10:30 A.M.",
+   "Friday at 10:30 A.M."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l3-142",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set48",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "easy",
+  "text": "How often do the airport shuttles leave the hotel?",
+  "choices": [
+   "Every hour",
+   "Twice a day",
+   "Every thirty minutes",
+   "Every fifteen minutes"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-143",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set48",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "Which shuttle does the woman reserve seats on?",
+  "choices": [
+   "The 10 A.M. shuttle",
+   "The 5 A.M. shuttle",
+   "The 7 A.M. shuttle",
+   "The 7 P.M. shuttle"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l3-144",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set48",
+  "skill": "conversation",
+  "focus": "next action",
+  "difficulty": "hard",
+  "text": "What is the woman asked to do before the shuttle leaves?",
+  "choices": [
+   "Call the airline to confirm her flight",
+   "Be in the lobby by 6:45 A.M.",
+   "Check out of her room tonight",
+   "Pay for the seats at the front desk"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-145",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set49",
+  "skill": "conversation",
+  "focus": "gist",
+  "difficulty": "easy",
+  "text": "What are the speakers mainly discussing?",
+  "choices": [
+   "Buying a new car",
+   "Planning a camping trip",
+   "Choosing a restaurant for dinner",
+   "Planning a business trip"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-146",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set49",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "How much does it cost to rent a tent for the weekend?",
+  "choices": [
+   "Sixty dollars",
+   "Twenty dollars",
+   "Forty dollars",
+   "Eighty dollars"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l3-147",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set49",
+  "skill": "conversation",
+  "focus": "inference",
+  "difficulty": "hard",
+  "text": "Why will the speakers pack rain jackets?",
+  "choices": [
+   "The campsite is near a river.",
+   "The nights are expected to be cold.",
+   "They plan to go swimming in the lake.",
+   "Rain is forecast for Saturday afternoon."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-148",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set50",
+  "skill": "conversation",
+  "focus": "conversation purpose",
+  "difficulty": "easy",
+  "text": "Why is the woman calling the salon?",
+  "choices": [
+   "To complain about a haircut",
+   "To cancel her appointment",
+   "To ask about salon prices",
+   "To change her appointment day"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-149",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set50",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "Why can the woman not see her usual stylist on Sunday?",
+  "choices": [
+   "The stylist has moved to another salon.",
+   "The stylist does not work on Sundays.",
+   "The stylist charges more on weekends.",
+   "The stylist is fully booked."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-150",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set50",
+  "skill": "conversation",
+  "focus": "next action",
+  "difficulty": "hard",
+  "text": "What does the woman decide to do?",
+  "choices": [
+   "Accept another stylist on Sunday",
+   "Keep her Saturday appointment",
+   "Come in on Monday instead",
+   "Book a different service"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-151",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set51",
+  "skill": "conversation",
+  "focus": "problem",
+  "difficulty": "easy",
+  "text": "What problem is the man having?",
+  "choices": [
+   "His laptop cannot connect to the Wi-Fi.",
+   "His laptop screen is broken.",
+   "His e-mail account is locked.",
+   "His printer is out of paper."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-152",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set51",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "Why did the man's usual password not work?",
+  "choices": [
+   "The network was under maintenance.",
+   "The Wi-Fi password was changed last Friday.",
+   "His account was deleted.",
+   "He typed the password incorrectly."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-153",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set51",
+  "skill": "conversation",
+  "focus": "next action",
+  "difficulty": "hard",
+  "text": "What is the man advised to do if the problem happens again?",
+  "choices": [
+   "Restart his laptop first",
+   "Wait until Friday",
+   "Visit the IT office on the fourth floor",
+   "Buy a new laptop"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l3-154",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set52",
+  "skill": "conversation",
+  "focus": "conversation purpose",
+  "difficulty": "easy",
+  "text": "Why is the man at the flower shop?",
+  "choices": [
+   "To ask about flower prices for an event hall",
+   "To order a bouquet for his anniversary",
+   "To pick up a wedding bouquet",
+   "To apply for a part-time job"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l3-155",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set52",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "When will the bouquet be delivered?",
+  "choices": [
+   "On Thursday evening",
+   "On Saturday morning",
+   "On Wednesday afternoon",
+   "On Friday morning"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l3-156",
+  "section": "listening",
+  "part": 3,
+  "audioId": "lx-p3-set52",
+  "skill": "conversation",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "What flowers will the bouquet be made with?",
+  "choices": [
+   "White lilies",
+   "Pink garden roses",
+   "Yellow tulips",
+   "Pink peonies"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l4-91",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set31",
+  "skill": "talk",
+  "focus": "talk purpose",
+  "difficulty": "easy",
+  "text": "What is the announcement mainly about?",
+  "choices": [
+   "Selling museum memberships",
+   "A new parking system at the museum",
+   "Planetarium shows and their tickets",
+   "Recruiting museum volunteers"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l4-92",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set31",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "How much does a ticket cost for a child under twelve?",
+  "choices": [
+   "Ten dollars",
+   "Five dollars",
+   "Seven dollars",
+   "Twelve dollars"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l4-93",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set31",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "What is special about Fridays at the planetarium?",
+  "choices": [
+   "The museum closes early.",
+   "An additional evening show is presented.",
+   "Children are admitted free of charge.",
+   "A workshop is held in the afternoon."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l4-94",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set32",
+  "skill": "talk",
+  "focus": "talk purpose",
+  "difficulty": "easy",
+  "text": "What is the advertisement promoting?",
+  "choices": [
+   "A warehouse clearance sale",
+   "A home delivery service",
+   "A new furniture store opening",
+   "A furniture repair service"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l4-95",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set32",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "How much can shoppers save on dining room sets?",
+  "choices": [
+   "Sixty percent",
+   "Forty percent",
+   "Thirty percent",
+   "Twenty percent"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l4-96",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set32",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "Under what condition is delivery free?",
+  "choices": [
+   "When the customer lives on Elm Street",
+   "When the customer picks up the order",
+   "When the order is placed on Saturday",
+   "When the order is over $499"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l4-97",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set33",
+  "skill": "talk",
+  "focus": "talk purpose",
+  "difficulty": "easy",
+  "text": "What is the speaker mainly doing?",
+  "choices": [
+   "Selling wine at a gift shop",
+   "Explaining how wine is made in a factory",
+   "Introducing a guided winery tour",
+   "Training new winery employees"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l4-98",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set33",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "How long will the tour last?",
+  "choices": [
+   "About two hours",
+   "About four hours",
+   "About three hours",
+   "About one hour"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l4-99",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set33",
+  "skill": "talk",
+  "focus": "next action",
+  "difficulty": "hard",
+  "text": "Where should the group meet the guide after the tour?",
+  "choices": [
+   "At the gift shop",
+   "At the visitor center",
+   "In the tasting room",
+   "In the barrel cellar"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l4-100",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set34",
+  "skill": "talk",
+  "focus": "talk purpose",
+  "difficulty": "easy",
+  "text": "Why is the landlord leaving this message?",
+  "choices": [
+   "To tell a tenant to move out",
+   "To inform a tenant about a maintenance visit",
+   "To ask a tenant to pay rent",
+   "To offer a tenant a different apartment"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l4-101",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set34",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "When will the technician inspect the water heater?",
+  "choices": [
+   "Thursday, October 9, between nine and noon",
+   "Tuesday, October 7, in the afternoon",
+   "Wednesday, October 8, in the evening",
+   "Wednesday, October 8, between nine and noon"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l4-102",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set34",
+  "skill": "talk",
+  "focus": "detail / instruction",
+  "difficulty": "hard",
+  "text": "What is the tenant asked to do before the visit?",
+  "choices": [
+   "Call the technician directly",
+   "Turn off the water heater",
+   "Be home to open the door",
+   "Clear the area around the water heater"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l4-103",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set35",
+  "skill": "talk",
+  "focus": "talk purpose",
+  "difficulty": "easy",
+  "text": "Why is the announcement being made?",
+  "choices": [
+   "A new ticket office has opened.",
+   "A train will stop at every station.",
+   "A train has been canceled.",
+   "A train will depart from a different platform."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l4-104",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set35",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "How late is the train expected to be?",
+  "choices": [
+   "About ten minutes",
+   "About twenty minutes",
+   "About fifteen minutes",
+   "About five minutes"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l4-105",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set35",
+  "skill": "talk",
+  "focus": "next action",
+  "difficulty": "hard",
+  "text": "What are passengers asked to do while waiting?",
+  "choices": [
+   "Stand in the main waiting room",
+   "Buy tickets at Platform 7",
+   "Wait on Platform 4 until boarding is called",
+   "Wait behind the yellow line on Platform 7"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l4-106",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set36",
+  "skill": "talk",
+  "focus": "talk purpose",
+  "difficulty": "easy",
+  "text": "What is the main purpose of the talk?",
+  "choices": [
+   "To train staff on new software",
+   "To announce a company promotion",
+   "To welcome new employees and explain their first day",
+   "To interview job applicants"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l4-107",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set36",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "Where should the listeners pick up their ID badges?",
+  "choices": [
+   "At the Human Resources office on the second floor",
+   "At the main entrance of the building",
+   "At the security desk on the first floor",
+   "In the cafeteria"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l4-108",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set36",
+  "skill": "talk",
+  "focus": "next action",
+  "difficulty": "hard",
+  "text": "What will the listeners do at three o’clock?",
+  "choices": [
+   "Tour the office",
+   "Attend the company overview",
+   "Set up their workstations",
+   "Meet their mentors"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l4-109",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set37",
+  "skill": "talk",
+  "focus": "talk purpose",
+  "difficulty": "easy",
+  "text": "Why is the bank calling?",
+  "choices": [
+   "To explain that a debit card has been replaced for security reasons",
+   "To offer the listener a new credit card",
+   "To report that an account has been closed",
+   "To ask the listener to update her mailing address"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l4-110",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set37",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "How long will it take for the new card to arrive?",
+  "choices": [
+   "Five business days",
+   "Ten business days",
+   "Three business days",
+   "Two business days"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l4-111",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set37",
+  "skill": "talk",
+  "focus": "next action",
+  "difficulty": "hard",
+  "text": "How can Ms. Bennett activate her new card?",
+  "choices": [
+   "By choosing a new PIN at an ATM",
+   "By mailing the card back to the bank",
+   "By waiting five days after receiving it",
+   "By calling the number printed on the sticker on the card"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l4-112",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set38",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "easy",
+  "text": "How long should the soup simmer?",
+  "choices": [
+   "Twenty minutes",
+   "Fifteen minutes",
+   "Ten minutes",
+   "Five minutes"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l4-113",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set38",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "What should be done first?",
+  "choices": [
+   "Add the tomatoes and vegetable stock",
+   "Heat the olive oil and cook the onion and garlic",
+   "Blend the soup until it is smooth",
+   "Season the soup with salt and pepper"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l4-114",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set38",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "What serving tip does the speaker give at the end?",
+  "choices": [
+   "Top the soup with cream and fresh basil",
+   "Chill the soup before serving it",
+   "Sprinkle grated cheese over the soup",
+   "Serve the soup over rice"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l4-115",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set39",
+  "skill": "talk",
+  "focus": "talk purpose",
+  "difficulty": "easy",
+  "text": "What is the announcement mainly about?",
+  "choices": [
+   "A road closure near Riverside Park",
+   "Results of last year’s fun run",
+   "A charity dinner at the community center",
+   "Registration for a community fun run"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "l4-116",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set39",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "How much is the entry fee for an adult?",
+  "choices": [
+   "Five dollars",
+   "Ten dollars",
+   "Twenty dollars",
+   "Fifteen dollars"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "l4-117",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set39",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "hard",
+  "text": "What will people receive if they register by September 30?",
+  "choices": [
+   "A discount on the entry fee",
+   "A free event T-shirt",
+   "A free water bottle",
+   "Free parking near the park"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l4-118",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set40",
+  "skill": "talk",
+  "focus": "talk purpose",
+  "difficulty": "easy",
+  "text": "What is the announcement mainly about?",
+  "choices": [
+   "A discount day for regular customers",
+   "Changes for the winter season",
+   "A holiday cooking contest",
+   "A new market location"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "l4-119",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set40",
+  "skill": "talk",
+  "focus": "detail",
+  "difficulty": "medium",
+  "text": "What time will the market open during the winter season?",
+  "choices": [
+   "At nine in the morning",
+   "At ten in the morning",
+   "At one in the afternoon",
+   "At eight in the morning"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "l4-120",
+  "section": "listening",
+  "part": 4,
+  "audioId": "lx-p4-set40",
+  "skill": "talk",
+  "focus": "inference",
+  "difficulty": "hard",
+  "text": "Where should visitors park this winter?",
+  "choices": [
+   "On Maple Street",
+   "Next to the library on Oak Street",
+   "Behind the community hall",
+   "In front of Sunny Acres Bakery"
+  ],
+  "answer": 1
  }
 ];
 
@@ -14768,6 +23122,881 @@ const LISTENING_TRANSLATIONS = {
    "特別な介助が必要な乗客",
    "ファーストクラスの乗客"
   ]
+ },
+ "l1-19": {
+  "text": "写真を見て、最も適切に描写している文を選んでください。",
+  "choices": [
+   "女性が庭に種をまいています。",
+   "女性がじょうろで植物に水をやっています。",
+   "女性が植物から野菜を摘んでいます。",
+   "女性がホースで水をまいています。"
+  ]
+ },
+ "l1-20": {
+  "text": "写真を見て、最も適切に描写している文を選んでください。",
+  "choices": [
+   "男性がステージでマイクに向かって歌っています。",
+   "男性がヘッドホンで音楽を聞いています。",
+   "男性が屋外でギターを弾いています。",
+   "男性がギターケースを持って通りを歩いています。"
+  ]
+ },
+ "l1-21": {
+  "text": "写真を見て、最も適切に描写している文を選んでください。",
+  "choices": [
+   "人々がバス停で待っています。",
+   "人々がバスに乗り込んでいます。",
+   "人々が横断歩道で通りを渡っています。",
+   "人々がカフェの外のテーブルに座っています。"
+  ]
+ },
+ "l1-22": {
+  "text": "写真を見て、最も適切に描写している文を選んでください。",
+  "choices": [
+   "女性がコンピューターのキーボードを打っています。",
+   "女性がデスクで本を読んでいます。",
+   "女性が手帳に書き込んでいます。",
+   "女性がデスクで電話で話しています。"
+  ]
+ },
+ "l1-23": {
+  "text": "写真を見て、最も適切に描写している文を選んでください。",
+  "choices": [
+   "男性が車のタイヤを修理しています。",
+   "男性が車に水をかけています。",
+   "男性が車をガレージから運転して出しています。",
+   "男性が車に燃料を入れています。"
+  ]
+ },
+ "l1-24": {
+  "text": "写真を見て、最も適切に描写している文を選んでください。",
+  "choices": [
+   "女性が通路でショッピングカートを押しています。",
+   "女性が棚から野菜を選んでいます。",
+   "女性がレジカウンターの後ろに立っています。",
+   "女性がクレジットカードで食料品の支払いをしています。"
+  ]
+ },
+ "l2-76": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "建物の裏の駐車場です。",
+   "昨日そこに停めました。",
+   "青いセダンです。"
+  ]
+ },
+ "l2-77": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "彼は営業チームを管理しています。",
+   "支店は大阪にあります。",
+   "はい、今朝紹介されました。"
+  ]
+ },
+ "l2-78": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "プリンターは3階にあります。",
+   "もちろん、5分で用意します。",
+   "ファイルをパソコンにコピーしました。"
+  ]
+ },
+ "l2-79": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "はい、そうします。",
+   "窓側をお願いします。",
+   "フライトは正午に出発します。"
+  ]
+ },
+ "l2-80": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "チームは12人です。",
+   "正午にランチを食べました。",
+   "いいですね。デリに電話します。"
+  ]
+ },
+ "l2-81": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "おっしゃる通りです。最後の章を削ります。",
+   "上司に問題を報告しました。",
+   "書くのに長い時間がかかりました。"
+  ]
+ },
+ "l2-82": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "先週机を移動しました。",
+   "木曜日は祝日です。",
+   "はい、今は午後2時からです。"
+  ]
+ },
+ "l2-83": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "おめでとうございます！あれだけ勉強した甲斐がありましたね。",
+   "試験は先月行われました。",
+   "もう一度試験を受けた方がいいですよ。"
+  ]
+ },
+ "l2-84": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "とても助かります、ありがとう。",
+   "そのバッグは革製です。",
+   "空港で買いました。"
+  ]
+ },
+ "l2-85": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "約8,000円です。",
+   "電車は5番ホームから出ます。",
+   "新幹線で2時間かかります。"
+  ]
+ },
+ "l2-86": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "昨日彼に2回電話しました。",
+   "田中さんという業者さんです。",
+   "電話はあなたの机の上にあります。"
+  ]
+ },
+ "l2-87": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "シフトは9時に始まります。",
+   "もちろん構いません。どうせ借りがありますから。",
+   "テーブルに布をかけました。"
+  ]
+ },
+ "l2-88": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "銀行は郵便局の向かいにあります。",
+   "はい、ただし午後1時までです。",
+   "昨年口座を開きました。"
+  ]
+ },
+ "l2-89": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "クレジットカードでお願いします。",
+   "40ドルです。",
+   "はい、今払います。"
+  ]
+ },
+ "l2-90": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "1時間停電しました。",
+   "倒れた木が電線を傷つけたんです。",
+   "明かりがとても明るいです。"
+  ]
+ },
+ "l2-91": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "いい考えですね。急いで片付けます。",
+   "昨日は渋滞がひどかったです。",
+   "電車に傘を忘れました。"
+  ]
+ },
+ "l2-92": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "今朝報告書を読みました。",
+   "あの店で眼鏡がセール中です。",
+   "実は、休憩室に置いてきたと思いますよ。"
+  ]
+ },
+ "l2-93": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "空港まで約1時間です。",
+   "ホテルの部屋を予約しました。",
+   "お願いします。明日の朝6時に。"
+  ]
+ },
+ "l2-94": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "階段は大理石でできています。",
+   "新しいエレベーターを注文しました。",
+   "大丈夫ですよ。うちのオフィスは2階ですから。"
+  ]
+ },
+ "l2-95": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "9時ですが、レストラン街は10時まで開いています。",
+   "5階建ての建物です。",
+   "そこでジャケットを買いました。"
+  ]
+ },
+ "l2-96": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "料理はすでに十分おいしいです。",
+   "先週テストに合格しました。",
+   "はい、どうぞ。"
+  ]
+ },
+ "l2-97": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "3月に注文しました。",
+   "請求書は机の上にあります。",
+   "おっしゃる通りです。合計が見積もりと合いません。"
+  ]
+ },
+ "l2-98": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "ソウルは美しい街です。",
+   "はい、早めに予約すべきです。",
+   "直行便で。何時間も節約できます。"
+  ]
+ },
+ "l2-99": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "3色展開です。",
+   "試着室はあちらです。",
+   "Mサイズがちょうどいいと思います。"
+  ]
+ },
+ "l2-100": {
+  "text": "最も適切な応答を選んでください。",
+  "choices": [
+   "では、今すぐ何か食べに行きましょう。",
+   "昼食は正午に出されます。",
+   "彼は毎日朝食を抜いています。"
+  ]
+ },
+ "l3-118": {
+  "text": "女性はなぜ書店に来ていますか。",
+  "choices": [
+   "傷んだ本を返品するため",
+   "アルバイトに応募するため",
+   "営業時間を尋ねるため",
+   "小説を1冊手に入れるため"
+  ]
+ },
+ "l3-119": {
+  "text": "注文した本はいつ届きますか。",
+  "choices": [
+   "金曜日",
+   "木曜日",
+   "水曜日",
+   "火曜日"
+  ]
+ },
+ "l3-120": {
+  "text": "本が届いたら、男性は何をしますか。",
+  "choices": [
+   "女性の自宅へ本を郵送する",
+   "女性に配達料を請求する",
+   "女性に電話で知らせる",
+   "女性に前払いを求める"
+  ]
+ },
+ "l3-121": {
+  "text": "話し手たちは主に何を計画していますか。",
+  "choices": [
+   "チャリティ・ベイクセール",
+   "オフィスの送別会",
+   "会社のピクニック",
+   "料理教室"
+  ]
+ },
+ "l3-122": {
+  "text": "女性はセールに何を持ってきますか。",
+  "choices": [
+   "チョコチップクッキー",
+   "ブルーベリーマフィン",
+   "紙コップとナプキン",
+   "レモンケーキと紙袋"
+  ]
+ },
+ "l3-123": {
+  "text": "ケーキ1切れはいくらになりますか。",
+  "choices": [
+   "5ドル",
+   "3ドル",
+   "2ドル",
+   "4ドル"
+  ]
+ },
+ "l3-124": {
+  "text": "男性はなぜ電話していますか。",
+  "choices": [
+   "新しい台所用シンクを注文するため",
+   "水漏れしているシンクの修理を頼むため",
+   "配管工の仕事に応募するため",
+   "水道料金について苦情を言うため"
+  ]
+ },
+ "l3-125": {
+  "text": "配管工はいつ来ますか。",
+  "choices": [
+   "明日の朝",
+   "土曜日の朝",
+   "明日の夕方",
+   "今日の午後"
+  ]
+ },
+ "l3-126": {
+  "text": "サービス料が無料になるのはどのような場合ですか。",
+  "choices": [
+   "男性が前払いした場合",
+   "男性が常連客の場合",
+   "水漏れが悪化した場合",
+   "男性がその会社に修理を依頼した場合"
+  ]
+ },
+ "l3-127": {
+  "text": "女性はなぜ修理店に来ていますか。",
+  "choices": [
+   "古い自転車を売るため",
+   "自転車を修理してもらうため",
+   "新しい自転車を買うため",
+   "週末に自転車を借りるため"
+  ]
+ },
+ "l3-128": {
+  "text": "男性は自転車のどこに問題があると分かりましたか。",
+  "choices": [
+   "ギアが動かない。",
+   "チェーンが切れている。",
+   "後輪に穴が開いている。",
+   "前照灯がつかない。"
+  ]
+ },
+ "l3-129": {
+  "text": "女性はこの後どうすると考えられますか。",
+  "choices": [
+   "別の店でブレーキパッドを買う",
+   "自転車を預けて土曜日に取りに来る",
+   "自宅で自分でタイヤを直す",
+   "今日の後ほど自転車を取りに戻る"
+  ]
+ },
+ "l3-130": {
+  "text": "学生たちが抱えている問題は何ですか。",
+  "choices": [
+   "第一希望の部屋が満室である。",
+   "発表が延期された。",
+   "火曜日は図書館が早く閉まる。",
+   "グループのメンバー1人が参加できない。"
+  ]
+ },
+ "l3-131": {
+  "text": "学生たちが最終的に選んだ部屋と時間はどれですか。",
+  "choices": [
+   "207号室、7時",
+   "204号室、5時半",
+   "207号室、5時半",
+   "204号室、3時"
+  ]
+ },
+ "l3-132": {
+  "text": "男性は勉強会に何を持ってきますか。",
+  "choices": [
+   "印刷した図表",
+   "ノートパソコン",
+   "教科書のコピー",
+   "グループ用のお菓子"
+  ]
+ },
+ "l3-133": {
+  "text": "男性はなぜ薬局に来ていますか。",
+  "choices": [
+   "薬の問題を報告するため",
+   "家族のためにビタミン剤を買うため",
+   "処方を変更するため",
+   "処方薬がいつ出来上がるか尋ねるため"
+  ]
+ },
+ "l3-134": {
+  "text": "男性はいつ薬を受け取れますか。",
+  "choices": [
+   "今晩",
+   "明日の朝",
+   "明日の正午",
+   "明日の午後2時以降"
+  ]
+ },
+ "l3-135": {
+  "text": "薬を受け取る際、男性は何を持ってくるよう頼まれましたか。",
+  "choices": [
+   "支払い用の現金",
+   "保険証と写真付き身分証明書",
+   "医師のメモ",
+   "処方箋の用紙"
+  ]
+ },
+ "l3-136": {
+  "text": "男性はなぜ女性に話しかけていますか。",
+  "choices": [
+   "空港まで送ってもらうため",
+   "自分の古い車を売るため",
+   "仕事の夕食に誘うため",
+   "カープールの予定を変更するため"
+  ]
+ },
+ "l3-137": {
+  "text": "来週、女性が運転するのは何曜日ですか。",
+  "choices": [
+   "月曜日と水曜日",
+   "火曜日と木曜日",
+   "水曜日と金曜日",
+   "月曜日と金曜日"
+  ]
+ },
+ "l3-138": {
+  "text": "月曜日、女性はどこで男性を拾いますか。",
+  "choices": [
+   "図書館の裏の駐車場",
+   "彼のオフィスの前",
+   "彼女のアパートの前",
+   "駅前の角"
+  ]
+ },
+ "l3-139": {
+  "text": "女性はなぜ動物病院に電話していますか。",
+  "choices": [
+   "預かりサービスについて尋ねるため",
+   "犬が迷子になったと連絡するため",
+   "ペットフードを買うため",
+   "予防接種の予約をするため"
+  ]
+ },
+ "l3-140": {
+  "text": "女性は予約の際に何を持ってくるよう言われましたか。",
+  "choices": [
+   "保険証",
+   "リードと首輪",
+   "犬の予防接種記録",
+   "支払いの領収書"
+  ]
+ },
+ "l3-141": {
+  "text": "予約はいつに決まりましたか。",
+  "choices": [
+   "木曜日の午後3時半",
+   "金曜日の午後3時",
+   "木曜日の午前10時半",
+   "金曜日の午前10時半"
+  ]
+ },
+ "l3-142": {
+  "text": "空港シャトルはどのくらいの間隔でホテルを出発しますか。",
+  "choices": [
+   "1時間ごと",
+   "1日に2回",
+   "30分ごと",
+   "15分ごと"
+  ]
+ },
+ "l3-143": {
+  "text": "女性はどのシャトルの席を予約しましたか。",
+  "choices": [
+   "午前10時のシャトル",
+   "午前5時のシャトル",
+   "午前7時のシャトル",
+   "午後7時のシャトル"
+  ]
+ },
+ "l3-144": {
+  "text": "シャトルが出発する前に、女性は何をするよう求められましたか。",
+  "choices": [
+   "航空会社に電話して便を確認すること",
+   "午前6時45分までにロビーにいること",
+   "今夜のうちにチェックアウトすること",
+   "フロントで席の料金を払うこと"
+  ]
+ },
+ "l3-145": {
+  "text": "話し手たちは主に何について話していますか。",
+  "choices": [
+   "新しい車を買うこと",
+   "キャンプ旅行の計画",
+   "夕食のレストラン選び",
+   "出張の計画"
+  ]
+ },
+ "l3-146": {
+  "text": "週末にテントを借りるといくらかかりますか。",
+  "choices": [
+   "60ドル",
+   "20ドル",
+   "40ドル",
+   "80ドル"
+  ]
+ },
+ "l3-147": {
+  "text": "話し手たちがレインジャケットを持っていくのはなぜですか。",
+  "choices": [
+   "キャンプ場が川の近くにあるから。",
+   "夜は冷え込む見込みだから。",
+   "湖で泳ぐ予定だから。",
+   "土曜日の午後に雨が予報されているから。"
+  ]
+ },
+ "l3-148": {
+  "text": "女性はなぜ美容室に電話していますか。",
+  "choices": [
+   "カットについて苦情を言うため",
+   "予約をキャンセルするため",
+   "美容室の料金を尋ねるため",
+   "予約の日を変更するため"
+  ]
+ },
+ "l3-149": {
+  "text": "女性が日曜日にいつもの美容師に担当してもらえないのはなぜですか。",
+  "choices": [
+   "その美容師が別の美容室に移ったから。",
+   "その美容師は日曜日が休みだから。",
+   "その美容師は週末は料金が高いから。",
+   "その美容師の予約がいっぱいだから。"
+  ]
+ },
+ "l3-150": {
+  "text": "女性は最終的にどうすることに決めましたか。",
+  "choices": [
+   "日曜日に別の美容師で予約する",
+   "土曜日の予約のままにする",
+   "代わりに月曜日に来る",
+   "別のメニューを予約する"
+  ]
+ },
+ "l3-151": {
+  "text": "男性はどんな問題を抱えていますか。",
+  "choices": [
+   "ノートパソコンがWi-Fiに接続できない。",
+   "ノートパソコンの画面が壊れている。",
+   "メールアカウントがロックされている。",
+   "プリンターの紙が切れている。"
+  ]
+ },
+ "l3-152": {
+  "text": "男性のいつものパスワードが使えなかったのはなぜですか。",
+  "choices": [
+   "ネットワークがメンテナンス中だったから。",
+   "先週の金曜日にWi-Fiのパスワードが変更されたから。",
+   "アカウントが削除されたから。",
+   "パスワードを打ち間違えたから。"
+  ]
+ },
+ "l3-153": {
+  "text": "問題が再び起きた場合、男性は何をするよう助言されましたか。",
+  "choices": [
+   "まずノートパソコンを再起動すること",
+   "金曜日まで待つこと",
+   "4階のITオフィスを訪ねること",
+   "新しいノートパソコンを買うこと"
+  ]
+ },
+ "l3-154": {
+  "text": "男性はなぜ花屋に来ていますか。",
+  "choices": [
+   "イベント会場用の花の値段を聞くため",
+   "結婚記念日の花束を注文するため",
+   "結婚式のブーケを受け取るため",
+   "アルバイトに応募するため"
+  ]
+ },
+ "l3-155": {
+  "text": "花束はいつ配達されますか。",
+  "choices": [
+   "木曜日の夕方",
+   "土曜日の朝",
+   "水曜日の午後",
+   "金曜日の朝"
+  ]
+ },
+ "l3-156": {
+  "text": "花束はどの花で作られますか。",
+  "choices": [
+   "白いユリ",
+   "ピンクのガーデンローズ",
+   "黄色いチューリップ",
+   "ピンクのシャクヤク"
+  ]
+ },
+ "l4-91": {
+  "text": "この案内は主に何についてですか。",
+  "choices": [
+   "博物館の会員権の販売",
+   "博物館の新しい駐車システム",
+   "プラネタリウムの番組とチケット",
+   "博物館のボランティア募集"
+  ]
+ },
+ "l4-92": {
+  "text": "12歳未満の子どものチケットはいくらですか。",
+  "choices": [
+   "10ドル",
+   "5ドル",
+   "7ドル",
+   "12ドル"
+  ]
+ },
+ "l4-93": {
+  "text": "プラネタリウムの金曜日について特別なことは何ですか。",
+  "choices": [
+   "博物館が早く閉館する。",
+   "夜の番組が追加で上映される。",
+   "子どもが無料で入場できる。",
+   "午後にワークショップが開かれる。"
+  ]
+ },
+ "l4-94": {
+  "text": "この広告は何を宣伝していますか。",
+  "choices": [
+   "倉庫一掃セール",
+   "宅配サービス",
+   "新しい家具店の開店",
+   "家具修理サービス"
+  ]
+ },
+ "l4-95": {
+  "text": "ダイニングセットはどれくらい割引されますか。",
+  "choices": [
+   "60パーセント",
+   "40パーセント",
+   "30パーセント",
+   "20パーセント"
+  ]
+ },
+ "l4-96": {
+  "text": "どのような条件で配送料が無料になりますか。",
+  "choices": [
+   "顧客がエルム通りに住んでいるとき",
+   "顧客が注文品を引き取りに来るとき",
+   "土曜日に注文するとき",
+   "注文が499ドルを超えるとき"
+  ]
+ },
+ "l4-97": {
+  "text": "話し手は主に何をしていますか。",
+  "choices": [
+   "ギフトショップでワインを売っている",
+   "工場でのワインの作り方を説明している",
+   "ワイナリーのガイドツアーを紹介している",
+   "ワイナリーの新入社員を研修している"
+  ]
+ },
+ "l4-98": {
+  "text": "ツアーはどのくらい続きますか。",
+  "choices": [
+   "約2時間",
+   "約4時間",
+   "約3時間",
+   "約1時間"
+  ]
+ },
+ "l4-99": {
+  "text": "ツアーの後、グループはどこでガイドと会うべきですか。",
+  "choices": [
+   "ギフトショップ",
+   "ビジターセンター",
+   "テイスティングルーム",
+   "樽の貯蔵庫"
+  ]
+ },
+ "l4-100": {
+  "text": "家主はなぜこのメッセージを残していますか。",
+  "choices": [
+   "入居者に退去を伝えるため",
+   "入居者にメンテナンス訪問を知らせるため",
+   "入居者に家賃の支払いを求めるため",
+   "入居者に別の部屋を勧めるため"
+  ]
+ },
+ "l4-101": {
+  "text": "技術者はいつ給湯器を点検しますか。",
+  "choices": [
+   "10月9日木曜日の9時から正午の間",
+   "10月7日火曜日の午後",
+   "10月8日水曜日の夕方",
+   "10月8日水曜日の9時から正午の間"
+  ]
+ },
+ "l4-102": {
+  "text": "訪問前に、入居者は何をするよう求められていますか。",
+  "choices": [
+   "技術者に直接電話すること",
+   "給湯器の電源を切ること",
+   "在宅してドアを開けること",
+   "給湯器の周りを片付けること"
+  ]
+ },
+ "l4-103": {
+  "text": "この案内はなぜ行われていますか。",
+  "choices": [
+   "新しい切符売り場が開いた。",
+   "列車が各駅に停車する。",
+   "列車が運休した。",
+   "列車が別のホームから出発する。"
+  ]
+ },
+ "l4-104": {
+  "text": "列車はどのくらい遅れる見込みですか。",
+  "choices": [
+   "約10分",
+   "約20分",
+   "約15分",
+   "約5分"
+  ]
+ },
+ "l4-105": {
+  "text": "待っている間、乗客は何をするよう求められていますか。",
+  "choices": [
+   "メインの待合室で立つこと",
+   "7番ホームで切符を買うこと",
+   "アナウンスがあるまで4番ホームで待つこと",
+   "7番ホームで黄色い線の後ろで待つこと"
+  ]
+ },
+ "l4-106": {
+  "text": "この話の主な目的は何ですか。",
+  "choices": [
+   "新しいソフトウェアの研修をするため",
+   "会社の昇進を発表するため",
+   "新入社員を歓迎し、初日の流れを説明するため",
+   "求職者の面接をするため"
+  ]
+ },
+ "l4-107": {
+  "text": "聞き手はIDバッジをどこで受け取るべきですか。",
+  "choices": [
+   "2階の人事部のオフィス",
+   "建物の正面入口",
+   "1階の警備デスク",
+   "食堂"
+  ]
+ },
+ "l4-108": {
+  "text": "聞き手は午後3時に何をしますか。",
+  "choices": [
+   "オフィスを見学する",
+   "会社概要の説明を受ける",
+   "ワークステーションをセットアップする",
+   "メンターと顔合わせをする"
+  ]
+ },
+ "l4-109": {
+  "text": "銀行はなぜ電話していますか。",
+  "choices": [
+   "セキュリティ上の理由でデビットカードが再発行されたことを説明するため",
+   "新しいクレジットカードを勧めるため",
+   "口座が閉鎖されたことを知らせるため",
+   "郵送先住所の更新を求めるため"
+  ]
+ },
+ "l4-110": {
+  "text": "新しいカードが届くまでどのくらいかかりますか。",
+  "choices": [
+   "5営業日",
+   "10営業日",
+   "3営業日",
+   "2営業日"
+  ]
+ },
+ "l4-111": {
+  "text": "ベネットさんは新しいカードをどうやって有効化できますか。",
+  "choices": [
+   "ATMで新しい暗証番号を設定する",
+   "カードを銀行へ郵送で返送する",
+   "受け取ってから5日間待つ",
+   "カードのステッカーに記載された番号に電話する"
+  ]
+ },
+ "l4-112": {
+  "text": "スープはどのくらい煮込むべきですか。",
+  "choices": [
+   "20分",
+   "15分",
+   "10分",
+   "5分"
+  ]
+ },
+ "l4-113": {
+  "text": "最初にすべきことは何ですか。",
+  "choices": [
+   "トマトと野菜ストックを加える",
+   "オリーブオイルを熱して玉ねぎとにんにくを炒める",
+   "スープをなめらかになるまでブレンドする",
+   "塩とこしょうで味を調える"
+  ]
+ },
+ "l4-114": {
+  "text": "話し手が最後に伝える盛り付けのコツは何ですか。",
+  "choices": [
+   "スープにクリームと新鮮なバジルをのせる",
+   "スープを冷やしてから出す",
+   "すりおろしたチーズをスープに振りかける",
+   "スープをご飯にかけて出す"
+  ]
+ },
+ "l4-115": {
+  "text": "この案内は主に何についてですか。",
+  "choices": [
+   "リバーサイド公園付近の道路封鎖",
+   "昨年のファンランの結果",
+   "コミュニティセンターでのチャリティーディナー",
+   "コミュニティ・ファンランの参加登録"
+  ]
+ },
+ "l4-116": {
+  "text": "大人の参加費はいくらですか。",
+  "choices": [
+   "5ドル",
+   "10ドル",
+   "20ドル",
+   "15ドル"
+  ]
+ },
+ "l4-117": {
+  "text": "9月30日までに登録すると何がもらえますか。",
+  "choices": [
+   "参加費の割引",
+   "無料のイベントTシャツ",
+   "無料のウォーターボトル",
+   "公園近くの無料駐車場"
+  ]
+ },
+ "l4-118": {
+  "text": "この案内は主に何についてですか。",
+  "choices": [
+   "常連客向けの割引デー",
+   "冬季シーズンの変更点",
+   "年末の料理コンテスト",
+   "市場の新しい場所"
+  ]
+ },
+ "l4-119": {
+  "text": "冬季シーズン中、市場は何時に開場しますか。",
+  "choices": [
+   "午前9時",
+   "午前10時",
+   "午後1時",
+   "午前8時"
+  ]
+ },
+ "l4-120": {
+  "text": "この冬、訪問者はどこに駐車すべきですか。",
+  "choices": [
+   "メープルストリート沿い",
+   "オークストリートの図書館の隣",
+   "コミュニティホールの裏",
+   "サニーエーカーズ・ベーカリーの前"
+  ]
  }
 };
 
@@ -15009,7 +24238,107 @@ const LISTENING_EXPLANATIONS = {
  "l4-87": "take a free trial lesson before registering と述べられています。割引は8月31日までの申込が条件です。",
  "l4-88": "depart from Gate 18 instead of Gate 12 とゲート変更が案内されています。",
  "l4-89": "Boarding will begin at three forty-five と述べられています。4時15分は出発時刻です。",
- "l4-90": "Passengers who need special assistance are asked to come to the podium と述べられています。"
+ "l4-90": "Passengers who need special assistance are asked to come to the podium と述べられています。",
+ "l1-19": "写真では女性が園芸用の手袋を着け、じょうろで庭の植物に水をやっています。ホースは使っていません。",
+ "l1-20": "写真では若い男性が屋外の低い壁に座ってアコースティックギターを弾いています。ヘッドホンは首に掛けているだけで、耳には着けていません。",
+ "l1-21": "写真では複数の人がバス停の待合所で、ベンチに座ったり立ったりして待っています。バス自体は写っていません。",
+ "l1-22": "写真では女性がオフィスのデスクに座り、コード付き電話の受話器を耳に当てて話しています。キーボードや手帳はデスクにありますが、使っている動作ではありません。",
+ "l1-23": "写真では男性がホースで青い車に水をかけています。左側では別の人がボンネットを拭いています。",
+ "l1-24": "写真では女性がスーパーマーケットのレジカウンターの後ろに立っています。カウンターには商品と値札が並んでいます。",
+ "l2-76": "Where は場所を尋ねるため、場所を示す In the lot behind the building が正解です。",
+ "l2-77": "Have you met...? には Yes＋具体的な内容で答える応答が自然です。",
+ "l2-78": "Could you...? の依頼には、承諾して見通しを述べる応答が自然です。print / copy の語に引きずられないことが大切です。",
+ "l2-79": "or の選択疑問文には、どちらかを選ぶ A window seat が正解です。Yes では答えになりません。",
+ "l2-80": "How about...? は提案なので、賛成して次の行動を述べる応答が自然です。",
+ "l2-81": "Don’t you think...? は意見を求める否定疑問文で、同意して対応を述べる応答が正解です。report / long の語の繰り返しに注意します。",
+ "l2-82": "付加疑問文には事実確認として Yes＋変更後の内容で答える応答が自然です。",
+ "l2-83": "うれしい知らせの文には、お祝いの言葉で反応する応答が自然です。",
+ "l2-84": "Would you like me to...? は申し出なので、感謝して受ける応答が自然です。",
+ "l2-85": "How much は値段を尋ねるため、金額を示す About eight thousand yen が正解です。所要時間を答える選択肢は How long への答えです。",
+ "l2-86": "Who は人物を尋ねるため、電話の主を示す応答が正解です。",
+ "l2-87": "Would you mind...? への承諾は Not at all（まったく構わない）が定番です。cover の別の意味に引きずられないことがポイントです。",
+ "l2-88": "営業の有無を尋ねる質問には、Yes に加えて営業時間の情報を添える応答が自然です。open の語の繰り返しに注意します。",
+ "l2-89": "or の選択疑問文には、片方の支払い方法を選ぶ応答が正解です。",
+ "l2-90": "What caused は原因を尋ねるため、原因を示す A fallen tree damaged... が正解です。停電の事実を繰り返すだけの選択肢では答えになりません。",
+ "l2-91": "Let’s... の提案には、賛成して自分の行動を述べる応答が自然です。",
+ "l2-92": "否定文＋付加疑問には内容で答えます。置き場所の心当たりを伝える応答が正解です。",
+ "l2-93": "Shall I...? は申し出なので、受けて希望の時刻を伝える応答が自然です。",
+ "l2-94": "不便を知らせる文への反応として、影響が小さいことを伝える応答が自然です。order の語に引きずられないことが大切です。",
+ "l2-95": "When は時刻を尋ねるため、閉店時刻を示す応答が正解です。",
+ "l2-96": "食卓での依頼には、物を渡すときの Here you are が定番の応答です。pass の別の意味に注意します。",
+ "l2-97": "否定疑問文には事実で答えます。誤りを認めて根拠を述べる応答が正解です。",
+ "l2-98": "or の選択疑問文には、片方を選んで理由を添える応答が正解です。Yes ではどちらか分かりません。",
+ "l2-99": "Which size はサイズの選択を尋ねるため、具体的なサイズを答える応答が正解です。",
+ "l2-100": "空腹を訴える文には、一緒に食べに行こうと誘う応答が自然な反応です。",
+ "l3-118": "女性が冒頭で a novel called The Glass Harbor を探していると言っています。",
+ "l3-119": "店員が It would arrive on Thursday と言っています。",
+ "l3-120": "男性が I will call you when it arrives と約束しています。郵送や配達料には触れていません。",
+ "l3-121": "会話全体が charity bake sale の日程・場所・担当・価格の話です。",
+ "l3-122": "女性が three lemon cakes and some paper bags と言っています。マフィンはマリア、クッキーは男性の担当です。",
+ "l3-123": "女性が three dollars for a slice of cake と決めています。2ドルはクッキーの価格です。",
+ "l3-124": "冒頭で男性が My kitchen sink is leaking と困りごとを伝えています。",
+ "l3-125": "女性が tomorrow morning between eight and nine と提案し、男性が了承しています。",
+ "l3-126": "女性が it is waived if you have us do the repair と説明しています。",
+ "l3-127": "冒頭で女性がパンクとブレーキの不調を訴えています。",
+ "l3-128": "男性が The rear tire has a small puncture と点検結果を伝えています。チェーンやライトには触れていません。",
+ "l3-129": "店員が今日預ければ土曜の朝に受け取り可能だと言い、女性は料金にも了承しています。",
+ "l3-130": "女性が Room 204 is fully booked from two to five と伝えています。",
+ "l3-131": "空きがあった Room 207 is free from five thirty to seven を選んでいます。",
+ "l3-132": "男性が I will bring the printed charts と言っています。ノートパソコンは女性の担当です。",
+ "l3-133": "男性が When will it be ready? と処方箋の出来上がりを尋ねています。",
+ "l3-134": "薬剤師が ready tomorrow afternoon after two と答えています。",
+ "l3-135": "薬剤師が bring your insurance card and a photo ID と求めています。処方箋は今朝すでに預けています。",
+ "l3-136": "冒頭で男性が Can we change our carpool schedule next week? と切り出しています。",
+ "l3-137": "女性が I will drive on Monday and Wednesday と確認しています。火曜と木曜は男性の担当です。",
+ "l3-138": "男性が meet at the parking lot behind the library と変更を提案しています。駅前の角はこれまでの場所です。",
+ "l3-139": "女性が冒頭で book a vaccination appointment for my dog と言っています。",
+ "l3-140": "男性が最後に bring Milo's vaccination record と伝えています。",
+ "l3-141": "男性が Thursday at ten thirty in the morning と提示し、女性が了承しています。",
+ "l3-142": "男性が Shuttles leave the hotel every hour と説明しています。",
+ "l3-143": "女性が reserve two seats on the seven A.M. shuttle と依頼しています。",
+ "l3-144": "男性が最後に be in the lobby by six forty-five と伝えています。",
+ "l3-145": "会話全体が来週末のキャンプ旅行の準備についての話です。",
+ "l3-146": "女性が rent one ... for forty dollars for the whole weekend と言っています。",
+ "l3-147": "女性が it is supposed to rain on Saturday afternoon と伝え、それを受けて男性がレインジャケットを持っていこうと言っています。",
+ "l3-148": "女性が土曜の予約を move it to Sunday と変更したいと述べています。",
+ "l3-149": "男性が your usual stylist ... does not work on Sundays と説明しています。",
+ "l3-150": "女性が I am fine with another stylist this time と言い、日曜11時にロペス氏の予約が入っています。",
+ "l3-151": "男性が My laptop will not connect to the office Wi-Fi と述べています。",
+ "l3-152": "女性が the Wi-Fi password was changed last Friday と説明しています。",
+ "l3-153": "女性が最後に restart the laptop before calling us back と伝えています。",
+ "l3-154": "男性が冒頭で order a bouquet for my wedding anniversary と言っています。",
+ "l3-155": "男性が金曜の配達を依頼し、女性が it will arrive on Friday morning と確認しています。",
+ "l3-156": "シャクヤクは out of season のため、女性が勧めた pink garden roses を男性が了承しています。",
+ "l4-91": "冒頭で today’s planetarium shows についての案内だと述べられ、上映時刻と料金が案内されています。",
+ "l4-92": "seven dollars for children under twelve と述べられています。12ドルは大人料金です。",
+ "l4-93": "On Fridays only の特別な夜の番組が7時30分から上映されると述べられています。",
+ "l4-94": "冒頭で warehouse clearance sale が宣伝されています。",
+ "l4-95": "forty percent on all dining room sets と述べられています。60パーセントはソファとアームチェアの最大割引です。",
+ "l4-96": "delivery is free on any order over four hundred ninety-nine dollars と述べられています。",
+ "l4-97": "冒頭でガイドとして自己紹介し、I will be your guide for today’s tour と述べられています。",
+ "l4-98": "The whole tour will last about two hours と述べられています。",
+ "l4-99": "meet me at the gift shop と述べられています。ビジターセンターは出発地点です。",
+ "l4-100": "冒頭で calling about the scheduled maintenance visit と述べられています。",
+ "l4-101": "Wednesday, October 8, sometime between nine in the morning and noon と述べられています。",
+ "l4-102": "please clear the area around the water heater before he arrives と述べられています。在宅は不要だと明言されています。",
+ "l4-103": "depart from Platform 7 instead of Platform 4 とホーム変更が案内されています。",
+ "l4-104": "running approximately ten minutes behind schedule と述べられ、到着は8時15分見込みです。",
+ "l4-105": "move to Platform 7 and wait behind the yellow line と述べられています。4番ホームは変更前のホームです。",
+ "l4-106": "冒頭で新入社員を歓迎し、本日のスケジュールやIDバッジの受け取りなどを案内しています。",
+ "l4-107": "stop by the security desk on the first floor to pick up your employee ID badges と述べられています。2階は食堂のある階です。",
+ "l4-108": "You will meet your mentors at three o’clock と述べられています。オフィス見学とセットアップは午後早めの予定です。",
+ "l4-109": "カードが安全対策として無効化され、再発行されたことを知らせる電話です。",
+ "l4-110": "it will arrive by mail within five business days と述べられています。",
+ "l4-111": "activate it by calling the number printed on the sticker ... or by using our mobile banking app と述べられています。暗証番号は変更不要と明言されています。",
+ "l4-112": "let it simmer for twenty minutes と述べられています。5分は玉ねぎとにんにくを炒める時間です。",
+ "l4-113": "First, heat the olive oil ... and cook the chopped onion and garlic と手順の最初に述べられています。",
+ "l4-114": "serve the soup with a spoonful of cream and some fresh basil leaves on top と述べられています。",
+ "l4-115": "冒頭で Registration is now open for this year’s ... Fun Run と案内されています。",
+ "l4-116": "The entry fee is twenty dollars for adults と述べられています。10ドルは12歳未満の子どもの料金です。",
+ "l4-117": "if you register by September 30, you will receive a free event T-shirt と述べられています。登録締切そのものは10月10日です。",
+ "l4-118": "冒頭で changes for the winter season と述べられ、開場時間・新規出店者・駐車場の変更が案内されています。",
+ "l4-119": "the market will open at nine in the morning と述べられています。8時はこれまでの開場時間、午後1時は閉場時間です。",
+ "l4-120": "コミュニティホール裏の駐車場は修理のため閉鎖されるので、please use the free parking area next to the library on Oak Street と案内されています。"
 };
 
 Object.assign(LISTENING_TRANSLATIONS, {"l1-03":{"text":"写真に一致する文を選んでください。","choices":["作業員が箱をトラックに積んでいる。","作業員がクリップボード上の書類を確認している。","作業員が台車を出入り口に押している。","作業員が荷物にラベルを取り付けている。"]},"l1-04":{"text":"写真に一致する文を選んでください。","choices":["椅子が出入り口の脇に積み重ねられている。","テーブルの上でパラソルが開かれているところだ。","入り口の近くで歩道が掃かれているところだ。","屋外のテーブルの周りに椅子が配置されている。"]},"l1-05":{"text":"写真に一致する文を選んでください。","choices":["女性が壁の絵の位置を調整している。","女性が床の敷物を巻いている。","女性が部屋を横切ってはしごを運んでいる。","女性がテーブルの表面を拭いている。"]},"l1-06":{"text":"写真に一致する文を選んでください。","choices":["乗客がボートに乗り込んでいる。","通路が建設資材で覆われている。","数隻のボートが桟橋に沿って係留されている。","桟橋に沿って手すりが取り付けられているところだ。"]},"l1-07":{"text":"写真に一致する文を選んでください。","choices":["彼女は電話に応対しています。","彼女はノートパソコンで入力しています。","彼女は新聞を読んでいます。","彼女はノートに書いています。"]},"l1-08":{"text":"写真に一致する文を選んでください。","choices":["彼は段ボール箱を運んでいます。","彼はフォークリフトを運転しています。","彼は荷物を開けています。","彼はトラックに箱を積み込んでいます。"]},"l1-09":{"text":"写真に一致する文を選んでください。","choices":["女性は男性に書類を渡しています。","2人は握手しています。","男性は女性を席に案内しています。","人々が列に並んで待っています。"]},"l1-10":{"text":"写真に一致する文を選んでください。","choices":["彼は窓を掃除しています。","彼は壁に絵を掛けています。","彼はローラーで壁を塗っています。","彼ははしごを修理しています。"]},"l1-11":{"text":"写真に一致する文を選んでください。","choices":["彼女は自転車に乗っています。","彼女はバス停で待っています。","彼女は徒歩で通りを渡っています。","彼女はタクシーから降りています。"]},"l1-12":{"text":"写真に一致する文を選んでください。","choices":["男性がホワイトボードに書いています。","聴衆が部屋を出ています。","女性がホワイトボードのグラフを指さしています。","テーブルの周りの椅子は空いています。"]},"l2-07":{"text":"最も適切な応答を選んでください。","choices":["駐車場はほぼ満車です。","私のものは来週金曜日に期限が切れます。","ビルの管理者に聞いてみてください。"]},"l2-08":{"text":"最も適切な応答を選んでください。","choices":["2時まで手が離せません。","レストランは角にあります。","はい、条件は同じです。"]},"l2-09":{"text":"最も適切な応答を選んでください。","choices":["青い布のほうが柔らかいです。","今朝、遅延の通知を送ってきました。","点線のところに署名してください。"]},"l2-10":{"text":"最も適切な応答を選んでください。","choices":["隣の部屋を開けましょう。","市外局番は用紙にあります。","私たちは見積もりを待ちました。"]},"l2-11":{"text":"最も適切な応答を選んでください。","choices":["旧モデルに合います。","受付の机の後ろです。","およそ6か月ごとです。"]},"l2-12":{"text":"最も適切な応答を選んでください。","choices":["表紙には会社のロゴが入っています。","この電話が終わったら。","先週それを注文しました。"]},"l2-13":{"text":"最も適切な応答を選んでください。","choices":["床は昨日磨かれました。","まだダウンロードしていません。","別のデザイナーを雇う予定です。"]},"l2-14":{"text":"最も適切な応答を選んでください。","choices":["20分くらいだと思います。","実演には大勢が参加しました。","彼女は今週ずっと展示会に行っています。"]},"l2-15":{"text":"最も適切な応答を選んでください。","choices":["通常配送でも間に合いますよ。","予算会議は上の階でした。","はい、荷物を中に持ってきました。"]},"l2-16":{"text":"最も適切な応答を選んでください。","choices":["今年はもっと広い地域です。","会議室は予約されています。","ビデオ通話でだけです。"]},"l2-17":{"text":"最も適切な応答を選んでください。","choices":["研修センターです。","水曜日の正午です。","新入社員向けの講習です。"]},"l2-18":{"text":"最も適切な応答を選んでください。","choices":["以前の同僚が広告を転送してくれました。","その仕事は11月に始まります。","窓の近くの机です。"]},"l2-19":{"text":"新しいソフトウェアはいつインストールされますか。","choices":["もう対応済みです。","金曜日の午後までです。","会議室です。"]},"l2-20":{"text":"今は誰が事務用品の発注を担当していますか。","choices":["先月から田中さんが担当しています。","2階です。","毎週月曜日の朝です。"]},"l2-21":{"text":"なぜ会議は延期されたのですか。","choices":["3時です。","マーケティング部長です。","部長が本日不在だからです。"]},"l2-22":{"text":"レポートはメールで送りますか、それとも印刷したものがよいですか。","choices":["はい、お願いします。","明日の朝までです。","メールで大丈夫です、ありがとう。"]},"l2-23":{"text":"昨日、経費報告書を提出しませんでしたか。","choices":["はい、長い報告書です。","まだです。領収書を集めているところです。","財務部へです。"]},"l2-24":{"text":"3階のプリンターがまた故障しています。","choices":["20部あれば十分でしょう。","月曜日からそこにあります。","すぐに修理業者に電話します。"]},"l2-25":{"text":"セミナーには何人が申し込んでいますか。","choices":["今のところ40人近くです。","9時開始です。","メインホールです。"]},"l3-07":{"text":"女性はどんな問題を報告していますか。","choices":["支払いが処理されていない。","部数が減らされている。","地図に古い情報が載っている。","荷物が間違った建物に送られた。"]},"l3-08":{"text":"男性はなぜ「まだ本印刷は始めていません」と言っていますか。","choices":["まだ修正できると女性を安心させるため。","支払いを求める理由を説明するため。","印刷部数を減らすよう提案するため。","機器の修理が必要だと警告するため。"]},"l3-09":{"text":"女性は3時までに何をしなければなりませんか。","choices":["印刷されたガイドを受け取る。","支払いの領収書を送る。","配送先住所を確認する。","修正された校正刷りを承認する。"]},"l3-10":{"text":"話し手たちは何を準備していますか。","choices":["採用面接。","自転車のイベント。","建物の点検。","製品の発送。"]},"l3-11":{"text":"Danielはなぜ受付を担当できませんか。","choices":["案内表示を確認しなければならないから。","施設管理者と会うから。","自転車ツアーを引率するから。","機器を配達するから。"]},"l3-12":{"text":"場所を確認した後、Priyaは何をするよう頼まれていますか。","choices":["講習の担当者に連絡する。","ボランティアを追加募集する。","天気予報を確認する。","最初の自転車ツアーを引率する。"]},"l3-13":{"text":"女性はなぜ標準区画を勧めませんか。","choices":["台車が付いていないから。","予算を超えるから。","展示会用のケースが入らないから。","現在空きがないから。"]},"l3-14":{"text":"図表を見てください。男性が支払う月額料金はいくらですか。","choices":["90ドル。","150ドル。","190ドル。","230ドル。"]},"l3-15":{"text":"女性は男性に何をするよう頼んでいますか。","choices":["保管ケースの寸法を測る。","オンラインフォームを記入する。","すぐに手付金を払う。","別の場所で台車を受け取る。"]},"l3-16":{"text":"話し手たちはおそらくどこで働いていますか。","choices":["博物館。","車両修理工場。","小学校。","バスターミナル。"]},"l3-17":{"text":"女性の「慌ただしく感じてほしくない」という発言は何を意味しますか。","choices":["団体にもっと早く来てほしい。","一般向けツアーが人気すぎると思っている。","講習が中止されると予想している。","見学に使える時間を心配している。"]},"l3-18":{"text":"講習の準備をする前に、男性は何をしますか。","choices":["学校の先生に電話する。","教育担当チームに知らせる。","展示室で来館者を案内する。","代わりのバスを手配する。"]},"l3-19":{"text":"女性はなぜ男性に電話をしましたか。","choices":["研修の会場変更について相談するため","ケータリングの注文をキャンセルするため","営業会議に招待するため","研修の講師を依頼するため"]},"l3-20":{"text":"男性は何をすることに同意しましたか。","choices":["もっと広い会議室を予約すること","ケータリング会社に連絡すること","名札を準備すること","軽食の注文を減らすこと"]},"l3-21":{"text":"研修の参加者は現在何人見込まれていますか。","choices":["28人","30人","31人","33人"]},"l4-07":{"text":"話し手はなぜ電話していますか。","choices":["修理の承認を求めるため。","注文品の準備ができたと知らせるため。","未払い代金を顧客に知らせるため。","集荷サービスを宣伝するため。"]},"l4-08":{"text":"顧客はなぜ横の入り口を使う必要がありますか。","choices":["防犯機器を試験しているから。","正面のドアを交換しているから。","配達物が歩道をふさいでいるから。","正面入り口の外で工事をするから。"]},"l4-09":{"text":"顧客は何を持参するよう求められていますか。","choices":["引換票。","交換用フック。","支払い用カード。","カーテンの写真。"]},"l4-10":{"text":"あるセッションについてどんな変更が発表されていますか。","choices":["時間が短くなる。","開始時刻が早くなる。","講演者が遠隔で参加する。","入場料が値下げされる。"]},"l4-11":{"text":"図表を見てください。メディア室で行われるセッションは何時に始まりますか。","choices":["午後2時。","午後1時。","午後3時。","午後4時。"]},"l4-12":{"text":"話し手は名札について何と言っていますか。","choices":["2階で受け取れる。","レセプションに入場できる。","今後のイベントの割引が付いている。","変更後の会場が書かれている。"]},"l4-13":{"text":"一部の顧客は何に不満を述べていますか。","choices":["用品を返品できなかった。","誤った価格を請求された。","開店前に外で待たなければならなかった。","ある売り場で接客を受けられなかった。"]},"l4-14":{"text":"話し手はなぜ「全員に遅くまで残ってもらう必要はありません」と言っていますか。","choices":["夜間営業の終了を発表するため。","早く出勤した従業員を批判するため。","一部の勤務時間だけを調整すると説明するため。","追加勤務を勧めるため。"]},"l4-15":{"text":"聞き手は今日何をするよう求められていますか。","choices":["顧客アンケートに答える。","勤務予定の重複を報告する。","用品を別の売り場へ移す。","研修に申し込む。"]},"l4-16":{"text":"この案内に最も関心を持ちそうなのは誰ですか。","choices":["食品事業を始めたい人。","飲食店向けの機器を売る事業主。","賃貸物件を探す建設業者。","ツアーガイドの仕事を探す人。"]},"l4-17":{"text":"初めての利用者は調理枠の予約前に何をしなければなりませんか。","choices":["包装のアドバイザーと会う。","設備を購入する。","利用説明会に参加する。","事業の賞を受賞する。"]},"l4-18":{"text":"聞き手がウェブサイトを利用するよう勧められているのはなぜですか。","choices":["価格設定のガイドをダウンロードするため。","アドバイザーの仕事に応募するため。","入場料を払うため。","見学ツアーの参加枠を確保するため。"]},"l4-19":{"text":"このアナウンスの主な目的は何ですか。","choices":["新しい研修プラットフォームを紹介すること","スケジュールの変更を伝えること","新しいマネージャーを紹介すること","オフィス移転を説明すること"]},"l4-20":{"text":"全従業員が今月末までにしなければならないことは何ですか。","choices":["パスワードを変更すること","安全コースを修了すること","マネージャーと面談すること","進捗レポートを提出すること"]},"l4-21":{"text":"ログインできない場合、従業員は何をするよう求められていますか。","choices":["翌日に再試行すること","研修コーディネーターにメールすること","ITヘルプデスクに連絡すること","新しいアカウントを作成すること"]},"l4-22":{"text":"何が宣伝されていますか。","choices":["フィットネスセンターの会員キャンペーン","スポーツ用品のセール","初心者向けスイミングレッスン","健康食品の定期購入"]},"l4-23":{"text":"今月入会すると、新規会員が支払わなくてよいものは何ですか。","choices":["月会費","入会金","ロッカー使用料","グループクラスの参加費"]},"l4-24":{"text":"今週、聞き手に勧められていることは何ですか。","choices":["電話でパーソナルトレーナーを予約すること","友人にセンターを勧めること","無料ツアーと体験トレーニングのためにセンターを訪れること","年間契約に申し込むこと"]}});
