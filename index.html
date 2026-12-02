@@ -972,7 +972,6 @@
   }
   #btn-history-home .ic { background: var(--tint-blue-bg); color: var(--pop-blue); }
   #btn-book-guide .ic { background: var(--tint-mint-bg); color: var(--ink-mint); }
-  #btn-articles-home .ic { background: var(--tint-violet-bg); color: var(--pop-violet); }
   .learning-card .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .learning-card .k, .learning-card .d { display: block; }
   .learning-card .k { font-size: 16px; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.02em; }
@@ -2747,6 +2746,7 @@
   .home-seo-lib__head h2 {
     font-size: clamp(18px, 2.5vw, 22px); font-weight: 700; letter-spacing: -0.03em; color: var(--ink-primary); margin: 0;
   }
+  .home-seo-lib__links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .home-seo-lib__all {
     font-size: 13.5px; font-weight: 700; color: var(--pop-blue); text-decoration: none;
   }
@@ -3886,11 +3886,6 @@
           <span><span class="k">教材ガイド</span><span class="d">診断に使う実在教材10冊を目的別に確認</span></span>
           <span class="arrow" aria-hidden="true">›</span>
         </button>
-        <button class="learning-card" id="btn-articles-home">
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 12h8M8 16h8"/></svg></span>
-          <span><span class="k">TOEIC学習記事</span><span class="d">Part 1〜7と学習計画を10本の記事で学ぶ</span></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </button>
       </div>
 
       <!-- 12 Owl Achievement Badges (Clean Collapsible Accordion) -->
@@ -4027,7 +4022,10 @@
     <nav class="home-seo-lib" aria-labelledby="home-seo-lib-title">
       <div class="home-seo-lib__head">
         <h2 id="home-seo-lib-title">TOEIC無料問題集・スコア別対策ガイド</h2>
-        <a class="home-seo-lib__all" href="/practice/">全31セットの問題集一覧を見る →</a>
+        <div class="home-seo-lib__links">
+          <a class="home-seo-lib__all" href="/practice/">全31セットの問題集一覧を見る →</a>
+          <a class="home-seo-lib__all" id="link-home-articles" href="/articles/">TOEIC学習記事を見る →</a>
+        </div>
       </div>
       <div class="home-seo-lib__cols">
         <div class="home-seo-lib__col">
@@ -4071,7 +4069,6 @@
             <li><a href="/toeic-ip-test/">TOEIC IPテスト（オンライン）の特徴と対策</a></li>
             <li><a href="/toeic-time-management/">TOEIC 時間配分と解く順番（75分攻略）</a></li>
             <li><a href="/books/">TOEICおすすめ参考書・問題集10選</a></li>
-            <li><a href="/articles/">パート別解き方・30日計画コラム（全10本）</a></li>
             <li><a href="/toeic-score-predictor/">TOEICスコア予測の仕組み</a></li>
             <li><a href="/toeic-free-test/">無料TOEIC診断テストの受け方</a></li>
           </ul>
@@ -10724,12 +10721,20 @@ $('btn-quick-review-home').addEventListener('click', startQuickReview);
 $('btn-quick-review-again').addEventListener('click', startQuickReview);
 $('btn-history-home').addEventListener('click', openHistory);
 $('btn-book-guide').addEventListener('click', () => openBookGuide('home'));
-$('btn-articles-home').addEventListener('click', () => openArticles());
+$('link-home-articles').addEventListener('click', event => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openArticles();
+});
 $('btn-book-back').addEventListener('click', () => {
   clearContentRoute();
   showScreen(bookGuideReturnScreen === 'materials' ? 'materials' : 'home');
 });
-$('btn-articles-back').addEventListener('click', () => { clearContentRoute(); showScreen('home'); });
+$('btn-articles-back').addEventListener('click', () => {
+  clearContentRoute();
+  showScreen('home');
+  $('link-home-articles').focus();
+});
 $('btn-article-back').addEventListener('click', () => { setRoute('#articles'); openArticles(false); });
 $('btn-article-home').addEventListener('click', () => { clearContentRoute(); showScreen('home'); });
 $('btn-share-article').addEventListener('click', shareCurrentArticle);
