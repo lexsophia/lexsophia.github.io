@@ -4,15 +4,25 @@
 <meta charset="UTF-8">
 <link rel="preload" href="/assets/lexsophia-data.js" as="script" fetchpriority="high">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-HY6DTEPF98', {
+  const analyticsPage = {
     page_location: location.origin + location.pathname,
     page_referrer: document.referrer ? new URL(document.referrer).origin : ''
-  });
+  };
+  gtag('config', 'G-HY6DTEPF98', analyticsPage);
+  function loadAnalyticsTag() {
+    if (document.getElementById('analytics-tag')) return;
+    const script = document.createElement('script');
+    script.id = 'analytics-tag';
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98';
+    document.head.append(script);
+  }
+  // A challenge URL contains a score and question IDs. Load the tag after removing it.
+  if (!new URLSearchParams(location.search).has('challenge')) loadAnalyticsTag();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>TOEICスコア予測・無料診断｜弱点がわかる LexSophia</title>
@@ -5589,7 +5599,7 @@ function trackDiagnosticStage(stage) {
   const mode = state.isQuick ? 'quick' : state.assessmentMode;
   if (!['quick', 'combined', 'reading', 'listening'].includes(mode)) return;
   stages.add(stage);
-  gtag('event', `diagnostic_${mode}_${stage}`);
+  gtag('event', `diagnostic_${mode}_${stage}`, analyticsPage);
 }
 
 function showScreen(id) {
@@ -11330,13 +11340,14 @@ function handleInitialDeepLink() {
   const drill = params.get('drill');
   const view = params.get('view');
   const challenge = params.get('challenge');
-  if (!mode && !prac && !drill && !view && !challenge) return false;
+  if (!mode && !prac && !drill && !view && !params.has('challenge')) return false;
 
   try {
     const cleanParams = new URLSearchParams(window.location.search);
     ['mode', 'practice', 'drill', 'view', 'challenge'].forEach(k => cleanParams.delete(k));
     const qs = cleanParams.toString();
     history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash);
+    if (params.has('challenge')) loadAnalyticsTag();
   } catch (e) {}
 
   if (challenge && typeof launchFriendChallenge === 'function' && launchFriendChallenge(challenge)) {
