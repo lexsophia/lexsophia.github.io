@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" href="/assets/lexsophia-data.js" as="script" fetchpriority="high">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
 <script>
@@ -1347,7 +1348,10 @@
   .pv .sk { display: none; width: 44px; height: 12px; margin-top: 8px; border-radius: 6px; background: var(--surface-hero); }
   .pv.is-wide .sk { width: 64px; margin-top: 0; }
   .pv.is-pending { opacity: 0.55; }
-  .pv.is-pending .v, .pv.is-pending .s { display: none; }
+  .pv.score-range { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; }
+  .score-range > :is(.v, .sk) { justify-self: end; }
+  .pv .range-note { grid-column: 1 / -1; display: block; margin-top: 4px; font-size: 12px; color: var(--ink-secondary); }
+  .pv.is-pending .v, .pv.is-pending .s, .pv.is-pending .range-note { display: none; }
   .pv.is-pending .sk { display: block; }
 
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
@@ -1916,6 +1920,8 @@
     min-height: 48px; font-size: 14.5px;
     box-shadow: 0 10px 22px rgba(1, 118, 240, 0.24);
   }
+  .weak-part-review { margin-top: 8px; min-height: 44px; font-size: 14px; }
+  .weak-part-review[hidden] { display: none; }
   .weak-part-btn:hover { background: #0066d6; box-shadow: 0 12px 26px rgba(1, 118, 240, 0.3); }
   .account-card {
     margin-top: 24px; padding: 22px; border: 0; border-radius: var(--radius-card);
@@ -3125,7 +3131,7 @@
     body { background: #ffffff !important; color: #000000 !important; }
     .fb-fab, .fb-overlay, .auth-overlay, .exit-dialog, .res-cloud-banner,
     .act-grid, .act-exit, .percentile-share, #btn-materials, #btn-audio-materials,
-    .weak-part-btn, .goal-coach-chips, .inline-drill-btn, .sub-back {
+    .weak-part-btn, .weak-part-review, .goal-coach-chips, .inline-drill-btn, .sub-back {
       display: none !important;
     }
     .screen { display: none !important; }
@@ -4124,7 +4130,7 @@
         <p class="practice-eyebrow">PART PRACTICE &amp; TOPIC DRILLS</p>
         <h1 id="practice-select-title" tabindex="-1">どのパートを練習しますか？</h1>
       </div>
-      <img class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
+      <img loading="lazy" class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
     </div>
 
     <div class="practice-groups">
@@ -4180,7 +4186,7 @@
     <p class="qual-kicker">PART PRACTICE</p><h1 id="lp-feedback-title" tabindex="-1">答え合わせ</h1>
     <p class="qual-note">診断と共通の問題を使用しています。英文・和訳・解説で復習しましょう。</p>
   </div>
-  <img class="mascot-page-head__img" id="lp-feedback-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  <img loading="lazy" class="mascot-page-head__img" id="lp-feedback-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
 </div>
 <div id="lp-feedback-body"></div><div id="lp-shadow-gym" hidden></div><div class="rv-audio-bar" id="lp-speed-bar" hidden style="margin-bottom:12px"><span class="speed-chips__label">聞き直し速度:</span><div class="speed-chips" role="group" aria-label="再生速度"><button type="button" class="speed-chip" data-audio-rate="0.85">0.85×</button><button type="button" class="speed-chip is-active" data-audio-rate="1">1.0×</button><button type="button" class="speed-chip" data-audio-rate="1.2">1.2×</button></div></div><div class="lp-actions"><button class="btn" id="lp-continue" type="button">次の問題へ →</button><button class="qual-secondary" id="lp-relisten" type="button">同じ音声を聞き直す</button><button class="qual-secondary lp-home" type="button">練習を終了してホームへ</button></div></div></section>
 <section id="lp-results" class="screen" aria-labelledby="lp-results-title"><div class="wrap lp-wrap">
@@ -4188,7 +4194,7 @@
   <div class="mascot-page-head__copy">
     <p class="qual-kicker">PRACTICE COMPLETE</p><h1 id="lp-results-title" tabindex="-1">おつかれさまでした！</h1><p id="lp-score" class="lp-summary"></p><p class="qual-note">練習の正答率です。TOEICの予想スコアには換算しません。</p>
   </div>
-  <img class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
+  <img loading="lazy" class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
 </div>
 <div class="lp-actions"><button class="btn" id="lp-retry-wrong" type="button">間違えた問題を解き直す</button><button class="qual-secondary" id="lp-new" type="button">同じPartをもう一度練習する</button><button class="qual-secondary lp-to-select" type="button">別のパートを選ぶ</button><button class="qual-secondary lp-home" type="button">ホームへ戻る</button></div><h2>今回の問題を復習</h2><div id="lp-all-review"></div></div></section>
 
@@ -4199,7 +4205,7 @@
     <h1 id="sprint-res-title" tabindex="-1">タイムアタック結果</h1>
     <p class="qual-note" id="sprint-res-note">1問20秒のスピード特訓結果です。</p>
   </div>
-  <img class="mascot-page-head__img" id="sprint-res-owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
+  <img loading="lazy" class="mascot-page-head__img" id="sprint-res-owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
 </div>
 <div class="sprint-res-card">
   <div class="sprint-rank-badge" id="sprint-rank-badge">A</div>
@@ -4235,7 +4241,7 @@
         <h1 id="dict-title" tabindex="-1">穴埋めディクテーション</h1>
         <p class="qual-note">音声を聞いて、空欄に入る2〜3語をタップまたは入力してください。</p>
       </div>
-      <img class="mascot-page-head__img" id="dict-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+      <img loading="lazy" class="mascot-page-head__img" id="dict-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
     </div>
 
     <div class="dict-card" id="dict-play-stage">
@@ -4337,13 +4343,13 @@
   <div class="wrap">
     <div class="section-break">
       <div class="section-break__owls" aria-hidden="true">
-        <img src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+        <img loading="lazy" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
         <span class="section-break__arrow">→</span>
-        <img src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
+        <img loading="lazy" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
       </div>
       <p class="eyebrow">Listening完了</p>
       <h1 id="transition-title">続いてReadingです</h1>
-      <p>Listeningの回答は保存されました。準備ができたらReading 20問を始めてください。</p>
+      <p id="transition-summary">Listeningの回答は保存されました。準備ができたらReadingを始めてください。</p>
       <button class="btn" id="btn-start-reading-section">Readingを始める</button>
       <button class="btn btn--ghost" id="btn-section-home">診断を中断してホームへ</button>
     </div>
@@ -4360,7 +4366,7 @@
         <h1 id="res-title" class="res-title">診断結果</h1>
         <p class="res-lede">20問の回答結果をもとに算出した予測値です。公式スコアではありません。</p>
       </div>
-      <img class="mascot-page-head__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
+      <img loading="lazy" class="mascot-page-head__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
     </div>
 
     <div class="score-card">
@@ -4384,12 +4390,20 @@
         <li class="step"><span class="dot"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.3 4.1 7.4 8.2 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">最終スコアを算出中...</span></li>
       </ul>
       <div class="previews" id="r-previews">
-        <div class="pv is-wide is-pending"><span class="k">予想スコア範囲</span><span class="v" id="r-range">—</span><span class="sk" aria-hidden="true"></span></div>
+        <div class="pv is-wide score-range is-pending"><span class="k">予想スコア範囲</span><span class="v" id="r-range">—</span><span class="range-note">難易度別の正答率と解答時間から算出した目安です。</span><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 5</p><p class="v" id="r-pv-p5">—</p><p class="s" id="r-pv-p5c">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 6</p><p class="v" id="r-pv-p6">—</p><p class="s" id="r-pv-p6c">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 7</p><p class="v" id="r-pv-p7">—</p><p class="s" id="r-pv-p7c">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-wide is-pending"><span class="k">得意分野</span><span class="v" id="r-pv-strong">—</span><span class="sk" aria-hidden="true"></span></div>
       </div>
+    </div>
+
+    <div class="weak-part-card" id="res-weak-part-card">
+      <span class="weak-part-kicker" id="res-weak-part-kicker">最優先の弱点パート</span>
+      <p class="weak-part-title" id="res-weak-part-title">Part 5（短文穴埋め）を集中演習</p>
+      <p class="weak-part-sub" id="res-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
+      <button class="btn weak-part-btn" id="btn-res-weak-part" type="button">弱点の Part 5 を今すぐ練習する →</button>
+      <button class="btn btn--ghost weak-part-review" id="btn-review" type="button" hidden></button>
     </div>
 
     <section class="percentile-card reveal" aria-label="公式受験者分布との比較">
@@ -4443,12 +4457,6 @@
         </div>
         <button class="btn" id="btn-res-auth" type="button">保存する</button>
       </div>
-      <div class="weak-part-card" id="res-weak-part-card">
-        <span class="weak-part-kicker" id="res-weak-part-kicker">最優先の弱点パート</span>
-        <p class="weak-part-title" id="res-weak-part-title">Part 5（短文穴埋め）を集中演習</p>
-        <p class="weak-part-sub" id="res-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
-        <button class="btn weak-part-btn" id="btn-res-weak-part" type="button">弱点の Part 5 を今すぐ練習する →</button>
-      </div>
       <div class="goal-coach-card" id="res-goal-coach">
         <div class="goal-coach-top">
           <img class="goal-coach-owl" src="img/owl-violet.png" alt="" width="221" height="320" loading="lazy" decoding="async">
@@ -4472,7 +4480,6 @@
       <button class="btn" id="btn-materials">あなたに合う教材を見る</button>
       <div class="act-grid">
         <button class="act-tile" id="btn-career"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span><span class="t">就活で見る</span><span class="d" id="btn-career-d">業界の水準と比べる</span></button>
-        <button class="act-tile" id="btn-review" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h7"/><path d="M16 16l2 2 4-4"/></svg></span><span class="t">間違えた問題</span><span class="d" id="btn-review-d">復習する</span></button>
         <button class="act-tile" id="btn-share-score"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="t">シェア</span><span class="d" id="btn-share-score-d">ストーリーズ用画像</span></button>
         <button class="act-tile" id="btn-history-results"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-6"/></svg></span><span class="t">自己分析・履歴</span><span class="d" id="btn-history-results-d">弱点カルテを見る</span></button>
         <button class="act-tile" id="btn-r-print" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></span><span class="t">PDFカルテ</span><span class="d">診断レポートを保存・印刷</span></button>
@@ -4495,7 +4502,7 @@
         <h1 id="audio-results-title" class="res-title">診断結果</h1>
         <p class="res-lede" id="audio-results-lede">回答結果をもとに算出した予測値です。公式スコアではありません。</p>
       </div>
-      <img class="mascot-page-head__img" id="audio-results-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+      <img loading="lazy" class="mascot-page-head__img" id="audio-results-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
     </div>
 
     <div class="score-card audio-score-card">
@@ -4519,11 +4526,19 @@
         <li class="step"><span class="dot"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.3 4.1 7.4 8.2 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">最終スコアを算出中...</span></li>
       </ul>
       <div class="previews" id="audio-previews">
-        <div class="pv is-wide is-pending"><span class="k">予想スコア範囲</span><span class="v" id="audio-score-range">—</span><span class="sk" aria-hidden="true"></span></div>
+        <div class="pv is-wide score-range is-pending"><span class="k">予想スコア範囲</span><span class="v" id="audio-score-range">—</span><span class="range-note" id="audio-range-note"></span><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Listening</p><p class="v" id="audio-pv-listening">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending" id="audio-pv-reading-tile"><p class="k">Reading</p><p class="v" id="audio-pv-reading">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-wide is-pending"><span class="k">Listeningの得意分野</span><span class="v" id="audio-pv-strong">—</span><span class="sk" aria-hidden="true"></span></div>
       </div>
+    </div>
+
+    <div class="weak-part-card" id="audio-weak-part-card">
+      <span class="weak-part-kicker" id="audio-weak-part-kicker">最優先の弱点パート</span>
+      <p class="weak-part-title" id="audio-weak-part-title">Part 2（応答問題）を集中演習</p>
+      <p class="weak-part-sub" id="audio-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
+      <button class="btn weak-part-btn" id="btn-audio-weak-part" type="button">弱点の Part 2 を今すぐ練習する →</button>
+      <button class="btn btn--ghost weak-part-review" id="btn-audio-review" type="button" hidden></button>
     </div>
 
     <section class="percentile-card reveal" aria-label="公式受験者分布との比較">
@@ -4567,12 +4582,6 @@
         </div>
         <button class="btn" id="btn-audio-auth" type="button">保存する</button>
       </div>
-      <div class="weak-part-card" id="audio-weak-part-card">
-        <span class="weak-part-kicker" id="audio-weak-part-kicker">最優先の弱点パート</span>
-        <p class="weak-part-title" id="audio-weak-part-title">Part 2（応答問題）を集中演習</p>
-        <p class="weak-part-sub" id="audio-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
-        <button class="btn weak-part-btn" id="btn-audio-weak-part" type="button">弱点の Part 2 を今すぐ練習する →</button>
-      </div>
       <div class="goal-coach-card" id="audio-goal-coach">
         <div class="goal-coach-top">
           <img class="goal-coach-owl" src="img/owl-violet.png" alt="" width="221" height="320" loading="lazy" decoding="async">
@@ -4596,7 +4605,6 @@
       <button class="btn" id="btn-audio-materials">あなたに合う教材を見る</button>
       <div class="act-grid">
         <button class="act-tile" id="btn-audio-career"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span><span class="t">就活で見る</span><span class="d" id="btn-audio-career-d">業界の水準と比べる</span></button>
-        <button class="act-tile" id="btn-audio-review" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h7"/><path d="M16 16l2 2 4-4"/></svg></span><span class="t">間違えた問題</span><span class="d" id="btn-audio-review-d">復習する</span></button>
         <button class="act-tile" id="btn-audio-share-score"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="t">シェア</span><span class="d" id="btn-audio-share-score-d">ストーリーズ用画像</span></button>
         <button class="act-tile" id="btn-history-audio"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-6"/></svg></span><span class="t">自己分析・履歴</span><span class="d" id="btn-history-audio-d">弱点カルテを見る</span></button>
         <button class="act-tile" id="btn-audio-print" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></span><span class="t">PDFカルテ</span><span class="d">診断レポートを保存・印刷</span></button>
@@ -4741,7 +4749,7 @@
     </div>
 
     <div class="rv-mascot-tip">
-      <img class="rv-mascot-tip__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
+      <img loading="lazy" class="rv-mascot-tip__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
       <div class="rv-mascot-tip__copy">
         <b>間違えた問題を1問ずつ振り返ろう</b>
         <span>「日本語訳・解説を見る」から、正解の根拠と和訳を確認できます。</span>
@@ -4973,7 +4981,7 @@
     <p class="sub-lede">2回連続で正解すると、その問題は苦手リストから卒業します。</p>
 
     <div class="weak-result-card">
-      <img class="weak-result-card__owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
+      <img loading="lazy" class="weak-result-card__owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
       <p class="label">今回の正答数</p>
       <p class="big" id="weak-correct">— <small>/ —</small></p>
       <p class="note" id="weak-result-note"></p>
@@ -5094,7 +5102,7 @@
 
 
 <script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-<script src="assets/lexsophia-data.js"></script>
+<script src="/assets/lexsophia-data.js"></script>
 <script>
 function listeningGraphicFor(q) {
   if (!q) return null;
@@ -5311,7 +5319,9 @@ function selectPart5(bank, quota, config, previousIds) {
 function selectQuestions(bank, config, previousIds) {
   const seen = new Set(previousIds || []);
   const part6 = pickPassageSets(buildPassageSets(bank, 6), config.part6Sets, seen);
-  const part7 = pickPassageSets(buildPassageSets(bank, 7), config.part7Sets, seen);
+  // Keep longer passages in practice while preserving the diagnostic question count.
+  const part7Size = config.partCounts[7] / config.part7Sets;
+  const part7 = pickPassageSets(buildPassageSets(bank, 7).filter(set => set.length === part7Size), config.part7Sets, seen);
 
   const fromSets = [...part6, ...part7].flat();
   const taken = {};
@@ -5566,6 +5576,10 @@ const $ = id => document.getElementById(id);
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 function showScreen(id) {
+  if (id === 'section-transition') {
+    const remaining = state.questions.length - state.index;
+    $('transition-summary').textContent = `Listeningの回答は保存されました。準備ができたらReading ${remaining}問を始めてください。`;
+  }
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('is-active', s.id === id));
   window.scrollTo(0, 0);
 }
@@ -9075,6 +9089,9 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
   $('audio-total-max').textContent = combined ? '/ 990' : '/ 495';
   $('audio-gauge').setAttribute('aria-label', `${combined ? '予想総合' : '予想Listening'}スコア ${totalScore}`);
   $('audio-score-range').textContent = `${scoreLow}–${scoreHigh}`;
+  $('audio-range-note').textContent = state.isQuick
+    ? `${state.questions.length}問から算出した目安です。総合40問より広い範囲で表示しています。`
+    : `${state.questions.length}問の回答から算出した目安です。`;
   $('audio-pv-listening').textContent = listeningResult.score;
   $('audio-pv-reading-tile').hidden = !combined;
   $('audio-pv-reading').textContent = combined ? readingResult.score : '—';
@@ -9121,9 +9138,9 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
   $('btn-audio-review').hidden = reviewableCount === 0;
   if (reviewableCount > 0) {
     const wrongCnt = state.questions.length - totalCorrect;
-    $('btn-audio-review-d').textContent = wrongCnt < reviewableCount
-      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を確認`
-      : `${reviewableCount}問を復習する`;
+    $('btn-audio-review').textContent = wrongCnt < reviewableCount
+      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を復習する →`
+      : `${reviewableCount}問を復習する →`;
   }
   if (typeof renderDiagnosticChallengeVs === 'function') {
     renderDiagnosticChallengeVs('audio-vs-card', totalScore, maxScore, totalSeconds);
@@ -9567,14 +9584,14 @@ function renderResults(result, analysis, totalSeconds) {
 
   // Review entry point: offered when there are wrong OR flagged questions.
   const wrong = result.correct < total;
+  $('r-perfect').hidden = wrong;
   const reviewableCount = buildReviewItems().length;
   $('btn-review').hidden = reviewableCount === 0;
-  $('r-perfect').hidden = wrong;
   if (reviewableCount > 0) {
     const wrongCnt = total - result.correct;
-    $('btn-review-d').textContent = wrongCnt < reviewableCount
-      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を確認`
-      : `${reviewableCount}問を復習する`;
+    $('btn-review').textContent = wrongCnt < reviewableCount
+      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を復習する →`
+      : `${reviewableCount}問を復習する →`;
   }
   $('btn-m-review').hidden = reviewableCount === 0;
   $('m-perfect').hidden = wrong;
