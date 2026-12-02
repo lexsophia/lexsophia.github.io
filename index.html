@@ -2,13 +2,27 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" href="/assets/lexsophia-data.js" as="script" fetchpriority="high">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-HY6DTEPF98');
+  const analyticsPage = {
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+  };
+  gtag('config', 'G-HY6DTEPF98', analyticsPage);
+  function loadAnalyticsTag() {
+    if (document.getElementById('analytics-tag')) return;
+    const script = document.createElement('script');
+    script.id = 'analytics-tag';
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98';
+    document.head.append(script);
+  }
+  // A challenge URL contains a score and question IDs. Load the tag after removing it.
+  if (!new URLSearchParams(location.search).has('challenge')) loadAnalyticsTag();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>TOEICスコア予測・無料診断｜弱点がわかる LexSophia</title>
@@ -958,7 +972,6 @@
   }
   #btn-history-home .ic { background: var(--tint-blue-bg); color: var(--pop-blue); }
   #btn-book-guide .ic { background: var(--tint-mint-bg); color: var(--ink-mint); }
-  #btn-articles-home .ic { background: var(--tint-violet-bg); color: var(--pop-violet); }
   .learning-card .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .learning-card .k, .learning-card .d { display: block; }
   .learning-card .k { font-size: 16px; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.02em; }
@@ -1347,7 +1360,10 @@
   .pv .sk { display: none; width: 44px; height: 12px; margin-top: 8px; border-radius: 6px; background: var(--surface-hero); }
   .pv.is-wide .sk { width: 64px; margin-top: 0; }
   .pv.is-pending { opacity: 0.55; }
-  .pv.is-pending .v, .pv.is-pending .s { display: none; }
+  .pv.score-range { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; }
+  .score-range > :is(.v, .sk) { justify-self: end; }
+  .pv .range-note { grid-column: 1 / -1; display: block; margin-top: 4px; font-size: 12px; color: var(--ink-secondary); }
+  .pv.is-pending .v, .pv.is-pending .s, .pv.is-pending .range-note { display: none; }
   .pv.is-pending .sk { display: block; }
 
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
@@ -1853,13 +1869,19 @@
     background: var(--tint-blue-bg);
     display: flex; flex-direction: column; gap: 14px;
   }
-  .sa-rx-box > div { flex: 1 1 260px; min-width: 0; }
+  .sa-rx-box > div { min-width: 0; }
   @media (min-width: 620px) {
     .sa-rx-box { flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
   }
-  .sa-rx-k { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--pop-blue); }
+  .sa-rx-k { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--pop-blue); }
   .sa-rx-t { margin-top: 4px; font-size: 15.5px; font-weight: 700; color: var(--ink-primary); line-height: 1.4; }
   .sa-rx-s { margin-top: 4px; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.5; }
+  .sa-comparison-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sa-comparison-list li {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px;
+    padding: 8px 12px; border-radius: 10px; background: var(--surface-subtle); color: var(--ink-secondary);
+    font-size: 14px;
+  }
   .sa-rx-btn { width: auto; flex-shrink: 0; white-space: nowrap; min-height: 46px; padding: 10px 22px; font-size: 14px; }
   #btn-sa-export-card, #btn-sa-print-weak { width: auto; min-height: 42px; padding: 8px 18px; font-size: 13.5px; }
   #btn-sa-start-diag { width: auto; min-width: 220px; }
@@ -1916,6 +1938,8 @@
     min-height: 48px; font-size: 14.5px;
     box-shadow: 0 10px 22px rgba(1, 118, 240, 0.24);
   }
+  .weak-part-review { margin-top: 8px; min-height: 44px; font-size: 14px; }
+  .weak-part-review[hidden] { display: none; }
   .weak-part-btn:hover { background: #0066d6; box-shadow: 0 12px 26px rgba(1, 118, 240, 0.3); }
   .account-card {
     margin-top: 24px; padding: 22px; border: 0; border-radius: var(--radius-card);
@@ -2728,6 +2752,7 @@
   .home-seo-lib__head h2 {
     font-size: clamp(18px, 2.5vw, 22px); font-weight: 700; letter-spacing: -0.03em; color: var(--ink-primary); margin: 0;
   }
+  .home-seo-lib__links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .home-seo-lib__all {
     font-size: 13.5px; font-weight: 700; color: var(--pop-blue); text-decoration: none;
   }
@@ -3125,7 +3150,7 @@
     body { background: #ffffff !important; color: #000000 !important; }
     .fb-fab, .fb-overlay, .auth-overlay, .exit-dialog, .res-cloud-banner,
     .act-grid, .act-exit, .percentile-share, #btn-materials, #btn-audio-materials,
-    .weak-part-btn, .goal-coach-chips, .inline-drill-btn, .sub-back {
+    .weak-part-btn, .weak-part-review, .goal-coach-chips, .inline-drill-btn, .sub-back {
       display: none !important;
     }
     .screen { display: none !important; }
@@ -3628,7 +3653,8 @@
         <div class="lx-progress-strip__head">
           <span class="lx-progress-strip__title">TOEIC 学習状況</span>
           <div class="home-return-actions">
-            <button type="button" class="lx-progress-strip__cta" id="btn-return-weak" hidden>苦手復習へ →</button>
+            <button type="button" class="lx-progress-strip__cta" id="btn-quick-review-home" hidden>前回の間違いから3問 →</button>
+            <button type="button" class="lx-tool-pill" id="btn-return-weak" hidden>苦手復習へ →</button>
             <button type="button" class="lx-tool-pill" id="btn-return-history">自己分析・カルテ →</button>
           </div>
         </div>
@@ -3866,11 +3892,6 @@
           <span><span class="k">教材ガイド</span><span class="d">診断に使う実在教材10冊を目的別に確認</span></span>
           <span class="arrow" aria-hidden="true">›</span>
         </button>
-        <button class="learning-card" id="btn-articles-home">
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 12h8M8 16h8"/></svg></span>
-          <span><span class="k">TOEIC学習記事</span><span class="d">Part 1〜7と学習計画を10本の記事で学ぶ</span></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </button>
       </div>
 
       <!-- 12 Owl Achievement Badges (Clean Collapsible Accordion) -->
@@ -4007,7 +4028,10 @@
     <nav class="home-seo-lib" aria-labelledby="home-seo-lib-title">
       <div class="home-seo-lib__head">
         <h2 id="home-seo-lib-title">TOEIC無料問題集・スコア別対策ガイド</h2>
-        <a class="home-seo-lib__all" href="/practice/">全31セットの問題集一覧を見る →</a>
+        <div class="home-seo-lib__links">
+          <a class="home-seo-lib__all" href="/practice/">全31セットの問題集一覧を見る →</a>
+          <a class="home-seo-lib__all" id="link-home-articles" href="/articles/">TOEIC学習記事を見る →</a>
+        </div>
       </div>
       <div class="home-seo-lib__cols">
         <div class="home-seo-lib__col">
@@ -4051,7 +4075,6 @@
             <li><a href="/toeic-ip-test/">TOEIC IPテスト（オンライン）の特徴と対策</a></li>
             <li><a href="/toeic-time-management/">TOEIC 時間配分と解く順番（75分攻略）</a></li>
             <li><a href="/books/">TOEICおすすめ参考書・問題集10選</a></li>
-            <li><a href="/articles/">パート別解き方・30日計画コラム（全10本）</a></li>
             <li><a href="/toeic-score-predictor/">TOEICスコア予測の仕組み</a></li>
             <li><a href="/toeic-free-test/">無料TOEIC診断テストの受け方</a></li>
           </ul>
@@ -4124,7 +4147,7 @@
         <p class="practice-eyebrow">PART PRACTICE &amp; TOPIC DRILLS</p>
         <h1 id="practice-select-title" tabindex="-1">どのパートを練習しますか？</h1>
       </div>
-      <img class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
+      <img loading="lazy" class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
     </div>
 
     <div class="practice-groups">
@@ -4180,7 +4203,7 @@
     <p class="qual-kicker">PART PRACTICE</p><h1 id="lp-feedback-title" tabindex="-1">答え合わせ</h1>
     <p class="qual-note">診断と共通の問題を使用しています。英文・和訳・解説で復習しましょう。</p>
   </div>
-  <img class="mascot-page-head__img" id="lp-feedback-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  <img loading="lazy" class="mascot-page-head__img" id="lp-feedback-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
 </div>
 <div id="lp-feedback-body"></div><div id="lp-shadow-gym" hidden></div><div class="rv-audio-bar" id="lp-speed-bar" hidden style="margin-bottom:12px"><span class="speed-chips__label">聞き直し速度:</span><div class="speed-chips" role="group" aria-label="再生速度"><button type="button" class="speed-chip" data-audio-rate="0.85">0.85×</button><button type="button" class="speed-chip is-active" data-audio-rate="1">1.0×</button><button type="button" class="speed-chip" data-audio-rate="1.2">1.2×</button></div></div><div class="lp-actions"><button class="btn" id="lp-continue" type="button">次の問題へ →</button><button class="qual-secondary" id="lp-relisten" type="button">同じ音声を聞き直す</button><button class="qual-secondary lp-home" type="button">練習を終了してホームへ</button></div></div></section>
 <section id="lp-results" class="screen" aria-labelledby="lp-results-title"><div class="wrap lp-wrap">
@@ -4188,9 +4211,9 @@
   <div class="mascot-page-head__copy">
     <p class="qual-kicker">PRACTICE COMPLETE</p><h1 id="lp-results-title" tabindex="-1">おつかれさまでした！</h1><p id="lp-score" class="lp-summary"></p><p class="qual-note">練習の正答率です。TOEICの予想スコアには換算しません。</p>
   </div>
-  <img class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
+  <img loading="lazy" class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
 </div>
-<div class="lp-actions"><button class="btn" id="lp-retry-wrong" type="button">間違えた問題を解き直す</button><button class="qual-secondary" id="lp-new" type="button">同じPartをもう一度練習する</button><button class="qual-secondary lp-to-select" type="button">別のパートを選ぶ</button><button class="qual-secondary lp-home" type="button">ホームへ戻る</button></div><h2>今回の問題を復習</h2><div id="lp-all-review"></div></div></section>
+<div class="lp-actions"><button class="btn btn--ghost" id="lp-back-to-analysis" type="button" hidden>自己分析に戻る</button><button class="btn" id="lp-retry-wrong" type="button">間違えた問題を解き直す</button><button class="qual-secondary" id="lp-new" type="button">同じPartをもう一度練習する</button><button class="qual-secondary lp-to-select" type="button">別のパートを選ぶ</button><button class="qual-secondary lp-home" type="button">ホームへ戻る</button></div><h2>今回の問題を復習</h2><div id="lp-all-review"></div></div></section>
 
 <section id="sprint-results" class="screen" aria-labelledby="sprint-res-title"><div class="wrap lp-wrap">
 <div class="mascot-page-head">
@@ -4199,7 +4222,7 @@
     <h1 id="sprint-res-title" tabindex="-1">タイムアタック結果</h1>
     <p class="qual-note" id="sprint-res-note">1問20秒のスピード特訓結果です。</p>
   </div>
-  <img class="mascot-page-head__img" id="sprint-res-owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
+  <img loading="lazy" class="mascot-page-head__img" id="sprint-res-owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
 </div>
 <div class="sprint-res-card">
   <div class="sprint-rank-badge" id="sprint-rank-badge">A</div>
@@ -4235,7 +4258,7 @@
         <h1 id="dict-title" tabindex="-1">穴埋めディクテーション</h1>
         <p class="qual-note">音声を聞いて、空欄に入る2〜3語をタップまたは入力してください。</p>
       </div>
-      <img class="mascot-page-head__img" id="dict-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+      <img loading="lazy" class="mascot-page-head__img" id="dict-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
     </div>
 
     <div class="dict-card" id="dict-play-stage">
@@ -4337,13 +4360,13 @@
   <div class="wrap">
     <div class="section-break">
       <div class="section-break__owls" aria-hidden="true">
-        <img src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+        <img loading="lazy" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
         <span class="section-break__arrow">→</span>
-        <img src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
+        <img loading="lazy" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
       </div>
       <p class="eyebrow">Listening完了</p>
       <h1 id="transition-title">続いてReadingです</h1>
-      <p>Listeningの回答は保存されました。準備ができたらReading 20問を始めてください。</p>
+      <p id="transition-summary">Listeningの回答は保存されました。準備ができたらReadingを始めてください。</p>
       <button class="btn" id="btn-start-reading-section">Readingを始める</button>
       <button class="btn btn--ghost" id="btn-section-home">診断を中断してホームへ</button>
     </div>
@@ -4360,7 +4383,7 @@
         <h1 id="res-title" class="res-title">診断結果</h1>
         <p class="res-lede">20問の回答結果をもとに算出した予測値です。公式スコアではありません。</p>
       </div>
-      <img class="mascot-page-head__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
+      <img loading="lazy" class="mascot-page-head__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
     </div>
 
     <div class="score-card">
@@ -4384,12 +4407,20 @@
         <li class="step"><span class="dot"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.3 4.1 7.4 8.2 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">最終スコアを算出中...</span></li>
       </ul>
       <div class="previews" id="r-previews">
-        <div class="pv is-wide is-pending"><span class="k">予想スコア範囲</span><span class="v" id="r-range">—</span><span class="sk" aria-hidden="true"></span></div>
+        <div class="pv is-wide score-range is-pending"><span class="k">予想スコア範囲</span><span class="v" id="r-range">—</span><span class="range-note">難易度別の正答率と解答時間から算出した目安です。</span><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 5</p><p class="v" id="r-pv-p5">—</p><p class="s" id="r-pv-p5c">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 6</p><p class="v" id="r-pv-p6">—</p><p class="s" id="r-pv-p6c">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 7</p><p class="v" id="r-pv-p7">—</p><p class="s" id="r-pv-p7c">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-wide is-pending"><span class="k">得意分野</span><span class="v" id="r-pv-strong">—</span><span class="sk" aria-hidden="true"></span></div>
       </div>
+    </div>
+
+    <div class="weak-part-card" id="res-weak-part-card">
+      <span class="weak-part-kicker" id="res-weak-part-kicker">最優先の弱点パート</span>
+      <p class="weak-part-title" id="res-weak-part-title">Part 5（短文穴埋め）を集中演習</p>
+      <p class="weak-part-sub" id="res-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
+      <button class="btn weak-part-btn" id="btn-res-weak-part" type="button">弱点の Part 5 を今すぐ練習する →</button>
+      <button class="btn btn--ghost weak-part-review" id="btn-review" type="button" hidden></button>
     </div>
 
     <section class="percentile-card reveal" aria-label="公式受験者分布との比較">
@@ -4443,12 +4474,6 @@
         </div>
         <button class="btn" id="btn-res-auth" type="button">保存する</button>
       </div>
-      <div class="weak-part-card" id="res-weak-part-card">
-        <span class="weak-part-kicker" id="res-weak-part-kicker">最優先の弱点パート</span>
-        <p class="weak-part-title" id="res-weak-part-title">Part 5（短文穴埋め）を集中演習</p>
-        <p class="weak-part-sub" id="res-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
-        <button class="btn weak-part-btn" id="btn-res-weak-part" type="button">弱点の Part 5 を今すぐ練習する →</button>
-      </div>
       <div class="goal-coach-card" id="res-goal-coach">
         <div class="goal-coach-top">
           <img class="goal-coach-owl" src="img/owl-violet.png" alt="" width="221" height="320" loading="lazy" decoding="async">
@@ -4472,7 +4497,6 @@
       <button class="btn" id="btn-materials">あなたに合う教材を見る</button>
       <div class="act-grid">
         <button class="act-tile" id="btn-career"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span><span class="t">就活で見る</span><span class="d" id="btn-career-d">業界の水準と比べる</span></button>
-        <button class="act-tile" id="btn-review" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h7"/><path d="M16 16l2 2 4-4"/></svg></span><span class="t">間違えた問題</span><span class="d" id="btn-review-d">復習する</span></button>
         <button class="act-tile" id="btn-share-score"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="t">シェア</span><span class="d" id="btn-share-score-d">ストーリーズ用画像</span></button>
         <button class="act-tile" id="btn-history-results"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-6"/></svg></span><span class="t">自己分析・履歴</span><span class="d" id="btn-history-results-d">弱点カルテを見る</span></button>
         <button class="act-tile" id="btn-r-print" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></span><span class="t">PDFカルテ</span><span class="d">診断レポートを保存・印刷</span></button>
@@ -4495,7 +4519,7 @@
         <h1 id="audio-results-title" class="res-title">診断結果</h1>
         <p class="res-lede" id="audio-results-lede">回答結果をもとに算出した予測値です。公式スコアではありません。</p>
       </div>
-      <img class="mascot-page-head__img" id="audio-results-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+      <img loading="lazy" class="mascot-page-head__img" id="audio-results-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
     </div>
 
     <div class="score-card audio-score-card">
@@ -4519,11 +4543,19 @@
         <li class="step"><span class="dot"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.3 4.1 7.4 8.2 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">最終スコアを算出中...</span></li>
       </ul>
       <div class="previews" id="audio-previews">
-        <div class="pv is-wide is-pending"><span class="k">予想スコア範囲</span><span class="v" id="audio-score-range">—</span><span class="sk" aria-hidden="true"></span></div>
+        <div class="pv is-wide score-range is-pending"><span class="k">予想スコア範囲</span><span class="v" id="audio-score-range">—</span><span class="range-note" id="audio-range-note"></span><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Listening</p><p class="v" id="audio-pv-listening">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending" id="audio-pv-reading-tile"><p class="k">Reading</p><p class="v" id="audio-pv-reading">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-wide is-pending"><span class="k">Listeningの得意分野</span><span class="v" id="audio-pv-strong">—</span><span class="sk" aria-hidden="true"></span></div>
       </div>
+    </div>
+
+    <div class="weak-part-card" id="audio-weak-part-card">
+      <span class="weak-part-kicker" id="audio-weak-part-kicker">最優先の弱点パート</span>
+      <p class="weak-part-title" id="audio-weak-part-title">Part 2（応答問題）を集中演習</p>
+      <p class="weak-part-sub" id="audio-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
+      <button class="btn weak-part-btn" id="btn-audio-weak-part" type="button">弱点の Part 2 を今すぐ練習する →</button>
+      <button class="btn btn--ghost weak-part-review" id="btn-audio-review" type="button" hidden></button>
     </div>
 
     <section class="percentile-card reveal" aria-label="公式受験者分布との比較">
@@ -4567,12 +4599,6 @@
         </div>
         <button class="btn" id="btn-audio-auth" type="button">保存する</button>
       </div>
-      <div class="weak-part-card" id="audio-weak-part-card">
-        <span class="weak-part-kicker" id="audio-weak-part-kicker">最優先の弱点パート</span>
-        <p class="weak-part-title" id="audio-weak-part-title">Part 2（応答問題）を集中演習</p>
-        <p class="weak-part-sub" id="audio-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
-        <button class="btn weak-part-btn" id="btn-audio-weak-part" type="button">弱点の Part 2 を今すぐ練習する →</button>
-      </div>
       <div class="goal-coach-card" id="audio-goal-coach">
         <div class="goal-coach-top">
           <img class="goal-coach-owl" src="img/owl-violet.png" alt="" width="221" height="320" loading="lazy" decoding="async">
@@ -4596,7 +4622,6 @@
       <button class="btn" id="btn-audio-materials">あなたに合う教材を見る</button>
       <div class="act-grid">
         <button class="act-tile" id="btn-audio-career"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span><span class="t">就活で見る</span><span class="d" id="btn-audio-career-d">業界の水準と比べる</span></button>
-        <button class="act-tile" id="btn-audio-review" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h7"/><path d="M16 16l2 2 4-4"/></svg></span><span class="t">間違えた問題</span><span class="d" id="btn-audio-review-d">復習する</span></button>
         <button class="act-tile" id="btn-audio-share-score"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="t">シェア</span><span class="d" id="btn-audio-share-score-d">ストーリーズ用画像</span></button>
         <button class="act-tile" id="btn-history-audio"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-6"/></svg></span><span class="t">自己分析・履歴</span><span class="d" id="btn-history-audio-d">弱点カルテを見る</span></button>
         <button class="act-tile" id="btn-audio-print" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></span><span class="t">PDFカルテ</span><span class="d">診断レポートを保存・印刷</span></button>
@@ -4741,7 +4766,7 @@
     </div>
 
     <div class="rv-mascot-tip">
-      <img class="rv-mascot-tip__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
+      <img loading="lazy" class="rv-mascot-tip__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
       <div class="rv-mascot-tip__copy">
         <b>間違えた問題を1問ずつ振り返ろう</b>
         <span>「日本語訳・解説を見る」から、正解の根拠と和訳を確認できます。</span>
@@ -4791,7 +4816,7 @@
   <div class="wrap">
     <button class="sub-back" id="btn-history-back">← ホームに戻る</button>
     <h1 class="sub-title" id="history-title">自己分析・学習カルテ</h1>
-    <p class="sub-lede">累計の診断データから、弱点と目標までの不足を客観的に可視化します。</p>
+    <p class="sub-lede">診断の結果から、次に練習するパートや前回からの変化を確認できます。</p>
 
     <div class="history-summary">
       <div class="history-stat"><p class="k">連続学習</p><p class="v" id="h-streak">0日</p><p class="s" id="h-streak-sub">累計 0日</p></div>
@@ -4804,8 +4829,8 @@
     <div class="sa-section" id="self-analysis-wrap">
       <div class="sa-empty-card" id="sa-empty-state">
         <img src="img/owl-blue.png" alt="" width="229" height="320" loading="lazy">
-        <h2>まずは1回診断して、実力を可視化しよう</h2>
-        <p>クイック総合診断（20問）を受けると、5軸パラメータ・Part別不足率・失点パターンTOP3がここに自動で生成されます。</p>
+        <h2>まずはクイック診断を受ける</h2>
+        <p>20問のクイック診断で、正答率と次に練習するパートがわかります。</p>
         <button type="button" class="btn" id="btn-sa-start-diag">クイック診断を始める →</button>
       </div>
 
@@ -4813,11 +4838,29 @@
         <!-- Scope Switch: Recent 7 (Exponentially Weighted) vs All-Time -->
         <div class="sa-scope-bar" id="sa-scope-bar">
           <span class="sa-scope-note" id="sa-scope-note">直近7回を最新重視（指数加重）で集計中</span>
-          <div class="sa-scope-toggle" role="tablist" aria-label="自己分析の集計期間">
-            <button type="button" class="sa-scope-btn is-active" data-sa-scope="recent" role="tab" aria-selected="true">直近7回（最新重視）</button>
-            <button type="button" class="sa-scope-btn" data-sa-scope="all" role="tab" aria-selected="false">全期間（累計）</button>
+          <div class="sa-scope-toggle" role="group" aria-label="自己分析の集計期間">
+            <button type="button" class="sa-scope-btn is-active" data-sa-scope="recent" aria-pressed="true">直近7回（最新重視）</button>
+            <button type="button" class="sa-scope-btn" data-sa-scope="all" aria-pressed="false">全期間（累計）</button>
           </div>
         </div>
+
+        <section class="sa-rx-box" id="sa-rx-box" aria-labelledby="sa-rx-kicker">
+          <div>
+            <h2 class="sa-rx-k" id="sa-rx-kicker">次にやること</h2>
+            <p class="sa-rx-s" id="sa-practice-recap" hidden></p>
+            <p class="sa-rx-t" id="sa-rx-title"></p>
+            <p class="sa-rx-s" id="sa-rx-sub"></p>
+          </div>
+          <button type="button" class="btn sa-rx-btn" id="btn-sa-rx"></button>
+        </section>
+
+        <section class="sa-card" id="sa-last-comparison" aria-labelledby="sa-comparison-title" hidden>
+          <div class="sa-head">
+            <h2 class="sa-title" id="sa-comparison-title">前回から変化が大きかったパート</h2>
+            <span class="sa-sub" id="sa-comparison-mode"></span>
+          </div>
+          <ul class="sa-comparison-list" id="sa-comparison-parts"></ul>
+        </section>
 
         <!-- Card 1: 5-Axis Radar + L/R Balance & Speed -->
         <div class="sa-card">
@@ -4888,14 +4931,6 @@
             </div>
           </div>
 
-          <div class="sa-rx-box" id="sa-rx-box">
-            <div>
-              <p class="sa-rx-k" id="sa-rx-kicker">最優先の対策処方</p>
-              <p class="sa-rx-t" id="sa-rx-title">—</p>
-              <p class="sa-rx-s" id="sa-rx-sub">—</p>
-            </div>
-            <button type="button" class="btn sa-rx-btn" id="btn-sa-rx">今すぐ対策を始める →</button>
-          </div>
           <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <span class="sa-sub" id="sa-print-status">間違えた問題＋和訳・解説だけをA4見直しシートにまとめられます</span>
             <button type="button" class="btn btn--ghost" id="btn-sa-print-weak">弱点シートを印刷 / PDF保存</button>
@@ -4973,7 +5008,7 @@
     <p class="sub-lede">2回連続で正解すると、その問題は苦手リストから卒業します。</p>
 
     <div class="weak-result-card">
-      <img class="weak-result-card__owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
+      <img loading="lazy" class="weak-result-card__owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
       <p class="label">今回の正答数</p>
       <p class="big" id="weak-correct">— <small>/ —</small></p>
       <p class="note" id="weak-result-note"></p>
@@ -4981,7 +5016,9 @@
 
     <div class="weak-actions">
       <button class="btn btn--ghost" id="btn-weak-review" hidden>間違えた問題を確認</button>
+      <button class="btn" id="btn-quick-review-again" type="button" hidden></button>
       <button class="btn" id="btn-weak-again">残りの苦手問題を復習</button>
+      <button class="btn btn--ghost" id="weak-back-to-analysis" type="button" hidden>自己分析に戻る</button>
       <button class="btn btn--ghost" id="btn-weak-finish">ホームに戻る</button>
     </div>
   </div>
@@ -5094,7 +5131,7 @@
 
 
 <script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-<script src="assets/lexsophia-data.js"></script>
+<script src="/assets/lexsophia-data.js"></script>
 <script>
 function listeningGraphicFor(q) {
   if (!q) return null;
@@ -5311,7 +5348,9 @@ function selectPart5(bank, quota, config, previousIds) {
 function selectQuestions(bank, config, previousIds) {
   const seen = new Set(previousIds || []);
   const part6 = pickPassageSets(buildPassageSets(bank, 6), config.part6Sets, seen);
-  const part7 = pickPassageSets(buildPassageSets(bank, 7), config.part7Sets, seen);
+  // Keep longer passages in practice while preserving the diagnostic question count.
+  const part7Size = config.partCounts[7] / config.part7Sets;
+  const part7 = pickPassageSets(buildPassageSets(bank, 7).filter(set => set.length === part7Size), config.part7Sets, seen);
 
   const fromSets = [...part6, ...part7].flat();
   const taken = {};
@@ -5559,15 +5598,33 @@ const state = {
   activeAudio: null,
   audioGapTimer: null,
   developerSkipped: false,
-  shareResult: null
+  shareResult: null,
+  diagnosticStages: null,
+  isQuickReview: false,
+  selfAnalysisPractice: false
 };
 
 const $ = id => document.getElementById(id);
 const LETTERS = ['A', 'B', 'C', 'D'];
 
+function trackDiagnosticStage(stage) {
+  const stages = state.diagnosticStages;
+  if (state.mode !== 'diagnostic' || !stages || stages.has(stage) ||
+      state.developerSkipped || developerSkipEnabled() || typeof gtag !== 'function') return;
+  const mode = state.isQuick ? 'quick' : state.assessmentMode;
+  if (!['quick', 'combined', 'reading', 'listening'].includes(mode)) return;
+  stages.add(stage);
+  gtag('event', `diagnostic_${mode}_${stage}`, analyticsPage);
+}
+
 function showScreen(id) {
+  if (id === 'section-transition') {
+    const remaining = state.questions.length - state.index;
+    $('transition-summary').textContent = `Listeningの回答は保存されました。準備ができたらReading ${remaining}問を始めてください。`;
+  }
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('is-active', s.id === id));
   window.scrollTo(0, 0);
+  if (id === 'section-transition') trackDiagnosticStage('listening_complete');
 }
 
 function fmtTime(sec) {
@@ -5968,6 +6025,7 @@ function pairedSection(section) {
 
 const STORAGE_KEYS = {
   history: 'lexsophia.history.v1',
+  selfAnalysisPractice: 'lexsophia.selfAnalysisPractice.v1',
   weak: 'lexsophia.weak.v1',
   career: 'lexsophia.career.v1',
   goal: 'lexsophia.goal.v1',
@@ -6261,7 +6319,7 @@ function activeWeakRecords() {
     .sort((a, b) => (b.wrongCount - a.wrongCount) || (b.lastWrongAt || '').localeCompare(a.lastWrongAt || ''));
 }
 
-function updateWeakRecords(questions, responses) {
+function updateWeakRecords(questions, responses, previouslyMissed = false) {
   const records = getWeakRecords();
   const now = new Date().toISOString();
   questions.forEach((q, i) => {
@@ -6270,17 +6328,18 @@ function updateWeakRecords(questions, responses) {
     let record = records[q.id];
     // A never-missed item does not need a record. Existing weak items do,
     // because two consecutive correct answers are required for graduation.
-    if (!record && correct) return;
+    if (!record && correct && !previouslyMissed) return;
     if (!record) {
       record = records[q.id] = {
-        questionId: q.id, wrongCount: 0, attempts: 0,
-        correctStreak: 0, active: false, lastWrongAt: null
+        questionId: q.id, wrongCount: Number(previouslyMissed), attempts: Number(previouslyMissed),
+        correctStreak: 0, active: previouslyMissed, lastWrongAt: null
       };
     }
     record.attempts += 1;
     record.lastAttemptAt = now;
     if (correct) {
       record.correctStreak += 1;
+      record.lastCorrectAt = now;
       if (record.correctStreak >= 2) {
         record.active = false;
         record.graduatedAt = now;
@@ -6530,6 +6589,8 @@ function ensureLocalOwnerMatchesUser(user) {
   if (prevOwner && prevOwner !== user.id) {
     // Prevent data from a previous signed-in account on the same shared browser from mixing
     localStorage.removeItem(STORAGE_KEYS.history);
+    localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
+    state.selfAnalysisPractice = false;
     localStorage.removeItem(STORAGE_KEYS.weak);
     localStorage.removeItem(STORAGE_KEYS.career);
     localStorage.removeItem(STORAGE_KEYS.goal);
@@ -6605,11 +6666,11 @@ function mergeWeakMaps(localMap, cloudMap) {
     if (!l && !c) return;
     const lTime = l.lastAttemptAt ? new Date(l.lastAttemptAt).getTime() : 0;
     const cTime = c.lastAttemptAt ? new Date(c.lastAttemptAt).getTime() : 0;
-    if (lTime !== cTime) {
-      merged[qid] = lTime > cTime ? l : c;
-    } else {
-      merged[qid] = (l.attempts || 0) >= (c.attempts || 0) ? l : c;
-    }
+    const latest = lTime !== cTime ? (lTime > cTime ? l : c)
+      : ((l.attempts || 0) >= (c.attempts || 0) ? l : c);
+    const lastCorrectAt = [l, c].map(record => record.lastCorrectAt || (record.correctStreak > 0 ? record.lastAttemptAt : '') || '')
+      .sort().pop();
+    merged[qid] = lastCorrectAt ? { ...latest, lastCorrectAt } : latest;
   });
   return merged;
 }
@@ -6957,6 +7018,8 @@ async function handleLogout() {
   cloudUser = null;
   recoveryPending = false;
   localStorage.removeItem(STORAGE_KEYS.history);
+  localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
+  state.selfAnalysisPractice = false;
   localStorage.removeItem(STORAGE_KEYS.weak);
   localStorage.removeItem(STORAGE_KEYS.goal);
   localStorage.removeItem(STORAGE_KEYS.streak);
@@ -7253,6 +7316,10 @@ function refreshHomeLearning() {
           ? goalInfo.value
           : (target ? `目標${target}点` : '未設定');
       }
+      const quickReviewCount = selectQuickReviewQuestions(history[0]).length;
+      const quickReviewButton = $('btn-quick-review-home');
+      quickReviewButton.hidden = quickReviewCount === 0;
+      if (quickReviewCount > 0) quickReviewButton.textContent = `前回の間違いから${quickReviewCount}問 →`;
       if ($('btn-return-weak')) {
         $('btn-return-weak').hidden = weak.length === 0;
         if (weak.length > 0) $('btn-return-weak').textContent = `苦手${weak.length}問を復習 →`;
@@ -7620,6 +7687,22 @@ function computeSelfAnalysis(history, weakMap, vocabMap, targetScore, scope = 'r
   };
 }
 
+function saveSelfAnalysisPractice(correct) {
+  if (!state.selfAnalysisPractice || state.developerSkipped) return;
+  const part = state.mode === 'part-practice' ? state.questions[0].part : null;
+  const missesByFocus = new Map();
+  state.questions.forEach((question, index) => {
+    if (state.responses[index].choice === question.answer) return;
+    const focus = question.focus || question.skill;
+    if (!missesByFocus.has(focus)) missesByFocus.set(focus, []);
+    missesByFocus.get(focus).push(question.id);
+  });
+  const topMisses = [...missesByFocus.values()].sort((a, b) => b.length - a.length)[0] || [];
+  writeStored(STORAGE_KEYS.selfAnalysisPractice, {
+    correct, total: state.questions.length, part, topMisses, completedAt: new Date().toISOString()
+  });
+}
+
 function renderSelfAnalysis(history, targetScore) {
   const emptyEl = $('sa-empty-state');
   const contentEl = $('sa-content');
@@ -7639,7 +7722,7 @@ function renderSelfAnalysis(history, targetScore) {
         document.querySelectorAll('[data-sa-scope]').forEach(b => {
           const on = b.dataset.saScope === saScopeMode;
           b.classList.toggle('is-active', on);
-          b.setAttribute('aria-selected', String(on));
+          b.setAttribute('aria-pressed', String(on));
         });
         renderSelfAnalysis(getHistory(), getTargetScore());
       });
@@ -7664,6 +7747,25 @@ function renderSelfAnalysis(history, targetScore) {
       ? `直近${sa.runCount}回（${sa.totalQuestions}問）· 加重正答率 ${sa.overallAcc}%`
       : `累計 ${sa.totalQuestions}問 · 全体正答率 ${sa.overallAcc}%`;
   }
+
+  const latest = history[0];
+  const previous = previousDiagnosticInSameMode(history);
+  const changes = sa.parts.flatMap(({ part }) => {
+    const current = latest?.parts?.[part];
+    const earlier = previous?.parts?.[part];
+    if (!(Number(current?.total) > 0 && Number(earlier?.total) > 0)) return [];
+    const currentCorrect = Number(current.correct);
+    const earlierCorrect = Number(earlier.correct);
+    if (!Number.isFinite(currentCorrect) || !Number.isFinite(earlierCorrect)) return [];
+    const delta = pct(currentCorrect, Number(current.total)) - pct(earlierCorrect, Number(earlier.total));
+    return [{ part, currentCorrect, earlierCorrect, currentTotal: Number(current.total), earlierTotal: Number(earlier.total), delta }];
+  }).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, 2);
+  $('sa-last-comparison').hidden = changes.length === 0;
+  $('sa-comparison-mode').textContent = `${assessmentModeLabel(latest.mode, latest.quick)} · 前回 → 最新`;
+  $('sa-comparison-parts').innerHTML = changes.map(change =>
+    `<li><strong>Part ${change.part}</strong><span>${change.earlierCorrect}/${change.earlierTotal}問 → ${change.currentCorrect}/${change.currentTotal}問</span>` +
+    `<span>${change.delta ? `${change.delta > 0 ? '+' : ''}${change.delta}ポイント` : '正答率は同じ'}</span></li>`
+  ).join('');
 
   // 1. 5-Axis Radar + List
   const radarAxes = sa.axes.filter(a => a.pct != null).map(a => ({ label: a.label, pct: a.pct }));
@@ -7739,7 +7841,7 @@ function renderSelfAnalysis(history, targetScore) {
       }
       const isShort = p.gap < 0;
       const tagCls = isShort ? 'is-short' : 'is-ok';
-      const tagText = isShort ? `あと ${p.gap}%` : '基準クリア';
+      const tagText = isShort ? `あと ${-p.gap}ポイント` : '基準クリア';
       const fillCls = isShort ? 'is-short' : 'is-ok';
       return `<button type="button" class="sa-part-row sa-part-row--btn" data-sa-part="${p.part}">` +
         `<div class="sa-part-top"><span class="sa-part-name">Part ${p.part}<small>${escapeHtml(p.name)}</small></span>` +
@@ -7790,39 +7892,52 @@ function renderSelfAnalysis(history, targetScore) {
       $('sa-recovery-fill').style.width = `${sa.recoveryPct}%`;
       $('sa-recovery-sub').textContent = `卒業 ${sa.graduatedWeak}問 / 累計弱点 ${sa.totalWeak}問（残り要復習 ${sa.activeWeak}問）`;
     } else {
-      $('sa-recovery-rate').textContent = '100%';
-      $('sa-recovery-fill').style.width = '100%';
-      $('sa-recovery-sub').textContent = '現在、要復習の弱点問題はありません。';
+      $('sa-recovery-rate').textContent = '—';
+      $('sa-recovery-fill').style.width = '0%';
+      $('sa-recovery-sub').textContent = 'まだ復習の記録がありません。';
     }
   }
 
-  // 4. 1-Tap Prescription CTA
   const rxBtn = $('btn-sa-rx');
-  if (rxBtn && $('sa-rx-kicker') && $('sa-rx-title') && $('sa-rx-sub')) {
-    if (sa.bottleneck && sa.bottleneck.gap < 0) {
-      const bp = sa.bottleneck;
-      rxBtn.dataset.rxType = 'part';
-      rxBtn.dataset.rxPart = String(bp.part);
-      $('sa-rx-kicker').textContent = '最優先ボトルネック';
-      $('sa-rx-title').textContent = `Part ${bp.part}（${bp.name}）を集中対策する`;
-      $('sa-rx-sub').textContent = `累計正答率 ${bp.acc}%（目標基準 ${sa.benchPct}% まであと ${bp.gap}%）。このパートを底上げするとスコアが最も伸びます。`;
-      rxBtn.textContent = `Part ${bp.part} を今すぐ練習する →`;
-    } else if (sa.activeWeak > 0) {
-      rxBtn.dataset.rxType = 'weak';
-      rxBtn.dataset.rxPart = '';
-      $('sa-rx-kicker').textContent = '弱点リカバリー';
-      $('sa-rx-title').textContent = `要復習の ${sa.activeWeak}問 を卒業させる`;
-      $('sa-rx-sub').textContent = '過去に間違えた問題を2回連続で正解すると弱点リストから卒業します。';
-      rxBtn.textContent = '苦手問題を復習する →';
-    } else if (sa.bottleneck) {
-      const bp = sa.bottleneck;
-      rxBtn.dataset.rxType = 'part';
-      rxBtn.dataset.rxPart = String(bp.part);
-      $('sa-rx-kicker').textContent = 'さらなるスコアアップ';
-      $('sa-rx-title').textContent = `Part ${bp.part}（${bp.name}）の精度をさらに高める`;
-      $('sa-rx-sub').textContent = `受験済みパートはすべて基準（${sa.benchPct}%）をクリア中。目標スコアを1段階上げるのもおすすめです。`;
-      rxBtn.textContent = `Part ${bp.part} をもう1セット練習する →`;
-    }
+  const bp = sa.bottleneck;
+  const title = $('sa-rx-title');
+  const detail = $('sa-rx-sub');
+  rxBtn.dataset.rxPart = '';
+  const practice = readStored(STORAGE_KEYS.selfAnalysisPractice, null);
+  const recap = $('sa-practice-recap');
+  recap.hidden = !practice;
+  if (practice) {
+    const label = practice.part ? `Part ${practice.part}の練習` : '苦手問題の復習';
+    recap.textContent = `直近の${label}（${formatShortChartDate(practice.completedAt)}） · ${practice.total}問中${practice.correct}問正解`;
+  }
+  const focusQuestion = practice?.topMisses?.length ? ALL_QUESTION_BANK.find(q => q.id === practice.topMisses[0]) : null;
+  const latestDiagnosticTime = Date.parse(latest.takenAt) || 0;
+  if (focusQuestion && Date.parse(practice.completedAt) >= latestDiagnosticTime) {
+    const focus = FOCUS_LABELS[focusQuestion.focus] || SKILLS[focusQuestion.skill] || `Part ${focusQuestion.part}`;
+    rxBtn.dataset.rxType = 'practice-review';
+    title.textContent = `${focus}を見直す`;
+    detail.textContent = `直近の練習で、この論点を${practice.topMisses.length}問間違えました。`;
+    rxBtn.textContent = '間違えた問題を解き直す →';
+  } else if (bp && bp.gap < 0) {
+    const accuracyLabel = sa.scope === 'recent' && sa.runCount > 1 ? '直近の加重正答率' : '正答率';
+    const smallSample = bp.total < 5 ? ' 回答数が少ないため、傾向の目安です。' : '';
+    rxBtn.dataset.rxType = 'part';
+    rxBtn.dataset.rxPart = String(bp.part);
+    title.textContent = `Part ${bp.part}（${bp.name}）を練習する`;
+    detail.textContent = `${accuracyLabel} ${bp.acc}%（実績 ${bp.correct}/${bp.total}問正解）。学習の目安 ${sa.benchPct}% まであと ${-bp.gap}ポイント。${smallSample}`;
+    rxBtn.textContent = `Part ${bp.part} の練習を始める →`;
+  } else if (sa.activeWeak > 0 && activeWeakRecords().length > 0) {
+    rxBtn.dataset.rxType = 'weak';
+    title.textContent = '苦手問題を解き直す';
+    detail.textContent = '過去に間違えた問題を復習できます。2回連続で正解すると苦手リストから外れます。';
+    rxBtn.textContent = '苦手問題を復習する →';
+  } else {
+    rxBtn.dataset.rxType = 'diagnostic';
+    title.textContent = bp ? 'クイック診断で今の実力を確認する' : 'クイック診断でパート別の成績を確認する';
+    detail.textContent = bp
+      ? `今回の集計では、受験済みのパートが学習の目安 ${sa.benchPct}% に達しています。`
+      : 'パート別の回答データが集まると、次に練習するパートを表示します。';
+    rxBtn.textContent = 'クイック診断を始める →';
   }
 }
 
@@ -8144,6 +8259,13 @@ function printWeakStudySheet() {
   if (statusEl) statusEl.textContent = `弱点復習シート（${items.length}問）を開きました ✓`;
 }
 
+function previousDiagnosticInSameMode(history) {
+  const latest = history[0];
+  return history.slice(1).find(item => item && item.mode === latest.mode
+    && Boolean(item.quick) === Boolean(latest.quick)
+    && (item.maxScore || 495) === (latest.maxScore || 495));
+}
+
 function renderHistory() {
   const history = getHistory();
   const weak = activeWeakRecords();
@@ -8161,10 +8283,10 @@ function renderHistory() {
   if (history.length > 0) {
     const latest = history[0];
     const latestScale = latest.maxScore || 495;
-    const prevSameScale = history.slice(1).find(h => (h.maxScore || 495) === latestScale);
+    const previous = previousDiagnosticInSameMode(history);
     let deltaHtml = '';
-    if (prevSameScale && Number.isFinite(Number(prevSameScale.score))) {
-      const diff = Number(latest.score) - Number(prevSameScale.score);
+    if (previous && Number.isFinite(Number(previous.score))) {
+      const diff = Number(latest.score) - Number(previous.score);
       const sign = diff > 0 ? `+${diff}` : `${diff}`;
       const cls = diff > 0 ? 'is-up' : (diff < 0 ? 'is-down' : '');
       deltaHtml = `<span class="delta-tag ${cls}">${sign}</span>`;
@@ -8316,14 +8438,42 @@ function selectWeakQuestions(limit = 20) {
   return selected.sort((a, b) => a.part - b.part || order.get(a.id) - order.get(b.id));
 }
 
-function startWeakPractice() {
+function selectQuickReviewQuestions(latest) {
+  if (!Array.isArray(latest?.wrongIds) || !latest.wrongIds.length) return [];
+  const records = getWeakRecords();
+  const diagnosticTime = Date.parse(latest.takenAt);
+  const byId = new Map(ALL_QUESTION_BANK.map(q => [q.id, q]));
+  const selected = [];
+  for (const id of new Set(latest.wrongIds)) {
+    const question = byId.get(id);
+    if (!question) continue;
+    const record = records[id];
+    const lastCorrectAt = record?.lastCorrectAt || (record?.correctStreak > 0 ? record.lastAttemptAt : null);
+    if (Date.parse(lastCorrectAt) >= diagnosticTime) continue;
+    selected.push(question);
+    if (selected.length === 3) break;
+  }
+  return selected;
+}
+
+function startQuickReview() {
+  const questions = selectQuickReviewQuestions(getHistory()[0]);
+  if (!questions.length) {
+    refreshHomeLearning();
+    showScreen('home');
+    return;
+  }
+  beginTest(questions, 'weak', 'weak', { quickReview: true });
+}
+
+function startWeakPractice(options = {}) {
   const questions = selectWeakQuestions();
   if (!questions.length) {
     refreshHomeLearning();
     showScreen('home');
     return;
   }
-  beginTest(questions, 'weak', 'weak');
+  beginTest(questions, 'weak', 'weak', options);
 }
 
 /* ---------- Test flow ---------- */
@@ -8337,6 +8487,9 @@ function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
   state.mode = mode;
   state.assessmentMode = assessmentMode;
   state.isQuick = Boolean(options.quick);
+  state.isQuickReview = Boolean(options.quickReview);
+  state.selfAnalysisPractice = Boolean(options.selfAnalysisPractice);
+  state.diagnosticStages = mode === 'diagnostic' ? new Set() : null;
   state.responseLog = [];
   state.playedAudioItems = new Set();
   state.playedListeningPassages = new Set();
@@ -8352,6 +8505,7 @@ function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
   updateTimer();
   showScreen('test');
   renderQuestion();
+  trackDiagnosticStage('start');
 }
 
 function chooseReadingQuestions() {
@@ -8616,7 +8770,7 @@ function restoreAudioButton(q, completed) {
   state.speaking = false;
   state.activeAudio = null;
   $('audio-title').textContent = completed ? (isSet ? '設問音声をもう一度聞く' : 'もう一度聞く') : '音声を再生';
-  $('audio-status').textContent = completed ? (isSet ? '3問すべて回答してください' : '回答を選択してください') : '再生後に回答を選択できます';
+  $('audio-status').textContent = completed ? (isSet ? `${set.length}問すべて回答してください` : '回答を選択してください') : '再生後に回答を選択できます';
   if (completed) {
     set.forEach(item => state.playedAudioItems.add(item.id));
     if ([3, 4].includes(q.part)) state.playedListeningPassages.add(q.audioId);
@@ -8718,7 +8872,7 @@ function speakCurrentAudio() {
   $('btn-audio').disabled = true;
   $('audio-title').textContent = '再生中…';
   const isSet = isListeningSetQuestion(q);
-  $('audio-status').textContent = isSet ? '3問の選択肢を見ながら回答できます' : '高品質音声を再生しています';
+  $('audio-status').textContent = isSet ? `${currentListeningSet(q).length}問の選択肢を見ながら回答できます` : '高品質音声を再生しています';
   setListeningChoicesEnabled(true);
   if (isSet) updateListeningSetProgress();
   else $('btn-next').disabled = state.selected === null;
@@ -8731,7 +8885,7 @@ function renderListeningSetQuestions(set, n, total) {
   const box = $('choices');
   box.classList.add('is-listening-group');
   $('q-text').classList.add('listening-set-guide');
-  $('q-text').textContent = '同じ音声に関する3問です。すべての設問と選択肢を確認してから再生できます。';
+  $('q-text').textContent = `${set.length}問の設問と選択肢を確認してから音声を再生できます。`;
 
   set.forEach((item, offset) => {
     const questionIndex = state.index + offset;
@@ -8793,14 +8947,14 @@ function renderDiagnosticQuestion() {
   if ($('test-speed-row')) $('test-speed-row').hidden = !isListening || state.mode === 'diagnostic';
   $('btn-audio-skip').hidden = !isListening || !developerSkipEnabled();
   $('btn-audio-skip').innerHTML = isSet
-    ? 'この3問をスキップ <span>開発用</span>'
+    ? `この${set.length}問をスキップ <span>開発用</span>`
     : 'この問題をスキップ <span>開発用</span>';
   $('audio-warning').hidden = true;
   if (isListening) {
     const played = isSet ? listeningSetPlayed(set) : state.playedAudioItems.has(q.id);
     $('btn-audio').disabled = false;
-    $('audio-title').textContent = played ? (isSet ? '設問音声をもう一度聞く' : 'もう一度聞く') : (isSet ? '会話と3問を再生' : '音声を再生');
-    $('audio-status').textContent = played ? (isSet ? '3問すべて回答してください' : '回答を選択してください') : (isSet ? '3問の選択肢は最初から確認できます' : '再生後に回答を選択できます');
+    $('audio-title').textContent = played ? (isSet ? '設問音声をもう一度聞く' : 'もう一度聞く') : (isSet ? `音声と${set.length}問の設問を再生` : '音声を再生');
+    $('audio-status').textContent = played ? (isSet ? `${set.length}問すべて回答してください` : '回答を選択してください') : (isSet ? `${set.length}問の選択肢は最初から確認できます` : '再生後に回答を選択できます');
   } else {
     stopSpeech();
   }
@@ -8890,8 +9044,8 @@ function nextQuestion() {
       const upcoming = state.questions[state.index];
       if (state.assessmentMode === 'combined' && questionSection(current) === 'listening' && questionSection(upcoming) === 'reading') {
         stopSpeech();
-        saveActiveSession('section-transition');
         showScreen('section-transition');
+        saveActiveSession('section-transition');
         return;
       }
       saveActiveSession('test');
@@ -8914,8 +9068,8 @@ function nextQuestion() {
     const upcoming = state.questions[state.index];
     if (state.assessmentMode === 'combined' && questionSection(current) === 'listening' && questionSection(upcoming) === 'reading') {
       stopSpeech();
-      saveActiveSession('section-transition');
       showScreen('section-transition');
+      saveActiveSession('section-transition');
       return;
     }
     saveActiveSession('test');
@@ -8952,16 +9106,17 @@ function buildResponseLog() {
 function finishTest() {
   clearInterval(state.timerId);
   stopSpeech();
-  clearActiveSession();
+  if (state.mode === 'diagnostic') clearActiveSession();
   state.responseLog = buildResponseLog();
   const totalSeconds = (Date.now() - state.startedAt) / 1000;
   if (!state.developerSkipped) {
-    updateWeakRecords(state.questions, state.responses);
+    updateWeakRecords(state.questions, state.responses, state.isQuickReview);
     recordStudyActivity();
   }
 
   if (state.mode === 'weak') {
     const result = estimateScore(state.questions, state.responses, totalSeconds);
+    saveSelfAnalysisPractice(result.correct);
     renderWeakResults(result, totalSeconds);
     refreshHomeLearning();
     showScreen('weak-results');
@@ -8979,10 +9134,12 @@ function finishTest() {
     renderResults(result, analysis, readingSeconds);
     refreshHomeLearning();
     showScreen('results');
+    trackDiagnosticStage('results_view');
     startScoreReveal(result.score);
     return;
   }
 
+  if (state.assessmentMode === 'listening') trackDiagnosticStage('listening_complete');
   const listeningResult = applyQuickScoreRange(estimateListeningScore(listening.questions, listening.responses));
   const listeningAnalysis = analyzeListening(listening.questions, listening.responses);
   let readingResult = null, readingAnalysis = null;
@@ -8995,6 +9152,7 @@ function finishTest() {
   renderAudioResults(listeningResult, listeningAnalysis, readingResult, readingAnalysis, totalSeconds);
   refreshHomeLearning();
   showScreen('audio-results');
+  trackDiagnosticStage('results_view');
   const combined = !!readingResult;
   startAudioScoreReveal(
     listeningResult.score + (readingResult ? readingResult.score : 0),
@@ -9075,6 +9233,9 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
   $('audio-total-max').textContent = combined ? '/ 990' : '/ 495';
   $('audio-gauge').setAttribute('aria-label', `${combined ? '予想総合' : '予想Listening'}スコア ${totalScore}`);
   $('audio-score-range').textContent = `${scoreLow}–${scoreHigh}`;
+  $('audio-range-note').textContent = state.isQuick
+    ? `${state.questions.length}問から算出した目安です。総合40問より広い範囲で表示しています。`
+    : `${state.questions.length}問の回答から算出した目安です。`;
   $('audio-pv-listening').textContent = listeningResult.score;
   $('audio-pv-reading-tile').hidden = !combined;
   $('audio-pv-reading').textContent = combined ? readingResult.score : '—';
@@ -9121,9 +9282,9 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
   $('btn-audio-review').hidden = reviewableCount === 0;
   if (reviewableCount > 0) {
     const wrongCnt = state.questions.length - totalCorrect;
-    $('btn-audio-review-d').textContent = wrongCnt < reviewableCount
-      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を確認`
-      : `${reviewableCount}問を復習する`;
+    $('btn-audio-review').textContent = wrongCnt < reviewableCount
+      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を復習する →`
+      : `${reviewableCount}問を復習する →`;
   }
   if (typeof renderDiagnosticChallengeVs === 'function') {
     renderDiagnosticChallengeVs('audio-vs-card', totalScore, maxScore, totalSeconds);
@@ -9154,12 +9315,19 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
 function renderWeakResults(result, totalSeconds) {
   const total = state.questions.length;
   const remaining = activeWeakRecords().length;
+  $('weak-back-to-analysis').hidden = !state.selfAnalysisPractice;
   $('weak-correct').innerHTML = `${result.correct} <small>/ ${total}</small>`;
-  $('weak-result-note').textContent = remaining
-    ? `所要時間 ${fmtDuration(totalSeconds)}。復習が必要な問題は残り${remaining}問です。`
-    : `所要時間 ${fmtDuration(totalSeconds)}。すべての苦手問題を卒業しました。`;
+  const nextQuickCount = state.isQuickReview ? selectQuickReviewQuestions(getHistory()[0]).length : 0;
+  const quickAgain = $('btn-quick-review-again');
+  quickAgain.hidden = nextQuickCount === 0;
+  if (nextQuickCount) quickAgain.textContent = `前回の間違いから${nextQuickCount}問を続ける`;
+  $('weak-result-note').textContent = state.isQuickReview
+    ? (nextQuickCount ? '正解した問題は次回の短い復習から外れます。' : '前回の診断で間違えた問題の復習が完了しました。')
+    : (remaining
+      ? `所要時間 ${fmtDuration(totalSeconds)}。復習が必要な問題は残り${remaining}問です。`
+      : `所要時間 ${fmtDuration(totalSeconds)}。すべての苦手問題を卒業しました。`);
   $('btn-weak-review').hidden = result.correct === total;
-  $('btn-weak-again').hidden = remaining === 0;
+  $('btn-weak-again').hidden = state.isQuickReview || remaining === 0;
 }
 
 /* ---------- Circular gauge ----------
@@ -9567,14 +9735,14 @@ function renderResults(result, analysis, totalSeconds) {
 
   // Review entry point: offered when there are wrong OR flagged questions.
   const wrong = result.correct < total;
+  $('r-perfect').hidden = wrong;
   const reviewableCount = buildReviewItems().length;
   $('btn-review').hidden = reviewableCount === 0;
-  $('r-perfect').hidden = wrong;
   if (reviewableCount > 0) {
     const wrongCnt = total - result.correct;
-    $('btn-review-d').textContent = wrongCnt < reviewableCount
-      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を確認`
-      : `${reviewableCount}問を復習する`;
+    $('btn-review').textContent = wrongCnt < reviewableCount
+      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を復習する →`
+      : `${reviewableCount}問を復習する →`;
   }
   $('btn-m-review').hidden = reviewableCount === 0;
   $('m-perfect').hidden = wrong;
@@ -9971,6 +10139,7 @@ function openReview() {
   state.reviewIndex = 0;
   renderReviewItem();
   showScreen('review');
+  trackDiagnosticStage('review_start');
 }
 
 /* =====================================================================
@@ -10176,7 +10345,7 @@ function saveAndExitToHome() {
 
 function confirmAbortToHome() {
   closeExitDialog();
-  clearActiveSession();
+  if (state.mode === 'diagnostic') clearActiveSession();
   clearContentRoute();
   clearInterval(state.timerId);
   if (typeof clearSprintTimer === 'function') clearSprintTimer();
@@ -10431,11 +10600,11 @@ function selectListeningPractice(part) {
   listeningPracticePrevious[part] = questions.map(q => q.id);
   return questions;
 }
-function startListeningPractice(part, questions) {
+function startListeningPractice(part, questions, options = {}) {
   listeningPracticePart = part;
   listeningPracticeChecked = false;
   diagnosticQualificationProfile = null;
-  beginTest(questions || selectListeningPractice(part), 'part-practice', part <= 4 ? 'listening' : 'reading');
+  beginTest(questions || selectListeningPractice(part), 'part-practice', part <= 4 ? 'listening' : 'reading', options);
 }
 function renderQuestion() {
   renderDiagnosticQuestion();
@@ -10538,21 +10707,29 @@ function advanceListeningPractice() {
   stopSpeech();
   recordStudyActivity();
   const correct=state.questions.filter((q,i)=>q.answer===state.responses[i].choice).length;
+  saveSelfAnalysisPractice(correct);
+  $('lp-back-to-analysis').hidden = !state.selfAnalysisPractice;
   $('lp-score').textContent=`${correct} / ${state.questions.length}問正解 · ${Math.round(correct/state.questions.length*100)}%`;
   $('lp-retry-wrong').hidden=correct===state.questions.length;
   $('lp-all-review').innerHTML=state.questions.map((q,i)=>`<details class="lp-review"><summary>${i+1}問目 · ${q.answer===state.responses[i].choice?'正解':'要復習'}</summary>${practiceReviewHtml(q,i)}</details>`).join('');
   showScreen('lp-results');$('lp-results-title').focus();
 }
+for (const id of ['lp-back-to-analysis', 'weak-back-to-analysis']) {
+  $(id).addEventListener('click', () => {
+    openHistory('home');
+    $('btn-sa-rx').focus();
+  });
+}
 document.querySelectorAll('[data-listening-practice]').forEach(button=>button.addEventListener('click',()=>startListeningPractice(Number(button.dataset.listeningPractice))));
 $('lp-continue').addEventListener('click',advanceListeningPractice);
 $('lp-relisten').addEventListener('click',()=>{showScreen('test');state.playedListeningPassages.delete(state.questions[state.index].audioId);speakCurrentAudio();$('btn-next').disabled=false;$('btn-next').textContent='答え合わせに戻る';});
-$('lp-new').addEventListener('click',()=>startListeningPractice(listeningPracticePart));
+$('lp-new').addEventListener('click',()=>startListeningPractice(listeningPracticePart, null, { selfAnalysisPractice: state.selfAnalysisPractice }));
 $('lp-retry-wrong').addEventListener('click',()=>{
   const wrong=state.questions.filter((q,i)=>q.answer!==state.responses[i].choice);
   const audioIds=new Set(wrong.map(q=>q.audioId));
   const passageIds=new Set(wrong.map(q=>q.passageId));
   const retry=listeningPracticePart>=6 ? state.questions.filter(q=>passageIds.has(q.passageId)) : [3,4].includes(listeningPracticePart) ? state.questions.filter(q=>audioIds.has(q.audioId)) : wrong;
-  if(retry.length)startListeningPractice(listeningPracticePart,retry);
+  if(retry.length)startListeningPractice(listeningPracticePart,retry,{ selfAnalysisPractice: state.selfAnalysisPractice });
 });
 document.querySelectorAll('.lp-home').forEach(button=>button.addEventListener('click',()=>{stopSpeech();clearInterval(state.timerId);if(typeof clearSprintTimer==='function')clearSprintTimer();listeningPracticeChecked=false;clearContentRoute();refreshHomeLearning();showScreen('home');window.scrollTo(0,0);}));
 document.querySelectorAll('.lp-to-select').forEach(button=>button.addEventListener('click',()=>{stopSpeech();clearInterval(state.timerId);if(typeof clearSprintTimer==='function')clearSprintTimer();listeningPracticeChecked=false;refreshHomeLearning();openPracticeSelect();}));
@@ -10629,14 +10806,24 @@ $('exit-dialog').addEventListener('click', e => {
 });
 $('btn-next').addEventListener('click', nextQuestion);
 $('btn-weak-home').addEventListener('click', startWeakPractice);
+$('btn-quick-review-home').addEventListener('click', startQuickReview);
+$('btn-quick-review-again').addEventListener('click', startQuickReview);
 $('btn-history-home').addEventListener('click', openHistory);
 $('btn-book-guide').addEventListener('click', () => openBookGuide('home'));
-$('btn-articles-home').addEventListener('click', () => openArticles());
+$('link-home-articles').addEventListener('click', event => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openArticles();
+});
 $('btn-book-back').addEventListener('click', () => {
   clearContentRoute();
   showScreen(bookGuideReturnScreen === 'materials' ? 'materials' : 'home');
 });
-$('btn-articles-back').addEventListener('click', () => { clearContentRoute(); showScreen('home'); });
+$('btn-articles-back').addEventListener('click', () => {
+  clearContentRoute();
+  showScreen('home');
+  $('link-home-articles').focus();
+});
 $('btn-article-back').addEventListener('click', () => { setRoute('#articles'); openArticles(false); });
 $('btn-article-home').addEventListener('click', () => { clearContentRoute(); showScreen('home'); });
 $('btn-share-article').addEventListener('click', shareCurrentArticle);
@@ -10649,7 +10836,7 @@ $('btn-history-back').addEventListener('click', () => {
   showScreen(back);
 });
 if ($('btn-sa-start-diag')) {
-  $('btn-sa-start-diag').addEventListener('click', () => startDiagnosticDirect(startQuickCombined));
+  $('btn-sa-start-diag').addEventListener('click', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
 }
 if ($('btn-sa-export-card')) {
   $('btn-sa-export-card').addEventListener('click', exportSelfAnalysisCardPng);
@@ -10674,10 +10861,19 @@ if ($('btn-return-history')) {
 if ($('btn-sa-rx')) {
   $('btn-sa-rx').addEventListener('click', () => {
     const btn = $('btn-sa-rx');
-    if (btn.dataset.rxType === 'weak') {
-      startWeakPractice();
+    const options = { selfAnalysisPractice: true };
+    if (btn.dataset.rxType === 'practice-review') {
+      const practice = readStored(STORAGE_KEYS.selfAnalysisPractice, null);
+      const questions = Array.isArray(practice?.topMisses)
+        ? practice.topMisses.map(id => ALL_QUESTION_BANK.find(q => q.id === id)).filter(Boolean)
+        : [];
+      if (questions.length) beginTest(questions, 'weak', 'weak', options);
+    } else if (btn.dataset.rxType === 'weak') {
+      startWeakPractice(options);
+    } else if (btn.dataset.rxType === 'diagnostic') {
+      startDiagnosticDirect(startQuickCombinedDiagnostic);
     } else if (btn.dataset.rxPart) {
-      startListeningPractice(Number(btn.dataset.rxPart));
+      startListeningPractice(Number(btn.dataset.rxPart), null, options);
     }
   });
 }
@@ -10849,6 +11045,7 @@ function saveActiveSession(screenId = 'test') {
     savedAt: Date.now(),
     assessmentMode: state.assessmentMode,
     isQuick: Boolean(state.isQuick),
+    diagnosticStages: state.diagnosticStages ? [...state.diagnosticStages] : null,
     screenId,
     questionIds: state.questions.map(q => q.id),
     responses: state.responses,
@@ -10912,6 +11109,9 @@ function resumeSavedSession() {
   state.mode = 'diagnostic';
   state.assessmentMode = saved.assessmentMode || 'combined';
   state.isQuick = Boolean(saved.isQuick);
+  state.isQuickReview = false;
+  state.selfAnalysisPractice = false;
+  state.diagnosticStages = Array.isArray(saved.diagnosticStages) ? new Set(saved.diagnosticStages) : null;
   state.responses = saved.responses.slice(0, saved.questions.length);
   state.index = saved.index;
   state.selected = null;
@@ -11244,13 +11444,14 @@ function handleInitialDeepLink() {
   const drill = params.get('drill');
   const view = params.get('view');
   const challenge = params.get('challenge');
-  if (!mode && !prac && !drill && !view && !challenge) return false;
+  if (!mode && !prac && !drill && !view && !params.has('challenge')) return false;
 
   try {
     const cleanParams = new URLSearchParams(window.location.search);
     ['mode', 'practice', 'drill', 'view', 'challenge'].forEach(k => cleanParams.delete(k));
     const qs = cleanParams.toString();
     history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash);
+    if (params.has('challenge')) loadAnalyticsTag();
   } catch (e) {}
 
   if (challenge && typeof launchFriendChallenge === 'function' && launchFriendChallenge(challenge)) {
