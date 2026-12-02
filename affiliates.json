@@ -7,11 +7,11 @@
   },
   "books": [
     {
-      "asin": "4906033776",
-      "asin_status": "isbn10",
-      "id": "book-official12",
-      "isbn13": "978-4-906033-77-5",
-      "note": "最新巻は13（2026-10-19発売）。book-official13 への差し替え待ち。",
+      "asin": "4906033806",
+      "asin_status": "confirmed",
+      "id": "book-official13",
+      "isbn13": "978-4-906033-80-5",
+      "note": "現行の最新巻。2026-12-02：IIBC公式のISBN（978-4-906033-80-5）と公開されているdpリンクの対応で確認し、books・各ガイドの12から差し替え済み。Amazonページの直読みはbot制限で未実施のため、後日SiteStripeで再確認する。",
       "placements": [
         "books",
         "toeic-study-hours",
@@ -19,17 +19,6 @@
         "articles/diagnosis-to-study-plan",
         "toeic-mock-tracker"
       ],
-      "publisher": "国際ビジネスコミュニケーション協会（IIBC）",
-      "title": "公式TOEIC Listening & Reading 問題集 12",
-      "url_current": "https://amzn.to/4y4bCFU"
-    },
-    {
-      "asin": "4906033806",
-      "asin_status": "isbn10",
-      "id": "book-official13",
-      "isbn13": "978-4-906033-80-5",
-      "note": "現行の最新巻。books ページと各ガイドの「問題集12」表記・リンクをこれに差し替える。",
-      "placements": [],
       "publisher": "国際ビジネスコミュニケーション協会（IIBC）",
       "title": "公式TOEIC Listening & Reading 問題集 13",
       "url_current": null
@@ -64,10 +53,10 @@
     },
     {
       "asin": "4866390832",
-      "asin_status": "isbn10",
+      "asin_status": "confirmed",
       "id": "book-grammar1000",
       "isbn13": "978-4-86639-083-3",
-      "note": "",
+      "note": "2026-12-02：ヨドバシ商品スペックのISBN-10で確認。books のリンクをdp形式に切替済み（他ページの既存リンクは現状維持）。",
       "placements": [
         "books",
         "toeic-study-hours",
@@ -183,11 +172,14 @@
     },
     {
       "asin": "4023316229",
-      "asin_status": "isbn10",
+      "asin_status": "confirmed",
       "id": "book-900part56",
       "isbn13": "9784023316225",
-      "note": "books 未掲載。toeic-900-guide の GAP02（Part 5語法）セクション末尾への小さな配置が候補。",
-      "placements": [],
+      "note": "2026-12-02：Amazon商品ページ（キャッシュ）で実確認。books と toeic-900-guide のGAP 02末尾に配置。",
+      "placements": [
+        "books",
+        "toeic-900-guide"
+      ],
       "publisher": "朝日新聞出版",
       "title": "TOEIC L&R TEST 900点特急 パート5&6",
       "url_current": null
@@ -197,7 +189,7 @@
       "asin_status": "search-result",
       "id": "book-seisenReading",
       "isbn13": null,
-      "note": "books 未掲載。新装版（2026-05-20発売）があるため、掲載時は新装版のASINを取り直すこと。",
+      "note": "books 未掲載。新装版（2026-05-20発売）があるため、掲載時は新装版のASINを取り直すこと。 2026-12-02時点：新装版のISBNが未確認のため掲載は保留。",
       "placements": [],
       "publisher": "ジャパンタイムズ出版",
       "title": "TOEICテスト 新形式精選模試 リーディング",
@@ -208,15 +200,106 @@
       "asin_status": "isbn10",
       "id": "book-seisenListening",
       "isbn13": "9784789016599",
-      "note": "books 未掲載。精選模試リーディングと同様、新装版の確認をしてから掲載する。",
+      "note": "books 未掲載。精選模試リーディングと同様、新装版の確認をしてから掲載する。 2026-12-02時点：新装版のISBNが未確認のため掲載は保留。",
       "placements": [],
       "publisher": "ジャパンタイムズ出版",
       "title": "TOEICテスト 新形式精選模試 リスニング",
+      "url_current": null
+    },
+    {
+      "asin": "4023316849",
+      "asin_status": "confirmed",
+      "id": "book-ginPhrase",
+      "isbn13": "978-4-02-331684-3",
+      "note": "2026-12-02：出版社公式・大手書店の商品スペックに記載のISBNで確認（Amazonページ直読みはbot制限で未実施、後日SiteStripeで再確認する）。",
+      "placements": [
+        "books"
+      ],
+      "publisher": "朝日新聞出版",
+      "title": "TOEIC L&R TEST 出る単特急 銀のフレーズ",
+      "url_current": null
+    },
+    {
+      "asin": "4757430582",
+      "asin_status": "confirmed",
+      "id": "book-zenpart",
+      "isbn13": "978-4-7574-3058-7",
+      "note": "2026-12-02：出版社公式・大手書店の商品スペックに記載のISBNで確認（Amazonページ直読みはbot制限で未実施、後日SiteStripeで再確認する）。",
+      "placements": [
+        "books"
+      ],
+      "publisher": "アルク",
+      "title": "はじめて受けるTOEIC L&Rテスト 全パート完全攻略",
+      "url_current": null
+    },
+    {
+      "asin": "4023319333",
+      "asin_status": "confirmed",
+      "id": "book-bunpoTokkyu",
+      "isbn13": "978-4-02-331933-2",
+      "note": "2026-12-02：出版社公式・大手書店の商品スペックに記載のISBNで確認（Amazonページ直読みはbot制限で未実施、後日SiteStripeで再確認する）。",
+      "placements": [
+        "books"
+      ],
+      "publisher": "朝日新聞出版",
+      "title": "1駅1題 TOEIC L&R TEST 文法特急",
+      "url_current": null
+    },
+    {
+      "asin": "4046016051",
+      "asin_status": "confirmed",
+      "id": "book-sekaiichiListening",
+      "isbn13": "978-4-04-601605-8",
+      "note": "2026-12-02：出版社公式・大手書店の商品スペックに記載のISBNで確認（Amazonページ直読みはbot制限で未実施、後日SiteStripeで再確認する）。",
+      "placements": [
+        "books"
+      ],
+      "publisher": "KADOKAWA",
+      "title": "世界一わかりやすい TOEICテストの授業［Part 1-4 リスニング］改訂版",
+      "url_current": null
+    },
+    {
+      "asin": "4757430485",
+      "asin_status": "confirmed",
+      "id": "book-chokuzen",
+      "isbn13": "978-4-7574-3048-8",
+      "note": "2026-12-02：出版社公式・大手書店の商品スペックに記載のISBNで確認（Amazonページ直読みはbot制限で未実施、後日SiteStripeで再確認する）。",
+      "placements": [
+        "books"
+      ],
+      "publisher": "アルク",
+      "title": "TOEIC L&Rテスト 直前の技術",
+      "url_current": null
+    },
+    {
+      "asin": "4757433964",
+      "asin_status": "confirmed",
+      "id": "book-ultimateMock",
+      "isbn13": "978-4-7574-3396-0",
+      "note": "2026-12-02：出版社公式・大手書店の商品スペックに記載のISBNで確認（Amazonページ直読みはbot制限で未実施、後日SiteStripeで再確認する）。",
+      "placements": [
+        "books"
+      ],
+      "publisher": "アルク",
+      "title": "TOEIC L&Rテスト 究極の模試600問＋",
+      "url_current": null
+    },
+    {
+      "asin": "4010946008",
+      "asin_status": "confirmed",
+      "id": "book-990kouryaku",
+      "isbn13": "978-4-01-094600-8",
+      "note": "2026-12-02：出版社公式・大手書店の商品スペックに記載のISBNで確認（Amazonページ直読みはbot制限で未実施、後日SiteStripeで再確認する）。",
+      "placements": [
+        "books"
+      ],
+      "publisher": "旺文社",
+      "title": "TOEIC L&Rテスト 990点攻略 改訂版",
       "url_current": null
     }
   ],
   "disclosure": "※本ページの一部リンクにはAmazonアソシエイト等のアフィリエイトリンクが含まれます",
   "purpose": "LexSophia のアフィリエイトリンク元帳。ルールは AFFILIATE.md を参照。リンクを足す・変えるときは、まずこのファイルを更新すること。",
-  "updated": "2026-11-28",
+  "updated": "2026-12-02",
   "version": 1
 }
