@@ -4213,7 +4213,7 @@
   </div>
   <img loading="lazy" class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
 </div>
-<div class="lp-actions"><button class="btn" id="lp-retry-wrong" type="button">間違えた問題を解き直す</button><button class="qual-secondary" id="lp-new" type="button">同じPartをもう一度練習する</button><button class="qual-secondary lp-to-select" type="button">別のパートを選ぶ</button><button class="qual-secondary lp-home" type="button">ホームへ戻る</button></div><h2>今回の問題を復習</h2><div id="lp-all-review"></div></div></section>
+<div class="lp-actions"><button class="btn btn--ghost" id="lp-back-to-analysis" type="button" hidden>自己分析に戻る</button><button class="btn" id="lp-retry-wrong" type="button">間違えた問題を解き直す</button><button class="qual-secondary" id="lp-new" type="button">同じPartをもう一度練習する</button><button class="qual-secondary lp-to-select" type="button">別のパートを選ぶ</button><button class="qual-secondary lp-home" type="button">ホームへ戻る</button></div><h2>今回の問題を復習</h2><div id="lp-all-review"></div></div></section>
 
 <section id="sprint-results" class="screen" aria-labelledby="sprint-res-title"><div class="wrap lp-wrap">
 <div class="mascot-page-head">
@@ -4847,6 +4847,7 @@
         <section class="sa-rx-box" id="sa-rx-box" aria-labelledby="sa-rx-kicker">
           <div>
             <h2 class="sa-rx-k" id="sa-rx-kicker">次にやること</h2>
+            <p class="sa-rx-s" id="sa-practice-recap" hidden></p>
             <p class="sa-rx-t" id="sa-rx-title"></p>
             <p class="sa-rx-s" id="sa-rx-sub"></p>
           </div>
@@ -5017,6 +5018,7 @@
       <button class="btn btn--ghost" id="btn-weak-review" hidden>間違えた問題を確認</button>
       <button class="btn" id="btn-quick-review-again" type="button" hidden></button>
       <button class="btn" id="btn-weak-again">残りの苦手問題を復習</button>
+      <button class="btn btn--ghost" id="weak-back-to-analysis" type="button" hidden>自己分析に戻る</button>
       <button class="btn btn--ghost" id="btn-weak-finish">ホームに戻る</button>
     </div>
   </div>
@@ -5598,7 +5600,8 @@ const state = {
   developerSkipped: false,
   shareResult: null,
   diagnosticStages: null,
-  isQuickReview: false
+  isQuickReview: false,
+  selfAnalysisPractice: false
 };
 
 const $ = id => document.getElementById(id);
@@ -6022,6 +6025,7 @@ function pairedSection(section) {
 
 const STORAGE_KEYS = {
   history: 'lexsophia.history.v1',
+  selfAnalysisPractice: 'lexsophia.selfAnalysisPractice.v1',
   weak: 'lexsophia.weak.v1',
   career: 'lexsophia.career.v1',
   goal: 'lexsophia.goal.v1',
@@ -6585,6 +6589,8 @@ function ensureLocalOwnerMatchesUser(user) {
   if (prevOwner && prevOwner !== user.id) {
     // Prevent data from a previous signed-in account on the same shared browser from mixing
     localStorage.removeItem(STORAGE_KEYS.history);
+    localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
+    state.selfAnalysisPractice = false;
     localStorage.removeItem(STORAGE_KEYS.weak);
     localStorage.removeItem(STORAGE_KEYS.career);
     localStorage.removeItem(STORAGE_KEYS.goal);
@@ -7012,6 +7018,8 @@ async function handleLogout() {
   cloudUser = null;
   recoveryPending = false;
   localStorage.removeItem(STORAGE_KEYS.history);
+  localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
+  state.selfAnalysisPractice = false;
   localStorage.removeItem(STORAGE_KEYS.weak);
   localStorage.removeItem(STORAGE_KEYS.goal);
   localStorage.removeItem(STORAGE_KEYS.streak);
@@ -7679,6 +7687,22 @@ function computeSelfAnalysis(history, weakMap, vocabMap, targetScore, scope = 'r
   };
 }
 
+function saveSelfAnalysisPractice(correct) {
+  if (!state.selfAnalysisPractice || state.developerSkipped) return;
+  const part = state.mode === 'part-practice' ? state.questions[0].part : null;
+  const missesByFocus = new Map();
+  state.questions.forEach((question, index) => {
+    if (state.responses[index].choice === question.answer) return;
+    const focus = question.focus || question.skill;
+    if (!missesByFocus.has(focus)) missesByFocus.set(focus, []);
+    missesByFocus.get(focus).push(question.id);
+  });
+  const topMisses = [...missesByFocus.values()].sort((a, b) => b.length - a.length)[0] || [];
+  writeStored(STORAGE_KEYS.selfAnalysisPractice, {
+    correct, total: state.questions.length, part, topMisses, completedAt: new Date().toISOString()
+  });
+}
+
 function renderSelfAnalysis(history, targetScore) {
   const emptyEl = $('sa-empty-state');
   const contentEl = $('sa-content');
@@ -7879,7 +7903,22 @@ function renderSelfAnalysis(history, targetScore) {
   const title = $('sa-rx-title');
   const detail = $('sa-rx-sub');
   rxBtn.dataset.rxPart = '';
-  if (bp && bp.gap < 0) {
+  const practice = readStored(STORAGE_KEYS.selfAnalysisPractice, null);
+  const recap = $('sa-practice-recap');
+  recap.hidden = !practice;
+  if (practice) {
+    const label = practice.part ? `Part ${practice.part}の練習` : '苦手問題の復習';
+    recap.textContent = `直近の${label}（${formatShortChartDate(practice.completedAt)}） · ${practice.total}問中${practice.correct}問正解`;
+  }
+  const focusQuestion = practice?.topMisses?.length ? ALL_QUESTION_BANK.find(q => q.id === practice.topMisses[0]) : null;
+  const latestDiagnosticTime = Date.parse(latest.takenAt) || 0;
+  if (focusQuestion && Date.parse(practice.completedAt) >= latestDiagnosticTime) {
+    const focus = FOCUS_LABELS[focusQuestion.focus] || SKILLS[focusQuestion.skill] || `Part ${focusQuestion.part}`;
+    rxBtn.dataset.rxType = 'practice-review';
+    title.textContent = `${focus}を見直す`;
+    detail.textContent = `直近の練習で、この論点を${practice.topMisses.length}問間違えました。`;
+    rxBtn.textContent = '間違えた問題を解き直す →';
+  } else if (bp && bp.gap < 0) {
     const accuracyLabel = sa.scope === 'recent' && sa.runCount > 1 ? '直近の加重正答率' : '正答率';
     const smallSample = bp.total < 5 ? ' 回答数が少ないため、傾向の目安です。' : '';
     rxBtn.dataset.rxType = 'part';
@@ -8427,14 +8466,14 @@ function startQuickReview() {
   beginTest(questions, 'weak', 'weak', { quickReview: true });
 }
 
-function startWeakPractice() {
+function startWeakPractice(options = {}) {
   const questions = selectWeakQuestions();
   if (!questions.length) {
     refreshHomeLearning();
     showScreen('home');
     return;
   }
-  beginTest(questions, 'weak', 'weak');
+  beginTest(questions, 'weak', 'weak', options);
 }
 
 /* ---------- Test flow ---------- */
@@ -8449,6 +8488,7 @@ function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
   state.assessmentMode = assessmentMode;
   state.isQuick = Boolean(options.quick);
   state.isQuickReview = Boolean(options.quickReview);
+  state.selfAnalysisPractice = Boolean(options.selfAnalysisPractice);
   state.diagnosticStages = mode === 'diagnostic' ? new Set() : null;
   state.responseLog = [];
   state.playedAudioItems = new Set();
@@ -9076,6 +9116,7 @@ function finishTest() {
 
   if (state.mode === 'weak') {
     const result = estimateScore(state.questions, state.responses, totalSeconds);
+    saveSelfAnalysisPractice(result.correct);
     renderWeakResults(result, totalSeconds);
     refreshHomeLearning();
     showScreen('weak-results');
@@ -9274,6 +9315,7 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
 function renderWeakResults(result, totalSeconds) {
   const total = state.questions.length;
   const remaining = activeWeakRecords().length;
+  $('weak-back-to-analysis').hidden = !state.selfAnalysisPractice;
   $('weak-correct').innerHTML = `${result.correct} <small>/ ${total}</small>`;
   const nextQuickCount = state.isQuickReview ? selectQuickReviewQuestions(getHistory()[0]).length : 0;
   const quickAgain = $('btn-quick-review-again');
@@ -10558,11 +10600,11 @@ function selectListeningPractice(part) {
   listeningPracticePrevious[part] = questions.map(q => q.id);
   return questions;
 }
-function startListeningPractice(part, questions) {
+function startListeningPractice(part, questions, options = {}) {
   listeningPracticePart = part;
   listeningPracticeChecked = false;
   diagnosticQualificationProfile = null;
-  beginTest(questions || selectListeningPractice(part), 'part-practice', part <= 4 ? 'listening' : 'reading');
+  beginTest(questions || selectListeningPractice(part), 'part-practice', part <= 4 ? 'listening' : 'reading', options);
 }
 function renderQuestion() {
   renderDiagnosticQuestion();
@@ -10665,21 +10707,29 @@ function advanceListeningPractice() {
   stopSpeech();
   recordStudyActivity();
   const correct=state.questions.filter((q,i)=>q.answer===state.responses[i].choice).length;
+  saveSelfAnalysisPractice(correct);
+  $('lp-back-to-analysis').hidden = !state.selfAnalysisPractice;
   $('lp-score').textContent=`${correct} / ${state.questions.length}問正解 · ${Math.round(correct/state.questions.length*100)}%`;
   $('lp-retry-wrong').hidden=correct===state.questions.length;
   $('lp-all-review').innerHTML=state.questions.map((q,i)=>`<details class="lp-review"><summary>${i+1}問目 · ${q.answer===state.responses[i].choice?'正解':'要復習'}</summary>${practiceReviewHtml(q,i)}</details>`).join('');
   showScreen('lp-results');$('lp-results-title').focus();
 }
+for (const id of ['lp-back-to-analysis', 'weak-back-to-analysis']) {
+  $(id).addEventListener('click', () => {
+    openHistory('home');
+    $('btn-sa-rx').focus();
+  });
+}
 document.querySelectorAll('[data-listening-practice]').forEach(button=>button.addEventListener('click',()=>startListeningPractice(Number(button.dataset.listeningPractice))));
 $('lp-continue').addEventListener('click',advanceListeningPractice);
 $('lp-relisten').addEventListener('click',()=>{showScreen('test');state.playedListeningPassages.delete(state.questions[state.index].audioId);speakCurrentAudio();$('btn-next').disabled=false;$('btn-next').textContent='答え合わせに戻る';});
-$('lp-new').addEventListener('click',()=>startListeningPractice(listeningPracticePart));
+$('lp-new').addEventListener('click',()=>startListeningPractice(listeningPracticePart, null, { selfAnalysisPractice: state.selfAnalysisPractice }));
 $('lp-retry-wrong').addEventListener('click',()=>{
   const wrong=state.questions.filter((q,i)=>q.answer!==state.responses[i].choice);
   const audioIds=new Set(wrong.map(q=>q.audioId));
   const passageIds=new Set(wrong.map(q=>q.passageId));
   const retry=listeningPracticePart>=6 ? state.questions.filter(q=>passageIds.has(q.passageId)) : [3,4].includes(listeningPracticePart) ? state.questions.filter(q=>audioIds.has(q.audioId)) : wrong;
-  if(retry.length)startListeningPractice(listeningPracticePart,retry);
+  if(retry.length)startListeningPractice(listeningPracticePart,retry,{ selfAnalysisPractice: state.selfAnalysisPractice });
 });
 document.querySelectorAll('.lp-home').forEach(button=>button.addEventListener('click',()=>{stopSpeech();clearInterval(state.timerId);if(typeof clearSprintTimer==='function')clearSprintTimer();listeningPracticeChecked=false;clearContentRoute();refreshHomeLearning();showScreen('home');window.scrollTo(0,0);}));
 document.querySelectorAll('.lp-to-select').forEach(button=>button.addEventListener('click',()=>{stopSpeech();clearInterval(state.timerId);if(typeof clearSprintTimer==='function')clearSprintTimer();listeningPracticeChecked=false;refreshHomeLearning();openPracticeSelect();}));
@@ -10811,12 +10861,19 @@ if ($('btn-return-history')) {
 if ($('btn-sa-rx')) {
   $('btn-sa-rx').addEventListener('click', () => {
     const btn = $('btn-sa-rx');
-    if (btn.dataset.rxType === 'weak') {
-      startWeakPractice();
+    const options = { selfAnalysisPractice: true };
+    if (btn.dataset.rxType === 'practice-review') {
+      const practice = readStored(STORAGE_KEYS.selfAnalysisPractice, null);
+      const questions = Array.isArray(practice?.topMisses)
+        ? practice.topMisses.map(id => ALL_QUESTION_BANK.find(q => q.id === id)).filter(Boolean)
+        : [];
+      if (questions.length) beginTest(questions, 'weak', 'weak', options);
+    } else if (btn.dataset.rxType === 'weak') {
+      startWeakPractice(options);
     } else if (btn.dataset.rxType === 'diagnostic') {
       startDiagnosticDirect(startQuickCombinedDiagnostic);
     } else if (btn.dataset.rxPart) {
-      startListeningPractice(Number(btn.dataset.rxPart));
+      startListeningPractice(Number(btn.dataset.rxPart), null, options);
     }
   });
 }
@@ -11053,6 +11110,7 @@ function resumeSavedSession() {
   state.assessmentMode = saved.assessmentMode || 'combined';
   state.isQuick = Boolean(saved.isQuick);
   state.isQuickReview = false;
+  state.selfAnalysisPractice = false;
   state.diagnosticStages = Array.isArray(saved.diagnosticStages) ? new Set(saved.diagnosticStages) : null;
   state.responses = saved.responses.slice(0, saved.questions.length);
   state.index = saved.index;
