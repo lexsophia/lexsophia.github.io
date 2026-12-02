@@ -43,6 +43,8 @@
 .mt-f{display:grid;gap:5px}
 .mt-f label{font-size:12.5px;font-weight:700;color:#24292f}
 .mt-f input{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #d0d7de;background:#f8fafc;font-size:15px;font-weight:700;color:#0f172a;box-sizing:border-box}
+.mt-f input.is-warn{border-color:#d97706;background:#fffbeb}
+.mt-warn{font-size:11.5px;font-weight:600;color:#b45309;line-height:1.4;min-height:0}
 .mt-res{margin-top:20px;display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:560px){.mt-res{grid-template-columns:repeat(3,1fr)}}
 .mt-kpi{padding:16px;border-radius:16px;background:#f4f7fb;text-align:center}
@@ -52,7 +54,16 @@
 .mt-verdict{margin-top:16px;padding:16px 18px;border-radius:16px;background:#eef6ff;font-size:14px;line-height:1.7;color:#1e293b}
 .mt-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 .mt-log{margin-top:16px;display:grid;gap:8px}
-.mt-log-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:#f4f7fb;font-size:13px;font-weight:600;color:#24292f}
+.mt-log-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#f4f7fb;font-size:13px;font-weight:600;color:#24292f;border:1.5px solid transparent}
+.mt-log-item.is-editing{border-color:#0176f0;background:#eef6ff}
+.mt-log-main{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 1 260px;flex-wrap:wrap}
+.mt-log-btns{display:flex;gap:6px;flex-shrink:0}
+.mt-log-btn{padding:5px 10px;border-radius:999px;border:1px solid #d0d7de;background:#fff;color:#24292f;font-size:12px;font-weight:700;cursor:pointer}
+.mt-log-btn:hover{background:#f1f5f9}
+.mt-log-btn--del{color:#b91c1c;border-color:#fecaca}
+.mt-log-btn--del:hover{background:#fef2f2}
+.mt-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:200;padding:12px 20px;border-radius:999px;background:#24292f;color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 12px 28px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.mt-toast.is-show{opacity:1;transform:translate(-50%,0)}
 </style>
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=22">
 </head>
@@ -92,9 +103,11 @@
 
   <div class="mt-actions">
     <button type="button" class="btn" id="btn-mt-save">この模試結果を記録する</button>
+    <button type="button" class="btn alt" id="btn-mt-cancel" hidden>編集をキャンセル</button>
     <a class="btn alt" href="/#practice">弱点パートをLexSophiaで練習する →</a>
   </div>
   <div class="mt-log" id="mt-log"></div>
+  <div class="mt-toast" id="mt-toast" role="status" aria-live="polite"></div>
   <p class="small" style="margin-top:12px;">※換算スコアは一般的な正解数テーブルに基づく非公式の目安です。</p>
 </section>
 
@@ -140,7 +153,7 @@
 <footer>
   <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年11月28日</p>
   <p>TOEIC®はETSの登録商標です。本ページはLexSophiaが独自に制作した非公式の学習コンテンツであり、ETSおよびIIBCによる承認・公認を受けたものではありません。</p>
-  <a href="/">LexSophia ホームへ</a>
+  <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約・免責事項</a>
 </footer>
 <script>
 (function(){
@@ -148,11 +161,54 @@
   const NAMES = ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Part 6', 'Part 7'];
   const KEY = 'lexsophia.mocklog.v1';
   const inputs = [1,2,3,4,5,6,7].map(i => document.getElementById('mp' + i));
+  const saveBtn = document.getElementById('btn-mt-save');
+  const cancelBtn = document.getElementById('btn-mt-cancel');
+  const toastEl = document.getElementById('mt-toast');
+  let editingIdx = -1;
+  let toastTimer = null;
+
+  // Create inline warning slot for each field
+  const warns = inputs.map((el) => {
+    const w = document.createElement('span');
+    w.className = 'mt-warn';
+    w.setAttribute('role', 'alert');
+    w.hidden = true;
+    el.parentElement.appendChild(w);
+    return w;
+  });
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+  }
+
   function estL(raw){ return Math.max(5, Math.min(495, Math.round((raw * 5.05 + 15) / 5) * 5)); }
   function estR(raw){ return Math.max(5, Math.min(495, Math.round((raw * 4.95 - 5) / 5) * 5)); }
+
   function readVals(){
-    return inputs.map((el, i) => Math.max(0, Math.min(MAX[i], Number(el.value) || 0)));
+    return inputs.map((el, i) => {
+      const raw = Number(el.value);
+      const warn = warns[i];
+      if (el.value !== '' && !Number.isNaN(raw) && raw > MAX[i]) {
+        el.classList.add('is-warn');
+        warn.textContent = '上限' + MAX[i] + 'を超えています（' + MAX[i] + '問として計算中）';
+        warn.hidden = false;
+      } else if (el.value !== '' && !Number.isNaN(raw) && raw < 0) {
+        el.classList.add('is-warn');
+        warn.textContent = '0以上を入力してください（0問として計算中）';
+        warn.hidden = false;
+      } else {
+        el.classList.remove('is-warn');
+        warn.textContent = '';
+        warn.hidden = true;
+      }
+      return Math.max(0, Math.min(MAX[i], raw || 0));
+    });
   }
+
   function calc(){
     const v = readVals();
     const lRaw = v[0]+v[1]+v[2]+v[3];
@@ -170,27 +226,96 @@
       '<strong>最優先で伸ばすべき弱点：' + weak.name + '（正答率 ' + weak.pct + '% · ' + weak.c + '/' + weak.max + '問）</strong><br>' +
       'L/R差は ' + (lSc >= rSc ? 'Listening +' + (lSc - rSc) + '点優位' : 'Reading +' + (rSc - lSc) + '点優位') +
       ' です。まずは ' + weak.name + ' の失点原因（語彙・文法・時間配分）を重点復習しましょう。';
-    return { tot, lSc, rSc, weak: weak.name + ' ' + weak.pct + '%' };
+    return { tot, lSc, rSc, weak: weak.name + ' ' + weak.pct + '%', parts: v };
   }
+
+  function loadList() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { return []; }
+  }
+  function saveList(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 20))); } catch(e) {}
+  }
+
+  function exitEditMode() {
+    editingIdx = -1;
+    saveBtn.textContent = 'この模試結果を記録する';
+    if (cancelBtn) cancelBtn.hidden = true;
+    renderLog();
+  }
+
   function renderLog(){
-    let list = [];
-    try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) {}
+    const list = loadList();
     const box = document.getElementById('mt-log');
     if (!list.length) { box.innerHTML = ''; return; }
-    box.innerHTML = list.slice(0, 8).map(it =>
-      '<div class="mt-log-item"><span>' + it.date + ' · 最弱点 ' + it.weak + '</span><span>' + it.tot + '点（L ' + it.lSc + ' / R ' + it.rSc + '）</span></div>'
+    box.innerHTML = list.slice(0, 8).map((it, idx) =>
+      '<div class="mt-log-item' + (idx === editingIdx ? ' is-editing' : '') + '">' +
+        '<div class="mt-log-main">' +
+          '<span>' + it.date + ' · 最弱点 ' + it.weak + '</span>' +
+          '<span>' + it.tot + '点（L ' + it.lSc + ' / R ' + it.rSc + '）</span>' +
+        '</div>' +
+        '<div class="mt-log-btns">' +
+          '<button type="button" class="mt-log-btn" data-edit="' + idx + '">編集</button>' +
+          '<button type="button" class="mt-log-btn mt-log-btn--del" data-del="' + idx + '">削除</button>' +
+        '</div>' +
+      '</div>'
     ).join('');
+
+    box.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-edit'));
+        const cur = loadList()[idx];
+        if (!cur) return;
+        editingIdx = idx;
+        if (Array.isArray(cur.parts) && cur.parts.length === 7) {
+          cur.parts.forEach((val, i) => { inputs[i].value = val; });
+          calc();
+          showToast(cur.date + ' の記録を読み込みました（変更後に上書き保存できます）');
+        } else {
+          showToast(cur.date + ' の記録を編集中です（各Partを入力して上書き保存できます）');
+        }
+        saveBtn.textContent = 'この履歴を上書き保存する';
+        if (cancelBtn) cancelBtn.hidden = false;
+        renderLog();
+        inputs[0].focus();
+      });
+    });
+
+    box.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-del'));
+        const listNow = loadList();
+        if (idx < 0 || idx >= listNow.length) return;
+        listNow.splice(idx, 1);
+        saveList(listNow);
+        if (editingIdx === idx) exitEditMode();
+        else {
+          if (editingIdx > idx) editingIdx--;
+          renderLog();
+        }
+        showToast('履歴を削除しました');
+      });
+    });
   }
+
   inputs.forEach(el => el.addEventListener('input', calc));
-  document.getElementById('btn-mt-save').addEventListener('click', () => {
+  if (cancelBtn) cancelBtn.addEventListener('click', exitEditMode);
+
+  saveBtn.addEventListener('click', () => {
     const res = calc();
     const d = new Date();
     const date = d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate();
-    let list = [];
-    try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) {}
-    list.unshift({ date, tot: res.tot, lSc: res.lSc, rSc: res.rSc, weak: res.weak });
-    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 20))); } catch(e) {}
-    renderLog();
+    const list = loadList();
+    if (editingIdx >= 0 && editingIdx < list.length) {
+      list[editingIdx] = { date: list[editingIdx].date || date, tot: res.tot, lSc: res.lSc, rSc: res.rSc, weak: res.weak, parts: res.parts };
+      saveList(list);
+      exitEditMode();
+      showToast('履歴を更新しました（合計 ' + res.tot + '点）');
+    } else {
+      list.unshift({ date, tot: res.tot, lSc: res.lSc, rSc: res.rSc, weak: res.weak, parts: res.parts });
+      saveList(list);
+      renderLog();
+      showToast('模試結果を保存しました（合計 ' + res.tot + '点）');
+    }
   });
   calc();
   renderLog();

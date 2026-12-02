@@ -274,7 +274,7 @@
       '    </div>',
       '    <p class="lx-fb-error" id="lx-fb-error" role="alert" hidden></p>',
       '    <button type="submit" class="lx-fb-submit" id="lx-fb-submit">送信する</button>',
-      '    <p class="lx-fb-note">送信時に、表示中のURL・画面サイズ・ブラウザの種類を不具合調査のために記録します。個人情報は入力しないでください。</p>',
+      '    <p class="lx-fb-note">送信時に、表示中のURL・画面サイズ・ブラウザの種類を不具合調査のために記録します。氏名などの個人情報は入力しないでください（アカウント削除のご連絡の場合のみ、本人確認のため登録メールアドレスをご記入ください）。</p>',
       '  </form>',
       '  <div class="lx-fb-done" id="lx-fb-done" hidden>',
       '    <div class="lx-fb-done__ic" aria-hidden="true">✓</div>',
@@ -483,8 +483,8 @@
     fab.type = 'button';
     fab.className = 'lx-fb-fab';
     fab.setAttribute('aria-haspopup', 'dialog');
-    fab.setAttribute('aria-label', 'ご意見・不具合報告');
-    fab.innerHTML = '<span>ご意見<span class="lx-fb-fab__ext">・不具合報告</span></span>';
+    fab.setAttribute('aria-label', 'フィードバック');
+    fab.innerHTML = '<span>フィードバック</span>';
     fab.addEventListener('click', openFeedbackModal);
     document.body.appendChild(fab);
   }
@@ -630,7 +630,7 @@
     const fbBtn = document.createElement('button');
     fbBtn.type = 'button';
     fbBtn.className = 'lx-drawer__link';
-    fbBtn.innerHTML = '<span>ご意見・不具合報告</span><span aria-hidden="true">↗</span>';
+    fbBtn.innerHTML = '<span>フィードバック</span><span aria-hidden="true">↗</span>';
     fbBtn.addEventListener('click', function () {
       closeMobileDrawer(false);
       openFeedbackEntry();

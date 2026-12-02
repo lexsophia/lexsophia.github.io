@@ -1112,15 +1112,8 @@
   .score-rank .name { margin-top: 3px; color: var(--ink-primary); font-size: 18.5px; font-weight: 700; }
   .score-rank .next { color: var(--ink-secondary); font-size: 13px; line-height: 1.55; text-align: right; }
 
-  /* Page-load choreography: Yoom spring-in & subtle float */
-  .rise { opacity: 0; animation: yoomSpringIn 0.7s var(--ease-spring) forwards; }
-  .rise:nth-child(1) { animation-delay: 0.04s; }
-  .rise:nth-child(2) { animation-delay: 0.12s; }
-  .rise:nth-child(3) { animation-delay: 0.2s; }
-  .rise:nth-child(4) { animation-delay: 0.27s; }
-  .rise:nth-child(5) { animation-delay: 0.34s; }
-  .preview-wrap.rise { animation-delay: 0.28s; }
-  @keyframes yoomSpringIn { 0% { opacity: 0; transform: translateY(24px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  /* Page-load choreography: render immediately without initial opacity-0 white flash */
+  .rise { opacity: 1; animation: none; }
   .preview { animation: yoomFloat 3.6s ease-in-out 0.9s infinite; }
   @keyframes yoomFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
@@ -1261,6 +1254,7 @@
 
   .q-text { margin-top: 22px; font-size: 18.5px; line-height: 1.65; font-weight: 600; color: var(--ink-primary); }
   .q-text .gap { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--ink-primary); transform: translateY(-2px); }
+  .daily-stem .gap { display: inline-block; padding: 0 4px; font-family: var(--font-num); font-weight: 700; letter-spacing: 0.04em; color: var(--ink-blue); }
 
   .choices { margin-top: 22px; display: grid; gap: 13px; }
   .choice {
@@ -1647,7 +1641,7 @@
     35%  { transform: scale(1.05); }
     100% { transform: scale(1); }
   }
-  .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.55s var(--ease-ui), transform 0.55s var(--ease-ui); }
+  .reveal { opacity: 1; transform: none; transition: opacity 0.2s var(--ease-ui), transform 0.2s var(--ease-ui); }
   .reveal.is-in { opacity: 1; transform: none; }
 
   /* ---------- History / focused practice ---------- */
@@ -3669,7 +3663,7 @@
 
     <div class="allinone-banner" aria-labelledby="allinone-title">
       <div class="allinone-copy">
-        <h2 id="allinone-title" class="allinone-title">All in One<br>TOEIC Prep</h2>
+        <h2 id="allinone-title" class="allinone-title">All in One <br>TOEIC Prep</h2>
         <p class="allinone-desc">スコア予測・弱点分析・Part別練習・苦手復習の4つをひとつに組み合わせ、解いて終わらせず最短で伸ばす<strong>オールインワンのTOEIC学習プラットフォーム</strong>です。</p>
       </div>
       <div class="allinone-visual" aria-hidden="true">
@@ -4094,7 +4088,7 @@
         <a href="/toeic-eiken-ielts/">4試験スコア換算</a>
         <a href="/privacy/">プライバシーポリシー・利用規約</a>
         <button type="button" id="btn-foot-auth">アカウント・データ同期</button>
-        <button type="button" id="btn-foot-feedback" hidden>ご意見・フィードバック</button>
+        <button type="button" id="btn-foot-feedback" hidden>フィードバック</button>
       </div>
       <p class="copyright">© 2026 LexSophia. All rights reserved.</p>
     </div>
@@ -4674,7 +4668,7 @@
         </div>
         <p class="rec-reason" id="rec-reason"></p>
         <button class="btn btn--primary" id="btn-rec" disabled>Amazonで見る</button>
-        <p class="rec-note" id="rec-note" hidden>教材情報は準備中です</p>
+        <p class="rec-note" id="rec-note" hidden><a href="/books/" style="color:var(--ink-blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;">おすすめ教材一覧を見る →</a></p>
         <p class="rec-disclosure" id="rec-disclosure" hidden>広告・アフィリエイトリンクを含みます。Amazonのアソシエイトとして、LexSophiaは適格販売により収入を得ています。</p>
         <button class="btn btn--ghost" id="btn-all-books">教材10冊を比較する</button>
       </div>
@@ -6214,7 +6208,7 @@ function renderDailyQuizQuestion(q, preselectedChoice = null) {
   currentDailyQuestion = q;
   const focusLabel = FOCUS_LABELS[q.focus] || SKILLS[q.skill] || '文法・語彙';
   $('daily-quiz-focus').textContent = `Part 5 · ${focusLabel}`;
-  $('daily-quiz-stem').innerHTML = escapeHtml(q.text).replace(/___/g, '<span class="gap" aria-label="空欄"></span>');
+  $('daily-quiz-stem').innerHTML = escapeHtml(q.text).replace(/___/g, '<span class="gap" aria-label="空欄">-------</span>');
 
   const box = $('daily-quiz-choices');
   box.innerHTML = '';
@@ -10018,10 +10012,11 @@ function renderRecommendationCard(pick, score, options = {}) {
   $('rec-desc').textContent = material.description;
   $('rec-reason').textContent = buildRecommendationReason(score, skill, material, sectionLabel);
 
-  // Link: inert until a real URL exists, then the same button works.
+  // Link: when a direct URL exists show the Amazon button; otherwise guide to /books/.
   const btn = $('btn-rec');
   const hasUrl = !!material.url;
   btn.disabled = !hasUrl;
+  btn.hidden = !hasUrl;
   btn.dataset.url = material.url || '';
   $('rec-note').hidden = hasUrl;
 
@@ -13069,7 +13064,7 @@ initCloud();
 
       <p class="fb-error" id="fb-error" role="alert" hidden></p>
       <button type="submit" class="btn fb-submit" id="fb-submit">送信する</button>
-      <p class="fb-note">送信時に、表示中の画面・画面サイズ・ブラウザの種類を不具合調査のために記録します。氏名などの個人情報は入力しないでください。</p>
+      <p class="fb-note">送信時に、表示中の画面・画面サイズ・ブラウザの種類を不具合調査のために記録します。氏名などの個人情報は入力しないでください（アカウント削除のご連絡の場合のみ、本人確認のため登録メールアドレスをご記入ください）。</p>
     </form>
 
     <div class="fb-done" id="fb-done" hidden>
