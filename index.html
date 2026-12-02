@@ -1869,13 +1869,19 @@
     background: var(--tint-blue-bg);
     display: flex; flex-direction: column; gap: 14px;
   }
-  .sa-rx-box > div { flex: 1 1 260px; min-width: 0; }
+  .sa-rx-box > div { min-width: 0; }
   @media (min-width: 620px) {
     .sa-rx-box { flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
   }
-  .sa-rx-k { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--pop-blue); }
+  .sa-rx-k { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--pop-blue); }
   .sa-rx-t { margin-top: 4px; font-size: 15.5px; font-weight: 700; color: var(--ink-primary); line-height: 1.4; }
   .sa-rx-s { margin-top: 4px; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.5; }
+  .sa-comparison-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sa-comparison-list li {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px;
+    padding: 8px 12px; border-radius: 10px; background: var(--surface-subtle); color: var(--ink-secondary);
+    font-size: 14px;
+  }
   .sa-rx-btn { width: auto; flex-shrink: 0; white-space: nowrap; min-height: 46px; padding: 10px 22px; font-size: 14px; }
   #btn-sa-export-card, #btn-sa-print-weak { width: auto; min-height: 42px; padding: 8px 18px; font-size: 13.5px; }
   #btn-sa-start-diag { width: auto; min-width: 220px; }
@@ -4810,7 +4816,7 @@
   <div class="wrap">
     <button class="sub-back" id="btn-history-back">← ホームに戻る</button>
     <h1 class="sub-title" id="history-title">自己分析・学習カルテ</h1>
-    <p class="sub-lede">累計の診断データから、弱点と目標までの不足を客観的に可視化します。</p>
+    <p class="sub-lede">診断の結果から、次に練習するパートや前回からの変化を確認できます。</p>
 
     <div class="history-summary">
       <div class="history-stat"><p class="k">連続学習</p><p class="v" id="h-streak">0日</p><p class="s" id="h-streak-sub">累計 0日</p></div>
@@ -4823,8 +4829,8 @@
     <div class="sa-section" id="self-analysis-wrap">
       <div class="sa-empty-card" id="sa-empty-state">
         <img src="img/owl-blue.png" alt="" width="229" height="320" loading="lazy">
-        <h2>まずは1回診断して、実力を可視化しよう</h2>
-        <p>クイック総合診断（20問）を受けると、5軸パラメータ・Part別不足率・失点パターンTOP3がここに自動で生成されます。</p>
+        <h2>まずはクイック診断を受ける</h2>
+        <p>20問のクイック診断で、正答率と次に練習するパートがわかります。</p>
         <button type="button" class="btn" id="btn-sa-start-diag">クイック診断を始める →</button>
       </div>
 
@@ -4832,11 +4838,28 @@
         <!-- Scope Switch: Recent 7 (Exponentially Weighted) vs All-Time -->
         <div class="sa-scope-bar" id="sa-scope-bar">
           <span class="sa-scope-note" id="sa-scope-note">直近7回を最新重視（指数加重）で集計中</span>
-          <div class="sa-scope-toggle" role="tablist" aria-label="自己分析の集計期間">
-            <button type="button" class="sa-scope-btn is-active" data-sa-scope="recent" role="tab" aria-selected="true">直近7回（最新重視）</button>
-            <button type="button" class="sa-scope-btn" data-sa-scope="all" role="tab" aria-selected="false">全期間（累計）</button>
+          <div class="sa-scope-toggle" role="group" aria-label="自己分析の集計期間">
+            <button type="button" class="sa-scope-btn is-active" data-sa-scope="recent" aria-pressed="true">直近7回（最新重視）</button>
+            <button type="button" class="sa-scope-btn" data-sa-scope="all" aria-pressed="false">全期間（累計）</button>
           </div>
         </div>
+
+        <section class="sa-rx-box" id="sa-rx-box" aria-labelledby="sa-rx-kicker">
+          <div>
+            <h2 class="sa-rx-k" id="sa-rx-kicker">次にやること</h2>
+            <p class="sa-rx-t" id="sa-rx-title"></p>
+            <p class="sa-rx-s" id="sa-rx-sub"></p>
+          </div>
+          <button type="button" class="btn sa-rx-btn" id="btn-sa-rx"></button>
+        </section>
+
+        <section class="sa-card" id="sa-last-comparison" aria-labelledby="sa-comparison-title" hidden>
+          <div class="sa-head">
+            <h2 class="sa-title" id="sa-comparison-title">前回から変化が大きかったパート</h2>
+            <span class="sa-sub" id="sa-comparison-mode"></span>
+          </div>
+          <ul class="sa-comparison-list" id="sa-comparison-parts"></ul>
+        </section>
 
         <!-- Card 1: 5-Axis Radar + L/R Balance & Speed -->
         <div class="sa-card">
@@ -4907,14 +4930,6 @@
             </div>
           </div>
 
-          <div class="sa-rx-box" id="sa-rx-box">
-            <div>
-              <p class="sa-rx-k" id="sa-rx-kicker">最優先の対策処方</p>
-              <p class="sa-rx-t" id="sa-rx-title">—</p>
-              <p class="sa-rx-s" id="sa-rx-sub">—</p>
-            </div>
-            <button type="button" class="btn sa-rx-btn" id="btn-sa-rx">今すぐ対策を始める →</button>
-          </div>
           <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <span class="sa-sub" id="sa-print-status">間違えた問題＋和訳・解説だけをA4見直しシートにまとめられます</span>
             <button type="button" class="btn btn--ghost" id="btn-sa-print-weak">弱点シートを印刷 / PDF保存</button>
@@ -7683,7 +7698,7 @@ function renderSelfAnalysis(history, targetScore) {
         document.querySelectorAll('[data-sa-scope]').forEach(b => {
           const on = b.dataset.saScope === saScopeMode;
           b.classList.toggle('is-active', on);
-          b.setAttribute('aria-selected', String(on));
+          b.setAttribute('aria-pressed', String(on));
         });
         renderSelfAnalysis(getHistory(), getTargetScore());
       });
@@ -7708,6 +7723,25 @@ function renderSelfAnalysis(history, targetScore) {
       ? `直近${sa.runCount}回（${sa.totalQuestions}問）· 加重正答率 ${sa.overallAcc}%`
       : `累計 ${sa.totalQuestions}問 · 全体正答率 ${sa.overallAcc}%`;
   }
+
+  const latest = history[0];
+  const previous = previousDiagnosticInSameMode(history);
+  const changes = sa.parts.flatMap(({ part }) => {
+    const current = latest?.parts?.[part];
+    const earlier = previous?.parts?.[part];
+    if (!(Number(current?.total) > 0 && Number(earlier?.total) > 0)) return [];
+    const currentCorrect = Number(current.correct);
+    const earlierCorrect = Number(earlier.correct);
+    if (!Number.isFinite(currentCorrect) || !Number.isFinite(earlierCorrect)) return [];
+    const delta = pct(currentCorrect, Number(current.total)) - pct(earlierCorrect, Number(earlier.total));
+    return [{ part, currentCorrect, earlierCorrect, currentTotal: Number(current.total), earlierTotal: Number(earlier.total), delta }];
+  }).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, 2);
+  $('sa-last-comparison').hidden = changes.length === 0;
+  $('sa-comparison-mode').textContent = `${assessmentModeLabel(latest.mode, latest.quick)} · 前回 → 最新`;
+  $('sa-comparison-parts').innerHTML = changes.map(change =>
+    `<li><strong>Part ${change.part}</strong><span>${change.earlierCorrect}/${change.earlierTotal}問 → ${change.currentCorrect}/${change.currentTotal}問</span>` +
+    `<span>${change.delta ? `${change.delta > 0 ? '+' : ''}${change.delta}ポイント` : '正答率は同じ'}</span></li>`
+  ).join('');
 
   // 1. 5-Axis Radar + List
   const radarAxes = sa.axes.filter(a => a.pct != null).map(a => ({ label: a.label, pct: a.pct }));
@@ -7783,7 +7817,7 @@ function renderSelfAnalysis(history, targetScore) {
       }
       const isShort = p.gap < 0;
       const tagCls = isShort ? 'is-short' : 'is-ok';
-      const tagText = isShort ? `あと ${p.gap}%` : '基準クリア';
+      const tagText = isShort ? `あと ${-p.gap}ポイント` : '基準クリア';
       const fillCls = isShort ? 'is-short' : 'is-ok';
       return `<button type="button" class="sa-part-row sa-part-row--btn" data-sa-part="${p.part}">` +
         `<div class="sa-part-top"><span class="sa-part-name">Part ${p.part}<small>${escapeHtml(p.name)}</small></span>` +
@@ -7834,39 +7868,37 @@ function renderSelfAnalysis(history, targetScore) {
       $('sa-recovery-fill').style.width = `${sa.recoveryPct}%`;
       $('sa-recovery-sub').textContent = `卒業 ${sa.graduatedWeak}問 / 累計弱点 ${sa.totalWeak}問（残り要復習 ${sa.activeWeak}問）`;
     } else {
-      $('sa-recovery-rate').textContent = '100%';
-      $('sa-recovery-fill').style.width = '100%';
-      $('sa-recovery-sub').textContent = '現在、要復習の弱点問題はありません。';
+      $('sa-recovery-rate').textContent = '—';
+      $('sa-recovery-fill').style.width = '0%';
+      $('sa-recovery-sub').textContent = 'まだ復習の記録がありません。';
     }
   }
 
-  // 4. 1-Tap Prescription CTA
   const rxBtn = $('btn-sa-rx');
-  if (rxBtn && $('sa-rx-kicker') && $('sa-rx-title') && $('sa-rx-sub')) {
-    if (sa.bottleneck && sa.bottleneck.gap < 0) {
-      const bp = sa.bottleneck;
-      rxBtn.dataset.rxType = 'part';
-      rxBtn.dataset.rxPart = String(bp.part);
-      $('sa-rx-kicker').textContent = '最優先ボトルネック';
-      $('sa-rx-title').textContent = `Part ${bp.part}（${bp.name}）を集中対策する`;
-      $('sa-rx-sub').textContent = `累計正答率 ${bp.acc}%（目標基準 ${sa.benchPct}% まであと ${bp.gap}%）。このパートを底上げするとスコアが最も伸びます。`;
-      rxBtn.textContent = `Part ${bp.part} を今すぐ練習する →`;
-    } else if (sa.activeWeak > 0) {
-      rxBtn.dataset.rxType = 'weak';
-      rxBtn.dataset.rxPart = '';
-      $('sa-rx-kicker').textContent = '弱点リカバリー';
-      $('sa-rx-title').textContent = `要復習の ${sa.activeWeak}問 を卒業させる`;
-      $('sa-rx-sub').textContent = '過去に間違えた問題を2回連続で正解すると弱点リストから卒業します。';
-      rxBtn.textContent = '苦手問題を復習する →';
-    } else if (sa.bottleneck) {
-      const bp = sa.bottleneck;
-      rxBtn.dataset.rxType = 'part';
-      rxBtn.dataset.rxPart = String(bp.part);
-      $('sa-rx-kicker').textContent = 'さらなるスコアアップ';
-      $('sa-rx-title').textContent = `Part ${bp.part}（${bp.name}）の精度をさらに高める`;
-      $('sa-rx-sub').textContent = `受験済みパートはすべて基準（${sa.benchPct}%）をクリア中。目標スコアを1段階上げるのもおすすめです。`;
-      rxBtn.textContent = `Part ${bp.part} をもう1セット練習する →`;
-    }
+  const bp = sa.bottleneck;
+  const title = $('sa-rx-title');
+  const detail = $('sa-rx-sub');
+  rxBtn.dataset.rxPart = '';
+  if (bp && bp.gap < 0) {
+    const accuracyLabel = sa.scope === 'recent' && sa.runCount > 1 ? '直近の加重正答率' : '正答率';
+    const smallSample = bp.total < 5 ? ' 回答数が少ないため、傾向の目安です。' : '';
+    rxBtn.dataset.rxType = 'part';
+    rxBtn.dataset.rxPart = String(bp.part);
+    title.textContent = `Part ${bp.part}（${bp.name}）を練習する`;
+    detail.textContent = `${accuracyLabel} ${bp.acc}%（実績 ${bp.correct}/${bp.total}問正解）。学習の目安 ${sa.benchPct}% まであと ${-bp.gap}ポイント。${smallSample}`;
+    rxBtn.textContent = `Part ${bp.part} の練習を始める →`;
+  } else if (sa.activeWeak > 0 && activeWeakRecords().length > 0) {
+    rxBtn.dataset.rxType = 'weak';
+    title.textContent = '苦手問題を解き直す';
+    detail.textContent = '過去に間違えた問題を復習できます。2回連続で正解すると苦手リストから外れます。';
+    rxBtn.textContent = '苦手問題を復習する →';
+  } else {
+    rxBtn.dataset.rxType = 'diagnostic';
+    title.textContent = bp ? 'クイック診断で今の実力を確認する' : 'クイック診断でパート別の成績を確認する';
+    detail.textContent = bp
+      ? `今回の集計では、受験済みのパートが学習の目安 ${sa.benchPct}% に達しています。`
+      : 'パート別の回答データが集まると、次に練習するパートを表示します。';
+    rxBtn.textContent = 'クイック診断を始める →';
   }
 }
 
@@ -8188,6 +8220,13 @@ function printWeakStudySheet() {
   if (statusEl) statusEl.textContent = `弱点復習シート（${items.length}問）を開きました ✓`;
 }
 
+function previousDiagnosticInSameMode(history) {
+  const latest = history[0];
+  return history.slice(1).find(item => item && item.mode === latest.mode
+    && Boolean(item.quick) === Boolean(latest.quick)
+    && (item.maxScore || 495) === (latest.maxScore || 495));
+}
+
 function renderHistory() {
   const history = getHistory();
   const weak = activeWeakRecords();
@@ -8205,10 +8244,10 @@ function renderHistory() {
   if (history.length > 0) {
     const latest = history[0];
     const latestScale = latest.maxScore || 495;
-    const prevSameScale = history.slice(1).find(h => (h.maxScore || 495) === latestScale);
+    const previous = previousDiagnosticInSameMode(history);
     let deltaHtml = '';
-    if (prevSameScale && Number.isFinite(Number(prevSameScale.score))) {
-      const diff = Number(latest.score) - Number(prevSameScale.score);
+    if (previous && Number.isFinite(Number(previous.score))) {
+      const diff = Number(latest.score) - Number(previous.score);
       const sign = diff > 0 ? `+${diff}` : `${diff}`;
       const cls = diff > 0 ? 'is-up' : (diff < 0 ? 'is-down' : '');
       deltaHtml = `<span class="delta-tag ${cls}">${sign}</span>`;
@@ -10747,7 +10786,7 @@ $('btn-history-back').addEventListener('click', () => {
   showScreen(back);
 });
 if ($('btn-sa-start-diag')) {
-  $('btn-sa-start-diag').addEventListener('click', () => startDiagnosticDirect(startQuickCombined));
+  $('btn-sa-start-diag').addEventListener('click', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
 }
 if ($('btn-sa-export-card')) {
   $('btn-sa-export-card').addEventListener('click', exportSelfAnalysisCardPng);
@@ -10774,6 +10813,8 @@ if ($('btn-sa-rx')) {
     const btn = $('btn-sa-rx');
     if (btn.dataset.rxType === 'weak') {
       startWeakPractice();
+    } else if (btn.dataset.rxType === 'diagnostic') {
+      startDiagnosticDirect(startQuickCombinedDiagnostic);
     } else if (btn.dataset.rxPart) {
       startListeningPractice(Number(btn.dataset.rxPart));
     }
