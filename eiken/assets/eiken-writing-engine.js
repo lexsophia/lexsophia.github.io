@@ -167,7 +167,7 @@
         '      <span class="lx-metric-pill" id="ew-m-conn">接続語 0</span>',
         '      <span class="lx-metric-pill" id="ew-m-copy">丸写し率 0%</span>',
         '    </div>',
-        '    <textarea id="ew-textarea" class="lx-textarea" placeholder="ここに英語で答案を入力してください...">' + esc(state.draft) + '</textarea>',
+        '    <textarea lang="en" id="ew-textarea" class="lx-textarea" placeholder="ここに英語で答案を入力してください...">' + esc(state.draft) + '</textarea>',
         '    <p style="margin:8px 0 0;font-size:12px;color:#636c76">※ 下書きはブラウザ内に自動保存されます。</p>',
         '  </div>',
         '</div>',
@@ -209,11 +209,20 @@
         stopTimer();
         if (window.LexSophiaProgress) {
           window.LexSophiaProgress.saveDraft('eiken:writing:' + t.id, state.draft);
-          if (countWords(state.draft) > 0) {
-            window.LexSophiaProgress.recordSession({ exam: 'eiken', skill: 'writing', mode: t.grade, title: t.title, correct: 1, total: 1, acc: 100 });
-          }
+          recordEssay();
         }
         state.view = 'review'; window.scrollTo(0, 0); render();
+      });
+    }
+
+    function recordEssay() {
+      const t = state.task;
+      const words = countWords(state.draft);
+      if (!words || !window.LexSophiaProgress) return;
+      window.LexSophiaProgress.recordSession({
+        id: 'eiken:writing:' + t.id, exam: 'eiken', skill: 'writing',
+        mode: t.grade, title: t.title, words: words,
+        checked: Object.values(state.checks).filter(Boolean).length, criteria: t.rubric.length
       });
     }
 
@@ -232,7 +241,7 @@
         '<div class="lx-res-head"><div class="lx-res-head__copy"><h1>' + esc(t.gradeName) + ' ' + esc(t.task) + '</h1><p>下の4観点チェックとモデル解答で仕上げましょう。</p></div><img class="lx-res-head__owl" src="/img/owl-violet.png" alt="" width="221" height="320" decoding="async"></div>',
         '<div class="lx-score-card"><p class="lx-score-card__label">セルフチェック達成度</p><div class="lx-gauge"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="lx-gauge__track" cx="120" cy="120" r="96"></circle><circle class="lx-gauge__fill" cx="120" cy="120" r="96" stroke-dasharray="' + circum + '" stroke-dashoffset="' + offset + '"></circle></svg><div class="lx-gauge__center"><p class="lx-gauge__val">' + pct + '<small>%</small></p><p class="lx-gauge__sub">' + checked + ' / ' + t.rubric.length + ' 項目</p></div></div></div>',
         '<div class="lx-res-card"><h2>4観点セルフチェック</h2><div class="lx-checklist">' + t.rubric.map(function (r, i) { return '<label class="lx-check-row"><input type="checkbox" data-ew-chk="' + i + '"' + (state.checks[i] ? ' checked' : '') + '><span>' + esc(r) + '</span></label>'; }).join('') + '</div></div>',
-        '<div class="lx-res-card"><h2>あなたの答案 vs 高得点モデル解答</h2><div class="lx-compare-grid"><div class="lx-compare-box"><h3>あなたの答案（' + wc + '語）</h3><p style="white-space:pre-line">' + esc(state.draft || '（未入力）') + '</p></div><div class="lx-compare-box is-model"><h3>高得点モデル解答</h3><p style="white-space:pre-line">' + esc(t.modelEssay) + '</p></div></div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:13.5px;font-weight:700">和訳・言い換え表現を見る</summary><div class="lx-review-body"><p><b>和訳：</b>' + esc(t.modelJa) + '</p><p><b>要点：</b><br>' + t.keyPoints.map(function (k) { return '・' + esc(k); }).join('<br>') + '</p><p><b>言い換え：</b><br>' + t.paraphrases.map(function (p) { return '・' + esc(p); }).join('<br>') + '</p></div></details></div>',
+        '<div class="lx-res-card"><h2>あなたの答案 vs 高得点モデル解答</h2><div class="lx-compare-grid"><div class="lx-compare-box"><h3>あなたの答案（' + wc + '語）</h3><p lang="en" style="white-space:pre-line">' + esc(state.draft || '（未入力）') + '</p></div><div class="lx-compare-box is-model"><h3>高得点モデル解答</h3><p lang="en" style="white-space:pre-line">' + esc(t.modelEssay) + '</p></div></div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:13.5px;font-weight:700">和訳・言い換え表現を見る</summary><div class="lx-review-body"><p><b>和訳：</b>' + esc(t.modelJa) + '</p><p><b>要点：</b><br>' + t.keyPoints.map(function (k) { return '・' + esc(k); }).join('<br>') + '</p><p><b>言い換え：</b><br>' + t.paraphrases.map(function (p) { return '・' + esc(p); }).join('<br>') + '</p></div></details></div>',
         '<div class="lx-res-actions is-two"><button type="button" class="lx-foot-next" id="btn-ew-copy">' + (state.copied ? '✓ AI添削プロンプトをコピーしました！' : 'AI添削用プロンプトをコピー') + '</button><button type="button" class="lx-foot-prev" id="btn-ew-edit">書き直す</button></div>'
       ].join('\n');
 
@@ -253,6 +262,7 @@
       root.querySelectorAll('[data-ew-chk]').forEach(function (cb) {
         cb.addEventListener('change', function () {
           state.checks[cb.getAttribute('data-ew-chk')] = cb.checked;
+          recordEssay();
           syncGauge();
         });
       });
@@ -263,8 +273,21 @@
           state.copied = true;
           copyBtn.textContent = '✓ AI添削プロンプトをコピーしました！';
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prompt).then(markCopied);
-        else markCopied();
+        function manualCopy() {
+          let field = root.querySelector('[data-copy-text]');
+          if (!field) {
+            field = document.createElement('textarea');
+            field.dataset.copyText = 'true';
+            field.setAttribute('aria-label', '添削用の文章');
+            copyBtn.after(field);
+          }
+          field.value = prompt;
+          field.focus();
+          field.select();
+          copyBtn.textContent = '文章を選択しました。手動でコピーしてください';
+        }
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(prompt).then(markCopied, manualCopy);
+        else manualCopy();
       });
       root.querySelector('#btn-ew-edit').addEventListener('click', function () { state.view = 'editor'; window.scrollTo(0, 0); render(); });
       root.querySelector('#btn-ew-home').addEventListener('click', function () { window.location.href = '/eiken/'; });

@@ -1117,13 +1117,13 @@
       .catch(function () {});
   }
 
-  function recordStaticToeicSession(skill, title, correct, total) {
+  function recordStaticToeicSession(skill, title, correct, total, attemptId) {
     const acc = total ? Math.round((correct / total) * 100) : 0;
     const path = normalizePath(window.location.pathname || '/');
     const part = inferToeicPartFromPath(path);
     const nowIso = new Date().toISOString();
     const sessionRec = {
-      id: 'toeic-' + skill + '-' + Date.now(),
+      id: attemptId || ('toeic-' + skill + '-' + Date.now()),
       exam: 'toeic',
       skill: skill,
       part: part,
@@ -1153,7 +1153,7 @@
           streak.count = streak.lastDate === yest ? (streak.count || 0) + 1 : 1;
           streak.lastDate = today;
         }
-        const sessions = Array.isArray(raw.sessions) ? raw.sessions : [];
+        const sessions = Array.isArray(raw.sessions) ? raw.sessions.filter(item => item.id !== sessionRec.id) : [];
         sessions.unshift(sessionRec);
         localStorage.setItem(key, JSON.stringify({
           version: 1,
@@ -1285,8 +1285,12 @@
       }
     } catch (_) {}
 
+    let attemptId = 'toeic-static-' + newSubmissionId();
+    let savedAnswers = null;
+
     form.addEventListener('change', function (ev) {
       if (!ev.target || ev.target.type !== 'radio') return;
+      savedAnswers = null;
       try {
         const fd = new FormData(form);
         const map = {};
@@ -1322,6 +1326,18 @@
       });
     }
 
+    const finish = form.querySelector('button[type="submit"]');
+    const partial = document.createElement('button');
+    partial.type = 'submit';
+    partial.className = 'btn alt';
+    partial.textContent = '回答した問題だけ採点';
+    finish.before(partial);
+    finish.textContent = '演習を終了して記録';
+    function canReveal(card, data) {
+      return Array.from(card.querySelectorAll('fieldset input[type=radio]'))
+        .every(input => data.has(input.name));
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -1345,6 +1361,9 @@
         return;
       }
 
+      const ending = e.submitter === finish;
+      const remaining = fieldsets.length - answeredCount;
+      if (ending && remaining && !window.confirm('未回答が' + remaining + '問あります。このセットを終了して記録しますか？')) return;
       clearVisualGrades();
 
       let correct = 0;
@@ -1355,6 +1374,7 @@
         const expected = answers[i];
         const rawVal = data.get('q' + i);
         const hasVal = rawVal !== null && rawVal !== '';
+        if (!hasVal && !ending) return;
         const chosen = hasVal ? Number(rawVal) : -1;
         const isOk = hasVal && chosen === expected;
         const choices = Array.prototype.slice.call(fs.querySelectorAll('.choice'));
@@ -1388,17 +1408,18 @@
           else unanswered.push(i + 1);
           if (card) {
             const det = card.querySelector('details.answer');
-            if (det) det.open = true;
+            if (det && (ending || canReveal(card, data))) det.open = true;
           }
         }
       });
 
-      const total = fieldsets.length;
+      const total = ending ? fieldsets.length : answeredCount;
       const pct = Math.round((correct / Math.max(1, total)) * 100);
       const summaryParts = [correct + ' / ' + total + '問正解（正答率 ' + pct + '%）。'];
+      if (!ending) summaryParts.push('途中採点・残り' + remaining + '問。終了時に履歴に記録します。');
       if (missed.length) summaryParts.push('不正解：Q' + missed.join('・') + '。');
       if (unanswered.length) summaryParts.push('未回答：Q' + unanswered.join('・') + '。');
-      if (!missed.length && !unanswered.length) summaryParts.push('全問正解です！');
+      if (!missed.length && !unanswered.length) summaryParts.push(ending ? '全問正解です！' : '回答した問題はすべて正解です。');
 
       if (resultEl) {
         resultEl.innerHTML = '';
@@ -1410,7 +1431,7 @@
         const toggleBtn = document.createElement('button');
         toggleBtn.type = 'button';
         toggleBtn.className = 'lx-tool-pill lx-seo-result-actions';
-        const allDetails = Array.prototype.slice.call(form.querySelectorAll('details.answer'));
+        const allDetails = Array.from(form.querySelectorAll('details.answer')).filter(d => ending || canReveal(d.closest('article.q'), data));
         const allCurrentlyOpen = allDetails.length > 0 && allDetails.every(function (d) { return d.open; });
         toggleBtn.textContent = allCurrentlyOpen ? '解説をすべて閉じる' : '解説をすべて開く';
         toggleBtn.addEventListener('click', function () {
@@ -1418,21 +1439,29 @@
           allDetails.forEach(function (d) { d.open = anyClosed; });
           toggleBtn.textContent = anyClosed ? '解説をすべて閉じる' : '解説をすべて開く';
         });
-        resultEl.appendChild(toggleBtn);
+        if (allDetails.length) resultEl.appendChild(toggleBtn);
         resultEl.focus();
       }
 
       const pageTitle = (document.title || 'TOEIC練習問題').split('｜')[0].trim();
       const skill = form.id === 'listening-form' ? 'listening' : 'reading';
-      recordStaticToeicSession(skill, pageTitle, correct, total);
+      const signature = JSON.stringify(Array.from(data.entries()));
+      if (ending && savedAnswers !== signature) {
+        recordStaticToeicSession(skill, pageTitle, correct, total, attemptId);
+        savedAnswers = signature;
+      }
     }, true);
 
     form.addEventListener('reset', function () {
+      savedAnswers = null;
+      attemptId = 'toeic-static-' + newSubmissionId();
       clearVisualGrades();
       if (resultEl) resultEl.innerHTML = '';
       form.querySelectorAll('details.answer').forEach(function (d) { d.open = false; });
       try {
         const drafts = JSON.parse(localStorage.getItem(STATIC_DRAFT_KEY) || '{}') || {};
+        const last = JSON.parse(localStorage.getItem(LAST_ACTIVITY_KEY) || 'null');
+        if (last?.kind === 'static-draft' && last.path === normPath) localStorage.removeItem(LAST_ACTIVITY_KEY);
         delete drafts[normPath];
         localStorage.setItem(STATIC_DRAFT_KEY, JSON.stringify(drafts));
       } catch (_) {}

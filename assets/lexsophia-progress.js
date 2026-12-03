@@ -92,6 +92,15 @@
       weakestPart: entry.weakestPart || null,
       createdAt: entry.createdAt || now
     };
+    if (entry.skill === 'writing') {
+      rec.words = entry.words;
+      rec.checked = entry.checked || 0;
+      rec.criteria = entry.criteria;
+      delete rec.acc;
+      delete rec.correct;
+      delete rec.total;
+    }
+    if (entry.id) data.sessions = data.sessions.filter(s => s.id !== rec.id);
     data.sessions.unshift(rec);
     if (data.sessions.length > MAX_SESSIONS) {
       data.sessions = data.sessions.slice(0, MAX_SESSIONS);
@@ -173,6 +182,15 @@
     return Array.isArray(data.weakItems[key]) ? data.weakItems[key].slice() : [];
   }
 
+  function sessionResult(session) {
+    if (session.skill === 'writing') {
+      if (!Number.isInteger(session.words)) return '答案を作成';
+      return session.words + '語 · 自己チェック ' + session.checked + '/' + session.criteria + '項目';
+    }
+    if (session.skill === 'speaking') return '自己チェック ' + session.correct + '/' + session.total + '項目';
+    return session.correct + '/' + session.total + '問（' + session.acc + '%）';
+  }
+
   function exportPayload() {
     return load();
   }
@@ -189,7 +207,7 @@
 
     const skillNames = { reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' };
     const latestLabel = sum.latest
-      ? (skillNames[sum.latest.skill] || sum.latest.skill) + ' ' + sum.latest.acc + '%'
+      ? (skillNames[sum.latest.skill] || sum.latest.skill) + ' ' + sessionResult(sum.latest)
       : (sum.draftCount ? 'Writing 下書き保存中' : '—');
 
     const weakR = getWeakIds(exam, 'reading').length;
@@ -203,6 +221,9 @@
       weakBtnHtml = '<a class="lx-progress-strip__cta" href="/eiken/practice/?mode=weak">Reading 苦手' + weakR + '問を復習 →</a>';
     }
 
+    if (exam === 'eiken' && weakL > 0) {
+      weakBtnHtml += '<a class="lx-progress-strip__cta" href="/eiken/listening/?mode=weak">Listening 苦手' + weakL + '問を復習 →</a>';
+    }
     mount.hidden = false;
     mount.innerHTML = [
       '<div class="lx-progress-strip">',
@@ -223,16 +244,14 @@
   function mergeSessions(externalSessions) {
     if (!Array.isArray(externalSessions) || !externalSessions.length) return load();
     const data = load();
-    const seen = new Set(data.sessions.map(function (s) {
-      return (s.id || '') + '|' + (s.createdAt || '');
-    }));
-    externalSessions.forEach(function (s) {
-      if (!s || !s.exam || !s.skill) return;
-      const key = (s.id || '') + '|' + (s.createdAt || '');
-      if (seen.has(key)) return;
-      seen.add(key);
-      data.sessions.push(s);
+    const byId = new Map();
+    data.sessions.concat(externalSessions).forEach(function (session) {
+      if (!session || !session.exam || !session.skill) return;
+      const key = session.id || [session.exam, session.skill, session.createdAt].join('|');
+      const previous = byId.get(key);
+      if (!previous || String(session.createdAt) > String(previous.createdAt)) byId.set(key, session);
     });
+    data.sessions = Array.from(byId.values());
     data.sessions.sort(function (a, b) {
       return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
     });
@@ -241,6 +260,7 @@
   }
 
   window.LexSophiaProgress = {
+    sessionResult: sessionResult,
     recordSession: recordSession,
     mergeSessions: mergeSessions,
     saveDraft: saveDraft,
