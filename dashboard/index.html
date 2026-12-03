@@ -61,7 +61,7 @@
 
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
-  <p class="lx-hub-footer__note">学習記録はこのブラウザ（localStorage）に自動保存されます。下の「JSONを書き出す」ボタンでバックアップでき、TOEIC本番診断はアカウントログインによるクラウド同期にも対応しています。</p>
+  <p class="lx-hub-footer__note">学習記録はこのブラウザ（localStorage）に自動保存されます。記録は下のボタンから書き出せます。TOEIC本番診断はアカウントログインによるクラウド同期にも対応しています。</p>
   <div class="lx-hub-footer__nav">
     <a href="/">TOEICトップ</a>
     <a href="/teap/">TEAPトップ</a>
@@ -121,7 +121,13 @@
       toeicStreakCount = toeicStreakRaw.count;
     }
     const toeicLatest = Array.isArray(toeicHist) && toeicHist.length ? toeicHist[0] : null;
-    const toeicLatestScore = toeicLatest ? (toeicLatest.total || toeicLatest.score || toeicLatest.reading || null) : null;
+    function diagnosticScore(h) {
+      if (!h) return '';
+      const score = h.score ?? h.reading;
+      if (score == null || !Number.isFinite(Number(score))) return '';
+      const section = h.mode === 'reading' || (!h.mode && h.reading != null) ? 'Reading' : h.mode === 'listening' ? 'Listening' : '総合';
+      return section + '予想 ' + Number(score) + '/' + (h.maxScore || (section === '総合' ? 990 : 495)) + '点';
+    }
 
     // 2. Read Unified Multi-Exam Progress (TOEIC Static Practice / TEAP / Eiken / IELTS)
     const prog = window.LexSophiaProgress ? window.LexSophiaProgress.exportPayload() : { streak: { count: 0 }, sessions: [], drafts: {}, weakItems: {} };
@@ -145,18 +151,18 @@
       timeline.push({
         exam: s.exam,
         label: s.exam.toUpperCase() + ' · ' + modeTag,
-        detail: (s.title ? s.title + ' — ' : '') + s.correct + '/' + s.total + '（' + s.acc + '%）',
+        detail: (s.title ? s.title + ' — ' : '') + window.LexSophiaProgress.sessionResult(s),
         path: s.path || '',
         date: s.createdAt
       });
     });
     if (Array.isArray(toeicHist)) {
       toeicHist.slice(0, 8).forEach(function (h) {
-        const sc = h.total || h.score || h.reading;
+        const sc = diagnosticScore(h);
         timeline.push({
           exam: 'toeic',
           label: 'TOEIC · ' + (h.mode || '診断'),
-          detail: sc ? ('予想スコア ' + sc + '点') : '診断完了',
+          detail: sc || '診断完了',
           path: '/#analytics',
           date: h.takenAt || h.date || h.createdAt || ''
         });
@@ -167,10 +173,9 @@
     const teapWeakR = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('teap', 'reading').length : 0;
     const teapWeakL = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('teap', 'listening').length : 0;
     const eikenWeakR = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('eiken', 'reading').length : 0;
+    const eikenWeakL = window.LexSophiaProgress.getWeakIds('eiken', 'listening').length;
     const toeicDiagCount = Array.isArray(toeicHist) ? toeicHist.length : 0;
-    const toeicHeadline = toeicLatestScore
-      ? ('直近予想 ' + toeicLatestScore + '点')
-      : (toeicStaticSum.latest ? ('直近演習 ' + toeicStaticSum.latest.acc + '%（' + toeicStaticSum.latest.correct + '/' + toeicStaticSum.latest.total + '）') : 'まだ記録がありません');
+    const toeicHeadline = diagnosticScore(toeicLatest) || (toeicStaticSum.latest ? ('直近演習 ' + toeicStaticSum.latest.acc + '%（' + toeicStaticSum.latest.correct + '/' + toeicStaticSum.latest.total + '）') : 'まだ記録がありません');
 
     root.innerHTML = [
       '<div class="lx-dash-kpis">',
@@ -195,7 +200,7 @@
       '    <article class="teap-skill-card">',
       '      <div>',
       '        <div class="teap-skill-card__head"><span class="lx-dash-badge b-teap">TEAP</span><span class="teap-part-meta">履歴 ' + teapSum.totalSessions + '回</span></div>',
-      '        <h3 style="margin-top:10px">' + (teapSum.latest ? (fmtSkill(teapSum.latest.skill) + ' ' + teapSum.latest.acc + '%') : 'まだ記録がありません') + '</h3>',
+      '        <h3 style="margin-top:10px">' + (teapSum.latest ? (fmtSkill(teapSum.latest.skill) + ' ' + window.LexSophiaProgress.sessionResult(teapSum.latest)) : 'まだ記録がありません') + '</h3>',
       '        <p style="margin-top:6px">要復習：R ' + teapWeakR + '問 / L ' + teapWeakL + '問 · 下書き ' + teapSum.draftCount + '件</p>',
       '      </div>',
       '      <div class="teap-card-actions">' +
@@ -205,11 +210,12 @@
       '    <article class="teap-skill-card">',
       '      <div>',
       '        <div class="teap-skill-card__head"><span class="lx-dash-badge b-eiken">英検（準1・2級）</span><span class="teap-part-meta" style="color:#945d00">履歴 ' + eikenSum.totalSessions + '回</span></div>',
-      '        <h3 style="margin-top:10px">' + (eikenSum.latest ? (fmtSkill(eikenSum.latest.skill) + ' ' + eikenSum.latest.acc + '%') : 'まだ記録がありません') + '</h3>',
-      '        <p style="margin-top:6px">要復習：' + eikenWeakR + '問 · 下書き ' + eikenSum.draftCount + '件</p>',
+      '        <h3 style="margin-top:10px">' + (eikenSum.latest ? (fmtSkill(eikenSum.latest.skill) + ' ' + window.LexSophiaProgress.sessionResult(eikenSum.latest)) : 'まだ記録がありません') + '</h3>',
+      '        <p style="margin-top:6px">要復習：Reading ' + eikenWeakR + '問 / Listening ' + eikenWeakL + '問 · 下書き ' + eikenSum.draftCount + '件</p>',
       '      </div>',
       '      <div class="teap-card-actions">' +
              (eikenWeakR > 0 ? '<a class="btn" href="/eiken/practice/?mode=weak">苦手 ' + eikenWeakR + '問を復習 →</a>' : '<a class="btn" href="/eiken/practice/?grade=pre1&amp;mode=quick">英検診断 →</a>') +
+             (eikenWeakL ? '<a class="btn" href="/eiken/listening/?mode=weak">Listening ' + eikenWeakL + '問を復習 →</a>' : '') +
              '<a class="btn alt" href="/eiken/">英検トップ</a></div>',
       '    </article>',
       '    <article class="teap-skill-card">',
@@ -241,7 +247,7 @@
 
       '<section class="section">',
       '  <div class="lx-res-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">',
-      '    <div><h2 style="margin:0 0 4px">学習データのバックアップ</h2><p style="margin:0;font-size:13px;color:#424a53">TEAP・英検の記録をJSONファイルとして端末に保存できます。</p></div>',
+      '    <div><h2 style="margin:0 0 4px">記録をファイルに書き出す</h2><p style="margin:0;font-size:13px;color:#424a53">TOEIC診断履歴、共通の演習履歴・苦手リスト・作文下書きをJSONで保存します。TOEICのブックマークは対象外です。このファイルは閲覧用です。</p></div>',
       '    <button type="button" class="lx-tool-pill" id="btn-dash-export">JSONを書き出す</button>',
       '  </div>',
       '</section>'

@@ -125,16 +125,22 @@
         alert('このブラウザではマイク録音がサポートされていません。タイマーを使って声に出して練習できます。');
         return;
       }
+      const recordingPart = state.partIdx;
+      const recordings = state.audioUrls;
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        if (recordings !== state.audioUrls || recordingPart !== state.partIdx || state.view !== 'runner') {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
         state.stream = stream;
         const chunks = [];
         const rec = new MediaRecorder(stream);
         rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
         rec.onstop = function () {
           const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
-          if (state.audioUrls[state.partIdx]) URL.revokeObjectURL(state.audioUrls[state.partIdx]);
-          state.audioUrls[state.partIdx] = URL.createObjectURL(blob);
-          state.recording = false;
+          if (recordings !== state.audioUrls) return;
+          if (recordings[recordingPart]) URL.revokeObjectURL(recordings[recordingPart]);
+          recordings[recordingPart] = URL.createObjectURL(blob);
           render();
         };
         state.recorder = rec;

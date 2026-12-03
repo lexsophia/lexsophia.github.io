@@ -993,3 +993,5 @@ body.is-redsheet .vocab-hideable.is-peek {
   .pp-drill-card { padding: 22px 20px; }
   .pp-drill-choices { grid-template-columns: 1fr; gap: 10px; }
 }
+
+.crumb a { text-decoration: underline; text-underline-offset: .18em; }

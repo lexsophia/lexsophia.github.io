@@ -207,7 +207,7 @@
         '      <span class="lx-metric-pill" id="tw-m-conn">接続語 0</span>',
         '      <span class="lx-metric-pill" id="tw-m-copy">丸写し率 0%</span>',
         '    </div>',
-        '    <textarea id="tw-textarea" class="lx-textarea" placeholder="ここに英語で答案を入力してください...">' + esc(state.draft) + '</textarea>',
+        '    <textarea lang="en" id="tw-textarea" class="lx-textarea" placeholder="ここに英語で答案を入力してください...">' + esc(state.draft) + '</textarea>',
         '    <p style="margin:8px 0 0;font-size:12px;color:#636c76">※ 入力内容はブラウザ内のみで処理され、外部には送信されません。</p>',
         '  </div>',
         '</div>',
@@ -255,17 +255,7 @@
         stopTimer();
         if (window.LexSophiaProgress) {
           window.LexSophiaProgress.saveDraft('teap:writing:' + t.id, state.draft);
-          if (countWords(state.draft) > 0) {
-            window.LexSophiaProgress.recordSession({
-              exam: 'teap',
-              skill: 'writing',
-              mode: t.task,
-              title: t.title,
-              correct: 1,
-              total: 1,
-              acc: 100
-            });
-          }
+          recordEssay();
         }
         state.view = 'review';
         window.scrollTo(0, 0);
@@ -296,6 +286,17 @@
         '2. 誤り・不自然な箇所の修正案（Before → After）',
         '3. 受験者の主張を活かした高得点リライト版（目標語数内）'
       ].join('\n');
+    }
+
+    function recordEssay() {
+      const t = state.task;
+      const words = countWords(state.draft);
+      if (!words || !window.LexSophiaProgress) return;
+      window.LexSophiaProgress.recordSession({
+        id: 'teap:writing:' + t.id, exam: 'teap', skill: 'writing',
+        mode: t.task, title: t.title, words: words,
+        checked: Object.values(state.checks).filter(Boolean).length, criteria: t.rubric.length
+      });
     }
 
     function renderReview() {
@@ -356,8 +357,8 @@
         '<div class="lx-res-card">',
         '  <h2>あなたの答案 vs 高得点モデル解答</h2>',
         '  <div class="lx-compare-grid">',
-        '    <div class="lx-compare-box"><h3>あなたの答案（' + wc + '語）</h3><p style="white-space:pre-line">' + esc(state.draft || '（未入力）') + '</p></div>',
-        '    <div class="lx-compare-box is-model"><h3>高得点モデル解答</h3><p style="white-space:pre-line">' + esc(t.modelEssay) + '</p></div>',
+        '    <div class="lx-compare-box"><h3>あなたの答案（' + wc + '語）</h3><p lang="en" style="white-space:pre-line">' + esc(state.draft || '（未入力）') + '</p></div>',
+        '    <div class="lx-compare-box is-model"><h3>高得点モデル解答</h3><p lang="en" style="white-space:pre-line">' + esc(t.modelEssay) + '</p></div>',
         '  </div>',
         '  <details style="margin-top:12px"><summary style="cursor:pointer;font-size:13.5px;font-weight:700">モデル解答の和訳・言い換え表現を見る</summary>',
         '    <div class="lx-review-body">',
@@ -390,6 +391,7 @@
       root.querySelectorAll('[data-tw-chk]').forEach(function (cb) {
         cb.addEventListener('change', function () {
           state.checks[cb.getAttribute('data-tw-chk')] = cb.checked;
+          recordEssay();
           syncGauge();
         });
       });
@@ -400,11 +402,21 @@
           state.copied = true;
           copyBtn.textContent = '✓ AI添削プロンプトをコピーしました！';
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(promptText).then(markCopied);
-        } else {
-          markCopied();
+        function manualCopy() {
+          let field = root.querySelector('[data-copy-text]');
+          if (!field) {
+            field = document.createElement('textarea');
+            field.dataset.copyText = 'true';
+            field.setAttribute('aria-label', '添削用の文章');
+            copyBtn.after(field);
+          }
+          field.value = promptText;
+          field.focus();
+          field.select();
+          copyBtn.textContent = '文章を選択しました。手動でコピーしてください';
         }
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(promptText).then(markCopied, manualCopy);
+        else manualCopy();
       });
       root.querySelector('#btn-tw-back-edit').addEventListener('click', function () {
         state.view = 'editor'; window.scrollTo(0, 0); render();

@@ -118,7 +118,7 @@
             '<div>' +
               '<div class="teap-skill-card__head"><span class="teap-pill ' + (gid === 'pre1' ? 'is-amber' : 'is-mint') + '">' + esc(g.gradeName) + '</span><span class="teap-part-meta">計30問（2セット）</span></div>' +
               '<h3 style="margin-top:8px;font-size:18px">' + esc(g.gradeName) + ' レベル診断＆演習</h3>' +
-              '<p style="margin-top:6px">' + esc(g.passHint) + '。Set 1 / Set 2 の15問診断、または全30問の即時解説モードで演習できます。</p>' +
+              '<p style="margin-top:6px">Readingの演習。Set 1 / Set 2 の15問診断、または全30問の即時解説モードで演習できます。</p>' +
             '</div>' +
             '<div class="teap-card-actions">' +
               '<button type="button" class="btn" data-ek-go="' + gid + ':quick:1">Set 1（15問診断）→</button>' +
@@ -221,7 +221,7 @@
       root.classList.toggle('is-wide-stim', hasStim);
 
       const stimHtml = hasStim
-        ? '<div class="teap-stim-pane lx-passage-card" style="margin-top:0"><h3 class="teap-stim-title">' + esc(stim.title) + '</h3><p class="teap-stim-body">' + formatBody(stim.body) + '</p></div>'
+        ? '<div class="teap-stim-pane lx-passage-card" style="margin-top:0"><h3 lang="en" class="teap-stim-title">' + esc(stim.title) + '</h3><p lang="en" class="teap-stim-body">' + formatBody(stim.body) + '</p></div>'
         : '';
 
       const optsHtml = q.options.map(function (opt, i) {
@@ -233,7 +233,7 @@
           cls += ' is-selected';
         }
         return '<button type="button" class="' + cls + '" data-ek-opt="' + i + '"' + (isStudyRevealed ? ' disabled' : '') + '>' +
-          '<span class="lx-key">' + (i + 1) + '</span><span>' + esc(opt) + '</span></button>';
+          '<span class="lx-key">' + (i + 1) + '</span><span lang="en">' + esc(opt) + '</span></button>';
       }).join('');
 
       const fbHtml = isStudyRevealed ? [
@@ -290,7 +290,7 @@
         '<div class="teap-workspace' + (hasStim ? ' has-stim' : '') + '" style="margin-top:16px" data-mobile-view="' + esc(state.mobileView) + '">',
         stimHtml,
         '  <div class="teap-q-pane">',
-        '    <p class="lx-q-stem" style="margin-top:0">' + esc(q.question) + '</p>',
+        '    <p class="lx-q-stem" lang="en" style="margin-top:0">' + esc(q.question) + '</p>',
         '    <div class="lx-choices">' + optsHtml + '</div>',
         fbHtml,
         '  </div>',
@@ -405,7 +405,7 @@
       const total = state.questions.length;
       const acc = total ? Math.round((correct / total) * 100) : 0;
       const passTarget = state.grade === 'pre1' ? 70 : 65;
-      const judge = acc >= passTarget + 10 ? 'A判定（合格圏内）' : (acc >= passTarget ? 'B判定（合格ライン付近）' : 'C判定（弱点補強で伸びる）');
+      const judge = acc >= passTarget + 10 ? '目標達成' : (acc >= passTarget ? '目標付近' : '復習推奨');
 
       let weakestPart = null;
       let weakestPct = 101;
@@ -428,7 +428,7 @@
         '<div class="lx-res-head">',
         '  <div class="lx-res-head__copy">',
         '    <h1>' + esc(g.gradeName) + ' 診断結果</h1>',
-        '    <p>目安判定：<strong>' + esc(judge) + '</strong>（非公式の独自目安です）</p>',
+        '    <p>このReadingセットの達成度：<strong>' + esc(judge) + '</strong>（この問題セットの正答率を基に表示）</p>',
         '  </div>',
         '  <img class="lx-res-head__owl" src="/img/owl-amber.png" alt="" width="236" height="320" decoding="async">',
         '</div>',
@@ -446,7 +446,7 @@
         '  </div>',
         '  <div class="lx-stat-grid">',
         '    <div class="lx-stat-tile"><p class="k">正答数</p><p class="v">' + correct + ' / ' + total + '</p></div>',
-        '    <div class="lx-stat-tile"><p class="k">判定目安</p><p class="v">' + esc(judge.split('（')[0]) + '</p></div>',
+        '    <div class="lx-stat-tile"><p class="k">セット達成度</p><p class="v">' + esc(judge.split('（')[0]) + '</p></div>',
         '    <div class="lx-stat-tile"><p class="k">最優先大問</p><p class="v">' + (weakestPart ? esc(weakestPart) : '—') + '</p></div>',
         '    <div class="lx-stat-tile"><p class="k">所要時間</p><p class="v">' + fmtTime(state.elapsedSec) + '</p></div>',
         '  </div>',
