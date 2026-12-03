@@ -86,3 +86,51 @@ test('shared TOEIC raw score model gives identical results across 0, 50, and ful
     { l: 495, r: 495, tot: 990 }
   );
 });
+
+test('unified multi-exam streak counts yesterday TOEIC + today Eiken as 2 days and same-day both as 1 day', () => {
+  // Case 1: Yesterday TOEIC (2026-12-02) + Today Eiken (2026-12-03) => 2 days
+  const p1 = progressStore();
+  p1.recordSession({
+    id: 'eiken-r-1',
+    exam: 'eiken',
+    skill: 'reading',
+    correct: 8,
+    total: 10,
+    acc: 80,
+    createdAt: '2026-12-03T10:00:00+09:00'
+  });
+  const streakCrossExam = p1.computeUnifiedStreak(['2026-12-02'], '2026-12-03T18:00:00+09:00');
+  assert.equal(streakCrossExam, 2);
+
+  // Case 2: Same day both TOEIC and Eiken (2026-12-03) => 1 day
+  const p2 = progressStore();
+  p2.recordSession({
+    id: 'eiken-r-2',
+    exam: 'eiken',
+    skill: 'reading',
+    correct: 9,
+    total: 10,
+    acc: 90,
+    createdAt: '2026-12-03T11:00:00+09:00'
+  });
+  const streakSameDay = p2.computeUnifiedStreak(['2026-12-03'], '2026-12-03T18:00:00+09:00');
+  assert.equal(streakSameDay, 1);
+});
+
+test('writing draft preserves self-check state and remaining time across reloads', () => {
+  const progress = progressStore();
+  progress.saveDraft('eiken:writing:pre1-1', 'First draft text here.', {
+    checks: { 0: true, 2: true },
+    checkedText: 'First draft text here.',
+    remainSec: 480,
+    timerMode: 'timed'
+  });
+  // Subsequent plain saveDraft without meta preserves existing checks and remainSec
+  progress.saveDraft('eiken:writing:pre1-1', 'First draft text here.');
+  const entry = progress.loadDraftEntry('eiken:writing:pre1-1');
+  assert.equal(entry.text, 'First draft text here.');
+  assert.deepEqual(entry.checks, { 0: true, 2: true });
+  assert.equal(entry.checkedText, 'First draft text here.');
+  assert.equal(entry.remainSec, 480);
+  assert.equal(entry.timerMode, 'timed');
+});

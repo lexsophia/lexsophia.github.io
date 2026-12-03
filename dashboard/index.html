@@ -105,21 +105,6 @@
           return v && v.active !== false;
         }).length;
     const toeicStreakRaw = safeJson('lexsophia.streak.v1', []);
-    let toeicStreakCount = 0;
-    if (Array.isArray(toeicStreakRaw)) {
-      const daySet = new Set(toeicStreakRaw.filter(function (s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }));
-      const now = new Date();
-      const fmtDay = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-      const todayD = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const yestD = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-      let cursor = daySet.has(fmtDay(todayD)) ? todayD : (daySet.has(fmtDay(yestD)) ? yestD : null);
-      while (cursor && daySet.has(fmtDay(cursor))) {
-        toeicStreakCount++;
-        cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
-      }
-    } else if (toeicStreakRaw && typeof toeicStreakRaw.count === 'number') {
-      toeicStreakCount = toeicStreakRaw.count;
-    }
     const toeicLatest = Array.isArray(toeicHist) && toeicHist.length ? toeicHist[0] : null;
     function diagnosticScore(h) {
       if (!h) return '';
@@ -136,7 +121,26 @@
     const eikenSum = window.LexSophiaProgress ? window.LexSophiaProgress.getExamSummary('eiken') : { streak: 0, totalSessions: 0, latest: null, weakCount: 0, draftCount: 0 };
     const ieltsSum = window.LexSophiaProgress ? window.LexSophiaProgress.getExamSummary('ielts') : { streak: 0, totalSessions: 0, latest: null, weakCount: 0, draftCount: 0 };
 
-    const totalStreak = Math.max(toeicStreakCount, toeicStaticSum.streak || 0, teapSum.streak || 0, eikenSum.streak || 0);
+    // Merge study dates across ALL exams first, then count consecutive days
+    const extraStudyDates = [];
+    if (Array.isArray(toeicStreakRaw)) {
+      toeicStreakRaw.forEach(function (d) { extraStudyDates.push(d); });
+    } else if (toeicStreakRaw && typeof toeicStreakRaw.lastDate === 'string' && toeicStreakRaw.count > 0) {
+      const sp = toeicStreakRaw.lastDate.split('-').map(Number);
+      for (let i = 0; i < toeicStreakRaw.count; i++) {
+        const dt = new Date(sp[0], sp[1] - 1, sp[2] - i);
+        extraStudyDates.push(dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'));
+      }
+    }
+    if (Array.isArray(toeicHist)) {
+      toeicHist.forEach(function (h) {
+        const dt = h && (h.takenAt || h.date || h.createdAt);
+        if (dt) extraStudyDates.push(dt);
+      });
+    }
+    const totalStreak = (window.LexSophiaProgress && typeof window.LexSophiaProgress.computeUnifiedStreak === 'function')
+      ? window.LexSophiaProgress.computeUnifiedStreak(extraStudyDates)
+      : 0;
     const totalSessions = (Array.isArray(toeicHist) ? toeicHist.length : 0) + (prog.sessions ? prog.sessions.length : 0);
     const totalWeak = toeicWeakCount + teapSum.weakCount + eikenSum.weakCount;
     const totalDrafts = Object.keys(prog.drafts || {}).length;
@@ -144,31 +148,39 @@
     const SKILL_LABEL = { reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' };
     function fmtSkill(sk) { return SKILL_LABEL[sk] || sk || ''; }
 
-    // Merge recent timeline (includes static practice pages, SPA diagnostics, TEAP, Eiken, IELTS)
+    // Merge ALL records across exams first, sort chronologically, then slice to recent 15
     const timeline = [];
-    (prog.sessions || []).slice(0, 16).forEach(function (s) {
+    (prog.sessions || []).forEach(function (s) {
       const modeTag = s.mode === 'static-practice' ? '演習' : fmtSkill(s.skill);
+      const dStr = s.createdAt || '';
       timeline.push({
         exam: s.exam,
         label: s.exam.toUpperCase() + ' · ' + modeTag,
         detail: (s.title ? s.title + ' — ' : '') + window.LexSophiaProgress.sessionResult(s),
         path: s.path || '',
-        date: s.createdAt
+        date: dStr,
+        ts: Date.parse(dStr) || 0
       });
     });
     if (Array.isArray(toeicHist)) {
-      toeicHist.slice(0, 8).forEach(function (h) {
+      toeicHist.forEach(function (h) {
         const sc = diagnosticScore(h);
+        const dStr = h.takenAt || h.date || h.createdAt || '';
         timeline.push({
           exam: 'toeic',
           label: 'TOEIC · ' + (h.mode || '診断'),
           detail: sc || '診断完了',
-          path: '/#analytics',
-          date: h.takenAt || h.date || h.createdAt || ''
+          path: '/#history',
+          date: dStr,
+          ts: Date.parse(dStr) || 0
         });
       });
     }
-    timeline.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    timeline.sort(function (a, b) {
+      if (b.ts !== a.ts) return b.ts - a.ts;
+      return String(b.date).localeCompare(String(a.date));
+    });
+    const recentTimeline = timeline.slice(0, 15);
 
     const teapWeakR = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('teap', 'reading').length : 0;
     const teapWeakL = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('teap', 'listening').length : 0;
@@ -179,7 +191,7 @@
 
     root.innerHTML = [
       '<div class="lx-dash-kpis">',
-      '  <div class="lx-dash-kpi"><span class="k">連続学習</span><strong class="v">' + totalStreak + '日</strong></div>',
+      '  <div class="lx-dash-kpi"><span class="k">全試験の連続学習</span><strong class="v">' + totalStreak + '日</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">累計演習（全試験）</span><strong class="v">' + totalSessions + '回</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">要復習ストック</span><strong class="v">' + totalWeak + '問</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">Writing下書き</span><strong class="v">' + totalDrafts + '件</strong></div>',
@@ -231,9 +243,12 @@
 
       '<section class="section">',
       '  <p class="lx-eyebrow">RECENT ACTIVITY</p>',
-      '  <h2 style="margin:0 0 14px">直近の演習履歴</h2>',
-      timeline.length
-        ? '<div class="lx-dash-timeline">' + timeline.slice(0, 15).map(function (it) {
+      '  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">',
+      '    <h2 style="margin:0">直近の演習履歴（直近15件）</h2>',
+      (timeline.length > 0 ? '    <span style="font-size:12.5px;font-weight:600;color:#57606a">全 ' + timeline.length + '件中 直近' + recentTimeline.length + '件を表示</span>' : ''),
+      '  </div>',
+      recentTimeline.length
+        ? '<div class="lx-dash-timeline">' + recentTimeline.map(function (it) {
             const detailHtml = it.path
               ? '<a href="' + esc(it.path) + '" style="color:inherit;text-decoration:none"><strong>' + esc(it.detail) + '</strong></a>'
               : '<strong>' + esc(it.detail) + '</strong>';
@@ -243,6 +258,12 @@
             '</div>';
           }).join('') + '</div>'
         : '<div class="teap-notice-box">まだ演習記録がありません。まずは TOEIC・TEAP・英検のいずれかの無料診断を解いてみましょう！</div>',
+      '  <nav aria-label="各試験の全履歴へのリンク" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">',
+      '    <a class="lx-tool-pill" href="/#history" style="text-decoration:none">TOEIC 全診断・演習履歴 →</a>',
+      '    <a class="lx-tool-pill" href="/toeic-mock-tracker/" style="text-decoration:none">TOEIC 模試記録一覧 →</a>',
+      '    <a class="lx-tool-pill" href="/teap/" style="text-decoration:none">TEAP 学習記録 →</a>',
+      '    <a class="lx-tool-pill" href="/eiken/" style="text-decoration:none">英検 学習記録 →</a>',
+      '  </nav>',
       '</section>',
 
       '<section class="section">',

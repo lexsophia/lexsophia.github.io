@@ -3810,15 +3810,25 @@ footer.lx-shared-footer,
   padding-top: 10px;
   border-top: 1px solid var(--lx-line);
 }
-.lx-shared-footer__note {
+.lx-shared-footer__note,
+footer.lx-shared-footer p.lx-shared-footer__note {
   margin: 0 auto;
   max-width: 780px;
   font-size: 12px;
   line-height: 1.7;
-  color: #57606a;
+  color: #475569;
 }
-.lx-shared-footer__copy {
+.lx-shared-footer__copy,
+footer.lx-shared-footer p.lx-shared-footer__copy {
   margin: 2px 0 0;
   font-size: 12px;
-  color: #57606a;
+  color: #475569;
+}
+footer.lx-shared-footer p.lx-shared-footer__brand {
+  color: var(--lx-ink);
+}
+footer.lx-shared-footer .lx-shared-footer__legal button {
+  display: inline-flex;
+  align-items: center;
+  color: var(--lx-ink-2);
 }

@@ -4522,7 +4522,7 @@
         <li class="step"><span class="dot"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.3 4.1 7.4 8.2 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">最終スコアを算出中...</span></li>
       </ul>
       <div class="previews" id="r-previews">
-        <div class="pv is-wide score-range is-pending"><span class="k">予想スコア範囲</span><span class="v" id="r-range">—</span><span class="range-note">難易度別の正答率と解答時間から算出した目安です。</span><span class="sk" aria-hidden="true"></span></div>
+        <div class="pv is-wide score-range is-pending"><span class="k">予想スコア範囲</span><span class="v" id="r-range">—</span><span class="range-note">難易度別の正答率と「設問を表示していた時間」（離席・中断を除く）から算出した目安です。</span><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 5</p><p class="v" id="r-pv-p5">—</p><p class="s" id="r-pv-p5c">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 6</p><p class="v" id="r-pv-p6">—</p><p class="s" id="r-pv-p6c">—</p><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 7</p><p class="v" id="r-pv-p7">—</p><p class="s" id="r-pv-p7c">—</p><span class="sk" aria-hidden="true"></span></div>
@@ -4554,7 +4554,7 @@
     <div class="stat-grid reveal">
       <div class="stat"><p class="k">正答数</p><p class="v" id="r-correct">—</p></div>
       <div class="stat"><p class="k">正答率</p><p class="v" id="r-accuracy">—</p></div>
-      <div class="stat"><p class="k">所要時間</p><p class="v" id="r-time">—</p></div>
+      <div class="stat"><p class="k">設問表示時間（予測に使用）</p><p class="v" id="r-time">—</p></div>
       <div class="stat"><p class="k">1問あたりの平均</p><p class="v" id="r-avg">—</p></div>
     </div>
 
@@ -5701,6 +5701,8 @@ const state = {
   responses: [],       // { choice: number|null, seconds: number }
   startedAt: 0,
   questionShownAt: 0,
+  questionActiveCarrySec: 0,
+  questionActiveSince: 0,
   timerId: null,
   selected: null,
   revealRaf: null,
@@ -5744,11 +5746,13 @@ function trackDiagnosticStage(stage) {
 }
 
 function showScreen(id) {
+  if (id !== 'test') pauseQuestionActiveClock();
   if (id === 'section-transition') {
     const remaining = state.questions.length - state.index;
     $('transition-summary').textContent = `Listeningの回答は保存されました。準備ができたらReading ${remaining}問を始めてください。`;
   }
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('is-active', s.id === id));
+  if (id === 'test') startQuestionActiveClock();
   window.scrollTo(0, 0);
   if (id === 'section-transition') trackDiagnosticStage('listening_complete');
 }
@@ -8808,6 +8812,40 @@ function updateTimer() {
   $('timer').textContent = fmtTime((Date.now() - state.startedAt) / 1000);
 }
 
+function isQuestionActivelyVisible() {
+  const testEl = $('test');
+  if (!testEl || !testEl.classList.contains('is-active')) return false;
+  const exitEl = $('exit-dialog');
+  if (exitEl && !exitEl.hidden) return false;
+  if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return false;
+  return true;
+}
+
+function startQuestionActiveClock() {
+  if (isQuestionActivelyVisible() && !state.questionActiveSince) {
+    state.questionActiveSince = Date.now();
+  }
+}
+
+function pauseQuestionActiveClock() {
+  if (state.questionActiveSince > 0) {
+    state.questionActiveCarrySec += Math.max(0, (Date.now() - state.questionActiveSince) / 1000);
+    state.questionActiveSince = 0;
+  }
+}
+
+function peekQuestionActiveSeconds() {
+  const live = state.questionActiveSince > 0 ? Math.max(0, (Date.now() - state.questionActiveSince) / 1000) : 0;
+  return state.questionActiveCarrySec + live;
+}
+
+function consumeQuestionActiveSeconds() {
+  pauseQuestionActiveClock();
+  const sec = state.questionActiveCarrySec;
+  state.questionActiveCarrySec = 0;
+  return sec;
+}
+
 /* Part 6 blanks are authored with pool-wide numbers (11-14, 71-74, ...).
    Within a generated form they should read as the question numbers the user
    actually sees, so map each set's blanks onto its position in this test.
@@ -8932,7 +8970,7 @@ function skipCurrentQuestionForDevelopment() {
   if (!q || questionSection(q) !== 'listening' || !developerSkipEnabled()) return;
   stopSpeech();
   const set = isListeningSetQuestion(q) ? currentListeningSet(q) : [q];
-  const elapsedPerQuestion = Math.max(0, (Date.now() - state.questionShownAt) / 1000) / set.length;
+  const elapsedPerQuestion = Math.max(0, consumeQuestionActiveSeconds()) / set.length;
   set.forEach((item, offset) => {
     state.responses[state.index + offset] = { choice:-1, seconds:elapsedPerQuestion, skipped:true };
     state.playedAudioItems.add(item.id);
@@ -9255,7 +9293,14 @@ function renderDiagnosticQuestion() {
   const isSet = isListeningSetQuestion(q);
   const set = isSet ? currentListeningSet(q) : [q];
   state.selected = null;
+  const priorPartial = Number(state.responses[state.index]?.partialSeconds) || 0;
+  if (state.responses[state.index] && 'partialSeconds' in state.responses[state.index]) {
+    delete state.responses[state.index].partialSeconds;
+  }
+  state.questionActiveCarrySec = Math.max(0, priorPartial);
+  state.questionActiveSince = 0;
   state.questionShownAt = Date.now();
+  startQuestionActiveClock();
   $('q-text').lang = 'en';
 
   $('q-count').textContent = isSet ? `${n}–${n + set.length - 1} / ${total}問` : `${n} / ${total}問`;
@@ -9399,10 +9444,12 @@ function nextQuestion() {
     if (!listeningSetAnswered(set)) return;
     trackResumedAnswer();
     stopSpeech();
-    const elapsedPerQuestion = ((Date.now() - state.questionShownAt) / 1000) / set.length;
+    const elapsedPerQuestion = consumeQuestionActiveSeconds() / set.length;
     set.forEach((_, offset) => {
       const responseIndex = state.index + offset;
-      state.responses[responseIndex] = { ...state.responses[responseIndex], seconds: elapsedPerQuestion };
+      const prevResp = { ...(state.responses[responseIndex] || {}) };
+      delete prevResp.partialSeconds;
+      state.responses[responseIndex] = { ...prevResp, seconds: elapsedPerQuestion };
     });
 
     const current = set[set.length - 1];
@@ -9427,7 +9474,7 @@ function nextQuestion() {
   if (state.selected === null) return;
   trackResumedAnswer();
   stopSpeech();
-  const elapsed = (Date.now() - state.questionShownAt) / 1000;
+  const elapsed = consumeQuestionActiveSeconds();
   state.responses[state.index] = { choice: state.selected, seconds: elapsed };
 
   if (state.index + 1 < state.questions.length) {
@@ -9483,7 +9530,8 @@ function finishTest() {
   }
 
   if (state.mode === 'weak') {
-    const result = estimateScore(state.questions, state.responses, totalSeconds);
+    const activeSeconds = state.responses.reduce((sum, r) => sum + (r.seconds || 0), 0);
+    const result = estimateScore(state.questions, state.responses, activeSeconds);
     saveSelfAnalysisPractice(result.correct);
     renderWeakResults(result, totalSeconds);
     refreshHomeLearning();
@@ -9496,10 +9544,11 @@ function finishTest() {
 
   if (state.assessmentMode === 'reading') {
     const readingSeconds = reading.responses.reduce((sum, r) => sum + r.seconds, 0);
+    const wallSeconds = Math.max(readingSeconds, totalSeconds);
     const result = estimateScore(reading.questions, reading.responses, readingSeconds);
     const analysis = analyze(reading.questions, reading.responses, readingSeconds);
-    if (!state.developerSkipped) saveDiagnosticHistory(result, analysis, totalSeconds);
-    renderResults(result, analysis, readingSeconds);
+    if (!state.developerSkipped) saveDiagnosticHistory(result, analysis, wallSeconds);
+    renderResults(result, analysis, readingSeconds, wallSeconds);
     refreshHomeLearning();
     showScreen('results');
     trackDiagnosticStage('results_view');
@@ -9510,14 +9559,15 @@ function finishTest() {
   if (state.assessmentMode === 'listening') trackDiagnosticStage('listening_complete');
   const listeningResult = applyQuickScoreRange(estimateListeningScore(listening.questions, listening.responses));
   const listeningAnalysis = analyzeListening(listening.questions, listening.responses);
-  let readingResult = null, readingAnalysis = null;
+  let readingResult = null, readingAnalysis = null, readingActiveSeconds = 0;
   if (state.assessmentMode === 'combined') {
-    const readingSeconds = reading.responses.reduce((sum, r) => sum + r.seconds, 0);
-    readingResult = applyQuickScoreRange(estimateScore(reading.questions, reading.responses, readingSeconds));
-    readingAnalysis = analyze(reading.questions, reading.responses, readingSeconds);
+    readingActiveSeconds = reading.responses.reduce((sum, r) => sum + r.seconds, 0);
+    readingResult = applyQuickScoreRange(estimateScore(reading.questions, reading.responses, readingActiveSeconds));
+    readingAnalysis = analyze(reading.questions, reading.responses, readingActiveSeconds);
   }
-  if (!state.developerSkipped) saveListeningHistory(listeningResult, listeningAnalysis, readingResult, readingAnalysis, totalSeconds);
-  renderAudioResults(listeningResult, listeningAnalysis, readingResult, readingAnalysis, totalSeconds);
+  const wallSeconds = Math.max(readingActiveSeconds, totalSeconds);
+  if (!state.developerSkipped) saveListeningHistory(listeningResult, listeningAnalysis, readingResult, readingAnalysis, wallSeconds);
+  renderAudioResults(listeningResult, listeningAnalysis, readingResult, readingAnalysis, wallSeconds, readingActiveSeconds);
   refreshHomeLearning();
   showScreen('audio-results');
   trackDiagnosticStage('results_view');
@@ -9561,7 +9611,7 @@ const LISTENING_ADVICE = {
   talk: '冒頭で目的をつかみ、変更点・理由・日時などの情報語を追う練習をしましょう。'
 };
 
-function renderAudioResults(listeningResult, listeningAnalysis, readingResult, readingAnalysis, totalSeconds) {
+function renderAudioResults(listeningResult, listeningAnalysis, readingResult, readingAnalysis, totalSeconds, readingActiveSeconds = 0) {
   const combined = !!readingResult;
   $('audio-results').classList.toggle('is-combined', combined);
   const totalScore = listeningResult.score + (readingResult ? readingResult.score : 0);
@@ -9592,9 +9642,12 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
   const audioOwl = $('audio-results-owl');
   if (audioOwl) audioOwl.src = combined ? 'img/owl-amber.png' : 'img/owl-blue.png';
   $('audio-results-title').textContent = state.isQuick ? 'クイック総合診断結果' : (combined ? '総合診断結果' : 'Listening診断結果');
+  const readingActiveNote = combined
+    ? `（Reading設問表示時間 ${fmtDuration(readingActiveSeconds)} を予測に使用）`
+    : '';
   $('audio-results-lede').textContent = state.isQuick
-    ? `${totalCorrect}/${state.questions.length}問正解 · 所要時間 ${fmtDuration(totalSeconds)}。20問のクイック診断のため、予測範囲は広めに表示しています。`
-    : `${totalCorrect}/${state.questions.length}問正解 · 所要時間 ${fmtDuration(totalSeconds)}。回答結果から算出した予測値です。`;
+    ? `${totalCorrect}/${state.questions.length}問正解 · 診断全体の経過時間 ${fmtDuration(totalSeconds)}${readingActiveNote}。20問のクイック診断のため、予測範囲は広めに表示しています。`
+    : `${totalCorrect}/${state.questions.length}問正解 · 診断全体の経過時間 ${fmtDuration(totalSeconds)}${readingActiveNote}。回答結果から算出した予測値です。`;
   $('audio-total-label').textContent = combined ? '予想TOEIC® 総合スコア' : '予想TOEIC® Listeningスコア';
   setAudioGauge(totalScore, maxScore);
   updateScoreDelta('audio-score-delta', totalScore, combined ? 'combined' : 'listening', maxScore);
@@ -10023,7 +10076,8 @@ function skillCard(s) {
   </div>`;
 }
 
-function renderResults(result, analysis, totalSeconds) {
+function renderResults(result, analysis, readingSeconds, wallSeconds = readingSeconds) {
+  const totalSeconds = readingSeconds;
   const total = state.questions.length;
   const scoreRank = getScoreRank(result.score, 495);
   renderPercentile('r', result.score, 'reading');
@@ -10082,6 +10136,7 @@ function renderResults(result, analysis, totalSeconds) {
       <div class="top"><span>時間配分</span><b>${t.label}</b></div>
       <div class="bar"><i style="width:${timingPct}%"></i></div>
       <p style="margin-top:8px;font-size:14px;color:var(--ink-2)">${t.note}</p>
+      <p style="margin-top:6px;font-size:12.5px;color:var(--ink-secondary)">設問を表示していた時間：<b>${fmtDuration(readingSeconds)}</b>（スコア予測・ペース判定に使用） ／ 診断全体の経過時間：<b>${fmtDuration(wallSeconds)}</b></p>
     </div>
     ${analysis.parts.map(p => `
     <div class="bar-row">
@@ -10689,6 +10744,7 @@ function returnHome() {
 let exitReturnFocus = null;
 
 function abortTestToHome() {
+  pauseQuestionActiveClock();
   exitReturnFocus = document.activeElement;
   const canSave = state.mode === 'diagnostic';
   if ($('exit-dialog-title')) $('exit-dialog-title').textContent = '診断を中断しますか？';
@@ -10717,6 +10773,7 @@ function closeExitDialog() {
   if ($('exit-dialog-title')) $('exit-dialog-title').textContent = '診断を中断しますか？';
   $('exit-dialog').hidden = true;
   syncModalBackdropState();
+  startQuestionActiveClock();
   if (exitReturnFocus && typeof exitReturnFocus.focus === 'function') exitReturnFocus.focus();
   exitReturnFocus = null;
 }
@@ -10991,14 +11048,23 @@ let listeningPracticePart = 1;
 let listeningPracticeChecked = false;
 let listeningPracticeSize = 1;
 const listeningPracticePrevious = {};
-function selectListeningPractice(part) {
+function selectListeningPractice(part, requestedCount = 0) {
   const pool = (part <= 4 ? LISTENING_BANK : QUESTION_BANK).filter(q => q.part === part);
   const seen = new Set(listeningPracticePrevious[part] || []);
   const groups = new Map();
   if (part >= 6) pool.forEach(q => { if (!groups.has(q.passageId)) groups.set(q.passageId, []); groups.get(q.passageId).push(q); });
-  const questions = part < 3 || part === 5
-    ? pickFreshQuestions(pool, part === 1 ? 6 : 10, seen)
-    : pickPassageSets(part <= 4 ? buildAudioSets(pool, part) : [...groups.values()], 2, seen).flat();
+  let questions;
+  if (part < 3 || part === 5) {
+    const target = requestedCount > 0 ? requestedCount : (part === 1 ? 6 : 10);
+    questions = pickFreshQuestions(pool, target, seen);
+  } else if (part === 7 && requestedCount === 6) {
+    const setsOf3 = [...groups.values()].filter(g => g.length === 3);
+    questions = pickPassageSets(setsOf3.length >= 2 ? setsOf3 : [...groups.values()], 2, seen).flat();
+  } else if (part === 6 && requestedCount === 4) {
+    questions = pickPassageSets([...groups.values()], 1, seen).flat();
+  } else {
+    questions = pickPassageSets(part <= 4 ? buildAudioSets(pool, part) : [...groups.values()], 2, seen).flat();
+  }
   listeningPracticePrevious[part] = questions.map(q => q.id);
   return questions;
 }
@@ -11083,7 +11149,7 @@ function checkListeningPractice() {
   const set = practiceCurrentSet(q);
   if (!listeningPracticeChecked) {
     if (set.length > 1 ? !set.every((_,o)=>state.responses[state.index+o]?.choice != null) : state.selected === null) return;
-    const seconds = (Date.now()-state.questionShownAt)/1000/set.length;
+    const seconds = consumeQuestionActiveSeconds() / set.length;
     set.forEach((item,offset) => {
       const i=state.index+offset;
       state.responses[i]={choice:set.length > 1 ? state.responses[i].choice : state.selected,seconds};
@@ -11423,6 +11489,13 @@ function saveActiveSession(screenId = 'test') {
     const prev = state.responses[state.index] || { choice: null, seconds: 0 };
     state.responses[state.index] = { ...prev, choice: state.selected };
   }
+  const serializedResponses = state.responses.map((r, idx) => {
+    const copy = { ...(r || { choice: null, seconds: 0 }) };
+    if (screenId === 'test' && idx === state.index) {
+      copy.partialSeconds = Math.round(peekQuestionActiveSeconds() * 1000) / 1000;
+    }
+    return copy;
+  });
   const saveToken = Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
   const payload = {
     v: 1,
@@ -11433,7 +11506,7 @@ function saveActiveSession(screenId = 'test') {
     diagnosticStages: state.diagnosticStages ? [...state.diagnosticStages] : null,
     screenId,
     questionIds: state.questions.map(q => q.id),
-    responses: state.responses,
+    responses: serializedResponses,
     flaggedIds: Array.from(state.flaggedInSession || []),
     index: state.index,
     elapsedSeconds: Math.max(0, Math.round((Date.now() - state.startedAt) / 1000)),
@@ -11578,9 +11651,14 @@ if ($('btn-empty-gate-expand')) {
   });
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden' && state.mode === 'diagnostic') {
-    if ($('test').classList.contains('is-active')) saveActiveSession('test');
-    else if ($('section-transition').classList.contains('is-active')) saveActiveSession('section-transition');
+  if (document.visibilityState === 'hidden') {
+    pauseQuestionActiveClock();
+    if (state.mode === 'diagnostic') {
+      if ($('test').classList.contains('is-active')) saveActiveSession('test');
+      else if ($('section-transition').classList.contains('is-active')) saveActiveSession('section-transition');
+    }
+  } else if (document.visibilityState === 'visible') {
+    startQuestionActiveClock();
   }
 });
 
@@ -11879,6 +11957,8 @@ function handleInitialDeepLink() {
   try { params = new URLSearchParams(window.location.search); } catch (e) { return false; }
   const mode = params.get('mode');
   const prac = params.get('practice');
+  const pracCount = Number(params.get('count')) || 0;
+  const fromSa = params.get('sa') === '1';
   const drill = params.get('drill');
   const view = params.get('view');
   const challenge = params.get('challenge');
@@ -11886,7 +11966,7 @@ function handleInitialDeepLink() {
 
   try {
     const cleanParams = new URLSearchParams(window.location.search);
-    ['mode', 'practice', 'drill', 'view', 'challenge'].forEach(k => cleanParams.delete(k));
+    ['mode', 'practice', 'count', 'sa', 'drill', 'view', 'challenge'].forEach(k => cleanParams.delete(k));
     const qs = cleanParams.toString();
     history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash);
     if (params.has('challenge')) loadAnalyticsTag();
@@ -11900,7 +11980,8 @@ function handleInitialDeepLink() {
     return true;
   }
   if (prac && /^[1-7]$/.test(prac)) {
-    startListeningPractice(Number(prac));
+    const pNum = Number(prac);
+    startListeningPractice(pNum, selectListeningPractice(pNum, pracCount), { selfAnalysisPractice: fromSa });
     return true;
   }
   if (mode === 'dictation' && typeof startDictationGym === 'function') { startDictationGym(); return true; }

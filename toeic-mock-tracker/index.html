@@ -43,6 +43,10 @@
 .mt-toolbar-btns{display:flex;gap:8px;flex-wrap:wrap}
 .mt-mini-btn{padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;font-size:12.5px;font-weight:700;cursor:pointer}
 .mt-mini-btn:hover{background:#f8fafc;border-color:#94a3b8}
+.mt-meta-field{margin-bottom:14px;display:grid;gap:5px}
+.mt-meta-field label{font-size:12.5px;font-weight:700;color:#24292f}
+.mt-meta-field input{width:100%;max-width:360px;padding:9px 12px;border-radius:12px;border:1.5px solid #d0d7de;background:#f8fafc;font-size:14px;font-weight:600;color:#0f172a;box-sizing:border-box}
+.mt-meta-field input::placeholder{color:#94a3b8;font-weight:400}
 .mt-parts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:640px){.mt-parts{grid-template-columns:repeat(4,1fr)}}
 .mt-f{display:grid;gap:5px}
@@ -60,8 +64,12 @@
 .mt-verdict{margin-top:16px;padding:16px 18px;border-radius:16px;background:#eef6ff;font-size:14px;line-height:1.7;color:#1e293b}
 .mt-conflict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1.5px solid #f59e0b;background:#fffbeb;color:#78350f;font-size:13.5px;line-height:1.6}
 .mt-conflict-btns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
-.mt-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.mt-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .mt-actions .btn[disabled]{opacity:.5;cursor:not-allowed}
+.mt-practice-box{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mt-practice-box[hidden]{display:none!important}
+.mt-cand-note{font-size:12.5px;font-weight:700;color:#334155;width:100%}
+.mt-log-label{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:700}
 .mt-log{margin-top:16px;display:grid;gap:8px}
 .mt-log-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#f4f7fb;font-size:13px;font-weight:600;color:#24292f;border:1.5px solid transparent}
 .mt-log-item.is-editing{border-color:#0176f0;background:#eef6ff}
@@ -99,6 +107,10 @@
       <button type="button" class="mt-mini-btn" id="btn-mt-clear" hidden>入力をクリア</button>
     </div>
   </div>
+  <div class="mt-meta-field">
+    <label for="mt-label">教材・回（任意）</label>
+    <input id="mt-label" type="text" maxlength="60" placeholder="例：公式問題集 Test 2">
+  </div>
   <div class="mt-parts">
     <div class="mt-f"><label for="mp1">Part 1（/6）</label><input id="mp1" type="number" min="0" max="6" value="" placeholder="未入力"></div>
     <div class="mt-f"><label for="mp2">Part 2（/25）</label><input id="mp2" type="number" min="0" max="25" value="" placeholder="未入力"></div>
@@ -125,8 +137,8 @@
   <div class="mt-actions">
     <button type="button" class="btn" id="btn-mt-save" disabled>この模試結果を記録する</button>
     <button type="button" class="btn alt" id="btn-mt-cancel" hidden>編集をキャンセル</button>
-    <a class="btn alt" id="btn-mt-practice-link" href="/#practice">弱点パートをLexSophiaで練習する →</a>
   </div>
+  <div class="mt-practice-box" id="mt-practice-box" hidden></div>
   <div class="mt-log" id="mt-log"></div>
   <div class="mt-toast" id="mt-toast" role="status" aria-live="polite"></div>
   <p class="small" style="margin-top:12px;">※換算スコアは <a href="/toeic-score-calculator/">TOEIC素点・スコア換算ツール</a> と同一の「LexSophia 共通素点推定モデル」による非公式の目安です。公式TOEIC®本番は試験回ごとの統計的等化（Equating）で算出され、『公式問題集』付属のテスト別換算表とも異なります。</p>
@@ -183,9 +195,20 @@
   const MAX = rawModel ? rawModel.PART_MAX : [6, 25, 39, 30, 30, 16, 54];
   const NAMES = rawModel ? rawModel.PART_NAMES : ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Part 6', 'Part 7'];
   const SAMPLE_PARTS = [5, 19, 28, 21, 22, 11, 36];
+  const PRACTICE_SPEC = {
+    1: { count: 6, href: '/?practice=1&sa=1' },
+    2: { count: 10, href: '/?practice=2&sa=1' },
+    3: { count: 6, href: '/?practice=3&sa=1' },
+    4: { count: 6, href: '/?practice=4&sa=1' },
+    5: { count: 10, href: '/?practice=5&sa=1' },
+    6: { count: 4, href: '/?practice=6&count=4&sa=1' },
+    7: { count: 6, href: '/?practice=7&count=6&sa=1' }
+  };
   const KEY = 'lexsophia.mocklog.v1';
 
   const inputs = [1,2,3,4,5,6,7].map(i => document.getElementById('mp' + i));
+  const labelInput = document.getElementById('mt-label');
+  const practiceBox = document.getElementById('mt-practice-box');
   const saveBtn = document.getElementById('btn-mt-save');
   const cancelBtn = document.getElementById('btn-mt-cancel');
   const sampleBtn = document.getElementById('btn-mt-sample');
@@ -223,6 +246,7 @@
   function recordSig(it) {
     if (!it) return '';
     return JSON.stringify({
+      label: it.label || '',
       parts: Array.isArray(it.parts) ? it.parts : null,
       tot: it.tot,
       lSc: it.lSc,
@@ -230,6 +254,11 @@
       weak: it.weak,
       updatedAt: it.updatedAt || 0
     });
+  }
+
+  function recordTitle(it) {
+    if (it && it.label) return '「' + it.label + '」';
+    return ((it && it.date) ? it.date : '') + ' の記録';
   }
 
   function hideConflict() {
@@ -325,7 +354,8 @@
     const entries = readEntries();
     const entered = entries.filter(e => e.entered);
     const hasAny = entered.length > 0;
-    if (clearBtn) clearBtn.hidden = !hasAny && !editingId;
+    const hasLabel = Boolean(labelInput && String(labelInput.value || '').trim());
+    if (clearBtn) clearBtn.hidden = !hasAny && !hasLabel && !editingId;
     if (saveBtn) saveBtn.disabled = !hasAny;
 
     if (!hasAny) {
@@ -337,7 +367,11 @@
       document.getElementById('mt-r-raw').textContent = '未入力（/ 100問）';
       document.getElementById('mt-verdict').textContent =
         'Part別の正解数を入力してください（0問正解の場合は「0」と入力）。未入力のPartは弱点判定から除外されます。右上の「入力例を試す」でサンプルを試算できます。';
-      return { hasAny: false, tot: null, lSc: null, rSc: null, weak: '', weakParts: [], parts: entries.map(() => null) };
+      if (practiceBox) {
+        practiceBox.hidden = true;
+        practiceBox.innerHTML = '';
+      }
+      return { hasAny: false, label: '', tot: null, lSc: null, rSc: null, weak: '', weakParts: [], parts: entries.map(() => null) };
     }
 
     const lEntries = entries.slice(0, 4);
@@ -425,9 +459,28 @@
     }
     document.getElementById('mt-verdict').innerHTML = verdictHtml;
 
+    if (practiceBox) {
+      practiceBox.hidden = false;
+      if (weakestList.length === 1) {
+        const p = firstWeak.part;
+        const spec = PRACTICE_SPEC[p] || { count: 6, href: '/?practice=' + p + '&sa=1' };
+        practiceBox.innerHTML =
+          '<a class="btn alt" data-mt-practice-part="' + p + '" href="' + escHtml(spec.href) + '">Part ' + p + 'を' + spec.count + '問練習する →</a>';
+      } else {
+        practiceBox.innerHTML =
+          '<span class="mt-cand-note">同率の弱点候補から選んで直接開始：</span>' +
+          weakestList.map(w => {
+            const spec = PRACTICE_SPEC[w.part] || { count: 6, href: '/?practice=' + w.part + '&sa=1' };
+            return '<a class="btn alt" data-mt-practice-part="' + w.part + '" href="' + escHtml(spec.href) + '">Part ' + w.part + 'を' + spec.count + '問練習 →</a>';
+          }).join('');
+      }
+    }
+
+    const cleanLabel = labelInput ? String(labelInput.value || '').trim().slice(0, 60) : '';
     const weakSummary = (weakestList.length > 1 ? weakNames : firstWeak.name) + ' ' + minPct + '%';
     return {
       hasAny: true,
+      label: cleanLabel,
       tot: tot,
       lSc: lSc,
       rSc: rSc,
@@ -442,6 +495,7 @@
   }
 
   function applyRecordToInputs(rec) {
+    if (labelInput) labelInput.value = (rec && rec.label) ? String(rec.label) : '';
     if (rec && Array.isArray(rec.parts) && rec.parts.length === 7) {
       rec.parts.forEach((val, i) => {
         inputs[i].value = (val == null || val === '') ? '' : String(val);
@@ -478,18 +532,19 @@
     const list = loadList();
     const box = document.getElementById('mt-log');
     if (!list.length) { box.innerHTML = ''; return; }
-    box.innerHTML = list.slice(0, 8).map((it) =>
-      '<div class="mt-log-item' + (it.id === editingId ? ' is-editing' : '') + '" data-record-id="' + escHtml(it.id) + '">' +
+    box.innerHTML = list.slice(0, 8).map((it) => {
+      const labelChip = it.label ? '<span class="mt-log-label">' + escHtml(it.label) + '</span>' : '';
+      return '<div class="mt-log-item' + (it.id === editingId ? ' is-editing' : '') + '" data-record-id="' + escHtml(it.id) + '">' +
         '<div class="mt-log-main">' +
-          '<span>' + escHtml(it.date) + ' · 最弱点 ' + escHtml(it.weak) + '</span>' +
+          '<span>' + labelChip + escHtml(it.date) + ' · 最弱点 ' + escHtml(it.weak) + '</span>' +
           '<span>' + escHtml(formatScoreSummary(it)) + '</span>' +
         '</div>' +
         '<div class="mt-log-btns">' +
           '<button type="button" class="mt-log-btn" data-edit-id="' + escHtml(it.id) + '">編集</button>' +
           '<button type="button" class="mt-log-btn mt-log-btn--del" data-del-id="' + escHtml(it.id) + '">削除</button>' +
         '</div>' +
-      '</div>'
-    ).join('');
+      '</div>';
+    }).join('');
 
     box.querySelectorAll('[data-edit-id]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -504,11 +559,11 @@
         editingLoadedSig = recordSig(cur);
         hideConflict();
         applyRecordToInputs(cur);
-        saveBtn.textContent = 'この履歴を上書き保存する';
+        saveBtn.textContent = recordTitle(cur) + 'を上書き保存する';
         if (cancelBtn) cancelBtn.hidden = false;
         renderLog();
         inputs[0].focus();
-        showToast(cur.date + ' の記録を読み込みました（変更後に上書き保存できます）');
+        showToast(recordTitle(cur) + 'を読み込みました（変更後に上書き保存できます）');
       });
     });
 
@@ -521,6 +576,7 @@
           renderLog();
           return;
         }
+        const removed = listNow[idx];
         listNow.splice(idx, 1);
         saveList(listNow);
         if (editingId === id) {
@@ -528,7 +584,7 @@
         } else {
           renderLog();
         }
-        showToast('履歴を削除しました');
+        showToast(recordTitle(removed) + 'を削除しました');
       });
     });
   }
@@ -555,6 +611,7 @@
       id: baseRecord ? baseRecord.id : makeId(),
       updatedAt: Date.now(),
       date: (baseRecord && baseRecord.date) ? baseRecord.date : fallbackDate,
+      label: res.label || '',
       tot: res.tot,
       lSc: res.lSc,
       rSc: res.rSc,
@@ -567,6 +624,12 @@
     hideConflict();
     calc();
   }));
+  if (labelInput) {
+    labelInput.addEventListener('input', () => {
+      hideConflict();
+      calc();
+    });
+  }
 
   if (sampleBtn) {
     sampleBtn.addEventListener('click', () => {
@@ -580,6 +643,7 @@
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
       hideConflict();
+      if (labelInput) labelInput.value = '';
       inputs.forEach(el => { el.value = ''; });
       if (editingId) {
         exitEditMode();
@@ -675,19 +739,25 @@
         return;
       }
 
-      list[idx] = buildRecordPayload(res, currentStored, today);
+      const updated = buildRecordPayload(res, currentStored, today);
+      list[idx] = updated;
       if (!saveList(list)) {
         showToast('この端末に保存できませんでした（容量不足の可能性があります）');
         return;
       }
-      const summaryLabel = res.tot != null ? '合計 ' + res.tot + '点' : formatScoreSummary(list[idx]);
+      const summaryLabel = res.tot != null ? '合計 ' + res.tot + '点' : formatScoreSummary(updated);
       exitEditMode();
-      showToast('履歴を更新しました（' + summaryLabel + '）');
+      showToast(recordTitle(updated) + 'を更新しました（' + summaryLabel + '）');
       return;
     }
 
-    // Deduplicate identical consecutive saves on the same day
-    if (list.length > 0 && list[0].date === today && JSON.stringify(list[0].parts) === JSON.stringify(res.parts)) {
+    // Deduplicate identical consecutive saves on the same day (same label + same parts)
+    if (
+      list.length > 0 &&
+      list[0].date === today &&
+      (list[0].label || '') === (res.label || '') &&
+      JSON.stringify(list[0].parts) === JSON.stringify(res.parts)
+    ) {
       showToast('同じ内容の模試結果がすでに記録されています');
       return;
     }
@@ -700,7 +770,7 @@
     }
     renderLog();
     const summaryLabel = res.tot != null ? '合計 ' + res.tot + '点' : formatScoreSummary(created);
-    showToast('模試結果を保存しました（' + summaryLabel + '）');
+    showToast((created.label ? recordTitle(created) : '模試結果') + 'を保存しました（' + summaryLabel + '）');
   });
 
   loadList();

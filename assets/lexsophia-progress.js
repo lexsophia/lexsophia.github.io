@@ -123,16 +123,25 @@
     return rec;
   }
 
-  function saveDraft(key, text) {
+  function saveDraft(key, text, meta) {
     if (!key) return;
     const data = load();
     if (!text || !String(text).trim()) {
       delete data.drafts[key];
     } else {
-      data.drafts[key] = {
+      const prev = (data.drafts[key] && typeof data.drafts[key] === 'object') ? data.drafts[key] : {};
+      const m = Object.assign({}, prev, meta && typeof meta === 'object' ? meta : {});
+      const next = {
         text: String(text),
         updatedAt: new Date().toISOString()
       };
+      if (m.checks && typeof m.checks === 'object') next.checks = m.checks;
+      if (typeof m.checkedText === 'string') next.checkedText = m.checkedText;
+      if (typeof m.remainSec === 'number' && Number.isFinite(m.remainSec)) {
+        next.remainSec = Math.max(0, Math.round(m.remainSec));
+      }
+      if (typeof m.timerMode === 'string') next.timerMode = m.timerMode;
+      data.drafts[key] = next;
     }
     save(data);
   }
@@ -143,6 +152,21 @@
     return data.drafts[key] && typeof data.drafts[key].text === 'string'
       ? data.drafts[key].text
       : '';
+  }
+
+  function loadDraftEntry(key) {
+    if (!key) return null;
+    const data = load();
+    const d = data.drafts[key];
+    if (!d || typeof d.text !== 'string') return null;
+    return {
+      text: d.text,
+      checks: (d.checks && typeof d.checks === 'object') ? Object.assign({}, d.checks) : {},
+      checkedText: typeof d.checkedText === 'string' ? d.checkedText : null,
+      remainSec: (typeof d.remainSec === 'number' && Number.isFinite(d.remainSec)) ? d.remainSec : null,
+      timerMode: typeof d.timerMode === 'string' ? d.timerMode : null,
+      updatedAt: d.updatedAt || null
+    };
   }
 
   function clearDraft(key) {
@@ -241,6 +265,58 @@
     ].join('\n');
   }
 
+  function formatLocalDay(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function toLocalDayKey(val) {
+    if (!val) return null;
+    if (typeof val === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(val)) return val;
+    const d = new Date(val);
+    if (isNaN(d.getTime())) return null;
+    return formatLocalDay(d);
+  }
+
+  function computeUnifiedStreak(extraDateInputs, nowOverride) {
+    const data = load();
+    const days = new Set();
+
+    // 1. All sessions in lexsophia_progress_v1
+    (data.sessions || []).forEach(function (s) {
+      const k = toLocalDayKey(s && s.createdAt);
+      if (k) days.add(k);
+    });
+
+    // 2. Stored streak metadata in lexsophia_progress_v1 (covers aged-out sessions)
+    if (data.streak && typeof data.streak.lastDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.streak.lastDate) && data.streak.count > 0) {
+      const parts = data.streak.lastDate.split('-').map(Number);
+      for (let i = 0; i < data.streak.count; i++) {
+        days.add(formatLocalDay(new Date(parts[0], parts[1] - 1, parts[2] - i)));
+      }
+    }
+
+    // 3. External study dates (e.g. TOEIC lexsophia.streak.v1 array & lexsophia.history.v1 timestamps)
+    if (Array.isArray(extraDateInputs)) {
+      extraDateInputs.forEach(function (item) {
+        const k = toLocalDayKey(item);
+        if (k) days.add(k);
+      });
+    }
+
+    const base = nowOverride ? new Date(nowOverride) : new Date();
+    const today = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+    const yest = new Date(base.getFullYear(), base.getMonth(), base.getDate() - 1);
+    let cursor = days.has(formatLocalDay(today))
+      ? today
+      : (days.has(formatLocalDay(yest)) ? yest : null);
+    let streak = 0;
+    while (cursor && days.has(formatLocalDay(cursor))) {
+      streak++;
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+    }
+    return streak;
+  }
+
   function mergeSessions(externalSessions) {
     if (!Array.isArray(externalSessions) || !externalSessions.length) return load();
     const data = load();
@@ -265,9 +341,11 @@
     mergeSessions: mergeSessions,
     saveDraft: saveDraft,
     loadDraft: loadDraft,
+    loadDraftEntry: loadDraftEntry,
     clearDraft: clearDraft,
     getWeakIds: getWeakIds,
     getExamSummary: getExamSummary,
+    computeUnifiedStreak: computeUnifiedStreak,
     exportPayload: exportPayload
   };
 
