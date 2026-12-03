@@ -79,16 +79,18 @@
     const data = load();
     const now = new Date().toISOString();
     const rec = {
-      id: entry.exam + '-' + entry.skill + '-' + Date.now(),
+      id: entry.id || (entry.exam + '-' + entry.skill + '-' + Date.now()),
       exam: String(entry.exam),
       skill: String(entry.skill),
+      part: entry.part != null ? entry.part : null,
+      path: entry.path ? String(entry.path) : (window.location ? window.location.pathname : ''),
       mode: entry.mode ? String(entry.mode) : 'practice',
       title: entry.title ? String(entry.title) : '',
       correct: typeof entry.correct === 'number' ? entry.correct : 0,
       total: typeof entry.total === 'number' ? entry.total : 0,
       acc: typeof entry.acc === 'number' ? entry.acc : 0,
       weakestPart: entry.weakestPart || null,
-      createdAt: now
+      createdAt: entry.createdAt || now
     };
     data.sessions.unshift(rec);
     if (data.sessions.length > MAX_SESSIONS) {
@@ -218,8 +220,29 @@
     ].join('\n');
   }
 
+  function mergeSessions(externalSessions) {
+    if (!Array.isArray(externalSessions) || !externalSessions.length) return load();
+    const data = load();
+    const seen = new Set(data.sessions.map(function (s) {
+      return (s.id || '') + '|' + (s.createdAt || '');
+    }));
+    externalSessions.forEach(function (s) {
+      if (!s || !s.exam || !s.skill) return;
+      const key = (s.id || '') + '|' + (s.createdAt || '');
+      if (seen.has(key)) return;
+      seen.add(key);
+      data.sessions.push(s);
+    });
+    data.sessions.sort(function (a, b) {
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+    data.sessions = data.sessions.slice(0, MAX_SESSIONS);
+    return save(data);
+  }
+
   window.LexSophiaProgress = {
     recordSession: recordSession,
+    mergeSessions: mergeSessions,
     saveDraft: saveDraft,
     loadDraft: loadDraft,
     clearDraft: clearDraft,

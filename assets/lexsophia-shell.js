@@ -1,10 +1,10 @@
 /* ============================================================
    LexSophia Shared Multi-Exam Shell Controller
-   - Horizontal Exam Switcher Pills (TOEIC | TEAP | 英検 | IELTS)
+   - Unified 2-Tier Global Header (Exam Switcher + 自己分析 + 学習記録 + ログイン) + Exam Sub-nav
+   - Unified Shared Footer (with Privacy Policy & Terms across all pages)
    - Mobile Navigation Burger & Drawer + inert Accessibility Support
    - Full Feedback Form Modal (works across all non-TOEIC pages)
-   - Interactive Command Box Chip Switcher
-   - Static SEO Practice Grading Enhancer & Part 6/7 Split View
+   - Static SEO Practice Grading, Draft Resume, SPA Schema & Cloud Sync
    ============================================================ */
 (function () {
   'use strict';
@@ -16,10 +16,62 @@
     { id: 'ielts', label: 'IELTS', href: '/ielts/', status: 'live' }
   ];
 
+  const EXAM_SUBNAVS = {
+    toeic: [
+      { label: '無料診断', href: '/?mode=quick', spaAction: 'start', cta: true },
+      { label: 'Part別練習', href: '/#practice' },
+      { label: '問題集一覧', href: '/practice/' },
+      { label: 'リスニング', href: '/toeic-listening/' },
+      { label: '模試トラッカー', href: '/toeic-mock-tracker/' },
+      { label: '勉強法・記事', href: '/articles/' },
+      { label: '教材ガイド', href: '/books/' }
+    ],
+    teap: [
+      { label: 'TEAPトップ', href: '/teap/', exact: true },
+      { label: '無料診断', href: '/teap/quick-test/', cta: true },
+      { label: 'Reading 60問', href: '/teap/reading/' },
+      { label: 'Listening 50問', href: '/teap/listening/' },
+      { label: 'Writing', href: '/teap/writing/' },
+      { label: 'Speaking', href: '/teap/speaking/' },
+      { label: '試験形式', href: '/teap/format/' }
+    ],
+    eiken: [
+      { label: '英検トップ', href: '/eiken/', exact: true },
+      { label: '準1・2級 演習', href: '/eiken/practice/', cta: true },
+      { label: 'Reading', href: '/eiken/reading/grade2/', prefix: '/eiken/reading/' },
+      { label: 'Listening', href: '/eiken/listening/' },
+      { label: 'Writing', href: '/eiken/writing/' },
+      { label: 'Speaking・面接', href: '/eiken/speaking/' },
+      { label: 'CSEスコア', href: '/eiken/cse-score/' }
+    ],
+    ielts: [
+      { label: 'IELTSトップ', href: '/ielts/', exact: true },
+      { label: 'バンドスコア換算', href: '/ielts/band-score/', cta: true },
+      { label: 'Writing対策', href: '/ielts/writing-guide/' },
+      { label: 'TOEIC比較', href: '/ielts/vs-toeic/' },
+      { label: '4試験スコア換算', href: '/toeic-eiken-ielts/' }
+    ],
+    all: [
+      { label: 'ダッシュボード', href: '/dashboard/', exact: true },
+      { label: '4試験スコア換算', href: '/toeic-eiken-ielts/' },
+      { label: 'TOEIC無料診断', href: '/?mode=quick', cta: true },
+      { label: 'TEAP無料診断', href: '/teap/quick-test/' },
+      { label: '英検演習', href: '/eiken/practice/' },
+      { label: 'IELTS対策', href: '/ielts/' }
+    ]
+  };
+
+  const SUPABASE_URL = 'https://jbkezofgisyspgfsgtpi.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impia2V6b2ZnaXN5c3BnZnNndHBpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1Mzg5NjgsImV4cCI6MjExMDExNDk2OH0.IWBm7tBOIwKNBnlzcdipAzqNhCAw8kafXjQ-i4Cd7dI';
+  const SUPABASE_TOKEN_KEY = 'sb-jbkezofgisyspgfsgtpi-auth-token';
+
   const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxiEHd4hZIC8GllCcmaIzmaapcmTzaBJaZb-z_dc8uP17n5FRI1T1osHupXKHiifBRy6A/exec';
   const FB_LOG_KEY = 'lexsophia.feedback.log.v1';
   const FB_LIMITS = { minFillMs: 3000, perHour: 3, perDay: 10, maxLength: 2000 };
   const FB_TYPES = ['bug', 'question', 'feature', 'design', 'other'];
+
+  const LAST_ACTIVITY_KEY = 'lexsophia.lastActivity.v1';
+  const STATIC_DRAFT_KEY = 'lexsophia.staticDraft.v1';
 
   function escHtml(s) {
     return String(s == null ? '' : s)
@@ -27,6 +79,33 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function normalizePath(p) {
+    if (!p) return '/';
+    const clean = String(p).split('#')[0].split('?')[0].replace(/\/index\.html$/, '/');
+    return clean.endsWith('/') ? clean : clean + '/';
+  }
+
+  function getStoredAuthSession() {
+    try {
+      const raw = localStorage.getItem(SUPABASE_TOKEN_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      const sess = (parsed && parsed.currentSession) ? parsed.currentSession : parsed;
+      if (!sess || !sess.access_token || !sess.user || !sess.user.id) return null;
+      if (sess.expires_at && Number(sess.expires_at) * 1000 < Date.now() - 60000) return null;
+      const meta = sess.user.user_metadata || {};
+      const name = meta.full_name || meta.name || (sess.user.email ? sess.user.email.split('@')[0] : 'アカウント');
+      return {
+        accessToken: sess.access_token,
+        userId: sess.user.id,
+        email: sess.user.email || '',
+        label: String(name).length > 14 ? String(name).slice(0, 13) + '…' : String(name)
+      };
+    } catch (_) {
+      return null;
+    }
   }
 
   function getActiveExam() {
@@ -50,42 +129,263 @@
     document.body.style.overflow = isOpen ? 'hidden' : '';
   }
 
-  /* ---------- Exam Switcher Bars (Zero-CLS in-place sync) ---------- */
-  function mountExamBars() {
-    const activeExam = getActiveExam();
-    const bars = document.querySelectorAll('[data-lx-exam-bar]');
-    bars.forEach(function (bar) {
-      const existingLinks = bar.querySelectorAll('a.lx-exam-pill[data-pill]');
-      const hasLegacySoon = !!bar.querySelector('.is-soon');
+  /* ---------- Unified 2-Tier Global Header + Exam Sub-nav ---------- */
+  function buildExamPillsNav(activeExam, extraCls) {
+    const nav = document.createElement('nav');
+    nav.className = 'lx-exam-pills' + (extraCls ? ' ' + extraCls : '');
+    nav.setAttribute('aria-label', '試験を切り替え');
+    EXAMS.forEach(function (exam) {
+      const isActive = exam.id === activeExam;
+      const a = document.createElement('a');
+      a.className = 'lx-exam-pill' + (isActive ? ' is-active' : '');
+      a.setAttribute('data-pill', exam.id);
+      a.href = exam.href;
+      if (isActive) a.setAttribute('aria-current', 'page');
+      a.innerHTML = '<span class="lx-exam-pill__dot" aria-hidden="true"></span>' + exam.label;
+      nav.appendChild(a);
+    });
+    return nav;
+  }
 
-      if (!hasLegacySoon && existingLinks.length === EXAMS.length) {
-        existingLinks.forEach(function (a) {
-          const isActive = a.getAttribute('data-pill') === activeExam;
-          a.classList.toggle('is-active', isActive);
-          if (isActive) a.setAttribute('aria-current', 'page');
-          else a.removeAttribute('aria-current');
+  function isCurrentSubnavItem(item, curPath) {
+    if (!item || !item.href || item.href.indexOf('?') !== -1 || item.href.indexOf('#') !== -1) return false;
+    const target = normalizePath(item.href);
+    if (item.exact) return curPath === target;
+    const pref = item.prefix ? normalizePath(item.prefix) : target;
+    return pref !== '/' && curPath.indexOf(pref) === 0;
+  }
+
+  function buildSubnavBar(examKey, isTopSpa, isSubpageSurface) {
+    const wrap = document.createElement('div');
+    wrap.className = 'lx-subnav-wrap' + (isSubpageSurface ? ' lx-subnav-wrap--subpage' : '');
+    wrap.setAttribute('data-lx-subnav-mounted', '1');
+
+    const activeExam = examKey === 'all' ? null : examKey;
+    const mobileExams = document.createElement('div');
+    mobileExams.className = 'lx-subnav-mobile-exams';
+    mobileExams.appendChild(buildExamPillsNav(activeExam, ''));
+    wrap.appendChild(mobileExams);
+
+    const items = EXAM_SUBNAVS[examKey] || EXAM_SUBNAVS.toeic;
+    const subnav = document.createElement('nav');
+    subnav.className = 'lx-subnav';
+    subnav.setAttribute('aria-label', '試験別ナビゲーション');
+    const curPath = normalizePath(window.location.pathname || '/');
+
+    items.forEach(function (item) {
+      const a = document.createElement('a');
+      const cur = isCurrentSubnavItem(item, curPath);
+      a.className = 'lx-subnav__link' + (item.cta ? ' is-cta' : (cur ? ' is-current' : ''));
+      a.href = item.href;
+      if (cur && !item.cta) a.setAttribute('aria-current', 'page');
+      a.textContent = item.label;
+      if (isTopSpa && item.spaAction === 'start') {
+        a.addEventListener('click', function (e) {
+          const startBtn = document.getElementById('btn-start');
+          if (startBtn) {
+            e.preventDefault();
+            startBtn.click();
+          }
         });
-        return;
+      }
+      subnav.appendChild(a);
+    });
+    wrap.appendChild(subnav);
+    return wrap;
+  }
+
+  function mountUnifiedHeader() {
+    if (!document.body) return;
+    const activeExam = getActiveExam();
+    const examKey = activeExam || 'all';
+    const curPath = normalizePath(window.location.pathname || '/');
+    const isDashboard = curPath === '/dashboard/';
+    const isTopSpa = !!(document.getElementById('home') && document.getElementById('btn-auth-nav'));
+
+    if (isTopSpa) {
+      const topHeader = document.querySelector('#home header.brandbar');
+      if (topHeader && !topHeader.dataset.lxUnified) {
+        topHeader.dataset.lxUnified = '1';
+        topHeader.classList.add('lx-global-header', 'lx-brandbar');
+
+        const wordmark = topHeader.querySelector('.wordmark');
+        const authBtn = document.getElementById('btn-auth-nav');
+        const startBtn = document.getElementById('btn-start');
+        if (wordmark) wordmark.classList.add('lx-wordmark');
+
+        const left = document.createElement('div');
+        left.className = 'lx-global-header__left';
+        if (wordmark) left.appendChild(wordmark);
+        left.appendChild(buildExamPillsNav('toeic', 'lx-exam-pills--inline'));
+
+        const right = document.createElement('nav');
+        right.className = 'lx-global-header__right brand-nav';
+        right.setAttribute('aria-label', 'グローバルナビゲーション');
+
+        const anaLink = document.createElement('a');
+        anaLink.className = 'lx-gnav-link';
+        anaLink.href = '#analytics';
+        anaLink.textContent = '自己分析';
+        right.appendChild(anaLink);
+
+        const dashLink = document.createElement('a');
+        dashLink.className = 'lx-gnav-link';
+        dashLink.href = '/dashboard/';
+        dashLink.textContent = '学習記録';
+        right.appendChild(dashLink);
+
+        if (authBtn) {
+          authBtn.classList.add('lx-gnav-auth');
+          right.appendChild(authBtn);
+        }
+        if (startBtn) {
+          startBtn.hidden = true;
+          right.appendChild(startBtn);
+        }
+
+        topHeader.innerHTML = '';
+        topHeader.appendChild(left);
+        topHeader.appendChild(right);
       }
 
-      const nav = document.createElement('nav');
-      nav.className = 'lx-exam-pills';
-      nav.setAttribute('aria-label', '試験を切り替え');
+      const topBar = document.querySelector('#home [data-lx-exam-bar]');
+      if (topBar && !topBar.dataset.lxUnifiedSubnav) {
+        topBar.dataset.lxUnifiedSubnav = '1';
+        const subWrap = buildSubnavBar('toeic', true, false);
+        topBar.className = subWrap.className;
+        topBar.innerHTML = '';
+        while (subWrap.firstChild) topBar.appendChild(subWrap.firstChild);
+      }
+      return;
+    }
 
-      EXAMS.forEach(function (exam) {
-        const isActive = exam.id === activeExam;
-        const a = document.createElement('a');
-        a.className = 'lx-exam-pill' + (isActive ? ' is-active' : '');
-        a.setAttribute('data-pill', exam.id);
-        a.href = exam.href;
-        if (isActive) a.setAttribute('aria-current', 'page');
-        a.innerHTML = '<span class="lx-exam-pill__dot" aria-hidden="true"></span>' + exam.label;
-        nav.appendChild(a);
-      });
+    const oldHeader = document.querySelector('header.lx-brandbar, header.site-header, .lx-hero-stage > header, body > header');
+    if (!oldHeader || oldHeader.dataset.lxUnified) return;
+    oldHeader.dataset.lxUnified = '1';
 
-      bar.innerHTML = '';
-      bar.appendChild(nav);
+    const isHubStage = !!oldHeader.closest('.lx-hero-stage');
+    oldHeader.className = 'lx-global-header lx-brandbar';
+
+    const left = document.createElement('div');
+    left.className = 'lx-global-header__left';
+    const wm = document.createElement('a');
+    wm.className = 'lx-wordmark';
+    wm.href = '/';
+    wm.innerHTML = 'Lex<span>Sophia</span>';
+    left.appendChild(wm);
+    left.appendChild(buildExamPillsNav(activeExam, 'lx-exam-pills--inline'));
+
+    const right = document.createElement('nav');
+    right.className = 'lx-global-header__right lx-brand-nav';
+    right.setAttribute('aria-label', 'グローバルナビゲーション');
+
+    const anaLink = document.createElement('a');
+    anaLink.className = 'lx-gnav-link';
+    anaLink.href = '/#analytics';
+    anaLink.textContent = '自己分析';
+    right.appendChild(anaLink);
+
+    const dashLink = document.createElement('a');
+    dashLink.className = 'lx-gnav-link' + (isDashboard ? ' is-current' : '');
+    dashLink.href = '/dashboard/';
+    if (isDashboard) dashLink.setAttribute('aria-current', 'page');
+    dashLink.textContent = '学習記録';
+    right.appendChild(dashLink);
+
+    const authSess = getStoredAuthSession();
+    const authLink = document.createElement('a');
+    authLink.className = 'lx-gnav-auth';
+    authLink.href = '/#auth';
+    authLink.innerHTML =
+      (authSess ? '<span class="lx-gnav-auth__dot" aria-hidden="true"></span>' : '') +
+      '<span class="lx-gnav-auth__label">' + escHtml(authSess ? authSess.label : 'ログイン') + '</span>';
+    right.appendChild(authLink);
+
+    oldHeader.innerHTML = '';
+    oldHeader.appendChild(left);
+    oldHeader.appendChild(right);
+
+    const existingExamBar = document.querySelector('[data-lx-exam-bar]');
+    const subWrap = buildSubnavBar(examKey, false, !isHubStage);
+    if (existingExamBar) {
+      existingExamBar.dataset.lxUnifiedSubnav = '1';
+      existingExamBar.className = subWrap.className;
+      existingExamBar.innerHTML = '';
+      while (subWrap.firstChild) existingExamBar.appendChild(subWrap.firstChild);
+    } else {
+      oldHeader.insertAdjacentElement('afterend', subWrap);
+    }
+  }
+
+  /* ---------- Unified Shared Footer Component ---------- */
+  function mountUnifiedFooter() {
+    if (!document.body) return;
+    const isTopSpa = !!(document.getElementById('home') && document.querySelector('.home-foot'));
+    if (isTopSpa) {
+      const homeFoot = document.querySelector('.home-foot');
+      const linksBox = homeFoot && homeFoot.querySelector('.home-foot-links');
+      if (linksBox && !linksBox.dataset.lxUnified) {
+        linksBox.dataset.lxUnified = '1';
+        const authBtn = document.getElementById('btn-foot-auth');
+        const fbBtn = document.getElementById('btn-foot-feedback');
+        linksBox.innerHTML = [
+          '<a href="/">TOEICトップ</a>',
+          '<a href="/practice/">問題集一覧</a>',
+          '<a href="/teap/">TEAP対策</a>',
+          '<a href="/eiken/">英検対策</a>',
+          '<a href="/ielts/">IELTS対策</a>',
+          '<a href="/dashboard/">マイ学習ダッシュボード</a>',
+          '<a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
+          '<a href="/privacy/">プライバシーポリシー</a>',
+          '<a href="/privacy/#terms">利用規約・免責事項</a>'
+        ].join('');
+        if (authBtn) linksBox.appendChild(authBtn);
+        if (fbBtn) linksBox.appendChild(fbBtn);
+      }
+      return;
+    }
+
+    const foot = document.querySelector('body > footer, .lx-hub-footer');
+    if (!foot || foot.dataset.lxUnified) return;
+    foot.dataset.lxUnified = '1';
+
+    const noteLines = [];
+    Array.prototype.forEach.call(foot.querySelectorAll('p'), function (p) {
+      if (p.classList.contains('lx-hub-footer__brand') || p.classList.contains('lx-hub-footer__copy')) return;
+      if (p.querySelector('a[href="/privacy/"]')) return;
+      const txt = (p.textContent || '').trim();
+      if (txt && txt.indexOf('©') !== 0) noteLines.push(txt);
     });
+    if (!noteLines.length) {
+      noteLines.push('本サイトはLexSophiaが独自に制作した非公式の英語学習プラットフォームであり、各試験の実施団体による承認・公認を受けたものではありません。');
+    }
+
+    foot.className = 'lx-shared-footer';
+    foot.innerHTML = [
+      '<p class="lx-shared-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>',
+      '<nav class="lx-shared-footer__nav" aria-label="サイト全体のリンク">',
+      '  <a href="/">TOEICトップ</a>',
+      '  <a href="/practice/">問題集一覧</a>',
+      '  <a href="/teap/">TEAP対策</a>',
+      '  <a href="/eiken/">英検対策</a>',
+      '  <a href="/ielts/">IELTS対策</a>',
+      '  <a href="/dashboard/">マイ学習ダッシュボード</a>',
+      '  <a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
+      '</nav>',
+      '<div class="lx-shared-footer__legal">',
+      '  <a href="/privacy/">プライバシーポリシー</a>',
+      '  <a href="/privacy/#terms">利用規約・免責事項</a>',
+      '  <a href="/#auth">アカウント・データ同期</a>',
+      '  <button type="button" data-lx-footer-fb>フィードバック</button>',
+      '</div>',
+      '<div class="lx-shared-footer__notes">' +
+        noteLines.map(function (t) { return '<p>' + escHtml(t) + '</p>'; }).join('') +
+      '</div>',
+      '<p class="lx-shared-footer__copy">© 2026 LexSophia</p>'
+    ].join('\n');
+
+    const fbBtn = foot.querySelector('[data-lx-footer-fb]');
+    if (fbBtn) fbBtn.addEventListener('click', openFeedbackEntry);
   }
 
   function initCommandBoxes() {
@@ -251,7 +551,7 @@
       '    </div>',
       '    <div class="lx-fb-field">',
       '      <label class="lx-fb-label" for="lx-fb-message">内容</label>',
-      '      <textarea class="lx-fb-textarea" id="lx-fb-message" maxlength="2000" required placeholder="例：TEAP Reading の解説や音声、画面表示について気づいた点をお書きください。"></textarea>',
+      '      <textarea class="lx-fb-textarea" id="lx-fb-message" maxlength="2000" required placeholder="例：解説や音声、画面表示について気づいた点をお書きください。"></textarea>',
       '      <p class="lx-fb-count" id="lx-fb-count">0 / 2000</p>',
       '    </div>',
       '    <div class="lx-fb-field">',
@@ -477,7 +777,7 @@
 
   function mountFeedbackFab() {
     if (document.getElementById('fb-fab')) return;
-    if (!document.body || !document.body.classList.contains('lx-hub-body')) return;
+    if (!document.body) return;
     if (document.querySelector('.lx-fb-fab')) return;
     const fab = document.createElement('button');
     fab.type = 'button';
@@ -534,63 +834,44 @@
     return drawerBackdropEl;
   }
 
-  function openMobileDrawer(headerNav, burgerBtn) {
+  function openMobileDrawer(burgerBtn) {
     const bd = ensureMobileDrawer();
     const bodyEl = bd.querySelector('#lx-drawer-body');
     const activeExam = getActiveExam();
+    const examKey = activeExam || 'all';
+    const subItems = EXAM_SUBNAVS[examKey] || EXAM_SUBNAVS.toeic;
+    const isTopSpa = !!(document.getElementById('home') && document.getElementById('btn-auth-nav'));
+    const authSess = getStoredAuthSession();
     drawerReturnFocus = document.activeElement;
     activeBurgerBtn = burgerBtn;
 
-    const seenHrefs = new Set();
-    const pageItems = [];
-    Array.prototype.forEach.call(headerNav.children, function (el) {
-      if (el.classList.contains('lx-nav-burger')) return;
-      if (el.tagName === 'A') {
-        const href = el.getAttribute('href') || '#';
-        seenHrefs.add(href);
-        const isPrimary = el.classList.contains('cta') || el.classList.contains('lx-brand-cta');
-        pageItems.push({ kind: 'link', href: href, label: (el.textContent || '').trim(), primary: isPrimary });
-      } else if (el.tagName === 'BUTTON') {
-        const isPrimary = el.classList.contains('brand-cta');
-        pageItems.push({ kind: 'button', target: el, label: (el.textContent || '').trim(), primary: isPrimary });
-      }
-    });
-
     const frag = document.createDocumentFragment();
 
-    if (pageItems.length) {
-      const sec1 = document.createElement('div');
-      sec1.innerHTML = '<p class="lx-drawer__label">このページのメニュー</p>';
-      const list1 = document.createElement('div');
-      list1.className = 'lx-drawer__links';
-      pageItems.forEach(function (it) {
-        if (it.kind === 'link') {
-          const a = document.createElement('a');
-          a.className = 'lx-drawer__link' + (it.primary ? ' is-primary' : '');
-          a.href = it.href;
-          a.innerHTML = '<span>' + escHtml(it.label) + '</span><span aria-hidden="true">→</span>';
-          a.addEventListener('click', function () {
-            closeMobileDrawer(false);
-          });
-          list1.appendChild(a);
-        } else {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'lx-drawer__link' + (it.primary ? ' is-primary' : '');
-          btn.innerHTML = '<span>' + escHtml(it.label) + '</span><span aria-hidden="true">→</span>';
-          btn.addEventListener('click', function () {
-            closeMobileDrawer(false);
-            it.target.click();
-          });
-          list1.appendChild(btn);
+    // 1. Current Exam Sub-navigation
+    const sec1 = document.createElement('div');
+    sec1.innerHTML = '<p class="lx-drawer__label">この試験のメニュー</p>';
+    const list1 = document.createElement('div');
+    list1.className = 'lx-drawer__links';
+    subItems.forEach(function (it) {
+      const a = document.createElement('a');
+      a.className = 'lx-drawer__link' + (it.cta ? ' is-primary' : '');
+      a.href = it.href;
+      a.innerHTML = '<span>' + escHtml(it.label) + '</span><span aria-hidden="true">→</span>';
+      a.addEventListener('click', function (e) {
+        closeMobileDrawer(false);
+        if (isTopSpa && it.spaAction === 'start') {
+          const sb = document.getElementById('btn-start');
+          if (sb) { e.preventDefault(); sb.click(); }
         }
       });
-      sec1.appendChild(list1);
-      frag.appendChild(sec1);
-    }
+      list1.appendChild(a);
+    });
+    sec1.appendChild(list1);
+    frag.appendChild(sec1);
 
+    // 2. Exam Switcher
     const sec2 = document.createElement('div');
-    sec2.style.marginTop = pageItems.length ? '16px' : '0';
+    sec2.style.marginTop = '16px';
     sec2.innerHTML = '<p class="lx-drawer__label">試験を切り替え</p>';
     const examGrid = document.createElement('div');
     examGrid.className = 'lx-drawer__exams';
@@ -608,17 +889,18 @@
     sec2.appendChild(examGrid);
     frag.appendChild(sec2);
 
+    // 3. Global Learning Records, Analytics & Login
     const sec3 = document.createElement('div');
     sec3.style.marginTop = '16px';
-    sec3.innerHTML = '<p class="lx-drawer__label">学習ツール・サポート</p>';
+    sec3.innerHTML = '<p class="lx-drawer__label">学習記録・アカウント</p>';
     const list3 = document.createElement('div');
     list3.className = 'lx-drawer__links';
 
     [
+      { href: isTopSpa ? '#analytics' : '/#analytics', label: '自己分析・学習カルテ' },
       { href: '/dashboard/', label: 'マイ学習ダッシュボード' },
       { href: '/toeic-eiken-ielts/', label: '4試験スコア換算シミュレーター' }
     ].forEach(function (util) {
-      if (seenHrefs.has(util.href)) return;
       const a = document.createElement('a');
       a.className = 'lx-drawer__link';
       a.href = util.href;
@@ -626,6 +908,25 @@
       a.addEventListener('click', function () { closeMobileDrawer(false); });
       list3.appendChild(a);
     });
+
+    if (isTopSpa && document.getElementById('btn-auth-nav')) {
+      const authBtn = document.createElement('button');
+      authBtn.type = 'button';
+      authBtn.className = 'lx-drawer__link';
+      authBtn.innerHTML = '<span>' + escHtml(authSess ? ('アカウント（' + authSess.label + '）') : 'ログイン / 無料登録') + '</span><span aria-hidden="true">→</span>';
+      authBtn.addEventListener('click', function () {
+        closeMobileDrawer(false);
+        document.getElementById('btn-auth-nav').click();
+      });
+      list3.appendChild(authBtn);
+    } else {
+      const authA = document.createElement('a');
+      authA.className = 'lx-drawer__link';
+      authA.href = '/#auth';
+      authA.innerHTML = '<span>' + escHtml(authSess ? ('アカウント（' + authSess.label + '）') : 'ログイン / 無料登録') + '</span><span aria-hidden="true">→</span>';
+      authA.addEventListener('click', function () { closeMobileDrawer(false); });
+      list3.appendChild(authA);
+    }
 
     const fbBtn = document.createElement('button');
     fbBtn.type = 'button';
@@ -650,7 +951,7 @@
   }
 
   function mountMobileNav() {
-    const headerNav = document.querySelector('.brandbar .brand-nav, .lx-brandbar .lx-brand-nav, .site-header nav, body > header nav');
+    const headerNav = document.querySelector('.lx-global-header__right, .brandbar .brand-nav, .lx-brandbar .lx-brand-nav');
     if (!headerNav || headerNav.querySelector('.lx-nav-burger')) return;
     const burger = document.createElement('button');
     burger.type = 'button';
@@ -660,7 +961,7 @@
     burger.setAttribute('aria-controls', 'lx-mobile-drawer');
     burger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     burger.addEventListener('click', function () {
-      openMobileDrawer(headerNav, burger);
+      openMobileDrawer(burger);
     });
     headerNav.appendChild(burger);
   }
@@ -734,56 +1035,170 @@
     main.insertBefore(nav, sections[0]);
   }
 
-  /* ---------- Static SEO Practice Enhancer & Part 6/7 Split View ---------- */
+  /* ---------- Static Practice Grading, Draft Resume, SPA Schema & Cloud Sync ---------- */
+  function localTodayKey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function inferToeicPartFromPath(path) {
+    const m = String(path || '').match(/\/toeic-part([567])\b/);
+    return m ? Number(m[1]) : null;
+  }
+
+  function inferNextStaticPath(path) {
+    const p = normalizePath(path);
+    if (p === '/toeic-part5/') return '/toeic-part5-20/';
+    if (p === '/toeic-part5-20/') return '/toeic-part5-set3/';
+    const m5 = p.match(/^\/toeic-part5-set(\d+)\/$/);
+    if (m5 && Number(m5[1]) < 5) return '/toeic-part5-set' + (Number(m5[1]) + 1) + '/';
+    const m6 = p.match(/^\/toeic-part6-(\d+)\/$/);
+    if (m6 && Number(m6[1]) < 7) return '/toeic-part6-' + (Number(m6[1]) + 1) + '/';
+    const m7 = p.match(/^\/toeic-part7-(\d+)\/$/);
+    if (m7 && Number(m7[1]) < 18) return '/toeic-part7-' + (Number(m7[1]) + 1) + '/';
+    return null;
+  }
+
+  function appendToeicStreakToday() {
+    try {
+      const today = localTodayKey();
+      const raw = JSON.parse(localStorage.getItem('lexsophia.streak.v1') || '[]');
+      const arr = Array.isArray(raw) ? raw.filter(function (s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }) : [];
+      if (arr.indexOf(today) === -1) arr.push(today);
+      arr.sort();
+      const trimmed = arr.slice(-120);
+      localStorage.setItem('lexsophia.streak.v1', JSON.stringify(trimmed));
+      return trimmed;
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveLastActivity(entry) {
+    try {
+      localStorage.setItem(LAST_ACTIVITY_KEY, JSON.stringify(Object.assign({ updatedAt: new Date().toISOString() }, entry)));
+    } catch (_) {}
+  }
+
+  function syncStaticPracticeToCloud(sessionRec, studyDays, lastActivity) {
+    const sess = getStoredAuthSession();
+    if (!sess) return;
+    const headers = {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + sess.accessToken,
+      'Content-Type': 'application/json'
+    };
+    fetch(SUPABASE_URL + '/rest/v1/user_learning_state?user_id=eq.' + encodeURIComponent(sess.userId) + '&select=weak_records,career_key', {
+      method: 'GET',
+      headers: headers
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        const row = Array.isArray(rows) && rows[0] ? rows[0] : null;
+        const weakRecords = (row && row.weak_records && typeof row.weak_records === 'object') ? Object.assign({}, row.weak_records) : {};
+        const meta = (weakRecords._meta && typeof weakRecords._meta === 'object') ? Object.assign({}, weakRecords._meta) : {};
+        const prevDays = Array.isArray(meta.studyDays) ? meta.studyDays : [];
+        meta.studyDays = Array.from(new Set(prevDays.concat(studyDays || []))).sort().slice(-120);
+        const prevSessions = Array.isArray(meta.practiceSessions) ? meta.practiceSessions : [];
+        meta.practiceSessions = [sessionRec].concat(prevSessions.filter(function (s) { return s && s.id !== sessionRec.id; })).slice(0, 50);
+        if (lastActivity) meta.lastActivity = lastActivity;
+        weakRecords._meta = meta;
+        return fetch(SUPABASE_URL + '/rest/v1/user_learning_state?on_conflict=user_id', {
+          method: 'POST',
+          headers: Object.assign({}, headers, { 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify({
+            user_id: sess.userId,
+            weak_records: weakRecords,
+            career_key: row ? row.career_key : null,
+            updated_at: new Date().toISOString()
+          })
+        });
+      })
+      .catch(function () {});
+  }
+
   function recordStaticToeicSession(skill, title, correct, total) {
     const acc = total ? Math.round((correct / total) * 100) : 0;
+    const path = normalizePath(window.location.pathname || '/');
+    const part = inferToeicPartFromPath(path);
+    const nowIso = new Date().toISOString();
+    const sessionRec = {
+      id: 'toeic-' + skill + '-' + Date.now(),
+      exam: 'toeic',
+      skill: skill,
+      part: part,
+      path: path,
+      mode: 'static-practice',
+      title: title,
+      correct: correct,
+      total: total,
+      acc: acc,
+      weakestPart: null,
+      createdAt: nowIso
+    };
+
     if (window.LexSophiaProgress && typeof window.LexSophiaProgress.recordSession === 'function') {
-      window.LexSophiaProgress.recordSession({
-        exam: 'toeic',
-        skill: skill,
-        mode: 'static-practice',
-        title: title,
-        correct: correct,
-        total: total,
-        acc: acc
-      });
-      return;
+      window.LexSophiaProgress.recordSession(sessionRec);
+    } else {
+      try {
+        const key = 'lexsophia_progress_v1';
+        const raw = JSON.parse(localStorage.getItem(key) || 'null') || {};
+        const d = new Date();
+        const today = localTodayKey();
+        const yd = new Date(d.getTime());
+        yd.setDate(yd.getDate() - 1);
+        const yest = yd.getFullYear() + '-' + String(yd.getMonth() + 1).padStart(2, '0') + '-' + String(yd.getDate()).padStart(2, '0');
+        const streak = Object.assign({ count: 0, lastDate: null }, raw.streak || {});
+        if (streak.lastDate !== today) {
+          streak.count = streak.lastDate === yest ? (streak.count || 0) + 1 : 1;
+          streak.lastDate = today;
+        }
+        const sessions = Array.isArray(raw.sessions) ? raw.sessions : [];
+        sessions.unshift(sessionRec);
+        localStorage.setItem(key, JSON.stringify({
+          version: 1,
+          updatedAt: nowIso,
+          streak: streak,
+          sessions: sessions.slice(0, 120),
+          drafts: raw.drafts && typeof raw.drafts === 'object' ? raw.drafts : {},
+          weakItems: raw.weakItems && typeof raw.weakItems === 'object' ? raw.weakItems : {}
+        }));
+      } catch (_) {}
     }
+
+    const studyDays = appendToeicStreakToday();
     try {
-      const key = 'lexsophia_progress_v1';
-      const raw = JSON.parse(localStorage.getItem(key) || 'null') || {};
-      const d = new Date();
-      const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      const yd = new Date(d.getTime());
-      yd.setDate(yd.getDate() - 1);
-      const yest = yd.getFullYear() + '-' + String(yd.getMonth() + 1).padStart(2, '0') + '-' + String(yd.getDate()).padStart(2, '0');
-      const streak = Object.assign({ count: 0, lastDate: null }, raw.streak || {});
-      if (streak.lastDate !== today) {
-        streak.count = streak.lastDate === yest ? (streak.count || 0) + 1 : 1;
-        streak.lastDate = today;
-      }
-      const sessions = Array.isArray(raw.sessions) ? raw.sessions : [];
-      sessions.unshift({
-        id: 'toeic-' + skill + '-' + Date.now(),
-        exam: 'toeic',
-        skill: skill,
-        mode: 'static-practice',
-        title: title,
+      localStorage.setItem('lexsophia.selfAnalysisPractice.v1', JSON.stringify({
         correct: correct,
         total: total,
-        acc: acc,
-        weakestPart: null,
-        createdAt: new Date().toISOString()
-      });
-      localStorage.setItem(key, JSON.stringify({
-        version: 1,
-        updatedAt: new Date().toISOString(),
-        streak: streak,
-        sessions: sessions.slice(0, 120),
-        drafts: raw.drafts && typeof raw.drafts === 'object' ? raw.drafts : {},
-        weakItems: raw.weakItems && typeof raw.weakItems === 'object' ? raw.weakItems : {}
+        part: part,
+        title: title,
+        path: path,
+        source: 'static',
+        topMisses: [],
+        completedAt: nowIso
       }));
     } catch (_) {}
+
+    try {
+      const drafts = JSON.parse(localStorage.getItem(STATIC_DRAFT_KEY) || '{}') || {};
+      delete drafts[path];
+      localStorage.setItem(STATIC_DRAFT_KEY, JSON.stringify(drafts));
+    } catch (_) {}
+
+    const nextPath = inferNextStaticPath(path);
+    const lastActivity = {
+      kind: nextPath ? 'static-next' : 'static-done',
+      exam: 'toeic',
+      title: title,
+      path: nextPath || path,
+      completedPath: path,
+      detail: '前回：' + correct + ' / ' + total + '問正解（' + acc + '%）',
+      buttonLabel: nextPath ? '次のセットへ進む →' : 'もう一度演習する →',
+      updatedAt: nowIso
+    };
+    saveLastActivity(lastActivity);
+    syncStaticPracticeToCloud(sessionRec, studyDays, lastActivity);
   }
 
   function resolvePracticeAnswers(form, fieldsets) {
@@ -854,6 +1269,47 @@
     const fieldsets = Array.prototype.slice.call(form.querySelectorAll('fieldset'));
     const answers = resolvePracticeAnswers(form, fieldsets);
     if (!answers || !fieldsets.length) return;
+
+    const normPath = normalizePath(path);
+    const pageTitleClean = (document.title || 'TOEIC練習問題').split('｜')[0].trim();
+
+    try {
+      const drafts = JSON.parse(localStorage.getItem(STATIC_DRAFT_KEY) || '{}') || {};
+      const savedDraft = drafts[normPath];
+      if (savedDraft && savedDraft.answers && typeof savedDraft.answers === 'object') {
+        Object.keys(savedDraft.answers).forEach(function (name) {
+          const val = savedDraft.answers[name];
+          const radio = form.querySelector('input[type="radio"][name="' + name + '"][value="' + val + '"]');
+          if (radio) radio.checked = true;
+        });
+      }
+    } catch (_) {}
+
+    form.addEventListener('change', function (ev) {
+      if (!ev.target || ev.target.type !== 'radio') return;
+      try {
+        const fd = new FormData(form);
+        const map = {};
+        let count = 0;
+        fieldsets.forEach(function (_, idx) {
+          const v = fd.get('q' + idx);
+          if (v !== null && v !== '') { map['q' + idx] = String(v); count++; }
+        });
+        if (count > 0) {
+          const drafts = JSON.parse(localStorage.getItem(STATIC_DRAFT_KEY) || '{}') || {};
+          drafts[normPath] = { answers: map, answered: count, total: fieldsets.length, updatedAt: new Date().toISOString() };
+          localStorage.setItem(STATIC_DRAFT_KEY, JSON.stringify(drafts));
+          saveLastActivity({
+            kind: 'static-draft',
+            exam: 'toeic',
+            title: pageTitleClean,
+            path: normPath,
+            detail: count + ' / ' + fieldsets.length + '問 回答中（途中保存あり）',
+            buttonLabel: '続きから再開する →'
+          });
+        }
+      } catch (_) {}
+    });
 
     const resultEl = document.getElementById('practice-result');
 
@@ -975,22 +1431,29 @@
       clearVisualGrades();
       if (resultEl) resultEl.innerHTML = '';
       form.querySelectorAll('details.answer').forEach(function (d) { d.open = false; });
+      try {
+        const drafts = JSON.parse(localStorage.getItem(STATIC_DRAFT_KEY) || '{}') || {};
+        delete drafts[normPath];
+        localStorage.setItem(STATIC_DRAFT_KEY, JSON.stringify(drafts));
+      } catch (_) {}
     });
   }
 
   window.LexSophiaShell = {
     confirmExit: confirmExit,
-    openFeedback: openFeedbackEntry
+    openFeedback: openFeedbackEntry,
+    recordStaticToeicSession: recordStaticToeicSession
   };
 
   function init() {
-    mountExamBars();
+    mountUnifiedHeader();
     initCommandBoxes();
     mountMobileNav();
     mountFeedbackFab();
     enhanceSubpageBackLink();
     mountArticleToc();
     enhanceStaticPractice();
+    mountUnifiedFooter();
   }
 
   if (document.readyState === 'loading') {

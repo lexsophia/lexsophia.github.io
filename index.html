@@ -153,7 +153,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link rel="preload" as="script" href="assets/lexsophia-data.js">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=22">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=23">
 <style>
   :root {
     /* === Yoom Design System: Neutrals (UIの土台：70〜85%) === */
@@ -1079,7 +1079,7 @@
     margin-top: 24px; padding: 28px; border-radius: var(--radius-card-lg);
     background: var(--surface-canvas); box-shadow: var(--shadow-card); border-bottom: 0;
   }
-  .article-head h1 { margin-top: 12px; font-size: clamp(26px, 6vw, 38px); line-height: 1.3; letter-spacing: -0.04em; }
+  .article-head h1, .article-head h2 { margin-top: 12px; font-size: clamp(26px, 6vw, 38px); line-height: 1.3; letter-spacing: -0.04em; }
   .article-summary { margin-top: 14px; color: var(--ink-secondary); font-size: 15.5px; line-height: 1.85; }
   .article-body {
     margin-top: 20px; padding: 28px; border-radius: var(--radius-card-lg);
@@ -2113,7 +2113,7 @@
   #mode-select { background: var(--surface-subtle); }
   #mode-select .wrap { max-width: 840px; padding-top: 24px; padding-bottom: 64px; }
   .mode-head { margin-top: 24px; max-width: 580px; }
-  .mode-head h1 { font-size: clamp(28px, 6.4vw, 42px); line-height: 1.26; letter-spacing: -0.04em; }
+  .mode-head h1, .mode-head h2 { font-size: clamp(28px, 6.4vw, 42px); line-height: 1.26; letter-spacing: -0.04em; }
   .mode-head p { margin-top: 12px; color: var(--ink-secondary); line-height: 1.75; }
   .mode-grid { display: grid; gap: 14px; margin-top: 28px; }
   .mode-card {
@@ -2212,7 +2212,7 @@
     background: var(--surface-canvas); text-align: center; box-shadow: var(--shadow-card);
   }
   .section-break .eyebrow { font-size: 12.5px; }
-  .section-break h1 { margin-top: 14px; font-size: 30px; letter-spacing: -0.04em; }
+  .section-break h1, .section-break h2 { margin-top: 14px; font-size: 30px; letter-spacing: -0.04em; }
   .section-break p { margin-top: 10px; color: var(--ink-secondary); line-height: 1.7; }
   .section-break .btn { margin-top: 24px; }
   .section-break .btn + .btn { margin-top: 10px; }
@@ -2390,7 +2390,8 @@
     #practice-select .wrap { padding-top: 40px; padding-bottom: 108px; }
   }
   .practice-select-head { margin: 22px 0 30px; }
-  .practice-select-head h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.28; letter-spacing: -0.04em; }
+  .practice-select-head h1, .practice-select-head h2 { font-size: clamp(26px, 5vw, 38px); line-height: 1.28; letter-spacing: -0.04em; }
+  .mascot-page-title { font-size: clamp(24px, 5vw, 32px); line-height: 1.28; letter-spacing: -0.04em; }
   .practice-select-head p { margin-top: 10px; color: var(--ink-secondary); font-size: 15px; line-height: 1.75; max-width: 680px; }
   .practice-eyebrow {
     display: inline-block; padding: 4px 12px; border-radius: var(--radius-pill);
@@ -2831,7 +2832,38 @@
     box-shadow: var(--shadow-ring-subtle); transition: background-color 0.15s ease, color 0.15s ease;
   }
   .speed-chip.is-active { background: var(--ink-primary); color: #ffffff; }
-  .test-speed-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(1, 118, 240, 0.14); display: flex; align-items: center; justify-content: flex-end; }
+  .test-speed-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(1, 118, 240, 0.14); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .audio-restart-btn {
+    padding: 5px 12px; border: 0; border-radius: var(--radius-pill);
+    background: var(--surface-canvas); color: var(--ink-blue);
+    font-size: 12px; font-weight: 700; box-shadow: var(--shadow-ring-subtle);
+    transition: background-color 0.15s ease;
+  }
+  .audio-restart-btn:hover { background: var(--tint-blue-bg); }
+  .test-foot-actions { display: flex; align-items: center; gap: 10px; width: 100%; }
+  .test-foot-actions .btn { flex: 1; }
+  .test-prev-btn { flex: 0 0 auto !important; width: auto !important; padding: 12px 18px !important; white-space: nowrap; }
+  .home-empty-gate {
+    margin-top: 18px; padding: 24px 26px; border-radius: var(--radius-card-lg);
+    background: var(--surface-canvas); box-shadow: var(--shadow-card);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px 20px; flex-wrap: wrap;
+  }
+  .home-empty-gate__copy { flex: 1 1 280px; min-width: 0; }
+  .home-empty-gate__title { font-size: 16px; font-weight: 700; color: var(--ink-primary); margin: 0; }
+  .home-empty-gate__sub { margin-top: 5px; font-size: 13.5px; line-height: 1.65; color: var(--ink-secondary); }
+  .home-empty-gate__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .home-empty-gate__cta {
+    padding: 11px 20px; border: 0; border-radius: var(--radius-pill);
+    background: var(--ink-primary); color: #ffffff; font-size: 13.5px; font-weight: 700;
+    box-shadow: var(--shadow-btn); cursor: pointer;
+  }
+  .home-empty-gate__cta:hover { background: var(--ink-primary-hover); }
+  .home-empty-gate__toggle {
+    padding: 10px 16px; border: 0; border-radius: var(--radius-pill);
+    background: var(--surface-subtle); color: var(--ink-secondary); font-size: 12.5px; font-weight: 700;
+    box-shadow: var(--shadow-ring-subtle); cursor: pointer;
+  }
+  .home-empty-gate__toggle:hover { background: #e8eef5; color: var(--ink-primary); }
 
   /* ---------- 3. Lexicon 100 Speed Flashcard Trainer ---------- */
   .trainer-duo-grid {
@@ -3796,6 +3828,18 @@
         </div>
       </div>
 
+      <div class="home-empty-gate" id="home-learning-empty-gate" hidden>
+        <div class="home-empty-gate__copy">
+          <p class="home-empty-gate__title">初回診断を受けると、あなた専用の学習ダッシュボードが解放されます</p>
+          <p class="home-empty-gate__sub">連続学習カレンダー・苦手問題の自動復習・弱点カルテ・12種のフクロウ称号がすべて自動で記録されます。</p>
+        </div>
+        <div class="home-empty-gate__actions">
+          <button type="button" class="home-empty-gate__cta" id="btn-empty-gate-start">7分クイック診断を始める →</button>
+          <button type="button" class="home-empty-gate__toggle" id="btn-empty-gate-expand" aria-expanded="false" aria-controls="home-learning-body">学習ダッシュボードを先に表示 ▾</button>
+        </div>
+      </div>
+
+      <div id="home-learning-body">
       <div class="home-growth-card" id="home-growth-card">
         <div class="home-growth-top">
           <span class="streak-pill" id="home-streak-pill">
@@ -3896,6 +3940,7 @@
         </summary>
         <div class="badges-grid" id="ach-badges-grid"></div>
       </details>
+      </div>
 
       <!-- Smart PWA Add-to-Home-Screen Card -->
       <div class="pwa-card" id="pwa-install-card" hidden>
@@ -4086,7 +4131,8 @@
       <div class="home-foot-links">
         <a href="/dashboard/">マイ学習ダッシュボード</a>
         <a href="/toeic-eiken-ielts/">4試験スコア換算</a>
-        <a href="/privacy/">プライバシーポリシー・利用規約</a>
+        <a href="/privacy/">プライバシーポリシー</a>
+        <a href="/privacy/#terms">利用規約・免責事項</a>
         <button type="button" id="btn-foot-auth">アカウント・データ同期</button>
         <button type="button" id="btn-foot-feedback" hidden>フィードバック</button>
       </div>
@@ -4102,7 +4148,7 @@
   <div class="wrap">
     <button class="sub-back" id="btn-mode-back">← ホームに戻る</button>
     <div class="mode-head">
-      <h1 id="mode-title">何を診断しますか？</h1>
+      <h2 id="mode-title">何を診断しますか？</h2>
       <p>短時間のテストから、現在のスコアと優先して学ぶべき分野を分析します。</p>
     </div>
     <div class="mode-grid">
@@ -4139,7 +4185,7 @@
     <div class="mascot-page-head practice-select-head">
       <div class="mascot-page-head__copy">
         <p class="practice-eyebrow">PART PRACTICE &amp; TOPIC DRILLS</p>
-        <h1 id="practice-select-title" tabindex="-1">どのパートを練習しますか？</h1>
+        <h2 id="practice-select-title" tabindex="-1">どのパートを練習しますか？</h2>
       </div>
       <img loading="lazy" class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
     </div>
@@ -4182,7 +4228,7 @@
 <!-- ============================================================ -->
 <section id="qualification-entry" class="screen" aria-labelledby="qualification-title">
  <div class="wrap"><button type="button" class="sub-back" id="qual-back">← 診断モードに戻る</button>
- <p class="qual-kicker">診断の前に · 任意</p><h1 id="qualification-title" tabindex="-1">これまでの英語資格を<br>記録しませんか？</h1>
+ <p class="qual-kicker">診断の前に · 任意</p><h2 id="qualification-title" tabindex="-1">これまでの英語資格を<br>記録しませんか？</h2>
  <p class="qual-intro">持っている資格を選んでください。複数選択できます。<br>資格がない方・入力したくない方は、そのままスキップできます。</p>
  <form id="qual-form" novalidate><div class="qual-card"><label class="qual-toggle"><input type="checkbox" id="qual-toeic" aria-controls="qual-toeic-fields">TOEIC L&R</label><div class="qual-fields" id="qual-toeic-fields" hidden><label for="qual-toeic-score">合計スコア（任意）<input id="qual-toeic-score" type="number" min="10" max="990" step="5" placeholder="例：650" inputmode="numeric"></label><label for="qual-toeic-date">受験年月（任意）<input type="month" id="qual-toeic-date"></label></div></div><div class="qual-card"><label class="qual-toggle"><input type="checkbox" id="qual-eiken" aria-controls="qual-eiken-fields">英検</label><div class="qual-fields" id="qual-eiken-fields" hidden><label for="qual-eiken-score">取得級（任意）<select id="qual-eiken-score"><option value="">選択しない</option><option>5級</option><option>4級</option><option>3級</option><option>準2級</option><option>準2級プラス</option><option>2級</option><option>準1級</option><option>1級</option></select></label><label for="qual-eiken-date">受験年月（任意）<input type="month" id="qual-eiken-date"></label></div></div><div class="qual-card"><label class="qual-toggle"><input type="checkbox" id="qual-ielts" aria-controls="qual-ielts-fields">IELTS</label><div class="qual-fields" id="qual-ielts-fields" hidden><label for="qual-ielts-score">Overallスコア（任意）<input id="qual-ielts-score" type="number" min="0" max="9" step="0.5" placeholder="例：6.5" inputmode="decimal"></label><label for="qual-ielts-date">受験年月（任意）<input type="month" id="qual-ielts-date"></label></div></div>
  <p class="qual-note">入力内容はこのブラウザ内のみに保存し、今回の診断履歴に添えます。外部への送信や予想スコアの計算には使用しません。共用端末ではスキップしてください。</p>
@@ -4194,7 +4240,7 @@
 <section id="lp-feedback" class="screen" aria-labelledby="lp-feedback-title"><div class="wrap lp-wrap">
 <div class="mascot-page-head">
   <div class="mascot-page-head__copy">
-    <p class="qual-kicker">PART PRACTICE</p><h1 id="lp-feedback-title" tabindex="-1">答え合わせ</h1>
+    <p class="qual-kicker">PART PRACTICE</p><h2 class="mascot-page-title" id="lp-feedback-title" tabindex="-1">答え合わせ</h1>
     <p class="qual-note">診断と共通の問題を使用しています。英文・和訳・解説で復習しましょう。</p>
   </div>
   <img loading="lazy" class="mascot-page-head__img" id="lp-feedback-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
@@ -4203,7 +4249,7 @@
 <section id="lp-results" class="screen" aria-labelledby="lp-results-title"><div class="wrap lp-wrap">
 <div class="mascot-page-head">
   <div class="mascot-page-head__copy">
-    <p class="qual-kicker">PRACTICE COMPLETE</p><h1 id="lp-results-title" tabindex="-1">おつかれさまでした！</h1><p id="lp-score" class="lp-summary"></p><p class="qual-note">練習の正答率です。TOEICの予想スコアには換算しません。</p>
+    <p class="qual-kicker">PRACTICE COMPLETE</p><h2 class="mascot-page-title" id="lp-results-title" tabindex="-1">おつかれさまでした！</h1><p id="lp-score" class="lp-summary"></p><p class="qual-note">練習の正答率です。TOEICの予想スコアには換算しません。</p>
   </div>
   <img loading="lazy" class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
 </div>
@@ -4213,7 +4259,7 @@
 <div class="mascot-page-head">
   <div class="mascot-page-head__copy">
     <p class="qual-kicker">PART 5 TIME ATTACK</p>
-    <h1 id="sprint-res-title" tabindex="-1">タイムアタック結果</h1>
+    <h2 class="mascot-page-title" id="sprint-res-title" tabindex="-1">タイムアタック結果</h1>
     <p class="qual-note" id="sprint-res-note">1問20秒のスピード特訓結果です。</p>
   </div>
   <img loading="lazy" class="mascot-page-head__img" id="sprint-res-owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
@@ -4249,7 +4295,7 @@
     <div class="mascot-page-head">
       <div class="mascot-page-head__copy">
         <p class="qual-kicker">CLOZE DICTATION GYM</p>
-        <h1 id="dict-title" tabindex="-1">穴埋めディクテーション</h1>
+        <h2 class="mascot-page-title" id="dict-title" tabindex="-1">穴埋めディクテーション</h1>
         <p class="qual-note">音声を聞いて、空欄に入る2〜3語をタップまたは入力してください。</p>
       </div>
       <img loading="lazy" class="mascot-page-head__img" id="dict-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
@@ -4318,11 +4364,14 @@
         </div>
       </div>
       <div class="test-speed-row" id="test-speed-row" hidden>
+        <button type="button" class="audio-restart-btn" id="btn-audio-restart">↺ 最初から再生</button>
         <div class="speed-chips" role="group" aria-label="練習用の再生速度">
           <span class="speed-chips__label">速度:</span>
+          <button type="button" class="speed-chip" data-audio-rate="0.75">0.75×</button>
           <button type="button" class="speed-chip" data-audio-rate="0.85">0.85×</button>
           <button type="button" class="speed-chip is-active" data-audio-rate="1">1.0×</button>
           <button type="button" class="speed-chip" data-audio-rate="1.2">1.2×</button>
+          <button type="button" class="speed-chip" data-audio-rate="1.5">1.5×</button>
         </div>
       </div>
       <button class="audio-skip" id="btn-audio-skip" type="button" hidden>この問題をスキップ <span>開発用</span></button>
@@ -4341,7 +4390,10 @@
   <div class="test-foot">
     <div class="inner">
       <p class="hint" id="hint">回答を選択してください</p>
-      <button class="btn" id="btn-next" disabled>次へ</button>
+      <div class="test-foot-actions">
+        <button class="btn btn--ghost test-prev-btn" id="btn-prev" type="button" hidden>← 前の問題</button>
+        <button class="btn" id="btn-next" disabled>次へ</button>
+      </div>
       <p class="kbd-hint" aria-hidden="true"><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd> 選択 · <kbd>Enter</kbd> 次へ · <kbd>R</kbd> 音声 · <kbd>F</kbd> 保存</p>
     </div>
   </div>
@@ -4359,7 +4411,7 @@
         <img loading="lazy" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
       </div>
       <p class="eyebrow">Listening完了</p>
-      <h1 id="transition-title">続いてReadingです</h1>
+      <h2 id="transition-title">続いてReadingです</h2>
       <p id="transition-summary">Listeningの回答は保存されました。準備ができたらReadingを始めてください。</p>
       <button class="btn" id="btn-start-reading-section">Readingを始める</button>
       <button class="btn btn--ghost" id="btn-section-home">診断を中断してホームへ</button>
@@ -4374,7 +4426,7 @@
   <div class="wrap">
     <div class="mascot-page-head">
       <div class="mascot-page-head__copy">
-        <h1 id="res-title" class="res-title">診断結果</h1>
+        <h2 id="res-title" class="res-title">診断結果</h2>
         <p class="res-lede">20問の回答結果をもとに算出した予測値です。公式スコアではありません。</p>
       </div>
       <img loading="lazy" class="mascot-page-head__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
@@ -4510,7 +4562,7 @@
   <div class="wrap">
     <div class="mascot-page-head">
       <div class="mascot-page-head__copy">
-        <h1 id="audio-results-title" class="res-title">診断結果</h1>
+        <h2 id="audio-results-title" class="res-title">診断結果</h2>
         <p class="res-lede" id="audio-results-lede">回答結果をもとに算出した予測値です。公式スコアではありません。</p>
       </div>
       <img loading="lazy" class="mascot-page-head__img" id="audio-results-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
@@ -4635,7 +4687,7 @@
     <button class="rv-back mat-back" id="btn-mat-back">← 診断結果に戻る</button>
     <div class="mascot-page-head">
       <div class="mascot-page-head__copy">
-        <h1 id="mat-title" class="res-title">あなたに合う教材を選定</h1>
+        <h2 id="mat-title" class="res-title">あなたに合う教材を選定</h2>
         <p class="res-lede" id="mat-lede">スコアと弱点をもとに教材を選定</p>
       </div>
       <img class="mascot-page-head__img" src="img/owl-pink.png" alt="" width="236" height="320" loading="lazy" decoding="async">
@@ -4689,7 +4741,7 @@
   <div class="wrap">
     <button class="sub-back" id="btn-book-back">← ホームに戻る</button>
     <p class="content-count">BOOK GUIDE · 10冊</p>
-    <h1 class="sub-title" id="book-guide-title">目的から選ぶTOEIC教材</h1>
+    <h2 class="sub-title" id="book-guide-title">目的から選ぶTOEIC教材</h2>
     <p class="sub-lede">LexSophiaの診断で実際におすすめ候補として使う教材です。現在地と弱点に合う一冊から始められるよう、役割を分けています。</p>
     <p class="affiliate-placeholder">各教材の「Amazonで見る」から商品ページが別タブで開きます。価格・在庫・版の詳細はAmazonでご確認ください。教材はスコア帯と学習目的に合わせて選びましょう。</p>
     <p class="rec-disclosure" id="book-affiliate-disclosure" hidden>広告・アフィリエイトリンクを含みます。Amazonのアソシエイトとして、LexSophiaは適格販売により収入を得ています。</p>
@@ -4704,7 +4756,7 @@
   <div class="wrap">
     <button class="sub-back" id="btn-articles-back">← ホームに戻る</button>
     <p class="content-count">LEARNING JOURNAL · 10本</p>
-    <h1 class="sub-title" id="articles-title">TOEIC学習記事</h1>
+    <h2 class="sub-title" id="articles-title">TOEIC学習記事</h2>
     <p class="sub-lede">解き方を暗記するだけでなく、間違えた理由を次の正解に変えるための実践ガイドです。</p>
     <div class="article-list" id="article-list"></div>
   </div>
@@ -4716,7 +4768,7 @@
     <article>
       <header class="article-head">
         <p class="article-kicker" id="article-kicker"></p>
-        <h1 id="article-title"></h1>
+        <h2 id="article-title"></h2>
         <p class="article-summary" id="article-summary"></p>
         <p class="article-meta" id="article-meta"></p>
       </header>
@@ -4737,7 +4789,7 @@
 <section id="career" class="screen" aria-labelledby="career-title">
   <div class="wrap">
     <button class="rv-back career-back" id="btn-career-back">← 診断結果に戻る</button>
-    <h1 id="career-title" class="res-title">このスコア、就活ではどう？</h1>
+    <h2 id="career-title" class="res-title">このスコア、就活ではどう？</h2>
     <p class="res-lede" id="career-lede">まず、志望業界を選んでください。</p>
     <p class="res-lede" id="career-step" hidden>この業界で参考になる水準を表示しています。</p>
     <div class="ind-grid" id="career-industries"></div>
@@ -4809,7 +4861,7 @@
 <section id="history" class="screen" aria-labelledby="history-title">
   <div class="wrap">
     <button class="sub-back" id="btn-history-back">← ホームに戻る</button>
-    <h1 class="sub-title" id="history-title">自己分析・学習カルテ</h1>
+    <h2 class="sub-title" id="history-title">自己分析・学習カルテ</h2>
     <p class="sub-lede">診断の結果から、次に練習するパートや前回からの変化を確認できます。</p>
 
     <div class="history-summary">
@@ -4973,6 +5025,11 @@
       <div class="history-list" id="history-list"></div>
     </div>
 
+    <div class="history-section" id="static-practice-history-sec" hidden>
+      <h2>パート別・静的演習の履歴</h2>
+      <div class="history-list" id="static-practice-history-list"></div>
+    </div>
+
     <div class="account-card" id="account-card">
       <div class="account-card-head">
         <h2>アカウント・クラウド同期</h2>
@@ -4998,7 +5055,7 @@
 <section id="weak-results" class="screen" aria-labelledby="weak-title">
   <div class="wrap">
     <button class="sub-back" id="btn-weak-home-back">← ホームに戻る</button>
-    <h1 class="sub-title" id="weak-title">苦手問題の復習結果</h1>
+    <h2 class="sub-title" id="weak-title">苦手問題の復習結果</h2>
     <p class="sub-lede">2回連続で正解すると、その問題は苦手リストから卒業します。</p>
 
     <div class="weak-result-card">
@@ -5588,6 +5645,8 @@ const state = {
   playedAudioItems: new Set(),
   playedListeningPassages: new Set(),
   speaking: false,
+  audioPaused: false,
+  audioPendingResumeFn: null,
   speechRun: 0,
   activeAudio: null,
   audioGapTimer: null,
@@ -5995,6 +6054,12 @@ function openPracticeSelect(updateRoute = true) {
 
 function routeFromHash() {
   const hash = location.hash.replace(/^#/, '');
+  if (hash === 'auth') {
+    document.title = DEFAULT_PAGE_TITLE;
+    showScreen('home');
+    setTimeout(() => { if (typeof openAuthModal === 'function') openAuthModal(cloudUser ? 'account' : 'login'); }, 60);
+    return;
+  }
   if (hash === 'diagnosis') { document.title = DEFAULT_PAGE_TITLE; showScreen('mode-select'); return; }
   if (hash === 'practice') { openPracticeSelect(false); return; }
   if (hash === 'analytics' || hash === 'history') { openHistory('home', false); return; }
@@ -6082,10 +6147,35 @@ function getStoredStreakDays() {
   return Array.isArray(raw) ? raw.filter(s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)) : [];
 }
 
+function getStaticToeicSessions() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('lexsophia_progress_v1') || 'null');
+    if (!raw || !Array.isArray(raw.sessions)) return [];
+    return raw.sessions.filter(s => s && s.exam === 'toeic');
+  } catch (e) {
+    return [];
+  }
+}
+
+function getLastActivity() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('lexsophia.lastActivity.v1') || 'null');
+    if (!raw || !raw.path || !raw.updatedAt) return null;
+    if (Date.now() - Date.parse(raw.updatedAt) > 14 * 86400000) return null;
+    return raw;
+  } catch (e) {
+    return null;
+  }
+}
+
 function getAllStudyDaySet() {
   const set = new Set(getStoredStreakDays());
   getHistory().forEach(item => {
     const k = item && item.takenAt ? localDateKey(item.takenAt) : null;
+    if (k) set.add(k);
+  });
+  getStaticToeicSessions().forEach(s => {
+    const k = s && s.createdAt ? localDateKey(s.createdAt) : null;
     if (k) set.add(k);
   });
   return set;
@@ -6672,10 +6762,14 @@ function mergeWeakMaps(localMap, cloudMap) {
 function buildCloudWeakPayload(weakObj, goalScore, streakDays) {
   const payload = Object.assign({}, weakObj || {});
   delete payload._meta;
-  if (goalScore || (streakDays && streakDays.length > 0)) {
+  const practiceSessions = getStaticToeicSessions().slice(0, 50);
+  const lastActivity = getLastActivity();
+  if (goalScore || (streakDays && streakDays.length > 0) || practiceSessions.length > 0 || lastActivity) {
     payload._meta = {
       targetScore: goalScore || null,
-      studyDays: streakDays || []
+      studyDays: streakDays || [],
+      practiceSessions: practiceSessions,
+      lastActivity: lastActivity || null
     };
   }
   return payload;
@@ -6790,6 +6884,34 @@ async function syncCloudLearningState(cloudHistoryRows) {
     const cloudDays = (cloudMeta && Array.isArray(cloudMeta.studyDays))
       ? cloudMeta.studyDays.filter(s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)) : [];
     const mergedDays = Array.from(new Set([...getStoredStreakDays(), ...cloudDays])).sort().slice(-120);
+
+    // Merge static/multi-exam practice sessions from cloud into local unified progress store
+    if (cloudMeta && Array.isArray(cloudMeta.practiceSessions) && cloudMeta.practiceSessions.length > 0) {
+      if (window.LexSophiaProgress && typeof window.LexSophiaProgress.mergeSessions === 'function') {
+        window.LexSophiaProgress.mergeSessions(cloudMeta.practiceSessions);
+      } else {
+        try {
+          const cur = JSON.parse(localStorage.getItem('lexsophia_progress_v1') || 'null') || { version: 1, streak: { count: 0, lastDate: null }, sessions: [], drafts: {}, weakItems: {} };
+          const curList = Array.isArray(cur.sessions) ? cur.sessions : [];
+          const seen = new Set(curList.map(s => (s.id || '') + '|' + (s.createdAt || '')));
+          cloudMeta.practiceSessions.forEach(s => {
+            if (!s || !s.exam) return;
+            const k = (s.id || '') + '|' + (s.createdAt || '');
+            if (!seen.has(k)) { seen.add(k); curList.push(s); }
+          });
+          curList.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+          cur.sessions = curList.slice(0, 120);
+          cur.updatedAt = new Date().toISOString();
+          localStorage.setItem('lexsophia_progress_v1', JSON.stringify(cur));
+        } catch (e) {}
+      }
+    }
+    if (cloudMeta && cloudMeta.lastActivity && cloudMeta.lastActivity.updatedAt) {
+      const localLast = getLastActivity();
+      if (!localLast || Date.parse(cloudMeta.lastActivity.updatedAt) > Date.parse(localLast.updatedAt || 0)) {
+        try { localStorage.setItem('lexsophia.lastActivity.v1', JSON.stringify(cloudMeta.lastActivity)); } catch (e) {}
+      }
+    }
 
     writeStored(STORAGE_KEYS.weak, mergedWeak);
     if (mergedCareer) writeStored(STORAGE_KEYS.career, mergedCareer);
@@ -7247,12 +7369,24 @@ function syncTopBannersWrap() {
   wrap.hidden = !(hasResume || hasReturn);
 }
 
+let homeEmptyGateExpanded = false;
+
 function refreshHomeLearning() {
   const history = getHistory();
+  const staticSessions = getStaticToeicSessions();
   const weak = activeWeakRecords();
   const streak = getStreakStats();
   const target = getTargetScore();
   const goalInfo = computeGoalProgress(history, target);
+
+  // Item 11: Progressive disclosure of empty dashboard for undiagnosed first-time visitors
+  const hasLearningData = history.length > 0 || staticSessions.length > 0 || weak.length > 0 || streak.totalDays > 0;
+  const emptyGate = $('home-learning-empty-gate');
+  const learningBody = $('home-learning-body');
+  if (emptyGate && learningBody) {
+    emptyGate.hidden = hasLearningData;
+    learningBody.hidden = !hasLearningData && !homeEmptyGateExpanded;
+  }
 
   const weakBtn = $('btn-weak-home');
   weakBtn.disabled = weak.length === 0;
@@ -7295,14 +7429,14 @@ function refreshHomeLearning() {
 
   const returnStrip = $('home-return-strip');
   if (returnStrip) {
-    const hasActivity = history.length > 0 || weak.length > 0 || streak.totalDays > 0;
+    const hasActivity = history.length > 0 || staticSessions.length > 0 || weak.length > 0;
     returnStrip.hidden = !hasActivity;
     if (hasActivity) {
       if ($('ret-streak')) $('ret-streak').textContent = `${streak.streak}日`;
       if ($('ret-score')) {
         $('ret-score').textContent = history.length
           ? `${history[0].score}${history[0].maxScore === 495 ? '/495' : '点'}`
-          : '未受験';
+          : (staticSessions.length ? `演習 ${staticSessions[0].acc}%` : '未受験');
       }
       if ($('ret-weak')) $('ret-weak').textContent = `${weak.length}問`;
       if ($('ret-goal')) {
@@ -8228,7 +8362,7 @@ function printWeakStudySheet() {
   const html = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>LexSophia 弱点復習シート (${dateStr})</title><style>` +
     `@page{size:A4;margin:14mm;}body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;color:#0f172a;line-height:1.6;margin:0;padding:18px;max-width:820px;margin:0 auto;}` +
     `.head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:16px;}` +
-    `.head h1{font-size:18px;margin:0;}.head span{font-size:12px;color:#475569;}` +
+    `.head h2{font-size:18px;margin:0;}.head span{font-size:12px;color:#475569;}` +
     `.q-card{border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:12px;break-inside:avoid;}` +
     `.q-meta{display:flex;justify-content:space-between;font-size:12px;color:#0176f0;margin-bottom:6px;}` +
     `.q-text{font-size:13.5px;font-weight:700;margin:0 0 8px;}` +
@@ -8239,7 +8373,7 @@ function printWeakStudySheet() {
     `.no-print button{padding:8px 16px;border:0;border-radius:999px;background:#0f172a;color:#fff;font-weight:700;cursor:pointer;}` +
     `@media print{.no-print{display:none;}}</style></head><body>` +
     `<div class="no-print"><span>ブラウザの印刷ダイアログから「PDFに保存」または印刷ができます。</span><button onclick="window.print()">印刷 / PDF保存</button></div>` +
-    `<div class="head"><h1>LexSophia 自分専用・弱点復習シート（全${items.length}問）</h1><span>作成日：${dateStr} · mylexsophia.com</span></div>` +
+    `<div class="head"><h2>LexSophia 自分専用・弱点復習シート（全${items.length}問）</h2><span>作成日：${dateStr} · mylexsophia.com</span></div>` +
     cardsHtml + `</body></html>`;
 
   const w = window.open('', '_blank');
@@ -8271,8 +8405,36 @@ function renderHistory() {
   if ($('h-streak')) $('h-streak').textContent = `${streak.streak}日`;
   if ($('h-streak-sub')) $('h-streak-sub').textContent = streak.studiedToday ? `今日達成 ✓ · 累計${streak.totalDays}日` : `累計 ${streak.totalDays}日`;
 
-  if ($('h-count')) $('h-count').textContent = `${history.length}回`;
+  const staticSessions = getStaticToeicSessions();
+  if ($('h-count')) {
+    $('h-count').textContent = staticSessions.length > 0
+      ? `${history.length}回 · 演習${staticSessions.length}`
+      : `${history.length}回`;
+  }
   if ($('h-weak-sub')) $('h-weak-sub').textContent = `要復習 ${weak.length}問`;
+
+  const spSec = $('static-practice-history-sec');
+  const spList = $('static-practice-history-list');
+  if (spSec && spList) {
+    spSec.hidden = staticSessions.length === 0;
+    if (staticSessions.length > 0) {
+      spList.innerHTML = staticSessions.slice(0, 12).map(s => {
+        const dt = s.createdAt ? formatShortChartDate(s.createdAt) : '';
+        const titleTxt = escapeHtml(s.title || (s.part ? `Part ${s.part} 練習問題` : 'TOEIC演習'));
+        const href = s.path ? escapeHtml(s.path) : '/practice/';
+        return `<div class="history-item">` +
+          `<div class="history-top">` +
+            `<div><span class="history-mode">${s.part ? `Part ${s.part} 演習` : 'TOEIC 演習'}</span><span class="history-date">${escapeHtml(dt)}</span></div>` +
+            `<strong class="history-score">${s.acc}%<small style="font-size:12px;color:var(--ink-muted)"> (${s.correct}/${s.total})</small></strong>` +
+          `</div>` +
+          `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px">` +
+            `<span style="font-size:13px;color:var(--ink-secondary)">${titleTxt}</span>` +
+            `<a href="${href}" style="font-size:12.5px;font-weight:700;color:var(--ink-blue);text-decoration:none">もう一度解く →</a>` +
+          `</div>` +
+        `</div>`;
+      }).join('');
+    }
+  }
 
   if (history.length > 0) {
     const latest = history[0];
@@ -8610,10 +8772,22 @@ function speechSupported() {
   return 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 }
 
+function setAudioPlayButtonIcon(mode) {
+  const btn = $('btn-audio');
+  if (!btn) return;
+  const isPause = mode === 'pause';
+  btn.innerHTML = isPause
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  btn.setAttribute('aria-label', isPause ? '音声を一時停止' : '音声を再生');
+}
+
 function stopSpeech() {
   state.speechRun++;
   clearTimeout(state.audioGapTimer);
   state.audioGapTimer = null;
+  state.audioPendingResumeFn = null;
+  state.audioPaused = false;
   if (state.activeAudio) {
     state.activeAudio.pause();
     state.activeAudio.removeAttribute('src');
@@ -8622,6 +8796,7 @@ function stopSpeech() {
   }
   if (speechSupported()) window.speechSynthesis.cancel();
   state.speaking = false;
+  setAudioPlayButtonIcon('play');
   const rvBtn = $('btn-rv-audio');
   if (rvBtn) {
     rvBtn.classList.remove('is-playing');
@@ -8762,7 +8937,10 @@ function restoreAudioButton(q, completed) {
   const set = isSet ? currentListeningSet(q) : [q];
   btn.disabled = false;
   state.speaking = false;
+  state.audioPaused = false;
+  state.audioPendingResumeFn = null;
   state.activeAudio = null;
+  setAudioPlayButtonIcon('play');
   $('audio-title').textContent = completed ? (isSet ? '設問音声をもう一度聞く' : 'もう一度聞く') : '音声を再生';
   $('audio-status').textContent = completed ? (isSet ? `${set.length}問すべて回答してください` : '回答を選択してください') : '再生後に回答を選択できます';
   if (completed) {
@@ -8825,6 +9003,7 @@ function playStoredAudio(q, run, onUnavailable) {
 
   const playNext = () => {
     if (failed || run !== state.speechRun) return;
+    state.audioPendingResumeFn = null;
     if (index >= sequence.length) {
       restoreAudioButton(q, true);
       return;
@@ -8841,6 +9020,7 @@ function playStoredAudio(q, run, onUnavailable) {
       if (q.part === 2 && clipIndex === 0) gap = 800;
       if (clip.kind === 'passage') gap = next && next.kind === 'passage' ? 450 : 900;
       if (clip.kind === 'question' && next && next.kind === 'question') gap = 700;
+      state.audioPendingResumeFn = playNext;
       state.audioGapTimer = setTimeout(playNext, gap);
     };
     player.src = EMBEDDED_AUDIO[clip.src] || clip.src;
@@ -8857,15 +9037,54 @@ function playStoredAudio(q, run, onUnavailable) {
 
 function speakCurrentAudio() {
   const q = state.questions[state.index];
-  if (!q || questionSection(q) !== 'listening' || state.speaking) return;
+  if (!q || questionSection(q) !== 'listening') return;
+  const isPractice = state.mode !== 'diagnostic';
+  const isSet = isListeningSetQuestion(q);
+
+  if (state.speaking) {
+    if (!isPractice) return;
+    if (!state.audioPaused) {
+      if (state.audioGapTimer) {
+        clearTimeout(state.audioGapTimer);
+        state.audioGapTimer = null;
+      }
+      if (state.activeAudio && !state.activeAudio.paused) {
+        state.activeAudio.pause();
+      } else if (speechSupported() && window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+      }
+      state.audioPaused = true;
+      setAudioPlayButtonIcon('play');
+      $('audio-title').textContent = '一時停止中（タップで再開）';
+      $('audio-status').textContent = '再生ボタンで続きから再開、↺で最初から再生できます';
+      return;
+    }
+    state.audioPaused = false;
+    setAudioPlayButtonIcon('pause');
+    $('audio-title').textContent = '再生中…（タップで一時停止）';
+    $('audio-status').textContent = isSet ? `${currentListeningSet(q).length}問の選択肢を見ながら回答できます` : '高品質音声を再生しています';
+    if (state.audioPendingResumeFn) {
+      const fn = state.audioPendingResumeFn;
+      state.audioPendingResumeFn = null;
+      fn();
+    } else if (state.activeAudio) {
+      state.activeAudio.playbackRate = effectiveAudioRate();
+      const resumed = state.activeAudio.play();
+      if (resumed && typeof resumed.catch === 'function') resumed.catch(() => {});
+    } else if (speechSupported() && window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    return;
+  }
 
   if (state.mode === 'part-practice') state.playedListeningPassages.delete(q.audioId);
   stopSpeech();
   state.speaking = true;
+  state.audioPaused = false;
   const run = state.speechRun;
-  $('btn-audio').disabled = true;
-  $('audio-title').textContent = '再生中…';
-  const isSet = isListeningSetQuestion(q);
+  $('btn-audio').disabled = !isPractice;
+  setAudioPlayButtonIcon(isPractice ? 'pause' : 'play');
+  $('audio-title').textContent = isPractice ? '再生中…（タップで一時停止）' : '再生中…';
   $('audio-status').textContent = isSet ? `${currentListeningSet(q).length}問の選択肢を見ながら回答できます` : '高品質音声を再生しています';
   setListeningChoicesEnabled(true);
   if (isSet) updateListeningSetProgress();
@@ -8939,6 +9158,12 @@ function renderDiagnosticQuestion() {
 
   $('audio-panel').hidden = !isListening;
   if ($('test-speed-row')) $('test-speed-row').hidden = !isListening || state.mode === 'diagnostic';
+  const prevBtn = $('btn-prev');
+  if (prevBtn) {
+    const allowPrev = state.mode !== 'diagnostic' && state.mode !== 'sprint';
+    prevBtn.hidden = !allowPrev;
+    prevBtn.disabled = !allowPrev || state.index <= 0;
+  }
   $('btn-audio-skip').hidden = !isListening || !developerSkipEnabled();
   $('btn-audio-skip').innerHTML = isSet
     ? `この${set.length}問をスキップ <span>開発用</span>`
@@ -8991,9 +9216,37 @@ function renderDiagnosticQuestion() {
   }
 
   const next = $('btn-next');
-  next.disabled = true;
+  const prevChoice = state.mode !== 'diagnostic' ? state.responses[state.index]?.choice : null;
+  if (prevChoice != null && prevChoice >= 0 && prevChoice < q.choices.length) {
+    state.selected = prevChoice;
+    document.querySelectorAll('#choices .choice').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.index === prevChoice)));
+    next.disabled = false;
+    $('hint').textContent = '';
+  } else {
+    next.disabled = true;
+    $('hint').textContent = '回答を選択してください';
+  }
   next.textContent = n === total ? '結果を見る' : '次へ';
-  $('hint').textContent = '回答を選択してください';
+}
+
+function prevQuestion() {
+  if (state.mode === 'diagnostic' || state.mode === 'sprint' || state.index <= 0) return;
+  stopSpeech();
+  let target = state.index - 1;
+  const prevQ = state.questions[target];
+  if (prevQ && isListeningSetQuestion(prevQ)) {
+    while (target > 0 && state.questions[target - 1].part === prevQ.part && state.questions[target - 1].audioId === prevQ.audioId) {
+      target--;
+    }
+  } else if (prevQ && state.mode === 'part-practice' && prevQ.part >= 6 && prevQ.passageId) {
+    while (target > 0 && state.questions[target - 1].part === prevQ.part && state.questions[target - 1].passageId === prevQ.passageId) {
+      target--;
+    }
+  }
+  state.index = target;
+  listeningPracticeChecked = false;
+  renderQuestion();
+  window.scrollTo(0, 0);
 }
 
 function selectChoice(i) {
@@ -10785,6 +11038,15 @@ $('btn-mode-reading').addEventListener('click', () => startDiagnosticDirect(star
 $('btn-mode-listening').addEventListener('click', () => startDiagnosticDirect(startListeningDiagnostic));
 $('btn-mode-combined').addEventListener('click', () => startDiagnosticDirect(startCombinedDiagnostic));
 $('btn-audio').addEventListener('click', speakCurrentAudio);
+if ($('btn-audio-restart')) {
+  $('btn-audio-restart').addEventListener('click', () => {
+    if (state.mode === 'diagnostic') return;
+    const q = state.questions[state.index];
+    if (!q || questionSection(q) !== 'listening') return;
+    stopSpeech();
+    speakCurrentAudio();
+  });
+}
 $('btn-audio-skip').addEventListener('click', skipCurrentQuestionForDevelopment);
 $('btn-start-reading-section').addEventListener('click', () => {
   saveActiveSession('test');
@@ -10799,6 +11061,7 @@ if ($('btn-exit-save')) $('btn-exit-save').addEventListener('click', saveAndExit
 $('exit-dialog').addEventListener('click', e => {
   if (e.target === $('exit-dialog')) closeExitDialog();
 });
+if ($('btn-prev')) $('btn-prev').addEventListener('click', prevQuestion);
 $('btn-next').addEventListener('click', nextQuestion);
 $('btn-weak-home').addEventListener('click', startWeakPractice);
 $('btn-quick-review-home').addEventListener('click', startQuickReview);
@@ -11081,15 +11344,33 @@ function refreshResumeBanner() {
   const banner = $('resume-banner');
   if (!banner) return;
   const saved = getValidSavedSession();
-  if (!saved) {
-    banner.hidden = true;
+  const resumeBtn = $('btn-resume-test');
+  const kicker = banner.querySelector('.resume-banner__kicker');
+  if (saved) {
+    const label = assessmentModeLabel(saved.assessmentMode, saved.isQuick);
+    if (kicker) kicker.textContent = 'AUTO-SAVED · 途中保存あり';
+    $('resume-banner-title').textContent = `中断中の「${label}診断」があります（${saved.index} / ${saved.questions.length}問 回答済み）`;
+    $('resume-banner-sub').textContent = `経過 ${fmtDuration(saved.elapsedSeconds || 0)} · 回答データを保持しています`;
+    if (resumeBtn) resumeBtn.textContent = '続きから再開する →';
+    banner.dataset.resumeKind = 'spa';
+    banner.dataset.resumeHref = '';
+    banner.hidden = false;
     syncTopBannersWrap();
     return;
   }
-  const label = assessmentModeLabel(saved.assessmentMode, saved.isQuick);
-  $('resume-banner-title').textContent = `中断中の「${label}診断」があります（${saved.index} / ${saved.questions.length}問 回答済み）`;
-  $('resume-banner-sub').textContent = `経過 ${fmtDuration(saved.elapsedSeconds || 0)} · 回答データを保持しています`;
-  banner.hidden = false;
+  const last = getLastActivity();
+  if (last && last.path) {
+    if (kicker) kicker.textContent = last.kind === 'static-draft' ? 'AUTO-SAVED · 演習の途中保存' : 'CONTINUE · 前回の続きから';
+    $('resume-banner-title').textContent = last.title || '前回の演習から再開できます';
+    $('resume-banner-sub').textContent = last.detail || '前回の続きからすぐに再開できます';
+    if (resumeBtn) resumeBtn.textContent = last.buttonLabel || '前回の続きから再開 →';
+    banner.dataset.resumeKind = 'link';
+    banner.dataset.resumeHref = last.path;
+    banner.hidden = false;
+    syncTopBannersWrap();
+    return;
+  }
+  banner.hidden = true;
   syncTopBannersWrap();
 }
 
@@ -11127,11 +11408,40 @@ function resumeSavedSession() {
   }
 }
 
-if ($('btn-resume-test')) $('btn-resume-test').addEventListener('click', resumeSavedSession);
+if ($('btn-resume-test')) {
+  $('btn-resume-test').addEventListener('click', () => {
+    const banner = $('resume-banner');
+    if (banner && banner.dataset.resumeKind === 'link' && banner.dataset.resumeHref) {
+      window.location.href = banner.dataset.resumeHref;
+      return;
+    }
+    resumeSavedSession();
+  });
+}
 if ($('btn-discard-resume')) {
   $('btn-discard-resume').addEventListener('click', () => {
-    clearActiveSession();
+    const banner = $('resume-banner');
+    if (banner && banner.dataset.resumeKind === 'link') {
+      try { localStorage.removeItem('lexsophia.lastActivity.v1'); } catch (e) {}
+    } else {
+      clearActiveSession();
+    }
     refreshResumeBanner();
+  });
+}
+if ($('btn-empty-gate-start')) {
+  $('btn-empty-gate-start').addEventListener('click', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
+}
+if ($('btn-empty-gate-expand')) {
+  $('btn-empty-gate-expand').addEventListener('click', () => {
+    homeEmptyGateExpanded = !homeEmptyGateExpanded;
+    const body = $('home-learning-body');
+    const btn = $('btn-empty-gate-expand');
+    if (body) body.hidden = !homeEmptyGateExpanded;
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(homeEmptyGateExpanded));
+      btn.textContent = homeEmptyGateExpanded ? '学習ダッシュボードを折りたたむ ▴' : '学習ダッシュボードを先に表示 ▾';
+    }
   });
 }
 document.addEventListener('visibilitychange', () => {
@@ -11147,7 +11457,7 @@ state.audioRate = 1.0;
 
 function setAudioPlaybackRate(rate) {
   const r = Number(rate);
-  if (![0.85, 1, 1.2].includes(r)) return;
+  if (![0.75, 0.85, 1, 1.2, 1.5].includes(r)) return;
   state.audioRate = r;
   document.querySelectorAll('.speed-chip[data-audio-rate]').forEach(btn => {
     const active = Number(btn.dataset.audioRate) === r;
@@ -13280,6 +13590,6 @@ const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxiEHd4hZIC8G
   }
 })();
 </script>
-<script src="/assets/lexsophia-shell.js?v=7" defer></script>
+<script src="/assets/lexsophia-shell.js?v=8" defer></script>
 </body>
 </html>
