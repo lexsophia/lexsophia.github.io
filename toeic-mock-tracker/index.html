@@ -38,11 +38,17 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","alternateName":"レクソフィア","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512},"description":"TOEIC形式の独自問題による無料スコア予測診断・弱点分析・パート別演習を提供する英語学習プラットフォーム。"},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","alternateName":"レクソフィア","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"TOEIC 模試スコア記録・弱点判定","item":"https://mylexsophia.com/toeic-mock-tracker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"公式問題集の正解数から正確なTOEICスコアは分かりますか？","acceptedAnswer":{"@type":"Answer","text":"本番TOEICは回ごとの難易度調整（統計的スコア算出）があるため完全一致はしませんが、L100問・R100問の正解数から±25〜35点程度の目安スコアと、どのPartで失点しているかを把握できます。"}}]}]}</script>
 <style>
 .mt-card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 8px 30px rgba(15,23,42,.06);margin:20px 0}
+.mt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mt-method{font-size:12px;font-weight:700;color:#475569;background:#f1f5f9;padding:5px 11px;border-radius:999px}
+.mt-toolbar-btns{display:flex;gap:8px;flex-wrap:wrap}
+.mt-mini-btn{padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;font-size:12.5px;font-weight:700;cursor:pointer}
+.mt-mini-btn:hover{background:#f8fafc;border-color:#94a3b8}
 .mt-parts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:640px){.mt-parts{grid-template-columns:repeat(4,1fr)}}
 .mt-f{display:grid;gap:5px}
 .mt-f label{font-size:12.5px;font-weight:700;color:#24292f}
 .mt-f input{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #d0d7de;background:#f8fafc;font-size:15px;font-weight:700;color:#0f172a;box-sizing:border-box}
+.mt-f input::placeholder{color:#94a3b8;font-weight:500}
 .mt-f input.is-warn{border-color:#d97706;background:#fffbeb}
 .mt-warn{font-size:11.5px;font-weight:600;color:#b45309;line-height:1.4;min-height:0}
 .mt-res{margin-top:20px;display:grid;grid-template-columns:1fr;gap:12px}
@@ -52,7 +58,10 @@
 .mt-kpi .v{font-size:24px;font-weight:800;color:#0176f0;margin:6px 0 2px;font-variant-numeric:tabular-nums}
 .mt-kpi .s{font-size:12px;color:#57606a;margin:0}
 .mt-verdict{margin-top:16px;padding:16px 18px;border-radius:16px;background:#eef6ff;font-size:14px;line-height:1.7;color:#1e293b}
+.mt-conflict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1.5px solid #f59e0b;background:#fffbeb;color:#78350f;font-size:13.5px;line-height:1.6}
+.mt-conflict-btns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 .mt-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.mt-actions .btn[disabled]{opacity:.5;cursor:not-allowed}
 .mt-log{margin-top:16px;display:grid;gap:8px}
 .mt-log-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#f4f7fb;font-size:13px;font-weight:600;color:#24292f;border:1.5px solid transparent}
 .mt-log-item.is-editing{border-color:#0176f0;background:#eef6ff}
@@ -83,32 +92,44 @@
 <p class="lede">公式問題集や市販模試（全200問）のPart 1〜7の正解数を入力すると、予想スコアと最優先で復習すべき弱点パートを即判定します。記録はこのブラウザに保存できます。</p>
 
 <section class="mt-card" aria-label="模試200問スコア換算">
+  <div class="mt-toolbar">
+    <span class="mt-method">換算方法：LexSophia 共通素点推定モデル（非公式目安）</span>
+    <div class="mt-toolbar-btns">
+      <button type="button" class="mt-mini-btn" id="btn-mt-sample">入力例を試す</button>
+      <button type="button" class="mt-mini-btn" id="btn-mt-clear" hidden>入力をクリア</button>
+    </div>
+  </div>
   <div class="mt-parts">
-    <div class="mt-f"><label for="mp1">Part 1（/6）</label><input id="mp1" type="number" min="0" max="6" value="5"></div>
-    <div class="mt-f"><label for="mp2">Part 2（/25）</label><input id="mp2" type="number" min="0" max="25" value="19"></div>
-    <div class="mt-f"><label for="mp3">Part 3（/39）</label><input id="mp3" type="number" min="0" max="39" value="28"></div>
-    <div class="mt-f"><label for="mp4">Part 4（/30）</label><input id="mp4" type="number" min="0" max="30" value="21"></div>
-    <div class="mt-f"><label for="mp5">Part 5（/30）</label><input id="mp5" type="number" min="0" max="30" value="22"></div>
-    <div class="mt-f"><label for="mp6">Part 6（/16）</label><input id="mp6" type="number" min="0" max="16" value="11"></div>
-    <div class="mt-f"><label for="mp7">Part 7（/54）</label><input id="mp7" type="number" min="0" max="54" value="36"></div>
+    <div class="mt-f"><label for="mp1">Part 1（/6）</label><input id="mp1" type="number" min="0" max="6" value="" placeholder="未入力"></div>
+    <div class="mt-f"><label for="mp2">Part 2（/25）</label><input id="mp2" type="number" min="0" max="25" value="" placeholder="未入力"></div>
+    <div class="mt-f"><label for="mp3">Part 3（/39）</label><input id="mp3" type="number" min="0" max="39" value="" placeholder="未入力"></div>
+    <div class="mt-f"><label for="mp4">Part 4（/30）</label><input id="mp4" type="number" min="0" max="30" value="" placeholder="未入力"></div>
+    <div class="mt-f"><label for="mp5">Part 5（/30）</label><input id="mp5" type="number" min="0" max="30" value="" placeholder="未入力"></div>
+    <div class="mt-f"><label for="mp6">Part 6（/16）</label><input id="mp6" type="number" min="0" max="16" value="" placeholder="未入力"></div>
+    <div class="mt-f"><label for="mp7">Part 7（/54）</label><input id="mp7" type="number" min="0" max="54" value="" placeholder="未入力"></div>
   </div>
 
   <div class="mt-res">
-    <div class="mt-kpi"><p class="k">予想合計スコア</p><p class="v" id="mt-total">—</p><p class="s" id="mt-range">—</p></div>
-    <div class="mt-kpi"><p class="k">Listening 目安</p><p class="v" id="mt-l">—</p><p class="s" id="mt-l-raw">—</p></div>
-    <div class="mt-kpi"><p class="k">Reading 目安</p><p class="v" id="mt-r">—</p><p class="s" id="mt-r-raw">—</p></div>
+    <div class="mt-kpi"><p class="k">予想合計スコア</p><p class="v" id="mt-total">—</p><p class="s" id="mt-range">正解数を入力すると予想スコアを算出します</p></div>
+    <div class="mt-kpi"><p class="k">Listening 目安</p><p class="v" id="mt-l">—</p><p class="s" id="mt-l-raw">未入力（/ 100問）</p></div>
+    <div class="mt-kpi"><p class="k">Reading 目安</p><p class="v" id="mt-r">—</p><p class="s" id="mt-r-raw">未入力（/ 100問）</p></div>
   </div>
 
-  <div class="mt-verdict" id="mt-verdict"></div>
+  <div class="mt-verdict" id="mt-verdict">Part別の正解数を入力してください（0問正解の場合は「0」と入力）。未入力のPartは弱点判定から除外されます。</div>
+
+  <div class="mt-conflict" id="mt-conflict" role="alert" hidden>
+    <p id="mt-conflict-msg" style="margin:0;font-weight:700;"></p>
+    <div class="mt-conflict-btns" id="mt-conflict-btns"></div>
+  </div>
 
   <div class="mt-actions">
-    <button type="button" class="btn" id="btn-mt-save">この模試結果を記録する</button>
+    <button type="button" class="btn" id="btn-mt-save" disabled>この模試結果を記録する</button>
     <button type="button" class="btn alt" id="btn-mt-cancel" hidden>編集をキャンセル</button>
-    <a class="btn alt" href="/#practice">弱点パートをLexSophiaで練習する →</a>
+    <a class="btn alt" id="btn-mt-practice-link" href="/#practice">弱点パートをLexSophiaで練習する →</a>
   </div>
   <div class="mt-log" id="mt-log"></div>
   <div class="mt-toast" id="mt-toast" role="status" aria-live="polite"></div>
-  <p class="small" style="margin-top:12px;">※換算スコアは一般的な正解数テーブルに基づく非公式の目安です。</p>
+  <p class="small" style="margin-top:12px;">※換算スコアは <a href="/toeic-score-calculator/">TOEIC素点・スコア換算ツール</a> と同一の「LexSophia 共通素点推定モデル」による非公式の目安です。公式TOEIC®本番は試験回ごとの統計的等化（Equating）で算出され、『公式問題集』付属のテスト別換算表とも異なります。</p>
 </section>
 
 <section class="section">
@@ -155,19 +176,29 @@
   <p>TOEIC®はETSの登録商標です。本ページはLexSophiaが独自に制作した非公式の学習コンテンツであり、ETSおよびIIBCによる承認・公認を受けたものではありません。</p>
   <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約・免責事項</a>
 </footer>
+<script src="/assets/lexsophia-toeic-raw.js?v=1"></script>
 <script>
 (function(){
-  const MAX = [6, 25, 39, 30, 30, 16, 54];
-  const NAMES = ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Part 6', 'Part 7'];
+  const rawModel = window.LexSophiaToeicRaw;
+  const MAX = rawModel ? rawModel.PART_MAX : [6, 25, 39, 30, 30, 16, 54];
+  const NAMES = rawModel ? rawModel.PART_NAMES : ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Part 6', 'Part 7'];
+  const SAMPLE_PARTS = [5, 19, 28, 21, 22, 11, 36];
   const KEY = 'lexsophia.mocklog.v1';
+
   const inputs = [1,2,3,4,5,6,7].map(i => document.getElementById('mp' + i));
   const saveBtn = document.getElementById('btn-mt-save');
   const cancelBtn = document.getElementById('btn-mt-cancel');
+  const sampleBtn = document.getElementById('btn-mt-sample');
+  const clearBtn = document.getElementById('btn-mt-clear');
+  const conflictBox = document.getElementById('mt-conflict');
+  const conflictMsg = document.getElementById('mt-conflict-msg');
+  const conflictBtns = document.getElementById('mt-conflict-btns');
   const toastEl = document.getElementById('mt-toast');
-  let editingIdx = -1;
+
+  let editingId = null;
+  let editingLoadedSig = null;
   let toastTimer = null;
 
-  // Create inline warning slot for each field
   const warns = inputs.map((el) => {
     const w = document.createElement('span');
     w.className = 'mt-warn';
@@ -177,26 +208,98 @@
     return w;
   });
 
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function makeId() {
+    return 'mk_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function recordSig(it) {
+    if (!it) return '';
+    return JSON.stringify({
+      parts: Array.isArray(it.parts) ? it.parts : null,
+      tot: it.tot,
+      lSc: it.lSc,
+      rSc: it.rSc,
+      weak: it.weak,
+      updatedAt: it.updatedAt || 0
+    });
+  }
+
+  function hideConflict() {
+    if (!conflictBox) return;
+    conflictBox.hidden = true;
+    if (conflictMsg) conflictMsg.textContent = '';
+    if (conflictBtns) conflictBtns.innerHTML = '';
+  }
+
   function showToast(msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add('is-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2800);
   }
 
-  function estL(raw){ return Math.max(5, Math.min(495, Math.round((raw * 5.05 + 15) / 5) * 5)); }
-  function estR(raw){ return Math.max(5, Math.min(495, Math.round((raw * 4.95 - 5) / 5) * 5)); }
+  function loadList() {
+    let raw = [];
+    try { raw = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { raw = []; }
+    if (!Array.isArray(raw)) return [];
+    let migrated = false;
+    const normalized = raw.map((it, idx) => {
+      if (!it || typeof it !== 'object') return null;
+      if (!it.id) {
+        migrated = true;
+        return Object.assign({}, it, {
+          id: 'mk_legacy_' + idx + '_' + String(it.date || '').replace(/\D/g, '') + '_' + String(it.tot || 0),
+          updatedAt: it.updatedAt || 1
+        });
+      }
+      return it;
+    }).filter(Boolean);
+    if (migrated) {
+      try { localStorage.setItem(KEY, JSON.stringify(normalized.slice(0, 20))); } catch (e) {}
+    }
+    return normalized;
+  }
 
-  function readVals(){
+  function saveList(list) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(list.slice(0, 20)));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readEntries() {
     return inputs.map((el, i) => {
-      const raw = Number(el.value);
+      const rawStr = String(el.value == null ? '' : el.value).trim();
       const warn = warns[i];
-      if (el.value !== '' && !Number.isNaN(raw) && raw > MAX[i]) {
+      if (rawStr === '') {
+        el.classList.remove('is-warn');
+        warn.textContent = '';
+        warn.hidden = true;
+        return { index: i, part: i + 1, name: NAMES[i], max: MAX[i], entered: false, val: null, pct: null };
+      }
+      const num = Number(rawStr);
+      if (Number.isNaN(num)) {
+        el.classList.add('is-warn');
+        warn.textContent = '数値を入力してください';
+        warn.hidden = false;
+        return { index: i, part: i + 1, name: NAMES[i], max: MAX[i], entered: false, val: null, pct: null };
+      }
+      if (num > MAX[i]) {
         el.classList.add('is-warn');
         warn.textContent = '上限' + MAX[i] + 'を超えています（' + MAX[i] + '問として計算中）';
         warn.hidden = false;
-      } else if (el.value !== '' && !Number.isNaN(raw) && raw < 0) {
+      } else if (num < 0) {
         el.classList.add('is-warn');
         warn.textContent = '0以上を入力してください（0問として計算中）';
         warn.hidden = false;
@@ -205,91 +308,224 @@
         warn.textContent = '';
         warn.hidden = true;
       }
-      return Math.max(0, Math.min(MAX[i], raw || 0));
+      const clamped = Math.max(0, Math.min(MAX[i], Math.round(num)));
+      return {
+        index: i,
+        part: i + 1,
+        name: NAMES[i],
+        max: MAX[i],
+        entered: true,
+        val: clamped,
+        pct: Math.round((clamped / MAX[i]) * 100)
+      };
     });
   }
 
-  function calc(){
-    const v = readVals();
-    const lRaw = v[0]+v[1]+v[2]+v[3];
-    const rRaw = v[4]+v[5]+v[6];
-    const lSc = estL(lRaw), rSc = estR(rRaw), tot = lSc + rSc;
-    const pcts = v.map((c, i) => ({ name: NAMES[i], c, max: MAX[i], pct: Math.round((c / MAX[i]) * 100) }));
-    const weak = [...pcts].sort((a, b) => a.pct - b.pct)[0];
-    document.getElementById('mt-total').textContent = tot + '点';
-    document.getElementById('mt-range').textContent = '目安レンジ ' + Math.max(10, tot - 30) + '〜' + Math.min(990, tot + 30) + '点';
-    document.getElementById('mt-l').textContent = lSc + '点';
-    document.getElementById('mt-l-raw').textContent = lRaw + ' / 100問正解';
-    document.getElementById('mt-r').textContent = rSc + '点';
-    document.getElementById('mt-r-raw').textContent = rRaw + ' / 100問正解';
-    document.getElementById('mt-verdict').innerHTML =
-      '<strong>最優先で伸ばすべき弱点：' + weak.name + '（正答率 ' + weak.pct + '% · ' + weak.c + '/' + weak.max + '問）</strong><br>' +
-      'L/R差は ' + (lSc >= rSc ? 'Listening +' + (lSc - rSc) + '点優位' : 'Reading +' + (rSc - lSc) + '点優位') +
-      ' です。まずは ' + weak.name + ' の失点原因（語彙・文法・時間配分）を重点復習しましょう。';
-    return { tot, lSc, rSc, weak: weak.name + ' ' + weak.pct + '%', parts: v };
+  function calc() {
+    const entries = readEntries();
+    const entered = entries.filter(e => e.entered);
+    const hasAny = entered.length > 0;
+    if (clearBtn) clearBtn.hidden = !hasAny && !editingId;
+    if (saveBtn) saveBtn.disabled = !hasAny;
+
+    if (!hasAny) {
+      document.getElementById('mt-total').textContent = '—';
+      document.getElementById('mt-range').textContent = '正解数を入力すると予想スコアを算出します';
+      document.getElementById('mt-l').textContent = '—';
+      document.getElementById('mt-l-raw').textContent = '未入力（/ 100問）';
+      document.getElementById('mt-r').textContent = '—';
+      document.getElementById('mt-r-raw').textContent = '未入力（/ 100問）';
+      document.getElementById('mt-verdict').textContent =
+        'Part別の正解数を入力してください（0問正解の場合は「0」と入力）。未入力のPartは弱点判定から除外されます。右上の「入力例を試す」でサンプルを試算できます。';
+      return { hasAny: false, tot: null, lSc: null, rSc: null, weak: '', weakParts: [], parts: entries.map(() => null) };
+    }
+
+    const lEntries = entries.slice(0, 4);
+    const rEntries = entries.slice(4, 7);
+    const lEntered = lEntries.filter(e => e.entered);
+    const rEntered = rEntries.filter(e => e.entered);
+    const lComplete = lEntered.length === 4;
+    const rComplete = rEntered.length === 3;
+
+    const lSum = lEntered.reduce((s, e) => s + e.val, 0);
+    const lMaxSum = lEntered.reduce((s, e) => s + e.max, 0);
+    const rSum = rEntered.reduce((s, e) => s + e.val, 0);
+    const rMaxSum = rEntered.reduce((s, e) => s + e.max, 0);
+
+    const lSc = lComplete ? rawModel.estListening(lSum) : null;
+    const rSc = rComplete ? rawModel.estReading(rSum) : null;
+    const tot = (lSc != null && rSc != null) ? (lSc + rSc) : null;
+
+    if (lSc != null) {
+      document.getElementById('mt-l').textContent = lSc + '点';
+      document.getElementById('mt-l-raw').textContent = lSum + ' / 100問正解';
+    } else if (lEntered.length > 0) {
+      document.getElementById('mt-l').textContent = '一部入力';
+      document.getElementById('mt-l-raw').textContent = lSum + ' / ' + lMaxSum + '問（Part 1〜4全入力で換算）';
+    } else {
+      document.getElementById('mt-l').textContent = '—';
+      document.getElementById('mt-l-raw').textContent = '未入力（/ 100問）';
+    }
+
+    if (rSc != null) {
+      document.getElementById('mt-r').textContent = rSc + '点';
+      document.getElementById('mt-r-raw').textContent = rSum + ' / 100問正解';
+    } else if (rEntered.length > 0) {
+      document.getElementById('mt-r').textContent = '一部入力';
+      document.getElementById('mt-r-raw').textContent = rSum + ' / ' + rMaxSum + '問（Part 5〜7全入力で換算）';
+    } else {
+      document.getElementById('mt-r').textContent = '—';
+      document.getElementById('mt-r-raw').textContent = '未入力（/ 100問）';
+    }
+
+    if (tot != null) {
+      const low = Math.max(10, tot - 30);
+      const high = Math.min(990, tot + 30);
+      document.getElementById('mt-total').textContent = tot + '点';
+      document.getElementById('mt-range').textContent = '目安レンジ ' + low + '〜' + high + '点';
+    } else if (lSc != null) {
+      document.getElementById('mt-total').textContent = 'L ' + lSc + '点';
+      document.getElementById('mt-range').textContent = 'Reading（Part 5〜7）を入力すると合計点を算出';
+    } else if (rSc != null) {
+      document.getElementById('mt-total').textContent = 'R ' + rSc + '点';
+      document.getElementById('mt-range').textContent = 'Listening（Part 1〜4）を入力すると合計点を算出';
+    } else {
+      const sumAll = lSum + rSum;
+      const maxAll = lMaxSum + rMaxSum;
+      document.getElementById('mt-total').textContent = sumAll + ' / ' + maxAll + '問';
+      document.getElementById('mt-range').textContent = '全7パート入力で990点満点の予想スコアを算出';
+    }
+
+    // Weakest-part determination ONLY across entered parts (unentered blank parts excluded)
+    const minPct = Math.min.apply(null, entered.map(e => e.pct));
+    const weakestList = entered.filter(e => e.pct === minPct);
+    const weakNames = weakestList.map(e => e.name).join('・');
+    const firstWeak = weakestList[0];
+    const unenteredNames = entries.filter(e => !e.entered).map(e => e.name);
+
+    let verdictHtml = '';
+    if (entered.length === 1) {
+      verdictHtml =
+        '<strong>入力済み：' + escHtml(firstWeak.name) + '（正答率 ' + firstWeak.pct + '% · ' + firstWeak.val + '/' + firstWeak.max + '問）</strong><br>' +
+        '他のPartも入力すると、入力済みパート間で最優先の弱点パートを比較判定します（未入力のPartは弱点判定に含めません）。';
+    } else {
+      const detailLabel = weakestList.length > 1
+        ? '同率 ' + minPct + '%'
+        : '正答率 ' + firstWeak.pct + '% · ' + firstWeak.val + '/' + firstWeak.max + '問';
+      const lrDiffNote = (lSc != null && rSc != null)
+        ? 'L/R差は ' + (lSc >= rSc ? 'Listening +' + (lSc - rSc) + '点優位' : 'Reading +' + (rSc - lSc) + '点優位') + ' です。'
+        : '';
+      const unenteredNote = unenteredNames.length > 0
+        ? '（未入力の ' + escHtml(unenteredNames.join('・')) + ' は弱点判定から除外）'
+        : '';
+      verdictHtml =
+        '<strong>最優先で伸ばすべき弱点：' + escHtml(weakNames) + '（' + detailLabel + '）</strong>' + unenteredNote + '<br>' +
+        (lrDiffNote ? lrDiffNote + ' ' : '') +
+        'まずは ' + escHtml(weakNames) + ' の失点原因（語彙・文法・時間配分）を重点復習しましょう。';
+    }
+    document.getElementById('mt-verdict').innerHTML = verdictHtml;
+
+    const weakSummary = (weakestList.length > 1 ? weakNames : firstWeak.name) + ' ' + minPct + '%';
+    return {
+      hasAny: true,
+      tot: tot,
+      lSc: lSc,
+      rSc: rSc,
+      lSum: lSum,
+      rSum: rSum,
+      sumAll: lSum + rSum,
+      maxAll: lMaxSum + rMaxSum,
+      weak: weakSummary,
+      weakParts: weakestList.map(e => e.part),
+      parts: entries.map(e => e.entered ? e.val : null)
+    };
   }
 
-  function loadList() {
-    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { return []; }
-  }
-  function saveList(list) {
-    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 20))); } catch(e) {}
+  function applyRecordToInputs(rec) {
+    if (rec && Array.isArray(rec.parts) && rec.parts.length === 7) {
+      rec.parts.forEach((val, i) => {
+        inputs[i].value = (val == null || val === '') ? '' : String(val);
+      });
+    }
+    calc();
   }
 
   function exitEditMode() {
-    editingIdx = -1;
+    editingId = null;
+    editingLoadedSig = null;
+    hideConflict();
     saveBtn.textContent = 'この模試結果を記録する';
     if (cancelBtn) cancelBtn.hidden = true;
+    calc();
     renderLog();
   }
 
-  function renderLog(){
+  function formatScoreSummary(it) {
+    if (it.tot != null && it.lSc != null && it.rSc != null) {
+      return it.tot + '点（L ' + it.lSc + ' / R ' + it.rSc + '）';
+    }
+    if (it.lSc != null) return 'Listening ' + it.lSc + '点（R未入力）';
+    if (it.rSc != null) return 'Reading ' + it.rSc + '点（L未入力）';
+    if (Array.isArray(it.parts)) {
+      let s = 0, m = 0;
+      it.parts.forEach((v, idx) => { if (v != null) { s += Number(v); m += MAX[idx]; } });
+      return '一部記録 ' + s + '/' + m + '問';
+    }
+    return (it.tot || 0) + '点';
+  }
+
+  function renderLog() {
     const list = loadList();
     const box = document.getElementById('mt-log');
     if (!list.length) { box.innerHTML = ''; return; }
-    box.innerHTML = list.slice(0, 8).map((it, idx) =>
-      '<div class="mt-log-item' + (idx === editingIdx ? ' is-editing' : '') + '">' +
+    box.innerHTML = list.slice(0, 8).map((it) =>
+      '<div class="mt-log-item' + (it.id === editingId ? ' is-editing' : '') + '" data-record-id="' + escHtml(it.id) + '">' +
         '<div class="mt-log-main">' +
-          '<span>' + it.date + ' · 最弱点 ' + it.weak + '</span>' +
-          '<span>' + it.tot + '点（L ' + it.lSc + ' / R ' + it.rSc + '）</span>' +
+          '<span>' + escHtml(it.date) + ' · 最弱点 ' + escHtml(it.weak) + '</span>' +
+          '<span>' + escHtml(formatScoreSummary(it)) + '</span>' +
         '</div>' +
         '<div class="mt-log-btns">' +
-          '<button type="button" class="mt-log-btn" data-edit="' + idx + '">編集</button>' +
-          '<button type="button" class="mt-log-btn mt-log-btn--del" data-del="' + idx + '">削除</button>' +
+          '<button type="button" class="mt-log-btn" data-edit-id="' + escHtml(it.id) + '">編集</button>' +
+          '<button type="button" class="mt-log-btn mt-log-btn--del" data-del-id="' + escHtml(it.id) + '">削除</button>' +
         '</div>' +
       '</div>'
     ).join('');
 
-    box.querySelectorAll('[data-edit]').forEach(btn => {
+    box.querySelectorAll('[data-edit-id]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-edit'));
-        const cur = loadList()[idx];
-        if (!cur) return;
-        editingIdx = idx;
-        if (Array.isArray(cur.parts) && cur.parts.length === 7) {
-          cur.parts.forEach((val, i) => { inputs[i].value = val; });
-          calc();
-          showToast(cur.date + ' の記録を読み込みました（変更後に上書き保存できます）');
-        } else {
-          showToast(cur.date + ' の記録を編集中です（各Partを入力して上書き保存できます）');
+        const id = btn.getAttribute('data-edit-id');
+        const cur = loadList().find(x => x.id === id);
+        if (!cur) {
+          renderLog();
+          showToast('対象の記録が見つかりませんでした');
+          return;
         }
+        editingId = cur.id;
+        editingLoadedSig = recordSig(cur);
+        hideConflict();
+        applyRecordToInputs(cur);
         saveBtn.textContent = 'この履歴を上書き保存する';
         if (cancelBtn) cancelBtn.hidden = false;
         renderLog();
         inputs[0].focus();
+        showToast(cur.date + ' の記録を読み込みました（変更後に上書き保存できます）');
       });
     });
 
-    box.querySelectorAll('[data-del]').forEach(btn => {
+    box.querySelectorAll('[data-del-id]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-del'));
+        const id = btn.getAttribute('data-del-id');
         const listNow = loadList();
-        if (idx < 0 || idx >= listNow.length) return;
+        const idx = listNow.findIndex(x => x.id === id);
+        if (idx === -1) {
+          renderLog();
+          return;
+        }
         listNow.splice(idx, 1);
         saveList(listNow);
-        if (editingIdx === idx) exitEditMode();
-        else {
-          if (editingIdx > idx) editingIdx--;
+        if (editingId === id) {
+          exitEditMode();
+        } else {
           renderLog();
         }
         showToast('履歴を削除しました');
@@ -297,26 +533,177 @@
     });
   }
 
-  inputs.forEach(el => el.addEventListener('input', calc));
+  function showConflictPrompt(message, actions) {
+    if (!conflictBox || !conflictMsg || !conflictBtns) return;
+    conflictMsg.textContent = message;
+    conflictBtns.innerHTML = '';
+    actions.forEach(act => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = act.primary ? 'btn' : 'btn alt';
+      b.style.padding = '7px 14px';
+      b.style.fontSize = '12.5px';
+      b.textContent = act.label;
+      b.addEventListener('click', act.onClick);
+      conflictBtns.appendChild(b);
+    });
+    conflictBox.hidden = false;
+  }
+
+  function buildRecordPayload(res, baseRecord, fallbackDate) {
+    return {
+      id: baseRecord ? baseRecord.id : makeId(),
+      updatedAt: Date.now(),
+      date: (baseRecord && baseRecord.date) ? baseRecord.date : fallbackDate,
+      tot: res.tot,
+      lSc: res.lSc,
+      rSc: res.rSc,
+      weak: res.weak,
+      parts: res.parts
+    };
+  }
+
+  inputs.forEach(el => el.addEventListener('input', () => {
+    hideConflict();
+    calc();
+  }));
+
+  if (sampleBtn) {
+    sampleBtn.addEventListener('click', () => {
+      hideConflict();
+      SAMPLE_PARTS.forEach((v, i) => { inputs[i].value = String(v); });
+      const res = calc();
+      showToast('入力例を反映しました（予想合計 ' + res.tot + '点）。ご自身の正解数に書き換えて記録できます');
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      hideConflict();
+      inputs.forEach(el => { el.value = ''; });
+      if (editingId) {
+        exitEditMode();
+      } else {
+        calc();
+      }
+      showToast('入力欄をクリアしました');
+    });
+  }
+
   if (cancelBtn) cancelBtn.addEventListener('click', exitEditMode);
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY) renderLog();
+  });
 
   saveBtn.addEventListener('click', () => {
     const res = calc();
-    const d = new Date();
-    const date = d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate();
-    const list = loadList();
-    if (editingIdx >= 0 && editingIdx < list.length) {
-      list[editingIdx] = { date: list[editingIdx].date || date, tot: res.tot, lSc: res.lSc, rSc: res.rSc, weak: res.weak, parts: res.parts };
-      saveList(list);
-      exitEditMode();
-      showToast('履歴を更新しました（合計 ' + res.tot + '点）');
-    } else {
-      list.unshift({ date, tot: res.tot, lSc: res.lSc, rSc: res.rSc, weak: res.weak, parts: res.parts });
-      saveList(list);
-      renderLog();
-      showToast('模試結果を保存しました（合計 ' + res.tot + '点）');
+    if (!res.hasAny) {
+      showToast('正解数を1つ以上入力してから記録してください');
+      return;
     }
+    const d = new Date();
+    const today = d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+    const list = loadList();
+
+    if (editingId) {
+      const idx = list.findIndex(x => x.id === editingId);
+      if (idx === -1) {
+        showConflictPrompt(
+          '編集中の記録は別のタブで削除されました。現在の入力を新規記録として保存するか選択してください。',
+          [
+            {
+              label: '新規記録として保存する',
+              primary: true,
+              onClick: () => {
+                const fresh = loadList();
+                const created = buildRecordPayload(res, null, today);
+                fresh.unshift(created);
+                saveList(fresh);
+                exitEditMode();
+                showToast('新規記録として保存しました');
+              }
+            },
+            {
+              label: '編集を終了する',
+              primary: false,
+              onClick: () => exitEditMode()
+            }
+          ]
+        );
+        return;
+      }
+
+      const currentStored = list[idx];
+      if (recordSig(currentStored) !== editingLoadedSig) {
+        showConflictPrompt(
+          'この記録は別のタブで更新されています。最新の記録を読み直すか、現在の入力で上書きするか選択してください。',
+          [
+            {
+              label: '最新の記録を読み直す',
+              primary: false,
+              onClick: () => {
+                const latest = loadList().find(x => x.id === editingId);
+                if (!latest) { exitEditMode(); return; }
+                editingLoadedSig = recordSig(latest);
+                hideConflict();
+                applyRecordToInputs(latest);
+                renderLog();
+                showToast('別のタブで保存された最新値を読み直しました');
+              }
+            },
+            {
+              label: '現在の入力で上書きする',
+              primary: true,
+              onClick: () => {
+                const latestList = loadList();
+                const targetIdx = latestList.findIndex(x => x.id === editingId);
+                const latestRec = calc();
+                if (!latestRec.hasAny) return;
+                if (targetIdx === -1) {
+                  latestList.unshift(buildRecordPayload(latestRec, null, today));
+                } else {
+                  latestList[targetIdx] = buildRecordPayload(latestRec, latestList[targetIdx], today);
+                }
+                saveList(latestList);
+                exitEditMode();
+                showToast('現在の入力で履歴を上書きしました');
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      list[idx] = buildRecordPayload(res, currentStored, today);
+      if (!saveList(list)) {
+        showToast('この端末に保存できませんでした（容量不足の可能性があります）');
+        return;
+      }
+      const summaryLabel = res.tot != null ? '合計 ' + res.tot + '点' : formatScoreSummary(list[idx]);
+      exitEditMode();
+      showToast('履歴を更新しました（' + summaryLabel + '）');
+      return;
+    }
+
+    // Deduplicate identical consecutive saves on the same day
+    if (list.length > 0 && list[0].date === today && JSON.stringify(list[0].parts) === JSON.stringify(res.parts)) {
+      showToast('同じ内容の模試結果がすでに記録されています');
+      return;
+    }
+
+    const created = buildRecordPayload(res, null, today);
+    list.unshift(created);
+    if (!saveList(list)) {
+      showToast('この端末に保存できませんでした（容量不足の可能性があります）');
+      return;
+    }
+    renderLog();
+    const summaryLabel = res.tot != null ? '合計 ' + res.tot + '点' : formatScoreSummary(created);
+    showToast('模試結果を保存しました（' + summaryLabel + '）');
   });
+
+  loadList();
   calc();
   renderLog();
 })();

@@ -64,3 +64,25 @@ test('each English listening set uses all four answer positions', () => {
     }
   }
 });
+
+test('shared TOEIC raw score model gives identical results across 0, 50, and full-score ranges', () => {
+  const window = {};
+  loadScript('assets/lexsophia-toeic-raw.js', { window });
+  const raw = window.LexSophiaToeicRaw;
+  assert.deepEqual(
+    { l: raw.estListening(0), r: raw.estReading(0), tot: raw.estimateFromRaw(0, 0).total },
+    { l: 5, r: 5, tot: 10 }
+  );
+  assert.deepEqual(
+    { l: raw.estListening(50), r: raw.estReading(50), tot: raw.estimateFromRaw(50, 50).total },
+    { l: 225, r: 200, tot: 425 }
+  );
+  assert.deepEqual(
+    { l: raw.estListening(96), r: raw.estReading(99), tot: raw.estimateFromRaw(96, 99).total },
+    { l: 495, r: 495, tot: 990 }
+  );
+  assert.deepEqual(
+    { l: raw.estListening(100), r: raw.estReading(100), tot: raw.estimateFromRaw(100, 100).total },
+    { l: 495, r: 495, tot: 990 }
+  );
+});

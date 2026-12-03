@@ -1222,6 +1222,11 @@
   }
   .exit-dialog__card h2 { font-size: 21px; line-height: 1.35; letter-spacing: -0.03em; }
   .exit-dialog__card p { margin-top: 10px; color: var(--ink-secondary); font-size: 14.5px; line-height: 1.7; }
+  .exit-dialog__card p.exit-dialog__error {
+    margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+    border: 1.5px solid #fca5a5; background: #fef2f2; color: #991b1b;
+    font-size: 13.5px; font-weight: 700; line-height: 1.55;
+  }
   .exit-dialog__actions { display: grid; gap: 10px; margin-top: 22px; }
   .progress { height: 7px; border-radius: var(--radius-pill); background: var(--surface-hero); overflow: hidden; margin-top: 13px; }
   .progress > i { display: block; height: 100%; width: 0; background: var(--pop-blue); border-radius: var(--radius-pill); transition: width 0.3s var(--ease-ui); }
@@ -5146,10 +5151,12 @@
   <div class="exit-dialog__card" id="exit-dialog-card" tabindex="-1">
     <h2 id="exit-dialog-title">診断を中断しますか？</h2>
     <p id="exit-dialog-desc">途中まで回答済みの場合は、一時保存してあとから続きを再開することもできます。</p>
+    <p class="exit-dialog__error" id="exit-save-error" role="alert" hidden></p>
     <div class="exit-dialog__actions">
       <button class="btn" id="btn-exit-save" type="button" hidden>途中まで保存してホームへ</button>
-      <button class="btn btn--ghost" id="btn-exit-confirm" type="button">破棄してホームへ戻る</button>
+      <button class="btn" id="btn-exit-retry" type="button" hidden>再試行</button>
       <button class="btn btn--ghost" id="btn-exit-cancel" type="button">診断を続ける</button>
+      <button class="btn btn--ghost" id="btn-exit-confirm" type="button">破棄してホームへ戻る</button>
     </div>
   </div>
 </div>
@@ -9321,6 +9328,7 @@ function renderDiagnosticQuestion() {
   const next = $('btn-next');
   const prevChoice = state.responses[state.index]?.choice;
   if (prevChoice != null && prevChoice >= 0 && prevChoice < q.choices.length) {
+    if (isListening) setListeningChoicesEnabled(true);
     state.selected = prevChoice;
     document.querySelectorAll('#choices .choice').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.index === prevChoice)));
     next.disabled = false;
@@ -10683,6 +10691,12 @@ let exitReturnFocus = null;
 function abortTestToHome() {
   exitReturnFocus = document.activeElement;
   const canSave = state.mode === 'diagnostic';
+  if ($('exit-dialog-title')) $('exit-dialog-title').textContent = '診断を中断しますか？';
+  if ($('exit-save-error')) {
+    $('exit-save-error').textContent = '';
+    $('exit-save-error').hidden = true;
+  }
+  if ($('btn-exit-retry')) $('btn-exit-retry').hidden = true;
   if ($('btn-exit-save')) $('btn-exit-save').hidden = !canSave;
   if ($('exit-dialog-desc')) {
     $('exit-dialog-desc').textContent = canSave
@@ -10695,6 +10709,12 @@ function abortTestToHome() {
 }
 
 function closeExitDialog() {
+  if ($('exit-save-error')) {
+    $('exit-save-error').textContent = '';
+    $('exit-save-error').hidden = true;
+  }
+  if ($('btn-exit-retry')) $('btn-exit-retry').hidden = true;
+  if ($('exit-dialog-title')) $('exit-dialog-title').textContent = '診断を中断しますか？';
   $('exit-dialog').hidden = true;
   syncModalBackdropState();
   if (exitReturnFocus && typeof exitReturnFocus.focus === 'function') exitReturnFocus.focus();
@@ -10703,12 +10723,26 @@ function closeExitDialog() {
 
 function saveAndExitToHome() {
   const scr = $('section-transition').classList.contains('is-active') ? 'section-transition' : 'test';
-  saveActiveSession(scr);
+  const ok = saveActiveSession(scr);
+  if (!ok) {
+    if ($('exit-dialog-title')) $('exit-dialog-title').textContent = 'この端末に保存できませんでした';
+    if ($('exit-save-error')) {
+      $('exit-save-error').textContent = 'この端末に保存できませんでした。ブラウザの保存容量不足やプライベートモード制限の可能性があります。選んだ回答は残っていますので、このまま診断を続けるか、不要なデータを整理してから再試行してください。';
+      $('exit-save-error').hidden = false;
+    }
+    if ($('btn-exit-save')) $('btn-exit-save').hidden = true;
+    if ($('btn-exit-retry')) $('btn-exit-retry').hidden = false;
+    $('exit-dialog').hidden = false;
+    syncModalBackdropState();
+    if ($('btn-exit-cancel')) $('btn-exit-cancel').focus();
+    return false;
+  }
   closeExitDialog();
   clearInterval(state.timerId);
   stopSpeech();
   refreshHomeLearning();
   showScreen('home');
+  return true;
 }
 
 function confirmAbortToHome() {
@@ -11140,6 +11174,7 @@ $('btn-section-home').addEventListener('click', abortTestToHome);
 $('btn-exit-cancel').addEventListener('click', closeExitDialog);
 $('btn-exit-confirm').addEventListener('click', confirmAbortToHome);
 if ($('btn-exit-save')) $('btn-exit-save').addEventListener('click', saveAndExitToHome);
+if ($('btn-exit-retry')) $('btn-exit-retry').addEventListener('click', saveAndExitToHome);
 $('exit-dialog').addEventListener('click', e => {
   if (e.target === $('exit-dialog')) closeExitDialog();
 });
@@ -11381,10 +11416,18 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 const SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 function saveActiveSession(screenId = 'test') {
-  if (state.mode !== 'diagnostic' || !state.questions || !state.questions.length) return;
+  if (state.mode !== 'diagnostic' || !state.questions || !state.questions.length) return false;
+  if (!Number.isInteger(state.index) || state.index < 0 || state.index >= state.questions.length) return false;
+  const curQ = state.questions[state.index];
+  if (curQ && !isListeningSetQuestion(curQ) && state.selected !== null) {
+    const prev = state.responses[state.index] || { choice: null, seconds: 0 };
+    state.responses[state.index] = { ...prev, choice: state.selected };
+  }
+  const saveToken = Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
   const payload = {
     v: 1,
     savedAt: Date.now(),
+    saveToken,
     assessmentMode: state.assessmentMode,
     isQuick: Boolean(state.isQuick),
     diagnosticStages: state.diagnosticStages ? [...state.diagnosticStages] : null,
@@ -11398,7 +11441,9 @@ function saveActiveSession(screenId = 'test') {
     playedPassageIds: Array.from(state.playedListeningPassages || []),
     qualificationProfile: diagnosticQualificationProfile || null
   };
-  writeStored(STORAGE_KEYS.session, payload);
+  if (!writeStored(STORAGE_KEYS.session, payload)) return false;
+  const verified = getValidSavedSession();
+  return Boolean(verified && verified.saveToken === saveToken);
 }
 
 function clearActiveSession() {
