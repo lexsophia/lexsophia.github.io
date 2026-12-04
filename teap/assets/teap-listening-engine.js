@@ -68,9 +68,8 @@
   }
 
   /* ---------- Build Normalized Unit List (Part 1 single items + Part 2 multi-question sets) ---------- */
-  function buildAllUnits() {
-    const p1 = Array.isArray(window.TEAP_LISTENING_P1) ? window.TEAP_LISTENING_P1 : [];
-    const p2 = Array.isArray(window.TEAP_LISTENING_P2) ? window.TEAP_LISTENING_P2 : [];
+  function buildAllUnits(setNo, bank) {
+    const { p1, p2 } = bank;
     const units = [];
 
     p1.forEach(function (q) {
@@ -104,7 +103,12 @@
       });
     });
 
-    return units;
+    return units.map(function (unit) {
+      unit.setNo = setNo;
+      unit.unitId = setNo + ':' + unit.unitId;
+      unit.questions = unit.questions.map(q => Object.assign({}, q, { legacyId: q.id, id: setNo + ':' + q.id }));
+      return unit;
+    });
   }
 
   function buildQuickUnits(allUnits) {
@@ -242,7 +246,18 @@
     const root = document.getElementById('teap-listening-app');
     if (!root) return;
 
-    let allUnits = buildAllUnits();
+    const banks = Object.assign({ 1: { p1: window.TEAP_LISTENING_P1 || [], p2: window.TEAP_LISTENING_P2 || [] } }, window.TEAP_LISTENING_SETS);
+    const sets = new Map(Object.entries(banks).map(([n, bank]) => [Number(n), buildAllUnits(Number(n), bank)]));
+    const unitsByQuestion = new Map();
+    for (const units of sets.values()) {
+      for (const unit of units) {
+        for (const q of unit.questions) {
+          unitsByQuestion.set(q.id, unit);
+          unitsByQuestion.set(q.legacyId, unitsByQuestion.has(q.legacyId) ? null : unit);
+        }
+      }
+    }
+    let allUnits = sets.get(1);
     if (!allUnits.length) {
       root.innerHTML = '<p>問題データの読み込みに失敗しました。</p>';
       return;
@@ -264,14 +279,14 @@
       statusText: ''
     };
 
-    const ORIGINAL_BANK = { p1: window.TEAP_LISTENING_P1, p2: window.TEAP_LISTENING_P2 };
     function applySet(n) {
-      const sets = window.TEAP_LISTENING_SETS || {};
-      const s = sets[n];
-      window.TEAP_LISTENING_P1 = s ? s.p1 : ORIGINAL_BANK.p1;
-      window.TEAP_LISTENING_P2 = s ? s.p2 : ORIGINAL_BANK.p2;
+      if (!sets.has(n)) return;
       state.setNo = n;
-      allUnits = buildAllUnits();
+      allUnits = sets.get(n);
+    }
+
+    function weakUnitsFor(ids) {
+      return [...new Set(ids.map(id => unitsByQuestion.get(id)).filter(Boolean))];
     }
 
     function clearCountdown() {
@@ -308,6 +323,8 @@
       SpeechPlayer.stop();
       clearCountdown();
       state.mode = mode;
+      if (!customUnits) state.isWeakSession = false;
+      state.sessionRecorded = false;
       state.partFilter = partFilter || null;
       if (Array.isArray(customUnits) && customUnits.length) {
         state.units = customUnits.slice();
@@ -382,7 +399,7 @@
     function renderLauncher() {
       const cfg = window.TEAP_LISTENING_CONFIG;
       const currentSet = state.setNo || 1;
-      const setChips = [1, 2, 3, 4, 5].map(function (n) {
+      const setChips = Array.from(sets.keys()).map(function (n) {
         const active = currentSet === n;
         return '<button type="button" class="teap-part-chip" data-tl-set="' + n + '"' + (active ? ' style="background:#0f172a;color:#ffffff;border-color:#0f172a"' : '') + '>セット' + n + (active ? '（選択中）' : '') + '</button>';
       }).join('');
@@ -443,7 +460,7 @@
       const hideQuestionNow = isExam && !u.previewQuestion && !state.revealedQ[u.unitId];
       const scriptVisible = !isExam && !!state.showScript[u.unitId];
       const partMeta = (window.TEAP_LISTENING_CONFIG.parts || []).find(function (p) { return p.id === u.part; });
-      const partTagText = 'Part ' + u.part + (partMeta ? ' · ' + partMeta.label : '');
+      const partTagText = 'セット' + u.setNo + ' · Part ' + u.part + (partMeta ? ' · ' + partMeta.label : '');
       const countText = u.questions.length === 1
         ? (u.questions[0].num + ' / ' + totalQ + '問')
         : ('Q' + u.questions[0].num + '–' + u.questions[u.questions.length - 1].num + '（全' + totalQ + '問）');
@@ -600,12 +617,7 @@
           if (nextSort === (state.weakSort || 'recent') || !window.LexSophiaProgress) return;
           state.weakSort = nextSort;
           const orderedIds = window.LexSophiaProgress.getWeakIds('teap', 'listening', nextSort);
-          const seenU = new Set();
-          const weakUnits = [];
-          orderedIds.forEach(function (qid) {
-            const unit = allUnits.find(function (u) { return u.questions.some(function (q) { return q.id === qid; }); });
-            if (unit && !seenU.has(unit.unitId)) { seenU.add(unit.unitId); weakUnits.push(unit); }
-          });
+          const weakUnits = weakUnitsFor(orderedIds);
           if (weakUnits.length) {
             state.isWeakSession = true;
             startSession('study', null, weakUnits);
@@ -678,17 +690,24 @@
         if (pct < weakestPct) { weakestPct = pct; weakestPart = p; }
       });
 
-      if (window.LexSophiaProgress) {
+      const lowest = Object.values(partStats).filter(s => Math.round(s.correct / s.total * 100) === weakestPct);
+      if (weakestPct === 100 || Object.keys(partStats).length < 2 || lowest.length !== 1) weakestPart = null;
+
+      if (window.LexSophiaProgress && !state.sessionRecorded) {
+        state.sessionRecorded = true;
+        const setNums = [...new Set(state.units.map(u => u.setNo))];
         window.LexSophiaProgress.recordSession({
           exam: 'teap',
           skill: 'listening',
+          title: 'Listening · セット' + setNums.join('・'),
+          path: setNums.length === 1 ? '/teap/listening/?set=' + setNums[0] : '/teap/listening/',
           mode: state.mode,
           correct: correct,
           total: total,
           acc: acc,
           weakestPart: weakestPart,
           wrongIds: reviewItems.filter(function (x) { return !x.ok; }).map(function (x) { return x.q.id; }),
-          correctIds: reviewItems.filter(function (x) { return x.ok; }).map(function (x) { return x.q.id; })
+          correctIds: reviewItems.filter(function (x) { return x.ok; }).flatMap(x => unitsByQuestion.get(x.q.legacyId) ? [x.q.id, x.q.legacyId] : [x.q.id])
         });
       }
 
@@ -735,11 +754,11 @@
         '  <div class="lx-stat-grid">',
         '    <div class="lx-stat-tile"><p class="k">正答数</p><p class="v">' + correct + ' / ' + total + '</p></div>',
         '    <div class="lx-stat-tile"><p class="k">正答率</p><p class="v">' + acc + '%</p></div>',
-        '    <div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakestPart ? 'Part ' + weakestPart : '—') + '</p></div>',
+        '    <div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakestPart ? 'Part ' + weakestPart : acc === 100 ? '全問正解' : Object.keys(partStats).length === 1 ? '単一パート' : '同率') + '</p></div>',
         '    <div class="lx-stat-tile"><p class="k">弱点正答率</p><p class="v">' + (weakestPart ? weakestPct + '%' : '—') + '</p></div>',
         '  </div>',
         '</div>',
-        weakestPart ? '<div class="lx-weak-banner"><span>最優先の強化パート：<strong>Part ' + esc(weakestPart) + '（正答率 ' + weakestPct + '%）</strong></span><a href="/teap/listening/?part=' + encodeURIComponent(weakestPart) + '">このパートを練習 →</a></div>' : '',
+        weakestPart ? '<div class="lx-weak-banner"><span>最優先の強化パート：<strong>Part ' + esc(weakestPart) + '（正答率 ' + weakestPct + '%）</strong></span><a href="/teap/listening/?set=' + state.units[0].setNo + '&amp;part=' + encodeURIComponent(weakestPart) + '">このパートを練習 →</a></div>' : '',
         '<div class="lx-res-card">',
         '  <h2>パート別正答率</h2>',
         '  <div class="teap-res-parts" style="margin:0">',
@@ -762,7 +781,7 @@
         reviewItems.map(function (it) {
           const q = it.q;
           return '<details class="lx-review-card">' +
-            '<summary><span class="teap-pill ' + (it.ok ? 'is-mint' : 'is-amber') + '">' + (it.ok ? '正解' : '復習') + '</span> <span><strong>Q' + q.num + '</strong> [Part ' + esc(it.unit.part) + '] ' + esc(q.question) + '</span></summary>' +
+            '<summary><span class="teap-pill ' + (it.ok ? 'is-mint' : 'is-amber') + '">' + (it.ok ? '正解' : '復習') + '</span> <span><strong>セット' + it.unit.setNo + ' · Q' + q.num + '</strong> [Part ' + esc(it.unit.part) + '] ' + esc(q.question) + '</span></summary>' +
             '<div class="lx-review-body">' +
               '<p><b>あなたの解答：</b>' + (it.chosen !== undefined ? (it.chosen + 1) + '. ' + esc(q.options[it.chosen]) : '未解答') + ' ／ <b>正解：</b>' + (q.answer + 1) + '. ' + esc(q.options[q.answer]) + '</p>' +
               '<p><b>根拠：</b>' + esc(q.evidence) + '</p>' +
@@ -819,22 +838,21 @@
 
     // Auto-start via URL parameters (?mode=quick|study|exam|weak&part=1A)
     const params = new URLSearchParams(window.location.search);
+    applySet(Number(params.get('set')));
     const qMode = params.get('mode');
     const qPart = params.get('part');
     const qSort = params.get('sort') === 'frequent' ? 'frequent' : 'recent';
     if (qMode === 'weak' && window.LexSophiaProgress) {
       state.weakSort = qSort;
       const orderedIds = window.LexSophiaProgress.getWeakIds('teap', 'listening', qSort);
-      const seenU = new Set();
-      const weakUnits = [];
-      orderedIds.forEach(function (qid) {
-        const unit = allUnits.find(function (u) { return u.questions.some(function (q) { return q.id === qid; }); });
-        if (unit && !seenU.has(unit.unitId)) { seenU.add(unit.unitId); weakUnits.push(unit); }
-      });
+      const weakUnits = weakUnitsFor(orderedIds);
       if (weakUnits.length) {
         state.isWeakSession = true;
         startSession('study', null, weakUnits);
-      } else render();
+      } else {
+        render();
+        if (orderedIds.length) root.insertAdjacentHTML('afterbegin', '<p>以前の復習記録はセットを特定できません。新しい演習からセット別に復習できます。</p>');
+      }
     } else if (qMode === 'quick' || qMode === 'study' || qMode === 'exam') {
       startSession(qMode, qPart);
     } else if (qPart) {

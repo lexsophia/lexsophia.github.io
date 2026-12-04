@@ -48,22 +48,24 @@ test('merging the same exercise after regrading keeps the newest revision', () =
   assert.equal(progress.exportPayload().sessions[0].correct, 6);
 });
 
-test('each English listening set uses all four answer positions', () => {
-  const window = {};
-  loadScript('eiken/data/eiken-listening-bank.js', { window });
-  for (const grade of Object.values(window.EIKEN_LISTENING_BANK)) {
-    for (const set of [1, 2]) {
-      const counts = [0, 0, 0, 0];
-      const questions = grade.questions.filter(q => (q.set || 1) === set);
-      for (const question of questions) {
-        assert.ok(question.options[question.answer], question.id);
-        counts[question.answer]++;
+for (const skill of ['listening', 'reading']) {
+  test('each Eiken ' + skill + ' set uses all four answer positions', () => {
+    const window = {};
+    loadScript('eiken/data/eiken-' + skill + '-bank.js', { window });
+    for (const grade of Object.values(window['EIKEN_' + skill.toUpperCase() + '_BANK'])) {
+      for (const set of new Set(grade.questions.map(q => q.set || 1))) {
+        const counts = [0, 0, 0, 0];
+        const questions = grade.questions.filter(q => (q.set || 1) === set);
+        for (const question of questions) {
+          assert.ok(question.options[question.answer], question.id);
+          counts[question.answer]++;
+        }
+        assert.ok(counts.every(count => count > 0));
+        assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, grade.gradeName);
       }
-      assert.ok(counts.every(count => count > 0));
-      assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, grade.gradeName);
     }
-  }
-});
+  });
+}
 
 test('shared TOEIC raw score model gives identical results across 0, 50, and full-score ranges', () => {
   const window = {};
@@ -129,7 +131,7 @@ test('writing draft preserves self-check state and remaining time across reloads
   progress.saveDraft('eiken:writing:pre1-1', 'First draft text here.');
   const entry = progress.loadDraftEntry('eiken:writing:pre1-1');
   assert.equal(entry.text, 'First draft text here.');
-  assert.deepEqual(entry.checks, { 0: true, 2: true });
+  assert.deepEqual({ ...entry.checks }, { 0: true, 2: true });
   assert.equal(entry.checkedText, 'First draft text here.');
   assert.equal(entry.remainSec, 480);
   assert.equal(entry.timerMode, 'timed');
@@ -178,9 +180,14 @@ test('TOEIC raw-score calculator derives needed-question range directly from non
   const window = {};
   loadScript('assets/lexsophia-toeic-raw.js', { window });
   const raw = window.LexSophiaToeicRaw;
-  // Low band (10/10 = 25pt -> 500pt): slope is gentle near bottom, so far more than 475/5.8=82 questions are needed
+  // Enumerate total added answers independently of the calculator's frontier search.
   const lowNeed = raw.neededQuestionsForTarget(10, 10, 500);
-  assert.ok(lowNeed.minQuestions >= 86 && lowNeed.maxQuestions >= lowNeed.minQuestions);
+  const feasible = Array.from({ length: 91 }, (_, extra) =>
+    Array.from({ length: extra + 1 }, (_, l) => raw.estimateFromRaw(10 + l, 10 + extra - l).total)
+      .some(total => total >= 500));
+  assert.equal(feasible.indexOf(true), 85);
+  assert.equal(lowNeed.minQuestions, feasible.indexOf(true));
+  assert.ok(lowNeed.maxQuestions >= lowNeed.minQuestions);
 
   // Mid-high band (L=72, R=64 -> 645pt -> 730pt): verify every Pareto boundary reaches >= 730
   const midNeed = raw.neededQuestionsForTarget(72, 64, 730);

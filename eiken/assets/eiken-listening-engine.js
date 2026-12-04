@@ -123,6 +123,7 @@
         const targetSet = Number(setFilter);
         qs = qs.filter(function (q) { return (q.set || 1) === targetSet; });
       }
+      if (!qs.length) { renderLauncher(); return; }
       state.questions = qs;
       state.idx = 0;
       state.answers = {};
@@ -140,22 +141,30 @@
       root.innerHTML = [
         '<div class="teap-launcher">',
         '  <div>',
-        '    <h2 style="margin:0 0 6px;font-size:20px">英検リスニング級・セットを選択（全40問収録）</h2>',
-        '    <p style="margin:0;font-size:13.5px;color:#475569">準1級・2級のPart 1（会話）＆Part 2（パッセージ）各級2セット計20問を、音声再生・速度調整・和訳スクリプトつきで演習できます。</p>',
+        '    <h2 style="margin:0 0 6px;font-size:20px">英検リスニング級・セットを選択</h2>',
+        '    <p style="margin:0;font-size:13.5px;color:#475569">準1級・2級のPart 1（会話）＆Part 2（パッセージ）を、音声再生・速度調整・和訳スクリプトつきで演習できます。</p>',
+        '    <button type="button" class="btn alt" id="el-audio-check">合成音声を試聴</button><span id="el-check-status" role="status"></span>',
         '  </div>',
         '  <div class="teap-skill-grid" style="margin:0">',
         ['pre1', '2'].map(function (gid) {
           const g = bank[gid];
+          const sets = new Map();
+          g.questions.forEach(function (q) {
+            const n = q.set || 1;
+            if (!sets.has(n)) sets.set(n, []);
+            sets.get(n).push(q);
+          });
           return '<article class="teap-skill-card" style="padding:22px">' +
             '<div>' +
-              '<div class="teap-skill-card__head"><span class="teap-pill ' + (gid === 'pre1' ? 'is-amber' : 'is-mint') + '">' + esc(g.gradeName) + '</span><span class="teap-part-meta">計20問（2セット）</span></div>' +
+              '<div class="teap-skill-card__head"><span class="teap-pill ' + (gid === 'pre1' ? 'is-amber' : 'is-mint') + '">' + esc(g.gradeName) + '</span><span class="teap-part-meta">計' + g.questions.length + '問（' + sets.size + 'セット）</span></div>' +
               '<h3 style="margin-top:8px;font-size:18px">' + esc(g.gradeName) + ' リスニング</h3>' +
-              '<p style="margin-top:6px">Set 1（録音MP3・10問）＋ Set 2（新規10問）。Part 1 会話・Part 2 パッセージ全問和訳つき。</p>' +
+              '<p style="margin-top:6px">録音音声または端末の合成音声で練習できます。全問に和訳があります。</p>' +
             '</div>' +
             '<div class="teap-card-actions">' +
-              '<button type="button" class="btn" data-el-go="' + gid + ':study:1">Set 1（10問）→</button>' +
-              '<button type="button" class="btn alt" data-el-go="' + gid + ':study:2">Set 2（10問）</button>' +
-              '<button type="button" class="btn alt" data-el-go="' + gid + ':exam:all">全20問 本番1回再生</button>' +
+              Array.from(sets, function ([n, questions]) {
+                return '<button type="button" class="btn alt" data-el-go="' + gid + ':study:' + n + '">Set ' + n + '（' + questions.length + '問 · ' + (questions.every(q => q.questionAudio) ? '録音MP3' : '端末の合成音声') + '）</button>';
+              }).join('') +
+              '<button type="button" class="btn alt" data-el-go="' + gid + ':exam:all">全' + g.questions.length + '問 本番1回再生</button>' +
             '</div>' +
           '</article>';
         }).join(''),
@@ -163,6 +172,13 @@
         '</div>'
       ].join('\n');
 
+      root.querySelector('#el-audio-check').onclick = function () {
+        const status = root.querySelector('#el-check-status');
+        status.textContent = '試聴中…';
+        Player.play([], 'Can you hear this message?', ok => {
+          status.textContent = ok ? '試聴が終わりました。' : '合成音声を再生できません。録音MP3のセットも選べます。';
+        });
+      };
       root.querySelectorAll('[data-el-go]').forEach(function (b) {
         b.addEventListener('click', function () {
           const p = b.getAttribute('data-el-go').split(':');
@@ -251,7 +267,7 @@
         '    <button type="button" class="lx-audio-play' + (Player.playing ? ' is-playing' : '') + '" id="btn-el-play" aria-label="' + esc(playTitle) + '"' + (examLocked ? ' disabled' : '') + '>' + playIcon + '</button>',
         '    <div class="lx-audio-copy">',
         '      <p class="k">' + esc(playTitle) + '</p>',
-        '      <p class="d" id="el-play-sub" role="status" aria-live="polite">' + esc(playSub) + '</p>',
+        '      <p class="d" id="el-play-sub" role="status" aria-live="polite">' + esc((q.questionAudio ? '録音MP3' : '端末の合成音声') + ' · ' + playSub) + '</p>',
         '    </div>',
         '  </div>',
         state.mode !== 'exam' ? [
