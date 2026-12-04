@@ -40454,12 +40454,12 @@ const LISTENING_GRAPHIC_QUESTION_IDS = {
 
 
 const BOOK_CATALOG = {
-  official12: {
+  official13: {
     code:'公式', focus:'総合・本番演習', level:'全レベル',
-    title:'公式TOEIC Listening & Reading 問題集 12', publisher:'国際ビジネスコミュニケーション協会', isbn:'978-4-906033-77-5',
+    title:'公式TOEIC Listening & Reading 問題集 13', publisher:'国際ビジネスコミュニケーション協会', isbn:'978-4-906033-80-5',
     description:'ETS制作のテスト2回分で、問題形式・難易度・時間配分を本番に近い形で確認できる公式問題集です。',
     fit:'基礎を学び終え、本番形式で現在地を測りたい人。試験前の総仕上げにも向きます。',
-    image:'', url:'https://amzn.to/4y4bCFU', affiliateEnabled:true
+    image:'', url:'https://www.amazon.co.jp/dp/4906033806?tag=lexsophia-22', affiliateEnabled:true
   },
   officialVocab: {
     code:'単語', focus:'語彙', level:'全レベル',
@@ -40530,13 +40530,13 @@ const READING_BOOK_MAP = {
   beginner:     { grammar:'superIntro', vocabulary:'officialVocab', structure:'superIntro', reading:'trainingReading' },
   intermediate: { grammar:'alcPart56', vocabulary:'officialVocab', structure:'alcPart56', reading:'alcPart7' },
   advanced:     { grammar:'grammar1000', vocabulary:'officialVocab', structure:'alcPart56', reading:'alcPart7' },
-  elite:        { grammar:'grammar1000', vocabulary:'officialVocab', structure:'official12', reading:'official12' }
+  elite:        { grammar:'grammar1000', vocabulary:'officialVocab', structure:'official13', reading:'official13' }
 };
 const LISTENING_BOOK_MAP = {
   beginner:     { photo:'superIntro', response:'part2_600', conversation:'trainingListening', talk:'trainingListening' },
   intermediate: { photo:'trainingListening', response:'part2_600', conversation:'alcPart34', talk:'alcPart34' },
   advanced:     { photo:'trainingListening', response:'part2_600', conversation:'alcPart34', talk:'alcPart34' },
-  elite:        { photo:'official12', response:'official12', conversation:'official12', talk:'official12' }
+  elite:        { photo:'official13', response:'official13', conversation:'official13', talk:'official13' }
 };
 
 

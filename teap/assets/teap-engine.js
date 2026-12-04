@@ -217,7 +217,7 @@
       const partRows = TEAP_CONFIG.reading.parts
         .filter(p => partStats[p.id])
         .map(p => ({ id: p.id, acc: Math.round((partStats[p.id].correct / partStats[p.id].total) * 100) }));
-      const weakest = partRows.length ? [...partRows].sort((a, b) => a.acc - b.acc)[0] : null;
+      const weakest = partRows.find(row => row.acc < 100 && partRows.length > 1 && partRows.every(other => other === row || other.acc > row.acc));
 
       if (window.LexSophiaProgress) {
         window.LexSophiaProgress.recordSession({
@@ -563,7 +563,7 @@
           return { ...p, correct: st.correct, total: st.total, acc: pAcc };
         });
 
-      const weakest = partRows.length ? [...partRows].sort((a, b) => a.acc - b.acc)[0] : null;
+      const weakest = partRows.find(row => row.acc < 100 && partRows.length > 1 && partRows.every(other => other === row || other.acc > row.acc));
 
       const partsHtml = partRows.map(p =>
         '<div class="teap-res-part-row">' +
@@ -627,7 +627,7 @@
             '<div class="lx-stat-grid">' +
               '<div class="lx-stat-tile"><p class="k">正答数</p><p class="v">' + correct + ' / ' + state.questions.length + '</p></div>' +
               '<div class="lx-stat-tile"><p class="k">回答済</p><p class="v">' + answered + '問</p></div>' +
-              '<div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakest ? esc(weakest.name) : '—') + '</p></div>' +
+              '<div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakest ? esc(weakest.name) : acc === 100 ? '全問正解' : partRows.length === 1 ? '単一パート' : '同率') + '</p></div>' +
               '<div class="lx-stat-tile"><p class="k">所要時間</p><p class="v">' + fmtTime(state.elapsedSec) + '</p></div>' +
             '</div>' +
           '</div>' +

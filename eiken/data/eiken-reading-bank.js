@@ -45,16 +45,16 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-P1-01', part: '大問1', partLabel: '語彙・空所補充',
         question: 'The committee decided to ( ) the outdated safety policy after several independent audits revealed serious gaps.',
-        options: ['overhaul', 'withhold', 'resemble', 'flatter'],
-        answer: 0,
+        options: ['withhold', 'resemble', 'overhaul', 'flatter'],
+        answer: 2,
         ja: '複数の独立監査で深刻な不備が明らかになった後、委員会は時代遅れの安全方針を全面的に見直すことにした。',
         explanation: 'overhaul は「（制度・仕組みを）徹底的に点検・刷新する」の意味で、outdated safety policy に最適です。'
       },
       {
         id: 'E-P1-02', part: '大問1', partLabel: '語彙・空所補充',
         question: 'Because the witness gave two ( ) accounts of the accident, investigators had to rely on security camera footage instead.',
-        options: ['contradictory', 'hospitable', 'edible', 'fragrant'],
-        answer: 0,
+        options: ['hospitable', 'edible', 'fragrant', 'contradictory'],
+        answer: 3,
         ja: '目撃者が事故について互いに矛盾する2つの証言をしたため、調査官は代わりに防犯カメラ映像に頼らざるを得なかった。',
         explanation: 'contradictory（矛盾した）が「別の証拠に頼らざるを得なかった」という結果と論理的につながります。'
       },
@@ -69,16 +69,16 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-P1-04', part: '大問1', partLabel: '語彙・空所補充',
         question: 'Rising housing prices have forced many young families to relocate to suburbs where commutes are longer but living costs remain ( ).',
-        options: ['affordable', 'vulnerable', 'notorious', 'redundant'],
-        answer: 0,
+        options: ['vulnerable', 'notorious', 'affordable', 'redundant'],
+        answer: 2,
         ja: '住宅価格の上昇により、多くの若い家族が通勤は長くなるものの生活費が手頃に抑えられる郊外への移住を余儀なくされている。',
         explanation: 'affordable（手頃な価格の）が rising housing prices との対比に合致します。'
       },
       {
         id: 'E-P1-05', part: '大問1', partLabel: '語彙・空所補充',
         question: 'The governor’s proposal to cut public library funding drew fierce ( ) from parents, teachers, and local historians alike.',
-        options: ['backlash', 'blossom', 'rehearsal', 'courtesy'],
-        answer: 0,
+        options: ['blossom', 'backlash', 'rehearsal', 'courtesy'],
+        answer: 1,
         ja: '公立図書館の予算を削減するという知事の提案は、保護者・教員・地元歴史家らから激しい反発を招いた。',
         explanation: 'draw fierce backlash（激しい反発・反動を招く）はニュース英語・英検準1級の定番コロケーションです。'
       },
@@ -93,8 +93,8 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-P1-07', part: '大問1', partLabel: '語彙・空所補充',
         question: 'The historian’s latest book offers a ( ) analysis of trade routes, challenging several assumptions that scholars accepted for decades.',
-        options: ['compelling', 'fragile', 'clumsy', 'vacant'],
-        answer: 0,
+        options: ['fragile', 'clumsy', 'compelling', 'vacant'],
+        answer: 2,
         ja: 'その歴史家の最新刊は交易路について説得力のある分析を提示しており、学者が何十年も受け入れてきた複数の通説に異議を唱えている。',
         explanation: 'compelling analysis（説得力のある・引き込まれる分析）が文脈にぴったりです。'
       },
@@ -109,8 +109,8 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-P1-09', part: '大問1', partLabel: '語彙・空所補充',
         question: 'The software update had to be ( ) after users reported that it unexpectedly erased saved contacts on older phones.',
-        options: ['called off', 'put up with', 'looked up to', 'run out of'],
-        answer: 0,
+        options: ['put up with', 'looked up to', 'called off', 'run out of'],
+        answer: 2,
         ja: '古い端末で保存済み連絡先が予期せず消去されるとの報告を受け、ソフトウェア更新は中止されなければならなかった。',
         explanation: 'call off（中止する・取りやめる）の受動態 had to be called off が正解です。'
       },
@@ -119,8 +119,8 @@ window.EIKEN_READING_BANK = {
         id: 'E-P1-10', part: '大問2', partLabel: '長文語句空所補充',
         stimulusId: 'P1-CLOZE',
         question: 'Choose the best word to fill in blank ( 10 ).',
-        options: ['generates', 'abolishes', 'prevents', 'shrinks'],
-        answer: 0,
+        options: ['abolishes', 'generates', 'prevents', 'shrinks'],
+        answer: 1,
         ja: 'その結果、消費者はバッテリーや画面だけの故障でも端末ごと買い替えることが多く、それが世界中で膨大な電子廃棄物を生み出している。',
         explanation: '電子廃棄物を「生み出す（generates）」が因果関係として自然です。'
       },
@@ -128,8 +128,8 @@ window.EIKEN_READING_BANK = {
         id: 'E-P1-11', part: '大問2', partLabel: '長文語句空所補充',
         stimulusId: 'P1-CLOZE',
         question: 'Choose the best transition to fill in blank ( 11 ).',
-        options: ['However', 'Therefore', 'For example', 'Similarly'],
-        answer: 0,
+        options: ['Therefore', 'For example', 'Similarly', 'However'],
+        answer: 3,
         ja: 'しかし、修理しやすさ表示を導入した市場の初期データは、消費者が長持ちする設計を積極的に評価することを示している。',
         explanation: '前の文の「批判派の懸念（安全や革新を損なう）」と逆の結果が続くため、逆接の However が適切です。'
       },
@@ -148,12 +148,12 @@ window.EIKEN_READING_BANK = {
         stimulusId: 'P1-COMP',
         question: 'Why do urban birds tend to sing at higher minimum frequencies than rural birds?',
         options: [
-          'To keep their songs audible above low-pitched city traffic noise.',
           'Because city buildings echo high notes farther than low notes.',
+          'To keep their songs audible above low-pitched city traffic noise.',
           'Because urban birds are physically smaller than rural birds.',
           'To frighten away predators that hunt near construction sites.'
         ],
-        answer: 0,
+        answer: 1,
         ja: '都市の鳥が農村の鳥より高い最低周波数で鳴く傾向があるのはなぜか？',
         explanation: '第2段落に lift their melodies above the low-pitched drone of automobile engines（車の低音騒音の上にメロディを持ち上げる）と明記されています。'
       },
@@ -162,12 +162,12 @@ window.EIKEN_READING_BANK = {
         stimulusId: 'P1-COMP',
         question: 'What did recordings during quiet early-morning hours suggest about this song shift?',
         options: [
-          'The pitch change is a flexible behavior rather than purely fixed in genes.',
           'Urban birds stop singing completely when traffic noise disappears.',
           'Rural birds quickly learn city songs after migrating downtown.',
-          'Early-morning humidity makes low-pitched songs travel faster.'
+          'Early-morning humidity makes low-pitched songs travel faster.',
+          'The pitch change is a flexible behavior rather than purely fixed in genes.'
         ],
-        answer: 0,
+        answer: 3,
         ja: '静かな早朝の録音は、この鳴き声の変化について何を示唆したか？',
         explanation: '静かな時間帯には再び音程を下げたことから、純粋な遺伝ではなく柔軟な行動調整（flexible rather than purely genetic）であると述べています。'
       },
@@ -176,12 +176,12 @@ window.EIKEN_READING_BANK = {
         stimulusId: 'P1-COMP',
         question: 'What trade-off do urban birds face when raising the pitch of their songs?',
         options: [
-          'Higher-pitched songs may sound less attractive to potential mates.',
           'Singing higher notes uses too much energy during winter nights.',
+          'Higher-pitched songs may sound less attractive to potential mates.',
           'Higher frequencies attract rival species into their nesting areas.',
           'Young birds cannot learn high-pitched melodies from their parents.'
         ],
-        answer: 0,
+        answer: 1,
         ja: '都市の鳥が鳴き声の音程を上げることで直面するトレードオフは何か？',
         explanation: '最終段落で、本来は低い鳴き声の方が大きな体格や健康の証として配偶者に魅力的であるため、聞こえやすさと魅力の板挟みになると説明しています。'
       },
@@ -189,24 +189,24 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-P1-16', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'Coastal towns are planting mangrove forests along the shoreline to ( ) the damage caused by seasonal storm surges.',
-        options: ['mitigate', 'provoke', 'fabricate', 'endorse'],
-        answer: 0,
+        options: ['provoke', 'fabricate', 'mitigate', 'endorse'],
+        answer: 2,
         ja: '沿岸の町々は、季節的な高潮による被害を軽減するため海岸線に沿ってマングローブ林を植えている。',
         explanation: 'mitigate（軽減する・和らげる）は mitigate damage / risk の形で準1級超頻出の動詞です。'
       },
       {
         id: 'E-P1-17', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'The central bank intervened after the currency experienced an ( ) drop in value within a single trading week.',
-        options: ['unprecedented', 'obedient', 'frivolous', 'edible'],
-        answer: 0,
+        options: ['obedient', 'frivolous', 'edible', 'unprecedented'],
+        answer: 3,
         ja: '通貨がわずか1週間の取引で前例のない下落を経験した後、中央銀行が介入した。',
         explanation: 'unprecedented（前例のない・かつてない）がニュース・経済文脈にぴったり合致します。'
       },
       {
         id: 'E-P1-18', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'Following the data breach, the technology firm came under intense public ( ) over how it stored customer records.',
-        options: ['scrutiny', 'hospitality', 'harmony', 'nostalgia'],
-        answer: 0,
+        options: ['hospitality', 'harmony', 'scrutiny', 'nostalgia'],
+        answer: 2,
         ja: '情報漏えいの後、そのIT企業は顧客記録の保管方法について世間の厳しい監視・精査にさらされた。',
         explanation: 'come under intense scrutiny（厳しい精査・監視にさらされる）は準1級定番のイディオムです。'
       },
@@ -221,24 +221,24 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-P1-20', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'Without regular maintenance, steel bridges exposed to salty ocean air can rapidly ( ) over a few decades.',
-        options: ['deteriorate', 'flourish', 'cooperate', 'speculate'],
-        answer: 0,
+        options: ['flourish', 'cooperate', 'deteriorate', 'speculate'],
+        answer: 2,
         ja: '定期的な保守がなければ、塩分を含む海風にさらされた鉄橋は数十年で急速に劣化し得る。',
         explanation: 'deteriorate（劣化する・悪化する）が保守不足の結果として自然です。'
       },
       {
         id: 'E-P1-21', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'All food importers must ( ) with strict labeling standards before their products can be sold in local supermarkets.',
-        options: ['comply', 'collide', 'confess', 'consist'],
-        answer: 0,
+        options: ['collide', 'confess', 'consist', 'comply'],
+        answer: 3,
         ja: 'すべての食品輸入業者は、地元のスーパーで商品を販売する前に厳格な表示基準に従わなければならない。',
         explanation: 'comply with（規則・基準に従う・遵守する）は準1級・TOEIC共通の必須表現です。'
       },
       {
         id: 'E-P1-22', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'Because the wording of the contract was ( ), both companies interpreted the delivery deadline differently.',
-        options: ['ambiguous', 'generous', 'abundant', 'courteous'],
-        answer: 0,
+        options: ['generous', 'ambiguous', 'abundant', 'courteous'],
+        answer: 1,
         ja: '契約書の文言が曖昧だったため、両社は納期の締切を別々に解釈した。',
         explanation: 'ambiguous（曖昧な・多義的な）が「別々に解釈した」原因として論理的です。'
       },
@@ -253,8 +253,8 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-P1-24', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'The automaker announced plans to gradually ( ) gasoline-powered models in favor of electric vehicles by 2035.',
-        options: ['phase out', 'fall behind', 'show off', 'carry on'],
-        answer: 0,
+        options: ['fall behind', 'phase out', 'show off', 'carry on'],
+        answer: 1,
         ja: 'その自動車メーカーは2035年までに電気自動車へ移行するため、ガソリン車を段階的に廃止する計画を発表した。',
         explanation: 'phase out（段階的に廃止する）が gradually と完全に呼応します。'
       },
@@ -263,8 +263,8 @@ window.EIKEN_READING_BANK = {
         id: 'E-P1-25', set: 2, part: '大問2', partLabel: '長文語句空所補充',
         stimulusId: 'P1-CLOZE-2',
         question: 'Choose the best word to fill in blank ( 25 ).',
-        options: ['relying on', 'looking after', 'giving in to', 'catching up with'],
-        answer: 0,
+        options: ['looking after', 'giving in to', 'relying on', 'catching up with'],
+        answer: 2,
         ja: '室内環境が厳密に管理されているため、生産者は化学農薬に頼ることなく通年で収穫できる。',
         explanation: 'without relying on chemical pesticides（化学農薬に頼らずに）が文脈に自然です。'
       },
@@ -272,8 +272,8 @@ window.EIKEN_READING_BANK = {
         id: 'E-P1-26', set: 2, part: '大問2', partLabel: '長文語句空所補充',
         stimulusId: 'P1-CLOZE-2',
         question: 'Choose the best transition to fill in blank ( 26 ).',
-        options: ['Consequently', 'Nevertheless', 'Otherwise', 'Meanwhile'],
-        answer: 0,
+        options: ['Nevertheless', 'Consequently', 'Otherwise', 'Meanwhile'],
+        answer: 1,
         ja: 'その結果、エネルギー価格が急騰したあと、複数の有名スタートアップが黒字化に苦戦している。',
         explanation: '電力コストが高いという前文の「結果」を述べているため Consequently（その結果）が正解です。'
       },
@@ -292,12 +292,12 @@ window.EIKEN_READING_BANK = {
         stimulusId: 'P1-COMP-2',
         question: 'How do mycorrhizal fungi directly help forest trees?',
         options: [
-          'They reach deeper into soil to absorb water and minerals for the trees.',
           'They block rival tree species from growing near older trunks.',
+          'They reach deeper into soil to absorb water and minerals for the trees.',
           'They produce sunlight-absorbing pigments inside tree leaves.',
           'They protect tree bark from insects during winter.'
         ],
-        answer: 0,
+        answer: 1,
         ja: '菌根菌は森林の樹木をどのように直接助けているか？',
         explanation: '第1段落で、菌糸が根だけでは届かない土壌の奥まで伸び、水分やリン・窒素などの鉱物を吸収すると述べています。'
       },
@@ -306,12 +306,12 @@ window.EIKEN_READING_BANK = {
         stimulusId: 'P1-COMP-2',
         question: 'What did field experiments using isotope tracers demonstrate?',
         options: [
-          'Shaded young trees can receive carbon from sunlit trees via fungal links.',
           'Trees only exchange nutrients with other trees of the exact same species.',
           'Fungi stop absorbing phosphorus whenever sunlight increases.',
-          'Planting new saplings quickly restores damaged underground networks.'
+          'Planting new saplings quickly restores damaged underground networks.',
+          'Shaded young trees can receive carbon from sunlit trees via fungal links.'
         ],
-        answer: 0,
+        answer: 3,
         ja: '同位体トレーサーを使った野外実験は何を示したか？',
         explanation: '第2段落に、日陰の幼木が菌類のネットワークを通じて日当たりのよい大木から炭素を受け取る場合があると明記されています。'
       },
@@ -868,24 +868,24 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-G2-01', part: '大問1', partLabel: '語彙・空所補充',
         question: 'Before signing the apartment contract, Ken carefully read every page to make sure he understood all the ( ).',
-        options: ['conditions', 'ingredients', 'destinations', 'celebrations'],
-        answer: 0,
+        options: ['ingredients', 'destinations', 'conditions', 'celebrations'],
+        answer: 2,
         ja: 'アパートの契約書に署名する前に、ケンはすべての条件を理解しているか確かめるため全ページを注意深く読んだ。',
         explanation: 'contract（契約）の「条件」を表す conditions が正解です。'
       },
       {
         id: 'E-G2-02', part: '大問1', partLabel: '語彙・空所補充',
         question: 'The city museum plans to ( ) its main exhibition hall next year so that more visitors can enter comfortably.',
-        options: ['expand', 'ignore', 'regret', 'borrow'],
-        answer: 0,
+        options: ['ignore', 'regret', 'borrow', 'expand'],
+        answer: 3,
         ja: '市立博物館はより多くの来館者が快適に入れるよう、来年メイン展示室を拡張する予定だ。',
         explanation: 'expand（拡張する・広げる）が more visitors can enter comfortably につながります。'
       },
       {
         id: 'E-G2-03', part: '大問1', partLabel: '語彙・空所補充',
         question: 'Although Maria was nervous before her first speech in English, she spoke clearly and ( ) the audience’s attention.',
-        options: ['captured', 'refused', 'escaped', 'canceled'],
-        answer: 0,
+        options: ['refused', 'escaped', 'captured', 'canceled'],
+        answer: 2,
         ja: 'マリアは初めての英語スピーチ前に緊張していたが、はっきりと話し聴衆の注意を引きつけた。',
         explanation: 'capture someone’s attention（〜の注意を引きつける）は英検2級の頻出連語です。'
       },
@@ -900,8 +900,8 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-G2-05', part: '大問1', partLabel: '語彙・空所補充',
         question: 'Because the train was delayed by heavy snow, Sarah had to ( ) her dentist appointment until Thursday.',
-        options: ['put off', 'turn on', 'look after', 'give away'],
-        answer: 0,
+        options: ['turn on', 'look after', 'put off', 'give away'],
+        answer: 2,
         ja: '大雪で電車が遅れたため、サラは歯医者の予約を木曜日まで延期しなければならなかった。',
         explanation: 'put off（延期する）＝ postpone は英検2級で最頻出の句動詞です。'
       },
@@ -916,24 +916,24 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-G2-07', part: '大問1', partLabel: '語彙・空所補充',
         question: 'To save electricity during summer, the office keeps the air conditioner at a ( ) temperature instead of making rooms freezing cold.',
-        options: ['moderate', 'crowded', 'silent', 'ancient'],
-        answer: 0,
+        options: ['crowded', 'silent', 'moderate', 'ancient'],
+        answer: 2,
         ja: '夏に節電するため、そのオフィスでは部屋を凍えるほど冷やすのではなく、エアコンを適度な温度に保っている。',
         explanation: 'moderate（適度な・控えめな）が freezing cold との対比に合います。'
       },
       {
         id: 'E-G2-08', part: '大問1', partLabel: '語彙・空所補充',
         question: 'Students who want to join the summer science camp must submit their application forms ( ) June 15.',
-        options: ['no later than', 'in spite of', 'instead of', 'as well as'],
-        answer: 0,
+        options: ['in spite of', 'instead of', 'as well as', 'no later than'],
+        answer: 3,
         ja: '夏の科学キャンプに参加したい生徒は、6月15日までに申込書を提出しなければならない。',
         explanation: 'no later than ...（遅くとも〜までに）が締切を表す正確な表現です。'
       },
       {
         id: 'E-G2-09', part: '大問1', partLabel: '語彙・空所補充',
         question: 'If you are not sure how to pronounce an unfamiliar word, you can always ( ) it up in an online dictionary.',
-        options: ['look', 'make', 'break', 'take'],
-        answer: 0,
+        options: ['make', 'look', 'break', 'take'],
+        answer: 1,
         ja: '見慣れない単語の発音が分からないときは、いつでもオンライン辞書で調べることができる。',
         explanation: 'look up（辞書などで調べる）が正解です。'
       },
@@ -942,8 +942,8 @@ window.EIKEN_READING_BANK = {
         id: 'E-G2-10', part: '大問2', partLabel: '長文語句空所補充',
         stimulusId: 'G2-CLOZE',
         question: 'Choose the best verb to fill in blank ( 10 ).',
-        options: ['require', 'protect', 'invent', 'forget'],
-        answer: 0,
+        options: ['protect', 'require', 'invent', 'forget'],
+        answer: 1,
         ja: '従来の公立図書館とは異なり、24時間利用でき、図書カードも延滞料も必要としない。',
         explanation: 'do not require a library card（図書カードを必要としない）が文脈に自然です。'
       },
@@ -960,8 +960,8 @@ window.EIKEN_READING_BANK = {
         id: 'E-G2-12', part: '大問2', partLabel: '長文語句空所補充',
         stimulusId: 'G2-CLOZE',
         question: 'Choose the best adjective to fill in blank ( 12 ).',
-        options: ['accessible', 'dangerous', 'expensive', 'secret'],
-        answer: 0,
+        options: ['dangerous', 'accessible', 'expensive', 'secret'],
+        answer: 1,
         ja: '小さな箱は本格的な図書館の代わりにはならないが、読書を地域の日常の目に見える身近なものにするのに役立っている。',
         explanation: 'accessible（利用しやすい・身近な）が文脈の肯定的なまとめに合致します。'
       },
@@ -971,12 +971,12 @@ window.EIKEN_READING_BANK = {
         stimulusId: 'G2-COMP',
         question: 'Why are white petals useful for flowers that bloom at night?',
         options: [
-          'They reflect weak moonlight and stand out against dark leaves.',
           'They keep the flowers warmer during cold nights.',
           'They hide the flowers from daytime bees and butterflies.',
-          'They absorb sunlight faster than red or purple petals.'
+          'They absorb sunlight faster than red or purple petals.',
+          'They reflect weak moonlight and stand out against dark leaves.'
         ],
-        answer: 0,
+        answer: 3,
         ja: '夜に咲く花にとって白い花びらが役立つのはなぜか？',
         explanation: '第2段落に White surfaces reflect even faint moonlight, allowing flowers to stand out sharply against dark leaves と明記されています。'
       },
@@ -985,12 +985,12 @@ window.EIKEN_READING_BANK = {
         stimulusId: 'G2-COMP',
         question: 'How do night-blooming plants help moths find them from far away?',
         options: [
-          'By releasing strong sweet scents after sunset.',
           'By growing much taller than daytime garden flowers.',
+          'By releasing strong sweet scents after sunset.',
           'By changing their petal color from red to white.',
           'By opening only when the wind stops blowing.'
         ],
-        answer: 0,
+        answer: 1,
         ja: '夜咲きの植物は遠くにいる蛾にどうやって自分を見つけさせるか？',
         explanation: '日没後に強い甘い香りを放ち、数十メートル先から蛾を誘導すると述べられています。'
       },
@@ -1028,32 +1028,32 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-G2-18', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'The local government raised funds to ( ) the historic wooden theater so future generations could enjoy it.',
-        options: ['preserve', 'invent', 'borrow', 'cancel'],
-        answer: 0,
+        options: ['invent', 'preserve', 'borrow', 'cancel'],
+        answer: 1,
         ja: '自治体は将来の世代が楽しめるよう、歴史的な木造劇場を保存するための資金を集めた。',
         explanation: 'preserve（保存する・保護する）が historic wooden theater に最適です。'
       },
       {
         id: 'E-G2-19', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'Every club member is expected to ( ) ideas during the planning meeting for the school festival.',
-        options: ['contribute', 'escape', 'forgive', 'pretend'],
-        answer: 0,
+        options: ['escape', 'forgive', 'contribute', 'pretend'],
+        answer: 2,
         ja: 'すべての部員は学園祭の企画会議でアイデアを出し合うことが期待されている。',
         explanation: 'contribute ideas（アイデアを提供する・貢献する）が正解です。'
       },
       {
         id: 'E-G2-20', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'After hours of brainstorming, the students finally managed to ( ) a creative design for the science project.',
-        options: ['come up with', 'look down on', 'get rid of', 'run out of'],
-        answer: 0,
+        options: ['look down on', 'come up with', 'get rid of', 'run out of'],
+        answer: 1,
         ja: '何時間ものブレインストーミングの末、生徒たちはついに理科プロジェクトの独創的なデザインを思いついた。',
         explanation: 'come up with（考え・アイデアを思いつく）は英検2級大問1の定番句動詞です。'
       },
       {
         id: 'E-G2-21', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'When Daniel moved to Hokkaido, it took him several weeks to ( ) to the freezing winter temperatures.',
-        options: ['adapt', 'reply', 'belong', 'apologize'],
-        answer: 0,
+        options: ['reply', 'belong', 'apologize', 'adapt'],
+        answer: 3,
         ja: 'ダニエルが北海道に引っ越したとき、凍える冬の寒さに順応するのに数週間かかった。',
         explanation: 'adapt to ...（〜に適応する・順応する）が文脈に合致します。'
       },
@@ -1068,16 +1068,16 @@ window.EIKEN_READING_BANK = {
       {
         id: 'E-G2-23', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'Popular museum exhibitions often sell out on weekends, so visitors are advised to book tickets ( ).',
-        options: ['in advance', 'on purpose', 'by accident', 'at once'],
-        answer: 0,
+        options: ['on purpose', 'by accident', 'at once', 'in advance'],
+        answer: 3,
         ja: '人気の博物館展示は週末に売り切れることが多いため、来館者は事前にチケットを予約することが勧められている。',
         explanation: 'in advance（前もって・事前に）が正解です。'
       },
       {
         id: 'E-G2-24', set: 2, part: '大問1', partLabel: '語彙・空所補充',
         question: 'My doctor suggested that I ( ) sugary drinks and drink more plain water instead.',
-        options: ['cut down on', 'catch up with', 'keep in touch with', 'take care of'],
-        answer: 0,
+        options: ['catch up with', 'keep in touch with', 'cut down on', 'take care of'],
+        answer: 2,
         ja: '医師は甘い飲み物を減らし、代わりに普通の水をもっと飲むよう勧めた。',
         explanation: 'cut down on（〜の消費量を減らす）が健康文脈にぴったりです。'
       },
@@ -1086,8 +1086,8 @@ window.EIKEN_READING_BANK = {
         id: 'E-G2-25', set: 2, part: '大問2', partLabel: '長文語句空所補充',
         stimulusId: 'G2-CLOZE-2',
         question: 'Choose the best verb to fill in blank ( 25 ).',
-        options: ['reduce', 'increase', 'celebrate', 'discover'],
-        answer: 0,
+        options: ['increase', 'celebrate', 'reduce', 'discover'],
+        answer: 2,
         ja: '目的は、家庭の節約を助け、年に数回しか使わない製品からのごみを減らすことだ。',
         explanation: 'reduce waste（ごみを減らす）が文脈に自然です。'
       },
@@ -1095,8 +1095,8 @@ window.EIKEN_READING_BANK = {
         id: 'E-G2-26', set: 2, part: '大問2', partLabel: '長文語句空所補充',
         stimulusId: 'G2-CLOZE-2',
         question: 'Choose the best transition to fill in blank ( 26 ).',
-        options: ['For example', 'However', 'Otherwise', 'In contrast'],
-        answer: 0,
+        options: ['However', 'For example', 'Otherwise', 'In contrast'],
+        answer: 1,
         ja: '例えば、ギターや顕微鏡を借りることで、親が高価な道具を買う前に子どもが新しい趣味を試せる。',
         explanation: 'プログラムの利点の具体例を挙げているため For example（例えば）が正解です。'
       },
@@ -1104,8 +1104,8 @@ window.EIKEN_READING_BANK = {
         id: 'E-G2-27', set: 2, part: '大問2', partLabel: '長文語句空所補充',
         stimulusId: 'G2-CLOZE-2',
         question: 'Choose the best adjective to fill in blank ( 27 ).',
-        options: ['sustainable', 'narrow', 'noisy', 'dangerous'],
-        answer: 0,
+        options: ['narrow', 'noisy', 'sustainable', 'dangerous'],
+        answer: 2,
         ja: '日用品を共有することで近所同士の距離が縮まり、より持続可能なライフスタイルが促進される。',
         explanation: 'sustainable lifestyle（持続可能な生活様式）が共有・ごみ削減のまとめとして最適です。'
       },
@@ -1115,12 +1115,12 @@ window.EIKEN_READING_BANK = {
         stimulusId: 'G2-COMP-2',
         question: 'Why did many European sleeper trains disappear in the late twentieth century?',
         options: [
-          'Low-cost airlines offered cheaper and faster flights between cities.',
           'Train stations in major capitals were closed for construction.',
           'Passengers stopped traveling internationally during winter.',
-          'Railway companies refused to serve breakfast on board.'
+          'Railway companies refused to serve breakfast on board.',
+          'Low-cost airlines offered cheaper and faster flights between cities.'
         ],
-        answer: 0,
+        answer: 3,
         ja: '20世紀後半に欧州の寝台列車の多くが消えた理由は何か？',
         explanation: '第1段落に、格安航空会社が主要都市間でより安く速いフライトを提供したためと明記されています。'
       },
@@ -1129,12 +1129,12 @@ window.EIKEN_READING_BANK = {
         stimulusId: 'G2-COMP-2',
         question: 'What is one reason sleeper trains are becoming popular again today?',
         options: [
-          'They emit much less carbon per passenger than airplanes.',
           'They are always faster than flying between distant capitals.',
+          'They emit much less carbon per passenger than airplanes.',
           'Airports no longer allow passengers to travel at night.',
           'Tickets are completely free for students and workers.'
         ],
-        answer: 0,
+        answer: 1,
         ja: '現在、寝台列車が再び人気を集めている理由の1つは何か？',
         explanation: '第2段落で、気候変動への関心から飛行機より乗客1人あたりの炭素排出量がはるかに少ない列車を選ぶ人が増えたと述べています。'
       },

@@ -14,16 +14,6 @@
     return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
   }
 
-  // Deterministic option rotation by question index so correct answers spread cleanly across 1-4
-  function prepareQuestion(q, idx) {
-    const shift = (idx * 3 + 1) % q.options.length;
-    const opts = q.options.map(function (_, i) {
-      return q.options[(i + shift) % q.options.length];
-    });
-    const newAns = (q.answer - shift + q.options.length) % q.options.length;
-    return Object.assign({}, q, { options: opts, answer: newAns });
-  }
-
   function formatBody(body) {
     return esc(body).replace(/\(\s*(\d+)\s*\)/g, '<span class="teap-blank-mark">( $1 )</span>');
   }
@@ -67,7 +57,7 @@
 
       let qs = Array.isArray(customQs) && customQs.length
         ? customQs.slice()
-        : g.questions.map(prepareQuestion);
+        : g.questions.slice();
 
       if (!customQs && partFilter) {
         qs = qs.filter(function (q) { return q.part === partFilter; });
@@ -75,6 +65,7 @@
         const targetSet = Number(setFilter);
         qs = qs.filter(function (q) { return (q.set || 1) === targetSet; });
       }
+      if (!qs.length) { renderLauncher(); return; }
       state.questions = qs;
       state.idx = 0;
       state.showPalette = false;
@@ -108,22 +99,29 @@
       root.innerHTML = [
         '<div class="teap-launcher">',
         '  <div>',
-        '    <h2 style="margin:0 0 6px;font-size:20px">級と演習セットを選択（全60問収録）</h2>',
-        '    <p style="margin:0;font-size:13.5px;color:#475569">英検 準1級・2級のオリジナル問題（各級 Set 1・Set 2 計30問ずつ：大問1 語彙・大問2 長文空所・大問3 内容一致）を無料で演習できます。</p>',
+        '    <h2 style="margin:0 0 6px;font-size:20px">級と演習セットを選択</h2>',
+        '    <p style="margin:0;font-size:13.5px;color:#475569">英検 準1級・2級のオリジナル問題（大問1 語彙・大問2 長文空所・大問3 内容一致）を無料で演習できます。</p>',
         '  </div>',
         '  <div class="teap-skill-grid" style="margin:0">',
         ['pre1', '2'].map(function (gid) {
           const g = bank[gid];
+          const sets = new Map();
+          g.questions.forEach(function (q) {
+            const n = q.set || 1;
+            if (!sets.has(n)) sets.set(n, []);
+            sets.get(n).push(q);
+          });
           return '<article class="teap-skill-card" style="padding:22px">' +
             '<div>' +
-              '<div class="teap-skill-card__head"><span class="teap-pill ' + (gid === 'pre1' ? 'is-amber' : 'is-mint') + '">' + esc(g.gradeName) + '</span><span class="teap-part-meta">計30問（2セット）</span></div>' +
+              '<div class="teap-skill-card__head"><span class="teap-pill ' + (gid === 'pre1' ? 'is-amber' : 'is-mint') + '">' + esc(g.gradeName) + '</span><span class="teap-part-meta">計' + g.questions.length + '問（' + sets.size + 'セット）</span></div>' +
               '<h3 style="margin-top:8px;font-size:18px">' + esc(g.gradeName) + ' レベル診断＆演習</h3>' +
-              '<p style="margin-top:6px">Readingの演習。Set 1 / Set 2 の15問診断、または全30問の即時解説モードで演習できます。</p>' +
+              '<p style="margin-top:6px">セットを選んで診断するか、全問を即時解説つきで練習できます。</p>' +
             '</div>' +
             '<div class="teap-card-actions">' +
-              '<button type="button" class="btn" data-ek-go="' + gid + ':quick:1">Set 1（15問診断）→</button>' +
-              '<button type="button" class="btn alt" data-ek-go="' + gid + ':quick:2">Set 2（15問診断）</button>' +
-              '<button type="button" class="btn alt" data-ek-go="' + gid + ':study:all">全30問 即時解説</button>' +
+              Array.from(sets, function ([n, questions]) {
+                return '<button type="button" class="btn alt" data-ek-go="' + gid + ':quick:' + n + '">Set ' + n + '（' + questions.length + '問診断）</button>';
+              }).join('') +
+              '<button type="button" class="btn alt" data-ek-go="' + gid + ':study:all">全' + g.questions.length + '問 即時解説</button>' +
             '</div>' +
           '</article>';
         }).join(''),
@@ -361,7 +359,7 @@
           if (nextSort === (state.weakSort || 'recent') || !window.LexSophiaProgress) return;
           state.weakSort = nextSort;
           const orderedIds = window.LexSophiaProgress.getWeakIds('eiken', 'reading', nextSort);
-          const all = bank.pre1.questions.map(prepareQuestion).concat(bank['2'].questions.map(prepareQuestion));
+          const all = bank.pre1.questions.concat(bank['2'].questions);
           const byId = new Map(all.map(function (item) { return [item.id, item]; }));
           const weakQs = orderedIds.map(function (id) { return byId.get(id); }).filter(Boolean);
           if (weakQs.length) startSession(weakQs[0].id.indexOf('P1') !== -1 ? 'pre1' : '2', 'weak', null, weakQs);
@@ -541,7 +539,7 @@
     if (qMode === 'weak' && window.LexSophiaProgress) {
       state.weakSort = qSort;
       const orderedIds = window.LexSophiaProgress.getWeakIds('eiken', 'reading', qSort);
-      const all = bank.pre1.questions.map(prepareQuestion).concat(bank['2'].questions.map(prepareQuestion));
+      const all = bank.pre1.questions.concat(bank['2'].questions);
       const byId = new Map(all.map(function (q) { return [q.id, q]; }));
       const weakQs = orderedIds.map(function (id) { return byId.get(id); }).filter(Boolean);
       if (weakQs.length) startSession(weakQs[0].id.indexOf('P1') !== -1 ? 'pre1' : '2', 'weak', null, weakQs);
