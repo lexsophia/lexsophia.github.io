@@ -382,7 +382,7 @@
     function renderLauncher() {
       const cfg = window.TEAP_LISTENING_CONFIG;
       const currentSet = state.setNo || 1;
-      const setChips = [1, 2, 3].map(function (n) {
+      const setChips = [1, 2, 3, 4, 5].map(function (n) {
         const active = currentSet === n;
         return '<button type="button" class="teap-part-chip" data-tl-set="' + n + '"' + (active ? ' style="background:#0f172a;color:#ffffff;border-color:#0f172a"' : '') + '>セット' + n + (active ? '（選択中）' : '') + '</button>';
       }).join('');
