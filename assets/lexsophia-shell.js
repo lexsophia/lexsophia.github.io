@@ -1,6 +1,6 @@
 /* ============================================================
    LexSophia Shared Multi-Exam Shell Controller
-   - Unified 2-Tier Global Header (Exam Switcher + 自己分析 + 学習記録 + ログイン) + Exam Sub-nav
+   - Top Page/Exam Action Header + Bottom Exam Switcher Pills (TOEIC | TEAP | 英検 | IELTS)
    - Unified Shared Footer (with Privacy Policy & Terms across all pages)
    - Mobile Navigation Burger & Drawer + inert Accessibility Support
    - Full Feedback Form Modal (works across all non-TOEIC pages)
@@ -15,54 +15,6 @@
     { id: 'eiken', label: '英検', href: '/eiken/', status: 'live' },
     { id: 'ielts', label: 'IELTS', href: '/ielts/', status: 'live' }
   ];
-
-  const EXAM_SUBNAVS = {
-    toeic: [
-      { label: '無料診断', href: '/?mode=quick', spaAction: 'start', cta: true },
-      { label: 'Part別練習', href: '/#practice' },
-      { label: '問題集一覧', href: '/practice/' },
-      { label: 'リスニング', href: '/toeic-listening/' },
-      { label: '模試トラッカー', href: '/toeic-mock-tracker/' },
-      { label: '勉強法・記事', href: '/articles/' },
-      { label: '教材ガイド', href: '/books/' }
-    ],
-    teap: [
-      { label: 'TEAPトップ', href: '/teap/', exact: true },
-      { label: '無料診断', href: '/teap/quick-test/', cta: true },
-      { label: 'Reading 60問', href: '/teap/reading/' },
-      { label: 'Listening 50問', href: '/teap/listening/' },
-      { label: 'Writing', href: '/teap/writing/' },
-      { label: 'Speaking', href: '/teap/speaking/' },
-      { label: '試験形式', href: '/teap/format/' }
-    ],
-    eiken: [
-      { label: '英検トップ', href: '/eiken/', exact: true },
-      { label: '準1・2級 演習', href: '/eiken/practice/', cta: true },
-      { label: 'Reading', href: '/eiken/reading/grade2/', prefix: '/eiken/reading/' },
-      { label: 'Listening', href: '/eiken/listening/' },
-      { label: 'Writing', href: '/eiken/writing/' },
-      { label: 'Speaking・面接', href: '/eiken/speaking/' },
-      { label: 'CSEスコア', href: '/eiken/cse-score/' }
-    ],
-    ielts: [
-      { label: 'IELTSトップ', href: '/ielts/', exact: true },
-      { label: 'バンドスコア', href: '/ielts/band-score/', cta: true },
-      { label: 'Reading', href: '/ielts/reading-guide/' },
-      { label: 'Listening', href: '/ielts/listening-guide/' },
-      { label: 'Writing', href: '/ielts/writing-guide/' },
-      { label: 'Speaking', href: '/ielts/speaking-guide/' },
-      { label: '勉強法・語彙', href: '/ielts/study-plan/' },
-      { label: '4試験換算', href: '/toeic-eiken-ielts/' }
-    ],
-    all: [
-      { label: 'ダッシュボード', href: '/dashboard/', exact: true },
-      { label: '4試験スコア換算', href: '/toeic-eiken-ielts/' },
-      { label: 'TOEIC無料診断', href: '/?mode=quick', cta: true },
-      { label: 'TEAP無料診断', href: '/teap/quick-test/' },
-      { label: '英検演習', href: '/eiken/practice/' },
-      { label: 'IELTS対策', href: '/ielts/' }
-    ]
-  };
 
   const SUPABASE_URL = 'https://jbkezofgisyspgfsgtpi.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impia2V6b2ZnaXN5c3BnZnNndHBpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1Mzg5NjgsImV4cCI6MjExMDExNDk2OH0.IWBm7tBOIwKNBnlzcdipAzqNhCAw8kafXjQ-i4Cd7dI';
@@ -132,192 +84,42 @@
     document.body.style.overflow = isOpen ? 'hidden' : '';
   }
 
-  /* ---------- Unified 2-Tier Global Header + Exam Sub-nav ---------- */
-  function buildExamPillsNav(activeExam, extraCls) {
-    const nav = document.createElement('nav');
-    nav.className = 'lx-exam-pills' + (extraCls ? ' ' + extraCls : '');
-    nav.setAttribute('aria-label', '試験を切り替え');
-    EXAMS.forEach(function (exam) {
-      const isActive = exam.id === activeExam;
-      const a = document.createElement('a');
-      a.className = 'lx-exam-pill' + (isActive ? ' is-active' : '');
-      a.setAttribute('data-pill', exam.id);
-      a.href = exam.href;
-      if (isActive) a.setAttribute('aria-current', 'page');
-      a.innerHTML = '<span class="lx-exam-pill__dot" aria-hidden="true"></span>' + exam.label;
-      nav.appendChild(a);
-    });
-    return nav;
-  }
-
-  function isCurrentSubnavItem(item, curPath) {
-    if (!item || !item.href || item.href.indexOf('?') !== -1 || item.href.indexOf('#') !== -1) return false;
-    const target = normalizePath(item.href);
-    if (item.exact) return curPath === target;
-    const pref = item.prefix ? normalizePath(item.prefix) : target;
-    return pref !== '/' && curPath.indexOf(pref) === 0;
-  }
-
-  function buildSubnavBar(examKey, isTopSpa, isSubpageSurface) {
-    const wrap = document.createElement('div');
-    wrap.className = 'lx-subnav-wrap' + (isSubpageSurface ? ' lx-subnav-wrap--subpage' : '');
-    wrap.setAttribute('data-lx-subnav-mounted', '1');
-
-    const activeExam = examKey === 'all' ? null : examKey;
-    const mobileExams = document.createElement('div');
-    mobileExams.className = 'lx-subnav-mobile-exams';
-    mobileExams.appendChild(buildExamPillsNav(activeExam, ''));
-    wrap.appendChild(mobileExams);
-
-    const items = EXAM_SUBNAVS[examKey] || EXAM_SUBNAVS.toeic;
-    const subnav = document.createElement('nav');
-    subnav.className = 'lx-subnav';
-    subnav.setAttribute('aria-label', '試験別ナビゲーション');
-    const curPath = normalizePath(window.location.pathname || '/');
-
-    items.forEach(function (item) {
-      const a = document.createElement('a');
-      const cur = isCurrentSubnavItem(item, curPath);
-      a.className = 'lx-subnav__link' + (item.cta ? ' is-cta' : (cur ? ' is-current' : ''));
-      a.href = item.href;
-      if (cur && !item.cta) a.setAttribute('aria-current', 'page');
-      a.textContent = item.label;
-      if (isTopSpa && item.spaAction === 'start') {
-        a.addEventListener('click', function (e) {
-          const startBtn = document.getElementById('btn-start');
-          if (startBtn) {
-            e.preventDefault();
-            startBtn.click();
-          }
-        });
-      }
-      subnav.appendChild(a);
-    });
-    wrap.appendChild(subnav);
-    return wrap;
-  }
-
-  function mountUnifiedHeader() {
-    if (!document.body) return;
+  /* ---------- Exam Switcher Bars (Bottom Pill Bar, Zero-CLS in-place sync) ---------- */
+  function mountExamBars() {
     const activeExam = getActiveExam();
-    const examKey = activeExam || 'all';
-    const curPath = normalizePath(window.location.pathname || '/');
-    const isDashboard = curPath === '/dashboard/';
-    const isTopSpa = !!(document.getElementById('home') && document.getElementById('btn-auth-nav'));
+    const bars = document.querySelectorAll('[data-lx-exam-bar]');
+    bars.forEach(function (bar) {
+      const existingLinks = bar.querySelectorAll('a.lx-exam-pill[data-pill]');
+      const hasLegacySoon = !!bar.querySelector('.is-soon');
 
-    if (isTopSpa) {
-      const topHeader = document.querySelector('#home header.brandbar');
-      if (topHeader && !topHeader.dataset.lxUnified) {
-        topHeader.dataset.lxUnified = '1';
-        topHeader.classList.add('lx-global-header', 'lx-brandbar');
-
-        const wordmark = topHeader.querySelector('.wordmark');
-        const authBtn = document.getElementById('btn-auth-nav');
-        const startBtn = document.getElementById('btn-start');
-        if (wordmark) wordmark.classList.add('lx-wordmark');
-
-        const left = document.createElement('div');
-        left.className = 'lx-global-header__left';
-        if (wordmark) left.appendChild(wordmark);
-        left.appendChild(buildExamPillsNav('toeic', 'lx-exam-pills--inline'));
-
-        const right = document.createElement('nav');
-        right.className = 'lx-global-header__right brand-nav';
-        right.setAttribute('aria-label', 'グローバルナビゲーション');
-
-        const anaLink = document.createElement('a');
-        anaLink.className = 'lx-gnav-link';
-        anaLink.href = '#analytics';
-        anaLink.textContent = '自己分析';
-        right.appendChild(anaLink);
-
-        const dashLink = document.createElement('a');
-        dashLink.className = 'lx-gnav-link';
-        dashLink.href = '/dashboard/';
-        dashLink.textContent = '学習記録';
-        right.appendChild(dashLink);
-
-        if (authBtn) {
-          authBtn.classList.add('lx-gnav-auth');
-          right.appendChild(authBtn);
-        }
-        if (startBtn) {
-          startBtn.hidden = true;
-          right.appendChild(startBtn);
-        }
-
-        topHeader.innerHTML = '';
-        topHeader.appendChild(left);
-        topHeader.appendChild(right);
+      if (!hasLegacySoon && existingLinks.length === EXAMS.length) {
+        existingLinks.forEach(function (a) {
+          const isActive = a.getAttribute('data-pill') === activeExam;
+          a.classList.toggle('is-active', isActive);
+          if (isActive) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+        return;
       }
 
-      const topBar = document.querySelector('#home [data-lx-exam-bar]');
-      if (topBar && !topBar.dataset.lxUnifiedSubnav) {
-        topBar.dataset.lxUnifiedSubnav = '1';
-        const subWrap = buildSubnavBar('toeic', true, false);
-        topBar.className = subWrap.className;
-        topBar.innerHTML = '';
-        while (subWrap.firstChild) topBar.appendChild(subWrap.firstChild);
-      }
-      return;
-    }
+      const nav = document.createElement('nav');
+      nav.className = 'lx-exam-pills';
+      nav.setAttribute('aria-label', '試験を切り替え');
 
-    const oldHeader = document.querySelector('header.lx-brandbar, header.site-header, .lx-hero-stage > header, body > header');
-    if (!oldHeader || oldHeader.dataset.lxUnified) return;
-    oldHeader.dataset.lxUnified = '1';
+      EXAMS.forEach(function (exam) {
+        const isActive = exam.id === activeExam;
+        const a = document.createElement('a');
+        a.className = 'lx-exam-pill' + (isActive ? ' is-active' : '');
+        a.setAttribute('data-pill', exam.id);
+        a.href = exam.href;
+        if (isActive) a.setAttribute('aria-current', 'page');
+        a.innerHTML = '<span class="lx-exam-pill__dot" aria-hidden="true"></span>' + exam.label;
+        nav.appendChild(a);
+      });
 
-    const isHubStage = !!oldHeader.closest('.lx-hero-stage');
-    oldHeader.className = 'lx-global-header lx-brandbar';
-
-    const left = document.createElement('div');
-    left.className = 'lx-global-header__left';
-    const wm = document.createElement('a');
-    wm.className = 'lx-wordmark';
-    wm.href = '/';
-    wm.innerHTML = 'Lex<span>Sophia</span>';
-    left.appendChild(wm);
-    left.appendChild(buildExamPillsNav(activeExam, 'lx-exam-pills--inline'));
-
-    const right = document.createElement('nav');
-    right.className = 'lx-global-header__right lx-brand-nav';
-    right.setAttribute('aria-label', 'グローバルナビゲーション');
-
-    const anaLink = document.createElement('a');
-    anaLink.className = 'lx-gnav-link';
-    anaLink.href = '/#analytics';
-    anaLink.textContent = '自己分析';
-    right.appendChild(anaLink);
-
-    const dashLink = document.createElement('a');
-    dashLink.className = 'lx-gnav-link' + (isDashboard ? ' is-current' : '');
-    dashLink.href = '/dashboard/';
-    if (isDashboard) dashLink.setAttribute('aria-current', 'page');
-    dashLink.textContent = '学習記録';
-    right.appendChild(dashLink);
-
-    const authSess = getStoredAuthSession();
-    const authLink = document.createElement('a');
-    authLink.className = 'lx-gnav-auth';
-    authLink.href = '/#auth';
-    authLink.innerHTML =
-      (authSess ? '<span class="lx-gnav-auth__dot" aria-hidden="true"></span>' : '') +
-      '<span class="lx-gnav-auth__label">' + escHtml(authSess ? authSess.label : 'ログイン') + '</span>';
-    right.appendChild(authLink);
-
-    oldHeader.innerHTML = '';
-    oldHeader.appendChild(left);
-    oldHeader.appendChild(right);
-
-    const existingExamBar = document.querySelector('[data-lx-exam-bar]');
-    const subWrap = buildSubnavBar(examKey, false, !isHubStage);
-    if (existingExamBar) {
-      existingExamBar.dataset.lxUnifiedSubnav = '1';
-      existingExamBar.className = subWrap.className;
-      existingExamBar.innerHTML = '';
-      while (subWrap.firstChild) existingExamBar.appendChild(subWrap.firstChild);
-    } else {
-      oldHeader.insertAdjacentElement('afterend', subWrap);
-    }
+      bar.innerHTML = '';
+      bar.appendChild(nav);
+    });
   }
 
   /* ---------- Unified Shared Footer Component ---------- */
@@ -837,12 +639,10 @@
     return drawerBackdropEl;
   }
 
-  function openMobileDrawer(burgerBtn) {
+  function openMobileDrawer(headerNav, burgerBtn) {
     const bd = ensureMobileDrawer();
     const bodyEl = bd.querySelector('#lx-drawer-body');
     const activeExam = getActiveExam();
-    const examKey = activeExam || 'all';
-    const subItems = EXAM_SUBNAVS[examKey] || EXAM_SUBNAVS.toeic;
     const isTopSpa = !!(document.getElementById('home') && document.getElementById('btn-auth-nav'));
     const authSess = getStoredAuthSession();
     drawerReturnFocus = document.activeElement;
@@ -850,27 +650,37 @@
 
     const frag = document.createDocumentFragment();
 
-    // 1. Current Exam Sub-navigation
-    const sec1 = document.createElement('div');
-    sec1.innerHTML = '<p class="lx-drawer__label">この試験のメニュー</p>';
+    // 1. This page's own header menu (自己分析・学習記録・Part別練習 など)
     const list1 = document.createElement('div');
     list1.className = 'lx-drawer__links';
-    subItems.forEach(function (it) {
-      const a = document.createElement('a');
-      a.className = 'lx-drawer__link' + (it.cta ? ' is-primary' : '');
-      a.href = it.href;
-      a.innerHTML = '<span>' + escHtml(it.label) + '</span><span aria-hidden="true">→</span>';
-      a.addEventListener('click', function (e) {
-        closeMobileDrawer(false);
-        if (isTopSpa && it.spaAction === 'start') {
-          const sb = document.getElementById('btn-start');
-          if (sb) { e.preventDefault(); sb.click(); }
-        }
-      });
-      list1.appendChild(a);
+    Array.prototype.forEach.call(headerNav.children, function (el) {
+      if (el.classList.contains('lx-nav-burger')) return;
+      if (el.id === 'btn-auth-nav') return;
+      const label = (el.textContent || '').trim();
+      if (!label) return;
+      const isPrimary = el.classList.contains('cta') || el.classList.contains('lx-brand-cta') || el.classList.contains('brand-cta');
+      if (el.tagName === 'A') {
+        const a = document.createElement('a');
+        a.className = 'lx-drawer__link' + (isPrimary ? ' is-primary' : '');
+        a.href = el.getAttribute('href') || '#';
+        a.innerHTML = '<span>' + escHtml(label) + '</span><span aria-hidden="true">→</span>';
+        a.addEventListener('click', function () { closeMobileDrawer(false); });
+        list1.appendChild(a);
+      } else if (el.tagName === 'BUTTON') {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lx-drawer__link' + (isPrimary ? ' is-primary' : '');
+        b.innerHTML = '<span>' + escHtml(label) + '</span><span aria-hidden="true">→</span>';
+        b.addEventListener('click', function () { closeMobileDrawer(false); el.click(); });
+        list1.appendChild(b);
+      }
     });
-    sec1.appendChild(list1);
-    frag.appendChild(sec1);
+    if (list1.children.length) {
+      const sec1 = document.createElement('div');
+      sec1.innerHTML = '<p class="lx-drawer__label">このページのメニュー</p>';
+      sec1.appendChild(list1);
+      frag.appendChild(sec1);
+    }
 
     // 2. Exam Switcher
     const sec2 = document.createElement('div');
@@ -954,7 +764,7 @@
   }
 
   function mountMobileNav() {
-    const headerNav = document.querySelector('.lx-global-header__right, .brandbar .brand-nav, .lx-brandbar .lx-brand-nav');
+    const headerNav = document.querySelector('.brandbar .brand-nav, .lx-brandbar .lx-brand-nav, .site-header nav, body > header nav');
     if (!headerNav || headerNav.querySelector('.lx-nav-burger')) return;
     const burger = document.createElement('button');
     burger.type = 'button';
@@ -964,7 +774,7 @@
     burger.setAttribute('aria-controls', 'lx-mobile-drawer');
     burger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     burger.addEventListener('click', function () {
-      openMobileDrawer(burger);
+      openMobileDrawer(headerNav, burger);
     });
     headerNav.appendChild(burger);
   }
@@ -1478,7 +1288,7 @@
   };
 
   function init() {
-    mountUnifiedHeader();
+    mountExamBars();
     initCommandBoxes();
     mountMobileNav();
     mountFeedbackFab();
