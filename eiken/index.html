@@ -212,6 +212,7 @@
         <div>
           <p class="lx-eyebrow">GRADES &amp; SKILLS · PRE-1 &amp; GRADE 2</p>
           <h2>級別・技能別メニュー</h2>
+          <a id="resume-eiken-reading" href="/eiken/practice/" hidden>中断したReadingの続きを開く →</a>
         </div>
         <img class="lx-sec-head__owl" src="/img/owl-amber.png" alt="" width="236" height="320" loading="lazy" decoding="async">
       </div>
@@ -460,6 +461,12 @@
   }
   renderMicro(null);
 })();
+</script>
+<script>
+try {
+  document.getElementById('resume-eiken-reading').hidden =
+    !Object.keys(localStorage).some(key => key.startsWith('lexsophia_eiken_reading_v1/'));
+} catch (_) {}
 </script>
 </body>
 </html>
