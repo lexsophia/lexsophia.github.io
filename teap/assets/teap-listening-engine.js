@@ -542,6 +542,12 @@
             '</div>';
           }).join('');
 
+      const weakSortHtml = state.isWeakSession
+        ? '<div class="lx-drill-tabs" role="group" aria-label="苦手問題の並び順" style="margin-bottom:10px">' +
+            '<button type="button" class="lx-drill-tab' + (state.weakSort !== 'frequent' ? ' is-active' : '') + '" data-tl-wsort="recent">最近間違えた順</button>' +
+            '<button type="button" class="lx-drill-tab' + (state.weakSort === 'frequent' ? ' is-active' : '') + '" data-tl-wsort="frequent">繰り返し間違えた順</button>' +
+          '</div>'
+        : '';
       const isLast = state.unitIdx === state.units.length - 1;
       root.innerHTML = [
         '<div class="lx-test-head">',
@@ -552,6 +558,7 @@
         '  </div>',
         '  <div class="lx-test-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>',
         '</div>',
+        weakSortHtml,
         audioCard,
         '<div class="lx-flag-row">',
         '  <span class="lx-part-tag">' + esc(partTagText) + '</span>',
@@ -587,6 +594,24 @@
       }
       const scriptBtn = root.querySelector('#btn-tl-script');
       if (scriptBtn) scriptBtn.addEventListener('click', function () { state.showScript[u.unitId] = !state.showScript[u.unitId]; render(); });
+      root.querySelectorAll('[data-tl-wsort]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const nextSort = b.getAttribute('data-tl-wsort') === 'frequent' ? 'frequent' : 'recent';
+          if (nextSort === (state.weakSort || 'recent') || !window.LexSophiaProgress) return;
+          state.weakSort = nextSort;
+          const orderedIds = window.LexSophiaProgress.getWeakIds('teap', 'listening', nextSort);
+          const seenU = new Set();
+          const weakUnits = [];
+          orderedIds.forEach(function (qid) {
+            const unit = allUnits.find(function (u) { return u.questions.some(function (q) { return q.id === qid; }); });
+            if (unit && !seenU.has(unit.unitId)) { seenU.add(unit.unitId); weakUnits.push(unit); }
+          });
+          if (weakUnits.length) {
+            state.isWeakSession = true;
+            startSession('study', null, weakUnits);
+          }
+        });
+      });
       root.querySelectorAll('[data-tl-rate]').forEach(function (b) {
         b.addEventListener('click', function () {
           state.rate = parseFloat(b.getAttribute('data-tl-rate')) || 1.0;
@@ -796,13 +821,20 @@
     const params = new URLSearchParams(window.location.search);
     const qMode = params.get('mode');
     const qPart = params.get('part');
+    const qSort = params.get('sort') === 'frequent' ? 'frequent' : 'recent';
     if (qMode === 'weak' && window.LexSophiaProgress) {
-      const weakIds = new Set(window.LexSophiaProgress.getWeakIds('teap', 'listening'));
-      const weakUnits = allUnits.filter(function (u) {
-        return u.questions.some(function (q) { return weakIds.has(q.id); });
+      state.weakSort = qSort;
+      const orderedIds = window.LexSophiaProgress.getWeakIds('teap', 'listening', qSort);
+      const seenU = new Set();
+      const weakUnits = [];
+      orderedIds.forEach(function (qid) {
+        const unit = allUnits.find(function (u) { return u.questions.some(function (q) { return q.id === qid; }); });
+        if (unit && !seenU.has(unit.unitId)) { seenU.add(unit.unitId); weakUnits.push(unit); }
       });
-      if (weakUnits.length) startSession('study', null, weakUnits);
-      else render();
+      if (weakUnits.length) {
+        state.isWeakSession = true;
+        startSession('study', null, weakUnits);
+      } else render();
     } else if (qMode === 'quick' || qMode === 'study' || qMode === 'exam') {
       startSession(qMode, qPart);
     } else if (qPart) {

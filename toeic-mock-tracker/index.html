@@ -69,6 +69,8 @@
 .mt-practice-box{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mt-practice-box[hidden]{display:none!important}
 .mt-cand-note{font-size:12.5px;font-weight:700;color:#334155;width:100%}
+.mt-cap-note{margin-top:12px;padding:10px 14px;border-radius:12px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12.5px;font-weight:700;line-height:1.5}
+.mt-log-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px;font-size:12.5px;font-weight:700;color:#475569}
 .mt-log-label{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:700}
 .mt-log{margin-top:16px;display:grid;gap:8px}
 .mt-log-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#f4f7fb;font-size:13px;font-weight:600;color:#24292f;border:1.5px solid transparent}
@@ -79,8 +81,10 @@
 .mt-log-btn:hover{background:#f1f5f9}
 .mt-log-btn--del{color:#b91c1c;border-color:#fecaca}
 .mt-log-btn--del:hover{background:#fef2f2}
-.mt-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:200;padding:12px 20px;border-radius:999px;background:#24292f;color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 12px 28px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
-.mt-toast.is-show{opacity:1;transform:translate(-50%,0)}
+.mt-toast{position:fixed;left:50%;bottom:74px;transform:translate(-50%,16px);z-index:200;display:inline-flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:999px;background:#24292f;color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 12px 28px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.mt-toast.is-show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.mt-toast-undo{padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#7dd3fc;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mt-toast-undo:hover{background:rgba(255,255,255,.24);color:#fff}
 </style>
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=23">
 </head>
@@ -134,6 +138,7 @@
     <div class="mt-conflict-btns" id="mt-conflict-btns"></div>
   </div>
 
+  <div class="mt-cap-note" id="mt-cap-note" role="status" hidden></div>
   <div class="mt-actions">
     <button type="button" class="btn" id="btn-mt-save" disabled>この模試結果を記録する</button>
     <button type="button" class="btn alt" id="btn-mt-cancel" hidden>編集をキャンセル</button>
@@ -188,13 +193,15 @@
   <p>TOEIC®はETSの登録商標です。本ページはLexSophiaが独自に制作した非公式の学習コンテンツであり、ETSおよびIIBCによる承認・公認を受けたものではありません。</p>
   <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約・免責事項</a>
 </footer>
-<script src="/assets/lexsophia-toeic-raw.js?v=1"></script>
+<script src="/assets/lexsophia-toeic-raw.js?v=2"></script>
 <script>
 (function(){
   const rawModel = window.LexSophiaToeicRaw;
   const MAX = rawModel ? rawModel.PART_MAX : [6, 25, 39, 30, 30, 16, 54];
   const NAMES = rawModel ? rawModel.PART_NAMES : ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Part 6', 'Part 7'];
   const SAMPLE_PARTS = [5, 19, 28, 21, 22, 11, 36];
+  const MAX_RECORDS = 20;
+  const DEFAULT_SHOW = 8;
   const PRACTICE_SPEC = {
     1: { count: 6, href: '/?practice=1&sa=1' },
     2: { count: 10, href: '/?practice=2&sa=1' },
@@ -216,10 +223,13 @@
   const conflictBox = document.getElementById('mt-conflict');
   const conflictMsg = document.getElementById('mt-conflict-msg');
   const conflictBtns = document.getElementById('mt-conflict-btns');
+  const capNoteEl = document.getElementById('mt-cap-note');
   const toastEl = document.getElementById('mt-toast');
 
   let editingId = null;
   let editingLoadedSig = null;
+  let logExpanded = false;
+  let lastDeleted = null;
   let toastTimer = null;
 
   const warns = inputs.map((el) => {
@@ -268,12 +278,41 @@
     if (conflictBtns) conflictBtns.innerHTML = '';
   }
 
-  function showToast(msg) {
+  function showToast(msg, actionLabel, onAction) {
     if (!toastEl) return;
-    toastEl.textContent = msg;
+    toastEl.innerHTML = '';
+    const span = document.createElement('span');
+    span.textContent = msg;
+    toastEl.appendChild(span);
+    if (actionLabel && typeof onAction === 'function') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mt-toast-undo';
+      btn.id = 'btn-mt-undo';
+      btn.textContent = actionLabel;
+      btn.addEventListener('click', () => {
+        clearTimeout(toastTimer);
+        toastEl.classList.remove('is-show');
+        onAction();
+      });
+      toastEl.appendChild(btn);
+    }
     toastEl.classList.add('is-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2800);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), actionLabel ? 7500 : 2800);
+  }
+
+  function syncCapNotice(list) {
+    if (!capNoteEl) return;
+    const arr = Array.isArray(list) ? list : loadList();
+    if (!editingId && arr.length >= MAX_RECORDS) {
+      const oldest = arr[arr.length - 1];
+      capNoteEl.textContent = '保存件数が上限（' + MAX_RECORDS + '件）に達しています。次の新規保存で最古の記録（' + recordTitle(oldest) + '）が一覧から外れます。';
+      capNoteEl.hidden = false;
+    } else {
+      capNoteEl.textContent = '';
+      capNoteEl.hidden = true;
+    }
   }
 
   function loadList() {
@@ -530,9 +569,22 @@
 
   function renderLog() {
     const list = loadList();
+    syncCapNotice(list);
     const box = document.getElementById('mt-log');
     if (!list.length) { box.innerHTML = ''; return; }
-    box.innerHTML = list.slice(0, 8).map((it) => {
+    const visible = logExpanded ? list : list.slice(0, DEFAULT_SHOW);
+    let headHtml = '';
+    if (list.length > DEFAULT_SHOW) {
+      const countText = logExpanded
+        ? ('保存中' + list.length + '件をすべて表示中（最大' + MAX_RECORDS + '件）')
+        : ('最新' + DEFAULT_SHOW + '件／保存中' + list.length + '件');
+      const toggleLabel = logExpanded ? '最新' + DEFAULT_SHOW + '件に折りたたむ' : 'さらに表示（全' + list.length + '件）';
+      headHtml = '<div class="mt-log-head"><span>' + escHtml(countText) + '</span>' +
+        '<button type="button" class="mt-mini-btn" id="btn-mt-more">' + escHtml(toggleLabel) + '</button></div>';
+    } else {
+      headHtml = '<div class="mt-log-head"><span>保存中' + list.length + '件（最大' + MAX_RECORDS + '件）</span></div>';
+    }
+    box.innerHTML = headHtml + visible.map((it) => {
       const labelChip = it.label ? '<span class="mt-log-label">' + escHtml(it.label) + '</span>' : '';
       return '<div class="mt-log-item' + (it.id === editingId ? ' is-editing' : '') + '" data-record-id="' + escHtml(it.id) + '">' +
         '<div class="mt-log-main">' +
@@ -545,6 +597,14 @@
         '</div>' +
       '</div>';
     }).join('');
+
+    const moreBtn = document.getElementById('btn-mt-more');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', () => {
+        logExpanded = !logExpanded;
+        renderLog();
+      });
+    }
 
     box.querySelectorAll('[data-edit-id]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -577,6 +637,7 @@
           return;
         }
         const removed = listNow[idx];
+        lastDeleted = { item: removed, index: idx };
         listNow.splice(idx, 1);
         saveList(listNow);
         if (editingId === id) {
@@ -584,7 +645,19 @@
         } else {
           renderLog();
         }
-        showToast(recordTitle(removed) + 'を削除しました');
+        showToast(recordTitle(removed) + 'を削除しました', '元に戻す', () => {
+          if (!lastDeleted || !lastDeleted.item) return;
+          const fresh = loadList();
+          if (!fresh.some(x => x.id === lastDeleted.item.id)) {
+            const insertAt = Math.min(Math.max(0, lastDeleted.index), fresh.length);
+            fresh.splice(insertAt, 0, lastDeleted.item);
+            saveList(fresh);
+          }
+          const restoredTitle = recordTitle(lastDeleted.item);
+          lastDeleted = null;
+          renderLog();
+          showToast(restoredTitle + 'を元に戻しました');
+        });
       });
     });
   }

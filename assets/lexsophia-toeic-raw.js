@@ -91,13 +91,53 @@
     };
   }
 
+  function neededQuestionsForTarget(lRaw, rRaw, targetTotal) {
+    var lr = clampRaw(lRaw);
+    var rr = clampRaw(rRaw);
+    var target = Math.min(990, Math.max(10, Math.round(Number(targetTotal) || 0)));
+    var cur = estListening(lr) + estReading(rr);
+    if (cur >= target) {
+      return { gap: 0, minQuestions: 0, maxQuestions: 0 };
+    }
+    var minQ = Infinity;
+    var maxQ = 0;
+    var maxDl = 100 - lr;
+    var maxDr = 100 - rr;
+    for (var dl = 0; dl <= maxDl; dl++) {
+      var lSc = estListening(lr + dl);
+      var prevLSc = dl > 0 ? estListening(lr + dl - 1) : -1;
+      for (var dr = 0; dr <= maxDr; dr++) {
+        var rSc = estReading(rr + dr);
+        if (lSc + rSc >= target) {
+          var withoutL = dl > 0 && (prevLSc + rSc >= target);
+          var withoutR = dr > 0 && (lSc + estReading(rr + dr - 1) >= target);
+          if (!withoutL && !withoutR) {
+            var sum = dl + dr;
+            if (sum < minQ) minQ = sum;
+            if (sum > maxQ) maxQ = sum;
+          }
+          break; // Higher dr for this dl cannot be Pareto-minimal
+        }
+      }
+    }
+    if (!Number.isFinite(minQ)) {
+      return { gap: target - cur, minQuestions: null, maxQuestions: null };
+    }
+    return {
+      gap: target - cur,
+      minQuestions: minQ,
+      maxQuestions: Math.max(minQ, maxQ)
+    };
+  }
+
   var api = {
     METHOD_NAME: METHOD_NAME,
     PART_MAX: PART_MAX,
     PART_NAMES: PART_NAMES,
     estListening: estListening,
     estReading: estReading,
-    estimateFromRaw: estimateFromRaw
+    estimateFromRaw: estimateFromRaw,
+    neededQuestionsForTarget: neededQuestionsForTarget
   };
 
   if (root) root.LexSophiaToeicRaw = api;

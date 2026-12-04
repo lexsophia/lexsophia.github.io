@@ -1228,6 +1228,14 @@
     font-size: 13.5px; font-weight: 700; line-height: 1.55;
   }
   .exit-dialog__actions { display: grid; gap: 10px; margin-top: 22px; }
+  .session-save-toast {
+    position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 14px);
+    z-index: 210; max-width: calc(100vw - 32px); padding: 12px 20px;
+    border-radius: 999px; background: #1e293b; color: #fff;
+    font-size: 13.5px; font-weight: 700; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .session-save-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
   .progress { height: 7px; border-radius: var(--radius-pill); background: var(--surface-hero); overflow: hidden; margin-top: 13px; }
   .progress > i { display: block; height: 100%; width: 0; background: var(--pop-blue); border-radius: var(--radius-pill); transition: width 0.3s var(--ease-ui); }
 
@@ -5160,6 +5168,7 @@
     </div>
   </div>
 </div>
+<div class="session-save-toast" id="session-save-toast" role="status" aria-live="polite"></div>
 
 <!-- Auth Modal (Google OAuth + Email/Password + Password Reset + Account Info) -->
 <div class="auth-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
@@ -10756,7 +10765,7 @@ function abortTestToHome() {
   if ($('btn-exit-save')) $('btn-exit-save').hidden = !canSave;
   if ($('exit-dialog-desc')) {
     $('exit-dialog-desc').textContent = canSave
-      ? `現在の選択と「迷った」印も保存します。一時保存してあとで続きから再開するか、破棄してホームへ戻れます。`
+      ? `現在の選択と「迷った」印も保存します（${formatSessionExpiryDate(Date.now())}）。一時保存してあとで続きから再開するか、破棄してホームへ戻れます。`
       : 'ここまでの回答を破棄してホームに戻ってもよろしいですか？';
   }
   $('exit-dialog').hidden = false;
@@ -10799,6 +10808,8 @@ function saveAndExitToHome() {
   stopSpeech();
   refreshHomeLearning();
   showScreen('home');
+  const latestSaved = getValidSavedSession();
+  showSessionSaveToast(`途中まで保存しました（${formatSessionExpiryDate(latestSaved ? latestSaved.savedAt : Date.now())}）`);
   return true;
 }
 
@@ -11480,6 +11491,22 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 /* ---------- 1. Active Diagnostic Session Auto-Save & Resume ---------- */
 
 const SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+let sessionSaveToastTimer = null;
+
+function formatSessionExpiryDate(savedAtMs) {
+  const base = Number.isFinite(Number(savedAtMs)) ? Number(savedAtMs) : Date.now();
+  const exp = new Date(base + SESSION_MAX_AGE_MS);
+  return `${exp.getMonth() + 1}月${exp.getDate()}日まで再開できます`;
+}
+
+function showSessionSaveToast(msg) {
+  const el = $('session-save-toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('is-show');
+  clearTimeout(sessionSaveToastTimer);
+  sessionSaveToastTimer = setTimeout(() => el.classList.remove('is-show'), 4500);
+}
 
 function saveActiveSession(screenId = 'test') {
   if (state.mode !== 'diagnostic' || !state.questions || !state.questions.length) return false;
@@ -11553,7 +11580,7 @@ function refreshResumeBanner() {
     const label = assessmentModeLabel(saved.assessmentMode, saved.isQuick);
     if (kicker) kicker.textContent = 'AUTO-SAVED · 途中保存あり';
     $('resume-banner-title').textContent = `中断中の「${label}診断」があります（${saved.index + 1} / ${saved.questions.length}問目から再開）`;
-    $('resume-banner-sub').textContent = `経過 ${fmtDuration(saved.elapsedSeconds || 0)} · 回答データを保持しています`;
+    $('resume-banner-sub').textContent = `${formatSessionExpiryDate(saved.savedAt)}（経過 ${fmtDuration(saved.elapsedSeconds || 0)} · 回答データを保持しています）`;
     if (resumeBtn) resumeBtn.textContent = '続きから再開する →';
     banner.dataset.resumeKind = 'spa';
     banner.dataset.resumeHref = '';

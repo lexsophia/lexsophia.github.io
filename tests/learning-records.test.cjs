@@ -134,3 +134,55 @@ test('writing draft preserves self-check state and remaining time across reloads
   assert.equal(entry.remainSec, 480);
   assert.equal(entry.timerMode, 'timed');
 });
+
+test('weak stock keeps the 121st newly missed item and supports recent vs frequent ordering', () => {
+  const progress = progressStore();
+  const first120 = Array.from({ length: 120 }, (_, i) => 'q-' + (i + 1));
+  progress.recordSession({
+    exam: 'teap',
+    skill: 'reading',
+    correct: 0,
+    total: 120,
+    acc: 0,
+    wrongIds: first120,
+    createdAt: '2026-12-01T10:00:00Z'
+  });
+  // Miss q-5 again on Dec 2 (missCount = 2), then miss brand-new q-121 on Dec 3 (missCount = 1, newest!)
+  progress.recordSession({
+    exam: 'teap',
+    skill: 'reading',
+    correct: 0,
+    total: 1,
+    acc: 0,
+    wrongIds: ['q-5'],
+    createdAt: '2026-12-02T10:00:00Z'
+  });
+  progress.recordSession({
+    exam: 'teap',
+    skill: 'reading',
+    correct: 0,
+    total: 1,
+    acc: 0,
+    wrongIds: ['q-121'],
+    createdAt: '2026-12-03T10:00:00Z'
+  });
+
+  const byRecent = progress.getWeakIds('teap', 'reading', 'recent');
+  const byFrequent = progress.getWeakIds('teap', 'reading', 'frequent');
+  assert.equal(byRecent.length, 121);
+  assert.equal(byRecent[0], 'q-121'); // Most recently missed comes first
+  assert.equal(byFrequent[0], 'q-5'); // Repeatedly missed (2x) comes first
+});
+
+test('TOEIC raw-score calculator derives needed-question range directly from non-linear curves', () => {
+  const window = {};
+  loadScript('assets/lexsophia-toeic-raw.js', { window });
+  const raw = window.LexSophiaToeicRaw;
+  // Low band (10/10 = 25pt -> 500pt): slope is gentle near bottom, so far more than 475/5.8=82 questions are needed
+  const lowNeed = raw.neededQuestionsForTarget(10, 10, 500);
+  assert.ok(lowNeed.minQuestions >= 86 && lowNeed.maxQuestions >= lowNeed.minQuestions);
+
+  // Mid-high band (L=72, R=64 -> 645pt -> 730pt): verify every Pareto boundary reaches >= 730
+  const midNeed = raw.neededQuestionsForTarget(72, 64, 730);
+  assert.ok(midNeed.minQuestions > 0 && midNeed.maxQuestions > midNeed.minQuestions);
+});

@@ -392,6 +392,13 @@
         ? fmtTime(state.remainSec)
         : ('回答済 ' + answeredCount + '/' + state.questions.length);
 
+      const weakSortHtml = state.isWeakSession
+        ? '<div class="lx-drill-tabs" role="group" aria-label="苦手問題の並び順" style="margin-bottom:10px">' +
+            '<button type="button" class="lx-drill-tab' + (state.weakSort !== 'frequent' ? ' is-active' : '') + '" data-tr-wsort="recent">最近間違えた順</button>' +
+            '<button type="button" class="lx-drill-tab' + (state.weakSort === 'frequent' ? ' is-active' : '') + '" data-tr-wsort="frequent">繰り返し間違えた順</button>' +
+          '</div>'
+        : '';
+
       rootEl.classList.toggle('is-wide-stim', hasStim);
       rootEl.innerHTML =
         '<div class="lx-test-head">' +
@@ -402,6 +409,7 @@
           '</div>' +
           '<div class="lx-test-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
         '</div>' +
+        weakSortHtml +
         '<div class="lx-flag-row">' +
           '<span class="lx-part-tag">' + esc(partLabel) + '</span>' +
           '<div class="lx-flag-actions">' +
@@ -469,6 +477,20 @@
           state.showPalette = false;
           window.scrollTo(0, 0);
           render();
+        });
+      });
+      rootEl.querySelectorAll('[data-tr-wsort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextSort = btn.getAttribute('data-tr-wsort') === 'frequent' ? 'frequent' : 'recent';
+          if (nextSort === (state.weakSort || 'recent') || !window.LexSophiaProgress) return;
+          state.weakSort = nextSort;
+          const orderedIds = window.LexSophiaProgress.getWeakIds('teap', 'reading', nextSort);
+          const byId = new Map(TEAP_READING_BANK.map(item => [item.id, item]));
+          const weakQs = orderedIds.map(id => byId.get(id)).filter(Boolean);
+          if (weakQs.length) {
+            state.isWeakSession = true;
+            startSession('study', null, weakQs);
+          }
         });
       });
       rootEl.querySelector('#btn-teap-flag').addEventListener('click', () => {
@@ -658,10 +680,14 @@
     const params = new URLSearchParams(location.search);
     const qMode = params.get('mode') || config.autoMode || null;
     const qPart = params.get('part') || config.autoPart || null;
+    const qSort = params.get('sort') === 'frequent' ? 'frequent' : 'recent';
     if (qMode === 'weak' && window.LexSophiaProgress) {
-      const weakIds = new Set(window.LexSophiaProgress.getWeakIds('teap', 'reading'));
-      const weakQs = TEAP_READING_BANK.filter(q => weakIds.has(q.id));
+      state.weakSort = qSort;
+      const orderedIds = window.LexSophiaProgress.getWeakIds('teap', 'reading', qSort);
+      const byId = new Map(TEAP_READING_BANK.map(q => [q.id, q]));
+      const weakQs = orderedIds.map(id => byId.get(id)).filter(Boolean);
       if (weakQs.length) {
+        state.isWeakSession = true;
         startSession('study', null, weakQs);
       } else {
         render();

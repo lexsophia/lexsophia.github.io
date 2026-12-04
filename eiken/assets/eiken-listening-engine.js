@@ -14,13 +14,29 @@
     timer: null,
     rate: 1.0,
     currentAudio: null,
+    activeBackend: null,
     run: 0,
     stop: function () {
       this.run++;
       this.playing = false;
+      this.activeBackend = null;
       if (this.timer) { clearTimeout(this.timer); this.timer = null; }
       if (this.currentAudio) { try { this.currentAudio.pause(); } catch (_) {} this.currentAudio = null; }
       if (this.supported) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+    },
+    setRate: function (r) {
+      this.rate = r;
+      if (this.playing && this.currentAudio) {
+        try {
+          this.currentAudio.defaultPlaybackRate = r;
+          this.currentAudio.playbackRate = r;
+          return 'applied';
+        } catch (_) {}
+      }
+      if (this.playing && this.activeBackend === 'tts') {
+        return 'next-tts';
+      }
+      return this.playing ? 'applied' : 'idle';
     },
     play: function (turns, questionText, onDone, questionAudio) {
       const self = this;
@@ -32,25 +48,35 @@
       if (!self.supported && !anyAudio) { if (onDone) onDone(false); return; }
       self.playing = true;
       let i = 0;
-      function advance() { if (run !== self.run) return; i++; self.timer = setTimeout(next, 340); }
+      function advance() {
+        if (run !== self.run) return;
+        self.activeBackend = null;
+        i++;
+        self.timer = setTimeout(next, 340);
+      }
       function speakSeg(s) {
-        if (!self.supported) { self.playing = false; onDone(false); return; }
+        if (!self.supported) { self.playing = false; self.activeBackend = null; onDone(false); return; }
+        self.activeBackend = 'tts';
         const u = new SpeechSynthesisUtterance(s.text);
         u.lang = 'en-US';
         u.rate = self.rate;
         u.pitch = s.speaker === 'W' ? 1.08 : 0.94;
         u.onend = advance;
-        u.onerror = function () { if (run !== self.run) return; self.playing = false; if (onDone) onDone(false); };
+        u.onerror = function () { if (run !== self.run) return; self.playing = false; self.activeBackend = null; if (onDone) onDone(false); };
         window.speechSynthesis.speak(u);
       }
       function next() {
         if (!self.playing) return;
-        if (i >= segs.length) { self.playing = false; if (onDone) onDone(true); return; }
+        if (i >= segs.length) { self.playing = false; self.activeBackend = null; if (onDone) onDone(true); return; }
         const s = segs[i];
         if (s.audio) {
           const a = new Audio(s.audio);
           self.currentAudio = a;
-          try { a.playbackRate = self.rate; } catch (_) {}
+          self.activeBackend = 'audio';
+          try {
+            a.defaultPlaybackRate = self.rate;
+            a.playbackRate = self.rate;
+          } catch (_) {}
           a.onended = function () { if (self.currentAudio === a) self.currentAudio = null; advance(); };
           function fallback() {
             if (run !== self.run || self.currentAudio !== a) return;
@@ -81,6 +107,8 @@
       idx: 0,
       answers: {},
       rate: 1.0,
+      rateNotice: '',
+      weakSort: 'recent',
       showScript: {},
       playedMap: {}
     };
@@ -101,6 +129,7 @@
       state.showScript = {};
       state.playedMap = {};
       state.audioError = null;
+      state.rateNotice = '';
       state.view = 'running';
       window.scrollTo(0, 0);
       render();
@@ -192,9 +221,20 @@
       const playTitle = Player.playing
         ? (state.mode === 'exam' ? '音声を停止（再生は1回のみ）' : '音声を停止')
         : (examLocked ? (state.playedMap[q.id] === 'stopped' ? '本番モード：停止済み' : '本番モード：再生済み（1回のみ）') : state.audioError === q.id ? '音声を再試行' : '音声を再生');
-      const playSub = state.audioError === q.id ? '再生できませんでした。通信・音声設定を確認して再試行してください。' : examLocked
-        ? '本番同様に音声は各問1回のみ再生できます'
-        : (state.mode === 'exam' ? '本番モードは各問1回のみ再生できます' : '会話・パッセージと質問が続けて読み上げられます');
+      const playSub = state.audioError === q.id
+        ? '再生できませんでした。通信・音声設定を確認して再試行してください。'
+        : state.rateNotice
+          ? state.rateNotice
+          : examLocked
+            ? '本番同様に音声は各問1回のみ再生できます'
+            : (state.mode === 'exam' ? '本番モードは各問1回のみ再生できます' : '会話・パッセージと質問が続けて読み上げられます');
+
+      const weakSortBar = state.mode === 'weak' ? [
+        '  <div class="lx-drill-tabs" role="group" aria-label="苦手問題の並び順" style="margin-bottom:10px">',
+        '    <button type="button" class="lx-drill-tab' + (state.weakSort === 'recent' ? ' is-active' : '') + '" data-el-wsort="recent">最近間違えた順</button>',
+        '    <button type="button" class="lx-drill-tab' + (state.weakSort === 'frequent' ? ' is-active' : '') + '" data-el-wsort="frequent">繰り返し間違えた順</button>',
+        '  </div>'
+      ].join('\n') : '';
 
       root.innerHTML = [
         '<div class="lx-test-head">',
@@ -205,15 +245,16 @@
         '  </div>',
         '  <div class="lx-test-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>',
         '</div>',
+        weakSortBar,
         '<div class="lx-audio-card">',
         '  <div class="lx-audio-row">',
         '    <button type="button" class="lx-audio-play' + (Player.playing ? ' is-playing' : '') + '" id="btn-el-play" aria-label="' + esc(playTitle) + '"' + (examLocked ? ' disabled' : '') + '>' + playIcon + '</button>',
         '    <div class="lx-audio-copy">',
         '      <p class="k">' + esc(playTitle) + '</p>',
-        '      <p class="d">' + esc(playSub) + '</p>',
+        '      <p class="d" id="el-play-sub" role="status" aria-live="polite">' + esc(playSub) + '</p>',
         '    </div>',
         '  </div>',
-        state.mode === 'study' ? [
+        state.mode !== 'exam' ? [
           '  <div class="lx-audio-tools">',
           '    <div class="lx-speed-chips"><span class="lx-speed-chips__label">速度:</span>',
           [0.85, 1.0, 1.15].map(function (r) {
@@ -264,13 +305,16 @@
       root.querySelector('#btn-el-play').addEventListener('click', function () {
         if (Player.playing) {
           if (state.mode === 'exam') state.playedMap[q.id] = 'stopped';
+          state.rateNotice = '';
           Player.stop();
           render();
         } else {
           if (state.mode === 'exam' && state.playedMap[q.id]) return;
+          state.rateNotice = '';
           Player.rate = state.rate;
           Player.play(q.turns, q.question, function (completed) {
             state.audioError = completed ? null : q.id;
+            state.rateNotice = '';
             if (completed && state.mode === 'exam') state.playedMap[q.id] = true;
             render();
           }, q.questionAudio);
@@ -280,7 +324,31 @@
       const scBtn = root.querySelector('#btn-el-script');
       if (scBtn) scBtn.addEventListener('click', function () { state.showScript[q.id] = !state.showScript[q.id]; render(); });
       root.querySelectorAll('[data-el-rate]').forEach(function (b) {
-        b.addEventListener('click', function () { state.rate = parseFloat(b.getAttribute('data-el-rate')) || 1.0; render(); });
+        b.addEventListener('click', function () {
+          const nextRate = parseFloat(b.getAttribute('data-el-rate')) || 1.0;
+          state.rate = nextRate;
+          const result = Player.setRate(nextRate);
+          const rateLabel = nextRate.toFixed(nextRate === 1 ? 1 : 2) + '倍';
+          if (result === 'next-tts') {
+            state.rateNotice = '次の再生から' + rateLabel + 'で読み上げます（端末音声は次の発話から適用）';
+          } else if (result === 'applied') {
+            state.rateNotice = '再生速度を' + rateLabel + 'に切り替えました';
+          } else {
+            state.rateNotice = '';
+          }
+          render();
+        });
+      });
+      root.querySelectorAll('[data-el-wsort]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const nextSort = b.getAttribute('data-el-wsort') === 'frequent' ? 'frequent' : 'recent';
+          if (nextSort === state.weakSort || !window.LexSophiaProgress) return;
+          state.weakSort = nextSort;
+          const orderedIds = window.LexSophiaProgress.getWeakIds('eiken', 'listening', nextSort);
+          const byId = new Map(Object.values(bank).flatMap(function (g) { return g.questions; }).map(function (item) { return [item.id, item]; }));
+          const qs = orderedIds.map(function (id) { return byId.get(id); }).filter(Boolean);
+          if (qs.length) startSession(bank.pre1.questions.includes(qs[0]) ? 'pre1' : '2', 'weak', qs);
+        });
       });
       root.querySelectorAll('[data-el-opt]').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -291,9 +359,9 @@
         });
       });
       const prevBtn = root.querySelector('#btn-el-prev');
-      if (prevBtn) prevBtn.addEventListener('click', function () { Player.stop(); state.idx--; window.scrollTo(0, 0); render(); root.querySelector('.lx-q-stem').focus(); });
+      if (prevBtn) prevBtn.addEventListener('click', function () { state.rateNotice = ''; Player.stop(); state.idx--; window.scrollTo(0, 0); render(); root.querySelector('.lx-q-stem').focus(); });
       root.querySelector('#btn-el-next').addEventListener('click', function () {
-        if (!isLast) { Player.stop(); state.idx++; window.scrollTo(0, 0); render(); root.querySelector('.lx-q-stem').focus(); }
+        if (!isLast) { state.rateNotice = ''; Player.stop(); state.idx++; window.scrollTo(0, 0); render(); root.querySelector('.lx-q-stem').focus(); }
         else {
           const remaining = state.questions.filter(item => state.answers[item.id] === undefined);
           if (remaining.length && !window.confirm('未回答が' + remaining.length + '問あります。採点して終了しますか？ キャンセルで最初の未回答に戻ります。')) {
@@ -411,9 +479,12 @@
     const qGrade = params.get('grade');
     const qMode = params.get('mode');
     const qSet = params.get('set');
+    const qSort = params.get('sort') === 'frequent' ? 'frequent' : 'recent';
     if (qMode === 'weak' && window.LexSophiaProgress) {
-      const ids = new Set(window.LexSophiaProgress.getWeakIds('eiken', 'listening'));
-      const questions = Object.values(bank).flatMap(g => g.questions).filter(q => ids.has(q.id));
+      state.weakSort = qSort;
+      const orderedIds = window.LexSophiaProgress.getWeakIds('eiken', 'listening', qSort);
+      const byId = new Map(Object.values(bank).flatMap(g => g.questions).map(q => [q.id, q]));
+      const questions = orderedIds.map(id => byId.get(id)).filter(Boolean);
       if (questions.length) startSession(bank.pre1.questions.includes(questions[0]) ? 'pre1' : '2', 'weak', questions);
       else render();
     } else if (qGrade) startSession(qGrade, qMode || 'study', null, qSet || 'all');

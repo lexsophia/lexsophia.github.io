@@ -8,6 +8,7 @@
 
   const STORAGE_KEY = 'lexsophia_progress_v1';
   const MAX_SESSIONS = 120;
+  const MAX_WEAK_ITEMS = 500;
 
   function todayKey() {
     const d = new Date();
@@ -33,7 +34,8 @@
       streak: { count: 0, lastDate: null },
       sessions: [],
       drafts: {},
-      weakItems: {}
+      weakItems: {},
+      weakMeta: {}
     };
   }
 
@@ -47,7 +49,8 @@
         streak: Object.assign({ count: 0, lastDate: null }, parsed.streak || {}),
         sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
         drafts: parsed.drafts && typeof parsed.drafts === 'object' ? parsed.drafts : {},
-        weakItems: parsed.weakItems && typeof parsed.weakItems === 'object' ? parsed.weakItems : {}
+        weakItems: parsed.weakItems && typeof parsed.weakItems === 'object' ? parsed.weakItems : {},
+        weakMeta: parsed.weakMeta && typeof parsed.weakMeta === 'object' ? parsed.weakMeta : {}
       });
     } catch (_) {
       return defaultState();
@@ -72,6 +75,64 @@
       data.streak.count = 1;
     }
     data.streak.lastDate = today;
+  }
+
+  function normalizeWeakMetaMap(data, weakKey) {
+    const prevIds = Array.isArray(data.weakItems[weakKey]) ? data.weakItems[weakKey] : [];
+    const rawMeta = (data.weakMeta[weakKey] && typeof data.weakMeta[weakKey] === 'object')
+      ? data.weakMeta[weakKey]
+      : {};
+    const map = {};
+    // Preserve legacy weakItems entries if missing from weakMeta
+    prevIds.forEach(function (rawId, idx) {
+      if (!rawId) return;
+      const id = String(rawId);
+      const existing = rawMeta[id];
+      if (existing && typeof existing === 'object') {
+        map[id] = {
+          id: id,
+          missCount: Math.max(1, Number(existing.missCount) || 1),
+          lastMissedAt: typeof existing.lastMissedAt === 'string' && existing.lastMissedAt
+            ? existing.lastMissedAt
+            : ('1970-01-01T00:00:' + String(Math.max(0, 59 - (idx % 60))).padStart(2, '0') + '.000Z'),
+          seq: typeof existing.seq === 'number' ? existing.seq : idx
+        };
+      } else {
+        map[id] = {
+          id: id,
+          missCount: 1,
+          lastMissedAt: '1970-01-01T00:00:' + String(Math.max(0, 59 - (idx % 60))).padStart(2, '0') + '.000Z',
+          seq: idx
+        };
+      }
+    });
+    Object.keys(rawMeta).forEach(function (id) {
+      if (!map[id] && rawMeta[id] && typeof rawMeta[id] === 'object') {
+        map[id] = {
+          id: String(id),
+          missCount: Math.max(1, Number(rawMeta[id].missCount) || 1),
+          lastMissedAt: typeof rawMeta[id].lastMissedAt === 'string' ? rawMeta[id].lastMissedAt : '',
+          seq: typeof rawMeta[id].seq === 'number' ? rawMeta[id].seq : 0
+        };
+      }
+    });
+    return map;
+  }
+
+  function sortWeakList(entries, sortBy) {
+    const mode = sortBy === 'frequent' ? 'frequent' : 'recent';
+    return entries.slice().sort(function (a, b) {
+      if (mode === 'frequent') {
+        if (b.missCount !== a.missCount) return b.missCount - a.missCount;
+        const cmp = String(b.lastMissedAt || '').localeCompare(String(a.lastMissedAt || ''));
+        if (cmp !== 0) return cmp;
+        return (b.seq || 0) - (a.seq || 0);
+      }
+      const cmp = String(b.lastMissedAt || '').localeCompare(String(a.lastMissedAt || ''));
+      if (cmp !== 0) return cmp;
+      if (b.missCount !== a.missCount) return b.missCount - a.missCount;
+      return (b.seq || 0) - (a.seq || 0);
+    });
   }
 
   function recordSession(entry) {
@@ -106,17 +167,34 @@
       data.sessions = data.sessions.slice(0, MAX_SESSIONS);
     }
 
-    // Update weak item IDs if supplied
+    // Update weak items with per-question lastMissedAt & missCount (never silently dropping 121st item)
     const weakKey = rec.exam + ':' + rec.skill;
-    const prevWeak = Array.isArray(data.weakItems[weakKey]) ? data.weakItems[weakKey] : [];
-    const set = new Set(prevWeak);
+    const metaMap = normalizeWeakMetaMap(data, weakKey);
+    let maxSeq = Object.values(metaMap).reduce(function (m, x) { return Math.max(m, x.seq || 0); }, 0);
     if (Array.isArray(entry.wrongIds)) {
-      entry.wrongIds.forEach(function (id) { if (id) set.add(String(id)); });
+      entry.wrongIds.forEach(function (rawId) {
+        if (!rawId) return;
+        const id = String(rawId);
+        const prev = metaMap[id];
+        maxSeq += 1;
+        metaMap[id] = {
+          id: id,
+          missCount: (prev ? (prev.missCount || 0) : 0) + 1,
+          lastMissedAt: rec.createdAt,
+          seq: maxSeq
+        };
+      });
     }
     if (Array.isArray(entry.correctIds)) {
-      entry.correctIds.forEach(function (id) { set.delete(String(id)); });
+      entry.correctIds.forEach(function (rawId) {
+        if (rawId) delete metaMap[String(rawId)];
+      });
     }
-    data.weakItems[weakKey] = Array.from(set).slice(0, 120);
+    const sortedRecent = sortWeakList(Object.values(metaMap), 'recent').slice(0, MAX_WEAK_ITEMS);
+    const nextMeta = {};
+    sortedRecent.forEach(function (item) { nextMeta[item.id] = item; });
+    data.weakMeta[weakKey] = nextMeta;
+    data.weakItems[weakKey] = sortedRecent.map(function (item) { return item.id; });
 
     bumpStreak(data);
     save(data);
@@ -200,10 +278,21 @@
     };
   }
 
-  function getWeakIds(exam, skill) {
+  function getWeakEntries(exam, skill, sortBy) {
     const data = load();
     const key = exam + ':' + skill;
-    return Array.isArray(data.weakItems[key]) ? data.weakItems[key].slice() : [];
+    const metaMap = normalizeWeakMetaMap(data, key);
+    return sortWeakList(Object.values(metaMap), sortBy || 'recent').map(function (x) {
+      return {
+        id: x.id,
+        missCount: x.missCount,
+        lastMissedAt: x.lastMissedAt
+      };
+    });
+  }
+
+  function getWeakIds(exam, skill, sortBy) {
+    return getWeakEntries(exam, skill, sortBy || 'recent').map(function (x) { return x.id; });
   }
 
   function sessionResult(session) {
@@ -344,6 +433,7 @@
     loadDraftEntry: loadDraftEntry,
     clearDraft: clearDraft,
     getWeakIds: getWeakIds,
+    getWeakEntries: getWeakEntries,
     getExamSummary: getExamSummary,
     computeUnifiedStreak: computeUnifiedStreak,
     exportPayload: exportPayload
