@@ -46,10 +46,13 @@
     ],
     ielts: [
       { label: 'IELTSトップ', href: '/ielts/', exact: true },
-      { label: 'バンドスコア換算', href: '/ielts/band-score/', cta: true },
-      { label: 'Writing対策', href: '/ielts/writing-guide/' },
-      { label: 'TOEIC比較', href: '/ielts/vs-toeic/' },
-      { label: '4試験スコア換算', href: '/toeic-eiken-ielts/' }
+      { label: 'バンドスコア', href: '/ielts/band-score/', cta: true },
+      { label: 'Reading', href: '/ielts/reading-guide/' },
+      { label: 'Listening', href: '/ielts/listening-guide/' },
+      { label: 'Writing', href: '/ielts/writing-guide/' },
+      { label: 'Speaking', href: '/ielts/speaking-guide/' },
+      { label: '勉強法・語彙', href: '/ielts/study-plan/' },
+      { label: '4試験換算', href: '/toeic-eiken-ielts/' }
     ],
     all: [
       { label: 'ダッシュボード', href: '/dashboard/', exact: true },
