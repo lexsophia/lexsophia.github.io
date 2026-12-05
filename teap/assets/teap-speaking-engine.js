@@ -1,4 +1,4 @@
-/* LexSophia TEAP Speaking Mock Interview Engine (API-free, browser-local)
+/* LexSophia TEAP Speaking Mock Interview Engine
    Features: Focus Mode, Interviewer TTS audio, Prep/Speak countdown timers,
    Local MediaRecorder voice recording & playback, Model responses, Self-check. */
 (function () {
@@ -44,9 +44,13 @@
         const a = new Audio(src);
         currentPromptAudio = a;
         a.onended = function () { if (currentPromptAudio === a) currentPromptAudio = null; advance(); };
-        a.onerror = function () { if (currentPromptAudio === a) currentPromptAudio = null; if (session === speakSession) speakWithTTS(prompts[idx], advance); };
+        a.onerror = function () {
+          if (currentPromptAudio !== a || session !== speakSession) return;
+          currentPromptAudio = null;
+          speakWithTTS(prompts[idx], advance);
+        };
         const pr = a.play();
-        if (pr && pr.catch) pr.catch(function () { if (currentPromptAudio === a) { currentPromptAudio = null; if (session === speakSession) speakWithTTS(prompts[idx], advance); } });
+        if (pr && pr.catch) pr.catch(a.onerror);
       } else {
         speakWithTTS(prompts[idx], advance);
       }
@@ -67,10 +71,14 @@
       timerPhase: 'idle', // idle | prep | speak
       remainSec: 0,
       timerId: null,
-      recording: false,
-      recorder: null,
-      stream: null,
-      audioUrls: {}, // { partIdx: objectURL }
+      auto: false,
+      flowing: false,
+      visited: new Set(),
+      pending: null,
+      active: null,
+      micDenied: false,
+      micError: '',
+      takes: {},
       showModel: {},
       checks: {} // { "partIdx-itemIdx": bool }
     };
@@ -86,82 +94,199 @@
       if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
     }
 
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const canRecord = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+
+    function metrics(take) {
+      const seconds = take?.seconds;
+      const words = take?.final.match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/gi) || [];
+      const measured = seconds != null && words.length > 0;
+      const values = [
+        ['発話時間', seconds != null ? seconds.toFixed(1) + '秒' : '—'],
+        ['語数', measured ? words.length + '語' : '—'],
+        ['WPM', measured && seconds > 0 ? Math.round(words.length * 60 / seconds) : '—'],
+        ['フィラー', measured ? (take.final.match(/\b(?:um|uh|er|erm)\b/gi) || []).length + '回' : '—']
+      ];
+      return '<dl style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' +
+        values.map(([label, value]) => '<div><dt>' + label + '</dt><dd style="margin:0">' + value + '</dd></div>').join('') + '</dl>';
+    }
+
+    function updateText(part, take) {
+      if (state.takes[part] !== take) return;
+      if (state.view === 'runner' && part === state.partIdx) {
+        const final = root.querySelector('#ts-final');
+        const interim = root.querySelector('#ts-interim');
+        if (final) final.textContent = take.final;
+        if (interim) interim.textContent = take.interim;
+        const notice = root.querySelector('#ts-transcript-status');
+        if (notice) notice.textContent = take.notice;
+      }
+      const panel = root.querySelector('[data-ts-metrics="' + part + '"]');
+      if (panel && take.seconds != null) panel.innerHTML = metrics(take);
+    }
+
+    function transcribe(part, take) {
+      if (!Recognition) return;
+      const before = take.final;
+      let recognition;
+      let retry = true;
+      try {
+        recognition = new Recognition();
+        take.recognition = recognition;
+        recognition.lang = 'en-US';
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.onresult = event => {
+          const final = [before];
+          const interim = [];
+          for (const result of Array.from(event.results)) {
+            (result.isFinal ? final : interim).push(result[0].transcript.trim());
+          }
+          take.final = final.filter(Boolean).join(' ');
+          take.interim = interim.join(' ');
+          updateText(part, take);
+        };
+        recognition.onerror = event => {
+          retry = event.error === 'no-speech';
+          if (!retry && event.error !== 'aborted') take.notice = '文字起こしを利用できません。録音は続けられます。';
+          updateText(part, take);
+        };
+        recognition.onend = () => {
+          take.recognition = null;
+          take.interim = '';
+          updateText(part, take);
+          if (retry && state.active === take) {
+            setTimeout(() => { if (state.active === take) transcribe(part, take); }, 250);
+          }
+        };
+        // Browsers supporting an audioTrack reuse the recording input; older APIs ignore it.
+        recognition.start(take.recorder.stream.getAudioTracks()[0]);
+      } catch (_) {
+        take.recognition = null;
+        take.notice = '文字起こしを開始できません。録音は続けられます。';
+        updateText(part, take);
+      }
+    }
+
     function stopRecording() {
-      if (state.recorder && state.recorder.state !== 'inactive') {
-        try { state.recorder.stop(); } catch (_) {}
-      }
-      if (state.stream) {
-        state.stream.getTracks().forEach(function (tr) { tr.stop(); });
-        state.stream = null;
-      }
-      state.recording = false;
+      state.pending = null;
+      const take = state.active;
+      if (!take) return;
+      state.active = null;
+      take.seconds = (performance.now() - take.started) / 1000;
+      try { take.recognition?.stop(); } catch (_) {}
+      if (take.recorder.state !== 'inactive') take.recorder.stop();
+      take.recorder.stream.getTracks().forEach(track => track.stop());
     }
 
-    function startCountdown(phase, sec) {
-      stopTimer();
-      state.timerPhase = phase;
-      state.remainSec = sec;
+    // A cancelled permission request may still deliver a stream after navigation.
+    async function startRecording() {
+      if (!canRecord || state.micDenied || state.active || state.pending) return;
+      const request = {};
+      const part = state.partIdx;
+      state.pending = request;
+      state.micError = '';
       render();
-      state.timerId = setInterval(function () {
-        state.remainSec--;
-        const el = root.querySelector('#ts-timer');
-        if (state.remainSec <= 0) {
-          stopTimer();
-          if (el) el.textContent = (phase === 'prep' ? '準備終了' : '時間終了');
-          render();
-        } else if (el) {
-          el.textContent = (phase === 'prep' ? '準備 ' : '発話 ') + state.remainSec + '秒';
-        }
-      }, 1000);
-    }
-
-    function toggleRecording() {
-      if (state.recording) {
-        stopRecording();
-        render();
-        return;
-      }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('このブラウザではマイク録音がサポートされていません。タイマーを使って声に出して練習できます。');
-        return;
-      }
-      const recordingPart = state.partIdx;
-      const recordings = state.audioUrls;
-      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-        if (recordings !== state.audioUrls || recordingPart !== state.partIdx || state.view !== 'runner') {
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (state.pending !== request) {
           stream.getTracks().forEach(track => track.stop());
           return;
         }
-        state.stream = stream;
+        const recorder = new MediaRecorder(stream);
+        const take = { recorder, final: '', interim: '', notice: '', seconds: null, url: null };
         const chunks = [];
-        const rec = new MediaRecorder(stream);
-        rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
-        rec.onstop = function () {
-          const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
-          if (recordings !== state.audioUrls) return;
-          if (recordings[recordingPart]) URL.revokeObjectURL(recordings[recordingPart]);
-          recordings[recordingPart] = URL.createObjectURL(blob);
-          render();
+        recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        recorder.onstop = () => {
+          if (state.active === take) stopRecording();
+          if (state.takes[part] !== take) return;
+          take.url = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }));
+          if (state.view === 'runner' && state.partIdx === part) render();
         };
-        state.recorder = rec;
-        state.recording = true;
-        rec.start();
-        render();
-      }).catch(function () {
-        alert('マイクへのアクセスが許可されませんでした。ブラウザのマイク設定を確認するか、録音なしで練習してください。');
+        recorder.start();
+        take.started = performance.now();
+        if (state.takes[part]?.url) URL.revokeObjectURL(state.takes[part].url);
+        state.takes[part] = take;
+        state.active = take;
+        transcribe(part, take);
+      } catch (error) {
+        stream?.getTracks().forEach(track => track.stop());
+        if (state.pending !== request) return;
+        state.micDenied = error.name === 'NotAllowedError' || error.name === 'SecurityError';
+        state.micError = state.micDenied ? 'マイクの使用が許可されていません。録音なしで練習できます。' :
+          '録音を開始できません。マイクの接続とブラウザの設定を確認してください。';
+      } finally {
+        if (state.pending === request) { state.pending = null; render(); }
+      }
+    }
+
+    function startCountdown(phase, sec, onEnd) {
+      stopTimer();
+      state.timerPhase = phase;
+      state.remainSec = sec;
+      const end = performance.now() + sec * 1000;
+      render();
+      state.timerId = setInterval(function () {
+        state.remainSec = Math.max(0, Math.ceil((end - performance.now()) / 1000));
+        const el = root.querySelector('#ts-timer');
+        if (!state.remainSec) {
+          stopTimer();
+          if (phase === 'speak' && state.flowing) stopRecording();
+          if (onEnd) onEnd();
+          else render();
+        } else if (el) {
+          el.textContent = (phase === 'prep' ? '準備 ' : '発話 ') + state.remainSec + '秒';
+        }
+      }, 200);
+    }
+
+    let flowId = 0;
+    function interrupt() {
+      flowId++;
+      state.flowing = false;
+      stopTimer(); stopSpeech(); stopRecording();
+    }
+
+    window.addEventListener('pagehide', interrupt);
+    window.addEventListener('pageshow', event => { if (event.persisted) render(); });
+
+    function enterPart(index) {
+      interrupt();
+      state.partIdx = index;
+      window.scrollTo(0, 0);
+      if (!state.auto || state.visited.has(index)) { render(); return; }
+      state.visited.add(index);
+      state.flowing = true;
+      state.speaking = true;
+      render();
+      const id = flowId;
+      const part = state.set.parts[index];
+      async function speak() {
+        await startRecording();
+        if (id !== flowId) return;
+        startCountdown('speak', part.speakSec, () => { state.flowing = false; render(); });
+      }
+      speakPrompts(part.prompts, part.promptAudio, () => {
+        if (id !== flowId) return;
+        state.speaking = false;
+        if (part.prepSec) startCountdown('prep', part.prepSec, speak);
+        else speak();
       });
     }
 
-    function startSet(setId) {
-      stopTimer(); stopSpeech(); stopRecording();
+    function startSet(setId, auto = false) {
+      interrupt();
       state.set = bank.find(function (s) { return s.setId === setId; }) || bank[0];
-      state.partIdx = 0;
-      state.audioUrls = {};
+      Object.values(state.takes).forEach(take => { if (take.url) URL.revokeObjectURL(take.url); });
+      state.takes = {};
+      state.auto = auto;
+      state.visited.clear();
+      state.micError = '';
       state.showModel = {};
       state.checks = {};
       state.view = 'runner';
-      window.scrollTo(0, 0);
-      render();
+      enterPart(0);
     }
 
     function renderLauncher() {
@@ -180,6 +305,7 @@
               '<h3 style="margin-top:8px;font-size:16.5px">' + esc(s.title) + '</h3>' +
               '<p style="margin-top:6px">Part 1 インタビュー / Part 2 ロールプレイ / Part 3 スピーチ / Part 4 Q&amp;A</p>' +
             '</div>' +
+            '<label><input type="checkbox" data-ts-auto> 模擬試験モード（質問・タイマー・録音を自動開始）</label>' +
             '<div class="teap-card-actions"><button type="button" class="btn" data-ts-start="' + s.setId + '">模擬面接を始める →</button></div>' +
           '</article>';
         }).join(''),
@@ -188,7 +314,7 @@
       ].join('\n');
 
       root.querySelectorAll('[data-ts-start]').forEach(function (b) {
-        b.addEventListener('click', function () { startSet(b.getAttribute('data-ts-start')); });
+        b.addEventListener('click', function () { startSet(b.getAttribute('data-ts-start'), b.closest('article').querySelector('[data-ts-auto]').checked); });
       });
     }
 
@@ -198,7 +324,8 @@
       const total = state.set.parts.length;
       const pct = Math.round(((state.partIdx + 1) / total) * 100);
       const isLast = state.partIdx === total - 1;
-      const audioUrl = state.audioUrls[state.partIdx];
+      const take = state.takes[state.partIdx];
+      const audioUrl = take?.url;
       const modelOpen = !!state.showModel[state.partIdx];
 
       const playIcon = state.speaking
@@ -231,9 +358,19 @@
         p.prepSec > 0 ? '      <button type="button" class="lx-tool-pill" id="btn-ts-prep">準備タイマー (' + p.prepSec + '秒)</button>' : '',
         '      <button type="button" class="lx-tool-pill" id="btn-ts-speak">発話タイマー (' + p.speakSec + '秒)</button>',
         '    </div>',
-        '    <button type="button" class="lx-tool-pill' + (state.recording ? ' is-rec' : '') + '" id="btn-ts-rec">' + (state.recording ? '■ 録音を停止' : '● 自分の回答を録音') + '</button>',
+        '    <button type="button" class="lx-tool-pill' + (state.active ? ' is-rec' : '') + '" id="btn-ts-rec">' + (state.active ? '■ 録音を停止' : '● 自分の回答を録音') + '</button>',
         '  </div>',
-        audioUrl ? '  <div class="lx-rec-player"><span style="font-size:12px;font-weight:700;color:#424a53">録音した自分の回答：</span><audio controls src="' + audioUrl + '" style="height:34px;flex:1"></audio></div>' : '',
+        qSet && !state.auto && !state.takes[0] && !state.pending && !state.speaking && state.partIdx === 0 && state.timerPhase === 'idle'
+          ? '<button type="button" class="lx-tool-pill" id="btn-ts-auto-start">このセットを模擬試験モードで開始（自動録音）</button>' : '',
+        audioUrl ? '  <div class="lx-rec-player"><span style="font-size:12px;font-weight:700;color:#424a53">録音した自分の回答：</span><audio controls src="' + audioUrl + '" style="height:34px;flex:1;min-width:0;max-width:100%"></audio></div>' : '',
+        state.flowing ? '<button type="button" id="btn-ts-interrupt" class="lx-tool-pill">自動進行を停止</button>' : '',
+        (!canRecord || state.micError) ? '<p role="status">' + esc(state.micError || 'このブラウザでは録音できません。タイマーは利用できます。') + '</p>' : '',
+        Recognition ? '<section style="overflow-wrap:anywhere"><h3>ライブ文字起こし</h3>' +
+          '<p style="font-size:13px">録音中、ブラウザの音声認識サービスが音声を処理します。</p>' +
+          '<p lang="en"><span id="ts-final">' + esc(take?.final) + '</span> <span id="ts-interim" style="color:#64748b">' + esc(take?.interim) + '</span></p>' +
+          '<p role="status" id="ts-transcript-status">' + esc(take?.notice) + '</p></section>' :
+          '<p>このブラウザでは文字起こしに未対応です（録音とタイマーは使えます）</p>',
+        '<div data-ts-metrics="' + state.partIdx + '">' + (take?.seconds != null ? metrics(take) : '') + '</div>',
         '</div>',
         '<div class="lx-passage-card">',
         p.topic ? '  <p class="lx-q-inst" style="margin-top:0">TOPIC CARD</p><p class="lx-q-stem" style="margin-top:6px">' + esc(p.topic) + '</p>' : '',
@@ -274,7 +411,7 @@
       ].join('\n');
 
       root.querySelector('#btn-ts-home').addEventListener('click', function () {
-        stopTimer(); stopSpeech(); stopRecording(); window.location.href = '/teap/';
+        interrupt(); window.location.href = '/teap/';
       });
       root.querySelector('#btn-ts-play').addEventListener('click', function () {
         if (state.speaking) { stopSpeech(); render(); }
@@ -286,7 +423,19 @@
       const prepBtn = root.querySelector('#btn-ts-prep');
       if (prepBtn) prepBtn.addEventListener('click', function () { startCountdown('prep', p.prepSec); });
       root.querySelector('#btn-ts-speak').addEventListener('click', function () { startCountdown('speak', p.speakSec); });
-      root.querySelector('#btn-ts-rec').addEventListener('click', toggleRecording);
+      const autoStart = root.querySelector('#btn-ts-auto-start');
+      if (autoStart) autoStart.onclick = () => { state.auto = true; enterPart(0); };
+      const recordButton = root.querySelector('#btn-ts-rec');
+      recordButton.disabled = !canRecord || state.micDenied || Boolean(state.pending) || state.flowing;
+      if (state.pending) recordButton.textContent = 'マイクの許可を待っています…';
+      recordButton.onclick = () => {
+        if (state.active) { stopRecording(); render(); }
+        else startRecording();
+      };
+      if (state.flowing) {
+        for (const button of root.querySelectorAll('#btn-ts-play, #btn-ts-prep, #btn-ts-speak')) button.disabled = true;
+        root.querySelector('#btn-ts-interrupt').onclick = () => { interrupt(); render(); };
+      }
       root.querySelector('#btn-ts-model').addEventListener('click', function () {
         state.showModel[state.partIdx] = !state.showModel[state.partIdx];
         render();
@@ -296,14 +445,14 @@
       });
       const prevBtn = root.querySelector('#btn-ts-prev');
       if (prevBtn) prevBtn.addEventListener('click', function () {
-        stopTimer(); stopSpeech(); stopRecording(); state.partIdx--; window.scrollTo(0, 0); render();
+        enterPart(state.partIdx - 1);
       });
       const nextBtn = root.querySelector('#btn-ts-next');
       if (nextBtn) nextBtn.addEventListener('click', function () {
-        stopTimer(); stopSpeech(); stopRecording(); state.partIdx++; window.scrollTo(0, 0); render();
+        enterPart(state.partIdx + 1);
       });
       function finishSet() {
-        stopTimer(); stopSpeech(); stopRecording();
+        interrupt();
         let total = 0;
         let done = 0;
         state.set.parts.forEach(function (p, pi) {
@@ -372,6 +521,9 @@
         '    </div>',
         '  </div>',
         '</div>',
+        '<section class="lx-res-card"><h2>パート別の発話メトリクス</h2>',
+        state.set.parts.map((p, i) => '<h3>' + esc(p.name) + '</h3><div data-ts-metrics="' + i + '">' + metrics(state.takes[i]) + '</div>').join(''),
+        '</section>',
         '<div class="lx-res-actions is-two">',
         '  <button type="button" class="lx-foot-next" id="btn-ts-again">別の模擬面接セットを試す</button>',
         '  <button type="button" class="lx-foot-prev" id="btn-ts-back-home">TEAPホームへ戻る</button>',
