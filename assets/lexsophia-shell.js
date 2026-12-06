@@ -1367,7 +1367,7 @@
       '  <p class="lx-mini-diag__target" id="lx-md-target"></p>',
       '  <p class="lx-mini-diag__advice" id="lx-md-advice"></p>',
       '  <div class="lx-mini-diag__acts">',
-      '    <a class="lx-mini-diag__btn" href="/?mode=quick">7分無料診断で今の実力との差を測る →</a>',
+      '    <a class="lx-mini-diag__btn" href="/?mode=quick">7分無料診断で今の差を測る →</a>',
       '    <a class="lx-mini-diag__alt" id="lx-md-alt" href="/toeic-600-guide/">600点突破の勉強法を見る</a>',
       '  </div>',
       '</div>'

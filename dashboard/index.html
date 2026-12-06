@@ -61,7 +61,7 @@
 
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
-  <p class="lx-hub-footer__note">学習記録はこのブラウザ（localStorage）に自動保存されます。記録は下のボタンから書き出せます。TOEIC本番診断はアカウントログインによるクラウド同期にも対応しています。</p>
+  <p class="lx-hub-footer__note">学習記録はこのブラウザ（localStorage）に自動保存されます。記録は上のボタンから書き出せます。TOEIC本番診断はアカウントログインによるクラウド同期にも対応しています。</p>
   <div class="lx-hub-footer__nav">
     <a href="/">TOEICトップ</a>
     <a href="/teap/">TEAPトップ</a>
@@ -193,7 +193,7 @@
       '<div class="lx-dash-kpis">',
       '  <div class="lx-dash-kpi"><span class="k">全試験の連続学習</span><strong class="v">' + totalStreak + '日</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">累計演習（全試験）</span><strong class="v">' + totalSessions + '回</strong></div>',
-      '  <div class="lx-dash-kpi"><span class="k">要復習ストック（間違えた問題の自動保存）</span><strong class="v">' + totalWeak + '問</strong></div>',
+      '  <div class="lx-dash-kpi"><span class="k">要復習ストック<small style="display:block;font-size:10.5px;font-weight:500;color:#64748b">間違えた問題の自動保存</small></span><strong class="v">' + totalWeak + '問</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">Writing下書き</span><strong class="v">' + totalDrafts + '件</strong></div>',
       '</div>',
 
@@ -234,9 +234,9 @@
       '      <div>',
       '        <div class="teap-skill-card__head"><span class="lx-dash-badge b-ielts">IELTS</span><span class="teap-part-meta" style="color:#007a5a">' + (ieltsSum.totalSessions > 0 ? ('履歴 ' + ieltsSum.totalSessions + '回') : 'ガイド公開中') + '</span></div>',
       '        <h3 style="margin-top:10px">' + (ieltsSum.latest ? (fmtSkill(ieltsSum.latest.skill) + ' ' + ieltsSum.latest.acc + '%') : 'Academic対策ガイド公開中') + '</h3>',
-      '        <p style="margin-top:6px">Band 5.0〜7.5対策・4技能攻略ポイントと4試験スコア換算表を確認できます（4技能演習は順次追加）。</p>',
+      '        <p style="margin-top:6px">Band 5.0〜7.5対策・4技能攻略＆4試験換算</p>',
       '      </div>',
-      '      <div class="teap-card-actions"><a class="btn" href="/ielts/">IELTS ガイドを見る →</a><a class="btn alt" href="/toeic-eiken-ielts/">スコア換算</a></div>',
+      '      <div class="teap-card-actions"><a class="btn" href="/ielts/">IELTSガイド →</a><a class="btn alt" href="/toeic-eiken-ielts/">スコア換算</a></div>',
       '    </article>',
       '  </div>',
       '</section>',
