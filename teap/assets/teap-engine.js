@@ -201,23 +201,36 @@
       const correctIds = [];
       const partStats = {};
       state.questions.forEach(q => {
-        if (!partStats[q.part]) partStats[q.part] = { correct: 0, total: 0 };
+        if (!partStats[q.part]) partStats[q.part] = { correct: 0, total: 0, answered: 0, wrong: 0 };
         partStats[q.part].total += 1;
         const chosen = state.answers[q.id];
         if (chosen === q.correctIndex) {
           correct += 1;
           correctIds.push(q.id);
           partStats[q.part].correct += 1;
+          partStats[q.part].answered += 1;
         } else if (chosen !== undefined) {
           wrongIds.push(q.id);
+          partStats[q.part].answered += 1;
+          partStats[q.part].wrong += 1;
         }
       });
 
       const acc = Math.round((correct / Math.max(1, state.questions.length)) * 100);
-      const partRows = TEAP_CONFIG.reading.parts
-        .filter(p => partStats[p.id])
-        .map(p => ({ id: p.id, acc: Math.round((partStats[p.id].correct / partStats[p.id].total) * 100) }));
-      const weakest = partRows.find(row => row.acc < 100 && partRows.length > 1 && partRows.every(other => other === row || other.acc > row.acc));
+      const answeredPartRows = TEAP_CONFIG.reading.parts
+        .filter(p => partStats[p.id] && partStats[p.id].answered > 0)
+        .map(p => {
+          const st = partStats[p.id];
+          return { id: p.id, acc: Math.round((st.correct / st.answered) * 100), wrong: st.wrong };
+        });
+      const weakCandidates = answeredPartRows.filter(row => row.wrong > 0);
+      const weakest = weakCandidates.length
+        ? [...weakCandidates].sort((a, b) => a.acc - b.acc || b.wrong - a.wrong)
+            .filter((row, _, arr) => row.acc === arr[0].acc && row.wrong === arr[0].wrong)
+        : [];
+      const weakestPart = weakest.length === 1 && (answeredPartRows.length > 1 || Object.keys(partStats).length > 1)
+        ? weakest[0]
+        : null;
 
       if (window.LexSophiaProgress) {
         window.LexSophiaProgress.recordSession({
@@ -228,7 +241,7 @@
           correct: correct,
           total: state.questions.length,
           acc: acc,
-          weakestPart: weakest ? weakest.id : null,
+          weakestPart: weakestPart ? weakestPart.id : null,
           wrongIds: wrongIds,
           correctIds: correctIds
         });
@@ -561,15 +574,22 @@
     function renderResults() {
       let correct = 0;
       const wrongQs = [];
+      const unansweredQs = [];
       const partStats = {};
       state.questions.forEach(q => {
-        if (!partStats[q.part]) partStats[q.part] = { correct: 0, total: 0 };
+        if (!partStats[q.part]) partStats[q.part] = { correct: 0, total: 0, answered: 0, wrong: 0 };
         partStats[q.part].total += 1;
-        if (state.answers[q.id] === q.correctIndex) {
+        const chosen = state.answers[q.id];
+        if (chosen === q.correctIndex) {
           correct += 1;
           partStats[q.part].correct += 1;
-        } else if (state.answers[q.id] !== undefined) {
+          partStats[q.part].answered += 1;
+        } else if (chosen !== undefined) {
           wrongQs.push(q);
+          partStats[q.part].answered += 1;
+          partStats[q.part].wrong += 1;
+        } else {
+          unansweredQs.push(q);
         }
       });
       const acc = Math.round((correct / Math.max(1, state.questions.length)) * 100);
@@ -579,21 +599,33 @@
         .filter(p => partStats[p.id])
         .map(p => {
           const st = partStats[p.id];
-          const pAcc = Math.round((st.correct / st.total) * 100);
-          return { ...p, correct: st.correct, total: st.total, acc: pAcc };
+          const unanswered = st.total - st.answered;
+          const pAcc = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : null;
+          return { ...p, correct: st.correct, total: st.total, answered: st.answered, wrong: st.wrong, unanswered, acc: pAcc };
         });
 
-      const weakest = partRows.find(row => row.acc < 100 && partRows.length > 1 && partRows.every(other => other === row || other.acc > row.acc));
+      const weakCandidates = partRows.filter(row => row.answered > 0 && row.wrong > 0);
+      const topWeak = weakCandidates.length
+        ? [...weakCandidates].sort((a, b) => a.acc - b.acc || b.wrong - a.wrong)
+            .filter((row, _, arr) => row.acc === arr[0].acc && row.wrong === arr[0].wrong)
+        : [];
+      const weakest = topWeak.length === 1 && partRows.length > 1 ? topWeak[0] : null;
+      const hasPendingParts = partRows.some(row => row.answered === 0);
 
-      const partsHtml = partRows.map(p =>
-        '<div class="teap-res-part-row">' +
+      const partsHtml = partRows.map(p => {
+        const statText = p.answered === 0
+          ? '未回答' + p.total + '問・判定保留'
+          : (p.unanswered > 0
+            ? p.correct + ' / ' + p.answered + '問（' + p.acc + '% · 未回答' + p.unanswered + '問）'
+            : p.correct + ' / ' + p.total + '問（' + p.acc + '%）');
+        return '<div class="teap-res-part-row">' +
           '<div class="teap-res-part-top">' +
             '<span>' + esc(p.name) + '（' + esc(p.label) + '）</span>' +
-            '<span>' + p.correct + ' / ' + p.total + '問（' + p.acc + '%） · <a href="' + esc(p.slug) + '">対策ガイド →</a></span>' +
+            '<span>' + statText + ' · <a href="' + esc(p.slug) + '">対策ガイド →</a></span>' +
           '</div>' +
-          '<div class="teap-res-bar"><i style="width:' + p.acc + '%"></i></div>' +
-        '</div>'
-      ).join('');
+          '<div class="teap-res-bar"><i style="width:' + (p.acc === null ? 0 : p.acc) + '%"></i></div>' +
+        '</div>';
+      }).join('');
 
       const reviewHtml = state.questions.map((q, i) => {
         const chosen = state.answers[q.id];
@@ -647,17 +679,20 @@
             '<div class="lx-stat-grid">' +
               '<div class="lx-stat-tile"><p class="k">正答数</p><p class="v">' + correct + ' / ' + state.questions.length + '</p></div>' +
               '<div class="lx-stat-tile"><p class="k">回答した問題の正解数</p><p class="v">' + correct + '/' + answered + '問</p><p>誤答 ' + wrongQs.length + '問 · 未回答 ' + (state.questions.length - answered) + '問</p></div>' +
-              '<div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakest ? esc(weakest.name) : acc === 100 ? '全問正解' : partRows.length === 1 ? '単一パート' : '同率') + '</p></div>' +
+              '<div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakest ? esc(weakest.name) : acc === 100 ? '全問正解' : hasPendingParts && !wrongQs.length ? '判定保留' : partRows.length === 1 ? '単一パート' : '同率') + '</p></div>' +
               '<div class="lx-stat-tile"><p class="k">所要時間</p><p class="v">' + fmtTime(state.elapsedSec) + '</p></div>' +
             '</div>' +
           '</div>' +
-          (weakest ? '<div class="lx-weak-banner"><span>最優先の強化パート：<strong>' + esc(weakest.name) + '（' + esc(weakest.label) + ' · ' + weakest.acc + '%）</strong></span><a href="' + esc(weakest.slug) + '">パート別演習へ →</a></div>' : '') +
+          (weakest
+            ? '<div class="lx-weak-banner"><span>最優先の強化パート：<strong>' + esc(weakest.name) + '（' + esc(weakest.label) + ' · ' + weakest.acc + '%）</strong></span><a href="' + esc(weakest.slug) + '">パート別演習へ →</a></div>'
+            : (unansweredQs.length ? '<div class="lx-weak-banner"><span>未回答が <strong>' + unansweredQs.length + '問</strong> あります（未回答パートは判定保留）。まずは未回答の問題を解いて弱点を判定しましょう。</span><button type="button" class="lx-foot-next" id="btn-teap-banner-unanswered" style="flex:0 0 auto;padding:8px 14px;font-size:12.5px">未回答を解く →</button></div>' : '')) +
           '<div class="lx-res-card">' +
             '<h2>パート別正答率</h2>' +
             '<div class="teap-res-parts" style="margin:0">' + partsHtml + '</div>' +
           '</div>' +
-          '<div class="lx-res-actions' + (wrongQs.length ? ' is-two' : '') + '">' +
+          '<div class="lx-res-actions' + ((wrongQs.length || unansweredQs.length) ? ' is-two' : '') + '">' +
             (wrongQs.length ? '<button type="button" class="lx-foot-next" id="btn-teap-retry-wrong">間違えた ' + wrongQs.length + '問 を復習する</button>' : '') +
+            (unansweredQs.length ? '<button type="button" class="' + (wrongQs.length ? 'lx-foot-prev' : 'lx-foot-next') + '" id="btn-teap-retry-unanswered">未回答の ' + unansweredQs.length + '問 を解く</button>' : '') +
             '<button type="button" class="lx-foot-prev" id="btn-teap-again">TEAPホームへ戻る</button>' +
           '</div>' +
           '<h2 style="font-size:17px;margin:28px 0 12px;">全問の解答・和訳・解説</h2>' +
@@ -666,6 +701,10 @@
 
       const retryBtn = rootEl.querySelector('#btn-teap-retry-wrong');
       if (retryBtn) retryBtn.addEventListener('click', () => { window.scrollTo(0, 0); startSession('study', null, wrongQs); });
+      const unansweredBtn = rootEl.querySelector('#btn-teap-retry-unanswered');
+      if (unansweredBtn) unansweredBtn.addEventListener('click', () => { window.scrollTo(0, 0); startSession('study', null, unansweredQs); });
+      const bannerUnansweredBtn = rootEl.querySelector('#btn-teap-banner-unanswered');
+      if (bannerUnansweredBtn) bannerUnansweredBtn.addEventListener('click', () => { window.scrollTo(0, 0); startSession('study', null, unansweredQs); });
       rootEl.querySelector('#btn-teap-res-home').addEventListener('click', () => { window.location.href = '/teap/'; });
       rootEl.querySelector('#btn-teap-again').addEventListener('click', () => {
         window.location.href = '/teap/';

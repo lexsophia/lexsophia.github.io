@@ -285,8 +285,28 @@
       allUnits = sets.get(n);
     }
 
+    function findFullUnit(unit) {
+      if (!unit) return null;
+      const list = sets.get(unit.setNo) || [];
+      return list.find(function (u) { return u.unitId === unit.unitId; }) || null;
+    }
+
     function weakUnitsFor(ids) {
-      return [...new Set(ids.map(id => unitsByQuestion.get(id)).filter(Boolean))];
+      const idSet = new Set(ids || []);
+      const seenUnits = new Set();
+      const filtered = [];
+      (ids || []).forEach(function (id) {
+        const unit = unitsByQuestion.get(id);
+        if (!unit || seenUnits.has(unit.unitId)) return;
+        seenUnits.add(unit.unitId);
+        const qs = unit.questions.filter(function (q) {
+          return idSet.has(q.id) || (q.legacyId && idSet.has(q.legacyId));
+        });
+        if (qs.length) {
+          filtered.push({ ...unit, questions: qs });
+        }
+      });
+      return filtered;
     }
 
     function clearCountdown() {
@@ -565,6 +585,14 @@
             '<button type="button" class="lx-drill-tab' + (state.weakSort === 'frequent' ? ' is-active' : '') + '" data-tl-wsort="frequent">繰り返し間違えた順</button>' +
           '</div>'
         : '';
+      const fullUnit = findFullUnit(u);
+      const isSubsetUnit = !!(fullUnit && u.questions.length < fullUnit.questions.length);
+      const subsetBarHtml = isSubsetUnit
+        ? '<div class="lx-subset-bar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px;color:#334155">' +
+            '<span>音声は全部聴き、対象の<strong>' + u.questions.length + '問</strong>（全' + fullUnit.questions.length + '問中）だけ解答します。</span>' +
+            '<button type="button" class="lx-flag-btn" id="btn-tl-expand-unit" style="cursor:pointer;font-weight:700">この音声の全' + fullUnit.questions.length + '問を解く</button>' +
+          '</div>'
+        : '';
       const isLast = state.unitIdx === state.units.length - 1;
       root.innerHTML = [
         '<div class="lx-test-head">',
@@ -582,6 +610,7 @@
         '  <span class="lx-flag-btn" style="cursor:default">' + (state.mode === 'quick' ? '12問診断' : (state.mode === 'exam' ? '本番1回再生' : '学習モード')) + '</span>',
         '</div>',
         '<div class="lx-situation-note"><strong>Situation:</strong> ' + esc(u.situation) + '</div>',
+        subsetBarHtml,
         stimChartHtml,
         questionsHtml,
         '<div class="lx-test-foot">',
@@ -611,6 +640,13 @@
       }
       const scriptBtn = root.querySelector('#btn-tl-script');
       if (scriptBtn) scriptBtn.addEventListener('click', function () { state.showScript[u.unitId] = !state.showScript[u.unitId]; render(); });
+      const expandUnitBtn = root.querySelector('#btn-tl-expand-unit');
+      if (expandUnitBtn && fullUnit) {
+        expandUnitBtn.addEventListener('click', function () {
+          state.units[state.unitIdx] = fullUnit;
+          render();
+        });
+      }
       root.querySelectorAll('[data-tl-wsort]').forEach(function (b) {
         b.addEventListener('click', function () {
           const nextSort = b.getAttribute('data-tl-wsort') === 'frequent' ? 'frequent' : 'recent';
@@ -667,7 +703,7 @@
       const reviewItems = [];
 
       state.units.forEach(function (u) {
-        if (!partStats[u.part]) partStats[u.part] = { total: 0, correct: 0 };
+        if (!partStats[u.part]) partStats[u.part] = { total: 0, correct: 0, answered: 0, wrong: 0 };
         u.questions.forEach(function (q) {
           total++;
           partStats[u.part].total++;
@@ -676,22 +712,30 @@
           if (ok) {
             correct++;
             partStats[u.part].correct++;
+            partStats[u.part].answered++;
+          } else if (chosen !== undefined) {
+            partStats[u.part].answered++;
+            partStats[u.part].wrong++;
           }
           reviewItems.push({ unit: u, q: q, chosen: chosen, ok: ok });
         });
       });
 
       const acc = total ? Math.round((correct / total) * 100) : 0;
-      let weakestPart = null;
-      let weakestPct = 101;
-      Object.keys(partStats).forEach(function (p) {
-        const s = partStats[p];
-        const pct = Math.round((s.correct / s.total) * 100);
-        if (pct < weakestPct) { weakestPct = pct; weakestPart = p; }
-      });
-
-      const lowest = Object.values(partStats).filter(s => Math.round(s.correct / s.total * 100) === weakestPct);
-      if (weakestPct === 100 || Object.keys(partStats).length < 2 || lowest.length !== 1) weakestPart = null;
+      const partKeys = Object.keys(partStats);
+      const hasPendingParts = partKeys.some(function (p) { return partStats[p].answered === 0; });
+      const weakCandidates = partKeys
+        .filter(function (p) { return partStats[p].answered > 0 && partStats[p].wrong > 0; })
+        .map(function (p) {
+          const s = partStats[p];
+          return { part: p, pct: Math.round((s.correct / s.answered) * 100), wrong: s.wrong };
+        })
+        .sort(function (a, b) { return a.pct - b.pct || b.wrong - a.wrong; });
+      const topWeak = weakCandidates.length
+        ? weakCandidates.filter(function (c) { return c.pct === weakCandidates[0].pct && c.wrong === weakCandidates[0].wrong; })
+        : [];
+      const weakestPart = (topWeak.length === 1 && partKeys.length >= 2) ? topWeak[0].part : null;
+      const weakestPct = weakestPart ? topWeak[0].pct : null;
 
       if (window.LexSophiaProgress && !state.sessionRecorded) {
         state.sessionRecorded = true;
@@ -715,6 +759,12 @@
       const wrongCount = wrongIds.size;
       const wrongUnits = state.units.map(unit => ({
         ...unit, questions: unit.questions.filter(q => wrongIds.has(q.id))
+      })).filter(unit => unit.questions.length);
+
+      const unansweredIds = new Set(reviewItems.filter(x => x.chosen === undefined).map(x => x.q.id));
+      const unansweredCount = unansweredIds.size;
+      const unansweredUnits = state.units.map(unit => ({
+        ...unit, questions: unit.questions.filter(q => unansweredIds.has(q.id))
       })).filter(unit => unit.questions.length);
 
       const circum = 603.2;
@@ -748,29 +798,38 @@
         '    </div>',
         '  </div>',
         '  <div class="lx-stat-grid">',
-        '    <div class="lx-stat-tile"><p class="k">回答した問題の正解数</p><p class="v">' + correct + '/' + (correct + wrongCount) + '問</p><p>誤答 ' + wrongCount + '問 · 未回答 ' + (total - correct - wrongCount) + '問</p></div>',
+        '    <div class="lx-stat-tile"><p class="k">回答した問題の正解数</p><p class="v">' + correct + '/' + (correct + wrongCount) + '問</p><p>誤答 ' + wrongCount + '問 · 未回答 ' + unansweredCount + '問</p></div>',
         '    <div class="lx-stat-tile"><p class="k">正答率</p><p class="v">' + acc + '%</p></div>',
-        '    <div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakestPart ? 'Part ' + weakestPart : acc === 100 ? '全問正解' : Object.keys(partStats).length === 1 ? '単一パート' : '同率') + '</p></div>',
+        '    <div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakestPart ? 'Part ' + weakestPart : acc === 100 ? '全問正解' : hasPendingParts && !wrongCount ? '判定保留' : partKeys.length === 1 ? '単一パート' : '同率') + '</p></div>',
         '    <div class="lx-stat-tile"><p class="k">弱点正答率</p><p class="v">' + (weakestPart ? weakestPct + '%' : '—') + '</p></div>',
         '  </div>',
         '</div>',
-        weakestPart ? '<div class="lx-weak-banner"><span>最優先の強化パート：<strong>Part ' + esc(weakestPart) + '（正答率 ' + weakestPct + '%）</strong></span><a href="/teap/listening/?set=' + state.units[0].setNo + '&amp;part=' + encodeURIComponent(weakestPart) + '">このパートを練習 →</a></div>' : '',
+        weakestPart
+          ? '<div class="lx-weak-banner"><span>最優先の強化パート：<strong>Part ' + esc(weakestPart) + '（正答率 ' + weakestPct + '%）</strong></span><a href="/teap/listening/?set=' + state.units[0].setNo + '&amp;part=' + encodeURIComponent(weakestPart) + '">このパートを練習 →</a></div>'
+          : (unansweredCount ? '<div class="lx-weak-banner"><span>未回答が <strong>' + unansweredCount + '問</strong> あります（未回答パートは判定保留）。まずは未回答の問題を解いて弱点を判定しましょう。</span><button type="button" class="lx-foot-next" id="btn-tl-banner-unanswered" style="flex:0 0 auto;padding:8px 14px;font-size:12.5px">未回答を解く →</button></div>' : ''),
         '<div class="lx-res-card">',
         '  <h2>パート別正答率</h2>',
         '  <div class="teap-res-parts" style="margin:0">',
-        Object.keys(partStats).map(function (p) {
+        partKeys.map(function (p) {
           const s = partStats[p];
-          const pct = Math.round((s.correct / s.total) * 100);
+          const unanswered = s.total - s.answered;
+          const pct = s.answered > 0 ? Math.round((s.correct / s.answered) * 100) : null;
+          const label = s.answered === 0
+            ? '未回答' + s.total + '問・判定保留'
+            : (unanswered > 0
+              ? s.correct + ' / ' + s.answered + '問（' + pct + '% · 未回答' + unanswered + '問）'
+              : s.correct + ' / ' + s.total + '（' + pct + '%）');
           return '<div class="teap-res-part-row">' +
-            '<div class="teap-res-part-top"><span>Part ' + esc(p) + '</span><span>' + s.correct + ' / ' + s.total + '（' + pct + '%）</span></div>' +
-            '<div class="teap-res-bar"><i style="width:' + pct + '%"></i></div>' +
+            '<div class="teap-res-part-top"><span>Part ' + esc(p) + '</span><span>' + label + '</span></div>' +
+            '<div class="teap-res-bar"><i style="width:' + (pct === null ? 0 : pct) + '%"></i></div>' +
           '</div>';
         }).join(''),
         '  </div>',
         '</div>',
-        '<div class="lx-res-actions' + (wrongCount ? ' is-two' : '') + '">',
+        '<div class="lx-res-actions' + ((wrongCount || unansweredCount) ? ' is-two' : '') + '">',
         wrongCount ? '  <button type="button" class="lx-foot-next" id="btn-tl-retry-wrong">間違えた ' + wrongCount + '問 を復習する</button>' : '',
-        '  <button type="button" class="' + (wrongCount ? 'lx-foot-prev' : 'lx-foot-next') + '" id="btn-tl-retry">TEAPホームへ戻る</button>',
+        unansweredCount ? '  <button type="button" class="' + (wrongCount ? 'lx-foot-prev' : 'lx-foot-next') + '" id="btn-tl-retry-unanswered">未回答の ' + unansweredCount + '問 を解く</button>' : '',
+        '  <button type="button" class="' + ((wrongCount || unansweredCount) ? 'lx-foot-prev' : 'lx-foot-next') + '" id="btn-tl-retry">TEAPホームへ戻る</button>',
         '</div>',
         '<h2 style="margin:28px 0 12px;font-size:17px">全問の解答・根拠・和訳</h2>',
         '<div style="display:grid;gap:10px">',
@@ -795,6 +854,20 @@
         retryWrongBtn.addEventListener('click', function () {
           window.scrollTo(0, 0);
           startSession('study', null, wrongUnits);
+        });
+      }
+      const retryUnansweredBtn = root.querySelector('#btn-tl-retry-unanswered');
+      if (retryUnansweredBtn) {
+        retryUnansweredBtn.addEventListener('click', function () {
+          window.scrollTo(0, 0);
+          startSession('study', null, unansweredUnits);
+        });
+      }
+      const bannerUnansweredBtn = root.querySelector('#btn-tl-banner-unanswered');
+      if (bannerUnansweredBtn) {
+        bannerUnansweredBtn.addEventListener('click', function () {
+          window.scrollTo(0, 0);
+          startSession('study', null, unansweredUnits);
         });
       }
       root.querySelector('#btn-tl-res-home').addEventListener('click', function () {

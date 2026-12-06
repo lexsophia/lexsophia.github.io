@@ -463,6 +463,9 @@
     padding-top: 18px; border-top: 1px solid var(--line);
   }
   .hero-box-meta { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+  .hero-mode-summary {
+    margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-secondary); line-height: 1.45;
+  }
   .hero-box-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
   .hero-mode-all {
     padding: 8px 15px; border: 0; border-radius: var(--radius-pill);
@@ -1184,8 +1187,9 @@
     .hero-prompt-preview { font-size: 15px; gap: 6px 12px; }
     .hero-mode-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .hero-chip { justify-content: center; padding: 11px 10px; font-size: 12.5px; }
-    .hero-box-foot { padding-top: 14px; }
+    .hero-box-foot { padding-top: 14px; gap: 10px; }
     .hero-box-meta { display: none; }
+    .hero-mode-summary { width: 100%; font-size: 12.5px; text-align: center; }
     .hero-box-actions { width: 100%; justify-content: stretch; }
     .hero-send-btn { width: 100%; height: 50px; font-size: 15px; }
     .home-deck { border-radius: 38px 38px 0 0; margin-top: -12px; }
@@ -1946,6 +1950,18 @@
     font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-ring-subtle);
   }
   .sa-rx-evidence[hidden] { display: none; }
+  .sa-skill-verdicts {
+    list-style: none; margin: 8px 0 6px; padding: 0; display: grid; gap: 6px;
+  }
+  .sa-skill-verdicts[hidden] { display: none; }
+  .sa-skill-verdicts li {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 10px; background: var(--surface-canvas);
+    font-size: 12.5px; line-height: 1.45; color: var(--ink-primary);
+    box-shadow: var(--shadow-ring-subtle);
+  }
+  .sa-skill-verdicts li.is-sample { color: var(--ink-secondary); }
+  .sa-skill-verdicts li strong { font-weight: 700; }
   @media (min-width: 620px) {
     .sa-rx-box { flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
   }
@@ -3690,7 +3706,7 @@
               <button type="button" class="hero-chip" data-hero-mode="combined"><span class="hero-chip-dot" aria-hidden="true"></span>しっかり総合40問</button>
             </div>
             <div class="hero-box-foot">
-              <span class="hero-box-meta">無料・登録不要</span>
+              <p class="hero-mode-summary" id="hero-mode-summary">Listening＋Readingを短く測る · 約7〜10分</p>
               <div class="hero-box-actions">
                 <button type="button" class="hero-send-btn" id="hero-launch-btn" aria-label="クイック20問の診断を始める">
                   <span>診断を始める</span>
@@ -3699,24 +3715,29 @@
 <script>
 (function initYoomHeroLauncher() {
   const promptEl = document.getElementById('hero-prompt-text');
+  const summaryEl = document.getElementById('hero-mode-summary');
   const launchBtn = document.getElementById('hero-launch-btn');
   const chips = document.querySelectorAll('.hero-chip[data-hero-mode]');
   if (!promptEl || !launchBtn || !chips.length) return;
   const MODES = {
     quick: {
       html: '<strong>クイック総合診断</strong><span>20問 · 約7〜10分</span>',
+      summary: 'Listening＋Readingを短く測る · 約7〜10分',
       target: 'btn-mode-quick'
     },
     reading: {
       html: '<strong>Reading診断</strong><span>20問 · 約10〜15分</span>',
+      summary: 'Readingだけを測る · 約10〜15分',
       target: 'btn-mode-reading'
     },
     listening: {
       html: '<strong>Listening診断</strong><span>20問 · 約10分</span>',
+      summary: 'Listeningだけを測る · 約10分',
       target: 'btn-mode-listening'
     },
     combined: {
       html: '<strong>しっかり総合診断</strong><span>40問 · 約20〜25分</span>',
+      summary: 'Listening＋Readingをしっかり測る · 約20〜25分',
       target: 'btn-mode-combined'
     }
   };
@@ -3744,6 +3765,7 @@
       });
       launchBtn.setAttribute('aria-label', chip.textContent.trim() + 'の診断を始める');
       promptEl.innerHTML = MODES[mode].html;
+      if (summaryEl) summaryEl.textContent = MODES[mode].summary;
     });
   });
   launchBtn.addEventListener('click', () => {
@@ -5051,6 +5073,7 @@
           <div>
             <h2 class="sa-rx-k" id="sa-rx-kicker">次のおすすめ練習</h2>
             <p class="sa-rx-evidence" id="sa-rx-evidence" hidden></p>
+            <ul class="sa-skill-verdicts" id="sa-skill-verdicts" hidden></ul>
             <p class="sa-rx-s" id="sa-practice-recap" hidden></p>
             <p class="sa-rx-t" id="sa-rx-title"></p>
             <p class="sa-rx-s" id="sa-rx-sub"></p>
@@ -5741,7 +5764,7 @@ function analyze(questions, responses, totalSeconds) {
   const skillList = Object.keys(skills).map(k => ({ key: k, name: SKILLS[k], acc: skills[k].correct / skills[k].total, ...skills[k] }));
   const sorted = [...skillList].sort((a, b) => b.acc - a.acc || b.total - a.total);
   const strongest = sorted[0];
-  const weakest = sorted[sorted.length - 1];
+  const weakest = pickWeakestSkill(skillList);
 
   // Slowest part relative to benchmark
   const partList = Object.keys(parts).map(p => ({ part: +p, acc: parts[p].correct / parts[p].total, avg: parts[p].seconds / parts[p].total, benchmark: SCORING.benchmarkSeconds[p], ...parts[p] }));
@@ -5751,6 +5774,19 @@ function analyze(questions, responses, totalSeconds) {
   const priority = recommendPriority({ weakest, strongest, slowestPart, lowestPart, timing, partList });
 
   return { parts: partList, skills: skillList, timing, strongest, weakest, priority, paceRatio };
+}
+
+function pickWeakestSkill(skillList) {
+  if (!skillList.length) return null;
+  const rank = list => [...list].sort((a, b) =>
+    a.acc - b.acc ||
+    ((b.total - b.correct) - (a.total - a.correct)) ||
+    b.total - a.total
+  )[0];
+  const reliable = skillList.filter(s => s.total >= 2 && s.correct < s.total);
+  if (reliable.length) return rank(reliable);
+  const missed = skillList.filter(s => s.correct < s.total);
+  return rank(missed.length ? missed : skillList);
 }
 
 function analyzeListening(questions, responses) {
@@ -5765,7 +5801,7 @@ function analyzeListening(questions, responses) {
   const partList = Object.keys(parts).map(p => ({ part:+p, acc:parts[p].correct / parts[p].total, ...parts[p] }));
   const skillList = Object.keys(skills).map(k => ({ key:k, name:SKILLS[k], acc:skills[k].correct / skills[k].total, ...skills[k] }));
   const sorted = [...skillList].sort((a, b) => b.acc - a.acc || b.total - a.total);
-  return { parts:partList, skills:skillList, strongest:sorted[0], weakest:sorted[sorted.length - 1] };
+  return { parts:partList, skills:skillList, strongest:sorted[0], weakest:pickWeakestSkill(skillList) };
 }
 
 function recommendPriority({ weakest, slowestPart, lowestPart, timing }) {
@@ -7619,10 +7655,15 @@ function refreshHomeLearning() {
           ? goalInfo.value
           : (target ? `目標${target}点` : '未設定');
       }
-      const quickReviewCount = selectQuickReviewQuestions(history[0]).length;
+      const quickReview = selectQuickReviewMeta(history[0]);
+      const quickReviewCount = quickReview.questions.length;
       const quickReviewButton = $('btn-quick-review-home');
       quickReviewButton.hidden = quickReviewCount === 0;
-      if (quickReviewCount > 0) quickReviewButton.textContent = `前回の間違いから${quickReviewCount}問 →`;
+      if (quickReviewCount > 0) {
+        quickReviewButton.textContent = quickReview.hasPastFallback
+          ? `残っている苦手から${quickReviewCount}問 →`
+          : `前回の間違いから${quickReviewCount}問 →`;
+      }
       if ($('btn-return-weak')) {
         $('btn-return-weak').hidden = weak.length === 0;
         if (weak.length > 0) $('btn-return-weak').textContent = `苦手一覧を見る（${weak.length}問）`;
@@ -7983,6 +8024,25 @@ function computeSelfAnalysis(history, weakMap, vocabMap, targetScore, scope = 'r
   const lAcc = wLTotal > 0 ? Math.round((wLCorrect / wLTotal) * 100) : null;
   const rAcc = wRTotal > 0 ? Math.round((wRCorrect / wRTotal) * 100) : null;
 
+  // Skill verdicts (use actual sample counts so 1-question skills don't outrank multi-question misses)
+  const skillVerdicts = Object.entries(skillTotals)
+    .filter(([, v]) => v && v.total > 0)
+    .map(([k, v]) => ({
+      key: k,
+      name: SKILLS[k] || k,
+      correct: v.correct,
+      total: v.total,
+      misses: v.total - v.correct,
+      acc: Math.round((v.correct / v.total) * 100)
+    }))
+    .filter(s => s.misses > 0 || s.total === 1)
+    .sort((a, b) => {
+      const aReliable = a.total >= 2 && a.misses > 0 ? 0 : 1;
+      const bReliable = b.total >= 2 && b.misses > 0 ? 0 : 1;
+      if (aReliable !== bReliable) return aReliable - bReliable;
+      return a.acc - b.acc || b.misses - a.misses || b.total - a.total;
+    });
+
   return {
     scope: isRecent ? 'recent' : 'all',
     runCount: runs.length,
@@ -7991,7 +8051,8 @@ function computeSelfAnalysis(history, weakMap, vocabMap, targetScore, scope = 'r
     benchScore, benchPct, totalQuestions, totalCorrect, avgSec,
     axes, parts, bottleneck, lAcc, rAcc, lTotal, rTotal,
     topFocuses, diffCounts, totalDiffMiss, diffProfileLabel,
-    totalWeak, graduatedWeak, activeWeak, recoveryPct
+    totalWeak, graduatedWeak, activeWeak, recoveryPct,
+    skillVerdicts
   };
 }
 
@@ -8225,6 +8286,26 @@ function renderSelfAnalysis(history, targetScore) {
   const title = $('sa-rx-title');
   const detail = $('sa-rx-sub');
   const evidenceEl = $('sa-rx-evidence');
+  const verdictsEl = $('sa-skill-verdicts');
+  if (verdictsEl) {
+    const topVerdicts = [];
+    const primaryMissed = (sa.skillVerdicts || []).find(s => s.total >= 2 && s.misses > 0);
+    if (primaryMissed) {
+      topVerdicts.push({
+        cls: '',
+        html: `<strong>${escapeHtml(primaryMissed.name)}：</strong>${primaryMissed.total}問中${primaryMissed.misses}問で失点 → ${escapeHtml(primaryMissed.name)}を練習`
+      });
+    }
+    const singleSample = (sa.skillVerdicts || []).find(s => s.total === 1);
+    if (singleSample) {
+      topVerdicts.push({
+        cls: 'is-sample',
+        html: `<strong>${escapeHtml(singleSample.name)}：</strong>判定材料は1問 → 別の問題で確認`
+      });
+    }
+    verdictsEl.hidden = topVerdicts.length === 0;
+    verdictsEl.innerHTML = topVerdicts.map(v => `<li class="${v.cls}">${v.html}</li>`).join('');
+  }
   rxBtn.dataset.rxPart = '';
   const practice = readStored(STORAGE_KEYS.selfAnalysisPractice, null);
   const recap = $('sa-practice-recap');
@@ -8809,22 +8890,46 @@ function selectWeakQuestions(limit = 20) {
   return selected.sort((a, b) => a.part - b.part || order.get(a.id) - order.get(b.id));
 }
 
-function selectQuickReviewQuestions(latest) {
-  if (!Array.isArray(latest?.wrongIds) || !latest.wrongIds.length) return [];
+function selectQuickReviewMeta(latest) {
   const records = getWeakRecords();
-  const diagnosticTime = Date.parse(latest.takenAt);
+  const diagnosticTime = latest?.takenAt ? Date.parse(latest.takenAt) : NaN;
   const byId = new Map(ALL_QUESTION_BANK.map(q => [q.id, q]));
   const selected = [];
-  for (const id of new Set(latest.wrongIds)) {
-    const question = byId.get(id);
-    if (!question) continue;
-    const record = records[id];
-    const lastCorrectAt = record?.lastCorrectAt || (record?.correctStreak > 0 ? record.lastAttemptAt : null);
-    if (Date.parse(lastCorrectAt) >= diagnosticTime) continue;
-    selected.push(question);
-    if (selected.length === 3) break;
+  const usedIds = new Set();
+
+  if (Array.isArray(latest?.wrongIds) && latest.wrongIds.length) {
+    for (const id of new Set(latest.wrongIds)) {
+      const question = byId.get(id);
+      if (!question) continue;
+      const record = records[id];
+      const lastCorrectAt = record?.lastCorrectAt || (record?.correctStreak > 0 ? record.lastAttemptAt : null);
+      if (Date.parse(lastCorrectAt) >= diagnosticTime) continue;
+      selected.push(question);
+      usedIds.add(id);
+      if (selected.length === 3) break;
+    }
   }
-  return selected;
+
+  const fromLatestCount = selected.length;
+  if (selected.length < 3) {
+    const pastWeak = selectWeakQuestions(20);
+    for (const question of pastWeak) {
+      if (usedIds.has(question.id)) continue;
+      selected.push(question);
+      usedIds.add(question.id);
+      if (selected.length === 3) break;
+    }
+  }
+
+  return {
+    questions: selected,
+    fromLatestCount,
+    hasPastFallback: selected.length > fromLatestCount
+  };
+}
+
+function selectQuickReviewQuestions(latest) {
+  return selectQuickReviewMeta(latest).questions;
 }
 
 // Count returning learners only when the eligible review action is visible.
@@ -9898,12 +10003,17 @@ function renderWeakResults(result, totalSeconds) {
   $('weak-back-to-analysis').hidden = !state.selfAnalysisPractice;
   $('weak-correct').innerHTML = `${result.correct} <small>/ ${total}</small>`;
   if (state.isQuickReview) trackReturnReview('complete');
-  const nextQuickCount = state.isQuickReview ? selectQuickReviewQuestions(getHistory()[0]).length : 0;
+  const nextQuick = state.isQuickReview ? selectQuickReviewMeta(getHistory()[0]) : { questions: [], hasPastFallback: false };
+  const nextQuickCount = nextQuick.questions.length;
   const quickAgain = $('btn-quick-review-again');
   quickAgain.hidden = nextQuickCount === 0;
-  if (nextQuickCount) quickAgain.textContent = `前回の間違いから${nextQuickCount}問を続ける`;
+  if (nextQuickCount) {
+    quickAgain.textContent = nextQuick.hasPastFallback
+      ? `残っている苦手から${nextQuickCount}問を続ける`
+      : `前回の間違いから${nextQuickCount}問を続ける`;
+  }
   $('weak-result-note').textContent = state.isQuickReview
-    ? (nextQuickCount ? '正解した問題は次回の短い復習から外れます。' : '前回の診断で間違えた問題の復習が完了しました。')
+    ? (nextQuickCount ? '正解した問題は次回の短い復習から外れます。' : '残っている苦手問題の復習が完了しました。')
     : (remaining
       ? `所要時間 ${fmtDuration(totalSeconds)}。復習が必要な問題は残り${remaining}問です。`
       : `所要時間 ${fmtDuration(totalSeconds)}。すべての苦手問題を卒業しました。`);
