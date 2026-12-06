@@ -483,7 +483,7 @@
         '    <button type="button" class="lx-audio-play' + (SpeechPlayer.playing ? ' is-playing' : '') + '" id="btn-tl-play" aria-label="' + esc(audioTitle) + '"' + (playDisabled ? ' disabled' : '') + '>' + playIcon + '</button>',
         '    <div class="lx-audio-copy">',
         '      <p class="k">' + esc(audioTitle) + '</p>',
-        '      <p class="d" id="tl-audio-status">' + esc(audioSub) + '</p>',
+        '      <p class="d" id="tl-audio-status" role="status" aria-live="polite">' + esc(audioSub) + '</p>',
         '    </div>',
         '  </div>',
         !isExam ? [

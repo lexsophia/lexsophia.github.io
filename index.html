@@ -957,6 +957,40 @@
     transition: width 0.45s var(--ease-ui);
   }
   .learning-grid { display: grid; gap: 18px; margin-top: 24px; }
+  .learning-groups { display: grid; gap: 18px; margin-top: 24px; }
+  @media (min-width: 760px) {
+    .learning-groups { grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+  }
+  .learning-group-card {
+    padding: 22px 20px 18px; border-radius: var(--radius-card);
+    background: var(--surface-canvas); box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .learning-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .learning-group-title { font-size: 16.5px; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.02em; margin: 0; }
+  .learning-group-sub { font-size: 12.5px; color: var(--ink-muted); margin: 3px 0 0; }
+  .learning-group-list { display: grid; gap: 8px; }
+  .learning-item {
+    width: 100%; padding: 13px 14px; text-align: left; text-decoration: none;
+    border: 0; border-radius: 16px; background: var(--surface-subtle);
+    box-shadow: var(--shadow-ring-subtle); cursor: pointer;
+    display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 12px;
+    transition: background-color 0.16s ease, transform 0.16s var(--ease-ui), box-shadow 0.16s ease;
+  }
+  .learning-item:hover { background: #edf2f8; transform: translateY(-1px); box-shadow: var(--shadow-card); }
+  .learning-item .ic {
+    width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--tint-amber-bg); color: var(--ink-amber);
+  }
+  #btn-history-home .ic { background: var(--tint-blue-bg); color: var(--pop-blue); }
+  #btn-book-guide .ic, .learning-item--guide .ic { background: var(--tint-mint-bg); color: var(--ink-mint); }
+  .learning-item .ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .learning-item .k, .learning-item .d { display: block; }
+  .learning-item .k { font-size: 14.5px; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.02em; }
+  .learning-item .d { margin-top: 2px; color: var(--ink-secondary); font-size: 12.5px; line-height: 1.45; }
+  .learning-item .arrow { color: var(--ink-muted); font-size: 18px; line-height: 1; font-weight: 600; }
+  .learning-item:disabled { cursor: default; opacity: 0.68; box-shadow: none; }
+  .learning-item:disabled:hover { background: var(--surface-subtle); transform: none; box-shadow: none; }
   .learning-card {
     width: 100%; min-height: 112px; padding: 24px 26px; text-align: left;
     border: 0; border-radius: var(--radius-card); background: var(--surface-canvas);
@@ -1328,6 +1362,33 @@
     font-variant-numeric: tabular-nums; color: var(--ink-primary);
   }
   .gauge .of { margin-top: 6px; font-family: var(--font-num); font-size: 13px; font-weight: 600; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .res-quick-review {
+    margin: 16px auto 0; padding: 14px 16px; border-radius: 18px;
+    background: var(--surface-subtle); box-shadow: var(--shadow-ring-subtle);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .res-quick-summary {
+    margin: 0; font-size: 15px; font-weight: 700; color: var(--ink-primary);
+    letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+  }
+  .res-quick-btn {
+    width: 100%; max-width: 360px; min-height: 48px; font-size: 15px;
+    background: var(--pop-blue); color: #ffffff;
+    box-shadow: 0 8px 20px rgba(1, 118, 240, 0.22);
+  }
+  .res-quick-btn:hover { background: #0066d6; }
+  .res-quick-btn[hidden] { display: none; }
+  @media (max-width: 640px) {
+    #results .wrap, #audio-results .wrap { padding-top: 14px; }
+    #results .mascot-page-head, #audio-results .mascot-page-head { gap: 10px; }
+    #results .mascot-page-head__img, #audio-results .mascot-page-head__img { height: 58px; }
+    #results .res-title, #audio-results .res-title { font-size: 22px; }
+    #results .res-lede, #audio-results .res-lede { margin-top: 4px; font-size: 12.5px; line-height: 1.5; }
+    #results .score-card, #audio-results .score-card { margin-top: 14px; padding: 20px 16px 20px; }
+    #results .gauge, #audio-results .gauge { width: 160px; margin-top: 10px; }
+    #results .gauge .score, #audio-results .gauge .score { font-size: 50px; }
+    .res-quick-review { margin-top: 12px; padding: 12px 14px; gap: 8px; }
+  }
 
   /* Analysis steps: tick off while the gauge fills, then collapse away */
   .steps {
@@ -1877,6 +1938,12 @@
     display: flex; flex-direction: column; gap: 14px;
   }
   .sa-rx-box > div { min-width: 0; }
+  .sa-rx-evidence {
+    display: inline-block; margin: 0 0 8px; padding: 4px 11px; border-radius: var(--radius-pill);
+    background: var(--surface-canvas); color: var(--ink-blue);
+    font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-ring-subtle);
+  }
+  .sa-rx-evidence[hidden] { display: none; }
   @media (min-width: 620px) {
     .sa-rx-box { flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
   }
@@ -3757,7 +3824,7 @@
           <span class="lx-progress-strip__title">TOEIC 学習状況</span>
           <div class="home-return-actions">
             <button type="button" class="lx-progress-strip__cta" id="btn-quick-review-home" hidden>前回の間違いから3問 →</button>
-            <button type="button" class="lx-tool-pill" id="btn-return-weak" hidden>苦手復習へ →</button>
+            <button type="button" class="lx-tool-pill" id="btn-return-weak" hidden>苦手一覧を見る</button>
             <button type="button" class="lx-tool-pill" id="btn-return-history">自己分析・カルテ →</button>
           </div>
         </div>
@@ -3986,27 +4053,54 @@
         </div>
       </div>
 
-      <div class="learning-grid">
-        <button class="learning-card" id="btn-weak-home" disabled>
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M4.2 7.5l5.2 3M14.6 13.5l5.2 3M19.8 7.5l-5.2 3M9.4 13.5l-5.2 3"/></svg></span>
-          <span><span class="k">苦手リストから復習</span><span class="d" id="home-weak-count">診断後に利用できます</span></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </button>
-        <button class="learning-card" id="btn-bookmarks-home" disabled>
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
-          <span><span class="k">自分で保存した問題</span><span class="d" id="home-bookmarks-count">テスト中の「迷った」を保存</span></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </button>
-        <button class="learning-card" id="btn-history-home">
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></span>
-          <span><span class="k">自己分析・学習カルテ</span><span class="d" id="home-history-note">診断後に弱点と不足を自動分析</span></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </button>
-        <button class="learning-card" id="btn-book-guide">
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/></svg></span>
-          <span><span class="k">教材ガイド</span><span class="d">診断に使う実在教材10冊を目的別に確認</span></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </button>
+      <div class="learning-groups">
+        <div class="learning-group-card">
+          <div>
+            <h3 class="learning-group-title">学習記録</h3>
+            <p class="learning-group-sub">保存した問題・自己分析・苦手な問題</p>
+          </div>
+          <div class="learning-group-list">
+            <button class="learning-item" id="btn-bookmarks-home" disabled>
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+              <span><span class="k">自分で保存した問題</span><span class="d" id="home-bookmarks-count">問題画面で「迷ったので保存」した問題</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="learning-item" id="btn-history-home">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></span>
+              <span><span class="k">自己分析・学習カルテ</span><span class="d" id="home-history-note">診断後に弱点と不足を自動分析</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="learning-item" id="btn-weak-home" disabled>
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M4.2 7.5l5.2 3M14.6 13.5l5.2 3M19.8 7.5l-5.2 3M9.4 13.5l-5.2 3"/></svg></span>
+              <span><span class="k">苦手リストから復習</span><span class="d" id="home-weak-count">採点後に自動登録されます（診断後に利用可能）</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="learning-group-card">
+          <div>
+            <h3 class="learning-group-title">学習ガイド</h3>
+            <p class="learning-group-sub">教材選び・パート別の解き方・問題集</p>
+          </div>
+          <div class="learning-group-list">
+            <button class="learning-item learning-item--guide" id="btn-book-guide">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/></svg></span>
+              <span><span class="k">教材ガイド</span><span class="d">診断に使う実在教材10冊を目的別に確認</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </button>
+            <a class="learning-item learning-item--guide" href="/articles/">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+              <span><span class="k">勉強法・パート別記事</span><span class="d">Part 1〜7の解き方の型と30日学習計画</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <a class="learning-item learning-item--guide" href="/practice/">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <span><span class="k">無料練習問題集一覧</span><span class="d">音声・和訳・解説つきPart別演習セット</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- 12 Owl Achievement Badges (Clean Collapsible Accordion) -->
@@ -4420,7 +4514,7 @@
     <div class="test-head">
       <div class="test-meta">
         <button class="test-home" id="btn-test-home" type="button">← ホーム</button>
-        <span class="count" id="q-count">1 / 20問</span>
+        <span class="count" id="q-count" tabindex="-1">1 / 20問</span>
         <span class="timer" id="timer" aria-label="経過時間">00:00</span>
       </div>
       <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progress"><i></i></div>
@@ -4457,16 +4551,16 @@
 
     <div class="flag-row">
       <span class="part-tag" id="part-tag"></span>
-      <button type="button" class="flag-btn" id="btn-flag-q" aria-pressed="false">迷った・保存</button>
+      <button type="button" class="flag-btn" id="btn-flag-q" aria-pressed="false">迷ったので保存</button>
     </div>
     <div class="passage" id="passage" hidden></div>
-    <p class="q-text" id="q-text"></p>
+    <p class="q-text" id="q-text" tabindex="-1"></p>
     <div class="choices" id="choices" role="group" aria-label="選択肢"></div>
   </div>
 
   <div class="test-foot">
     <div class="inner">
-      <p class="hint" id="hint">回答を選択してください</p>
+      <p class="hint" id="hint" role="status" aria-live="polite">回答を選択してください</p>
       <div class="test-foot-actions">
         <button class="btn btn--ghost test-prev-btn" id="btn-prev" type="button" hidden>← 前の問題</button>
         <button class="btn" id="btn-next" disabled>次へ</button>
@@ -4523,6 +4617,11 @@
       </div>
       <p class="score-delta" id="r-score-delta" hidden></p>
 
+      <div class="res-quick-review" id="r-quick-review">
+        <p class="res-quick-summary" id="r-quick-summary">—</p>
+        <button class="btn res-quick-btn" id="btn-review" type="button" hidden>誤答を復習する →</button>
+      </div>
+
       <div class="previews" id="r-previews">
         <div class="pv is-wide score-range is-pending"><span class="k">予想スコア範囲</span><span class="v" id="r-range">—</span><span class="range-note">難易度別の正答率と「設問を表示していた時間」（離席・中断を除く）から算出した目安です。</span><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Part 5</p><p class="v" id="r-pv-p5">—</p><p class="s" id="r-pv-p5c">—</p><span class="sk" aria-hidden="true"></span></div>
@@ -4537,7 +4636,6 @@
       <p class="weak-part-title" id="res-weak-part-title">Part 5（短文穴埋め）を集中演習</p>
       <p class="weak-part-sub" id="res-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
       <button class="btn weak-part-btn" id="btn-res-weak-part" type="button">弱点の Part 5 を今すぐ練習する →</button>
-      <button class="btn btn--ghost weak-part-review" id="btn-review" type="button" hidden></button>
     </div>
 
     <section class="percentile-card reveal" aria-label="公式受験者分布との比較">
@@ -4653,6 +4751,11 @@
       </div>
       <p class="score-delta" id="audio-score-delta" hidden></p>
 
+      <div class="res-quick-review" id="audio-quick-review">
+        <p class="res-quick-summary" id="audio-quick-summary">—</p>
+        <button class="btn res-quick-btn" id="btn-audio-review" type="button" hidden>誤答を復習する →</button>
+      </div>
+
       <div class="previews" id="audio-previews">
         <div class="pv is-wide score-range is-pending"><span class="k">予想スコア範囲</span><span class="v" id="audio-score-range">—</span><span class="range-note" id="audio-range-note"></span><span class="sk" aria-hidden="true"></span></div>
         <div class="pv is-pending"><p class="k">Listening</p><p class="v" id="audio-pv-listening">—</p><span class="sk" aria-hidden="true"></span></div>
@@ -4666,7 +4769,6 @@
       <p class="weak-part-title" id="audio-weak-part-title">Part 2（応答問題）を集中演習</p>
       <p class="weak-part-sub" id="audio-weak-part-sub">解説・和訳つきで今すぐ対策できます。</p>
       <button class="btn weak-part-btn" id="btn-audio-weak-part" type="button">弱点の Part 2 を今すぐ練習する →</button>
-      <button class="btn btn--ghost weak-part-review" id="btn-audio-review" type="button" hidden></button>
     </div>
 
     <section class="percentile-card reveal" aria-label="公式受験者分布との比較">
@@ -4884,7 +4986,7 @@
     <div class="rv-qmeta">
       <span class="rv-qno" id="rv-qno"></span>
       <span class="part-tag" id="rv-part" style="margin-top:0"></span>
-      <button type="button" class="flag-btn" id="btn-rv-flag" aria-pressed="false" style="margin-left:auto">ブックマーク保存</button>
+      <button type="button" class="flag-btn" id="btn-rv-flag" aria-pressed="false" style="margin-left:auto">迷ったので保存</button>
     </div>
 
     <div class="rv-audio-bar" id="rv-audio-bar" hidden>
@@ -4943,24 +5045,37 @@
       </div>
 
       <div id="sa-content" hidden>
-        <!-- Scope Switch: Recent 7 (Exponentially Weighted) vs All-Time -->
-        <div class="sa-scope-bar" id="sa-scope-bar">
-          <span class="sa-scope-note" id="sa-scope-note">直近7回を最新重視（指数加重）で集計中</span>
-          <div class="sa-scope-toggle" role="group" aria-label="自己分析の集計期間">
-            <button type="button" class="sa-scope-btn is-active" data-sa-scope="recent" aria-pressed="true">直近7回（最新重視）</button>
-            <button type="button" class="sa-scope-btn" data-sa-scope="all" aria-pressed="false">保存中の全診断</button>
-          </div>
-        </div>
-
         <section class="sa-rx-box" id="sa-rx-box" aria-labelledby="sa-rx-kicker">
           <div>
-            <h2 class="sa-rx-k" id="sa-rx-kicker">次にやること</h2>
+            <h2 class="sa-rx-k" id="sa-rx-kicker">次のおすすめ練習</h2>
+            <p class="sa-rx-evidence" id="sa-rx-evidence" hidden></p>
             <p class="sa-rx-s" id="sa-practice-recap" hidden></p>
             <p class="sa-rx-t" id="sa-rx-title"></p>
             <p class="sa-rx-s" id="sa-rx-sub"></p>
           </div>
           <button type="button" class="btn sa-rx-btn" id="btn-sa-rx"></button>
         </section>
+
+        <div class="trend-card" id="history-trend-card">
+          <div class="dash-card-head">
+            <h2>スコア推移グラフ</h2>
+            <div class="trend-tabs" role="tablist" aria-label="グラフ表示切替">
+              <button type="button" class="trend-tab is-active" id="trend-tab-total" data-trend-scale="total" role="tab" aria-selected="true">総合 990</button>
+              <button type="button" class="trend-tab" id="trend-tab-lr" data-trend-scale="lr" role="tab" aria-selected="false">L / R 495</button>
+            </div>
+          </div>
+          <div class="trend-svg-box" id="trend-svg-box"></div>
+          <div class="trend-legend" id="trend-legend"></div>
+        </div>
+
+        <!-- Scope Switch: Recent 7 (Exponentially Weighted) vs All-Time -->
+        <div class="sa-scope-bar" id="sa-scope-bar">
+          <span class="sa-scope-note" id="sa-scope-note">集計方法：直近7回を最新重視（指数加重）で集計中</span>
+          <div class="sa-scope-toggle" role="group" aria-label="自己分析の集計期間">
+            <button type="button" class="sa-scope-btn is-active" data-sa-scope="recent" aria-pressed="true">直近7回（最新重視）</button>
+            <button type="button" class="sa-scope-btn" data-sa-scope="all" aria-pressed="false">保存中の全診断</button>
+          </div>
+        </div>
 
         <section class="sa-card" id="sa-last-comparison" aria-labelledby="sa-comparison-title" hidden>
           <div class="sa-head">
@@ -5014,7 +5129,7 @@
         </div>
 
         <!-- Card 3: Loss Pattern TOP 3 & Recovery Rate + 1-Tap Prescription -->
-        <div class="sa-card">
+        <div class="sa-card" id="sa-weak-card" tabindex="-1">
           <div class="sa-head">
             <div>
               <span class="sa-kicker">WEAKNESS DIAGNOSTICS</span>
@@ -5041,7 +5156,10 @@
 
           <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <span class="sa-sub" id="sa-print-status">間違えた問題＋和訳・解説だけをA4見直しシートにまとめられます</span>
-            <button type="button" class="btn btn--ghost" id="btn-sa-print-weak">弱点シートを印刷 / PDF保存</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn" id="btn-sa-weak-review" hidden>苦手問題を復習する →</button>
+              <button type="button" class="btn btn--ghost" id="btn-sa-print-weak">弱点シートを印刷 / PDF保存</button>
+            </div>
           </div>
         </div>
       </div>
@@ -5067,18 +5185,6 @@
         </div>
         <div class="goal-bar" aria-hidden="true"><i id="h-goal-bar-fill"></i></div>
       </div>
-    </div>
-
-    <div class="trend-card" id="history-trend-card">
-      <div class="dash-card-head">
-        <h2>スコア推移グラフ</h2>
-        <div class="trend-tabs" role="tablist" aria-label="グラフ表示切替">
-          <button type="button" class="trend-tab is-active" id="trend-tab-total" data-trend-scale="total" role="tab" aria-selected="true">総合 990</button>
-          <button type="button" class="trend-tab" id="trend-tab-lr" data-trend-scale="lr" role="tab" aria-selected="false">L / R 495</button>
-        </div>
-      </div>
-      <div class="trend-svg-box" id="trend-svg-box"></div>
-      <div class="trend-legend" id="trend-legend"></div>
     </div>
 
     <div class="history-section">
@@ -7458,8 +7564,8 @@ function refreshHomeLearning() {
   const weakBtn = $('btn-weak-home');
   weakBtn.disabled = weak.length === 0;
   $('home-weak-count').textContent = weak.length
-    ? `${weak.length}問 · 2回連続正解で卒業`
-    : (history.length ? '現在、復習が必要な問題はありません' : '診断後に利用できます');
+    ? `要復習 ${weak.length}問 · 2回連続で正解すると苦手から外れます（卒業）`
+    : (history.length ? '現在、復習が必要な問題はありません' : '採点後に自動で記録されます（診断後に利用可能）');
   if (history.length) {
     const saBrief = computeSelfAnalysis(history, getWeakRecords(), readStored(STORAGE_KEYS.vocab, {}) || {}, target);
     const focusPart = saBrief.bottleneck ? `${saBrief.bottleneck.total < 5 ? '苦手候補' : '最優先'}：Part ${saBrief.bottleneck.part}` : `最新 ${history[0].score}/${history[0].maxScore || 495}`;
@@ -7517,7 +7623,7 @@ function refreshHomeLearning() {
       if (quickReviewCount > 0) quickReviewButton.textContent = `前回の間違いから${quickReviewCount}問 →`;
       if ($('btn-return-weak')) {
         $('btn-return-weak').hidden = weak.length === 0;
-        if (weak.length > 0) $('btn-return-weak').textContent = `苦手${weak.length}問を復習 →`;
+        if (weak.length > 0) $('btn-return-weak').textContent = `苦手一覧を見る（${weak.length}問）`;
       }
     }
   }
@@ -8095,11 +8201,20 @@ function renderSelfAnalysis(history, targetScore) {
     if (sa.totalWeak > 0) {
       $('sa-recovery-rate').textContent = `${sa.recoveryPct}%`;
       $('sa-recovery-fill').style.width = `${sa.recoveryPct}%`;
-      $('sa-recovery-sub').textContent = `卒業 ${sa.graduatedWeak}問 / 累計弱点 ${sa.totalWeak}問（残り要復習 ${sa.activeWeak}問）`;
+      $('sa-recovery-sub').textContent = `卒業（2回連続正解でリストから外れた問題）${sa.graduatedWeak}問 / 累計弱点 ${sa.totalWeak}問（残り要復習 ${sa.activeWeak}問）`;
     } else {
       $('sa-recovery-rate').textContent = '—';
       $('sa-recovery-fill').style.width = '0%';
       $('sa-recovery-sub').textContent = 'まだ復習の記録がありません。';
+    }
+  }
+  const saWeakReviewBtn = $('btn-sa-weak-review');
+  if (saWeakReviewBtn) {
+    const activeCnt = activeWeakRecords().length;
+    saWeakReviewBtn.hidden = activeCnt === 0;
+    if (activeCnt > 0) {
+      saWeakReviewBtn.textContent = `苦手${activeCnt}問を復習する →`;
+      saWeakReviewBtn.onclick = startWeakPractice;
     }
   }
 
@@ -8107,6 +8222,7 @@ function renderSelfAnalysis(history, targetScore) {
   const bp = sa.bottleneck;
   const title = $('sa-rx-title');
   const detail = $('sa-rx-sub');
+  const evidenceEl = $('sa-rx-evidence');
   rxBtn.dataset.rxPart = '';
   const practice = readStored(STORAGE_KEYS.selfAnalysisPractice, null);
   const recap = $('sa-practice-recap');
@@ -8118,32 +8234,49 @@ function renderSelfAnalysis(history, targetScore) {
   const focusQuestion = practice?.topMisses?.length ? ALL_QUESTION_BANK.find(q => q.id === practice.topMisses[0]) : null;
   const latestDiagnosticTime = Date.parse(latest.takenAt) || 0;
   const priorityFocus = bp && bp.total >= 5 && bp.gap < 0 ? sa.topFocuses.find(f => f.part === bp.part) : null;
+  if (evidenceEl) evidenceEl.hidden = true;
   if (focusQuestion && Date.parse(practice.completedAt) >= latestDiagnosticTime) {
     const focus = FOCUS_LABELS[focusQuestion.focus] || SKILLS[focusQuestion.skill] || `Part ${focusQuestion.part}`;
+    if (evidenceEl) {
+      evidenceEl.textContent = `根拠：直近の練習で「${focus}」を${practice.total}問中${practice.correct}問正解`;
+      evidenceEl.hidden = false;
+    }
     rxBtn.dataset.rxType = 'practice-review';
     title.textContent = `${focus}を見直す`;
-    detail.textContent = `直近の練習で、この論点を${practice.topMisses.length}問間違えました。`;
+    detail.textContent = `間違えた${practice.topMisses.length}問をその場で解き直せます。`;
     rxBtn.textContent = '間違えた問題を解き直す →';
   } else if (priorityFocus) {
     const count = Math.min(3, focusPool(priorityFocus.key, bp.part).length);
+    if (evidenceEl) {
+      evidenceEl.textContent = `根拠：Part ${bp.part}で直近${bp.total}問中${bp.correct}問正解（${priorityFocus.label}で${priorityFocus.count}回失点）`;
+      evidenceEl.hidden = false;
+    }
     rxBtn.dataset.rxType = 'focus';
     rxBtn.dataset.rxPart = String(bp.part);
     rxBtn.dataset.focus = priorityFocus.key;
-    title.textContent = `Part ${bp.part}の「${priorityFocus.label}」を${count}問`;
-    detail.textContent = `Part ${bp.part}は合計${bp.correct}/${bp.total}問正解。このテーマで${priorityFocus.count}回失点しました。`;
-    rxBtn.textContent = `${count}問を練習する →`;
+    title.textContent = `Part ${bp.part}の「${priorityFocus.label}」を${count}問練習`;
+    detail.textContent = `最も失点が多い論点に絞って短時間で補強できます。`;
+    rxBtn.textContent = `${priorityFocus.label}を練習する →`;
   } else if (bp && bp.gap < 0) {
     const accuracyLabel = sa.scope === 'recent' && sa.runCount > 1 ? '直近の加重正答率' : '正答率';
     const smallSample = bp.total < 5 ? ' 回答数が少ないため、傾向の目安です。' : '';
+    if (evidenceEl) {
+      evidenceEl.textContent = `根拠：Part ${bp.part}（${bp.name}）で直近${bp.total}問中${bp.correct}問正解（正答率${bp.acc}%）`;
+      evidenceEl.hidden = false;
+    }
     rxBtn.dataset.rxType = 'part';
     rxBtn.dataset.rxPart = String(bp.part);
     title.textContent = bp.total < 5 ? `苦手候補：Part ${bp.part}をもう少し解いて確認` : `Part ${bp.part}（${bp.name}）を練習する`;
-    detail.textContent = `${accuracyLabel} ${bp.acc}%（実績 ${bp.correct}/${bp.total}問正解）。学習の目安 ${sa.benchPct}% まであと ${-bp.gap}ポイント。${smallSample}`;
-    rxBtn.textContent = `Part ${bp.part} の練習を始める →`;
+    detail.textContent = `${accuracyLabel} ${bp.acc}%。学習の目安 ${sa.benchPct}% まであと ${-bp.gap}ポイント。${smallSample}`;
+    rxBtn.textContent = `Part ${bp.part}を練習する →`;
   } else if (sa.activeWeak > 0 && activeWeakRecords().length > 0) {
+    if (evidenceEl) {
+      evidenceEl.textContent = `根拠：現在、要復習の苦手問題が${sa.activeWeak}問あります`;
+      evidenceEl.hidden = false;
+    }
     rxBtn.dataset.rxType = 'weak';
     title.textContent = '苦手問題を解き直す';
-    detail.textContent = '過去に間違えた問題を復習できます。2回連続で正解すると苦手リストから外れます。';
+    detail.textContent = '過去に間違えた問題を復習できます。2回連続で正解すると苦手リストから外れます（卒業）。';
     rxBtn.textContent = '苦手問題を復習する →';
   } else {
     rxBtn.dataset.rxType = 'diagnostic';
@@ -9372,6 +9505,13 @@ function renderDiagnosticQuestion() {
   next.textContent = n === total ? '結果を見る' : '次へ';
 }
 
+function focusQuestionLandmark() {
+  const countEl = $('q-count');
+  if (countEl && typeof countEl.focus === 'function') {
+    countEl.focus({ preventScroll: true });
+  }
+}
+
 function prevQuestion() {
   if (state.mode === 'diagnostic' || state.mode === 'sprint') return;
   stopSpeech();
@@ -9390,6 +9530,7 @@ function prevQuestion() {
   listeningPracticeChecked = false;
   renderQuestion();
   window.scrollTo(0, 0);
+  focusQuestionLandmark();
 }
 
 function selectChoice(i) {
@@ -9400,7 +9541,7 @@ function selectChoice(i) {
   if (state.mode === 'diagnostic') state.responses[state.index].choice = i;
   document.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.index === i)));
   $('btn-next').disabled = false;
-  $('hint').textContent = '';
+  $('hint').textContent = `選択肢 ${LETTERS[i]} を選択しました。次へ進めます`;
 }
 
 function selectListeningSetChoice(questionIndex, choiceIndex) {
@@ -9452,6 +9593,7 @@ function nextQuestion() {
       saveActiveSession('test');
       renderQuestion();
       window.scrollTo(0, 0);
+      focusQuestionLandmark();
     } else {
       finishTest();
     }
@@ -9477,6 +9619,7 @@ function nextQuestion() {
     saveActiveSession('test');
     renderQuestion();
     window.scrollTo(0, 0);
+    focusQuestionLandmark();
   } else {
     finishTest();
   }
@@ -9694,12 +9837,16 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
   }
 
   const reviewableCount = buildReviewItems().length;
+  if ($('audio-quick-summary')) {
+    const qTotal = state.questions.length;
+    $('audio-quick-summary').textContent = `${qTotal}問中${totalCorrect}問正解（正答率${pct(totalCorrect, qTotal)}%）` + (totalCorrect === qTotal ? ' · 全問正解 ✓' : '');
+  }
   $('btn-audio-review').hidden = reviewableCount === 0;
   if (reviewableCount > 0) {
     const wrongCnt = state.questions.length - totalCorrect;
     $('btn-audio-review').textContent = wrongCnt < reviewableCount
       ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を復習する →`
-      : `${reviewableCount}問を復習する →`;
+      : `誤答${wrongCnt}問を復習する →`;
   }
   if (typeof renderDiagnosticChallengeVs === 'function') {
     renderDiagnosticChallengeVs('audio-vs-card', totalScore, maxScore, totalSeconds);
@@ -9998,13 +10145,16 @@ function renderResults(result, analysis, readingSeconds, wallSeconds = readingSe
   // Review entry point: offered when there are wrong OR flagged questions.
   const wrong = result.correct < total;
   $('r-perfect').hidden = wrong;
+  if ($('r-quick-summary')) {
+    $('r-quick-summary').textContent = `${total}問中${result.correct}問正解（正答率${pct(result.correct, total)}%）` + (!wrong ? ' · 全問正解 ✓' : '');
+  }
   const reviewableCount = buildReviewItems().length;
   $('btn-review').hidden = reviewableCount === 0;
   if (reviewableCount > 0) {
     const wrongCnt = total - result.correct;
     $('btn-review').textContent = wrongCnt < reviewableCount
       ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を復習する →`
-      : `${reviewableCount}問を復習する →`;
+      : `誤答${wrongCnt}問を復習する →`;
   }
   $('btn-m-review').hidden = reviewableCount === 0;
   $('btn-m-review').textContent = '誤答・迷った問題を復習（' + reviewableCount + '問）';
@@ -10923,7 +11073,7 @@ function checkListeningPractice() {
 function advanceListeningPractice() {
   state.index += listeningPracticeSize;
   listeningPracticeChecked=false;
-  if (state.index < state.questions.length) {renderQuestion();showScreen('test');return;}
+  if (state.index < state.questions.length) {renderQuestion();showScreen('test');focusQuestionLandmark();return;}
   clearInterval(state.timerId);
   stopSpeech();
   recordStudyActivity();
@@ -11046,7 +11196,14 @@ document.querySelectorAll('[data-weekly-target]').forEach(btn => {
   });
 });
 if ($('btn-return-weak')) {
-  $('btn-return-weak').addEventListener('click', startWeakPractice);
+  $('btn-return-weak').addEventListener('click', () => {
+    openHistory('home');
+    const weakCard = $('sa-weak-card');
+    if (weakCard) {
+      weakCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      weakCard.focus({ preventScroll: true });
+    }
+  });
 }
 if ($('btn-return-history')) {
   $('btn-return-history').addEventListener('click', () => openHistory('home'));
@@ -12442,7 +12599,7 @@ function syncTestFlagButton(q) {
     (state.flaggedInSession && state.flaggedInSession.has(item.id)) || savedSet.has(item.id)
   );
   btn.setAttribute('aria-pressed', String(flagged));
-  btn.textContent = flagged ? '保存済み ✓' : '迷った・保存';
+  btn.textContent = flagged ? '迷った保存済み ✓' : '迷ったので保存';
 }
 
 function toggleTestQuestionFlag() {
@@ -12470,7 +12627,7 @@ function syncReviewFlagButton(q) {
   if (!btn || !q) return;
   const saved = new Set(getBookmarkIds()).has(q.id);
   btn.setAttribute('aria-pressed', String(saved));
-  btn.textContent = saved ? '保存済み ✓' : '保存する';
+  btn.textContent = saved ? '迷った保存済み ✓' : '迷ったので保存';
 }
 
 function toggleReviewQuestionFlag() {
@@ -12493,7 +12650,7 @@ function refreshBookmarksCard() {
   btn.disabled = ids.length === 0;
   note.textContent = ids.length > 0
     ? `${ids.length}問保存中 · タップして演習`
-    : 'テスト中の「迷った」を保存';
+    : '問題画面で「迷ったので保存」した問題がたまります';
 }
 
 function startBookmarksPractice() {

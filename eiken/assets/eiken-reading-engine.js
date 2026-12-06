@@ -226,6 +226,18 @@
       render();
     }
 
+    let confirmReturnFocus = null;
+    function focusEkLandmark() {
+      const el = root.querySelector('.lx-test-count');
+      if (el && typeof el.focus === 'function') el.focus({ preventScroll: true });
+    }
+    function closeSubmitConfirm() {
+      const modal = root.querySelector('#ek-confirm-modal');
+      if (modal) modal.hidden = true;
+      if (confirmReturnFocus && typeof confirmReturnFocus.focus === 'function') confirmReturnFocus.focus();
+      confirmReturnFocus = null;
+    }
+
     function openSubmitConfirm() {
       const answered = Object.keys(state.answers).length;
       const unanswered = state.questions.length - answered;
@@ -233,10 +245,13 @@
       const modal = root.querySelector('#ek-confirm-modal');
       const msg = root.querySelector('#ek-modal-msg');
       if (!modal || !msg) { finishSession(); return; }
+      confirmReturnFocus = document.activeElement;
       msg.textContent = '回答済み：' + answered + ' / ' + state.questions.length + '問' +
         (unanswered > 0 ? '（未回答 ' + unanswered + '問あり）' : '（全問回答済み）') +
-        (flagged > 0 ? ' · フラグ付き ' + flagged + '問' : '') + (unanswered ? '。未回答は後から続けられます。' : '。このまま採点しますか？');
+        (flagged > 0 ? ' · 保存済み ' + flagged + '問' : '') + (unanswered ? '。未回答は後から続けられます。' : '。このまま採点しますか？');
       modal.hidden = false;
+      const cancelBtn = root.querySelector('#btn-ek-modal-cancel');
+      if (cancelBtn) cancelBtn.focus();
     }
 
     function renderRunning() {
@@ -270,7 +285,7 @@
         } else if (chosen === i) {
           cls += ' is-selected';
         }
-        return '<button type="button" class="' + cls + '" data-ek-opt="' + i + '"' + (isStudyRevealed ? ' disabled' : '') + '>' +
+        return '<button type="button" class="' + cls + '" data-ek-opt="' + i + '" aria-pressed="' + String(chosen === i) + '"' + (isStudyRevealed ? ' disabled' : '') + '>' +
           '<span class="lx-key">' + (i + 1) + '</span><span lang="en">' + esc(opt) + '</span></button>';
       }).join('');
 
@@ -318,7 +333,7 @@
         '<div class="lx-test-head">',
         '  <div class="lx-test-meta">',
         '    <button type="button" class="lx-test-back" id="btn-ek-home">中断して戻る</button>',
-        '    <span class="lx-test-count">' + (state.idx + 1) + ' / ' + state.questions.length + '問</span>',
+        '    <span class="lx-test-count" tabindex="-1">' + (state.idx + 1) + ' / ' + state.questions.length + '問</span>',
         '    <span class="lx-test-timer" id="ek-timer">' + (state.mode === 'quick' ? fmtTime(state.remainSec) : '回答済 ' + answeredCount + '/' + state.questions.length) + '</span>',
         '  </div>',
         '  <div class="lx-test-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>',
@@ -328,7 +343,7 @@
         '  <span class="lx-part-tag">' + esc(g.gradeName) + ' · ' + esc(q.part) + '（' + esc(q.partLabel) + '）</span>',
         '  <div class="lx-flag-actions">',
         '    <button type="button" class="lx-flag-btn" id="btn-ek-palette">一覧 (' + answeredCount + '/' + state.questions.length + ')</button>',
-        '    <button type="button" class="lx-flag-btn' + (isFlagged ? ' is-flagged' : '') + '" id="btn-ek-flag">' + (isFlagged ? '保存済み' : '迷った・保存') + '</button>',
+        '    <button type="button" class="lx-flag-btn' + (isFlagged ? ' is-flagged' : '') + '" id="btn-ek-flag" aria-pressed="' + String(isFlagged) + '">' + (isFlagged ? '迷った保存済み ✓' : '迷ったので保存') + '</button>',
         '  </div>',
         '</div>',
         paletteHtml,
@@ -369,8 +384,12 @@
 
       root.querySelectorAll('[data-ek-opt]').forEach(function (b) {
         b.addEventListener('click', function () {
-          state.answers[q.id] = parseInt(b.getAttribute('data-ek-opt'), 10);
+          const idx = parseInt(b.getAttribute('data-ek-opt'), 10);
+          state.answers[q.id] = idx;
           render();
+          const chosenBtn = root.querySelector('[data-ek-opt="' + idx + '"]');
+          const nextEl = (chosenBtn && !chosenBtn.disabled) ? chosenBtn : root.querySelector('#btn-ek-next');
+          if (nextEl && typeof nextEl.focus === 'function') nextEl.focus({ preventScroll: true });
         });
       });
       root.querySelectorAll('[data-ek-mview]').forEach(function (b) {
@@ -391,6 +410,7 @@
           state.showPalette = false;
           window.scrollTo(0, 0);
           render();
+          focusEkLandmark();
         });
       });
       root.querySelectorAll('[data-ek-wsort]').forEach(function (b) {
@@ -416,9 +436,9 @@
         render();
       });
       const prevBtn = root.querySelector('#btn-ek-prev');
-      if (prevBtn) prevBtn.addEventListener('click', function () { state.idx--; window.scrollTo(0, 0); render(); });
+      if (prevBtn) prevBtn.addEventListener('click', function () { state.idx--; window.scrollTo(0, 0); render(); focusEkLandmark(); });
       root.querySelector('#btn-ek-next').addEventListener('click', function () {
-        if (!isLast) { state.idx++; window.scrollTo(0, 0); render(); }
+        if (!isLast) { state.idx++; window.scrollTo(0, 0); render(); focusEkLandmark(); }
         else openSubmitConfirm();
       });
       root.querySelector('#btn-ek-home').addEventListener('click', function () {
@@ -427,12 +447,10 @@
         window.location.href = '/eiken/practice/';
       });
       const modalEl = root.querySelector('#ek-confirm-modal');
-      root.querySelector('#btn-ek-modal-cancel').addEventListener('click', function () {
-        if (modalEl) modalEl.hidden = true;
-      });
+      root.querySelector('#btn-ek-modal-cancel').addEventListener('click', closeSubmitConfirm);
       if (modalEl) {
         modalEl.addEventListener('click', function (e) {
-          if (e.target === modalEl) modalEl.hidden = true;
+          if (e.target === modalEl) closeSubmitConfirm();
         });
       }
       root.querySelector('#btn-ek-modal-ok').addEventListener('click', finishSession);

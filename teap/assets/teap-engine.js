@@ -340,7 +340,7 @@
         } else if (chosen === i) {
           cls += ' is-selected';
         }
-        return '<button type="button" class="' + cls + '" data-opt-idx="' + i + '"' + (isStudyRevealed ? ' disabled' : '') + '>' +
+        return '<button type="button" class="' + cls + '" data-opt-idx="' + i + '" aria-pressed="' + String(chosen === i) + '"' + (isStudyRevealed ? ' disabled' : '') + '>' +
           '<span class="lx-key">' + (i + 1) + '</span>' +
           '<span>' + esc(opt) + '</span>' +
           '</button>';
@@ -404,7 +404,7 @@
         '<div class="lx-test-head">' +
           '<div class="lx-test-meta">' +
             '<button type="button" class="lx-test-back" id="btn-teap-quit">← ホーム</button>' +
-            '<span class="lx-test-count">' + (state.idx + 1) + ' / ' + state.questions.length + '問</span>' +
+            '<span class="lx-test-count" tabindex="-1">' + (state.idx + 1) + ' / ' + state.questions.length + '問</span>' +
             '<span class="lx-test-timer' + ((state.mode === 'exam' || state.mode === 'quick') && state.remainSec <= 300 ? ' is-warn' : '') + '" id="teap-timer-val">' + esc(timerText) + '</span>' +
           '</div>' +
           '<div class="lx-test-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
@@ -414,7 +414,7 @@
           '<span class="lx-part-tag">' + esc(partLabel) + '</span>' +
           '<div class="lx-flag-actions">' +
             '<button type="button" class="lx-flag-btn" id="btn-teap-palette">一覧 (' + answeredCount + '/' + state.questions.length + ')</button>' +
-            '<button type="button" class="lx-flag-btn' + (isFlagged ? ' is-flagged' : '') + '" id="btn-teap-flag">' + (isFlagged ? '保存済み' : '迷った・保存') + '</button>' +
+            '<button type="button" class="lx-flag-btn' + (isFlagged ? ' is-flagged' : '') + '" id="btn-teap-flag" aria-pressed="' + String(isFlagged) + '">' + (isFlagged ? '迷った保存済み ✓' : '迷ったので保存') + '</button>' +
           '</div>' +
         '</div>' +
         paletteHtml +
@@ -455,8 +455,12 @@
 
       rootEl.querySelectorAll('[data-opt-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.answers[q.id] = Number(btn.dataset.optIdx);
+          const idx = Number(btn.dataset.optIdx);
+          state.answers[q.id] = idx;
           render();
+          const chosenBtn = rootEl.querySelector('[data-opt-idx="' + idx + '"]');
+          const nextEl = (chosenBtn && !chosenBtn.disabled) ? chosenBtn : rootEl.querySelector('#btn-teap-next');
+          if (nextEl && typeof nextEl.focus === 'function') nextEl.focus({ preventScroll: true });
         });
       });
       rootEl.querySelectorAll('[data-mview]').forEach(btn => {
@@ -477,6 +481,7 @@
           state.showPalette = false;
           window.scrollTo(0, 0);
           render();
+          focusTeapLandmark();
         });
       });
       rootEl.querySelectorAll('[data-tr-wsort]').forEach(btn => {
@@ -503,10 +508,10 @@
       });
       const prevBtn = rootEl.querySelector('#btn-teap-prev');
       if (prevBtn) prevBtn.addEventListener('click', () => {
-        if (state.idx > 0) { state.idx -= 1; window.scrollTo(0, 0); render(); }
+        if (state.idx > 0) { state.idx -= 1; window.scrollTo(0, 0); render(); focusTeapLandmark(); }
       });
       rootEl.querySelector('#btn-teap-next').addEventListener('click', () => {
-        if (state.idx < state.questions.length - 1) { state.idx += 1; window.scrollTo(0, 0); render(); }
+        if (state.idx < state.questions.length - 1) { state.idx += 1; window.scrollTo(0, 0); render(); focusTeapLandmark(); }
         else openSubmitConfirm();
       });
       const submitBtn = rootEl.querySelector('#btn-teap-submit');
@@ -519,10 +524,22 @@
           goHome();
         }
       });
-      rootEl.querySelector('#btn-teap-modal-cancel').addEventListener('click', () => {
-        rootEl.querySelector('#teap-confirm-modal').hidden = true;
-      });
+      rootEl.querySelector('#btn-teap-modal-cancel').addEventListener('click', closeSubmitConfirm);
+      const modalEl = rootEl.querySelector('#teap-confirm-modal');
+      if (modalEl) modalEl.addEventListener('click', e => { if (e.target === modalEl) closeSubmitConfirm(); });
       rootEl.querySelector('#btn-teap-modal-ok').addEventListener('click', () => finishSession(false));
+    }
+
+    let teapConfirmReturnFocus = null;
+    function focusTeapLandmark() {
+      const el = rootEl.querySelector('.lx-test-count');
+      if (el && typeof el.focus === 'function') el.focus({ preventScroll: true });
+    }
+    function closeSubmitConfirm() {
+      const modal = rootEl.querySelector('#teap-confirm-modal');
+      if (modal) modal.hidden = true;
+      if (teapConfirmReturnFocus && typeof teapConfirmReturnFocus.focus === 'function') teapConfirmReturnFocus.focus();
+      teapConfirmReturnFocus = null;
     }
 
     function openSubmitConfirm() {
@@ -532,10 +549,13 @@
       const modal = rootEl.querySelector('#teap-confirm-modal');
       const msg = rootEl.querySelector('#teap-modal-msg');
       if (!modal || !msg) { finishSession(false); return; }
+      teapConfirmReturnFocus = document.activeElement;
       msg.textContent = '回答済み：' + answered + ' / ' + state.questions.length + '問' +
         (unanswered > 0 ? '（未回答 ' + unanswered + '問あり）' : '（全問回答済み）') +
-        (flagged > 0 ? ' · フラグ付き ' + flagged + '問' : '') + '。このまま採点しますか？';
+        (flagged > 0 ? ' · 保存済み ' + flagged + '問' : '') + '。このまま採点しますか？';
       modal.hidden = false;
+      const cancelBtn = rootEl.querySelector('#btn-teap-modal-cancel');
+      if (cancelBtn) cancelBtn.focus();
     }
 
     function renderResults() {

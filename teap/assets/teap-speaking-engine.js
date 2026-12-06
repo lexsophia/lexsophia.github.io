@@ -111,6 +111,20 @@
         values.map(([label, value]) => '<div><dt>' + label + '</dt><dd style="margin:0">' + value + '</dd></div>').join('') + '</dl>';
     }
 
+    function computeTsVoiceStatus() {
+      const take = state.takes[state.partIdx];
+      if (state.speaking) return '質問を再生中';
+      if (state.pending) return 'マイクの許可待ち';
+      if (state.active) {
+        const base = state.timerPhase === 'speak' ? ('録音中・残り' + state.remainSec + '秒') : '録音中';
+        return state.active.notice ? (base + '（録音は続いています）') : base;
+      }
+      if (state.timerPhase === 'prep') return '準備中・残り' + state.remainSec + '秒';
+      if (!canRecord || state.micError) return state.micError || 'このブラウザでは録音できません。タイマーは利用できます。';
+      if (take && take.url) return '録音完了';
+      return '準備ができたら質問を再生、または録音を開始してください';
+    }
+
     function updateText(part, take) {
       if (state.takes[part] !== take) return;
       if (state.view === 'runner' && part === state.partIdx) {
@@ -120,6 +134,8 @@
         if (interim) interim.textContent = take.interim;
         const notice = root.querySelector('#ts-transcript-status');
         if (notice) notice.textContent = take.notice;
+        const voiceStatus = root.querySelector('#ts-voice-status');
+        if (voiceStatus) voiceStatus.textContent = computeTsVoiceStatus();
       }
       const panel = root.querySelector('[data-ts-metrics="' + part + '"]');
       if (panel && take.seconds != null) panel.innerHTML = metrics(take);
@@ -230,13 +246,15 @@
       state.timerId = setInterval(function () {
         state.remainSec = Math.max(0, Math.ceil((end - performance.now()) / 1000));
         const el = root.querySelector('#ts-timer');
+        const stEl = root.querySelector('#ts-voice-status');
         if (!state.remainSec) {
           stopTimer();
           if (phase === 'speak' && state.flowing) stopRecording();
           if (onEnd) onEnd();
           else render();
-        } else if (el) {
-          el.textContent = (phase === 'prep' ? '準備 ' : '発話 ') + state.remainSec + '秒';
+        } else {
+          if (el) el.textContent = (phase === 'prep' ? '準備 ' : '発話 ') + state.remainSec + '秒';
+          if (stEl) stEl.textContent = computeTsVoiceStatus();
         }
       }, 200);
     }
@@ -360,6 +378,7 @@
         '    </div>',
         '    <button type="button" class="lx-tool-pill' + (state.active ? ' is-rec' : '') + '" id="btn-ts-rec">' + (state.active ? '■ 録音を停止' : '● 自分の回答を録音') + '</button>',
         '  </div>',
+        '  <p id="ts-voice-status" role="status" aria-live="polite" style="margin:10px 0 0;font-size:13px;font-weight:700;color:' + (state.active ? '#b91c1c' : '#334155') + '">' + esc(computeTsVoiceStatus()) + '</p>',
         qSet && !state.auto && !state.takes[0] && !state.pending && !state.speaking && state.partIdx === 0 && state.timerPhase === 'idle'
           ? '<button type="button" class="lx-tool-pill" id="btn-ts-auto-start">このセットを模擬試験モードで開始（自動録音）</button>' : '',
         audioUrl ? '  <div class="lx-rec-player"><span style="font-size:12px;font-weight:700;color:#424a53">録音した自分の回答：</span><audio controls src="' + audioUrl + '" style="height:34px;flex:1;min-width:0;max-width:100%"></audio></div>' : '',

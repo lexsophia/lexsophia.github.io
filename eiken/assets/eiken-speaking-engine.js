@@ -116,6 +116,8 @@
       remainSec: 0,
       timerId: null,
       recording: false,
+      micPending: false,
+      micError: '',
       recorder: null,
       stream: null,
       audioUrls: {},
@@ -154,15 +156,31 @@
       state.timerId = setInterval(function () {
         state.remainSec--;
         var el = root.querySelector('#es-timer');
+        var stEl = root.querySelector('#es-voice-status');
         if (state.remainSec <= 0) {
           stopTimer();
           if (el) el.textContent = (phase === 'prep' ? '準備終了' : '時間終了');
           render();
-        } else if (el) {
-          el.textContent = (phase === 'prep' ? '準備 ' : '発話 ') + state.remainSec + '秒';
-          el.classList.toggle('is-warn', state.remainSec <= 10);
+        } else {
+          if (el) {
+            el.textContent = (phase === 'prep' ? '準備 ' : '発話 ') + state.remainSec + '秒';
+            el.classList.toggle('is-warn', state.remainSec <= 10);
+          }
+          if (stEl) stEl.textContent = computeEsVoiceStatus();
         }
       }, 1000);
+    }
+
+    function computeEsVoiceStatus() {
+      if (state.speaking) return '質問を再生中';
+      if (state.micPending) return 'マイクの許可待ち';
+      if (state.recording) {
+        return state.timerPhase === 'speak' ? ('録音中・残り' + state.remainSec + '秒') : '録音中';
+      }
+      if (state.timerPhase === 'prep') return '準備中・残り' + state.remainSec + '秒';
+      if (state.micError) return state.micError;
+      if (state.audioUrls[state.partIdx]) return '録音完了';
+      return '準備ができたら質問を再生、または録音を開始してください';
     }
 
     function toggleRecording() {
@@ -171,13 +189,19 @@
         render();
         return;
       }
+      if (state.micPending) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('このブラウザではマイク録音がサポートされていません。タイマーを使って声に出して練習できます。');
+        state.micError = 'このブラウザではマイク録音がサポートされていません。タイマーを使って練習できます。';
+        render();
         return;
       }
       const recordingPart = state.partIdx;
       const recordings = state.audioUrls;
+      state.micPending = true;
+      state.micError = '';
+      render();
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        state.micPending = false;
         if (recordings !== state.audioUrls || recordingPart !== state.partIdx || state.view !== 'runner') {
           stream.getTracks().forEach(track => track.stop());
           return;
@@ -198,7 +222,9 @@
         rec.start();
         render();
       }).catch(function () {
-        alert('マイクへのアクセスが許可されませんでした。ブラウザのマイク設定を確認するか、録音なしで練習してください。');
+        state.micPending = false;
+        state.micError = 'マイクへのアクセスが許可されませんでした。録音なしで練習できます。';
+        render();
       });
     }
 
@@ -299,8 +325,9 @@
         p.prepSec > 0 ? '      <button type="button" class="lx-tool-pill" id="btn-es-prep">準備タイマー (' + p.prepSec + '秒)</button>' : '',
         '      <button type="button" class="lx-tool-pill" id="btn-es-speak">発話タイマー (' + p.speakSec + '秒)</button>',
         '    </div>',
-        '    <button type="button" class="lx-tool-pill' + (state.recording ? ' is-rec' : '') + '" id="btn-es-rec">' + (state.recording ? '■ 録音を停止' : '● 自分の回答を録音') + '</button>',
+        '    <button type="button" class="lx-tool-pill' + (state.recording ? ' is-rec' : '') + '" id="btn-es-rec"' + (state.micPending ? ' disabled' : '') + '>' + (state.micPending ? 'マイクの許可待ち…' : (state.recording ? '■ 録音を停止' : '● 自分の回答を録音')) + '</button>',
         '  </div>',
+        '  <p id="es-voice-status" role="status" aria-live="polite" style="margin:10px 0 0;font-size:13px;font-weight:700;color:' + (state.recording ? '#b91c1c' : '#334155') + '">' + esc(computeEsVoiceStatus()) + '</p>',
         audioUrl ? '  <div class="lx-rec-player"><span style="font-size:12px;font-weight:700;color:#424a53">録音した自分の回答：</span><audio controls src="' + audioUrl + '" style="height:34px;flex:1"></audio></div>' : '',
         '</div>',
         p.showPassageCard && state.set.passageCard ? [
