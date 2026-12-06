@@ -1,22 +1,40 @@
 # LexSophia（レクソフィア）
 
-> 上智発の無料英語学習プラットフォーム。TOEIC L&R・通常版TEAP・英検（準1級・2級）の独自オリジナル問題による無料診断・問題演習・解説ガイドを、登録不要でブラウザから利用できます。すべての問題・スコア目安は LexSophia が独自に作成した非公式の学習コンテンツです。
+> 上智大学の学生が開発・運営する無料の英語学習プラットフォーム。TOEIC L&R・通常版TEAP・英検（準1級・2級）の独自問題による無料診断・パート別演習・解説ガイド、および IELTS 対策ガイドを登録不要でブラウザから利用できます。すべての問題・スコア目安は LexSophia が独自に作成した非公式の学習コンテンツです。
 
-## 主要トップページ・共通ツール
-- [TOEIC 無料スコア診断・練習トップ](https://mylexsophia.com/): TOEIC L&R 形式の無料診断（クイック20問・Reading 20問・Listening 20問・総合40問）、パート別演習、弱点分析。
-- [TEAP 4技能対策トップ](https://mylexsophia.com/teap/): 通常版TEAP の Reading（60問）・Listening（50問・録音音声つき模試3セット）・Writing（Task A/B）・Speaking（模擬面接2セット）の無料演習。
-- [英検 準1級・2級 対策トップ](https://mylexsophia.com/eiken/): 英検 準1級・2級のReading全60問（各級2セット）・Listening全40問（各級2セット・音声＆和訳つき）・2024年度新形式ライティング全8課題（要約＆意見論述）・二次試験（面接）模擬シミュレーター（全4セット）。
-- [4試験スコア換算・比較シミュレーター](https://mylexsophia.com/toeic-eiken-ielts/): TOEIC L&R・TEAP・英検・IELTS・CEFR の目安対照と使い分けガイド。
-- [TOEICとTEAPの違い・使い分けガイド](https://mylexsophia.com/toeic-vs-teap/): ビジネス2技能と大学アカデミック4技能の違い・移行ポイント。
-- [IELTS Academic 試験形式・対策ガイド](https://mylexsophia.com/ielts/): IELTS Academic の4技能構成・バンドスコア目安・対策ガイド。
-- [マイ学習ダッシュボード](https://mylexsophia.com/dashboard/): 複数試験の学習履歴・連続学習日数・要復習問題を横断管理。
+## 主要トップページ・共通ツール・サイト情報
+- [TOEIC 無料スコア診断・練習トップ](https://mylexsophia.com/): TOEIC L&R 形式の無料診断、パート別演習、スコア予測・弱点分析。
+- [TEAP 4技能対策トップ](https://mylexsophia.com/teap/): 通常版TEAP の Reading・Listening・Writing・Speaking の無料演習と対策ガイド。
+- [英検 準1級・2級 対策トップ](https://mylexsophia.com/eiken/): 英検 準1級・2級のレベル診断、リスニング、2024年度新形式ライティング（英文要約・意見論述）、二次面接演習。
+- [IELTS Academic 対策ガイド](https://mylexsophia.com/ielts/): IELTS Academic の4技能構成・バンドスコア目安・対策ガイド。
+- [4試験スコア換算・比較シミュレーター](https://mylexsophia.com/toeic-eiken-ielts/): TOEIC L&R・TEAP・英検・IELTS・CEFR の目安対照と使い分け。
+- [マイ学習ダッシュボード](https://mylexsophia.com/dashboard/): 複数試験の学習履歴・要復習問題を横断管理。
+- [LexSophia について（運営者・無料範囲・免責事項）](https://mylexsophia.com/about/)
+- [よくある質問（FAQ）](https://mylexsophia.com/faq/)
+- [プライバシーポリシー・利用規約](https://mylexsophia.com/privacy/)
+
+## TOEIC 対策・無料演習・ガイド
+- [TOEIC 無料練習問題集一覧](https://mylexsophia.com/practice/)
+- [TOEIC リスニング無料練習（Part 1〜4）](https://mylexsophia.com/toeic-listening/)
+- [TOEIC 頻出英単語・熟語100選](https://mylexsophia.com/toeic-vocab/)
+- [TOEIC 言い換え（パラフレーズ）50選](https://mylexsophia.com/toeic-paraphrase/)
+- [TOEIC 頻出英文法ルール総まとめ](https://mylexsophia.com/toeic-grammar/)
+- [TOEIC 初心者・初受験ガイド](https://mylexsophia.com/toeic-beginner/)
+- [TOEIC 300点台からのやり直し勉強法](https://mylexsophia.com/toeic-300-guide/)
+- [TOEIC 400点台〜900点突破ガイド](https://mylexsophia.com/toeic-600-guide/)
+- [TOEIC 試験当日の持ち物・直前チェックリスト](https://mylexsophia.com/toeic-test-day/)
+- [TOEIC スコア停滞・伸び悩みの突破法](https://mylexsophia.com/toeic-score-plateau/)
+- [TOEIC 時間配分と解く順番ガイド](https://mylexsophia.com/toeic-time-management/)
+- [TOEIC と TEAP の違い・使い分け](https://mylexsophia.com/toeic-vs-teap/)
+- [TOEIC おすすめ参考書・教材ガイド](https://mylexsophia.com/books/)
+- [TOEIC 勉強法・パート別解法コラム一覧](https://mylexsophia.com/articles/)
 
 ## TEAP 演習・対策ガイド
-- [TEAP Reading 60問フル模試](https://mylexsophia.com/teap/reading/)
-- [TEAP Reading クイック診断（12問）](https://mylexsophia.com/teap/quick-test/)
-- [TEAP Listening 50問演習（録音音声つき3セット）](https://mylexsophia.com/teap/listening/)
+- [TEAP Reading フル模試・パート別演習](https://mylexsophia.com/teap/reading/)
+- [TEAP Reading クイック診断](https://mylexsophia.com/teap/quick-test/)
+- [TEAP Listening 録音音声つき演習](https://mylexsophia.com/teap/listening/)
 - [TEAP Writing 演習（Task A 要約・Task B 統合論述）](https://mylexsophia.com/teap/writing/)
-- [TEAP Speaking 模擬面接（Part 1–4・2セット）](https://mylexsophia.com/teap/speaking/)
+- [TEAP Speaking 模擬面接（Part 1–4）](https://mylexsophia.com/teap/speaking/)
 - [TEAP 試験形式・問題数・時間配分ガイド](https://mylexsophia.com/teap/format/)
 - [TEAP スコアの見方・4技能目標設計](https://mylexsophia.com/teap/score-guide/)
 - [TEAP 頻出学術語彙・コロケーション攻略](https://mylexsophia.com/teap/vocab-guide/)
@@ -30,10 +48,13 @@
 - [TEAP 公式見本問題・過去問の案内](https://mylexsophia.com/teap/past-papers/)
 
 ## 英検（準1級・2級）演習・対策ガイド
-- [英検 準1級・2級 Reading 診断＆演習（全60問・各級2セット）](https://mylexsophia.com/eiken/practice/)
-- [英検 準1級・2級 Listening 演習（全40問・各級2セット・音声＆和訳つき）](https://mylexsophia.com/eiken/listening/)
-- [英検 準1級・2級 新形式ライティング演習（全8課題・要約＆意見論述）](https://mylexsophia.com/eiken/writing/)
-- [英検 準1級・2級 二次試験（面接）模擬シミュレーター（全4セット）](https://mylexsophia.com/eiken/speaking/)
+- [英検 準1級・2級 Reading レベル診断＆演習](https://mylexsophia.com/eiken/practice/)
+- [英検 準1級・2級 Listening 演習（録音音声＆和訳つき）](https://mylexsophia.com/eiken/listening/)
+- [英検 準1級・2級 新形式ライティング演習（要約＆意見論述）](https://mylexsophia.com/eiken/writing/)
+- [英検 準1級・2級 二次試験・模擬面接演習](https://mylexsophia.com/eiken/speaking/)
+- [英検 準1級・2級 語彙（大問1）攻略ガイド](https://mylexsophia.com/eiken/vocab-guide/)
+- [英検 S-CBT と従来型の違い・選び方](https://mylexsophia.com/eiken/scbt/)
+- [英検（準1級・2級）と TOEIC の違い・使い分け](https://mylexsophia.com/eiken/vs-toeic/)
 - [英検準1級リーディング 形式解説・対策ガイド](https://mylexsophia.com/eiken/reading/pre1/)
 - [英検2級リーディング 形式解説・対策ガイド](https://mylexsophia.com/eiken/reading/grade2/)
 - [英検準1級リスニング 形式解説・対策ガイド](https://mylexsophia.com/eiken/listening/pre1/)
@@ -47,10 +68,17 @@
 
 ## IELTS 対策ガイド
 - [IELTS Academic 試験形式・対策ガイド](https://mylexsophia.com/ielts/)
-- [IELTS バンドスコア（5.5〜7.0）目安・計算ルール](https://mylexsophia.com/ielts/band-score/)
+- [IELTS バンドスコア目安・計算ルール](https://mylexsophia.com/ielts/band-score/)
+- [IELTS Academic Reading 対策ガイド](https://mylexsophia.com/ielts/reading-guide/)
+- [IELTS Listening 対策ガイド](https://mylexsophia.com/ielts/listening-guide/)
 - [IELTS Academic Writing（Task 1・2）対策ガイド](https://mylexsophia.com/ielts/writing-guide/)
-- [IELTS と TOEIC の違い・留学と就活の使い分け](https://mylexsophia.com/ielts/vs-toeic/)
+- [IELTS Speaking 対策ガイド](https://mylexsophia.com/ielts/speaking-guide/)
+- [IELTS 勉強法・対策ロードマップ](https://mylexsophia.com/ielts/study-plan/)
+- [IELTS 語彙対策ガイド](https://mylexsophia.com/ielts/vocab-guide/)
+- [IELTS コンピューター版とペーパー版の違い](https://mylexsophia.com/ielts/computer-vs-paper/)
+- [IELTS と TOEIC の違い・使い分け](https://mylexsophia.com/ielts/vs-toeic/)
+- [IELTS と TOEFL の違い](https://mylexsophia.com/ielts/vs-toefl/)
+- [IELTS と英検の違い](https://mylexsophia.com/ielts/vs-eiken/)
 
-## サイトポリシー・サイトマップ
-- [プライバシーポリシー・利用規約](https://mylexsophia.com/privacy/)
+## サイトマップ
 - [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)
