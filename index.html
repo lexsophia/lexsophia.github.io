@@ -1177,31 +1177,37 @@
     .brandbar { width: calc(100% - 32px); padding: 9px 11px 9px 18px; gap: 8px; }
     .brand-auth { padding: 8px 13px; font-size: 12.5px; max-width: 118px; }
     .brand-cta { padding: 9px 14px; font-size: 12.5px; }
-    .hero-yoom { padding: 56px 26px 96px; }
-    .hero-arena { margin-top: 40px; }
-    .hero-prompt-label { margin-bottom: 18px; }
-    .yoom-hero-box { padding: 30px 24px 26px; min-height: 0; gap: 26px; border-radius: 28px; }
-    .hero-prompt-preview { font-size: 15px; gap: 8px 14px; }
-    .hero-mode-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .hero-chip { justify-content: center; padding: 12px 10px; font-size: 12.5px; }
-    .hero-box-foot { padding-top: 22px; }
+    .hero-yoom { padding: 28px 18px 56px; }
+    .hero-arena { margin-top: 22px; }
+    .hero-prompt-label { margin-bottom: 12px; }
+    .yoom-hero-box { padding: 22px 18px 18px; min-height: 0; gap: 18px; border-radius: 24px; }
+    .hero-prompt-preview { font-size: 15px; gap: 6px 12px; }
+    .hero-mode-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-chip { justify-content: center; padding: 11px 10px; font-size: 12.5px; }
+    .hero-box-foot { padding-top: 14px; }
     .hero-box-meta { display: none; }
     .hero-box-actions { width: 100%; justify-content: stretch; }
-    .hero-send-btn { width: 100%; height: 52px; font-size: 15px; }
+    .hero-send-btn { width: 100%; height: 50px; font-size: 15px; }
     .home-deck { border-radius: 38px 38px 0 0; margin-top: -12px; }
   }
   @media (max-width: 480px) {
-    .brand-nav a.brand-nav__keep { display: none; }
-    .brandbar { padding: 8px 10px 8px 16px; }
+    .brandbar { padding: 7px 10px 7px 14px; gap: 6px; }
+    .brand-nav { gap: 4px; }
+    .brand-nav a.brand-nav__keep { padding: 6px 9px; font-size: 11.5px; }
+    .brand-auth { padding: 7px 10px; font-size: 11.5px; max-width: 88px; }
+    .brand-cta { padding: 7px 11px; font-size: 11.5px; }
   }
   @media (max-width: 400px) {
-    .wordmark { font-size: 17px; }
+    .wordmark { font-size: 16px; }
     .wordmark::before { flex: 0 0 22px; width: 22px; height: 22px; margin-right: 6px; }
-    .brand-nav a.brand-nav__keep { padding: 6px 9px; font-size: 11.5px; }
-    .brand-auth { padding: 7px 10px; font-size: 11.5px; max-width: 96px; }
-    .brand-cta { padding: 7px 11px; font-size: 11.5px; }
+    .brand-nav a.brand-nav__keep { padding: 5px 8px; font-size: 11px; }
+    .brand-auth { padding: 6px 8px; font-size: 11px; max-width: 78px; }
+    .brand-cta { padding: 6px 10px; font-size: 11px; }
     .hero-mode-chips { gap: 8px; }
     .hero-chip { padding: 10px 8px; font-size: 12px; gap: 6px; }
+  }
+  @media (max-width: 359px) {
+    .brand-nav a.brand-nav__keep { display: none; }
   }
   @media (max-width: 520px) {
     .brand-story { border-radius: 32px; }
