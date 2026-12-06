@@ -1,0 +1,1265 @@
+{
+  "meta": {
+    "created": "2026-12-06",
+    "exam": "toeic",
+    "part": 5,
+    "ids": "p5-171..p5-220",
+    "note": "在庫ファイル。本番データ（assets/lexsophia-data.js）と同じスキーマ。questions は本番の質問配列へ、translations は QUESTION_TRANSLATIONS へ、explanations は QUESTION_EXPLANATIONS へマージする想定。公開は開発リーダーの指示があるまでしない。"
+  },
+  "questions": [
+    {
+      "id": "p5-171",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "easy",
+      "text": "Please ___ your seat belt before the vehicle begins moving.",
+      "choices": [
+        "fasten",
+        "loosen",
+        "remove",
+        "fold"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-172",
+      "part": 5,
+      "focus": "parts of speech",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "The instructions were written ___ so that new employees could follow them easily.",
+      "choices": [
+        "clear",
+        "clearly",
+        "clarity",
+        "clarify"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-173",
+      "part": 5,
+      "focus": "prepositions",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The museum is located ___ the river from the central station.",
+      "choices": [
+        "across",
+        "along",
+        "between",
+        "through"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-174",
+      "part": 5,
+      "focus": "conjunctions",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The discount applies ___ customers purchase at least two items.",
+      "choices": [
+        "unless",
+        "despite",
+        "as long as",
+        "because of"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-175",
+      "part": 5,
+      "focus": "relative pronouns",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The building ___ roof was damaged in the storm will be repaired next month.",
+      "choices": [
+        "who",
+        "which",
+        "whom",
+        "whose"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-176",
+      "part": 5,
+      "focus": "passive voice",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The new parking area ___ next month.",
+      "choices": [
+        "will complete",
+        "will be completed",
+        "completes",
+        "completing"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-177",
+      "part": 5,
+      "focus": "gerund/infinitive",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "She suggested ___ the meeting until Friday.",
+      "choices": [
+        "postpone",
+        "to postpone",
+        "postponing",
+        "postponed"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-178",
+      "part": 5,
+      "focus": "comparatives",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "The express train is ___ than the local train.",
+      "choices": [
+        "more fast",
+        "fastest",
+        "fastly",
+        "faster"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-179",
+      "part": 5,
+      "focus": "parts of speech",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "___ information is available at the front desk.",
+      "choices": [
+        "Additional",
+        "Addition",
+        "Additionally",
+        "Add"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-180",
+      "part": 5,
+      "focus": "collocations",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "The team worked overtime to ___ the deadline.",
+      "choices": [
+        "make",
+        "meet",
+        "miss",
+        "extend"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-181",
+      "part": 5,
+      "focus": "subject-verb agreement",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "A list of participants ___ attached to this e-mail.",
+      "choices": [
+        "are",
+        "were",
+        "is",
+        "have"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-182",
+      "part": 5,
+      "focus": "pronouns",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The final decision is ___.",
+      "choices": [
+        "our",
+        "us",
+        "ourselves",
+        "ours"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-183",
+      "part": 5,
+      "focus": "verb tense",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "Mr. Lee ___ at this branch since 2021.",
+      "choices": [
+        "has worked",
+        "work",
+        "working",
+        "will worked"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-184",
+      "part": 5,
+      "focus": "transition words",
+      "skill": "structure",
+      "difficulty": "easy",
+      "text": "Online sales rose last quarter. ___, in-store sales declined.",
+      "choices": [
+        "Therefore",
+        "However",
+        "Moreover",
+        "Meanwhile"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-185",
+      "part": 5,
+      "focus": "word forms",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "You must receive ___ from your director before ordering new equipment.",
+      "choices": [
+        "approve",
+        "approving",
+        "approval",
+        "approved"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-186",
+      "part": 5,
+      "focus": "parts of speech",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "The report is ___ on our website.",
+      "choices": [
+        "availability",
+        "avail",
+        "availablely",
+        "available"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-187",
+      "part": 5,
+      "focus": "prepositions",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "Several employees are interested ___ joining the training program.",
+      "choices": [
+        "in",
+        "at",
+        "on",
+        "for"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-188",
+      "part": 5,
+      "focus": "conjunction vs preposition",
+      "skill": "structure",
+      "difficulty": "medium",
+      "text": "___ the heavy traffic, the delivery arrived on time.",
+      "choices": [
+        "Although",
+        "Despite",
+        "Because",
+        "Unless"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-189",
+      "part": 5,
+      "focus": "sentence structure",
+      "skill": "structure",
+      "difficulty": "hard",
+      "text": "Rarely ___ the office receive complaints from customers.",
+      "choices": [
+        "is",
+        "has",
+        "did",
+        "does"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-190",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "We had to ___ the meeting until next week because several members were unavailable.",
+      "choices": [
+        "advance",
+        "cancel",
+        "postpone",
+        "attend"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-191",
+      "part": 5,
+      "focus": "verb form",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The hotel had its roof ___ after the storm.",
+      "choices": [
+        "repaired",
+        "repair",
+        "repairing",
+        "to repair"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-192",
+      "part": 5,
+      "focus": "participle clause",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "___ near the station, the hotel is popular with business travelers.",
+      "choices": [
+        "Locating",
+        "Located",
+        "Location",
+        "Locate"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-193",
+      "part": 5,
+      "focus": "relative pronouns",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "This is the office ___ the design team works.",
+      "choices": [
+        "which",
+        "when",
+        "where",
+        "whose"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-194",
+      "part": 5,
+      "focus": "passive voice",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The proposal is currently ___ by the board.",
+      "choices": [
+        "review",
+        "reviewed",
+        "reviewing",
+        "being reviewed"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-195",
+      "part": 5,
+      "focus": "gerund/infinitive",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "Please remember ___ the door before leaving the office.",
+      "choices": [
+        "to lock",
+        "locking",
+        "locked",
+        "lock"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-196",
+      "part": 5,
+      "focus": "comparatives",
+      "skill": "grammar",
+      "difficulty": "hard",
+      "text": "The ___ you practice speaking, the more confident you will become.",
+      "choices": [
+        "most",
+        "more",
+        "much",
+        "many"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-197",
+      "part": 5,
+      "focus": "determiners",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "___ employee is required to wear an identification badge.",
+      "choices": [
+        "All",
+        "Many",
+        "Each",
+        "Several"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-198",
+      "part": 5,
+      "focus": "collocations",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "The company will ___ a survey of customer satisfaction next month.",
+      "choices": [
+        "make",
+        "take",
+        "give",
+        "conduct"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-199",
+      "part": 5,
+      "focus": "subject-verb agreement",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The committee ___ reached its decision after a long discussion.",
+      "choices": [
+        "has",
+        "have",
+        "are",
+        "were"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-200",
+      "part": 5,
+      "focus": "pronouns",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The office does not have ___ available to answer calls today.",
+      "choices": [
+        "someone",
+        "anyone",
+        "everyone",
+        "no one"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-201",
+      "part": 5,
+      "focus": "verb tense",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "At this time tomorrow, she ___ to the client's office.",
+      "choices": [
+        "travels",
+        "traveled",
+        "will be traveling",
+        "travel"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-202",
+      "part": 5,
+      "focus": "transition words",
+      "skill": "structure",
+      "difficulty": "easy",
+      "text": "The hotel has a fitness center. ___, guests can use the swimming pool free of charge.",
+      "choices": [
+        "However",
+        "Therefore",
+        "Instead",
+        "In addition"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-203",
+      "part": 5,
+      "focus": "word forms",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The manager will make a final ___ tomorrow morning.",
+      "choices": [
+        "decision",
+        "decide",
+        "decisive",
+        "decisively"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-204",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "The library will be closed for ___ repairs and will reopen on Monday.",
+      "choices": [
+        "permanent",
+        "temporary",
+        "regular",
+        "final"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-205",
+      "part": 5,
+      "focus": "prepositions",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "Cultural events are held ___ the year in the city.",
+      "choices": [
+        "among",
+        "between",
+        "throughout",
+        "across"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-206",
+      "part": 5,
+      "focus": "conjunctions",
+      "skill": "structure",
+      "difficulty": "medium",
+      "text": "Sales increased in urban areas, ___ they declined in rural areas.",
+      "choices": [
+        "because",
+        "unless",
+        "despite",
+        "whereas"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-207",
+      "part": 5,
+      "focus": "sentence structure",
+      "skill": "structure",
+      "difficulty": "hard",
+      "text": "What impressed visitors most ___ the friendly staff.",
+      "choices": [
+        "was",
+        "were",
+        "are",
+        "be"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-208",
+      "part": 5,
+      "focus": "relative pronouns",
+      "skill": "grammar",
+      "difficulty": "hard",
+      "text": "The employee to ___ the report was sent has already replied.",
+      "choices": [
+        "who",
+        "whom",
+        "which",
+        "whose"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-209",
+      "part": 5,
+      "focus": "passive voice",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "The company ___ in 2005 by two engineers.",
+      "choices": [
+        "found",
+        "founding",
+        "was founded",
+        "has found"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-210",
+      "part": 5,
+      "focus": "gerund/infinitive",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The company introduced a new system ___ operating costs.",
+      "choices": [
+        "reduce",
+        "reducing",
+        "reduced",
+        "to reduce"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-211",
+      "part": 5,
+      "focus": "comparatives",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "Traveling by train is ___ expensive than flying.",
+      "choices": [
+        "less",
+        "fewer",
+        "least",
+        "little"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-212",
+      "part": 5,
+      "focus": "determiners",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "We have very ___ time before the train leaves.",
+      "choices": [
+        "few",
+        "little",
+        "many",
+        "several"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-213",
+      "part": 5,
+      "focus": "collocations",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "The charity event helped ___ funds for local schools.",
+      "choices": [
+        "make",
+        "do",
+        "raise",
+        "lift"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-214",
+      "part": 5,
+      "focus": "subject-verb agreement",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "Both the director and the manager ___ attending the conference.",
+      "choices": [
+        "is",
+        "was",
+        "has",
+        "are"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-215",
+      "part": 5,
+      "focus": "pronouns",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "We need a larger meeting room than the ___ we booked.",
+      "choices": [
+        "one",
+        "it",
+        "them",
+        "those"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-216",
+      "part": 5,
+      "focus": "verb tense",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "The package ___ just arrived at the reception desk.",
+      "choices": [
+        "have",
+        "has",
+        "are",
+        "were"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-217",
+      "part": 5,
+      "focus": "transition words",
+      "skill": "structure",
+      "difficulty": "medium",
+      "text": "The main road was closed because of flooding. ___, several bus routes were delayed.",
+      "choices": [
+        "Nevertheless",
+        "Otherwise",
+        "Consequently",
+        "Meanwhile"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-218",
+      "part": 5,
+      "focus": "parts of speech",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The new system processes orders more ___.",
+      "choices": [
+        "efficient",
+        "efficiency",
+        "efficacious",
+        "efficiently"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-219",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "hard",
+      "text": "Attendance at the safety training is ___ for all employees.",
+      "choices": [
+        "mandatory",
+        "optional",
+        "voluntary",
+        "occasional"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-220",
+      "part": 5,
+      "focus": "prepositions",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "Please complete the form in ___ with the instructions.",
+      "choices": [
+        "on",
+        "by",
+        "for",
+        "accordance"
+      ],
+      "answer": 3
+    }
+  ],
+  "translations": {
+    "p5-171": {
+      "text": "車両が動き始める前に、シートベルトを＿＿＿＿してください。",
+      "choices": [
+        "締める",
+        "緩める",
+        "外す",
+        "折る"
+      ]
+    },
+    "p5-172": {
+      "text": "新入社員が簡単に理解できるよう、説明書は＿＿＿＿書かれていた。",
+      "choices": [
+        "明確な",
+        "明確に",
+        "明確さ",
+        "明確にする"
+      ]
+    },
+    "p5-173": {
+      "text": "その博物館は中央駅から川の＿＿＿＿に位置している。",
+      "choices": [
+        "向こう側",
+        "沿い",
+        "間",
+        "中を通って"
+      ]
+    },
+    "p5-174": {
+      "text": "顧客が少なくとも2点購入する＿＿＿＿、割引が適用される。",
+      "choices": [
+        "〜でない限り",
+        "〜にもかかわらず",
+        "〜する限り",
+        "〜のため"
+      ]
+    },
+    "p5-175": {
+      "text": "＿＿＿＿屋根が嵐で損傷した建物は、来月修理される予定だ。",
+      "choices": [
+        "〜する人",
+        "〜する物",
+        "〜を（人）",
+        "〜の（所有）"
+      ]
+    },
+    "p5-176": {
+      "text": "新しい駐車場は来月＿＿＿＿予定だ。",
+      "choices": [
+        "完成する（能動）",
+        "完成される",
+        "完成する（三単現）",
+        "完成している"
+      ]
+    },
+    "p5-177": {
+      "text": "彼女は会議を金曜日まで＿＿＿＿ことを提案した。",
+      "choices": [
+        "延期する（原形）",
+        "延期すること（不定詞）",
+        "延期すること（動名詞）",
+        "延期された"
+      ]
+    },
+    "p5-178": {
+      "text": "急行列車は各駅停車よりも＿＿＿＿。",
+      "choices": [
+        "より速い（誤形）",
+        "最も速い",
+        "速く（誤形）",
+        "より速い"
+      ]
+    },
+    "p5-179": {
+      "text": "＿＿＿＿情報はフロントで入手できる。",
+      "choices": [
+        "追加の",
+        "追加（名詞）",
+        "さらに",
+        "追加する"
+      ]
+    },
+    "p5-180": {
+      "text": "チームは締め切りに＿＿＿＿ため残業した。",
+      "choices": [
+        "作る",
+        "間に合う",
+        "逃す",
+        "延ばす"
+      ]
+    },
+    "p5-181": {
+      "text": "参加者リストがこのメールに＿＿＿＿添付されている。",
+      "choices": [
+        "〜である（複数）",
+        "〜だった（複数）",
+        "〜である（単数）",
+        "持っている"
+      ]
+    },
+    "p5-182": {
+      "text": "最終決定は＿＿＿＿ものだ。",
+      "choices": [
+        "私たちの（所有格）",
+        "私たちを",
+        "私たち自身",
+        "私たちのもの"
+      ]
+    },
+    "p5-183": {
+      "text": "リーさんは2021年からこの支店で＿＿＿＿。",
+      "choices": [
+        "働いている（現在完了）",
+        "働く（原形）",
+        "働いている（分詞）",
+        "働くだろう（誤形）"
+      ]
+    },
+    "p5-184": {
+      "text": "前四半期、オンライン売上は増加した。＿＿＿＿、店頭売上は減少した。",
+      "choices": [
+        "したがって",
+        "しかし",
+        "さらに",
+        "その間に"
+      ]
+    },
+    "p5-185": {
+      "text": "新しい設備を注文する前に、上司から＿＿＿＿を得なければならない。",
+      "choices": [
+        "承認する",
+        "承認している",
+        "承認",
+        "承認された"
+      ]
+    },
+    "p5-186": {
+      "text": "その報告書は当社のウェブサイトで＿＿＿＿。",
+      "choices": [
+        "入手可能性",
+        "役立つ",
+        "入手可能に（誤形）",
+        "入手できる"
+      ]
+    },
+    "p5-187": {
+      "text": "数人の従業員が研修プログラムへの参加に興味を＿＿＿＿いる。",
+      "choices": [
+        "〜に",
+        "〜で",
+        "〜の上に",
+        "〜のために"
+      ]
+    },
+    "p5-188": {
+      "text": "ひどい渋滞＿＿＿＿、配達は時間どおりに到着した。",
+      "choices": [
+        "〜だけれども（後ろは文）",
+        "〜にもかかわらず",
+        "〜だから（後ろは文）",
+        "〜でない限り"
+      ]
+    },
+    "p5-189": {
+      "text": "そのオフィスが顧客から苦情を受けることは＿＿＿＿。",
+      "choices": [
+        "〜である",
+        "持っている",
+        "した",
+        "する（倒置）"
+      ]
+    },
+    "p5-190": {
+      "text": "数人のメンバーが参加できなかったため、会議を来週まで＿＿＿＿しなければならなかった。",
+      "choices": [
+        "早める",
+        "中止する",
+        "延期する",
+        "出席する"
+      ]
+    },
+    "p5-191": {
+      "text": "そのホテルは嵐の後、屋根を＿＿＿＿もらった。",
+      "choices": [
+        "修理して",
+        "修理する",
+        "修理している",
+        "修理するために"
+      ]
+    },
+    "p5-192": {
+      "text": "駅の近くに＿＿＿＿そのホテルは、出張者に人気がある。",
+      "choices": [
+        "位置している（能動）",
+        "位置して",
+        "位置（名詞）",
+        "位置づける"
+      ]
+    },
+    "p5-193": {
+      "text": "ここはデザインチームが働いている＿＿＿＿オフィスだ。",
+      "choices": [
+        "〜する物",
+        "〜するとき",
+        "〜する場所",
+        "〜の"
+      ]
+    },
+    "p5-194": {
+      "text": "その提案は現在、取締役会によって＿＿＿＿ところだ。",
+      "choices": [
+        "検討する",
+        "検討された",
+        "検討している",
+        "検討されている"
+      ]
+    },
+    "p5-195": {
+      "text": "オフィスを出る前に、ドアに鍵を＿＿＿＿ことを忘れないでください。",
+      "choices": [
+        "かけること",
+        "かけたこと",
+        "かけられた",
+        "かける（原形）"
+      ]
+    },
+    "p5-196": {
+      "text": "話す練習をすればするほど、＿＿＿＿自信がつく。",
+      "choices": [
+        "最も",
+        "より多く",
+        "とても",
+        "多くの"
+      ]
+    },
+    "p5-197": {
+      "text": "＿＿＿＿従業員は身分証バッジの着用が義務づけられている。",
+      "choices": [
+        "すべての（複数）",
+        "多くの",
+        "各",
+        "いくつかの"
+      ]
+    },
+    "p5-198": {
+      "text": "その会社は来月、顧客満足度調査を＿＿＿＿予定だ。",
+      "choices": [
+        "作る",
+        "取る",
+        "与える",
+        "実施する"
+      ]
+    },
+    "p5-199": {
+      "text": "委員会は長い議論の末、決定に＿＿＿＿達した。",
+      "choices": [
+        "達した（単数）",
+        "達した（複数）",
+        "〜である",
+        "〜だった"
+      ]
+    },
+    "p5-200": {
+      "text": "今日、そのオフィスには電話対応できる人が＿＿＿＿いない。",
+      "choices": [
+        "誰か",
+        "誰も（否定文）",
+        "全員",
+        "誰もいない"
+      ]
+    },
+    "p5-201": {
+      "text": "明日の今頃、彼女は顧客のオフィスへ＿＿＿＿途中だろう。",
+      "choices": [
+        "移動する（現在）",
+        "移動した",
+        "移動しているだろう",
+        "移動する（原形）"
+      ]
+    },
+    "p5-202": {
+      "text": "そのホテルにはフィットネスセンターがある。＿＿＿＿、宿泊客はプールを無料で利用できる。",
+      "choices": [
+        "しかし",
+        "したがって",
+        "その代わりに",
+        "加えて"
+      ]
+    },
+    "p5-203": {
+      "text": "マネージャーは明日の朝、最終的な＿＿＿＿を下す予定だ。",
+      "choices": [
+        "決定",
+        "決定する",
+        "決定的な",
+        "決然と"
+      ]
+    },
+    "p5-204": {
+      "text": "図書館は＿＿＿＿修理のため閉館し、月曜日に再開する。",
+      "choices": [
+        "恒久的な",
+        "一時的な",
+        "定期的な",
+        "最終的な"
+      ]
+    },
+    "p5-205": {
+      "text": "その市では一年を＿＿＿＿文化イベントが開催されている。",
+      "choices": [
+        "〜の間に（複数）",
+        "〜の間に（二つ）",
+        "通して",
+        "横切って"
+      ]
+    },
+    "p5-206": {
+      "text": "都市部では売上が増加した＿＿＿＿、農村部では減少した。",
+      "choices": [
+        "〜だから",
+        "〜でない限り",
+        "〜にもかかわらず",
+        "〜である一方で"
+      ]
+    },
+    "p5-207": {
+      "text": "来訪者が最も感銘を受けたのは、親切なスタッフ＿＿＿＿。",
+      "choices": [
+        "〜だった",
+        "〜だった（複数）",
+        "〜である",
+        "〜である（原形）"
+      ]
+    },
+    "p5-208": {
+      "text": "報告書が送られた＿＿＿＿従業員はすでに返信している。",
+      "choices": [
+        "〜する人（主格）",
+        "〜へ（目的格）",
+        "〜する物",
+        "〜の"
+      ]
+    },
+    "p5-209": {
+      "text": "その会社は2005年に2人のエンジニアによって＿＿＿＿。",
+      "choices": [
+        "見つけた",
+        "設立している",
+        "設立された",
+        "見つけたことがある"
+      ]
+    },
+    "p5-210": {
+      "text": "その会社は運営コストを＿＿＿＿ため、新しいシステムを導入した。",
+      "choices": [
+        "削減する（原形）",
+        "削減している",
+        "削減された",
+        "削減するために"
+      ]
+    },
+    "p5-211": {
+      "text": "列車で旅行する方が飛行機よりも費用が＿＿＿＿。",
+      "choices": [
+        "より少なく",
+        "より少なく（数）",
+        "最も少なく",
+        "少し"
+      ]
+    },
+    "p5-212": {
+      "text": "電車が出発するまで、時間はほとんど＿＿＿＿。",
+      "choices": [
+        "ほとんどない（数）",
+        "ほとんどない（量）",
+        "多くの",
+        "いくつかの"
+      ]
+    },
+    "p5-213": {
+      "text": "その慈善イベントは、地元の学校のために資金を＿＿＿＿のに役立った。",
+      "choices": [
+        "作る",
+        "する",
+        "集める",
+        "持ち上げる"
+      ]
+    },
+    "p5-214": {
+      "text": "取締役とマネージャーの両方が会議に＿＿＿＿出席する予定だ。",
+      "choices": [
+        "〜である（単数）",
+        "〜だった",
+        "持っている",
+        "〜である（複数）"
+      ]
+    },
+    "p5-215": {
+      "text": "予約した＿＿＿＿よりも大きな会議室が必要だ。",
+      "choices": [
+        "もの",
+        "それ",
+        "それらを",
+        "それら"
+      ]
+    },
+    "p5-216": {
+      "text": "荷物はちょうど受付に＿＿＿＿到着したところだ。",
+      "choices": [
+        "持っている（複数）",
+        "〜したところだ（単数）",
+        "〜である",
+        "〜だった"
+      ]
+    },
+    "p5-217": {
+      "text": "主要道路は洪水のため閉鎖された。＿＿＿＿、いくつかのバス路線が遅れた。",
+      "choices": [
+        "それにもかかわらず",
+        "さもなければ",
+        "その結果",
+        "その間に"
+      ]
+    },
+    "p5-218": {
+      "text": "新しいシステムは注文をより＿＿＿＿処理する。",
+      "choices": [
+        "効率的な",
+        "効率",
+        "効能のある",
+        "効率的に"
+      ]
+    },
+    "p5-219": {
+      "text": "安全研修への出席は全従業員にとって＿＿＿＿だ。",
+      "choices": [
+        "義務である",
+        "任意である",
+        "自発的な",
+        "時折の"
+      ]
+    },
+    "p5-220": {
+      "text": "指示に＿＿＿＿、用紙に記入してください。",
+      "choices": [
+        "〜の上に",
+        "〜によって",
+        "〜のために",
+        "従って"
+      ]
+    }
+  },
+  "explanations": {
+    "p5-171": "fasten a seat belt「シートベルトを締める」が定型表現。loosenは「緩める」、removeは「外す」で反対の意味になり、foldは「折る」で文脈に合わない。",
+    "p5-172": "動詞writtenを修飾するのは副詞clearly。clearは形容詞、clarityは名詞、clarifyは動詞なのでここには入らない。",
+    "p5-173": "across the river from 〜で「〜から川の向こう側に」という位置関係を表す。alongは「沿って」、betweenは二つのものの間、throughは「中を通って」で意味が合わない。",
+    "p5-174": "as long as「〜する限り」が条件を表す。unlessは「〜でない限り」で意味が逆。despiteとbecause ofは前置詞句で、後ろに主語＋動詞の節は置けない。",
+    "p5-175": "buildingとroofの所有関係を表すwhoseが正解。whoとwhomは人、whichは物を先行詞にするが、後ろに名詞roofが続く形にはならない。",
+    "p5-176": "parking areaは「完成される」側なので、未来の受動態will be completedが正解。will completeとcompletesは能動態、completingは分詞で文が成立しない。",
+    "p5-177": "suggestは目的語に動名詞を取るためsuggest postponingが正解。suggest to doの形は使わない。postponeは原形、postponedは過去形・過去分詞。",
+    "p5-178": "thanがあるので比較級fasterが正解。more fastとfastlyは誤った形。fastestは最上級でthanとは一緒に使わない。",
+    "p5-179": "名詞informationを修飾するのは形容詞Additional「追加の」。Additionは名詞、Additionallyは副詞、Addは動詞。",
+    "p5-180": "meet the deadline「締め切りに間に合う」が定型表現。missは「逃す」、extendは「延ばす」で、残業した目的として合わない。make a deadlineとは言わない。",
+    "p5-181": "主語の中心は単数のA listなのでisが正解。participantsに引っ張られてareやwereにしない。haveは「持っている」で文意に合わない。",
+    "p5-182": "補語として単独で使える所有代名詞oursが正解。ourは後ろに名詞が必要。usは目的格、ourselvesは再帰代名詞。",
+    "p5-183": "since 2021があるので現在完了has workedが正解。workは主語と一致せず、workingは単独では述語にならない。will workedは誤った形。",
+    "p5-184": "増加と減少の対比なのでHowever「しかし」が正解。Thereforeは結果、Moreoverは追加、Meanwhileは同時進行を表し、対比にならない。",
+    "p5-185": "receiveの目的語になる名詞approval「承認」が正解。approveは動詞、approvingは分詞・動名詞、approvedは過去形・過去分詞。",
+    "p5-186": "be動詞の補語になる形容詞available「入手できる」が正解。availabilityは名詞、availは動詞、availablelyは存在しない形。",
+    "p5-187": "be interested in 〜「〜に興味がある」が定型表現。at、on、forはinterestedと結びつかない。",
+    "p5-188": "後ろが名詞句the heavy trafficなので前置詞Despiteが正解。Although、Because、Unlessは接続詞で後ろに文が必要。",
+    "p5-189": "否定の副詞Rarelyが文頭に来ると倒置が起こり、一般動詞receiveに対応するdoesが主語の前に出る。isやhasは後ろの原形receiveと合わず、didは過去の文脈がない。",
+    "p5-190": "until next weekがあるのでpostpone「延期する」が正解。advanceは「早める」、cancelは「中止する」でuntilと合わない。attendは「出席する」。",
+    "p5-191": "have + 物 + 過去分詞で「物を〜してもらう」という使役の形。repairedが正解で、repair、repairing、to repairはこの形に入らない。",
+    "p5-192": "be located「位置している」の分詞構文なのでLocatedが正解。Locatingは能動の意味になり、Locationは名詞、Locateは動詞の原形。",
+    "p5-193": "先行詞officeが場所で、後ろに完全な文が続くため関係副詞whereが正解。whichの後ろには主語や目的語が欠けた文が必要。whenは時、whoseは所有を表す。",
+    "p5-194": "is currently ___ by 〜の形で受動進行形being reviewedが正解。reviewは原形、reviewedだけではis reviewedとなりcurrentlyの進行感が出ない。reviewingは能動態。",
+    "p5-195": "remember to do「忘れずに〜する」が正解。remember doingは「〜したことを覚えている」という意味になる。lockedとlockはこの形に入らない。",
+    "p5-196": "The + 比較級, the + 比較級「〜すればするほど…」の形なのでmoreが正解。mostは最上級、muchとmanyは比較級の形にならない。",
+    "p5-197": "単数名詞employeeと単数動詞isに合うEach「各〜」が正解。All、Many、Severalは複数名詞と一緒に使う。",
+    "p5-198": "conduct a survey「調査を実施する」が定型表現。make、take、giveはsurveyと自然に結びつかない。",
+    "p5-199": "committeeを一つの組織として単数扱いし、its decisionと対応するためhasが正解。have、are、wereは複数扱いになる。",
+    "p5-200": "否定文does not haveの目的語にはanyoneが使われる。someoneは主に肯定文、everyoneは「全員」で文意に合わず、no oneを使うと二重否定になる。",
+    "p5-201": "At this time tomorrowは未来のある時点での進行を表すため、未来進行形will be travelingが正解。travelsとtravelは現在形、traveledは過去形。",
+    "p5-202": "施設の情報を追加しているのでIn addition「加えて」が正解。Howeverは対比、Thereforeは結果、Insteadは代替を表す。",
+    "p5-203": "make a decision「決定する」の名詞decisionが正解。decideは動詞、decisiveは形容詞、decisivelyは副詞。",
+    "p5-204": "月曜日に再開することからtemporary「一時的な」が正解。permanentは「恒久的な」で反対。regularとfinalは閉館期間の短さを表さない。",
+    "p5-205": "throughout the year「一年を通して」が定型表現。amongとbetweenは対象の間、acrossは「横切って」で期間には使わない。",
+    "p5-206": "二つの状況を対比するwhereas「〜である一方で」が正解。becauseは理由、unlessは条件、despiteは前置詞で後ろに文は置けない。",
+    "p5-207": "What節全体が単数主語として扱われ、過去の印象を述べているためwasが正解。wereとareは複数・現在で合わず、beは原形。",
+    "p5-208": "前置詞toの目的語になるためwhomが正解。whoは主格、whichは物、whoseは所有を表す。",
+    "p5-209": "by two engineersと過去の年があるため受動態was founded「設立された」が正解。foundとhas foundは「見つける」という意味の能動態、foundingは分詞。",
+    "p5-210": "目的を表す不定詞to reduce「削減するために」が正解。reduceは原形のままではつながらず、reducingとreducedは目的を表さない。",
+    "p5-211": "thanがあるので比較級less expensive「より費用がかからない」が正解。fewerは数えられる名詞に使い、leastは最上級、littleは比較の形ではない。",
+    "p5-212": "timeは数えられない名詞なのでlittleが正解。few、many、severalは数えられる複数名詞に使う。",
+    "p5-213": "raise funds「資金を集める」が定型表現。make、do、liftはfundsと自然に結びつかない。",
+    "p5-214": "Both A and Bは複数扱いなのでareが正解。isとwasは単数、hasは後ろのattendingと形が合わない。",
+    "p5-215": "meeting roomの繰り返しを避ける代名詞oneが正解。itは特定の同じ部屋を指し、themとthoseは複数を表す。",
+    "p5-216": "単数主語The packageとjustから現在完了has arrivedが正解。haveは複数主語用、areとwereはarrivedと組み合わない。",
+    "p5-217": "道路閉鎖が原因で遅延が起きたためConsequently「その結果」が正解。Neverthelessは逆接、Otherwiseは仮定、Meanwhileは同時進行を表す。",
+    "p5-218": "動詞processesを修飾するのは副詞efficiently。efficientとefficaciousは形容詞、efficiencyは名詞。",
+    "p5-219": "for all employeesからmandatory「義務である」が正解。optionalとvoluntaryは「任意・自発的」で反対の意味。occasionalは「時折の」。",
+    "p5-220": "in accordance with 〜「〜に従って」が定型表現。on、by、forではこの表現にならない。"
+  }
+}

@@ -1,1 +1,265 @@
-{"meta":{"created":"2026-12-06","exam":"toeic","ids":"p5-161..p5-170","note":"在庫ファイル。本番データ（assets/lexsophia-data.js）と同じスキーマ。questions は本番の質問配列へ、translations は QUESTION_TRANSLATIONS へマージする想定。公開は開発リーダーの指示があるまでしない。","part":5},"questions":[{"answer":0,"choices":["reduce","refuse","replace","remind"],"difficulty":"medium","focus":"vocabulary","id":"p5-161","part":5,"skill":"vocabulary","text":"The new software update is designed to ___ the time required to process customer orders."},{"answer":1,"choices":["submit","submitted","submitting","submission"],"difficulty":"medium","focus":"verb form","id":"p5-162","part":5,"skill":"grammar","text":"All applications must be ___ by Friday afternoon to be considered for the position."},{"answer":2,"choices":["for","from","since","until"],"difficulty":"easy","focus":"prepositions","id":"p5-163","part":5,"skill":"grammar","text":"She has been working at the company ___ 2019."},{"answer":3,"choices":["Because","Although","Despite","Due to"],"difficulty":"medium","focus":"transition words","id":"p5-164","part":5,"skill":"grammar","text":"___ the rain, the outdoor ceremony was moved to the main hall."},{"answer":1,"choices":["detail","detailed","details","detailing"],"difficulty":"medium","focus":"parts of speech","id":"p5-165","part":5,"skill":"grammar","text":"The manager gave a ___ explanation of the new policy during the meeting."},{"answer":2,"choices":["them","their","themselves","theirs"],"difficulty":"easy","focus":"pronouns","id":"p5-166","part":5,"skill":"grammar","text":"Ms. Carter asked the interns to introduce ___ to the clients before the presentation."},{"answer":0,"choices":["much","very","more","most"],"difficulty":"medium","focus":"comparatives","id":"p5-167","part":5,"skill":"grammar","text":"This year's budget is ___ larger than the one approved last year."},{"answer":3,"choices":["confusion","condition","competition","conclusion"],"difficulty":"hard","focus":"collocations","id":"p5-168","part":5,"skill":"vocabulary","text":"The committee reached a ___ after discussing the proposal for over three hours."},{"answer":1,"choices":["leave","left","leaves","leaving"],"difficulty":"medium","focus":"verb tense","id":"p5-169","part":5,"skill":"grammar","text":"The train had already ___ by the time we reached the station."},{"answer":0,"choices":["report","repeat","repair","replace"],"difficulty":"medium","focus":"vocabulary","id":"p5-170","part":5,"skill":"vocabulary","text":"Employees are encouraged to ___ any problems with the equipment to their supervisors."}],"translations":{"p5-161":{"choices":["短縮する","拒否する","置き換える","思い出させる"],"explanation":"reduce the time「時間を短縮する」が自然な組み合わせ。refuseは「拒否する」で、目的語にtimeは取れない。replaceは「置き換える」で「時間を置き換える」は不自然。remindは「思い出させる」で、通常は人を目的語に取る。","text":"新しいソフトウェアのアップデートは、顧客の注文を処理するのに必要な時間を＿＿＿＿するよう設計されている。"},"p5-162":{"choices":["提出する","提出される","提出している","提出（名詞）"],"explanation":"must be + 過去分詞の受動態で「提出されなければならない」。submitは原形でbeの後ろには置けない。submittingは進行形で意味が合わない。submissionは名詞。","text":"すべての応募書類は、その職の選考対象となるためには金曜日の午後までに＿＿＿＿なければならない。"},"p5-163":{"choices":["〜の間（期間の長さ）","〜から","〜以来","〜まで"],"explanation":"現在完了進行形と過去の時点2019年があるので、since「〜以来」が正解。forは期間の長さ（for five years）に使う。fromは起点を表すが、継続を表す現在完了とは合わない。untilは「〜まで」で意味が逆になる。","text":"彼女は2019年＿＿＿＿その会社で働いている。"},"p5-164":{"choices":["〜だから（後ろは文）","〜だけれども（後ろは文）","〜にもかかわらず","〜のため"],"explanation":"空所の後ろが名詞句the rainなので、前置詞句のDue to「〜のため」が正解。BecauseとAlthoughは接続詞で、後ろに文が必要。Despiteは「〜にもかかわらず」で、文の意味と合わない。","text":"雨の＿＿＿＿、屋外の式典はメインホールに移された。"},"p5-165":{"choices":["詳細（名詞）","詳細な","詳細（複数形）","詳述している"],"explanation":"名詞explanationを修飾するのは形容詞detailed「詳細な」。detailとdetailsは名詞、detailingは分詞・動名詞で、ここでは使えない。","text":"マネージャーは会議中、新しい方針について＿＿＿＿説明をした。"},"p5-166":{"choices":["彼らを","彼らの","彼ら自身を","彼らのもの"],"explanation":"introduce oneself「自己紹介する」の形。主語the internsと目的語が同一人物なので再帰代名詞themselvesを使う。themだと「他の誰かを紹介する」意味になってしまう。theirは所有格、theirsは所有代名詞で目的語にならない。","text":"カーターさんはインターンたちに、プレゼンの前にクライアントへ＿＿＿＿紹介するよう頼んだ。"},"p5-167":{"choices":["はるかに","とても","より多く","最も"],"explanation":"比較級largerを強調できるのはmuch。veryは比較級を修飾できない。more largerは二重比較で誤り。mostは最上級に使う。","text":"今年の予算は、昨年承認されたものよりも＿＿＿＿大きい。"},"p5-168":{"choices":["混乱","条件","競争","結論"],"explanation":"reach a conclusion「結論に達する」が定型表現。confusion「混乱」、condition「条件」、competition「競争」はreachと結びつかない。","text":"委員会は3時間以上提案を議論した末、＿＿＿＿に達した。"},"p5-169":{"choices":["出発する（原形）","出発していた","出発する（三単現）","出発している"],"explanation":"had already + 過去分詞の過去完了で、過去のある時点（reached the station）より前に完了していたことを表す。leaveは原形、leavesは現在形、leavingは分詞で、hadの後ろには置けない。","text":"私たちが駅に着いた頃には、電車はすでに＿＿＿＿。"},"p5-170":{"choices":["報告する","繰り返す","修理する","取り替える"],"explanation":"report problems to 〜「問題を〜に報告する」が自然。repeatは「繰り返す」、repairは「修理する」、replaceは「取り替える」で、to their supervisorsとつながらない。","text":"従業員は、設備に問題があれば上司に＿＿＿＿するよう促されている。"}}}
+{
+  "meta": {
+    "created": "2026-12-06",
+    "exam": "toeic",
+    "ids": "p5-161..p5-170",
+    "note": "在庫ファイル。本番データ（assets/lexsophia-data.js）と同じスキーマ。questions は本番の質問配列へ、translations は QUESTION_TRANSLATIONS へ、explanations は QUESTION_EXPLANATIONS へマージする想定。公開は開発リーダーの指示があるまでしない。",
+    "part": 5
+  },
+  "questions": [
+    {
+      "answer": 0,
+      "choices": [
+        "reduce",
+        "refuse",
+        "replace",
+        "remind"
+      ],
+      "difficulty": "medium",
+      "focus": "vocabulary",
+      "id": "p5-161",
+      "part": 5,
+      "skill": "vocabulary",
+      "text": "The new software update is designed to ___ the time required to process customer orders."
+    },
+    {
+      "answer": 1,
+      "choices": [
+        "submit",
+        "submitted",
+        "submitting",
+        "submission"
+      ],
+      "difficulty": "medium",
+      "focus": "verb form",
+      "id": "p5-162",
+      "part": 5,
+      "skill": "grammar",
+      "text": "All applications must be ___ by Friday afternoon to be considered for the position."
+    },
+    {
+      "answer": 2,
+      "choices": [
+        "for",
+        "from",
+        "since",
+        "until"
+      ],
+      "difficulty": "easy",
+      "focus": "prepositions",
+      "id": "p5-163",
+      "part": 5,
+      "skill": "grammar",
+      "text": "She has been working at the company ___ 2019."
+    },
+    {
+      "answer": 3,
+      "choices": [
+        "Because",
+        "Although",
+        "Despite",
+        "Due to"
+      ],
+      "difficulty": "medium",
+      "focus": "transition words",
+      "id": "p5-164",
+      "part": 5,
+      "skill": "grammar",
+      "text": "___ the rain, the outdoor ceremony was moved to the main hall."
+    },
+    {
+      "answer": 1,
+      "choices": [
+        "detail",
+        "detailed",
+        "details",
+        "detailing"
+      ],
+      "difficulty": "medium",
+      "focus": "parts of speech",
+      "id": "p5-165",
+      "part": 5,
+      "skill": "grammar",
+      "text": "The manager gave a ___ explanation of the new policy during the meeting."
+    },
+    {
+      "answer": 2,
+      "choices": [
+        "them",
+        "their",
+        "themselves",
+        "theirs"
+      ],
+      "difficulty": "easy",
+      "focus": "pronouns",
+      "id": "p5-166",
+      "part": 5,
+      "skill": "grammar",
+      "text": "Ms. Carter asked the interns to introduce ___ to the clients before the presentation."
+    },
+    {
+      "answer": 0,
+      "choices": [
+        "much",
+        "very",
+        "more",
+        "most"
+      ],
+      "difficulty": "medium",
+      "focus": "comparatives",
+      "id": "p5-167",
+      "part": 5,
+      "skill": "grammar",
+      "text": "This year's budget is ___ larger than the one approved last year."
+    },
+    {
+      "answer": 3,
+      "choices": [
+        "confusion",
+        "condition",
+        "competition",
+        "conclusion"
+      ],
+      "difficulty": "hard",
+      "focus": "collocations",
+      "id": "p5-168",
+      "part": 5,
+      "skill": "vocabulary",
+      "text": "The committee reached a ___ after discussing the proposal for over three hours."
+    },
+    {
+      "answer": 1,
+      "choices": [
+        "leave",
+        "left",
+        "leaves",
+        "leaving"
+      ],
+      "difficulty": "medium",
+      "focus": "verb tense",
+      "id": "p5-169",
+      "part": 5,
+      "skill": "grammar",
+      "text": "The train had already ___ by the time we reached the station."
+    },
+    {
+      "answer": 0,
+      "choices": [
+        "report",
+        "repeat",
+        "repair",
+        "replace"
+      ],
+      "difficulty": "medium",
+      "focus": "vocabulary",
+      "id": "p5-170",
+      "part": 5,
+      "skill": "vocabulary",
+      "text": "Employees are encouraged to ___ any problems with the equipment to their supervisors."
+    }
+  ],
+  "translations": {
+    "p5-161": {
+      "choices": [
+        "短縮する",
+        "拒否する",
+        "置き換える",
+        "思い出させる"
+      ],
+      "text": "新しいソフトウェアのアップデートは、顧客の注文を処理するのに必要な時間を＿＿＿＿するよう設計されている。"
+    },
+    "p5-162": {
+      "choices": [
+        "提出する",
+        "提出される",
+        "提出している",
+        "提出（名詞）"
+      ],
+      "text": "すべての応募書類は、その職の選考対象となるためには金曜日の午後までに＿＿＿＿なければならない。"
+    },
+    "p5-163": {
+      "choices": [
+        "〜の間（期間の長さ）",
+        "〜から",
+        "〜以来",
+        "〜まで"
+      ],
+      "text": "彼女は2019年＿＿＿＿その会社で働いている。"
+    },
+    "p5-164": {
+      "choices": [
+        "〜だから（後ろは文）",
+        "〜だけれども（後ろは文）",
+        "〜にもかかわらず",
+        "〜のため"
+      ],
+      "text": "雨の＿＿＿＿、屋外の式典はメインホールに移された。"
+    },
+    "p5-165": {
+      "choices": [
+        "詳細（名詞）",
+        "詳細な",
+        "詳細（複数形）",
+        "詳述している"
+      ],
+      "text": "マネージャーは会議中、新しい方針について＿＿＿＿説明をした。"
+    },
+    "p5-166": {
+      "choices": [
+        "彼らを",
+        "彼らの",
+        "彼ら自身を",
+        "彼らのもの"
+      ],
+      "text": "カーターさんはインターンたちに、プレゼンの前にクライアントへ＿＿＿＿紹介するよう頼んだ。"
+    },
+    "p5-167": {
+      "choices": [
+        "はるかに",
+        "とても",
+        "より多く",
+        "最も"
+      ],
+      "text": "今年の予算は、昨年承認されたものよりも＿＿＿＿大きい。"
+    },
+    "p5-168": {
+      "choices": [
+        "混乱",
+        "条件",
+        "競争",
+        "結論"
+      ],
+      "text": "委員会は3時間以上提案を議論した末、＿＿＿＿に達した。"
+    },
+    "p5-169": {
+      "choices": [
+        "出発する（原形）",
+        "出発していた",
+        "出発する（三単現）",
+        "出発している"
+      ],
+      "text": "私たちが駅に着いた頃には、電車はすでに＿＿＿＿。"
+    },
+    "p5-170": {
+      "choices": [
+        "報告する",
+        "繰り返す",
+        "修理する",
+        "取り替える"
+      ],
+      "text": "従業員は、設備に問題があれば上司に＿＿＿＿するよう促されている。"
+    }
+  },
+  "explanations": {
+    "p5-161": "reduce the time「時間を短縮する」が自然な組み合わせ。refuseは「拒否する」で、目的語にtimeは取れない。replaceは「置き換える」で「時間を置き換える」は不自然。remindは「思い出させる」で、通常は人を目的語に取る。",
+    "p5-162": "must be + 過去分詞の受動態で「提出されなければならない」。submitは原形でbeの後ろには置けない。submittingは進行形で意味が合わない。submissionは名詞。",
+    "p5-163": "現在完了進行形と過去の時点2019年があるので、since「〜以来」が正解。forは期間の長さ（for five years）に使う。fromは起点を表すが、継続を表す現在完了とは合わない。untilは「〜まで」で意味が逆になる。",
+    "p5-164": "空所の後ろが名詞句the rainなので、前置詞句のDue to「〜のため」が正解。BecauseとAlthoughは接続詞で、後ろに文が必要。Despiteは「〜にもかかわらず」で、文の意味と合わない。",
+    "p5-165": "名詞explanationを修飾するのは形容詞detailed「詳細な」。detailとdetailsは名詞、detailingは分詞・動名詞で、ここでは使えない。",
+    "p5-166": "introduce oneself「自己紹介する」の形。主語the internsと目的語が同一人物なので再帰代名詞themselvesを使う。themだと「他の誰かを紹介する」意味になってしまう。theirは所有格、theirsは所有代名詞で目的語にならない。",
+    "p5-167": "比較級largerを強調できるのはmuch。veryは比較級を修飾できない。more largerは二重比較で誤り。mostは最上級に使う。",
+    "p5-168": "reach a conclusion「結論に達する」が定型表現。confusion「混乱」、condition「条件」、competition「競争」はreachと結びつかない。",
+    "p5-169": "had already + 過去分詞の過去完了で、過去のある時点（reached the station）より前に完了していたことを表す。leaveは原形、leavesは現在形、leavingは分詞で、hadの後ろには置けない。",
+    "p5-170": "report problems to 〜「問題を〜に報告する」が自然。repeatは「繰り返す」、repairは「修理する」、replaceは「取り替える」で、to their supervisorsとつながらない。"
+  }
+}
