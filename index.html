@@ -9461,6 +9461,7 @@ function renderDiagnosticQuestion() {
   box.innerHTML = '';
   box.classList.remove('is-listening-group');
   $('q-text').classList.remove('listening-set-guide');
+  $('q-text').hidden = false;
 
   if (isSet) {
     renderListeningSetQuestions(set, n, total);
@@ -9470,7 +9471,14 @@ function renderDiagnosticQuestion() {
     return;
   }
 
-  $('q-text').innerHTML = escapeHtml(displayedQuestionText(q)).replace(/___/g, '<span class="gap" aria-label="空欄"></span>');
+  const concealQuestionText = isListening && (q.part === 1 || q.part === 2) && playbackConfigured(q);
+  if (concealQuestionText) {
+    $('q-text').hidden = true;
+    $('q-text').textContent = '';
+  } else {
+    $('q-text').hidden = false;
+    $('q-text').innerHTML = escapeHtml(displayedQuestionText(q)).replace(/___/g, '<span class="gap" aria-label="空欄"></span>');
+  }
 
   q.choices.forEach((c, i) => {
     const b = document.createElement('button');
