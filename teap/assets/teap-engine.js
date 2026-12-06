@@ -208,7 +208,7 @@
           correct += 1;
           correctIds.push(q.id);
           partStats[q.part].correct += 1;
-        } else {
+        } else if (chosen !== undefined) {
           wrongIds.push(q.id);
         }
       });
@@ -548,7 +548,7 @@
         if (state.answers[q.id] === q.correctIndex) {
           correct += 1;
           partStats[q.part].correct += 1;
-        } else {
+        } else if (state.answers[q.id] !== undefined) {
           wrongQs.push(q);
         }
       });
@@ -626,7 +626,7 @@
             '</div>' +
             '<div class="lx-stat-grid">' +
               '<div class="lx-stat-tile"><p class="k">正答数</p><p class="v">' + correct + ' / ' + state.questions.length + '</p></div>' +
-              '<div class="lx-stat-tile"><p class="k">回答済</p><p class="v">' + answered + '問</p></div>' +
+              '<div class="lx-stat-tile"><p class="k">回答した問題の正解数</p><p class="v">' + correct + '/' + answered + '問</p><p>誤答 ' + wrongQs.length + '問 · 未回答 ' + (state.questions.length - answered) + '問</p></div>' +
               '<div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakest ? esc(weakest.name) : acc === 100 ? '全問正解' : partRows.length === 1 ? '単一パート' : '同率') + '</p></div>' +
               '<div class="lx-stat-tile"><p class="k">所要時間</p><p class="v">' + fmtTime(state.elapsedSec) + '</p></div>' +
             '</div>' +
