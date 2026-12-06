@@ -141,6 +141,8 @@
           '<a href="/ielts/">IELTS対策</a>',
           '<a href="/dashboard/">マイ学習ダッシュボード</a>',
           '<a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
+          '<a href="/about/">LexSophia について</a>',
+          '<a href="/faq/">よくある質問</a>',
           '<a href="/privacy/">プライバシーポリシー</a>',
           '<a href="/privacy/#terms">利用規約・免責事項</a>'
         ].join('');
@@ -178,6 +180,8 @@
       '  <a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
       '</nav>',
       '<div class="lx-shared-footer__legal">',
+      '  <a href="/about/">LexSophia について</a>',
+      '  <a href="/faq/">よくある質問</a>',
       '  <a href="/privacy/">プライバシーポリシー</a>',
       '  <a href="/privacy/#terms">利用規約・免責事項</a>',
       '  <a href="/#auth">アカウント・データ同期</a>',
@@ -848,6 +852,52 @@
     main.insertBefore(nav, sections[0]);
   }
 
+  function mountReadingTimeAndTopBtn() {
+    if (!document.body || document.body.classList.contains('lx-hub-body')) return;
+    if (!document.getElementById('home') && !document.querySelector('.teap-app') && !document.querySelector('.lx-read-meta')) {
+      const mainEl = document.querySelector('main#main, main.container');
+      const heroEl = mainEl && mainEl.querySelector('.hero');
+      if (mainEl && heroEl) {
+        const chars = (mainEl.textContent || '').replace(/\s+/g, '').length;
+        if (chars >= 600) {
+          const mins = Math.max(1, Math.min(12, Math.round(chars / 550)));
+          const meta = document.createElement('p');
+          meta.className = 'lx-read-meta';
+          meta.textContent = '読了目安：約' + mins + '分';
+          const h1 = heroEl.querySelector('h1');
+          if (h1 && h1.parentNode === heroEl) {
+            h1.insertAdjacentElement('afterend', meta);
+          }
+        }
+      }
+    }
+
+    if (document.querySelector('.lx-top-btn')) return;
+    const docH = document.documentElement ? document.documentElement.scrollHeight : 0;
+    if (docH < 1400) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lx-top-btn';
+    btn.setAttribute('aria-label', 'ページ上部へ戻る');
+    btn.textContent = '↑ 上へ';
+    btn.hidden = true;
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.body.appendChild(btn);
+    let ticking = false;
+    function syncTopBtn() {
+      ticking = false;
+      btn.hidden = (window.scrollY || window.pageYOffset || 0) < 420;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(syncTopBtn);
+      }
+    }, { passive: true });
+  }
+
   /* ---------- Static Practice Grading, Draft Resume, SPA Schema & Cloud Sync ---------- */
   function localTodayKey() {
     const d = new Date();
@@ -1353,6 +1403,7 @@
     mountFeedbackFab();
     enhanceSubpageBackLink();
     mountArticleToc();
+    mountReadingTimeAndTopBtn();
     enhanceStaticPractice();
     mountCareerMiniDiagnostic();
     mountUnifiedFooter();

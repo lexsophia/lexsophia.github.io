@@ -24,6 +24,8 @@
 - [TOEIC 400点台〜900点突破ガイド](https://mylexsophia.com/toeic-600-guide/)
 - [TOEIC 試験当日の持ち物・直前チェックリスト](https://mylexsophia.com/toeic-test-day/)
 - [TOEIC スコア停滞・伸び悩みの突破法](https://mylexsophia.com/toeic-score-plateau/)
+- [TOEIC 公式認定証「アビメ」の見方と弱点対策](https://mylexsophia.com/toeic-abime/)
+- [TOEIC Part 5 を10分以内で解くコツ・時間短縮ガイド](https://mylexsophia.com/toeic-part5-time/)
 - [TOEIC 時間配分と解く順番ガイド](https://mylexsophia.com/toeic-time-management/)
 - [TOEIC と TEAP の違い・使い分け](https://mylexsophia.com/toeic-vs-teap/)
 - [TOEIC おすすめ参考書・教材ガイド](https://mylexsophia.com/books/)
@@ -45,6 +47,7 @@
 - [TEAP 4技能の勉強順・対策ロードマップ](https://mylexsophia.com/teap/study-plan/)
 - [TEAP と英検（準1級・2級）の違い・選び方](https://mylexsophia.com/teap/vs-eiken/)
 - [通常版TEAP と TEAP CBT の違い](https://mylexsophia.com/teap/vs-cbt/)
+- [TEAP CBT の形式・特徴とパソコン受験の対策ガイド](https://mylexsophia.com/teap/cbt/)
 - [TEAP 公式見本問題・過去問の案内](https://mylexsophia.com/teap/past-papers/)
 
 ## 英検（準1級・2級）演習・対策ガイド
@@ -53,6 +56,7 @@
 - [英検 準1級・2級 新形式ライティング演習（要約＆意見論述）](https://mylexsophia.com/eiken/writing/)
 - [英検 準1級・2級 二次試験・模擬面接演習](https://mylexsophia.com/eiken/speaking/)
 - [英検 準1級・2級 語彙（大問1）攻略ガイド](https://mylexsophia.com/eiken/vocab-guide/)
+- [英検 準1級・2級 新形式「英文要約」言い換え表現集](https://mylexsophia.com/eiken/paraphrase/)
 - [英検 S-CBT と従来型の違い・選び方](https://mylexsophia.com/eiken/scbt/)
 - [英検（準1級・2級）と TOEIC の違い・使い分け](https://mylexsophia.com/eiken/vs-toeic/)
 - [英検準1級リーディング 形式解説・対策ガイド](https://mylexsophia.com/eiken/reading/pre1/)
