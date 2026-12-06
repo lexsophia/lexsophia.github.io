@@ -74,6 +74,37 @@
 </div>
 
 <section class="section">
+  <h2>IELTS Overall バンドスコア計算＆目標シミュレーター</h2>
+  <p>Listening・Reading・Writing・Speaking の予想または目標スコアを選ぶと、公式の丸めルール（.25→.5 / .75→次の整数）で Overall スコアを自動計算します。</p>
+  <div class="teap-notice-box" id="ielts-calc-box" style="background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:20px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px">
+      <label style="display:grid;gap:6px;font-size:13px;font-weight:700;color:#334155">Listening
+        <select id="ic-l" style="padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font:inherit;font-size:15px"></select>
+      </label>
+      <label style="display:grid;gap:6px;font-size:13px;font-weight:700;color:#334155">Reading
+        <select id="ic-r" style="padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font:inherit;font-size:15px"></select>
+      </label>
+      <label style="display:grid;gap:6px;font-size:13px;font-weight:700;color:#334155">Writing
+        <select id="ic-w" style="padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font:inherit;font-size:15px"></select>
+      </label>
+      <label style="display:grid;gap:6px;font-size:13px;font-weight:700;color:#334155">Speaking
+        <select id="ic-s" style="padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font:inherit;font-size:15px"></select>
+      </label>
+    </div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <span style="font-size:12px;font-weight:700;color:#64748b">計算結果（Overall）</span>
+        <p id="ic-overall" style="margin:2px 0 0;font-size:32px;font-weight:800;color:#5f22d9">6.5</p>
+      </div>
+      <div style="text-align:right">
+        <p id="ic-raw" style="margin:0;font-size:13px;font-weight:700;color:#334155">4技能平均：6.25（合計 25.0）</p>
+        <p id="ic-next" style="margin:4px 0 0;font-size:12.5px;color:#475569">あと合計 +2.0（例：2技能を +1.0 または 4技能を +0.5）で Overall 7.0</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <h2>Overall バンドスコアの計算ルール</h2>
   <p>IELTS の総合評価（Overall）は、Listening・Reading・Writing・Speaking の4技能スコアを単純平均し、0.5刻みに丸めて算出されます。</p>
   <ul>
@@ -203,5 +234,42 @@
 </footer>
 <script src="/assets/lexsophia-progress.js"></script>
 <script src="/assets/lexsophia-shell.js?v=10" defer></script>
+<script>
+(function () {
+  const ids = ['ic-l', 'ic-r', 'ic-w', 'ic-s'];
+  const defaults = [6.5, 6.5, 6.0, 6.0];
+  const opts = [];
+  for (let v = 4.0; v <= 9.0; v += 0.5) opts.push(v.toFixed(1));
+  ids.forEach(function (id, idx) {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = opts.map(function (o) {
+      return '<option value="' + o + '"' + (Number(o) === defaults[idx] ? ' selected' : '') + '>' + o + '</option>';
+    }).join('');
+    sel.addEventListener('change', updateCalc);
+  });
+  function roundIelts(avg) {
+    return Math.round(avg * 2) / 2;
+  }
+  function updateCalc() {
+    const vals = ids.map(function (id) { return Number(document.getElementById(id).value); });
+    const sum = vals.reduce(function (a, b) { return a + b; }, 0);
+    const avg = sum / 4;
+    const ov = roundIelts(avg);
+    document.getElementById('ic-overall').textContent = ov.toFixed(1);
+    document.getElementById('ic-raw').textContent = '4技能平均：' + avg.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '（合計 ' + sum.toFixed(1) + '）';
+    const nextEl = document.getElementById('ic-next');
+    if (ov >= 9.0) {
+      nextEl.textContent = '最高バンド（9.0）に到達しています';
+    } else {
+      const nextTarget = Math.min(9.0, ov + 0.5);
+      const neededSum = Math.ceil((nextTarget - 0.25) * 4 * 2) / 2;
+      const diff = Math.max(0.5, neededSum - sum);
+      nextEl.textContent = 'あと合計 +' + diff.toFixed(1) + '（合計 ' + neededSum.toFixed(1) + '）で Overall ' + nextTarget.toFixed(1);
+    }
+  }
+  updateCalc();
+})();
+</script>
 </body>
 </html>
