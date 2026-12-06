@@ -90,6 +90,7 @@
 }
 
 .lx-exam-pills {
+  view-transition-name: lx-exam-pills;
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -126,6 +127,9 @@
   background: var(--lx-subtle);
   color: var(--lx-ink);
   text-decoration: none;
+}
+.lx-exam-pill:active {
+  transform: scale(0.95);
 }
 .lx-exam-pill:focus-visible {
   outline: 2.5px solid var(--exam-accent);
@@ -1801,9 +1805,44 @@ body.lx-focus-mode .teap-app.is-wide-stim {
 /* ============================================================
    Hero Reveal (render immediately without initial opacity-0 white flash)
    ============================================================ */
+@keyframes lxRiseTransform {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
 .lx-rise {
   opacity: 1;
-  animation: none;
+  animation: lxRiseTransform 0.28s var(--lx-ease) both;
+}
+
+/* Cross-Document View Transitions for smooth TOEIC / TEAP / Eiken / IELTS switching */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: lxVtOut 0.18s ease-out both;
+}
+::view-transition-new(root) {
+  animation: lxVtIn 0.24s var(--lx-ease) both;
+}
+::view-transition-group(lx-exam-pills) {
+  animation-duration: 0.22s;
+  animation-timing-function: var(--lx-ease);
+}
+@keyframes lxVtOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0.65; transform: translateY(-4px); }
+}
+@keyframes lxVtIn {
+  from { opacity: 0.65; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-rise { animation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(lx-exam-pills) {
+    animation: none !important;
+  }
 }
 
 /* ============================================================

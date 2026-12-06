@@ -120,6 +120,17 @@
       bar.innerHTML = '';
       bar.appendChild(nav);
     });
+    bars.forEach(function (b) {
+      if (b.dataset.lxPillBound) return;
+      b.dataset.lxPillBound = '1';
+      b.addEventListener('click', function (ev) {
+        const pill = ev.target && ev.target.closest('a.lx-exam-pill[data-pill]');
+        if (!pill || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        b.querySelectorAll('.lx-exam-pill').forEach(function (p) {
+          p.classList.toggle('is-active', p === pill);
+        });
+      });
+    });
   }
 
   /* ---------- Unified Shared Footer Component ---------- */
