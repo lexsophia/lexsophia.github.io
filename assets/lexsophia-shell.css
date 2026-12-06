@@ -3324,6 +3324,7 @@ footer.lx-shared-footer p.lx-shared-footer__brand {
 .lx-shared-footer__legal {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: 8px 18px;
   margin-top: 16px;
@@ -3341,6 +3342,7 @@ footer.lx-shared-footer .lx-shared-footer__legal button,
 .lx-shared-footer__legal button {
   display: inline-flex;
   align-items: center;
+  margin: 0;
   border: 1px solid var(--lx-line);
   background: var(--lx-canvas);
   padding: 6px 13px;
