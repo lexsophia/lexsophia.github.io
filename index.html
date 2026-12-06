@@ -1328,11 +1328,14 @@
 
   .test-foot {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
-    background: linear-gradient(to top, rgba(246, 248, 250, 0.98) 74%, rgba(246, 248, 250, 0));
+    background: linear-gradient(to top, rgba(246, 248, 250, 1) 82%, rgba(246, 248, 250, 0.92));
     padding: 22px 22px calc(18px + env(safe-area-inset-bottom));
   }
   .test-foot .inner { max-width: var(--max); margin: 0 auto; }
   .test-foot .hint { text-align: center; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); margin-bottom: 9px; min-height: 18px; }
+
+  #test .wrap { padding-bottom: 190px; }
+  #review .wrap { padding-bottom: 150px; }
 
   /* ---------- Results ---------- */
   #results .wrap { padding-bottom: 72px; }
@@ -1692,7 +1695,7 @@
   .rv-meta { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-muted); font-weight: 500; }
   .rv-foot {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
-    background: linear-gradient(to top, rgba(246, 248, 250, 0.98) 72%, rgba(246, 248, 250, 0));
+    background: linear-gradient(to top, rgba(246, 248, 250, 1) 82%, rgba(246, 248, 250, 0.92));
     padding: 20px 20px calc(16px + env(safe-area-inset-bottom));
   }
   .rv-foot .inner { max-width: var(--max); margin: 0 auto; display: flex; gap: 10px; }
@@ -9619,6 +9622,7 @@ function nextQuestion() {
   if (state.index + 1 < state.questions.length) {
     const current = state.questions[state.index];
     state.index++;
+    state.selected = null;
     const upcoming = state.questions[state.index];
     if (state.assessmentMode === 'combined' && questionSection(current) === 'listening' && questionSection(upcoming) === 'reading') {
       stopSpeech();
@@ -12609,7 +12613,7 @@ function syncTestFlagButton(q) {
     (state.flaggedInSession && state.flaggedInSession.has(item.id)) || savedSet.has(item.id)
   );
   btn.setAttribute('aria-pressed', String(flagged));
-  btn.textContent = flagged ? '迷った保存済み ✓' : '迷ったので保存';
+  btn.textContent = flagged ? '保存済み ✓' : '迷ったので保存';
 }
 
 function toggleTestQuestionFlag() {
@@ -12637,7 +12641,7 @@ function syncReviewFlagButton(q) {
   if (!btn || !q) return;
   const saved = new Set(getBookmarkIds()).has(q.id);
   btn.setAttribute('aria-pressed', String(saved));
-  btn.textContent = saved ? '迷った保存済み ✓' : '迷ったので保存';
+  btn.textContent = saved ? '保存済み ✓' : '迷ったので保存';
 }
 
 function toggleReviewQuestionFlag() {
