@@ -706,20 +706,16 @@
           total: total,
           acc: acc,
           weakestPart: weakestPart,
-          wrongIds: reviewItems.filter(function (x) { return !x.ok; }).map(function (x) { return x.q.id; }),
+          wrongIds: reviewItems.filter(function (x) { return x.chosen !== undefined && !x.ok; }).map(function (x) { return x.q.id; }),
           correctIds: reviewItems.filter(function (x) { return x.ok; }).flatMap(x => unitsByQuestion.get(x.q.legacyId) ? [x.q.id, x.q.legacyId] : [x.q.id])
         });
       }
 
-      const wrongCount = reviewItems.filter(function (x) { return !x.ok; }).length;
-      const wrongUnitMap = {};
-      const wrongUnits = [];
-      reviewItems.forEach(function (x) {
-        if (!x.ok && !wrongUnitMap[x.unit.unitId]) {
-          wrongUnitMap[x.unit.unitId] = true;
-          wrongUnits.push(x.unit);
-        }
-      });
+      const wrongIds = new Set(reviewItems.filter(x => x.chosen !== undefined && !x.ok).map(x => x.q.id));
+      const wrongCount = wrongIds.size;
+      const wrongUnits = state.units.map(unit => ({
+        ...unit, questions: unit.questions.filter(q => wrongIds.has(q.id))
+      })).filter(unit => unit.questions.length);
 
       const circum = 603.2;
       const offset = (circum * (1 - acc / 100)).toFixed(1);
@@ -752,7 +748,7 @@
         '    </div>',
         '  </div>',
         '  <div class="lx-stat-grid">',
-        '    <div class="lx-stat-tile"><p class="k">正答数</p><p class="v">' + correct + ' / ' + total + '</p></div>',
+        '    <div class="lx-stat-tile"><p class="k">回答した問題の正解数</p><p class="v">' + correct + '/' + (correct + wrongCount) + '問</p><p>誤答 ' + wrongCount + '問 · 未回答 ' + (total - correct - wrongCount) + '問</p></div>',
         '    <div class="lx-stat-tile"><p class="k">正答率</p><p class="v">' + acc + '%</p></div>',
         '    <div class="lx-stat-tile"><p class="k">最優先パート</p><p class="v">' + (weakestPart ? 'Part ' + weakestPart : acc === 100 ? '全問正解' : Object.keys(partStats).length === 1 ? '単一パート' : '同率') + '</p></div>',
         '    <div class="lx-stat-tile"><p class="k">弱点正答率</p><p class="v">' + (weakestPart ? weakestPct + '%' : '—') + '</p></div>',
@@ -781,7 +777,7 @@
         reviewItems.map(function (it) {
           const q = it.q;
           return '<details class="lx-review-card">' +
-            '<summary><span class="teap-pill ' + (it.ok ? 'is-mint' : 'is-amber') + '">' + (it.ok ? '正解' : '復習') + '</span> <span><strong>セット' + it.unit.setNo + ' · Q' + q.num + '</strong> [Part ' + esc(it.unit.part) + '] ' + esc(q.question) + '</span></summary>' +
+            '<summary><span class="teap-pill ' + (it.ok ? 'is-mint' : 'is-amber') + '">' + (it.ok ? '正解' : it.chosen === undefined ? '未回答' : '誤答') + '</span> <span><strong>セット' + it.unit.setNo + ' · Q' + q.num + '</strong> [Part ' + esc(it.unit.part) + '] ' + esc(q.question) + '</span></summary>' +
             '<div class="lx-review-body">' +
               '<p><b>あなたの解答：</b>' + (it.chosen !== undefined ? (it.chosen + 1) + '. ' + esc(q.options[it.chosen]) : '未解答') + ' ／ <b>正解：</b>' + (q.answer + 1) + '. ' + esc(q.options[q.answer]) + '</p>' +
               '<p><b>根拠：</b>' + esc(q.evidence) + '</p>' +

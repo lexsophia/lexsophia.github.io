@@ -197,10 +197,11 @@
         if (state.answers[q.id] === q.answer) { correct++; correctIds.push(q.id); }
         else if (state.answers[q.id] !== undefined) wrongIds.push(q.id);
       });
-      const total = state.questions.length;
+      const answered = Object.keys(state.answers).length;
+      const total = state.mode === 'exam' ? state.questions.length : answered;
       const acc = total ? Math.round((correct / total) * 100) : 0;
 
-      if (window.LexSophiaProgress) {
+      if (answered && window.LexSophiaProgress) {
         window.LexSophiaProgress.recordSession({
           exam: 'eiken',
           skill: 'listening',
@@ -405,7 +406,8 @@
         if (state.answers[q.id] === q.answer) correct++;
         else if (state.answers[q.id] !== undefined) wrongQs.push(q);
       });
-      const total = state.questions.length;
+      const answered = Object.keys(state.answers).length;
+      const total = state.mode === 'exam' ? state.questions.length : answered;
       const acc = total ? Math.round((correct / total) * 100) : 0;
 
       const skipped = state.questions.filter(q => state.answers[q.id] === undefined);
@@ -428,15 +430,15 @@
         '  <img class="lx-res-head__owl" src="/img/owl-blue.png" alt="" width="236" height="320" decoding="async">',
         '</div>',
         '<div class="lx-score-card">',
-        '  <p class="lx-score-card__label">' + esc(g.gradeName) + ' Listening 正答率</p>',
+        '  <p class="lx-score-card__label">' + esc(g.gradeName) + ' Listening 正答率（' + (state.mode === 'exam' ? '全問' : '回答済み') + '）</p>',
         '  <div class="lx-gauge" role="img" aria-label="正答率 ' + acc + '%">',
         '    <svg viewBox="0 0 240 240" aria-hidden="true">',
         '      <circle class="lx-gauge__track" cx="120" cy="120" r="96"></circle>',
         '      <circle class="lx-gauge__fill" cx="120" cy="120" r="96" stroke-dasharray="' + circum + '" stroke-dashoffset="' + offset + '"></circle>',
         '    </svg>',
         '    <div class="lx-gauge__center">',
-        '      <p class="lx-gauge__val">' + acc + '<small>%</small></p>',
-        '      <p class="lx-gauge__sub">' + correct + ' / ' + total + ' 問正解</p>',
+        '      <p class="lx-gauge__val">' + (total ? acc + '<small>%</small>' : '—') + '</p>',
+        '      <p class="lx-gauge__sub">' + correct + ' / ' + total + ' 問正解 · 誤答 ' + wrongQs.length + '問 · 未回答 ' + skipped.length + '問</p>',
         '    </div>',
         '  </div>',
         '</div>',
