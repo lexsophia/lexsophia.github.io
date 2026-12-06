@@ -1,0 +1,2401 @@
+{
+ "meta": {
+  "created": "2026-12-06",
+  "exam": "toeic",
+  "parts": [
+   2,
+   3,
+   4
+  ],
+  "ids": "l2-151..l2-170, l3-235..l3-246, l4-181..l4-192",
+  "note": "在庫ファイル。本番データ（assets/lexsophia-data.js）と同じスキーマ。questions は LISTENING_BANK へ、translations は LISTENING_TRANSLATIONS へ、explanations は LISTENING_EXPLANATIONS へ、listeningAudio は LISTENING_AUDIO へ、hqListeningAudio は HQ_LISTENING_AUDIO へマージする想定。MP3は audioScripts の台本から生成し、ファイル名は本番命名規則（audio/...）に合わせた。公開は開発リーダーの指示があるまでしない。"
+ },
+ "questions": [
+  {
+   "id": "l2-151",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-151",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "By Friday afternoon.",
+    "To the finance office on the second floor.",
+    "They were for a business trip."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l2-152",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-152",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "request",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "Sure. How often should I water them?",
+    "The vacation starts next Monday.",
+    "They are near the window."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l2-153",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-153",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "It is available at the entrance.",
+    "Six, including English and Korean.",
+    "The tour lasts about an hour."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l2-154",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-154",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "choice question",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "The workshop begins at ten.",
+    "About twenty people will attend.",
+    "Please send them as a file."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l2-155",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-155",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "Because it is being repainted.",
+    "Until six in the evening.",
+    "Next to the main entrance."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l2-156",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-156",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "yes-no question",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "The run starts at the park.",
+    "Yes, it's on the notice board.",
+    "I ran five kilometers yesterday."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l2-157",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-157",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "About forty-five minutes.",
+    "The speaker is from the design team.",
+    "Tomorrow morning at nine."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l2-158",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-158",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "request",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "Of course. How should it be spelled?",
+    "The conference is next month.",
+    "Badges are at the registration desk."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l2-159",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-159",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "On Tuesday mornings.",
+    "The green one beside the entrance.",
+    "Please rinse them first."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l2-160",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-160",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "yes-no question",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "Checkout is at eleven.",
+    "Breakfast is included.",
+    "Yes, it's twenty dollars per hour."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l2-161",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-161",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "Ms. Park volunteered to do it.",
+    "The meeting room seats twelve.",
+    "We discussed the budget."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l2-162",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-162",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "request",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "The program starts at eight.",
+    "Not at all. Is this better?",
+    "I bought it last year."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l2-163",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-163",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "It was delivered yesterday.",
+    "The laundry room is downstairs.",
+    "Two years from the purchase date."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l2-164",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-164",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "yes-no question",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "Yes, it's in your mailbox.",
+    "The package weighs two kilograms.",
+    "Delivery is usually in the morning."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l2-165",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-165",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "For up to three hours.",
+    "At the information desk.",
+    "The parking lot is underground."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l2-166",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-166",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "suggestion",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "The training manual is ready.",
+    "It starts after lunch.",
+    "Yes, thirty people have signed up."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l2-167",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-167",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "It means the water tank is empty.",
+    "Coffee is served in the lounge.",
+    "I prefer tea in the morning."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l2-168",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-168",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "request",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "The station is ten minutes away.",
+    "There's a library café on the second floor.",
+    "I usually work from home."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l2-169",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-169",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "wh-question",
+   "difficulty": "easy",
+   "text": "Select the best response.",
+   "choices": [
+    "At the security office.",
+    "Please bring a photo.",
+    "By next Wednesday."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l2-170",
+   "section": "listening",
+   "part": 2,
+   "audioId": "l2-170",
+   "hideChoiceText": true,
+   "skill": "response",
+   "focus": "yes-no question",
+   "difficulty": "medium",
+   "text": "Select the best response.",
+   "choices": [
+    "Not yet, but only a few are left.",
+    "The outing is at the botanical garden.",
+    "I bought mine online."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l3-235",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set79",
+   "skill": "conversation",
+   "focus": "conversation purpose",
+   "difficulty": "easy",
+   "text": "What does the man want to book?",
+   "choices": [
+    "A wedding venue",
+    "A family portrait session",
+    "A photography class",
+    "A printed calendar"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l3-236",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set79",
+   "skill": "conversation",
+   "focus": "detail",
+   "difficulty": "easy",
+   "text": "What is included in the two o'clock session?",
+   "choices": [
+    "A printed album",
+    "A free second session",
+    "A change of clothes",
+    "A photo frame"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l3-237",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set79",
+   "skill": "conversation",
+   "focus": "detail",
+   "difficulty": "medium",
+   "text": "What are the customers asked to do?",
+   "choices": [
+    "Pay in advance",
+    "Bring their grandparents' photos",
+    "Arrive fifteen minutes early",
+    "Choose clothes at home"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l3-238",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set80",
+   "skill": "conversation",
+   "focus": "conversation purpose",
+   "difficulty": "easy",
+   "text": "What is the woman looking for?",
+   "choices": [
+    "A meeting agenda",
+    "A parking space",
+    "A part-time assistant",
+    "A small office"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "l3-239",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set80",
+   "skill": "conversation",
+   "focus": "detail",
+   "difficulty": "easy",
+   "text": "What does the monthly plan include?",
+   "choices": [
+    "A receptionist",
+    "Ten hours of meeting-room use",
+    "Office furniture rental",
+    "Free parking"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l3-240",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set80",
+   "skill": "conversation",
+   "focus": "detail",
+   "difficulty": "easy",
+   "text": "What will the man do today?",
+   "choices": [
+    "Meet a client",
+    "Prepare a contract",
+    "Send an e-mail",
+    "Clean the office"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l3-241",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set81",
+   "skill": "conversation",
+   "focus": "conversation purpose",
+   "difficulty": "easy",
+   "text": "Why does the man visit the shop?",
+   "choices": [
+    "To get new lenses",
+    "To repair a watch",
+    "To choose a gift",
+    "To buy sunglasses"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l3-242",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set81",
+   "skill": "conversation",
+   "focus": "detail",
+   "difficulty": "easy",
+   "text": "How long does the faster service take?",
+   "choices": [
+    "One afternoon",
+    "Five business days",
+    "One week",
+    "Two days"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "l3-243",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set81",
+   "skill": "conversation",
+   "focus": "detail",
+   "difficulty": "medium",
+   "text": "What must the man leave at the shop?",
+   "choices": [
+    "His prescription card",
+    "His frames",
+    "A deposit",
+    "His spare glasses"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l3-244",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set82",
+   "skill": "conversation",
+   "focus": "conversation purpose",
+   "difficulty": "easy",
+   "text": "What does the woman want to schedule?",
+   "choices": [
+    "A delivery",
+    "A product demonstration",
+    "A refund",
+    "A repair visit"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l3-245",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set82",
+   "skill": "conversation",
+   "focus": "detail",
+   "difficulty": "medium",
+   "text": "When will the washing machine be delivered?",
+   "choices": [
+    "Sunday morning",
+    "Saturday morning",
+    "Saturday afternoon",
+    "Friday evening"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l3-246",
+   "section": "listening",
+   "part": 3,
+   "audioId": "lx-p3-set82",
+   "skill": "conversation",
+   "focus": "detail",
+   "difficulty": "easy",
+   "text": "What costs an additional thirty dollars?",
+   "choices": [
+    "Use of the elevator",
+    "Installation",
+    "Delivery",
+    "Removal of the old machine"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "l4-181",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set61",
+   "skill": "talk",
+   "focus": "talk purpose",
+   "difficulty": "easy",
+   "text": "What is being announced?",
+   "choices": [
+    "A pottery exhibition",
+    "Registration for a pottery course",
+    "A new community center",
+    "A kiln repair service"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l4-182",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set61",
+   "skill": "talk",
+   "focus": "detail",
+   "difficulty": "easy",
+   "text": "What is included in the course price?",
+   "choices": [
+    "Materials and kiln fees",
+    "A pottery wheel",
+    "Transportation",
+    "A textbook"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l4-183",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set61",
+   "skill": "talk",
+   "focus": "detail",
+   "difficulty": "medium",
+   "text": "Why is early registration recommended?",
+   "choices": [
+    "The website will close",
+    "Materials must be ordered",
+    "The price will increase",
+    "The class is limited to twelve students"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "l4-184",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set62",
+   "skill": "talk",
+   "focus": "talk purpose",
+   "difficulty": "easy",
+   "text": "What change is announced?",
+   "choices": [
+    "The airport will close early",
+    "The shuttle fare will increase",
+    "The shuttle stop will move",
+    "Parking will be free"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l4-185",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set62",
+   "skill": "talk",
+   "focus": "detail",
+   "difficulty": "medium",
+   "text": "How often do the shuttles depart?",
+   "choices": [
+    "Every ten minutes",
+    "Every fifteen minutes",
+    "Every thirty minutes",
+    "Every hour"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l4-186",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set62",
+   "skill": "talk",
+   "focus": "detail",
+   "difficulty": "easy",
+   "text": "What should passengers have ready?",
+   "choices": [
+    "A passport",
+    "A boarding pass",
+    "A parking ticket",
+    "A credit card"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l4-187",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set63",
+   "skill": "talk",
+   "focus": "talk purpose",
+   "difficulty": "easy",
+   "text": "What is the message mainly about?",
+   "choices": [
+    "A new evening program",
+    "A change in café menus",
+    "An aquarium renovation",
+    "A job opening"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l4-188",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set63",
+   "skill": "talk",
+   "focus": "detail",
+   "difficulty": "easy",
+   "text": "When do the guided tours begin?",
+   "choices": [
+    "At eight and nine",
+    "At nine thirty only",
+    "At five and six",
+    "At six thirty and seven thirty"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "l4-189",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set63",
+   "skill": "talk",
+   "focus": "detail",
+   "difficulty": "medium",
+   "text": "How must evening tickets be purchased?",
+   "choices": [
+    "By phone",
+    "Online in advance",
+    "At the entrance",
+    "At the café"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "l4-190",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set64",
+   "skill": "talk",
+   "focus": "talk purpose",
+   "difficulty": "easy",
+   "text": "What will happen on March first?",
+   "choices": [
+    "The lost-and-found office will move",
+    "Train fares will change",
+    "A new exit will open",
+    "The station will close"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "l4-191",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set64",
+   "skill": "talk",
+   "focus": "detail",
+   "difficulty": "easy",
+   "text": "What must people bring to claim an item?",
+   "choices": [
+    "A receipt",
+    "A train ticket",
+    "Identification",
+    "A photograph"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "l4-192",
+   "section": "listening",
+   "part": 4,
+   "audioId": "lx-p4-set64",
+   "skill": "talk",
+   "focus": "detail",
+   "difficulty": "medium",
+   "text": "When are items found on trains brought to the office?",
+   "choices": [
+    "After one week",
+    "Only on weekends",
+    "The same evening",
+    "The following day"
+   ],
+   "answer": 3
+  }
+ ],
+ "translations": {
+  "l2-151": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "金曜日の午後までです。",
+    "2階の経理部です。",
+    "出張のためのものでした。"
+   ]
+  },
+  "l2-152": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "もちろん。どのくらいの頻度で水をやればいいですか。",
+    "休暇は来週の月曜日に始まります。",
+    "窓の近くにあります。"
+   ]
+  },
+  "l2-153": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "入口で利用できます。",
+    "英語と韓国語を含む6言語です。",
+    "ツアーは約1時間かかります。"
+   ]
+  },
+  "l2-154": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "ワークショップは10時に始まります。",
+    "約20人が参加します。",
+    "ファイルで送ってください。"
+   ]
+  },
+  "l2-155": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "塗り直しをしているからです。",
+    "夕方6時までです。",
+    "正面入口の隣です。"
+   ]
+  },
+  "l2-156": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "ランは公園から始まります。",
+    "はい、掲示板にあります。",
+    "昨日5キロ走りました。"
+   ]
+  },
+  "l2-157": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "約45分です。",
+    "講演者はデザインチームの人です。",
+    "明日の朝9時です。"
+   ]
+  },
+  "l2-158": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "もちろんです。正しくはどう綴りますか。",
+    "会議は来月です。",
+    "名札は受付にあります。"
+   ]
+  },
+  "l2-159": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "火曜日の朝です。",
+    "入口の横にある緑色の容器です。",
+    "まずすすいでください。"
+   ]
+  },
+  "l2-160": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "チェックアウトは11時です。",
+    "朝食が含まれています。",
+    "はい、1時間あたり20ドルです。"
+   ]
+  },
+  "l2-161": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "パクさんが引き受けてくれました。",
+    "会議室には12人座れます。",
+    "予算について話し合いました。"
+   ]
+  },
+  "l2-162": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "番組は8時に始まります。",
+    "もちろん。いかがですか。",
+    "昨年買いました。"
+   ]
+  },
+  "l2-163": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "昨日配達されました。",
+    "洗濯室は下の階です。",
+    "購入日から2年間です。"
+   ]
+  },
+  "l2-164": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "はい、郵便受けに入っています。",
+    "荷物は2キログラムあります。",
+    "配達は通常午前中です。"
+   ]
+  },
+  "l2-165": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "最大3時間までです。",
+    "案内デスクです。",
+    "駐車場は地下です。"
+   ]
+  },
+  "l2-166": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "研修マニュアルは準備できています。",
+    "昼食後に始まります。",
+    "はい、30人が申し込んでいます。"
+   ]
+  },
+  "l2-167": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "水タンクが空だという意味です。",
+    "コーヒーはラウンジで出されます。",
+    "朝は紅茶の方が好きです。"
+   ]
+  },
+  "l2-168": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "駅は10分離れています。",
+    "2階に図書館カフェがあります。",
+    "普段は在宅で仕事をしています。"
+   ]
+  },
+  "l2-169": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "警備室です。",
+    "写真を持ってきてください。",
+    "来週の水曜日までです。"
+   ]
+  },
+  "l2-170": {
+   "text": "最も適切な応答を選んでください。",
+   "choices": [
+    "まだですが、残りわずかです。",
+    "旅行先は植物園です。",
+    "私はオンラインで買いました。"
+   ]
+  },
+  "l3-235": {
+   "text": "男性は何を予約したいですか。",
+   "choices": [
+    "結婚式場",
+    "家族写真の撮影",
+    "写真教室",
+    "印刷カレンダー"
+   ]
+  },
+  "l3-236": {
+   "text": "2時の撮影には何が含まれますか。",
+   "choices": [
+    "印刷したアルバム",
+    "無料の2回目の撮影",
+    "着替え",
+    "写真立て"
+   ]
+  },
+  "l3-237": {
+   "text": "客は何をするよう求められていますか。",
+   "choices": [
+    "前払いする",
+    "祖父母の写真を持ってくる",
+    "15分前に到着する",
+    "自宅で服を選ぶ"
+   ]
+  },
+  "l3-238": {
+   "text": "女性は何を探していますか。",
+   "choices": [
+    "会議の議題",
+    "駐車スペース",
+    "パートタイムのアシスタント",
+    "小さなオフィス"
+   ]
+  },
+  "l3-239": {
+   "text": "月額プランには何が含まれますか。",
+   "choices": [
+    "受付スタッフ",
+    "会議室10時間分の利用",
+    "オフィス家具のレンタル",
+    "無料駐車場"
+   ]
+  },
+  "l3-240": {
+   "text": "男性は今日何をしますか。",
+   "choices": [
+    "クライアントに会う",
+    "契約書を用意する",
+    "メールを送る",
+    "オフィスを掃除する"
+   ]
+  },
+  "l3-241": {
+   "text": "男性はなぜ店を訪れていますか。",
+   "choices": [
+    "新しいレンズを作るため",
+    "時計を修理するため",
+    "贈り物を選ぶため",
+    "サングラスを買うため"
+   ]
+  },
+  "l3-242": {
+   "text": "早いサービスではどのくらいかかりますか。",
+   "choices": [
+    "半日",
+    "5営業日",
+    "1週間",
+    "2日"
+   ]
+  },
+  "l3-243": {
+   "text": "男性は店に何を預けなければなりませんか。",
+   "choices": [
+    "処方箋カード",
+    "フレーム",
+    "保証金",
+    "予備の眼鏡"
+   ]
+  },
+  "l3-244": {
+   "text": "女性は何を予約したいですか。",
+   "choices": [
+    "配達",
+    "製品デモ",
+    "返金",
+    "修理訪問"
+   ]
+  },
+  "l3-245": {
+   "text": "洗濯機はいつ配達されますか。",
+   "choices": [
+    "日曜日の午前中",
+    "土曜日の午前中",
+    "土曜日の午後",
+    "金曜日の夕方"
+   ]
+  },
+  "l3-246": {
+   "text": "追加で30ドルかかるのは何ですか。",
+   "choices": [
+    "エレベーターの利用",
+    "設置",
+    "配達",
+    "古い洗濯機の撤去"
+   ]
+  },
+  "l4-181": {
+   "text": "何が告知されていますか。",
+   "choices": [
+    "陶芸展",
+    "陶芸コースの申込み",
+    "新しいコミュニティセンター",
+    "窯の修理サービス"
+   ]
+  },
+  "l4-182": {
+   "text": "受講料には何が含まれていますか。",
+   "choices": [
+    "材料費と窯の使用料",
+    "ろくろ",
+    "交通費",
+    "教科書"
+   ]
+  },
+  "l4-183": {
+   "text": "早めの申込みが推奨されるのはなぜですか。",
+   "choices": [
+    "ウェブサイトが閉まるため",
+    "材料を注文する必要があるため",
+    "料金が上がるため",
+    "定員が12名のため"
+   ]
+  },
+  "l4-184": {
+   "text": "どのような変更が告知されていますか。",
+   "choices": [
+    "空港が早く閉まる",
+    "シャトル料金が上がる",
+    "シャトルの停留所が移る",
+    "駐車場が無料になる"
+   ]
+  },
+  "l4-185": {
+   "text": "シャトルはどのくらいの頻度で発車しますか。",
+   "choices": [
+    "10分ごと",
+    "15分ごと",
+    "30分ごと",
+    "1時間ごと"
+   ]
+  },
+  "l4-186": {
+   "text": "乗客は何を用意しておくべきですか。",
+   "choices": [
+    "パスポート",
+    "搭乗券",
+    "駐車券",
+    "クレジットカード"
+   ]
+  },
+  "l4-187": {
+   "text": "このメッセージの主な内容は何ですか。",
+   "choices": [
+    "新しい夜間プログラム",
+    "カフェメニューの変更",
+    "水族館の改装",
+    "求人"
+   ]
+  },
+  "l4-188": {
+   "text": "ガイドツアーは何時に始まりますか。",
+   "choices": [
+    "8時と9時",
+    "9時30分のみ",
+    "5時と6時",
+    "6時30分と7時30分"
+   ]
+  },
+  "l4-189": {
+   "text": "夜間チケットはどのように購入しなければなりませんか。",
+   "choices": [
+    "電話で",
+    "事前にオンラインで",
+    "入口で",
+    "カフェで"
+   ]
+  },
+  "l4-190": {
+   "text": "3月1日に何が起こりますか。",
+   "choices": [
+    "遺失物取扱所が移転する",
+    "電車運賃が変わる",
+    "新しい出口が開く",
+    "駅が閉まる"
+   ]
+  },
+  "l4-191": {
+   "text": "品物を受け取るために何を持参しなければなりませんか。",
+   "choices": [
+    "領収書",
+    "乗車券",
+    "身分証明書",
+    "写真"
+   ]
+  },
+  "l4-192": {
+   "text": "電車内で見つかった品物はいつ取扱所へ運ばれますか。",
+   "choices": [
+    "1週間後",
+    "週末のみ",
+    "その日の夕方",
+    "翌日"
+   ]
+  }
+ },
+ "explanations": {
+  "l2-151": "Whereは場所を尋ねるため、提出先を示すBが適切です。Aは期限、Cは領収書の用途で、場所に答えていません。",
+  "l2-152": "依頼への承諾と頻度の確認が自然なAが正解です。Bは休暇の開始日、Cは植物の場所で、依頼への返答になっていません。",
+  "l2-153": "How many languagesには言語の数を答えるBが対応します。Aは利用場所、Cはツアーの長さです。",
+  "l2-154": "二択の質問には一方を選ぶCが答えています。Aは開始時刻、Bは参加者数です。",
+  "l2-155": "Whyには理由を答えるAが適切です。Bは時刻、Cは場所を示しています。",
+  "l2-156": "用紙の所在を答えるBが自然です。Aは開始場所、Cは自分のランニングについてで、質問に答えていません。",
+  "l2-157": "What timeには時刻を答えるCが対応します。Aは長さ、Bは講演者についてです。",
+  "l2-158": "依頼を受けて正しい綴りを尋ねるAが自然です。Bは開催時期、Cは名札の場所です。",
+  "l2-159": "Which binには容器を特定するBが答えています。Aは曜日、Cは瓶の扱い方です。",
+  "l2-160": "料金の有無を尋ねているため、金額まで示すCが適切です。Aは通常の時刻、Bは朝食についてです。",
+  "l2-161": "Whoには人を答えるAが対応します。Bは会議室の定員、Cは議題についてです。",
+  "l2-162": "Would you mindへの承諾はNot at allで表すBが自然です。Aは番組の時刻、Cは購入時期です。",
+  "l2-163": "How longには期間を答えるCが適切です。Aは配達日、Bは場所です。",
+  "l2-164": "通知の有無と場所を答えるAが自然です。Bは荷物の重さ、Cは配達時間帯です。",
+  "l2-165": "Whereには場所を答えるBが対応します。Aは時間、Cは駐車場の位置です。",
+  "l2-166": "参加者数を理由に肯定するCが提案への答えになっています。Aは資料、Bは開始時刻です。",
+  "l2-167": "ランプの意味を説明するAが正解です。Bは提供場所、Cは好みについてです。",
+  "l2-168": "場所を推薦するBが依頼に答えています。Aは駅までの距離、Cは自分の働き方です。",
+  "l2-169": "Whenには期限を答えるCが適切です。Aは場所、Bは持ち物の指示です。",
+  "l2-170": "売り切れかどうかを答えるAが自然です。Bは行き先、Cは購入方法です。",
+  "l3-235": "男性は冒頭でfamily portrait sessionを予約したいと言っています。アルバムは撮影に含まれるもので、予約対象そのものではありません。",
+  "l3-236": "女性がThe two o'clock session includes a printed albumと言っています。着替えは希望する場合に持参するものです。",
+  "l3-237": "背景を選ぶため15分前に来るよう案内されています。前払いや写真持参の指示はありません。",
+  "l3-238": "冒頭で3人チーム用のsmall officeを探していると言っています。駐車場情報は見学のための依頼です。",
+  "l3-239": "個室、Wi-Fi、会議室10時間分の利用が含まれると説明されています。駐車場が無料とは言っていません。",
+  "l3-240": "住所と駐車場情報を本日メールすると約束しています。契約書の準備には触れていません。",
+  "l3-241": "処方箋が変わったため新しいレンズが必要だと言っています。",
+  "l3-242": "通常は5営業日ですが、追加料金の早い方法では2日で仕上がります。",
+  "l3-243": "女性がYou'll need to leave the frames with usと言っています。予備の眼鏡は自宅にあるものです。",
+  "l3-244": "注文した洗濯機を土曜日に配達できるか尋ねています。",
+  "l3-245": "午前中は満杯のため、午後2時から4時の配達になりました。金曜夕方は確認メッセージの送信時刻です。",
+  "l3-246": "設置は含まれ、古い洗濯機の撤去だけが追加料金です。",
+  "l4-181": "春の陶芸コースの申込み開始を案内しています。",
+  "l4-182": "All materials and kiln fees are includedと明言されています。",
+  "l4-183": "定員12名であることが理由として述べられています。",
+  "l4-184": "停留所が第1ターミナルから新しい交通センターへ移ります。",
+  "l4-185": "15分ごとに発車します。10分は長期駐車場までの所要時間です。",
+  "l4-186": "乗車時にparking ticketを用意するよう案内されています。",
+  "l4-187": "新しい夜間プログラムの開始と内容を案内しています。",
+  "l4-188": "ツアーは6時30分と7時30分に実施されます。",
+  "l4-189": "事前にオンライン購入が必要で、昼間チケットは5時以降使えません。",
+  "l4-190": "遺失物取扱所が東口から西口へ移転します。",
+  "l4-191": "identificationの持参と品物の詳しい説明が求められています。",
+  "l4-192": "the following day、つまり翌日に運ばれると案内されています。"
+ },
+ "listeningAudio": {
+  "l2-151": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Where should I submit the travel receipts? A. By Friday afternoon. B. To the finance office on the second floor. C. They were for a business trip."
+    }
+   ],
+   "jaSegments": [
+    "出張の領収書はどこに提出すればいいですか。 A. 金曜日の午後までです。 B. 2階の経理部です。 C. 出張のためのものでした。"
+   ]
+  },
+  "l2-152": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Could you water the plants while I'm on vacation? A. Sure. How often should I water them? B. The vacation starts next Monday. C. They are near the window."
+    }
+   ],
+   "jaSegments": [
+    "休暇の間、植物に水をやってもらえますか。 A. もちろん。どのくらいの頻度で水をやればいいですか。 B. 休暇は来週の月曜日に始まります。 C. 窓の近くにあります。"
+   ]
+  },
+  "l2-153": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "How many languages does the museum audio guide support? A. It is available at the entrance. B. Six, including English and Korean. C. The tour lasts about an hour."
+    }
+   ],
+   "jaSegments": [
+    "博物館の音声ガイドは何言語に対応していますか。 A. 入口で利用できます。 B. 英語と韓国語を含む6言語です。 C. ツアーは約1時間かかります。"
+   ]
+  },
+  "l2-154": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Would you like the workshop materials printed or sent as a file? A. The workshop begins at ten. B. About twenty people will attend. C. Please send them as a file."
+    }
+   ],
+   "jaSegments": [
+    "ワークショップの資料は印刷とファイル送信のどちらがいいですか。 A. ワークショップは10時に始まります。 B. 約20人が参加します。 C. ファイルで送ってください。"
+   ]
+  },
+  "l2-155": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Why is the visitor parking area closed today? A. Because it is being repainted. B. Until six in the evening. C. Next to the main entrance."
+    }
+   ],
+   "jaSegments": [
+    "今日、来客用駐車場が閉まっているのはなぜですか。 A. 塗り直しをしているからです。 B. 夕方6時までです。 C. 正面入口の隣です。"
+   ]
+  },
+  "l2-156": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Have you seen the sign-up sheet for the charity run? A. The run starts at the park. B. Yes, it's on the notice board. C. I ran five kilometers yesterday."
+    }
+   ],
+   "jaSegments": [
+    "チャリティーランの申込用紙を見ましたか。 A. ランは公園から始まります。 B. はい、掲示板にあります。 C. 昨日5キロ走りました。"
+   ]
+  },
+  "l2-157": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "What time does the webinar recording become available? A. About forty-five minutes. B. The speaker is from the design team. C. Tomorrow morning at nine."
+    }
+   ],
+   "jaSegments": [
+    "ウェビナーの録画は何時に見られるようになりますか。 A. 約45分です。 B. 講演者はデザインチームの人です。 C. 明日の朝9時です。"
+   ]
+  },
+  "l2-158": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Could you check the spelling of my name on the conference badge? A. Of course. How should it be spelled? B. The conference is next month. C. Badges are at the registration desk."
+    }
+   ],
+   "jaSegments": [
+    "会議の名札に書かれた私の名前の綴りを確認してもらえますか。 A. もちろんです。正しくはどう綴りますか。 B. 会議は来月です。 C. 名札は受付にあります。"
+   ]
+  },
+  "l2-159": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Which recycling bin should I use for glass bottles? A. On Tuesday mornings. B. The green one beside the entrance. C. Please rinse them first."
+    }
+   ],
+   "jaSegments": [
+    "ガラス瓶はどのリサイクル容器に入れればいいですか。 A. 火曜日の朝です。 B. 入口の横にある緑色の容器です。 C. まずすすいでください。"
+   ]
+  },
+  "l2-160": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Is there a fee for late checkout at this hotel? A. Checkout is at eleven. B. Breakfast is included. C. Yes, it's twenty dollars per hour."
+    }
+   ],
+   "jaSegments": [
+    "このホテルではレイトチェックアウトに料金がかかりますか。 A. チェックアウトは11時です。 B. 朝食が含まれています。 C. はい、1時間あたり20ドルです。"
+   ]
+  },
+  "l2-161": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Who will take the minutes at today's meeting? A. Ms. Park volunteered to do it. B. The meeting room seats twelve. C. We discussed the budget."
+    }
+   ],
+   "jaSegments": [
+    "今日の会議では誰が議事録を取りますか。 A. パクさんが引き受けてくれました。 B. 会議室には12人座れます。 C. 予算について話し合いました。"
+   ]
+  },
+  "l2-162": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Would you mind lowering the volume of the television? A. The program starts at eight. B. Not at all. Is this better? C. I bought it last year."
+    }
+   ],
+   "jaSegments": [
+    "テレビの音量を下げてもらえますか。 A. 番組は8時に始まります。 B. もちろん。いかがですか。 C. 昨年買いました。"
+   ]
+  },
+  "l2-163": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "How long is the warranty on this washing machine? A. It was delivered yesterday. B. The laundry room is downstairs. C. Two years from the purchase date."
+    }
+   ],
+   "jaSegments": [
+    "この洗濯機の保証期間はどのくらいですか。 A. 昨日配達されました。 B. 洗濯室は下の階です。 C. 購入日から2年間です。"
+   ]
+  },
+  "l2-164": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Did the courier leave a notice about the missed delivery? A. Yes, it's in your mailbox. B. The package weighs two kilograms. C. Delivery is usually in the morning."
+    }
+   ],
+   "jaSegments": [
+    "宅配業者は不在配達の通知を残しましたか。 A. はい、郵便受けに入っています。 B. 荷物は2キログラムあります。 C. 配達は通常午前中です。"
+   ]
+  },
+  "l2-165": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Where can I get my parking ticket validated? A. For up to three hours. B. At the information desk. C. The parking lot is underground."
+    }
+   ],
+   "jaSegments": [
+    "駐車券の認証はどこで受けられますか。 A. 最大3時間までです。 B. 案内デスクです。 C. 駐車場は地下です。"
+   ]
+  },
+  "l2-166": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Should we book the larger meeting room for the training? A. The training manual is ready. B. It starts after lunch. C. Yes, thirty people have signed up."
+    }
+   ],
+   "jaSegments": [
+    "研修用に大きめの会議室を予約した方がいいですか。 A. 研修マニュアルは準備できています。 B. 昼食後に始まります。 C. はい、30人が申し込んでいます。"
+   ]
+  },
+  "l2-167": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "What does the red light on the coffee machine mean? A. It means the water tank is empty. B. Coffee is served in the lounge. C. I prefer tea in the morning."
+    }
+   ],
+   "jaSegments": [
+    "コーヒーマシンの赤いランプは何を意味しますか。 A. 水タンクが空だという意味です。 B. コーヒーはラウンジで出されます。 C. 朝は紅茶の方が好きです。"
+   ]
+  },
+  "l2-168": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Could you recommend a quiet place to work near the station? A. The station is ten minutes away. B. There's a library café on the second floor. C. I usually work from home."
+    }
+   ],
+   "jaSegments": [
+    "駅の近くで静かに仕事ができる場所をおすすめしてもらえますか。 A. 駅は10分離れています。 B. 2階に図書館カフェがあります。 C. 普段は在宅で仕事をしています。"
+   ]
+  },
+  "l2-169": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "When will the new employee ID cards be ready? A. At the security office. B. Please bring a photo. C. By next Wednesday."
+    }
+   ],
+   "jaSegments": [
+    "新しい社員証はいつできあがりますか。 A. 警備室です。 B. 写真を持ってきてください。 C. 来週の水曜日までです。"
+   ]
+  },
+  "l2-170": {
+   "segments": [
+    {
+     "role": "narrator",
+     "text": "Have the tickets for the company outing sold out? A. Not yet, but only a few are left. B. The outing is at the botanical garden. C. I bought mine online."
+    }
+   ],
+   "jaSegments": [
+    "社員旅行のチケットは売り切れましたか。 A. まだですが、残りわずかです。 B. 旅行先は植物園です。 C. 私はオンラインで買いました。"
+   ]
+  },
+  "lx-p3-set79": {
+   "segments": [
+    {
+     "role": "speakerA",
+     "text": "Hello, I'd like to book a family portrait session for next Sunday afternoon."
+    },
+    {
+     "role": "speakerB",
+     "text": "We have openings at two and at four. The two o'clock session includes a printed album."
+    },
+    {
+     "role": "speakerA",
+     "text": "Let's take the two o'clock one. There will be six of us, including my grandparents."
+    },
+    {
+     "role": "speakerB",
+     "text": "That's fine. Please arrive fifteen minutes early so we can choose a background."
+    },
+    {
+     "role": "speakerA",
+     "text": "Should we bring a change of clothes?"
+    },
+    {
+     "role": "speakerB",
+     "text": "Only if you'd like a second style. The session lasts about forty minutes."
+    }
+   ],
+   "jaSegments": [
+    "男性：こんにちは、来週の日曜日の午後に家族写真の撮影を予約したいのですが。",
+    "女性：2時と4時に空きがあります。2時の撮影には印刷したアルバムが含まれます。",
+    "男性：2時の方でお願いします。祖父母を含めて6人です。",
+    "女性：かしこまりました。背景を選べるよう、15分前にお越しください。",
+    "男性：着替えを持っていった方がいいですか。",
+    "女性：2つ目のスタイルをご希望の場合だけです。撮影は約40分かかります。"
+   ]
+  },
+  "lx-p3-set80": {
+   "segments": [
+    {
+     "role": "speakerA",
+     "text": "I'm looking for a small office for our three-person team. Do you offer monthly plans?"
+    },
+    {
+     "role": "speakerB",
+     "text": "Yes. The monthly plan includes a private room, Wi-Fi, and ten hours of meeting-room use."
+    },
+    {
+     "role": "speakerA",
+     "text": "We usually meet clients twice a week, so that should be enough. Can we start in February?"
+    },
+    {
+     "role": "speakerB",
+     "text": "A room on the third floor will be available then. Would you like to tour it this Friday?"
+    },
+    {
+     "role": "speakerA",
+     "text": "Friday morning works for me. Please send the address and parking information."
+    },
+    {
+     "role": "speakerB",
+     "text": "Certainly. I'll e-mail them today."
+    }
+   ],
+   "jaSegments": [
+    "女性：3人のチーム用の小さなオフィスを探しています。月額プランはありますか。",
+    "男性：はい。月額プランには個室、Wi-Fi、会議室10時間分の利用が含まれます。",
+    "女性：通常週2回クライアントと会うので、それで十分そうです。2月から始められますか。",
+    "男性：その頃、3階の部屋が空きます。今週の金曜日に見学しますか。",
+    "女性：金曜日の午前中が都合いいです。住所と駐車場の情報を送ってください。",
+    "男性：かしこまりました。本日メールでお送りします。"
+   ]
+  },
+  "lx-p3-set81": {
+   "segments": [
+    {
+     "role": "speakerA",
+     "text": "Excuse me, I need new lenses for my glasses. My prescription changed last week."
+    },
+    {
+     "role": "speakerB",
+     "text": "We can fit new lenses into your current frames. It usually takes five business days."
+    },
+    {
+     "role": "speakerA",
+     "text": "Is there a faster option? I travel for work next Monday."
+    },
+    {
+     "role": "speakerB",
+     "text": "For an extra fee, we can finish them in two days. You'll need to leave the frames with us."
+    },
+    {
+     "role": "speakerA",
+     "text": "That's fine. I have a spare pair at home."
+    },
+    {
+     "role": "speakerB",
+     "text": "Great. We'll call you when they are ready for pickup."
+    }
+   ],
+   "jaSegments": [
+    "男性：すみません、眼鏡のレンズを新しくしたいのですが。先週、処方箋が変わりました。",
+    "女性：今のフレームに新しいレンズを入れられます。通常5営業日かかります。",
+    "男性：もっと早い方法はありますか。来週の月曜日に仕事で出張します。",
+    "女性：追加料金で2日で仕上げられます。フレームをお預かりする必要があります。",
+    "男性：大丈夫です。自宅に予備の眼鏡があります。",
+    "女性：承知しました。受け取り可能になりましたらお電話します。"
+   ]
+  },
+  "lx-p3-set82": {
+   "segments": [
+    {
+     "role": "speakerA",
+     "text": "Hello, I'm calling about the washing machine I ordered yesterday. Can it be delivered on Saturday?"
+    },
+    {
+     "role": "speakerB",
+     "text": "Saturday morning is fully booked, but we can deliver between two and four in the afternoon."
+    },
+    {
+     "role": "speakerA",
+     "text": "That works. Will the delivery team install it and take away the old machine?"
+    },
+    {
+     "role": "speakerB",
+     "text": "Installation is included. Removal of the old machine costs an additional thirty dollars."
+    },
+    {
+     "role": "speakerA",
+     "text": "Please add the removal service. The building has an elevator, so access is easy."
+    },
+    {
+     "role": "speakerB",
+     "text": "Thank you. We'll send a confirmation message on Friday evening."
+    }
+   ],
+   "jaSegments": [
+    "女性：こんにちは、昨日注文した洗濯機について電話しています。土曜日に配達できますか。",
+    "男性：土曜日の午前中は予約でいっぱいですが、午後2時から4時の間に配達できます。",
+    "女性：それで大丈夫です。配達チームが設置して、古い洗濯機を持ち帰ってくれますか。",
+    "男性：設置は含まれています。古い洗濯機の撤去は追加で30ドルかかります。",
+    "女性：撤去サービスも追加してください。建物にはエレベーターがあるので、搬入は簡単です。",
+    "男性：ありがとうございます。金曜日の夕方に確認メッセージをお送りします。"
+   ]
+  },
+  "lx-p4-set61": {
+   "segments": [
+    {
+     "role": "speakerA",
+     "text": "Welcome to the Riverside Community Center. Registration for our spring pottery course opens next Monday."
+    },
+    {
+     "role": "speakerA",
+     "text": "The course meets every Wednesday evening for eight weeks and is designed for beginners. All materials and kiln fees are included in the course price."
+    },
+    {
+     "role": "speakerA",
+     "text": "Class size is limited to twelve students, so early registration is recommended. You can register at the front desk or through our website."
+    },
+    {
+     "role": "speakerA",
+     "text": "Please note that the first class will begin on April ninth in Studio B on the second floor."
+    }
+   ],
+   "jaSegments": [
+    "リバーサイド・コミュニティセンターへようこそ。春の陶芸コースの申込みは来週の月曜日に始まります。",
+    "コースは8週間、毎週水曜日の夕方に開かれ、初心者向けです。材料費と窯の使用料はすべて受講料に含まれています。",
+    "定員は12名のため、早めの申込みをおすすめします。受付またはウェブサイトから申し込めます。",
+    "初回授業は4月9日に2階のスタジオBで始まりますのでご注意ください。"
+   ]
+  },
+  "lx-p4-set62": {
+   "segments": [
+    {
+     "role": "speakerA",
+     "text": "Attention, passengers using the airport parking shuttle. Starting tomorrow, the shuttle stop will move from Terminal One to the new transportation center."
+    },
+    {
+     "role": "speakerA",
+     "text": "Shuttles will depart every fifteen minutes between five in the morning and midnight. The ride to the long-term parking area takes about ten minutes."
+    },
+    {
+     "role": "speakerA",
+     "text": "Please have your parking ticket ready when you board. Passengers with large luggage may use the storage area at the back of the shuttle."
+    },
+    {
+     "role": "speakerA",
+     "text": "Signs inside Terminal One will guide you to the new stop."
+    }
+   ],
+   "jaSegments": [
+    "空港駐車場シャトルをご利用のお客様にお知らせします。明日から、シャトルの停留所は第1ターミナルから新しい交通センターへ移ります。",
+    "シャトルは午前5時から深夜0時まで15分ごとに発車します。長期駐車場までは約10分かかります。",
+    "乗車の際は駐車券をご用意ください。大きな荷物をお持ちの方は、シャトル後部の荷物置き場をご利用いただけます。",
+    "第1ターミナル内の案内表示が新しい停留所へご案内します。"
+   ]
+  },
+  "lx-p4-set63": {
+   "segments": [
+    {
+     "role": "speakerA",
+     "text": "Hello, this is a message from the Northgate Aquarium. Our new evening program, Ocean After Dark, begins this Friday."
+    },
+    {
+     "role": "speakerA",
+     "text": "The aquarium will remain open until nine in the evening, with guided tours at six thirty and seven thirty. The tours focus on animals that are active at night."
+    },
+    {
+     "role": "speakerA",
+     "text": "Tickets for the evening program must be purchased online in advance. Regular daytime tickets cannot be used after five o'clock."
+    },
+    {
+     "role": "speakerA",
+     "text": "The café will also stay open, serving drinks and light meals until eight thirty."
+    }
+   ],
+   "jaSegments": [
+    "こんにちは、ノースゲート水族館からのお知らせです。新しい夜間プログラム「Ocean After Dark」が今週の金曜日に始まります。",
+    "水族館は夜9時まで開館し、6時30分と7時30分にガイドツアーがあります。ツアーでは夜に活動する動物を取り上げます。",
+    "夜間プログラムのチケットは事前にオンラインで購入する必要があります。通常の昼間チケットは5時以降使用できません。",
+    "カフェも営業を続け、8時30分まで飲み物と軽食を提供します。"
+   ]
+  },
+  "lx-p4-set64": {
+   "segments": [
+    {
+     "role": "speakerA",
+     "text": "This is an announcement for all station users. The lost-and-found office will move from the east exit to the west exit on March first."
+    },
+    {
+     "role": "speakerA",
+     "text": "The office will be open from seven in the morning until ten in the evening every day. To claim an item, please bring identification and describe the item in detail."
+    },
+    {
+     "role": "speakerA",
+     "text": "Items found on trains are brought to the office the following day. Perishable food items are kept for only one day."
+    },
+    {
+     "role": "speakerA",
+     "text": "For items lost more than a week ago, please contact the railway's central lost-and-found center."
+    }
+   ],
+   "jaSegments": [
+    "駅をご利用の皆様にお知らせします。遺失物取扱所は3月1日に東口から西口へ移転します。",
+    "取扱所は毎日午前7時から夜10時まで開いています。品物を受け取る際は、身分証明書を持参し、品物の特徴を詳しくお伝えください。",
+    "電車内で見つかった品物は翌日に取扱所へ運ばれます。腐りやすい食品は1日だけ保管されます。",
+    "1週間以上前に失くした品物については、鉄道会社の中央遺失物センターへご連絡ください。"
+   ]
+  }
+ },
+ "hqListeningAudio": {
+  "l2-151": {
+   "question": [
+    "audio/p2-151-question.mp3",
+    "audio/p2-151-answers.mp3"
+   ]
+  },
+  "l2-152": {
+   "question": [
+    "audio/p2-152-question.mp3",
+    "audio/p2-152-answers.mp3"
+   ]
+  },
+  "l2-153": {
+   "question": [
+    "audio/p2-153-question.mp3",
+    "audio/p2-153-answers.mp3"
+   ]
+  },
+  "l2-154": {
+   "question": [
+    "audio/p2-154-question.mp3",
+    "audio/p2-154-answers.mp3"
+   ]
+  },
+  "l2-155": {
+   "question": [
+    "audio/p2-155-question.mp3",
+    "audio/p2-155-answers.mp3"
+   ]
+  },
+  "l2-156": {
+   "question": [
+    "audio/p2-156-question.mp3",
+    "audio/p2-156-answers.mp3"
+   ]
+  },
+  "l2-157": {
+   "question": [
+    "audio/p2-157-question.mp3",
+    "audio/p2-157-answers.mp3"
+   ]
+  },
+  "l2-158": {
+   "question": [
+    "audio/p2-158-question.mp3",
+    "audio/p2-158-answers.mp3"
+   ]
+  },
+  "l2-159": {
+   "question": [
+    "audio/p2-159-question.mp3",
+    "audio/p2-159-answers.mp3"
+   ]
+  },
+  "l2-160": {
+   "question": [
+    "audio/p2-160-question.mp3",
+    "audio/p2-160-answers.mp3"
+   ]
+  },
+  "l2-161": {
+   "question": [
+    "audio/p2-161-question.mp3",
+    "audio/p2-161-answers.mp3"
+   ]
+  },
+  "l2-162": {
+   "question": [
+    "audio/p2-162-question.mp3",
+    "audio/p2-162-answers.mp3"
+   ]
+  },
+  "l2-163": {
+   "question": [
+    "audio/p2-163-question.mp3",
+    "audio/p2-163-answers.mp3"
+   ]
+  },
+  "l2-164": {
+   "question": [
+    "audio/p2-164-question.mp3",
+    "audio/p2-164-answers.mp3"
+   ]
+  },
+  "l2-165": {
+   "question": [
+    "audio/p2-165-question.mp3",
+    "audio/p2-165-answers.mp3"
+   ]
+  },
+  "l2-166": {
+   "question": [
+    "audio/p2-166-question.mp3",
+    "audio/p2-166-answers.mp3"
+   ]
+  },
+  "l2-167": {
+   "question": [
+    "audio/p2-167-question.mp3",
+    "audio/p2-167-answers.mp3"
+   ]
+  },
+  "l2-168": {
+   "question": [
+    "audio/p2-168-question.mp3",
+    "audio/p2-168-answers.mp3"
+   ]
+  },
+  "l2-169": {
+   "question": [
+    "audio/p2-169-question.mp3",
+    "audio/p2-169-answers.mp3"
+   ]
+  },
+  "l2-170": {
+   "question": [
+    "audio/p2-170-question.mp3",
+    "audio/p2-170-answers.mp3"
+   ]
+  },
+  "l3-235": {
+   "passage": [
+    "audio/p3-set79-line01.mp3",
+    "audio/p3-set79-line02.mp3",
+    "audio/p3-set79-line03.mp3",
+    "audio/p3-set79-line04.mp3",
+    "audio/p3-set79-line05.mp3",
+    "audio/p3-set79-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set79-q01.mp3"
+   ]
+  },
+  "l3-236": {
+   "passage": [
+    "audio/p3-set79-line01.mp3",
+    "audio/p3-set79-line02.mp3",
+    "audio/p3-set79-line03.mp3",
+    "audio/p3-set79-line04.mp3",
+    "audio/p3-set79-line05.mp3",
+    "audio/p3-set79-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set79-q02.mp3"
+   ]
+  },
+  "l3-237": {
+   "passage": [
+    "audio/p3-set79-line01.mp3",
+    "audio/p3-set79-line02.mp3",
+    "audio/p3-set79-line03.mp3",
+    "audio/p3-set79-line04.mp3",
+    "audio/p3-set79-line05.mp3",
+    "audio/p3-set79-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set79-q03.mp3"
+   ]
+  },
+  "l3-238": {
+   "passage": [
+    "audio/p3-set80-line01.mp3",
+    "audio/p3-set80-line02.mp3",
+    "audio/p3-set80-line03.mp3",
+    "audio/p3-set80-line04.mp3",
+    "audio/p3-set80-line05.mp3",
+    "audio/p3-set80-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set80-q01.mp3"
+   ]
+  },
+  "l3-239": {
+   "passage": [
+    "audio/p3-set80-line01.mp3",
+    "audio/p3-set80-line02.mp3",
+    "audio/p3-set80-line03.mp3",
+    "audio/p3-set80-line04.mp3",
+    "audio/p3-set80-line05.mp3",
+    "audio/p3-set80-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set80-q02.mp3"
+   ]
+  },
+  "l3-240": {
+   "passage": [
+    "audio/p3-set80-line01.mp3",
+    "audio/p3-set80-line02.mp3",
+    "audio/p3-set80-line03.mp3",
+    "audio/p3-set80-line04.mp3",
+    "audio/p3-set80-line05.mp3",
+    "audio/p3-set80-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set80-q03.mp3"
+   ]
+  },
+  "l3-241": {
+   "passage": [
+    "audio/p3-set81-line01.mp3",
+    "audio/p3-set81-line02.mp3",
+    "audio/p3-set81-line03.mp3",
+    "audio/p3-set81-line04.mp3",
+    "audio/p3-set81-line05.mp3",
+    "audio/p3-set81-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set81-q01.mp3"
+   ]
+  },
+  "l3-242": {
+   "passage": [
+    "audio/p3-set81-line01.mp3",
+    "audio/p3-set81-line02.mp3",
+    "audio/p3-set81-line03.mp3",
+    "audio/p3-set81-line04.mp3",
+    "audio/p3-set81-line05.mp3",
+    "audio/p3-set81-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set81-q02.mp3"
+   ]
+  },
+  "l3-243": {
+   "passage": [
+    "audio/p3-set81-line01.mp3",
+    "audio/p3-set81-line02.mp3",
+    "audio/p3-set81-line03.mp3",
+    "audio/p3-set81-line04.mp3",
+    "audio/p3-set81-line05.mp3",
+    "audio/p3-set81-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set81-q03.mp3"
+   ]
+  },
+  "l3-244": {
+   "passage": [
+    "audio/p3-set82-line01.mp3",
+    "audio/p3-set82-line02.mp3",
+    "audio/p3-set82-line03.mp3",
+    "audio/p3-set82-line04.mp3",
+    "audio/p3-set82-line05.mp3",
+    "audio/p3-set82-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set82-q01.mp3"
+   ]
+  },
+  "l3-245": {
+   "passage": [
+    "audio/p3-set82-line01.mp3",
+    "audio/p3-set82-line02.mp3",
+    "audio/p3-set82-line03.mp3",
+    "audio/p3-set82-line04.mp3",
+    "audio/p3-set82-line05.mp3",
+    "audio/p3-set82-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set82-q02.mp3"
+   ]
+  },
+  "l3-246": {
+   "passage": [
+    "audio/p3-set82-line01.mp3",
+    "audio/p3-set82-line02.mp3",
+    "audio/p3-set82-line03.mp3",
+    "audio/p3-set82-line04.mp3",
+    "audio/p3-set82-line05.mp3",
+    "audio/p3-set82-line06.mp3"
+   ],
+   "question": [
+    "audio/p3-set82-q03.mp3"
+   ]
+  },
+  "l4-181": {
+   "passage": [
+    "audio/p4-set61-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set61-q01.mp3"
+   ]
+  },
+  "l4-182": {
+   "passage": [
+    "audio/p4-set61-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set61-q02.mp3"
+   ]
+  },
+  "l4-183": {
+   "passage": [
+    "audio/p4-set61-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set61-q03.mp3"
+   ]
+  },
+  "l4-184": {
+   "passage": [
+    "audio/p4-set62-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set62-q01.mp3"
+   ]
+  },
+  "l4-185": {
+   "passage": [
+    "audio/p4-set62-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set62-q02.mp3"
+   ]
+  },
+  "l4-186": {
+   "passage": [
+    "audio/p4-set62-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set62-q03.mp3"
+   ]
+  },
+  "l4-187": {
+   "passage": [
+    "audio/p4-set63-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set63-q01.mp3"
+   ]
+  },
+  "l4-188": {
+   "passage": [
+    "audio/p4-set63-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set63-q02.mp3"
+   ]
+  },
+  "l4-189": {
+   "passage": [
+    "audio/p4-set63-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set63-q03.mp3"
+   ]
+  },
+  "l4-190": {
+   "passage": [
+    "audio/p4-set64-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set64-q01.mp3"
+   ]
+  },
+  "l4-191": {
+   "passage": [
+    "audio/p4-set64-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set64-q02.mp3"
+   ]
+  },
+  "l4-192": {
+   "passage": [
+    "audio/p4-set64-talk.mp3"
+   ],
+   "question": [
+    "audio/p4-set64-q03.mp3"
+   ]
+  }
+ },
+ "audioScripts": {
+  "audio/p2-151-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Where should I submit the travel receipts?"
+  },
+  "audio/p2-151-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. By Friday afternoon. B. To the finance office on the second floor. C. They were for a business trip."
+  },
+  "audio/p2-152-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Could you water the plants while I'm on vacation?"
+  },
+  "audio/p2-152-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. Sure. How often should I water them? B. The vacation starts next Monday. C. They are near the window."
+  },
+  "audio/p2-153-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "How many languages does the museum audio guide support?"
+  },
+  "audio/p2-153-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. It is available at the entrance. B. Six, including English and Korean. C. The tour lasts about an hour."
+  },
+  "audio/p2-154-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Would you like the workshop materials printed or sent as a file?"
+  },
+  "audio/p2-154-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. The workshop begins at ten. B. About twenty people will attend. C. Please send them as a file."
+  },
+  "audio/p2-155-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Why is the visitor parking area closed today?"
+  },
+  "audio/p2-155-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. Because it is being repainted. B. Until six in the evening. C. Next to the main entrance."
+  },
+  "audio/p2-156-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Have you seen the sign-up sheet for the charity run?"
+  },
+  "audio/p2-156-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. The run starts at the park. B. Yes, it's on the notice board. C. I ran five kilometers yesterday."
+  },
+  "audio/p2-157-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "What time does the webinar recording become available?"
+  },
+  "audio/p2-157-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. About forty-five minutes. B. The speaker is from the design team. C. Tomorrow morning at nine."
+  },
+  "audio/p2-158-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Could you check the spelling of my name on the conference badge?"
+  },
+  "audio/p2-158-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. Of course. How should it be spelled? B. The conference is next month. C. Badges are at the registration desk."
+  },
+  "audio/p2-159-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Which recycling bin should I use for glass bottles?"
+  },
+  "audio/p2-159-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. On Tuesday mornings. B. The green one beside the entrance. C. Please rinse them first."
+  },
+  "audio/p2-160-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Is there a fee for late checkout at this hotel?"
+  },
+  "audio/p2-160-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. Checkout is at eleven. B. Breakfast is included. C. Yes, it's twenty dollars per hour."
+  },
+  "audio/p2-161-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Who will take the minutes at today's meeting?"
+  },
+  "audio/p2-161-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. Ms. Park volunteered to do it. B. The meeting room seats twelve. C. We discussed the budget."
+  },
+  "audio/p2-162-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Would you mind lowering the volume of the television?"
+  },
+  "audio/p2-162-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. The program starts at eight. B. Not at all. Is this better? C. I bought it last year."
+  },
+  "audio/p2-163-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "How long is the warranty on this washing machine?"
+  },
+  "audio/p2-163-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. It was delivered yesterday. B. The laundry room is downstairs. C. Two years from the purchase date."
+  },
+  "audio/p2-164-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Did the courier leave a notice about the missed delivery?"
+  },
+  "audio/p2-164-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. Yes, it's in your mailbox. B. The package weighs two kilograms. C. Delivery is usually in the morning."
+  },
+  "audio/p2-165-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Where can I get my parking ticket validated?"
+  },
+  "audio/p2-165-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. For up to three hours. B. At the information desk. C. The parking lot is underground."
+  },
+  "audio/p2-166-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Should we book the larger meeting room for the training?"
+  },
+  "audio/p2-166-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. The training manual is ready. B. It starts after lunch. C. Yes, thirty people have signed up."
+  },
+  "audio/p2-167-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "What does the red light on the coffee machine mean?"
+  },
+  "audio/p2-167-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. It means the water tank is empty. B. Coffee is served in the lounge. C. I prefer tea in the morning."
+  },
+  "audio/p2-168-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Could you recommend a quiet place to work near the station?"
+  },
+  "audio/p2-168-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. The station is ten minutes away. B. There's a library café on the second floor. C. I usually work from home."
+  },
+  "audio/p2-169-question.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "When will the new employee ID cards be ready?"
+  },
+  "audio/p2-169-answers.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "A. At the security office. B. Please bring a photo. C. By next Wednesday."
+  },
+  "audio/p2-170-question.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Have the tickets for the company outing sold out?"
+  },
+  "audio/p2-170-answers.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A. Not yet, but only a few are left. B. The outing is at the botanical garden. C. I bought mine online."
+  },
+  "audio/p3-set79-line01.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Hello, I'd like to book a family portrait session for next Sunday afternoon."
+  },
+  "audio/p3-set79-line02.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "We have openings at two and at four. The two o'clock session includes a printed album."
+  },
+  "audio/p3-set79-line03.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Let's take the two o'clock one. There will be six of us, including my grandparents."
+  },
+  "audio/p3-set79-line04.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "That's fine. Please arrive fifteen minutes early so we can choose a background."
+  },
+  "audio/p3-set79-line05.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Should we bring a change of clothes?"
+  },
+  "audio/p3-set79-line06.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Only if you'd like a second style. The session lasts about forty minutes."
+  },
+  "audio/p3-set79-q01.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. What does the man want to book? A. A wedding venue B. A family portrait session C. A photography class D. A printed calendar"
+  },
+  "audio/p3-set79-q02.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. What is included in the two o'clock session? A. A printed album B. A free second session C. A change of clothes D. A photo frame"
+  },
+  "audio/p3-set79-q03.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. What are the customers asked to do? A. Pay in advance B. Bring their grandparents' photos C. Arrive fifteen minutes early D. Choose clothes at home"
+  },
+  "audio/p3-set80-line01.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "I'm looking for a small office for our three-person team. Do you offer monthly plans?"
+  },
+  "audio/p3-set80-line02.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Yes. The monthly plan includes a private room, Wi-Fi, and ten hours of meeting-room use."
+  },
+  "audio/p3-set80-line03.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "We usually meet clients twice a week, so that should be enough. Can we start in February?"
+  },
+  "audio/p3-set80-line04.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "A room on the third floor will be available then. Would you like to tour it this Friday?"
+  },
+  "audio/p3-set80-line05.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Friday morning works for me. Please send the address and parking information."
+  },
+  "audio/p3-set80-line06.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Certainly. I'll e-mail them today."
+  },
+  "audio/p3-set80-q01.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. What is the woman looking for? A. A meeting agenda B. A parking space C. A part-time assistant D. A small office"
+  },
+  "audio/p3-set80-q02.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. What does the monthly plan include? A. A receptionist B. Ten hours of meeting-room use C. Office furniture rental D. Free parking"
+  },
+  "audio/p3-set80-q03.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. What will the man do today? A. Meet a client B. Prepare a contract C. Send an e-mail D. Clean the office"
+  },
+  "audio/p3-set81-line01.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Excuse me, I need new lenses for my glasses. My prescription changed last week."
+  },
+  "audio/p3-set81-line02.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "We can fit new lenses into your current frames. It usually takes five business days."
+  },
+  "audio/p3-set81-line03.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Is there a faster option? I travel for work next Monday."
+  },
+  "audio/p3-set81-line04.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "For an extra fee, we can finish them in two days. You'll need to leave the frames with us."
+  },
+  "audio/p3-set81-line05.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "That's fine. I have a spare pair at home."
+  },
+  "audio/p3-set81-line06.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Great. We'll call you when they are ready for pickup."
+  },
+  "audio/p3-set81-q01.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. Why does the man visit the shop? A. To get new lenses B. To repair a watch C. To choose a gift D. To buy sunglasses"
+  },
+  "audio/p3-set81-q02.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. How long does the faster service take? A. One afternoon B. Five business days C. One week D. Two days"
+  },
+  "audio/p3-set81-q03.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. What must the man leave at the shop? A. His prescription card B. His frames C. A deposit D. His spare glasses"
+  },
+  "audio/p3-set82-line01.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Hello, I'm calling about the washing machine I ordered yesterday. Can it be delivered on Saturday?"
+  },
+  "audio/p3-set82-line02.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Saturday morning is fully booked, but we can deliver between two and four in the afternoon."
+  },
+  "audio/p3-set82-line03.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "That works. Will the delivery team install it and take away the old machine?"
+  },
+  "audio/p3-set82-line04.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Installation is included. Removal of the old machine costs an additional thirty dollars."
+  },
+  "audio/p3-set82-line05.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Please add the removal service. The building has an elevator, so access is easy."
+  },
+  "audio/p3-set82-line06.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Thank you. We'll send a confirmation message on Friday evening."
+  },
+  "audio/p3-set82-q01.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. What does the woman want to schedule? A. A delivery B. A product demonstration C. A refund D. A repair visit"
+  },
+  "audio/p3-set82-q02.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. When will the washing machine be delivered? A. Sunday morning B. Saturday morning C. Saturday afternoon D. Friday evening"
+  },
+  "audio/p3-set82-q03.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. What costs an additional thirty dollars? A. Use of the elevator B. Installation C. Delivery D. Removal of the old machine"
+  },
+  "audio/p4-set61-talk.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Welcome to the Riverside Community Center. Registration for our spring pottery course opens next Monday. The course meets every Wednesday evening for eight weeks and is designed for beginners. All materials and kiln fees are included in the course price. Class size is limited to twelve students, so early registration is recommended. You can register at the front desk or through our website. Please note that the first class will begin on April ninth in Studio B on the second floor."
+  },
+  "audio/p4-set61-q01.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. What is being announced? A. A pottery exhibition B. Registration for a pottery course C. A new community center D. A kiln repair service"
+  },
+  "audio/p4-set61-q02.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. What is included in the course price? A. Materials and kiln fees B. A pottery wheel C. Transportation D. A textbook"
+  },
+  "audio/p4-set61-q03.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. Why is early registration recommended? A. The website will close B. Materials must be ordered C. The price will increase D. The class is limited to twelve students"
+  },
+  "audio/p4-set62-talk.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Attention, passengers using the airport parking shuttle. Starting tomorrow, the shuttle stop will move from Terminal One to the new transportation center. Shuttles will depart every fifteen minutes between five in the morning and midnight. The ride to the long-term parking area takes about ten minutes. Please have your parking ticket ready when you board. Passengers with large luggage may use the storage area at the back of the shuttle. Signs inside Terminal One will guide you to the new stop."
+  },
+  "audio/p4-set62-q01.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. What change is announced? A. The airport will close early B. The shuttle fare will increase C. The shuttle stop will move D. Parking will be free"
+  },
+  "audio/p4-set62-q02.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. How often do the shuttles depart? A. Every ten minutes B. Every fifteen minutes C. Every thirty minutes D. Every hour"
+  },
+  "audio/p4-set62-q03.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. What should passengers have ready? A. A passport B. A boarding pass C. A parking ticket D. A credit card"
+  },
+  "audio/p4-set63-talk.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Hello, this is a message from the Northgate Aquarium. Our new evening program, Ocean After Dark, begins this Friday. The aquarium will remain open until nine in the evening, with guided tours at six thirty and seven thirty. The tours focus on animals that are active at night. Tickets for the evening program must be purchased online in advance. Regular daytime tickets cannot be used after five o'clock. The café will also stay open, serving drinks and light meals until eight thirty."
+  },
+  "audio/p4-set63-q01.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. What is the message mainly about? A. A new evening program B. A change in café menus C. An aquarium renovation D. A job opening"
+  },
+  "audio/p4-set63-q02.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. When do the guided tours begin? A. At eight and nine B. At nine thirty only C. At five and six D. At six thirty and seven thirty"
+  },
+  "audio/p4-set63-q03.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "Question. How must evening tickets be purchased? A. By phone B. Online in advance C. At the entrance D. At the café"
+  },
+  "audio/p4-set64-talk.mp3": {
+   "voice": "avocado_v2:MAI_01",
+   "text": "This is an announcement for all station users. The lost-and-found office will move from the east exit to the west exit on March first. The office will be open from seven in the morning until ten in the evening every day. To claim an item, please bring identification and describe the item in detail. Items found on trains are brought to the office the following day. Perishable food items are kept for only one day. For items lost more than a week ago, please contact the railway's central lost-and-found center."
+  },
+  "audio/p4-set64-q01.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. What will happen on March first? A. The lost-and-found office will move B. Train fares will change C. A new exit will open D. The station will close"
+  },
+  "audio/p4-set64-q02.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. What must people bring to claim an item? A. A receipt B. A train ticket C. Identification D. A photograph"
+  },
+  "audio/p4-set64-q03.mp3": {
+   "voice": "avocado_v2:MAI_03",
+   "text": "Question. When are items found on trains brought to the office? A. After one week B. Only on weekends C. The same evening D. The following day"
+  }
+ }
+}
