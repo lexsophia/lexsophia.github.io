@@ -3372,3 +3372,110 @@ footer.lx-shared-footer p.lx-shared-footer__copy {
   font-size: 12px;
   color: #475569;
 }
+
+/* ============================================================
+   Article / Guide Mini Goal-Check Widget (CVR & Diagnosis Flow)
+   ============================================================ */
+.lx-mini-diag {
+  margin: 34px 0 24px;
+  padding: 22px 20px;
+  border-radius: 24px;
+  background: var(--lx-canvas);
+  box-shadow: var(--lx-shadow-card);
+  font-family: var(--lx-font);
+  color: var(--lx-ink);
+}
+.lx-mini-diag__kicker {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: var(--lx-blue-tint);
+  color: var(--lx-blue-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.lx-mini-diag__title {
+  margin: 8px 0 12px;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.lx-mini-diag__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lx-mini-diag__chip {
+  padding: 8px 13px;
+  border: 1.5px solid var(--lx-line);
+  border-radius: 9999px;
+  background: var(--lx-subtle);
+  color: var(--lx-ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.lx-mini-diag__chip.is-active {
+  background: var(--lx-blue-tint);
+  border-color: var(--lx-blue);
+  color: var(--lx-blue-ink);
+}
+.lx-mini-diag__panel {
+  margin-top: 14px;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: var(--lx-subtle);
+}
+.lx-mini-diag__target {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--lx-ink);
+}
+.lx-mini-diag__advice {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--lx-ink-2);
+}
+.lx-mini-diag__acts {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lx-mini-diag__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: var(--lx-blue);
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 6px 16px rgba(1, 118, 240, 0.22);
+}
+.lx-mini-diag__btn:hover { background: #0066d6; }
+.lx-mini-diag__alt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: var(--lx-canvas);
+  color: var(--lx-ink) !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: var(--lx-ring-subtle);
+}
+@media (max-width: 560px) {
+  .lx-mini-diag { padding: 18px 16px; }
+  .lx-mini-diag__btn, .lx-mini-diag__alt { width: 100%; }
+}

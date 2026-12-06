@@ -1287,6 +1287,65 @@
     recordStaticToeicSession: recordStaticToeicSession
   };
 
+  function mountCareerMiniDiagnostic() {
+    if (!document.body || document.body.getAttribute('data-exam') !== 'toeic') return;
+    if (document.getElementById('home') || document.getElementById('quiz-form') || document.getElementById('listening-form')) return;
+    if (document.querySelector('.lx-mini-diag')) return;
+    const cta = document.querySelector('main .seo-owl-cta');
+    if (!cta || !cta.parentNode) return;
+
+    const presets = [
+      { id: 'general', label: '日系大手・一般（600点）', target: '目標 600点目安（200問中おおむね115〜125問正解）', advice: 'Part 1・2とPart 5の基礎文法を固めるのが最短です。まず7分診断で今の差を確認しましょう。', altLabel: '600点突破の勉強法を見る', altHref: '/toeic-600-guide/' },
+      { id: 'global', label: '商社・グローバル（730点）', target: '目標 730点目安（200問中おおむね145〜155問正解）', advice: 'Part 3/4の先読みとPart 5の20秒処理でPart 7の時間を確保すると安定して届きます。', altLabel: '730点突破の勉強法を見る', altHref: '/toeic-700-guide/' },
+      { id: 'foreign', label: '外資・英語実務（800点+）', target: '目標 800〜860点目安（200問中おおむね160〜175問正解）', advice: 'Part 2間接応答とPart 7の言い換え・複数文書照合の精度が鍵です。', altLabel: '800・860点の勉強法を見る', altHref: '/toeic-800-guide/' },
+      { id: 'stem', label: '理系・院試（650点）', target: '目標 650点目安（200問中おおむね125〜135問正解）', advice: '研究と両立するため、通勤・通学の隙間時間でPart 5とリスニングを毎日15分回すのが効率的です。', altLabel: '理系・院試のTOEIC対策へ', altHref: '/toeic-rikei-shukatsu/' },
+      { id: 'civil', label: '公務員加算（600/730点）', target: '加算基準 600点・730点（段階別・公開テスト必須が多い）', advice: '教養試験の英文読解と共通するPart 7を伸ばすと一石二鳥です。早めに基準点を超えて専門科目へ集中しましょう。', altLabel: '公務員試験の加算点まとめへ', altHref: '/toeic-koumuin/' }
+    ];
+
+    const box = document.createElement('section');
+    box.className = 'lx-mini-diag';
+    box.setAttribute('aria-label', '志望進路別の目標スコア確認');
+    box.innerHTML = [
+      '<span class="lx-mini-diag__kicker">30秒クイック確認</span>',
+      '<h2 class="lx-mini-diag__title">志望進路・目標を選ぶと、必要な正解数と次の一手がわかります</h2>',
+      '<div class="lx-mini-diag__chips" role="tablist" aria-label="志望進路を選択">' +
+        presets.map(function (p, i) {
+          return '<button type="button" class="lx-mini-diag__chip' + (i === 0 ? ' is-active' : '') + '" role="tab" aria-selected="' + String(i === 0) + '" data-md-idx="' + i + '">' + escHtml(p.label) + '</button>';
+        }).join('') +
+      '</div>',
+      '<div class="lx-mini-diag__panel" role="tabpanel">',
+      '  <p class="lx-mini-diag__target" id="lx-md-target"></p>',
+      '  <p class="lx-mini-diag__advice" id="lx-md-advice"></p>',
+      '  <div class="lx-mini-diag__acts">',
+      '    <a class="lx-mini-diag__btn" href="/?mode=quick">7分無料診断で今の実力との差を測る →</a>',
+      '    <a class="lx-mini-diag__alt" id="lx-md-alt" href="/toeic-600-guide/">600点突破の勉強法を見る</a>',
+      '  </div>',
+      '</div>'
+    ].join('\n');
+
+    function renderPreset(idx) {
+      const p = presets[idx] || presets[0];
+      box.querySelector('#lx-md-target').textContent = p.target;
+      box.querySelector('#lx-md-advice').textContent = p.advice;
+      const alt = box.querySelector('#lx-md-alt');
+      alt.textContent = p.altLabel;
+      alt.href = p.altHref;
+      box.querySelectorAll('[data-md-idx]').forEach(function (btn) {
+        const active = Number(btn.getAttribute('data-md-idx')) === idx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    box.querySelectorAll('[data-md-idx]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        renderPreset(Number(btn.getAttribute('data-md-idx')));
+      });
+    });
+    renderPreset(0);
+    cta.parentNode.insertBefore(box, cta);
+  }
+
   function init() {
     mountExamBars();
     initCommandBoxes();
@@ -1295,6 +1354,7 @@
     enhanceSubpageBackLink();
     mountArticleToc();
     enhanceStaticPractice();
+    mountCareerMiniDiagnostic();
     mountUnifiedFooter();
   }
 
