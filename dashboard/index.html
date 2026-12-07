@@ -51,7 +51,7 @@
 
   <section class="lx-hero-yoom" style="padding-top:34px;padding-bottom:28px" aria-labelledby="dash-title">
     <h1 id="dash-title" class="lx-hero-title" style="font-size:clamp(26px,4vw,44px);color:#1c2024">マイ学習ダッシュボード</h1>
-    <p class="lx-hero-sub" style="color:#384048">TOEIC・TEAP・英検の学習記録、連続学習日数、要復習問題をこの1画面でまとめて確認できます。</p>
+    <p class="lx-hero-sub" style="color:#384048">TOEIC・TEAP・英検・IELTSの学習記録、連続学習日数、要復習問題をこの1画面でまとめて確認できます。</p>
   </section>
 </div>
 
@@ -264,14 +264,26 @@
           '</div>' +
         '</section>';
 
-    root.innerHTML = [
+    const isFirstVisit = totalSessions === 0 && totalWeak === 0 && totalDrafts === 0;
+    const kpisHtml = [
       '<div class="lx-dash-kpis">',
       '  <div class="lx-dash-kpi"><span class="k">全試験の連続学習</span><strong class="v">' + totalStreak + '日</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">累計演習（全試験）</span><strong class="v">' + totalSessions + '回</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">要復習ストック<small style="display:block;font-size:10.5px;font-weight:500;color:#64748b">間違えた問題の自動保存</small></span><strong class="v">' + totalWeak + '問</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">Writing下書き</span><strong class="v">' + totalDrafts + '件</strong></div>',
-      '</div>',
-      todayReviewHtml,
+      '</div>'
+    ].join('\n');
+
+    const ieltsLatestTitle = ieltsSum.latest
+      ? ((ieltsSum.latest.title ? ieltsSum.latest.title + ' · ' : fmtSkill(ieltsSum.latest.skill) + ' ') + window.LexSophiaProgress.sessionResult(ieltsSum.latest))
+      : '4技能ミニ演習を記録可能';
+    const ieltsLatestSub = ieltsSum.latest
+      ? ('最終実施：' + (fmtDate(ieltsSum.latest.createdAt) || '記録済み') + (ieltsSum.draftCount > 0 ? ' · 下書き ' + ieltsSum.draftCount + '件' : ''))
+      : 'Listening・Reading・Writing・Speakingの演習結果がここに保存されます';
+
+    root.innerHTML = [
+      isFirstVisit ? todayReviewHtml : kpisHtml,
+      isFirstVisit ? kpisHtml : todayReviewHtml,
 
       '<section class="section" style="margin-top:0">',
       '  <p class="lx-eyebrow">EXAM STATUS · 4 EXAMS</p>',
@@ -308,9 +320,9 @@
       '    </article>',
       '    <article class="teap-skill-card">',
       '      <div>',
-      '        <div class="teap-skill-card__head"><span class="lx-dash-badge b-ielts">IELTS</span><span class="teap-part-meta" style="color:#007a5a">' + (ieltsSum.totalSessions > 0 ? ('履歴 ' + ieltsSum.totalSessions + '回') : 'ガイド公開中') + '</span></div>',
-      '        <h3 style="margin-top:10px">' + (ieltsSum.latest ? (fmtSkill(ieltsSum.latest.skill) + ' ' + ieltsSum.latest.acc + '%') : 'Academic対策ガイド公開中') + '</h3>',
-      '        <p style="margin-top:6px">Band 5.0〜7.5対策・4技能攻略＆4試験換算</p>',
+      '        <div class="teap-skill-card__head"><span class="lx-dash-badge b-ielts">IELTS</span><span class="teap-part-meta" style="color:#007a5a">' + (ieltsSum.totalSessions > 0 ? ('履歴 ' + ieltsSum.totalSessions + '回') : '4技能演習対応') + '</span></div>',
+      '        <h3 style="margin-top:10px">' + esc(ieltsLatestTitle) + '</h3>',
+      '        <p style="margin-top:6px">' + esc(ieltsLatestSub) + '</p>',
       '      </div>',
       '      <div class="teap-card-actions"><a class="btn" href="/ielts/listening-practice/">Listening 5問 →</a><a class="btn alt" href="/ielts/reading-practice/">Reading 5問</a><a class="btn alt" href="/ielts/">IELTSガイド</a></div>',
       '    </article>',

@@ -80,67 +80,93 @@
 
       <!-- Centerpiece: White Interactive Command Box -->
       <div class="lx-command-wrap lx-rise">
-        <p class="lx-command-label">どの級・技能から始めますか？</p>
-        <div class="lx-command-box" data-lx-command-box>
+        <p class="lx-command-label">1. 級を選んで、2. 技能から始めましょう</p>
+        <div class="lx-command-box" data-eiken-command-box>
           <p class="lx-command-preview">
-            <strong data-lx-cmd-title>英検 準1級 15問診断</strong>
+            <strong data-lx-cmd-title>英検 準1級 · Reading 15問診断</strong>
             <span data-lx-cmd-meta>大問1〜3網羅 · 大問別の正答率と解説つき</span>
           </p>
-          <div class="lx-mode-chips" role="group" aria-label="英検演習モードを選択">
-            <button type="button" class="lx-chip is-active" aria-pressed="true"
-              data-lx-mode="ek-p1" data-dot="amber"
-              data-title="英検 準1級 15問診断"
-              data-meta="大問1〜3網羅 · 大問別の正答率と解説つき"
-              data-summary="準1級Reading大問1〜3を短く測る · 約12分"
-              data-href="/eiken/practice/?grade=pre1&amp;mode=quick"
-              data-cta="準1級診断を始める">
-              <span class="lx-chip__dot" aria-hidden="true"></span>準1級 診断
+          <div class="lx-drill-tabs" role="radiogroup" aria-label="英検の級を選択" style="margin-bottom:2px">
+            <button type="button" class="lx-drill-tab is-active" role="radio" aria-checked="true" data-ek-grade="pre1">準1級</button>
+            <button type="button" class="lx-drill-tab" role="radio" aria-checked="false" data-ek-grade="2">2級</button>
+          </div>
+          <div class="lx-mode-chips" role="group" aria-label="英検の技能を選択">
+            <button type="button" class="lx-chip is-active" aria-pressed="true" data-ek-skill="reading" data-dot="amber">
+              <span class="lx-chip__dot" aria-hidden="true"></span>Reading 15問診断
             </button>
-            <button type="button" class="lx-chip" aria-pressed="false"
-              data-lx-mode="ek-g2" data-dot="mint"
-              data-title="英検 2級 15問診断"
-              data-meta="大問1〜3網羅 · 大問別の正答率と解説つき"
-              data-summary="2級Reading大問1〜3を短く測る · 約10分"
-              data-href="/eiken/practice/?grade=2&amp;mode=quick"
-              data-cta="2級診断を始める">
-              <span class="lx-chip__dot" aria-hidden="true"></span>2級 診断
-            </button>
-            <button type="button" class="lx-chip" aria-pressed="false"
-              data-lx-mode="ek-l" data-dot="blue"
-              data-title="リスニング演習（準1級・2級）"
-              data-meta="Part 1 会話・Part 2 パッセージ · 音声＆和訳つき"
-              data-summary="Listeningを音声＋和訳つきで練習 · 約10分"
-              data-href="/eiken/listening/"
-              data-cta="Listeningを始める">
+            <button type="button" class="lx-chip" aria-pressed="false" data-ek-skill="listening" data-dot="blue">
               <span class="lx-chip__dot" aria-hidden="true"></span>Listening
             </button>
-            <button type="button" class="lx-chip" aria-pressed="false"
-              data-lx-mode="ek-w" data-dot="violet"
-              data-title="新形式ライティング（要約＆エッセイ・全8課題）"
-              data-meta="語数・丸写し率判定＋モデル解答＆AI添削プロンプト"
-              data-summary="新形式要約・エッセイを語数チェックつきで練習"
-              data-href="/eiken/writing/"
-              data-cta="Writingを始める">
+            <button type="button" class="lx-chip" aria-pressed="false" data-ek-skill="writing" data-dot="violet">
               <span class="lx-chip__dot" aria-hidden="true"></span>Writing
             </button>
-            <button type="button" class="lx-chip" aria-pressed="false"
-              data-lx-mode="ek-s" data-dot="pink"
-              data-title="二次試験（面接）模擬シミュレーター"
-              data-meta="準1級4コマ2分ナレーション・2級音読＆3コマ · 音声＆録音対応"
-              data-summary="二次面接を音声＋録音つきで本番シミュレーション"
-              data-href="/eiken/speaking/"
-              data-cta="模擬面接を始める">
+            <button type="button" class="lx-chip" aria-pressed="false" data-ek-skill="speaking" data-dot="pink">
               <span class="lx-chip__dot" aria-hidden="true"></span>二次面接
             </button>
           </div>
           <div class="lx-command-foot">
             <p class="lx-command-summary" data-lx-cmd-summary>準1級Reading大問1〜3を短く測る · 約12分</p>
             <a class="lx-cta-btn" href="/eiken/practice/?grade=pre1&amp;mode=quick" data-lx-cmd-cta>
-              <span data-lx-cmd-cta-label>準1級診断を始める</span>
+              <span data-lx-cmd-cta-label>準1級 Reading診断を始める</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </div>
+        <script>
+        (function () {
+          var box = document.querySelector('[data-eiken-command-box]');
+          if (!box) return;
+          var DATA = {
+            pre1: {
+              reading: { title: '英検 準1級 · Reading 15問診断', meta: '大問1〜3網羅 · 大問別の正答率と解説つき', summary: '準1級Reading大問1〜3を短く測る · 約12分', href: '/eiken/practice/?grade=pre1&mode=quick', cta: '準1級 Reading診断を始める' },
+              listening: { title: '英検 準1級 · Listening 演習（50問）', meta: 'Part 1 会話・Part 2 パッセージ · 音声＆和訳つき', summary: '準1級Listeningを音声＋和訳つきで練習 · 約10分〜', href: '/eiken/listening/?grade=pre1&mode=study', cta: '準1級 Listeningを始める' },
+              writing: { title: '英検 準1級 · 新形式Writing（要約＆エッセイ）', meta: '語数・丸写し率判定＋モデル解答つき', summary: '準1級の英文要約（60〜70語）・エッセイを練習', href: '/eiken/writing/?task=EW-P1-SUM', cta: '準1級 Writingを始める' },
+              speaking: { title: '英検 準1級 · 二次面接シミュレーター', meta: '4コマ2分ナレーション＆Q&A · 音声＆録音対応', summary: '準1級の二次面接を音声＋録音つきで本番体験', href: '/eiken/speaking/?grade=pre1', cta: '準1級 模擬面接を始める' }
+            },
+            '2': {
+              reading: { title: '英検 2級 · Reading 15問診断', meta: '大問1〜3網羅 · 大問別の正答率と解説つき', summary: '2級Reading大問1〜3を短く測る · 約10分', href: '/eiken/practice/?grade=2&mode=quick', cta: '2級 Reading診断を始める' },
+              listening: { title: '英検 2級 · Listening 演習（50問）', meta: 'Part 1 会話・Part 2 パッセージ · 音声＆和訳つき', summary: '2級Listeningを音声＋和訳つきで練習 · 約10分〜', href: '/eiken/listening/?grade=2&mode=study', cta: '2級 Listeningを始める' },
+              writing: { title: '英検 2級 · 新形式Writing（要約＆エッセイ）', meta: '語数・丸写し率判定＋モデル解答つき', summary: '2級の英文要約（45〜55語）・エッセイを練習', href: '/eiken/writing/?task=EW-G2-SUM', cta: '2級 Writingを始める' },
+              speaking: { title: '英検 2級 · 二次面接シミュレーター', meta: 'パッセージ音読・3コマ展開＆Q&A · 音声＆録音対応', summary: '2級の二次面接を音声＋録音つきで本番体験', href: '/eiken/speaking/?grade=2', cta: '2級 模擬面接を始める' }
+            }
+          };
+          var grade = 'pre1';
+          var skill = 'reading';
+          var titleEl = box.querySelector('[data-lx-cmd-title]');
+          var metaEl = box.querySelector('[data-lx-cmd-meta]');
+          var summaryEl = box.querySelector('[data-lx-cmd-summary]');
+          var ctaEl = box.querySelector('[data-lx-cmd-cta]');
+          var ctaLabelEl = box.querySelector('[data-lx-cmd-cta-label]');
+          var gradeBtns = box.querySelectorAll('[data-ek-grade]');
+          var skillBtns = box.querySelectorAll('[data-ek-skill]');
+
+          function sync() {
+            var item = DATA[grade][skill];
+            gradeBtns.forEach(function (b) {
+              var on = b.getAttribute('data-ek-grade') === grade;
+              b.classList.toggle('is-active', on);
+              b.setAttribute('aria-checked', String(on));
+            });
+            skillBtns.forEach(function (b) {
+              var on = b.getAttribute('data-ek-skill') === skill;
+              b.classList.toggle('is-active', on);
+              b.setAttribute('aria-pressed', String(on));
+            });
+            if (titleEl) titleEl.textContent = item.title;
+            if (metaEl) metaEl.textContent = item.meta;
+            if (summaryEl) summaryEl.textContent = item.summary;
+            if (ctaEl) ctaEl.setAttribute('href', item.href);
+            if (ctaLabelEl) ctaLabelEl.textContent = item.cta;
+          }
+
+          gradeBtns.forEach(function (b) {
+            b.addEventListener('click', function () { grade = b.getAttribute('data-ek-grade'); sync(); });
+          });
+          skillBtns.forEach(function (b) {
+            b.addEventListener('click', function () { skill = b.getAttribute('data-ek-skill'); sync(); });
+          });
+        })();
+        </script>
       </div>
 
       <!-- 4-Owl Original Mascot Lineup + Sparkles -->
