@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Lightweight regression & integrity verifier for LexSophia static site."""
 from pathlib import Path
+from collections import Counter
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -83,15 +85,75 @@ def verify_invariants() -> None:
     check("LexSophiaProgress.recordSession" in ielts_l, "IELTS listening practice missing progress recording")
 
 
+def verify_seo() -> None:
+    htmls = sorted(p for p in ROOT.rglob("index.html") if ".git" not in p.parts)
+    inlinks = Counter()
+    pages = {}
+    for p in htmls:
+        rel = p.relative_to(ROOT).as_posix()
+        url_path = "/" if rel == "index.html" else "/" + rel[:-len("index.html")]
+        pages[url_path] = p
+        inlinks[url_path] = 0
+
+    titles = {}
+    descs = {}
+    for url_path, p in pages.items():
+        rel = p.relative_to(ROOT).as_posix()
+        s = p.read_text(encoding="utf-8", errors="ignore")
+        is_noindex = bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', s, re.I))
+
+        seen_out = set()
+        for href in re.findall(r'href=["\'](/[^"\'#?]*)[#?"\']', s):
+            if href in ("", "/"):
+                continue
+            t1 = ROOT / href.lstrip("/") / "index.html"
+            t2 = ROOT / href.lstrip("/")
+            check(t1.exists() or t2.exists(), f"Broken internal link in {rel}: {href}")
+            norm = href if href.endswith("/") else href + "/"
+            if norm in inlinks and norm != url_path and norm not in seen_out:
+                inlinks[norm] += 1
+                seen_out.add(norm)
+
+        for ld in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', s, re.S | re.I):
+            try:
+                json.loads(ld)
+            except Exception as e:
+                ERRORS.append(f"Invalid JSON-LD in {rel}: {e}")
+
+        if is_noindex:
+            continue
+
+        mt = re.search(r"<title>(.*?)</title>", s, re.S | re.I)
+        check(bool(mt), f"Missing <title> in {rel}")
+        if mt:
+            t = re.sub(r"\s+", " ", mt.group(1)).strip()
+            check(t not in titles, f"Duplicate <title> in {rel} and {titles.get(t)}")
+            titles[t] = rel
+            if rel.startswith(("toeic-part6-", "toeic-part7-")) and rel != "toeic-part7-timer/index.html":
+                check(len(t) <= 60, f"Part 6/7 title too long ({len(t)}): {rel}")
+
+        md = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']', s, re.S | re.I)
+        check(bool(md), f"Missing meta description in {rel}")
+        if md:
+            d = re.sub(r"\s+", " ", md.group(1)).strip()
+            check(d not in descs, f"Duplicate meta description in {rel} and {descs.get(d)}")
+            descs[d] = rel
+
+    for url_path, cnt in inlinks.items():
+        if url_path != "/":
+            check(cnt >= 1, f"Orphan page (0 inbound internal links): {url_path}")
+
+
 def main() -> int:
     verify_sitemap()
     verify_invariants()
+    verify_seo()
     if ERRORS:
         print("FAIL:")
         for e in ERRORS:
             print(" -", e)
         return 1
-    print("OK: sitemap & all UX/logic invariants verified.")
+    print("OK: sitemap, SEO, and all UX/logic invariants verified.")
     return 0
 
 
