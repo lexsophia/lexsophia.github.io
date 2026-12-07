@@ -102,13 +102,14 @@
       const words = take?.final.match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/gi) || [];
       const measured = seconds != null && words.length > 0;
       const values = [
-        ['発話時間', seconds != null ? seconds.toFixed(1) + '秒' : '—'],
+        ['録音時間', seconds != null ? seconds.toFixed(1) + '秒' : '—'],
         ['語数', measured ? words.length + '語' : '—'],
-        ['WPM', measured && seconds > 0 ? Math.round(words.length * 60 / seconds) : '—'],
+        ['WPM（無音を含む）', measured && seconds > 0 ? Math.round(words.length * 60 / seconds) : '—'],
         ['フィラー', measured ? (take.final.match(/\b(?:um|uh|er|erm)\b/gi) || []).length + '回' : '—']
       ];
       return '<dl style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' +
-        values.map(([label, value]) => '<div><dt>' + label + '</dt><dd style="margin:0">' + value + '</dd></div>').join('') + '</dl>';
+        values.map(([label, value]) => '<div><dt>' + label + '</dt><dd style="margin:0">' + value + '</dd></div>').join('') + '</dl>' +
+        (seconds != null && !measured ? '<p>確定した文字起こしがないため、語数・WPM・フィラーは表示できません。</p>' : '');
     }
 
     function computeTsVoiceStatus() {

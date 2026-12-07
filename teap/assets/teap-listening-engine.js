@@ -920,7 +920,7 @@
         startSession('study', null, weakUnits);
       } else {
         render();
-        if (orderedIds.length) root.insertAdjacentHTML('afterbegin', '<p>以前の復習記録はセットを特定できません。新しい演習からセット別に復習できます。</p>');
+        if (orderedIds.length) root.insertAdjacentHTML('afterbegin', '<p>以前の復習記録はセットを特定できません。新しい演習からセット別に復習できます。</p><p><a href="?mode=quick">12問クイック診断を始める</a></p>');
       }
     } else if (qMode === 'quick' || qMode === 'study' || qMode === 'exam') {
       startSession(qMode, qPart);

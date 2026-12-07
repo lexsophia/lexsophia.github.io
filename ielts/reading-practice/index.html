@@ -119,7 +119,7 @@
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <button type="submit" class="btn">採点して解説を見る</button>
-      <button type="reset" class="btn alt">リセット</button>
+      <button type="reset" class="btn alt">新しい演習を始める</button>
       <p id="ielts-tfng-res" role="status" aria-live="polite" style="margin:0;font-weight:700;color:#1e293b"></p>
     </div>
   </form>
@@ -164,9 +164,12 @@
   const form = document.getElementById('ielts-tfng-form');
   const resEl = document.getElementById('ielts-tfng-res');
   if (!form) return;
+  let submitted = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     const qs = Array.from(form.querySelectorAll('article.q'));
+    const unanswered = qs.length - form.querySelectorAll('input[type="radio"]:checked').length;
+    if (unanswered && !window.confirm('未回答が' + unanswered + '問あります。ここまでで採点しますか？ キャンセルすると演習を続けられます。')) return;
     let ok = 0;
     qs.forEach(function (card, idx) {
       const exp = card.getAttribute('data-ans');
@@ -184,8 +187,8 @@
       }
     });
     const acc = Math.round((ok / qs.length) * 100);
-    resEl.textContent = ok + ' / ' + qs.length + '問正解（正答率 ' + acc + '%）';
-    if (window.LexSophiaProgress) {
+    resEl.textContent = (submitted ? '解き直し' : '初回採点') + '：正解' + ok + '問・誤答' + (qs.length - unanswered - ok) + '問・未回答' + unanswered + '問（全問に対する正答率 ' + acc + '%）';
+    if (!submitted && window.LexSophiaProgress) {
       window.LexSophiaProgress.recordSession({
         exam: 'ielts',
         skill: 'reading',
@@ -197,8 +200,10 @@
         acc: acc
       });
     }
+    submitted = true;
   });
   form.addEventListener('reset', function () {
+    submitted = false;
     resEl.textContent = '';
     form.querySelectorAll('.choice').forEach(function (l) { l.classList.remove('is-correct', 'is-wrong'); });
     form.querySelectorAll('details.answer').forEach(function (d) { d.open = false; });
