@@ -185,9 +185,84 @@
     const teapWeakR = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('teap', 'reading').length : 0;
     const teapWeakL = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('teap', 'listening').length : 0;
     const eikenWeakR = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('eiken', 'reading').length : 0;
-    const eikenWeakL = window.LexSophiaProgress.getWeakIds('eiken', 'listening').length;
+    const eikenWeakL = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('eiken', 'listening').length : 0;
     const toeicDiagCount = Array.isArray(toeicHist) ? toeicHist.length : 0;
     const toeicHeadline = diagnosticScore(toeicLatest) || (toeicStaticSum.latest ? ('直近演習 ' + toeicStaticSum.latest.acc + '%（' + toeicStaticSum.latest.correct + '/' + toeicStaticSum.latest.total + '）') : 'まだ記録がありません');
+
+    const quickReviewItems = [];
+    if (toeicWeakCount > 0) {
+      quickReviewItems.push({
+        badge: 'b-toeic',
+        exam: 'TOEIC',
+        label: '残っている苦手から' + Math.min(3, toeicWeakCount) + '問（全' + toeicWeakCount + '問）',
+        href: '/?mode=quick-review',
+        cta: '3問復習を始める →'
+      });
+    }
+    if (teapWeakR > 0) {
+      quickReviewItems.push({
+        badge: 'b-teap',
+        exam: 'TEAP Reading',
+        label: '苦手ストック ' + teapWeakR + '問',
+        href: '/teap/reading/?mode=weak',
+        cta: '苦手Rを復習 →'
+      });
+    }
+    if (teapWeakL > 0) {
+      quickReviewItems.push({
+        badge: 'b-teap',
+        exam: 'TEAP Listening',
+        label: '苦手ストック ' + teapWeakL + '問（対象設問のみ）',
+        href: '/teap/listening/?mode=weak',
+        cta: '苦手Lを復習 →'
+      });
+    }
+    if (eikenWeakR > 0) {
+      quickReviewItems.push({
+        badge: 'b-eiken',
+        exam: '英検 Reading',
+        label: '苦手ストック ' + eikenWeakR + '問',
+        href: '/eiken/practice/?mode=weak',
+        cta: '苦手Rを復習 →'
+      });
+    }
+    if (eikenWeakL > 0) {
+      quickReviewItems.push({
+        badge: 'b-eiken',
+        exam: '英検 Listening',
+        label: '苦手ストック ' + eikenWeakL + '問',
+        href: '/eiken/listening/?mode=weak',
+        cta: '苦手Lを復習 →'
+      });
+    }
+
+    const todayReviewHtml = quickReviewItems.length
+      ? '<section class="section" style="margin-top:0">' +
+          '<p class="lx-eyebrow">TODAY\'S SHORTEST REVIEW</p>' +
+          '<h2 style="margin:0 0 12px">今日の最短復習（全試験まとめ）</h2>' +
+          '<div class="lx-dash-timeline">' +
+          quickReviewItems.map(function (item) {
+            return '<div class="lx-dash-row">' +
+              '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+                '<span class="lx-dash-badge ' + item.badge + '">' + esc(item.exam) + '</span>' +
+                '<strong>' + esc(item.label) + '</strong>' +
+              '</div>' +
+              '<a class="btn" href="' + esc(item.href) + '" style="padding:8px 14px;font-size:12.5px">' + esc(item.cta) + '</a>' +
+            '</div>';
+          }).join('') +
+          '</div>' +
+        '</section>'
+      : '<section class="section" style="margin-top:0">' +
+          '<p class="lx-eyebrow">TODAY\'S SHORTEST REVIEW</p>' +
+          '<h2 style="margin:0 0 8px">今日の最短スタート</h2>' +
+          '<p style="margin:0 0 12px;font-size:13.5px;color:#424a53">現在、未解決の苦手ストックはありません。まずは短時間の診断で弱点を可視化しましょう。</p>' +
+          '<div class="teap-card-actions">' +
+            '<a class="btn" href="/?mode=quick">TOEIC 20問診断 →</a>' +
+            '<a class="btn alt" href="/teap/quick-test/">TEAP 12問診断</a>' +
+            '<a class="btn alt" href="/eiken/practice/?grade=pre1&amp;mode=quick">英検 15問診断</a>' +
+            '<a class="btn alt" href="/ielts/listening-practice/">IELTS Listening 5問</a>' +
+          '</div>' +
+        '</section>';
 
     root.innerHTML = [
       '<div class="lx-dash-kpis">',
@@ -196,6 +271,7 @@
       '  <div class="lx-dash-kpi"><span class="k">要復習ストック<small style="display:block;font-size:10.5px;font-weight:500;color:#64748b">間違えた問題の自動保存</small></span><strong class="v">' + totalWeak + '問</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">Writing下書き</span><strong class="v">' + totalDrafts + '件</strong></div>',
       '</div>',
+      todayReviewHtml,
 
       '<section class="section" style="margin-top:0">',
       '  <p class="lx-eyebrow">EXAM STATUS · 4 EXAMS</p>',
@@ -236,7 +312,7 @@
       '        <h3 style="margin-top:10px">' + (ieltsSum.latest ? (fmtSkill(ieltsSum.latest.skill) + ' ' + ieltsSum.latest.acc + '%') : 'Academic対策ガイド公開中') + '</h3>',
       '        <p style="margin-top:6px">Band 5.0〜7.5対策・4技能攻略＆4試験換算</p>',
       '      </div>',
-      '      <div class="teap-card-actions"><a class="btn" href="/ielts/">IELTSガイド →</a><a class="btn alt" href="/toeic-eiken-ielts/">スコア換算</a></div>',
+      '      <div class="teap-card-actions"><a class="btn" href="/ielts/listening-practice/">Listening 5問 →</a><a class="btn alt" href="/ielts/reading-practice/">Reading 5問</a><a class="btn alt" href="/ielts/">IELTSガイド</a></div>',
       '    </article>',
       '  </div>',
       '</section>',

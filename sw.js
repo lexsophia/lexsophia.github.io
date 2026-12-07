@@ -1,5 +1,5 @@
 /* LexSophia PWA Service Worker — Network-First with Accurate Offline Fallbacks */
-const CACHE_NAME = 'lexsophia-shell-v28';
+const CACHE_NAME = 'lexsophia-shell-v29';
 const CORE_ASSETS = [
   '/',
   '/assets/lexsophia-data.js',

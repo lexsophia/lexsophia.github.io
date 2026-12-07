@@ -212,6 +212,7 @@
     document.querySelectorAll('[data-lx-command-box]').forEach(function (box) {
       const titleEl = box.querySelector('[data-lx-cmd-title]');
       const metaEl = box.querySelector('[data-lx-cmd-meta]');
+      const summaryEl = box.querySelector('[data-lx-cmd-summary]');
       const ctaEl = box.querySelector('[data-lx-cmd-cta]');
       const ctaLabelEl = box.querySelector('[data-lx-cmd-cta-label]');
       const chips = box.querySelectorAll('[data-lx-mode]');
@@ -224,6 +225,9 @@
           });
           if (titleEl && chip.dataset.title) titleEl.textContent = chip.dataset.title;
           if (metaEl && chip.dataset.meta) metaEl.textContent = chip.dataset.meta;
+          if (summaryEl && (chip.dataset.summary || chip.dataset.meta)) {
+            summaryEl.textContent = chip.dataset.summary || chip.dataset.meta;
+          }
           if (ctaEl && chip.dataset.href) ctaEl.setAttribute('href', chip.dataset.href);
           if (ctaLabelEl && chip.dataset.cta) ctaLabelEl.textContent = chip.dataset.cta;
         });
