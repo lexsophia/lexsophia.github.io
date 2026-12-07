@@ -3603,6 +3603,7 @@ function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
   state.isQuick = Boolean(options.quick);
   state.isQuickReview = Boolean(options.quickReview);
   state.retryDiagnosticMode = options.retryDiagnosticMode || null;
+  state.retryOrigin = options.retryOrigin || null;
   state.selfAnalysisPractice = Boolean(options.selfAnalysisPractice);
   state.relatedPractice = Boolean(options.relatedPractice);
   state.diagnosticStages = mode === 'diagnostic' ? new Set() : null;
@@ -4152,7 +4153,11 @@ function renderDiagnosticQuestion() {
   startQuestionActiveClock();
   $('q-text').lang = 'en';
 
-  $('q-count').textContent = isSet ? `${n}–${n + set.length - 1} / ${total}問` : `${n} / ${total}問`;
+  const retrying = state.mode === 'weak' && Boolean(state.retryOrigin);
+  $('btn-test-home').textContent = retrying ? '← 診断結果に戻る' : '← ホーム';
+  const position = isSet ? `${n}–${n + set.length - 1} / ${total}問` : `${n} / ${total}問`;
+  $('q-count').textContent = retrying ? '誤答の解き直し · ' + position : position;
+  $('q-count').parentElement.classList.toggle('is-diagnostic-retry', retrying);
   const bar = $('progress');
   bar.setAttribute('aria-valuenow', state.index);
   bar.querySelector('i').style.width = `${(state.index / total) * 100}%`;
@@ -4586,12 +4591,6 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
   }
   configureDiagnosticRetry($('btn-audio-review-retry'));
   $('btn-audio-review').hidden = reviewableCount === 0;
-  if (reviewableCount > 0) {
-    const wrongCnt = state.questions.length - totalCorrect;
-    $('btn-audio-review').textContent = wrongCnt < reviewableCount
-      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を復習する →`
-      : `誤答${wrongCnt}問を復習する →`;
-  }
   if (typeof renderDiagnosticChallengeVs === 'function') {
     renderDiagnosticChallengeVs('audio-vs-card', totalScore, maxScore, totalSeconds);
   }
@@ -4900,12 +4899,6 @@ function renderResults(result, analysis, readingSeconds, wallSeconds = readingSe
   const reviewableCount = buildReviewItems().length;
   configureDiagnosticRetry($('btn-review-retry'));
   $('btn-review').hidden = reviewableCount === 0;
-  if (reviewableCount > 0) {
-    const wrongCnt = total - result.correct;
-    $('btn-review').textContent = wrongCnt < reviewableCount
-      ? `誤答${wrongCnt}問＋迷った${reviewableCount - wrongCnt}問を復習する →`
-      : `誤答${wrongCnt}問を復習する →`;
-  }
   $('btn-m-review').hidden = reviewableCount === 0;
   $('btn-m-review').textContent = '誤答・迷った問題を復習（' + reviewableCount + '問）';
   $('m-perfect').hidden = wrong;
@@ -5230,12 +5223,13 @@ function configureDiagnosticRetry(button) {
   button.hidden = !questions;
   button.onclick = null;
   if (!questions) return;
-  button.textContent = `今回間違えたPart ${questions[0].part}を${questions.length}問解き直す →`;
+  button.textContent = `Part ${questions[0].part}の誤答${questions.length}問を解き直す`;
   button.onclick = () => {
     const mode = state.isQuick ? 'quick' : state.assessmentMode;
     const retryDiagnosticMode = state.diagnosticStages && !state.developerSkipped ? mode : null;
     trackDiagnosticStage('review_start');
-    beginTest(questions, 'weak', 'weak', { retryDiagnosticMode });
+    const retryOrigin = { savedState: { ...state }, screen: currentResultsScreen(), button };
+    beginTest(questions, 'weak', 'weak', { retryDiagnosticMode, retryOrigin });
   };
 }
 
@@ -5908,7 +5902,15 @@ $('btn-start-reading-section').addEventListener('click', () => {
   showScreen('test');
   renderQuestion();
 });
-$('btn-test-home').addEventListener('click', abortTestToHome);
+$('btn-test-home').addEventListener('click', () => {
+  const origin = state.retryOrigin;
+  if (state.mode !== 'weak' || !origin) return abortTestToHome();
+  clearInterval(state.timerId);
+  stopSpeech();
+  showScreen(origin.screen);
+  Object.assign(state, origin.savedState, { retryOrigin: null });
+  origin.button.focus();
+});
 $('btn-section-home').addEventListener('click', abortTestToHome);
 $('btn-exit-cancel').addEventListener('click', closeExitDialog);
 $('btn-exit-confirm').addEventListener('click', confirmAbortToHome);
