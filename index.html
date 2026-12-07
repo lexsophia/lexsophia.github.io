@@ -154,7 +154,7 @@
 <link rel="preload" as="script" href="assets/lexsophia-data.js">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=2">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=3">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -1155,7 +1155,7 @@
       <div class="res-quick-review" id="r-quick-review">
         <p class="res-quick-summary" id="r-quick-summary">—</p>
         <button class="btn res-quick-btn" id="btn-review-retry" type="button" hidden></button>
-        <button class="btn res-quick-btn" id="btn-review" type="button" hidden>誤答を復習する →</button>
+        <button class="result-explanation-link" id="btn-review" type="button" hidden>正解と解説を見る</button>
       </div>
 
       <div class="previews" id="r-previews">
@@ -1290,7 +1290,7 @@
       <div class="res-quick-review" id="audio-quick-review">
         <p class="res-quick-summary" id="audio-quick-summary">—</p>
         <button class="btn res-quick-btn" id="btn-audio-review-retry" type="button" hidden></button>
-        <button class="btn res-quick-btn" id="btn-audio-review" type="button" hidden>誤答を復習する →</button>
+        <button class="result-explanation-link" id="btn-audio-review" type="button" hidden>正解と解説を見る</button>
       </div>
 
       <div class="previews" id="audio-previews">
@@ -1894,7 +1894,7 @@
 <script src="/assets/lexsophia-progress.js" defer></script>
 <script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/assets/lexsophia-data.js" onerror="const b=document.getElementById('hero-launch-btn'); b.disabled=false; b.querySelector('span').textContent='再読み込み'; b.setAttribute('aria-label','問題データを再読み込み'); b.onclick=()=>location.reload()"></script>
-<script src="/assets/lexsophia-home.js?v=2"></script>
+<script src="/assets/lexsophia-home.js?v=3"></script>
 
 <!-- Listening pool v19: 60 questions, random 20-question form -->
 <!-- ============================================================ -->
