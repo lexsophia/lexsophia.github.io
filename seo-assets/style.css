@@ -422,6 +422,11 @@ details p:last-child { margin-bottom: 0; }
   border-color: var(--pop-blue);
   background: var(--tint-blue-bg);
   font-weight: 700;
+  box-shadow: 0 0 0 3px rgba(1, 118, 240, 0.14);
+}
+article.q.is-playing {
+  box-shadow: 0 0 0 2px var(--pop-blue), 0 10px 28px rgba(1, 118, 240, 0.12);
+  background: #fafcff;
 }
 input { accent-color: var(--pop-blue); }
 

@@ -128,5 +128,32 @@
   <a href="/ielts/">IELTSトップへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=12" defer></script>
+<script>
+(function () {
+  document.querySelectorAll('.teap-table td[lang="en"]').forEach(function (td) {
+    const phrase = td.textContent.trim();
+    if (!phrase) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'コピー';
+    btn.style.cssText = 'display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:11.5px;font-weight:700;cursor:pointer;vertical-align:middle';
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phrase).then(function () {
+          btn.textContent = 'コピー済 ✓';
+          btn.style.borderColor = '#16a34a';
+          btn.style.color = '#166534';
+          setTimeout(function () {
+            btn.textContent = 'コピー';
+            btn.style.borderColor = '#cbd5e1';
+            btn.style.color = '#334155';
+          }, 1500);
+        });
+      }
+    });
+    td.appendChild(btn);
+  });
+})();
+</script>
 </body>
 </html>
