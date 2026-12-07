@@ -1,0 +1,795 @@
+{
+  "meta": {
+    "part": 5,
+    "ids": "p5-221..p5-250",
+    "count": 30,
+    "created": "2026-12-07",
+    "note": "TOEIC Part 5 stock; not for production without leader instruction"
+  },
+  "questions": [
+    {
+      "id": "p5-221",
+      "part": 5,
+      "focus": "prepositions",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "The workshop will be held ___ the second floor of the community center.",
+      "choices": [
+        "on",
+        "in",
+        "at",
+        "by"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-222",
+      "part": 5,
+      "focus": "verb forms",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "All applicants are required ___ two references with their applications.",
+      "choices": [
+        "submit",
+        "to submit",
+        "submitting",
+        "submitted"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-223",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "easy",
+      "text": "Please keep your receipt as ___ of purchase for any returns.",
+      "choices": [
+        "prove",
+        "proven",
+        "proof",
+        "proving"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-224",
+      "part": 5,
+      "focus": "conjunctions",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The train was delayed ___ heavy snow had blocked the tracks overnight.",
+      "choices": [
+        "despite",
+        "unless",
+        "whereas",
+        "because"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-225",
+      "part": 5,
+      "focus": "comparatives",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "This year's model is ___ than the previous one and uses less electricity.",
+      "choices": [
+        "efficient",
+        "more efficient",
+        "most efficient",
+        "efficiency"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-226",
+      "part": 5,
+      "focus": "passive voice",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The new parking area ___ to the public early next month.",
+      "choices": [
+        "will open",
+        "opens yesterday",
+        "will be opened",
+        "has opening"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-227",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "The manager asked the team to ___ the deadline for the annual report.",
+      "choices": [
+        "make",
+        "do",
+        "take",
+        "meet"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-228",
+      "part": 5,
+      "focus": "relative pronouns",
+      "skill": "grammar",
+      "difficulty": "hard",
+      "text": "The consultant ___ advice we followed has retired from the firm.",
+      "choices": [
+        "whose",
+        "who",
+        "whom",
+        "which"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-229",
+      "part": 5,
+      "focus": "adverbs",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "Please review the attached document ___ before signing it.",
+      "choices": [
+        "careful",
+        "care",
+        "carefully",
+        "caring"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-230",
+      "part": 5,
+      "focus": "conditionals",
+      "skill": "grammar",
+      "difficulty": "hard",
+      "text": "If the supplier ___ the parts on time, production would not have stopped.",
+      "choices": [
+        "delivers",
+        "delivered",
+        "will deliver",
+        "had delivered"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-231",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "Employees must obtain ___ from their supervisor before working overtime.",
+      "choices": [
+        "approval",
+        "approve",
+        "approved",
+        "approvingly"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-232",
+      "part": 5,
+      "focus": "prepositions",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The survey results will be announced ___ the end of this week.",
+      "choices": [
+        "until",
+        "by",
+        "since",
+        "during"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-233",
+      "part": 5,
+      "focus": "gerunds",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "The company is considering ___ its headquarters to a larger building.",
+      "choices": [
+        "move",
+        "to move",
+        "moved",
+        "moving"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-234",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "hard",
+      "text": "The committee reached a ___ decision after reviewing all the proposals.",
+      "choices": [
+        "unanimous",
+        "anonymous",
+        "simultaneous",
+        "spontaneous"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-235",
+      "part": 5,
+      "focus": "subject-verb agreement",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "Neither the manager nor the assistants ___ available this afternoon.",
+      "choices": [
+        "is",
+        "are",
+        "was being",
+        "has been"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-236",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "easy",
+      "text": "You can ___ a table for two by calling the restaurant directly.",
+      "choices": [
+        "preserve",
+        "conserve",
+        "reserve",
+        "observe"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-237",
+      "part": 5,
+      "focus": "participles",
+      "skill": "grammar",
+      "difficulty": "hard",
+      "text": "___ in 1998, the hotel has welcomed guests from around the world.",
+      "choices": [
+        "Established",
+        "Establish",
+        "Establishing",
+        "Establishes"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-238",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "The instructions were so ___ that even new employees could follow them easily.",
+      "choices": [
+        "clearly",
+        "clear",
+        "clarity",
+        "clearing"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-239",
+      "part": 5,
+      "focus": "conjunctions",
+      "skill": "grammar",
+      "difficulty": "easy",
+      "text": "Please bring an umbrella ___ it rains during the tour.",
+      "choices": [
+        "so that",
+        "even though",
+        "in case",
+        "as if"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-240",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "hard",
+      "text": "The two departments agreed to ___ their budgets for the joint project.",
+      "choices": [
+        "compete",
+        "complain",
+        "compose",
+        "combine"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-241",
+      "part": 5,
+      "focus": "modal verbs",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "Visitors ___ wear identification badges while inside the factory.",
+      "choices": [
+        "may as well",
+        "must",
+        "would rather",
+        "had better to"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-242",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "The airline apologized for the ___ caused by the schedule change.",
+      "choices": [
+        "convenient",
+        "convenience store",
+        "inconvenience",
+        "inconveniently"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-243",
+      "part": 5,
+      "focus": "infinitives",
+      "skill": "grammar",
+      "difficulty": "hard",
+      "text": "The report is expected ___ by the end of the quarter.",
+      "choices": [
+        "complete",
+        "to complete",
+        "completing",
+        "to be completed"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-244",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "easy",
+      "text": "The store offers free delivery for orders ___ 5,000 yen.",
+      "choices": [
+        "over",
+        "above of",
+        "more",
+        "exceed"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-245",
+      "part": 5,
+      "focus": "pronouns",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "Each employee should submit ___ own expense report by Friday.",
+      "choices": [
+        "they",
+        "them",
+        "their",
+        "theirs"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "p5-246",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "hard",
+      "text": "The new policy will ___ effect at the beginning of next fiscal year.",
+      "choices": [
+        "make",
+        "give",
+        "put",
+        "take"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-247",
+      "part": 5,
+      "focus": "comparatives",
+      "skill": "grammar",
+      "difficulty": "medium",
+      "text": "Of the three proposals, the second one is the ___ practical.",
+      "choices": [
+        "most",
+        "more",
+        "much",
+        "very"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "p5-248",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "medium",
+      "text": "Please ___ the form and return it to the front desk.",
+      "choices": [
+        "fill up with",
+        "fill out",
+        "fill in for",
+        "fill over"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "p5-249",
+      "part": 5,
+      "focus": "tense",
+      "skill": "grammar",
+      "difficulty": "hard",
+      "text": "By the time the guests arrive, the staff ___ all the preparations.",
+      "choices": [
+        "finish",
+        "finished yesterday",
+        "are finish",
+        "will have finished"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "p5-250",
+      "part": 5,
+      "focus": "vocabulary",
+      "skill": "vocabulary",
+      "difficulty": "easy",
+      "text": "The museum is ___ to the public every day except Monday.",
+      "choices": [
+        "open",
+        "opened by",
+        "opening of",
+        "opens"
+      ],
+      "answer": 0
+    }
+  ],
+  "translations": {
+    "p5-221": {
+      "text": "ワークショップは公民館の2階で＿＿＿＿開催されます。",
+      "choices": [
+        "〜の階で（on）",
+        "〜の中で",
+        "〜で（地点）",
+        "〜のそばで"
+      ],
+      "explanation": "階数を表すときは on the second floor が正しい。in は空間内部、at は地点、by は「そば・手段」で階数には使わない。"
+    },
+    "p5-222": {
+      "text": "すべての応募者は、申請書とともに推薦状を2通＿＿＿＿提出することが求められます。",
+      "choices": [
+        "提出する（原形）",
+        "提出すること（to不定詞）",
+        "提出すること",
+        "提出された"
+      ],
+      "explanation": "be required to do「〜することが求められる」の形。原形・-ing・過去分詞はこの構文に入らない。"
+    },
+    "p5-223": {
+      "text": "返品の際の購入の＿＿＿＿として、レシートを保管してください。",
+      "choices": [
+        "証明する（動詞）",
+        "証明された",
+        "証拠（名詞）",
+        "証明している"
+      ],
+      "explanation": "as の後ろで名詞が必要なので proof。prove は動詞、proven/proving は形容詞・分詞で名詞の位置に入らない。"
+    },
+    "p5-224": {
+      "text": "夜間に大雪で線路が塞がれた＿＿＿＿、列車が遅れました。",
+      "choices": [
+        "〜にもかかわらず",
+        "〜でない限り",
+        "〜である一方",
+        "〜なので"
+      ],
+      "explanation": "後ろに主語＋動詞の節が続き理由を表すので because。despite は前置詞で節を取らず、unless は条件、whereas は対比で意味が合わない。"
+    },
+    "p5-225": {
+      "text": "今年のモデルは従来型より＿＿＿＿効率的で、消費電力も少なくなっています。",
+      "choices": [
+        "効率的な",
+        "より効率的な",
+        "最も効率的な",
+        "効率（名詞）"
+      ],
+      "explanation": "than があるので比較級 more efficient。原級・最上級は than と組み合わせず、efficiency は名詞で形容詞の位置に入らない。"
+    },
+    "p5-226": {
+      "text": "新しい駐車場は来月初めに一般に＿＿＿＿公開される予定です。",
+      "choices": [
+        "開く（能動）",
+        "昨日開く",
+        "開かれる（受動）",
+        "開いている（不完全）"
+      ],
+      "explanation": "駐車場は「開かれる」側なので受動態 will be opened。will open は能動で主語と合わず、他は時制・形が誤り。"
+    },
+    "p5-227": {
+      "text": "マネージャーはチームに、年次報告書の締め切りを＿＿＿＿守るよう求めました。",
+      "choices": [
+        "作る",
+        "する",
+        "取る",
+        "（期限を）守る"
+      ],
+      "explanation": "meet the deadline で「締め切りに間に合う・守る」という定型表現。make/do/take は deadline とこの意味で組み合わない。"
+    },
+    "p5-228": {
+      "text": "私たちが助言に従ったコンサルタントは、会社を退職しました。",
+      "choices": [
+        "〜の（所有格）",
+        "〜する人（主格）",
+        "〜する人（目的格）",
+        "〜する物"
+      ],
+      "explanation": "後ろに名詞 advice が続くので所有格 whose。who/whom は後ろに動詞が来る形、which は物が先行詞のときに使う。"
+    },
+    "p5-229": {
+      "text": "署名する前に、添付書類を＿＿＿＿注意深く確認してください。",
+      "choices": [
+        "注意深い（形容詞）",
+        "注意（名詞）",
+        "注意深く（副詞）",
+        "思いやりのある"
+      ],
+      "explanation": "動詞 review を修飾するのは副詞 carefully。形容詞・名詞は動詞を直接修飾できない。"
+    },
+    "p5-230": {
+      "text": "もし業者が部品を期限どおりに納品して＿＿＿＿いれば、生産は止まらなかったでしょう。",
+      "choices": [
+        "納品する（現在）",
+        "納品した（過去）",
+        "納品するだろう",
+        "納品していた（過去完了）"
+      ],
+      "explanation": "主節が would not have stopped の仮定法過去完了なので、if節は had delivered。現在・単純過去・未来形では時制が合わない。"
+    },
+    "p5-231": {
+      "text": "従業員は残業する前に、上司の＿＿＿＿承認を得なければなりません。",
+      "choices": [
+        "承認（名詞）",
+        "承認する（動詞）",
+        "承認された",
+        "賛成して"
+      ],
+      "explanation": "obtain の目的語は名詞 approval。approve は動詞、approved は形容詞・分詞、approvingly は副詞で目的語にならない。"
+    },
+    "p5-232": {
+      "text": "調査結果は今週末＿＿＿＿までに発表されます。",
+      "choices": [
+        "〜までずっと",
+        "〜までに",
+        "〜以来",
+        "〜の間"
+      ],
+      "explanation": "「期限までに」は by。until は継続の終点、since は起点、during は期間を表し、発表の期限には合わない。"
+    },
+    "p5-233": {
+      "text": "その会社は本社をより大きなビルへ＿＿＿＿移転することを検討しています。",
+      "choices": [
+        "移る（原形）",
+        "移ること（to不定詞）",
+        "移転した",
+        "移転すること（動名詞）"
+      ],
+      "explanation": "consider は動名詞を目的語に取る動詞なので moving。consider to do とは言わない。"
+    },
+    "p5-234": {
+      "text": "委員会はすべての提案を検討した後、＿＿＿＿全会一致の決定に至りました。",
+      "choices": [
+        "全会一致の",
+        "匿名の",
+        "同時の",
+        "自発的な"
+      ],
+      "explanation": "全員一致は unanimous。anonymous は「匿名の」、simultaneous は「同時の」、spontaneous は「自発的な」で文脈に合わない。"
+    },
+    "p5-235": {
+      "text": "マネージャーもアシスタントたちも、今日の午後は対応＿＿＿＿できません。",
+      "choices": [
+        "〜である（単数）",
+        "〜である（複数）",
+        "〜であった（進行）",
+        "〜であった（完了）"
+      ],
+      "explanation": "neither A nor B は B に動詞が一致するので、複数 assistants に合わせて are。単数形は合わない。"
+    },
+    "p5-236": {
+      "text": "レストランに直接電話すれば、2名席を＿＿＿＿予約できます。",
+      "choices": [
+        "保存する",
+        "節約する",
+        "予約する",
+        "観察する"
+      ],
+      "explanation": "席の予約は reserve a table。preserve/conserve は「保存・節約」、observe は「観察する」で意味が合わない。"
+    },
+    "p5-237": {
+      "text": "1998年に＿＿＿＿設立されたそのホテルは、世界中から客を迎えてきました。",
+      "choices": [
+        "設立された（過去分詞）",
+        "設立する（原形）",
+        "設立している",
+        "設立する（三単現）"
+      ],
+      "explanation": "ホテルは設立される側なので過去分詞 Established で始める分詞構文。能動の establishing や原形・三単現は使えない。"
+    },
+    "p5-238": {
+      "text": "指示はとても＿＿＿＿明確だったので、新入社員でも簡単に従えました。",
+      "choices": [
+        "明確に（副詞）",
+        "明確な（形容詞）",
+        "明確さ（名詞）",
+        "片付けている"
+      ],
+      "explanation": "be動詞 were の後ろで主語を説明する形容詞 clear。副詞・名詞・分詞は補語の位置に合わない。"
+    },
+    "p5-239": {
+      "text": "ツアー中に雨が降る＿＿＿＿場合に備えて、傘をお持ちください。",
+      "choices": [
+        "〜するために",
+        "〜にもかかわらず",
+        "〜の場合に備えて",
+        "まるで〜のように"
+      ],
+      "explanation": "「〜の場合に備えて」は in case。so that は目的、even though は譲歩、as if は仮定の様子で意味が合わない。"
+    },
+    "p5-240": {
+      "text": "2つの部署は、共同プロジェクトのために予算を＿＿＿＿統合することに同意しました。",
+      "choices": [
+        "競争する",
+        "不満を言う",
+        "構成する",
+        "統合する"
+      ],
+      "explanation": "予算を合わせるのは combine。compete は「競う」、complain は「不満を言う」、compose は「構成する」で目的語と合わない。"
+    },
+    "p5-241": {
+      "text": "来訪者は工場内にいる間、身分証バッジを＿＿＿＿着用しなければなりません。",
+      "choices": [
+        "〜したほうがよい",
+        "〜しなければならない",
+        "むしろ〜したい",
+        "〜したほうがよい（誤形）"
+      ],
+      "explanation": "義務を表す must が正しい。may as well/would rather は好み・提案で規則の文脈に合わず、had better to は形が誤り。"
+    },
+    "p5-242": {
+      "text": "航空会社は、スケジュール変更によって生じた＿＿＿＿不便について謝罪しました。",
+      "choices": [
+        "便利な",
+        "コンビニエンスストア",
+        "不便（名詞）",
+        "不便に（副詞）"
+      ],
+      "explanation": "the の後ろで名詞 inconvenience が必要。形容詞・副詞は名詞の位置に入らず、convenience store は意味が合わない。"
+    },
+    "p5-243": {
+      "text": "その報告書は四半期末までに＿＿＿＿完成する見込みです。",
+      "choices": [
+        "完成する（原形）",
+        "完成すること（能動）",
+        "完成している",
+        "完成されること（受動）"
+      ],
+      "explanation": "報告書は完成される側なので to be completed。能動の to complete では主語と意味が合わない。"
+    },
+    "p5-244": {
+      "text": "その店は5,000円＿＿＿＿を超える注文に無料配送を提供しています。",
+      "choices": [
+        "〜を超える",
+        "〜の上に（誤形）",
+        "より多く",
+        "超える（動詞）"
+      ],
+      "explanation": "金額の前で「〜を超える」は over。above of は誤った形、more は単独で前置詞にならず、exceed は動詞。"
+    },
+    "p5-245": {
+      "text": "各従業員は金曜日までに＿＿＿＿自分の経費報告書を提出してください。",
+      "choices": [
+        "彼らは（主格）",
+        "彼らを（目的格）",
+        "彼らの（所有格）",
+        "彼らのもの"
+      ],
+      "explanation": "名詞 own expense report の前は所有格 their。主格・目的格・所有代名詞は名詞を修飾できない。"
+    },
+    "p5-246": {
+      "text": "新方針は来会計年度の初めに＿＿＿＿施行されます。",
+      "choices": [
+        "作る",
+        "与える",
+        "置く",
+        "（効力を）生じる"
+      ],
+      "explanation": "take effect で「施行される・効力を生じる」という定型表現。make/give/put effect とは言わない。"
+    },
+    "p5-247": {
+      "text": "3つの提案の中で、2番目が最も＿＿＿＿実用的です。",
+      "choices": [
+        "最も",
+        "より",
+        "とても",
+        "非常に"
+      ],
+      "explanation": "Of the three と the があるので最上級 most。more は比較級、much/very は最上級を作らない。"
+    },
+    "p5-248": {
+      "text": "用紙に＿＿＿＿記入して、フロントへお戻しください。",
+      "choices": [
+        "〜で満たす",
+        "記入する",
+        "〜の代理を務める",
+        "〜を上回る（誤用）"
+      ],
+      "explanation": "用紙への記入は fill out the form。fill in for は「代理を務める」で意味が異なり、他はこの文脈で使わない。"
+    },
+    "p5-249": {
+      "text": "客が到着する頃までに、スタッフはすべての準備を＿＿＿＿終えているでしょう。",
+      "choices": [
+        "終える（現在）",
+        "昨日終えた",
+        "終えている（誤形）",
+        "終えているだろう（未来完了）"
+      ],
+      "explanation": "By the time + 未来の時点までに完了しているので未来完了 will have finished。現在形・過去形では時制が合わない。"
+    },
+    "p5-250": {
+      "text": "その博物館は月曜日を除く毎日、一般に＿＿＿＿公開されています。",
+      "choices": [
+        "開いている（形容詞）",
+        "〜によって開かれた",
+        "〜の開館",
+        "開く（三単現）"
+      ],
+      "explanation": "be動詞 is の後ろで状態を表す形容詞 open。opened by は行為者を示す形で文脈に合わず、他は形が誤り。"
+    }
+  },
+  "explanations": {
+    "p5-221": "階数を表すときは on the second floor が正しい。in は空間内部、at は地点、by は「そば・手段」で階数には使わない。",
+    "p5-222": "be required to do「〜することが求められる」の形。原形・-ing・過去分詞はこの構文に入らない。",
+    "p5-223": "as の後ろで名詞が必要なので proof。prove は動詞、proven/proving は形容詞・分詞で名詞の位置に入らない。",
+    "p5-224": "後ろに主語＋動詞の節が続き理由を表すので because。despite は前置詞で節を取らず、unless は条件、whereas は対比で意味が合わない。",
+    "p5-225": "than があるので比較級 more efficient。原級・最上級は than と組み合わせず、efficiency は名詞で形容詞の位置に入らない。",
+    "p5-226": "駐車場は「開かれる」側なので受動態 will be opened。will open は能動で主語と合わず、他は時制・形が誤り。",
+    "p5-227": "meet the deadline で「締め切りに間に合う・守る」という定型表現。make/do/take は deadline とこの意味で組み合わない。",
+    "p5-228": "後ろに名詞 advice が続くので所有格 whose。who/whom は後ろに動詞が来る形、which は物が先行詞のときに使う。",
+    "p5-229": "動詞 review を修飾するのは副詞 carefully。形容詞・名詞は動詞を直接修飾できない。",
+    "p5-230": "主節が would not have stopped の仮定法過去完了なので、if節は had delivered。現在・単純過去・未来形では時制が合わない。",
+    "p5-231": "obtain の目的語は名詞 approval。approve は動詞、approved は形容詞・分詞、approvingly は副詞で目的語にならない。",
+    "p5-232": "「期限までに」は by。until は継続の終点、since は起点、during は期間を表し、発表の期限には合わない。",
+    "p5-233": "consider は動名詞を目的語に取る動詞なので moving。consider to do とは言わない。",
+    "p5-234": "全員一致は unanimous。anonymous は「匿名の」、simultaneous は「同時の」、spontaneous は「自発的な」で文脈に合わない。",
+    "p5-235": "neither A nor B は B に動詞が一致するので、複数 assistants に合わせて are。単数形は合わない。",
+    "p5-236": "席の予約は reserve a table。preserve/conserve は「保存・節約」、observe は「観察する」で意味が合わない。",
+    "p5-237": "ホテルは設立される側なので過去分詞 Established で始める分詞構文。能動の establishing や原形・三単現は使えない。",
+    "p5-238": "be動詞 were の後ろで主語を説明する形容詞 clear。副詞・名詞・分詞は補語の位置に合わない。",
+    "p5-239": "「〜の場合に備えて」は in case。so that は目的、even though は譲歩、as if は仮定の様子で意味が合わない。",
+    "p5-240": "予算を合わせるのは combine。compete は「競う」、complain は「不満を言う」、compose は「構成する」で目的語と合わない。",
+    "p5-241": "義務を表す must が正しい。may as well/would rather は好み・提案で規則の文脈に合わず、had better to は形が誤り。",
+    "p5-242": "the の後ろで名詞 inconvenience が必要。形容詞・副詞は名詞の位置に入らず、convenience store は意味が合わない。",
+    "p5-243": "報告書は完成される側なので to be completed。能動の to complete では主語と意味が合わない。",
+    "p5-244": "金額の前で「〜を超える」は over。above of は誤った形、more は単独で前置詞にならず、exceed は動詞。",
+    "p5-245": "名詞 own expense report の前は所有格 their。主格・目的格・所有代名詞は名詞を修飾できない。",
+    "p5-246": "take effect で「施行される・効力を生じる」という定型表現。make/give/put effect とは言わない。",
+    "p5-247": "Of the three と the があるので最上級 most。more は比較級、much/very は最上級を作らない。",
+    "p5-248": "用紙への記入は fill out the form。fill in for は「代理を務める」で意味が異なり、他はこの文脈で使わない。",
+    "p5-249": "By the time + 未来の時点までに完了しているので未来完了 will have finished。現在形・過去形では時制が合わない。",
+    "p5-250": "be動詞 is の後ろで状態を表す形容詞 open。opened by は行為者を示す形で文脈に合わず、他は形が誤り。"
+  }
+}
