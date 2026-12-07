@@ -3602,6 +3602,7 @@ function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
   state.assessmentMode = assessmentMode;
   state.isQuick = Boolean(options.quick);
   state.isQuickReview = Boolean(options.quickReview);
+  state.retryDiagnosticMode = options.retryDiagnosticMode || null;
   state.selfAnalysisPractice = Boolean(options.selfAnalysisPractice);
   state.relatedPractice = Boolean(options.relatedPractice);
   state.diagnosticStages = mode === 'diagnostic' ? new Set() : null;
@@ -4292,7 +4293,13 @@ function selectListeningSetChoice(questionIndex, choiceIndex) {
   updateListeningSetProgress(currentListeningSet());
 }
 
-function trackResumedAnswer() {
+function trackSubmittedAnswer() {
+  if (state.mode === 'weak' && state.retryDiagnosticMode) {
+    if (!developerSkipEnabled() && !state.developerSkipped && typeof gtag === 'function') {
+      gtag('event', 'diagnostic_' + state.retryDiagnosticMode + '_review_answered', analyticsPage);
+    }
+    state.retryDiagnosticMode = null;
+  }
   if (state.awaitingResumeAnswer) {
     trackDiagnosticStage('resumed_answer');
     state.awaitingResumeAnswer = false;
@@ -4306,7 +4313,7 @@ function nextQuestion() {
   if (isListeningSetQuestion(first)) {
     const set = currentListeningSet(first);
     if (!listeningSetAnswered(set)) return;
-    trackResumedAnswer();
+    trackSubmittedAnswer();
     stopSpeech();
     const elapsedPerQuestion = consumeQuestionActiveSeconds() / set.length;
     set.forEach((_, offset) => {
@@ -4337,7 +4344,7 @@ function nextQuestion() {
   }
 
   if (state.selected === null) return;
-  trackResumedAnswer();
+  trackSubmittedAnswer();
   stopSpeech();
   const elapsed = consumeQuestionActiveSeconds();
   state.responses[state.index] = { choice: state.selected, seconds: elapsed };
@@ -4577,6 +4584,7 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
     const qTotal = state.questions.length;
     $('audio-quick-summary').textContent = `${qTotal}問中${totalCorrect}問正解（正答率${pct(totalCorrect, qTotal)}%）` + (totalCorrect === qTotal ? ' · 全問正解 ✓' : '');
   }
+  configureDiagnosticRetry($('btn-audio-review-retry'));
   $('btn-audio-review').hidden = reviewableCount === 0;
   if (reviewableCount > 0) {
     const wrongCnt = state.questions.length - totalCorrect;
@@ -4890,6 +4898,7 @@ function renderResults(result, analysis, readingSeconds, wallSeconds = readingSe
     $('r-quick-summary').textContent = `${total}問中${result.correct}問正解（正答率${pct(result.correct, total)}%）` + (!wrong ? ' · 全問正解 ✓' : '');
   }
   const reviewableCount = buildReviewItems().length;
+  configureDiagnosticRetry($('btn-review-retry'));
   $('btn-review').hidden = reviewableCount === 0;
   if (reviewableCount > 0) {
     const wrongCnt = total - result.correct;
@@ -5207,6 +5216,27 @@ function buildReviewItems() {
       flagged: Boolean(state.flaggedInSession && state.flaggedInSession.has(q.id))
     }))
     .filter(item => item.response.choice !== item.question.answer || item.flagged);
+}
+
+function configureDiagnosticRetry(button) {
+  const groups = new Map();
+  state.questions.forEach((question, index) => {
+    const response = state.responses[index];
+    if (response.choice == null || response.skipped || response.choice === question.answer) return;
+    if (!groups.has(question.part)) groups.set(question.part, []);
+    groups.get(question.part).push(question);
+  });
+  const questions = [...groups.values()].sort((a, b) => b.length - a.length)[0];
+  button.hidden = !questions;
+  button.onclick = null;
+  if (!questions) return;
+  button.textContent = `今回間違えたPart ${questions[0].part}を${questions.length}問解き直す →`;
+  button.onclick = () => {
+    const mode = state.isQuick ? 'quick' : state.assessmentMode;
+    const retryDiagnosticMode = state.diagnosticStages && !state.developerSkipped ? mode : null;
+    trackDiagnosticStage('review_start');
+    beginTest(questions, 'weak', 'weak', { retryDiagnosticMode });
+  };
 }
 
 function openReview() {
