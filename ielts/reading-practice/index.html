@@ -119,7 +119,7 @@
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <button type="submit" class="btn">採点して解説を見る</button>
-      <button type="reset" class="btn alt">新しい演習を始める</button>
+      <button type="reset" class="btn alt" id="btn-ielts-tfng-reset" hidden>同じ5問を最初から解く</button>
       <p id="ielts-tfng-res" role="status" aria-live="polite" style="margin:0;font-weight:700;color:#1e293b"></p>
     </div>
   </form>
@@ -163,6 +163,7 @@
 (function () {
   const form = document.getElementById('ielts-tfng-form');
   const resEl = document.getElementById('ielts-tfng-res');
+  const resetBtn = document.getElementById('btn-ielts-tfng-reset');
   if (!form) return;
   let submitted = false;
   form.addEventListener('submit', function (e) {
@@ -201,9 +202,11 @@
       });
     }
     submitted = true;
+    if (resetBtn) resetBtn.hidden = false;
   });
   form.addEventListener('reset', function () {
     submitted = false;
+    if (resetBtn) resetBtn.hidden = true;
     resEl.textContent = '';
     form.querySelectorAll('.choice').forEach(function (l) { l.classList.remove('is-correct', 'is-wrong'); });
     form.querySelectorAll('details.answer').forEach(function (d) { d.open = false; });

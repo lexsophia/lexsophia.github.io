@@ -154,7 +154,7 @@
 <link rel="preload" as="script" href="assets/lexsophia-data.js">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=1">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=2">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -208,17 +208,17 @@
         <div class="hero-center rise">
           <p class="hero-prompt-label">どんなTOEIC診断から始めますか？</p>
           <div class="yoom-hero-box">
-            <p class="hero-prompt-preview" id="hero-prompt-text"><strong>クイック総合診断</strong><span>20問 · 約7〜10分</span></p>
+            <p class="hero-prompt-preview" id="hero-prompt-text"><strong>総合20問診断</strong></p>
             <div class="hero-mode-chips" role="group" aria-label="診断モードを選択">
-              <button type="button" class="hero-chip is-active" data-hero-mode="quick"><span class="hero-chip-dot" aria-hidden="true"></span>クイック20問</button>
+              <button type="button" class="hero-chip is-active" data-hero-mode="quick"><span class="hero-chip-dot" aria-hidden="true"></span>総合20問</button>
               <button type="button" class="hero-chip" data-hero-mode="reading"><span class="hero-chip-dot" aria-hidden="true"></span>Reading 20問</button>
               <button type="button" class="hero-chip" data-hero-mode="listening"><span class="hero-chip-dot" aria-hidden="true"></span>Listening 20問</button>
-              <button type="button" class="hero-chip" data-hero-mode="combined"><span class="hero-chip-dot" aria-hidden="true"></span>しっかり総合40問</button>
+              <button type="button" class="hero-chip" data-hero-mode="combined"><span class="hero-chip-dot" aria-hidden="true"></span>総合40問</button>
             </div>
             <div class="hero-box-foot">
               <p class="hero-mode-summary" id="hero-mode-summary">Listening＋Readingを短く測る · 約7〜10分</p>
               <div class="hero-box-actions">
-                <button type="button" class="hero-send-btn" id="hero-launch-btn" aria-label="クイック20問の診断を始める">
+                <button type="button" class="hero-send-btn" id="hero-launch-btn" aria-label="総合20問の診断を始める">
                   <span>診断を始める</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
@@ -231,22 +231,22 @@
   if (!promptEl || !launchBtn || !chips.length) return;
   const MODES = {
     quick: {
-      html: '<strong>クイック総合診断</strong><span>20問 · 約7〜10分</span>',
+      html: '<strong>総合20問診断</strong>',
       summary: 'Listening＋Readingを短く測る · 約7〜10分',
       target: 'btn-mode-quick'
     },
     reading: {
-      html: '<strong>Reading診断</strong><span>20問 · 約10〜15分</span>',
+      html: '<strong>Reading 20問診断</strong>',
       summary: 'Readingだけを測る · 約10〜15分',
       target: 'btn-mode-reading'
     },
     listening: {
-      html: '<strong>Listening診断</strong><span>20問 · 約10分</span>',
+      html: '<strong>Listening 20問診断</strong>',
       summary: 'Listeningだけを測る · 約10分',
       target: 'btn-mode-listening'
     },
     combined: {
-      html: '<strong>しっかり総合診断</strong><span>40問 · 約20〜25分</span>',
+      html: '<strong>総合40問診断</strong>',
       summary: 'Listening＋Readingをしっかり測る · 約20〜25分',
       target: 'btn-mode-combined'
     }
@@ -376,8 +376,9 @@
         <h2 id="allinone-title" class="allinone-title">All in One <br>TOEIC Prep</h2>
         <p class="allinone-desc">スコア予測・弱点分析・Part別練習・苦手復習の4つをひとつに組み合わせ、解いて終わらせず最短で伸ばす<strong>オールインワンのTOEIC学習プラットフォーム</strong>です。</p>
       </div>
-      <div class="allinone-visual" aria-hidden="true">
-        <div class="aio-matrix">
+      <div class="allinone-visual">
+        <p class="aio-sample-label">診断結果のサンプル</p>
+        <div class="aio-matrix" aria-hidden="true">
           <!-- 01 Top-Left: Score Prediction -->
           <div class="aio-card">
             <div class="aio-head">

@@ -310,13 +310,20 @@
 
     function renderLauncher() {
       document.body.classList.remove('lx-focus-mode');
+      const isAuto = !!state.launcherAuto;
       root.innerHTML = [
         '<div class="teap-launcher">',
         '  <div>',
-        '    <h2 style="margin:0 0 6px;font-size:20px">模擬面接セットを選択（Part 1〜4）</h2>',
-        '    <p style="margin:0;font-size:13.5px;color:#475569">面接官の録音音声・準備/発話タイマー・ブラウザ録音聴き返しで、Part 1〜4を通して実践練習できます。</p>',
+        '    <h2 style="margin:0 0 8px;font-size:19px">1. 進め方を選ぶ</h2>',
+        '    <div class="lx-drill-tabs" role="radiogroup" aria-label="模擬面接の進め方" style="margin-bottom:8px">',
+        '      <button type="button" class="lx-drill-tab' + (!isAuto ? ' is-active' : '') + '" data-ts-mode="free" role="radio" aria-checked="' + String(!isAuto) + '">自由練習（自分で操作）</button>',
+        '      <button type="button" class="lx-drill-tab' + (isAuto ? ' is-active' : '') + '" data-ts-mode="auto" role="radio" aria-checked="' + String(isAuto) + '">模擬試験（自動進行）</button>',
+        '    </div>',
+        '    <p style="margin:0;font-size:13px;color:#475569">' + (isAuto ? '模擬試験：質問の読み上げ・準備/発話タイマー・録音が本番ペースで自動で進みます。' : '自由練習：音声再生・タイマー・録音を自分のタイミングで操作しながら練習できます。') + '</p>',
         '  </div>',
-        '  <div class="teap-skill-grid" style="margin:0">',
+        '  <div>',
+        '    <h2 style="margin:0 0 10px;font-size:19px">2. セットを選ぶ（Part 1〜4）</h2>',
+        '    <div class="teap-skill-grid" style="margin:0">',
         bank.map(function (s) {
           return '<article class="teap-skill-card" style="padding:20px">' +
             '<div>' +
@@ -324,16 +331,22 @@
               '<h3 style="margin-top:8px;font-size:16.5px">' + esc(s.title) + '</h3>' +
               '<p style="margin-top:6px">Part 1 インタビュー / Part 2 ロールプレイ / Part 3 スピーチ / Part 4 Q&amp;A</p>' +
             '</div>' +
-            '<label><input type="checkbox" data-ts-auto> 模擬試験モード（質問・タイマー・録音を自動開始）</label>' +
-            '<div class="teap-card-actions"><button type="button" class="btn" data-ts-start="' + s.setId + '">模擬面接を始める →</button></div>' +
+            '<div class="teap-card-actions"><button type="button" class="btn" data-ts-start="' + s.setId + '">' + (isAuto ? '模擬試験で始める →' : '自由練習で始める →') + '</button></div>' +
           '</article>';
         }).join(''),
+        '    </div>',
         '  </div>',
         '</div>'
       ].join('\n');
 
+      root.querySelectorAll('[data-ts-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.launcherAuto = btn.getAttribute('data-ts-mode') === 'auto';
+          renderLauncher();
+        });
+      });
       root.querySelectorAll('[data-ts-start]').forEach(function (b) {
-        b.addEventListener('click', function () { startSet(b.getAttribute('data-ts-start'), b.closest('article').querySelector('[data-ts-auto]').checked); });
+        b.addEventListener('click', function () { startSet(b.getAttribute('data-ts-start'), !!state.launcherAuto); });
       });
     }
 

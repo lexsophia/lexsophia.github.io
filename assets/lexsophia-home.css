@@ -484,7 +484,12 @@
   .allinone-desc strong { color: var(--ink-inverse); font-weight: 700; }
   .allinone-visual {
     position: relative; z-index: 2;
-    display: flex; justify-content: center; align-items: center;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px;
+  }
+  .aio-sample-label {
+    margin: 0; width: 100%; max-width: 516px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.94);
   }
 
   /* Original 2x2 Connected TOEIC Prep Matrix */
