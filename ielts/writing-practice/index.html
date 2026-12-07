@@ -195,6 +195,10 @@
   };
 
   let activeKey = 'task1';
+  const taskChecks = {
+    task1: { 0: false, 1: false, 2: false, 3: false },
+    task2: { 0: false, 1: false, 2: false, 3: false }
+  };
   const promptEl = document.getElementById('iw-prompt-card');
   const editor = document.getElementById('iw-editor');
   const badge = document.getElementById('iw-word-badge');
@@ -202,6 +206,56 @@
   const modelBody = document.getElementById('iw-model-body');
   const doneMsg = document.getElementById('iw-done-msg');
   const tabs = document.querySelectorAll('[data-iw-task]');
+  const checkInputs = Array.from(document.querySelectorAll('[data-iw-check]'));
+
+  function draftKey(t) {
+    return 'ielts:' + t.id;
+  }
+
+  function checkStorageKey(t) {
+    return 'lexsophia.ielts.checks.' + t.id;
+  }
+
+  function loadChecksFor(key) {
+    const t = TASKS[key];
+    const entry = window.LexSophiaProgress ? window.LexSophiaProgress.loadDraftEntry(draftKey(t)) : null;
+    if (entry && entry.checks && typeof entry.checks === 'object') {
+      taskChecks[key] = {
+        0: !!entry.checks[0], 1: !!entry.checks[1], 2: !!entry.checks[2], 3: !!entry.checks[3]
+      };
+      return;
+    }
+    try {
+      const raw = JSON.parse(localStorage.getItem(checkStorageKey(t)) || 'null');
+      if (raw && typeof raw === 'object') {
+        taskChecks[key] = { 0: !!raw[0], 1: !!raw[1], 2: !!raw[2], 3: !!raw[3] };
+        return;
+      }
+    } catch (_) {}
+    taskChecks[key] = { 0: false, 1: false, 2: false, 3: false };
+  }
+
+  function persistCurrentDraft() {
+    const t = TASKS[activeKey];
+    const text = editor.value;
+    const checks = Object.assign({}, taskChecks[activeKey]);
+    try {
+      localStorage.setItem(checkStorageKey(t), JSON.stringify(checks));
+    } catch (_) {}
+    if (!window.LexSophiaProgress) {
+      saveStatus.textContent = '保存機能を利用できません';
+      return false;
+    }
+    if (!text.trim()) {
+      window.LexSophiaProgress.clearDraft(draftKey(t));
+      saveStatus.textContent = '未保存';
+      return true;
+    }
+    window.LexSophiaProgress.saveDraft(draftKey(t), text, { checks: checks });
+    const verified = window.LexSophiaProgress.loadDraft(draftKey(t)) === text;
+    saveStatus.textContent = verified ? '保存済み（自動保存）' : '保存に失敗しました';
+    return verified;
+  }
 
   function countWords(txt) {
     const trimmed = String(txt || '').trim();
@@ -215,6 +269,13 @@
     badge.classList.toggle('is-ok', n >= t.minWords);
   }
 
+  function renderChecks() {
+    const cur = taskChecks[activeKey];
+    checkInputs.forEach(function (inp, idx) {
+      inp.checked = !!cur[idx];
+    });
+  }
+
   function loadTask(key) {
     activeKey = key;
     const t = TASKS[key];
@@ -226,9 +287,11 @@
     promptEl.innerHTML = t.promptHtml;
     modelBody.innerHTML = t.modelHtml;
     doneMsg.textContent = '';
-    const saved = window.LexSophiaProgress ? window.LexSophiaProgress.loadDraft('ielts', t.id) : null;
-    editor.value = saved && saved.text ? saved.text : '';
-    saveStatus.textContent = saved && saved.text ? '保存済みの下書きを読み込みました' : '未保存';
+    const savedText = window.LexSophiaProgress ? window.LexSophiaProgress.loadDraft(draftKey(t)) : '';
+    editor.value = savedText || '';
+    loadChecksFor(key);
+    renderChecks();
+    saveStatus.textContent = savedText ? '保存済みの下書きを復元しました' : '未保存';
     updateCount();
   }
 
@@ -238,25 +301,36 @@
 
   editor.addEventListener('input', function () {
     updateCount();
-    const t = TASKS[activeKey];
-    if (window.LexSophiaProgress) {
-      window.LexSophiaProgress.saveDraft('ielts', t.id, editor.value, countWords(editor.value));
-      saveStatus.textContent = '自動保存しました';
-    }
+    persistCurrentDraft();
+  });
+
+  checkInputs.forEach(function (inp, idx) {
+    inp.addEventListener('change', function () {
+      taskChecks[activeKey][idx] = inp.checked;
+      persistCurrentDraft();
+    });
   });
 
   document.getElementById('btn-iw-clear').addEventListener('click', function () {
-    editor.value = '';
-    updateCount();
     const t = TASKS[activeKey];
-    if (window.LexSophiaProgress) window.LexSophiaProgress.saveDraft('ielts', t.id, '', 0);
+    const n = countWords(editor.value);
+    const label = activeKey === 'task1' ? 'Task 1' : 'Task 2';
+    if (n > 0 && !window.confirm(label + 'の下書き（' + n + '語）を削除しますか？')) {
+      return;
+    }
+    editor.value = '';
+    taskChecks[activeKey] = { 0: false, 1: false, 2: false, 3: false };
+    renderChecks();
+    updateCount();
+    try { localStorage.removeItem(checkStorageKey(t)); } catch (_) {}
+    if (window.LexSophiaProgress) window.LexSophiaProgress.clearDraft(draftKey(t));
     saveStatus.textContent = '下書きをクリアしました';
   });
 
   document.getElementById('btn-iw-record').addEventListener('click', function () {
     const t = TASKS[activeKey];
     const n = countWords(editor.value);
-    const checks = document.querySelectorAll('[data-iw-check]:checked').length;
+    const checks = Object.values(taskChecks[activeKey]).filter(Boolean).length;
     if (window.LexSophiaProgress) {
       window.LexSophiaProgress.recordSession({
         exam: 'ielts',

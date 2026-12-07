@@ -110,10 +110,10 @@
   </div>
   <div class="is-timer-box">
     <span class="is-clock" id="is-clock">01:00</span>
-    <button type="button" class="btn" id="btn-is-prep">1分準備タイマー開始</button>
-    <button type="button" class="btn alt" id="btn-is-talk">2分スピーチタイマー開始</button>
-    <button type="button" class="is-play-mini" id="btn-is-stop">リセット</button>
-    <span id="is-timer-label" style="font-size:13px;font-weight:600;color:#475569">待機中</span>
+    <button type="button" class="btn" id="btn-is-primary">1分の準備を始める</button>
+    <button type="button" class="is-play-mini" id="btn-is-skip-prep">準備を飛ばして2分話す</button>
+    <button type="button" class="is-play-mini" id="btn-is-stop" hidden>リセット</button>
+    <span id="is-timer-label" style="font-size:13px;font-weight:600;color:#475569">待機中：まずは1分間のメモ準備から</span>
   </div>
   <details style="margin-bottom:22px"><summary style="cursor:pointer;font-weight:700">Part 2 解答例（約1分40秒分）を見る</summary>
     <div class="card" style="margin-top:8px" lang="en">
@@ -189,9 +189,13 @@
   });
 
   let timerId = null;
+  let phase = 'idle'; // idle | prep | prep-done | talk | talk-done
   let left = 60;
   const clockEl = document.getElementById('is-clock');
   const labelEl = document.getElementById('is-timer-label');
+  const primaryBtn = document.getElementById('btn-is-primary');
+  const skipBtn = document.getElementById('btn-is-skip-prep');
+  const stopBtn = document.getElementById('btn-is-stop');
 
   function fmt(sec) {
     const m = Math.floor(sec / 60);
@@ -199,31 +203,76 @@
     return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
   }
 
-  function startTimer(seconds, label) {
+  function syncTimerUI() {
+    if (phase === 'idle') {
+      clockEl.textContent = '01:00';
+      primaryBtn.hidden = false;
+      primaryBtn.textContent = '1分の準備を始める';
+      skipBtn.hidden = false;
+      stopBtn.hidden = true;
+      labelEl.textContent = '待機中：まずは1分間のメモ準備から';
+    } else if (phase === 'prep') {
+      primaryBtn.hidden = false;
+      primaryBtn.textContent = '準備を終えて2分のスピーチへ';
+      skipBtn.hidden = true;
+      stopBtn.hidden = false;
+      labelEl.textContent = '1分準備 計測中...（終了後にスピーチへ進めます）';
+    } else if (phase === 'prep-done') {
+      clockEl.textContent = '02:00';
+      primaryBtn.hidden = false;
+      primaryBtn.textContent = '2分のスピーチを始める';
+      skipBtn.hidden = true;
+      stopBtn.hidden = false;
+      labelEl.textContent = '1分準備 終了！ボタンを押して2分間話しましょう';
+    } else if (phase === 'talk') {
+      primaryBtn.hidden = true;
+      skipBtn.hidden = true;
+      stopBtn.hidden = false;
+      labelEl.textContent = '2分スピーチ 計測中...';
+    } else if (phase === 'talk-done') {
+      primaryBtn.hidden = false;
+      primaryBtn.textContent = 'もう一度 1分の準備から始める';
+      skipBtn.hidden = true;
+      stopBtn.hidden = false;
+      labelEl.textContent = '2分スピーチ 終了！お疲れさまでした';
+    }
+  }
+
+  function runCountdown(nextPhase, seconds, donePhase) {
     if (timerId) clearInterval(timerId);
+    phase = nextPhase;
     left = seconds;
     clockEl.textContent = fmt(left);
-    labelEl.textContent = label + ' 計測中...';
+    syncTimerUI();
     timerId = setInterval(function () {
       left--;
       clockEl.textContent = fmt(Math.max(0, left));
       if (left <= 0) {
         clearInterval(timerId);
         timerId = null;
-        labelEl.textContent = label + ' 終了！';
+        phase = donePhase;
+        syncTimerUI();
       }
     }, 1000);
   }
 
-  document.getElementById('btn-is-prep').addEventListener('click', function () { startTimer(60, '1分準備'); });
-  document.getElementById('btn-is-talk').addEventListener('click', function () { startTimer(120, '2分スピーチ'); });
-  document.getElementById('btn-is-stop').addEventListener('click', function () {
+  primaryBtn.addEventListener('click', function () {
+    if (phase === 'idle' || phase === 'talk-done') {
+      runCountdown('prep', 60, 'prep-done');
+    } else if (phase === 'prep' || phase === 'prep-done') {
+      runCountdown('talk', 120, 'talk-done');
+    }
+  });
+  skipBtn.addEventListener('click', function () {
+    runCountdown('talk', 120, 'talk-done');
+  });
+  stopBtn.addEventListener('click', function () {
     if (timerId) clearInterval(timerId);
     timerId = null;
-    left = 60;
-    clockEl.textContent = '01:00';
-    labelEl.textContent = '待機中';
+    phase = 'idle';
+    syncTimerUI();
   });
+  syncTimerUI();
 
   document.getElementById('btn-is-complete').addEventListener('click', function () {
     if (window.LexSophiaProgress) {
