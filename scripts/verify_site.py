@@ -62,12 +62,14 @@ def verify_invariants() -> None:
 
     # 2. TOEIC self-analysis skill tie-breaking & quick review fallback & mobile hint
     idx = read("index.html")
-    check("function pickWeakestSkill(" in idx, "TOEIC missing pickWeakestSkill()")
-    check("sa-skill-verdicts" in idx, "TOEIC missing #sa-skill-verdicts in self-analysis")
-    check("function selectQuickReviewMeta(" in idx, "TOEIC missing selectQuickReviewMeta()")
-    check("残っている苦手から" in idx, "TOEIC missing past-fallback quick review label")
+    home_js = read("assets/lexsophia-home.js")
+    check("function pickWeakestSkill(" in home_js, "TOEIC missing pickWeakestSkill()")
+    check("sa-skill-verdicts" in idx and "sa-skill-verdicts" in home_js, "TOEIC missing #sa-skill-verdicts in self-analysis")
+    check("function selectQuickReviewMeta(" in home_js, "TOEIC missing selectQuickReviewMeta()")
+    check("残っている苦手から" in home_js, "TOEIC missing past-fallback quick review label")
     check("hero-mode-summary" in idx, "TOEIC hero missing #hero-mode-summary")
-    check("mode === 'quick-review'" in idx, "TOEIC missing ?mode=quick-review deep link")
+    check("mode === 'quick-review'" in home_js, "TOEIC missing ?mode=quick-review deep link")
+    check("lexsophia-home.css" in idx and "lexsophia-home.js" in idx, "index.html missing extracted home assets")
 
     # 3. TEAP & Eiken hub 1-line mode summary
     shell_js = read("assets/lexsophia-shell.js")

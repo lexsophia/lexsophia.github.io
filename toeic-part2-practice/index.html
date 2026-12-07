@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-assets/style.css?v=5">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=28">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="LexSophia">
 <meta property="og:locale" content="ja_JP">
@@ -46,6 +46,14 @@
 </head>
 <body data-exam="toeic"><a class="skip" href="#main">本文へ</a>
 <header><a class="brand" href="/">Lex<span>Sophia</span></a><nav aria-label="メイン"><a href="/">TOEIC診断</a><a href="/practice/">練習問題一覧</a><a href="/toeic-listening/">Listening演習</a><a href="/articles/part2-indirect-responses/">Part 2解法</a></nav></header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill is-active" data-pill="toeic" href="/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
 <main id="main">
 <p class="crumb"><a href="/">ホーム</a> / <a href="/practice/">練習問題一覧</a> / TOEIC Part 2 音声練習10問</p>
 <section class="hero has-mascot">
@@ -58,10 +66,15 @@
 
 <section class="section" id="p2-quiz">
   <div class="p2-bar">
-    <strong style="font-size:13.5px">音声スピード：</strong>
-    <button type="button" class="p2-rate" data-p2-rate="0.85">0.85x（ゆっくり）</button>
-    <button type="button" class="p2-rate is-active" data-p2-rate="1.0">1.0x（標準）</button>
-    <button type="button" class="p2-rate" data-p2-rate="1.15">1.15x（速め）</button>
+    <button type="button" class="btn" id="btn-p2-play-all" style="padding:8px 14px;font-size:13px">▶ 全10問を連続再生</button>
+    <button type="button" class="p2-rate" id="btn-p2-stop-all" hidden>■ 停止</button>
+    <span id="p2-seq-status" style="font-size:12.5px;font-weight:600;color:#475569"></span>
+    <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <strong style="font-size:13px">速度：</strong>
+      <button type="button" class="p2-rate" data-p2-rate="0.85">0.85x</button>
+      <button type="button" class="p2-rate is-active" data-p2-rate="1.0">1.0x</button>
+      <button type="button" class="p2-rate" data-p2-rate="1.15">1.15x</button>
+    </span>
   </div>
   <form id="p2-form" style="display:grid;gap:14px"></form>
 </section>
@@ -108,7 +121,7 @@
   <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a>
 </footer>
 <script src="/assets/lexsophia-progress.js"></script>
-<script src="/assets/lexsophia-shell.js?v=11" defer></script>
+<script src="/assets/lexsophia-shell.js?v=12" defer></script>
 <script>
 (function () {
   const ITEMS = [
@@ -132,20 +145,65 @@
     });
   });
 
-  function speakItem(item) {
+  let seqActive = false;
+  let seqTimer = null;
+  const playAllBtn = document.getElementById('btn-p2-play-all');
+  const stopAllBtn = document.getElementById('btn-p2-stop-all');
+  const seqStatus = document.getElementById('p2-seq-status');
+
+  function stopSequence(msg) {
+    seqActive = false;
+    if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (stopAllBtn) stopAllBtn.hidden = true;
+    if (playAllBtn) playAllBtn.disabled = false;
+    if (seqStatus) seqStatus.textContent = msg || '';
+  }
+
+  function speakItem(item, onDone) {
     if (!window.speechSynthesis) return;
     window.speechSynthesis.cancel();
     const lines = [item.q].concat(item.opts);
     const voices = window.speechSynthesis.getVoices() || [];
     const en = voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
-    lines.forEach(function (txt) {
+    lines.forEach(function (txt, idx) {
       const u = new SpeechSynthesisUtterance(txt);
       if (en) u.voice = en;
       u.lang = en ? en.lang : 'en-US';
       u.rate = rate;
+      if (idx === lines.length - 1 && typeof onDone === 'function') {
+        u.onend = onDone;
+      }
       window.speechSynthesis.speak(u);
     });
   }
+
+  function playSequenceAt(index) {
+    if (!seqActive || index >= ITEMS.length) {
+      if (seqActive) stopSequence('全10問の連続再生が完了しました');
+      return;
+    }
+    const card = form.querySelectorAll('article.q')[index];
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (seqStatus) seqStatus.textContent = '連続再生中：Q' + (index + 1) + ' / ' + ITEMS.length;
+    speakItem(ITEMS[index], function () {
+      if (!seqActive) return;
+      seqTimer = setTimeout(function () { playSequenceAt(index + 1); }, 1800);
+    });
+  }
+
+  if (playAllBtn) {
+    playAllBtn.addEventListener('click', function () {
+      seqActive = true;
+      playAllBtn.disabled = true;
+      if (stopAllBtn) stopAllBtn.hidden = false;
+      playSequenceAt(0);
+    });
+  }
+  if (stopAllBtn) {
+    stopAllBtn.addEventListener('click', function () { stopSequence('連続再生を停止しました'); });
+  }
+  window.addEventListener('beforeunload', function () { stopSequence(''); });
 
   const form = document.getElementById('p2-form');
   form.innerHTML = ITEMS.map(function (it, i) {
@@ -173,7 +231,20 @@
 
   form.querySelectorAll('[data-p2-play]').forEach(function (btn) {
     btn.addEventListener('click', function () {
+      stopSequence('');
       speakItem(ITEMS[Number(btn.getAttribute('data-p2-play'))]);
+    });
+  });
+
+  form.querySelectorAll('input[type="radio"]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      if (seqActive) return;
+      const cards = Array.from(form.querySelectorAll('article.q'));
+      const curIdx = cards.indexOf(inp.closest('article.q'));
+      const nextCard = cards[curIdx + 1];
+      if (nextCard && !nextCard.querySelector('input:checked')) {
+        nextCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     });
   });
 
