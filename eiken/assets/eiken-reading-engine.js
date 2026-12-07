@@ -61,7 +61,7 @@
       try {
         localStorage.setItem(state.draftKey, JSON.stringify({
           grade, mode, partFilter, answers, flags, idx, remainSec, elapsedSec, sessionId, recorded, label,
-          ids: state.questions.map(q => q.id), updatedAt: Date.now()
+          extended: state.extended, ids: state.questions.map(q => q.id), updatedAt: Date.now()
         }));
       } catch (_) { return false; }
       return true;
@@ -120,6 +120,7 @@
         sets.length === 1 ? 'Set ' + sets[0] : 'Reading ' + qs.length + '問'));
       state.sessionId = draft?.sessionId || 'eiken-reading-' + Date.now() + '-' + Math.random().toString(36).slice(2);
       state.recorded = draft?.recorded || {};
+      state.extended = Boolean(draft?.extended);
       if (draft) {
         state.idx = draft.idx;
         state.answers = draft.answers;
@@ -130,7 +131,7 @@
       state.view = 'running';
 
       state.timerId = setInterval(function () {
-        if (document.hidden) return;
+        if (document.hidden || awaitingExtension()) return;
         state.elapsedSec++;
         if (state.mode === 'quick' && state.remainSec > 0) {
           state.remainSec--;
@@ -140,6 +141,7 @@
             el.classList.toggle('is-warn', state.remainSec <= 180);
           }
         }
+        if (awaitingExtension()) render();
         if (state.elapsedSec % 10 === 0) saveDraft();
       }, 1000);
       window.scrollTo(0, 0);
@@ -208,7 +210,7 @@
       if (window.LexSophiaProgress && correctQs.length + wrongQs.length > 0) {
         window.LexSophiaProgress.recordSession({
           id: state.sessionId, exam: 'eiken', skill: 'reading', mode: state.grade + '-' + state.mode,
-          title: state.label + (unanswered ? '（未回答' + unanswered + '問）' : ''),
+          title: state.label + (state.extended ? '（延長あり）' : '') + (unanswered ? '（未回答' + unanswered + '問）' : ''),
           correct, total, acc, weakestPart,
           wrongIds: wrongQs.filter(changed).map(q => q.id),
           correctIds: correctQs.filter(changed).map(q => q.id)
@@ -334,7 +336,7 @@
         '  <div class="lx-test-meta">',
         '    <button type="button" class="lx-test-back" id="btn-ek-home">中断して戻る</button>',
         '    <span class="lx-test-count" tabindex="-1">' + (state.idx + 1) + ' / ' + state.questions.length + '問</span>',
-        '    <span class="lx-test-timer" id="ek-timer">' + (state.mode === 'quick' ? fmtTime(state.remainSec) : '回答済 ' + answeredCount + '/' + state.questions.length) + '</span>',
+        '    <span class="lx-test-timer" id="ek-timer">' + (state.mode === 'quick' ? (state.extended ? '延長中' : fmtTime(state.remainSec)) : '回答済 ' + answeredCount + '/' + state.questions.length) + '</span>',
         '  </div>',
         '  <div class="lx-test-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>',
         '</div>',
@@ -497,7 +499,7 @@
         '  <div class="lx-test-meta">',
         '    <button type="button" class="lx-test-back" id="btn-ek-res-home">← ホーム</button>',
         '    <span class="lx-test-count">採点結果</span>',
-        '    <span class="lx-test-timer">' + fmtTime(state.elapsedSec) + '</span>',
+        '    <span class="lx-test-timer">' + fmtTime(state.elapsedSec) + (state.extended ? '（延長あり）' : '') + '</span>',
         '  </div>',
         '</div>',
         '<div class="lx-res-head">',
@@ -570,9 +572,21 @@
       root.querySelector('#btn-ek-again').addEventListener('click', function () { window.location.href = '/eiken/'; });
     }
 
+    function awaitingExtension() {
+      return state.mode === 'quick' && state.remainSec === 0 && !state.extended;
+    }
+
     function render() {
       if (state.view === 'launcher') renderLauncher();
-      else if (state.view === 'running') { saveDraft(); renderRunning(); }
+      else if (state.view === 'running') {
+        saveDraft();
+        if (awaitingExtension()) {
+          root.innerHTML = '<h2 tabindex="-1">制限時間に達しました</h2><button type="button" id="ek-submit-now">ここまでを採点</button> <button type="button" id="ek-extend">延長して続ける</button>';
+          root.querySelector('h2').focus();
+          root.querySelector('#ek-submit-now').onclick = finishSession;
+          root.querySelector('#ek-extend').onclick = () => { state.extended = true; render(); };
+        } else renderRunning();
+      }
       else renderResults();
     }
 

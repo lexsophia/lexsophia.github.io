@@ -387,7 +387,7 @@ function analyze(questions, responses, totalSeconds) {
   const slowestPart = [...partList].sort((a, b) => (b.avg / b.benchmark) - (a.avg / a.benchmark))[0];
   const lowestPart = [...partList].sort((a, b) => a.acc - b.acc)[0];
 
-  const priority = recommendPriority({ weakest, strongest, slowestPart, lowestPart, timing, partList });
+  const priority = recommendPriority({ weakest, strongest, slowestPart, lowestPart, timing, skillList });
 
   return { parts: partList, skills: skillList, timing, strongest, weakest, priority, paceRatio };
 }
@@ -420,7 +420,7 @@ function analyzeListening(questions, responses) {
   return { parts:partList, skills:skillList, strongest:sorted[0], weakest:pickWeakestSkill(skillList) };
 }
 
-function recommendPriority({ weakest, slowestPart, lowestPart, timing }) {
+function recommendPriority({ weakest, slowestPart, lowestPart, timing, skillList }) {
   // Speed problem on Part 7 outranks everything else
   if (slowestPart && slowestPart.part === 7 && slowestPart.avg / slowestPart.benchmark > 1.25 && lowestPart.part === 7) {
     return { title: 'Part 7 の読解スピードを上げる', detail: 'まず文章全体の構成を素早くつかみ、その後に設問で求められている情報を探す練習をしましょう。' };
@@ -428,8 +428,13 @@ function recommendPriority({ weakest, slowestPart, lowestPart, timing }) {
   if (timing.level === 0) {
     return { title: '時間配分を身につける', detail: '1問ごとに制限時間を決めて演習しましょう。目安はPart 5が約30秒、Part 7が1問75秒です。' };
   }
-  if (weakest.acc >= 0.9) {
-    return { title: '本番形式の演習に進む', detail: '全分野で正答率が安定しています。100問通しの時間制限つき演習で、この精度を保つ練習をしましょう。' };
+  if (skillList.every(skill => skill.acc >= 0.9)) {
+    const total = skillList.reduce((sum, skill) => sum + skill.total, 0);
+    const correct = skillList.reduce((sum, skill) => sum + skill.correct, 0);
+    if (skillList.some(skill => skill.total < 3)) {
+      return { title: '別の問題でも確かめる', detail: '今回は' + total + '問中' + correct + '問正解です。出題が少ない分野は、別のセットでも確かめましょう。' };
+    }
+    return { title: '本番形式の演習に進む', detail: '今回出た分野で高い正答率でした（' + total + '問中' + correct + '問正解）。100問通しの時間制限つき演習で、この精度を保つ練習をしましょう。' };
   }
   switch (weakest.key) {
     case 'grammar':
