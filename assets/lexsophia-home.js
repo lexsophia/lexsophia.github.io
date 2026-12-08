@@ -4300,7 +4300,9 @@ function selectListeningSetChoice(questionIndex, choiceIndex) {
 
 function trackSubmittedAnswer() {
   if (state.mode === 'weak' && state.retryDiagnosticMode) {
-    if (!developerSkipEnabled() && !state.developerSkipped && typeof gtag === 'function') {
+    const stages = state.retryOrigin?.savedState.diagnosticStages;
+    if (stages && !stages.has('review_answered') && !developerSkipEnabled() && !state.developerSkipped && typeof gtag === 'function') {
+      stages.add('review_answered');
       gtag('event', 'diagnostic_' + state.retryDiagnosticMode + '_review_answered', analyticsPage);
     }
     state.retryDiagnosticMode = null;
@@ -4623,7 +4625,9 @@ function renderWeakResults(result, totalSeconds) {
   const total = state.questions.length;
   const remaining = activeWeakRecords().length;
   const known = new Set([...Object.keys(getWeakRecords()), ...state.questions.map(q => q.id)]);
-  const related = state.isQuickReview ? state.questions.flatMap(q => focusPool(q.focus || q.skill, q.part))
+  const diagnosticQuestions = state.retryOrigin?.savedState.questions;
+  diagnosticQuestions?.forEach(q => known.add(q.id));
+  const related = (state.isQuickReview || diagnosticQuestions) ? state.questions.flatMap(q => focusPool(q.focus || q.skill, q.part))
     .find(q => !known.has(q.id)) : null;
   const relatedButton = $('btn-related-question');
   relatedButton.hidden = !related;
@@ -5228,6 +5232,7 @@ function configureDiagnosticRetry(button) {
     const mode = state.isQuick ? 'quick' : state.assessmentMode;
     const retryDiagnosticMode = state.diagnosticStages && !state.developerSkipped ? mode : null;
     trackDiagnosticStage('review_start');
+    trackDiagnosticStage('retry_start');
     const retryOrigin = { savedState: { ...state }, screen: currentResultsScreen(), button };
     beginTest(questions, 'weak', 'weak', { retryDiagnosticMode, retryOrigin });
   };
@@ -5240,6 +5245,7 @@ function openReview() {
   renderReviewItem();
   showScreen('review');
   trackDiagnosticStage('review_start');
+  trackDiagnosticStage('explanation_open');
 }
 
 /* =====================================================================
@@ -5815,11 +5821,12 @@ function checkListeningPractice() {
   const q = state.questions[state.index];
   const set = practiceCurrentSet(q);
   if (!listeningPracticeChecked) {
-    if (set.length > 1 ? !set.every((_,o)=>state.responses[state.index+o]?.choice != null) : state.selected === null) return;
+    const grouped = isListeningSetQuestion(q) || q.part >= 6;
+    if (grouped ? !set.every((_,o)=>state.responses[state.index+o]?.choice != null) : state.selected === null) return;
     const seconds = consumeQuestionActiveSeconds() / set.length;
     set.forEach((item,offset) => {
       const i=state.index+offset;
-      state.responses[i]={choice:set.length > 1 ? state.responses[i].choice : state.selected,seconds};
+      state.responses[i]={choice:grouped ? state.responses[i].choice : state.selected,seconds};
     });
     listeningPracticeChecked=true;
     listeningPracticeSize=set.length;
