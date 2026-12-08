@@ -1,0 +1,1027 @@
+{
+ "meta": {
+  "part": 6,
+  "ids": "p6-91..p6-122",
+  "count": 32,
+  "created": "2026-12-08",
+  "note": "TOEIC Part 6 stock (8 passages x 4 questions); not for production without leader instruction"
+ },
+ "passages": {
+  "p6_bakery_order": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Marta Ellis, Manager, Willow Café\nTo: Golden Crust Bakery\nSubject: Increase to our weekly bread order",
+   "body": "Thank you for supplying bread to our café over the past year. Since our café [91] a second dining room last month, we now need 40 loaves per week instead of 25.\n\n[92]\n\nOur previous invoices were paid by check. [93] you confirm the new total, we will update our payment records and pay by bank transfer from now on. If the larger order qualifies for a wholesale discount, please [94] us know before Friday.\n\nBest regards,\nMarta Ellis"
+  },
+  "p6_planetarium": {
+   "part": 6,
+   "type": "announcement",
+   "header": "Northfield Planetarium — Volunteer Guides Wanted",
+   "body": "The Northfield Planetarium is looking for volunteers to help visitors [95] the evening sky shows. No science degree is required, but applicants should enjoy speaking with groups of children and adults.\n\n[96]\n\nTraining will take place on two Saturday mornings in March, and volunteers will be asked to work at least two evenings a month. [97] the planetarium provides a travel allowance, volunteers are responsible for arranging their own transportation home after late shows. To apply, please complete the form on our website by February 20 and [98] a brief statement about why you are interested."
+  },
+  "p6_speaker_invite": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Priya Nair, Conference Organizer\nTo: Dr. Samuel Ortiz\nSubject: Invitation to speak at the Design Forward Conference",
+   "body": "Dear Dr. Ortiz,\n\nWe would be honored if you [99] give a 40-minute talk at our annual design conference on May 16. The audience will consist mainly of product managers who are interested in sustainable packaging.\n\n[100]\n\nWe will cover your travel expenses and provide two nights of accommodation near the venue. [101] you accept, please send us a short biography and a photograph by March 30 so that we can include them in the program. If the date is not convenient, we would still welcome a [102] for another speaker.\n\nSincerely,\nPriya Nair"
+  },
+  "p6_swim_lessons": {
+   "part": 6,
+   "type": "announcement",
+   "header": "Westbrook Community Pool — Spring Swimming Lessons",
+   "body": "Registration for spring swimming lessons at the Westbrook Community Pool will open on Monday, March 3. Classes are available for children aged five and older, as well as for adults who want to improve their technique. Because places in the Saturday morning classes fill quickly, parents are encouraged to register [103] as possible.\n\n[104]\n\nAll participants must bring their own towels, and children under eight must be accompanied by an adult at all times. [105] a class is canceled because of thunder, a makeup session will be offered the following week. Fees must be paid in full before the first lesson, and refunds will be given only if a request is made at least seven days in [106]."
+  },
+  "p6_farm_box": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Green Valley Farm\nTo: Vegetable Box Members\nSubject: This week's delivery",
+   "body": "Dear members,\n\nThis week's vegetable box will include carrots, spinach, and the first strawberries of the season. Because heavy rain has delayed the harvest, the boxes will be delivered on Friday [107] Thursday this week.\n\n[108]\n\nIf you will not be home on Friday afternoon, please leave a cooler by your front door so that the produce stays fresh. [109] you would like to add eggs or honey to your order, please let us know by Wednesday evening. Thank you for supporting local farmers and for your [110] during the rainy season."
+  },
+  "p6_theater_tickets": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Larkspur Theater Box Office\nTo: Ms. Helen Brooks\nSubject: Your season tickets",
+   "body": "Dear Ms. Brooks,\n\nThank you for purchasing season tickets for the Larkspur Theater. Your seats for all five performances will be in Row H, [111] offers an excellent view of the stage.\n\n[112]\n\nIf you cannot attend a performance, you may exchange your tickets for another date, provided that you contact the box office at least 48 hours in advance. [113], exchanges are subject to seat availability, so we recommend calling as early as possible. We look forward to [114] you to the theater this season."
+  },
+  "p6_bike_repair": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Cedar Avenue Cycle Shop\nTo: Mr. David Kim\nSubject: Your bicycle is ready",
+   "body": "Dear Mr. Kim,\n\nYour bicycle is ready for pickup at our shop on Cedar Avenue. Our mechanics replaced the rear brake pads and adjusted the gears, [115] were not shifting smoothly.\n\n[116]\n\nThe total charge is $68, which includes parts and labor. [117] you notice any problem with the brakes within the next 30 days, please bring the bicycle back and we will check it at no extra charge. When you come to pick up your bicycle, please bring a photo ID so that we can [118] your identity."
+  },
+  "p6_pet_boarding": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Sunny Paws Boarding\nTo: Ms. Rachel Green\nSubject: Preparing for your dog's stay",
+   "body": "Dear Ms. Green,\n\nThank you for choosing Sunny Paws Boarding for your dog's stay next month. To keep all of our guests healthy, we require proof that each dog [119] vaccinated within the past year.\n\n[120]\n\nPlease bring your dog's regular food in labeled bags, as a sudden change in diet can cause stomach problems. [121] your dog needs medication during the stay, please provide written instructions and enough medicine for the entire period. Our staff will send you a daily photo so that you can see how your dog is [122]."
+  }
+ },
+ "passageTranslations": {
+  "p6_bakery_order": {
+   "sections": [
+    {
+     "header": "差出人: Marta Ellis、Willow Café マネージャー\n宛先: Golden Crust Bakery\n件名: 週ごとのパン注文の増量について",
+     "body": "この1年間、当カフェにパンを供給していただきありがとうございます。先月、当カフェが2つ目のダイニングルームを[91]ため、現在は25個ではなく週に40個のパンが必要になりました。\n\n[92]\n\nこれまでの請求書は小切手で支払っていました。新しい合計金額を[93]いただければ、支払い記録を更新し、今後は銀行振込で支払います。増量した注文が卸売割引の対象になる場合は、金曜日までに[94]ください。\n\nよろしくお願いいたします。\nMarta Ellis"
+    }
+   ]
+  },
+  "p6_planetarium": {
+   "sections": [
+    {
+     "header": "Northfield Planetarium — ボランティアガイド募集",
+     "body": "Northfield Planetarium では、夕方の星空ショーの[95]来場者を手伝ってくださるボランティアを募集しています。科学の学位は不要ですが、子どもや大人のグループと話すことが好きな方を求めています。\n\n[96]\n\n研修は3月の土曜日の午前中に2回行われ、ボランティアの方には月に少なくとも2回、夕方に勤務していただきます。プラネタリウムは交通手当を支給します[97]、遅いショーの後の帰宅手段は各自で手配していただきます。応募するには、2月20日までに当館のウェブサイトのフォームに記入し、興味を持った理由についての短い文を[98]ください。"
+    }
+   ]
+  },
+  "p6_speaker_invite": {
+   "sections": [
+    {
+     "header": "差出人: Priya Nair、カンファレンス主催者\n宛先: Samuel Ortiz 博士\n件名: Design Forward Conference での講演のお願い",
+     "body": "Ortiz 博士\n\n5月16日に開催する年次デザインカンファレンスで、40分間の講演を[99]いただければ光栄です。聴衆は主に、持続可能な包装に関心のあるプロダクトマネージャーです。\n\n[100]\n\n旅費を負担し、会場近くの宿泊を2泊分ご用意します。お引き受け[101]場合は、プログラムに掲載できるよう、3月30日までに短い経歴と写真をお送りください。日程が合わない場合は、別の講演者の[102]も歓迎いたします。\n\n敬具\nPriya Nair"
+    }
+   ]
+  },
+  "p6_swim_lessons": {
+   "sections": [
+    {
+     "header": "Westbrook Community Pool — 春の水泳教室",
+     "body": "Westbrook Community Pool の春の水泳教室の登録は、3月3日（月）に始まります。クラスは5歳以上の子ども向けのほか、技術を向上させたい大人向けもあります。土曜午前のクラスはすぐに満員になるため、保護者の方は[103]登録することをお勧めします。\n\n[104]\n\n参加者は全員、自分のタオルを持参しなければならず、8歳未満の子どもには常に大人の同伴が必要です。雷のためクラスが中止になった[105]、翌週に振替セッションが行われます。料金は最初のレッスン前に全額支払う必要があり、返金は少なくとも7日[106]に申請した場合にのみ行われます。"
+    }
+   ]
+  },
+  "p6_farm_box": {
+   "sections": [
+    {
+     "header": "差出人: Green Valley Farm\n宛先: 野菜ボックス会員各位\n件名: 今週の配送について",
+     "body": "会員の皆様\n\n今週の野菜ボックスには、ニンジン、ホウレンソウ、そして今季最初のイチゴが入ります。大雨で収穫が遅れているため、今週のボックスは木曜日[107]金曜日に配送されます。\n\n[108]\n\n金曜日の午後にご不在の場合は、農産物が新鮮な状態を保てるよう、玄関前にクーラーボックスを置いてください。卵やはちみつを注文に追加したい[109]は、水曜日の夕方までにお知らせください。地元の農家を支援してくださり、雨の季節の間[110]いただきありがとうございます。"
+    }
+   ]
+  },
+  "p6_theater_tickets": {
+   "sections": [
+    {
+     "header": "差出人: Larkspur Theater チケット売り場\n宛先: Helen Brooks 様\n件名: シーズンチケットについて",
+     "body": "Brooks 様\n\nLarkspur Theater のシーズンチケットをご購入いただきありがとうございます。全5公演のお座席はH列で、[111]舞台がよく見えます。\n\n[112]\n\n公演に来られない場合は、少なくとも48時間前にチケット売り場に連絡すれば、別の日程のチケットと交換できます。[113]、交換は座席の空き状況によりますので、できるだけ早くお電話いただくことをお勧めします。今シーズン、劇場でお客様を[114]ことを楽しみにしています。"
+    }
+   ]
+  },
+  "p6_bike_repair": {
+   "sections": [
+    {
+     "header": "差出人: Cedar Avenue Cycle Shop\n宛先: David Kim 様\n件名: 自転車の修理が完了しました",
+     "body": "Kim 様\n\nお客様の自転車は、Cedar Avenue にある当店でお受け取りいただけます。整備士が後ろのブレーキパッドを交換し、スムーズに変速しなかったギアを調整しました[115]。\n\n[116]\n\n合計料金は68ドルで、部品代と工賃が含まれます。今後30日以内にブレーキに問題が[117]場合は、自転車をお持ちください。追加料金なしで点検いたします。自転車を受け取りに来られる際は、本人[118]ができるよう、写真付き身分証明書をお持ちください。"
+    }
+   ]
+  },
+  "p6_pet_boarding": {
+   "sections": [
+    {
+     "header": "差出人: Sunny Paws Boarding\n宛先: Rachel Green 様\n件名: 愛犬の滞在に向けた準備について",
+     "body": "Green 様\n\n来月の愛犬の滞在に Sunny Paws Boarding をお選びいただきありがとうございます。すべてのお客様の健康を守るため、各犬が過去1年以内にワクチン接種を[119]ことの証明が必要です。\n\n[120]\n\n食事の急な変更は胃の不調の原因になるため、愛犬のいつものフードをラベル付きの袋に入れてお持ちください。滞在中に薬が必要な[121]は、書面の指示と、期間全体に足りる量の薬をご用意ください。スタッフが毎日写真をお送りしますので、愛犬がどのように[122]かご覧いただけます。"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "p6-91",
+   "part": 6,
+   "passageId": "p6_bakery_order",
+   "blank": 91,
+   "focus": "verb tense",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (91).",
+   "choices": [
+    "opens",
+    "opened",
+    "opening",
+    "open"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-92",
+   "part": 6,
+   "passageId": "p6_bakery_order",
+   "blank": 92,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "hard",
+   "text": "Choose the best sentence for blank (92).",
+   "choices": [
+    "Our bakery was founded by two brothers who learned to bake in their family's kitchen.",
+    "Fresh bread tastes best when it is stored in a paper bag rather than plastic.",
+    "Could you deliver the extra loaves on Tuesday and Friday mornings, when our kitchen staff are available to receive them?",
+    "Many cafés in the area have recently added outdoor seating for their customers."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-93",
+   "part": 6,
+   "passageId": "p6_bakery_order",
+   "blank": 93,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (93).",
+   "choices": [
+    "Once",
+    "Unless",
+    "Despite",
+    "Because of"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-94",
+   "part": 6,
+   "passageId": "p6_bakery_order",
+   "blank": 94,
+   "focus": "collocations",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (94).",
+   "choices": [
+    "allow",
+    "permit",
+    "have",
+    "let"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-95",
+   "part": 6,
+   "passageId": "p6_planetarium",
+   "blank": 95,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (95).",
+   "choices": [
+    "during",
+    "between",
+    "among",
+    "through"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-96",
+   "part": 6,
+   "passageId": "p6_planetarium",
+   "blank": 96,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "hard",
+   "text": "Choose the best sentence for blank (96).",
+   "choices": [
+    "The planetarium's gift shop sells books, posters, and model rockets.",
+    "Tickets for the evening shows can be purchased at the front desk or online.",
+    "The building was renovated last year and now has a larger entrance hall.",
+    "Volunteers who speak a second language are especially welcome, as many of our visitors come from overseas."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-97",
+   "part": 6,
+   "passageId": "p6_planetarium",
+   "blank": 97,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (97).",
+   "choices": [
+    "Because",
+    "Although",
+    "Unless",
+    "So that"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-98",
+   "part": 6,
+   "passageId": "p6_planetarium",
+   "blank": 98,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (98).",
+   "choices": [
+    "includes",
+    "including",
+    "include",
+    "included"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-99",
+   "part": 6,
+   "passageId": "p6_speaker_invite",
+   "blank": 99,
+   "focus": "modal verbs",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (99).",
+   "choices": [
+    "may to",
+    "must to",
+    "could",
+    "will be"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-100",
+   "part": 6,
+   "passageId": "p6_speaker_invite",
+   "blank": 100,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "hard",
+   "text": "Choose the best sentence for blank (100).",
+   "choices": [
+    "Your recent research on reusable materials would be especially relevant to this year's theme, 'Designing Without Waste.'",
+    "The conference center has a large parking garage next to the main entrance.",
+    "Last year's conference attracted more than three hundred participants from ten countries.",
+    "Product managers often work closely with engineers and marketing teams."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-101",
+   "part": 6,
+   "passageId": "p6_speaker_invite",
+   "blank": 101,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (101).",
+   "choices": [
+    "Unless",
+    "Despite",
+    "Because of",
+    "If"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-102",
+   "part": 6,
+   "passageId": "p6_speaker_invite",
+   "blank": 102,
+   "focus": "word forms",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (102).",
+   "choices": [
+    "recommend",
+    "recommendation",
+    "recommended",
+    "recommending"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-103",
+   "part": 6,
+   "passageId": "p6_swim_lessons",
+   "blank": 103,
+   "focus": "comparatives",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (103).",
+   "choices": [
+    "as sooner",
+    "more soon",
+    "soonest",
+    "as soon"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-104",
+   "part": 6,
+   "passageId": "p6_swim_lessons",
+   "blank": 104,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "hard",
+   "text": "Choose the best sentence for blank (104).",
+   "choices": [
+    "The pool was built in 1998 and is one of the largest in the city.",
+    "A complete schedule showing class times and instructor names is posted on the pool's website.",
+    "Swimming is widely considered to be excellent exercise for the whole body.",
+    "The snack bar next to the pool sells sandwiches and cold drinks."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-105",
+   "part": 6,
+   "passageId": "p6_swim_lessons",
+   "blank": 105,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (105).",
+   "choices": [
+    "Unless",
+    "Despite",
+    "If",
+    "Without"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-106",
+   "part": 6,
+   "passageId": "p6_swim_lessons",
+   "blank": 106,
+   "focus": "collocations",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (106).",
+   "choices": [
+    "advance",
+    "advanced",
+    "advancing",
+    "advances"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-107",
+   "part": 6,
+   "passageId": "p6_farm_box",
+   "blank": 107,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (107).",
+   "choices": [
+    "in spite of",
+    "instead of",
+    "because of",
+    "according to"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-108",
+   "part": 6,
+   "passageId": "p6_farm_box",
+   "blank": 108,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "hard",
+   "text": "Choose the best sentence for blank (108).",
+   "choices": [
+    "We expect to return to the usual Thursday delivery schedule next week if the weather improves.",
+    "Our farm has been growing vegetables in this valley for more than forty years.",
+    "Strawberries should be washed just before eating, not when they are first picked.",
+    "Many members tell us that spinach is their favorite vegetable in the spring."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-109",
+   "part": 6,
+   "passageId": "p6_farm_box",
+   "blank": 109,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (109).",
+   "choices": [
+    "Unless",
+    "Despite",
+    "If",
+    "During"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-110",
+   "part": 6,
+   "passageId": "p6_farm_box",
+   "blank": 110,
+   "focus": "word forms",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (110).",
+   "choices": [
+    "patient",
+    "patiently",
+    "patients",
+    "patience"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-111",
+   "part": 6,
+   "passageId": "p6_theater_tickets",
+   "blank": 111,
+   "focus": "relative pronouns",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (111).",
+   "choices": [
+    "which",
+    "who",
+    "whom",
+    "whose"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-112",
+   "part": 6,
+   "passageId": "p6_theater_tickets",
+   "blank": 112,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "hard",
+   "text": "Choose the best sentence for blank (112).",
+   "choices": [
+    "The Larkspur Theater was originally built as a movie house in the 1930s.",
+    "Our café in the lobby opens one hour before each performance.",
+    "Your tickets will be mailed to you two weeks before the first performance in September.",
+    "Many audience members enjoy reading reviews before they attend a play."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-113",
+   "part": 6,
+   "passageId": "p6_theater_tickets",
+   "blank": 113,
+   "focus": "transition words",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (113).",
+   "choices": [
+    "Therefore",
+    "For example",
+    "Similarly",
+    "However"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-114",
+   "part": 6,
+   "passageId": "p6_theater_tickets",
+   "blank": 114,
+   "focus": "gerund/infinitive",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (114).",
+   "choices": [
+    "welcome",
+    "welcoming",
+    "welcomed",
+    "welcomes"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-115",
+   "part": 6,
+   "passageId": "p6_bike_repair",
+   "blank": 115,
+   "focus": "relative pronouns",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (115).",
+   "choices": [
+    "who",
+    "whose",
+    "which",
+    "whom"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-116",
+   "part": 6,
+   "passageId": "p6_bike_repair",
+   "blank": 116,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "hard",
+   "text": "Choose the best sentence for blank (116).",
+   "choices": [
+    "Our shop sells helmets, lights, and locks for riders of all ages.",
+    "Cycling to work has become more popular in the city in recent years.",
+    "The shop will be closed for a staff holiday on the last Monday of this month.",
+    "We also cleaned and oiled the chain, so your ride home should feel noticeably smoother."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-117",
+   "part": 6,
+   "passageId": "p6_bike_repair",
+   "blank": 117,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (117).",
+   "choices": [
+    "If",
+    "Unless",
+    "Despite",
+    "Because of"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-118",
+   "part": 6,
+   "passageId": "p6_bike_repair",
+   "blank": 118,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (118).",
+   "choices": [
+    "confirming",
+    "verify",
+    "verification",
+    "verified"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-119",
+   "part": 6,
+   "passageId": "p6_pet_boarding",
+   "blank": 119,
+   "focus": "verb tense",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (119).",
+   "choices": [
+    "have been",
+    "be",
+    "being",
+    "has been"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-120",
+   "part": 6,
+   "passageId": "p6_pet_boarding",
+   "blank": 120,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "hard",
+   "text": "Choose the best sentence for blank (120).",
+   "choices": [
+    "Our facility has a large outdoor play area where dogs can run freely.",
+    "A copy of the vaccination record can be uploaded through our website or brought with you at check-in.",
+    "Many dogs enjoy meeting new friends during their stay with us.",
+    "The building next door to our facility is a veterinary clinic."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-121",
+   "part": 6,
+   "passageId": "p6_pet_boarding",
+   "blank": 121,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (121).",
+   "choices": [
+    "If",
+    "Unless",
+    "Despite",
+    "During"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-122",
+   "part": 6,
+   "passageId": "p6_pet_boarding",
+   "blank": 122,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (122).",
+   "choices": [
+    "do",
+    "does",
+    "doing",
+    "done"
+   ],
+   "answer": 2
+  }
+ ],
+ "translations": {
+  "p6-91": {
+   "text": "空欄(91)に最も適した語句を選んでください。",
+   "choices": [
+    "開く（三単現）",
+    "開いた（過去形）",
+    "開いている",
+    "開く（原形）"
+   ],
+   "explanation": "last month という過去の時点が示されているため過去形 opened が入る。opens は現在形で時制が合わず、opening・open はこの位置で文を完成させない。"
+  },
+  "p6-92": {
+   "text": "空欄(92)に最も適した文を選んでください。",
+   "choices": [
+    "当ベーカリーは、家族の台所でパン作りを学んだ2人の兄弟によって設立されました。",
+    "焼きたてのパンは、プラスチックよりも紙袋で保存した方が最もおいしくなります。",
+    "追加分のパンを、厨房スタッフが受け取れる火曜日と金曜日の朝に配達していただけますか。",
+    "この地域の多くのカフェが最近、客向けの屋外席を追加しました。"
+   ],
+   "explanation": "注文量が増えたことを述べた直後なので、追加分の配達曜日を依頼する文が自然につながる。創業の経緯、保存方法、近隣カフェの話は注文の依頼と関係がない。"
+  },
+  "p6-93": {
+   "text": "空欄(93)に最も適した語句を選んでください。",
+   "choices": [
+    "〜したらすぐに",
+    "〜でない限り",
+    "〜にもかかわらず",
+    "〜のために"
+   ],
+   "explanation": "「合計金額を確認していただければ、記録を更新します」という順序を表す Once が正しい。Unless は条件が逆になり、Despite・Because of の後ろには節ではなく名詞句が必要である。"
+  },
+  "p6-94": {
+   "text": "空欄(94)に最も適した語句を選んでください。",
+   "choices": [
+    "許可する",
+    "許可する",
+    "させる",
+    "知らせる（let us know）"
+   ],
+   "explanation": "let us know で「知らせてください」という定番表現になる。allow・permit は allow us to know の形が必要で、have us know は自然な表現ではない。"
+  },
+  "p6-95": {
+   "text": "空欄(95)に最も適した語句を選んでください。",
+   "choices": [
+    "〜の間",
+    "〜の間に",
+    "〜の間で",
+    "〜を通して"
+   ],
+   "explanation": "help visitors during the evening sky shows で「ショーの間に来場者を手伝う」となる。between・among は複数の対象の間を表し、through はここでは不自然である。"
+  },
+  "p6-96": {
+   "text": "空欄(96)に最も適した文を選んでください。",
+   "choices": [
+    "プラネタリウムのギフトショップでは、本やポスター、模型ロケットを販売しています。",
+    "夕方のショーのチケットは、受付またはオンラインで購入できます。",
+    "建物は昨年改装され、現在はより広いエントランスホールがあります。",
+    "来場者の多くが海外から来るため、第二言語を話せるボランティアを特に歓迎します。"
+   ],
+   "explanation": "ボランティアに求める条件を述べる段落なので、歓迎する条件を追加する文が合う。ショップ、チケット購入、改装の話は募集条件と関係がない。"
+  },
+  "p6-97": {
+   "text": "空欄(97)に最も適した語句を選んでください。",
+   "choices": [
+    "〜なので",
+    "〜ではあるが",
+    "〜でない限り",
+    "〜できるように"
+   ],
+   "explanation": "手当は支給されるが帰宅手段は自己手配という対比なので Although が正しい。Because・So that は因果・目的になり文意が合わず、Unless は条件が逆になる。"
+  },
+  "p6-98": {
+   "text": "空欄(98)に最も適した語句を選んでください。",
+   "choices": [
+    "含む（三単現）",
+    "含んでいる",
+    "含む（原形）",
+    "含んだ"
+   ],
+   "explanation": "please complete ... and ___ と命令文が並列しているため原形 include が入る。includes・including・included は並列の形に合わない。"
+  },
+  "p6-99": {
+   "text": "空欄(99)に最も適した語句を選んでください。",
+   "choices": [
+    "（誤った表現）",
+    "（誤った表現）",
+    "〜していただければ",
+    "〜であるだろう"
+   ],
+   "explanation": "We would be honored if you could give ... で丁寧な依頼になる。may to・must to は誤った形で、will be の後ろに原形 give は続かない。"
+  },
+  "p6-100": {
+   "text": "空欄(100)に最も適した文を選んでください。",
+   "choices": [
+    "再利用可能な素材に関するあなたの最近の研究は、今年のテーマ「廃棄物なしのデザイン」に特に関連性が高いでしょう。",
+    "カンファレンスセンターには、正面入口の隣に大きな駐車場があります。",
+    "昨年のカンファレンスには、10か国から300人を超える参加者が集まりました。",
+    "プロダクトマネージャーは、エンジニアやマーケティングチームと密接に働くことがよくあります。"
+   ],
+   "explanation": "持続可能な包装に関心のある聴衆に講演を依頼する理由として、研究とテーマの関連を述べる文が合う。駐車場、昨年の参加者数、一般論は依頼の理由にならない。"
+  },
+  "p6-101": {
+   "text": "空欄(101)に最も適した語句を選んでください。",
+   "choices": [
+    "〜でない限り",
+    "〜にもかかわらず",
+    "〜のために",
+    "もし〜なら"
+   ],
+   "explanation": "「お引き受けいただける場合は送ってください」という条件なので If が正しい。Unless は条件が逆になり、Despite・Because of の後ろには節が続かない。"
+  },
+  "p6-102": {
+   "text": "空欄(102)に最も適した語句を選んでください。",
+   "choices": [
+    "推薦する",
+    "推薦",
+    "推薦された",
+    "推薦している"
+   ],
+   "explanation": "a ___ for another speaker と冠詞 a の後ろなので名詞 recommendation が入る。recommend は動詞、recommended・recommending はここでは名詞の位置に合わない。"
+  },
+  "p6-103": {
+   "text": "空欄(103)に最も適した語句を選んでください。",
+   "choices": [
+    "（誤った表現）",
+    "（誤った表現）",
+    "最も早く",
+    "できるだけ早く"
+   ],
+   "explanation": "register as soon as possible で「できるだけ早く登録する」となる。as sooner・more soon は誤った形で、soonest は as ... as の構文に入らない。"
+  },
+  "p6-104": {
+   "text": "空欄(104)に最も適した文を選んでください。",
+   "choices": [
+    "このプールは1998年に建てられ、市内最大級の1つです。",
+    "クラス時間と講師名を示す完全なスケジュールが、プールのウェブサイトに掲載されています。",
+    "水泳は全身にとって優れた運動だと広く考えられています。",
+    "プールの隣のスナックバーでは、サンドイッチと冷たい飲み物を販売しています。"
+   ],
+   "explanation": "登録を案内する段落なので、スケジュールの確認方法を伝える文が合う。建設年、水泳の一般的な効用、スナックバーの話は登録案内と関係がない。"
+  },
+  "p6-105": {
+   "text": "空欄(105)に最も適した語句を選んでください。",
+   "choices": [
+    "〜でない限り",
+    "〜にもかかわらず",
+    "もし〜なら",
+    "〜なしで"
+   ],
+   "explanation": "「中止になった場合は振替を行う」という条件なので If が正しい。Unless は条件が逆になり、Despite・Without の後ろには節が続かない。"
+  },
+  "p6-106": {
+   "text": "空欄(106)に最も適した語句を選んでください。",
+   "choices": [
+    "前もって（in advance）",
+    "進んだ",
+    "進んでいる",
+    "進歩"
+   ],
+   "explanation": "in advance で「前もって」という定番表現になる。advanced・advancing・advances はこの表現の形に合わない。"
+  },
+  "p6-107": {
+   "text": "空欄(107)に最も適した語句を選んでください。",
+   "choices": [
+    "〜にもかかわらず",
+    "〜の代わりに",
+    "〜のために",
+    "〜によると"
+   ],
+   "explanation": "木曜日の代わりに金曜日に配送するという置き換えなので instead of が正しい。in spite of は譲歩、because of は理由、according to は情報源を表し文意に合わない。"
+  },
+  "p6-108": {
+   "text": "空欄(108)に最も適した文を選んでください。",
+   "choices": [
+    "天気が回復すれば、来週には通常の木曜日の配送スケジュールに戻る予定です。",
+    "当農場は40年以上、この谷で野菜を栽培しています。",
+    "イチゴは摘んだときではなく、食べる直前に洗うべきです。",
+    "多くの会員が、春はホウレンソウが一番好きな野菜だと言います。"
+   ],
+   "explanation": "配送日変更を伝えた直後なので、通常スケジュールへの復帰見通しを述べる文が自然である。農場の歴史、洗い方、好みの話は変更案内と関係がない。"
+  },
+  "p6-109": {
+   "text": "空欄(109)に最も適した語句を選んでください。",
+   "choices": [
+    "〜でない限り",
+    "〜にもかかわらず",
+    "もし〜なら",
+    "〜の間"
+   ],
+   "explanation": "「追加したい場合は知らせてください」という条件なので If が正しい。Unless は条件が逆になり、Despite・During の後ろには節が続かない。"
+  },
+  "p6-110": {
+   "text": "空欄(110)に最も適した語句を選んでください。",
+   "choices": [
+    "我慢強い",
+    "我慢強く",
+    "患者",
+    "忍耐・ご理解"
+   ],
+   "explanation": "your ___ と所有格の後ろなので名詞 patience が入る。patient は形容詞、patiently は副詞、patients は「患者」で文意に合わない。"
+  },
+  "p6-111": {
+   "text": "空欄(111)に最も適した語句を選んでください。",
+   "choices": [
+    "〜であるところの（物）",
+    "〜である人",
+    "〜である人を",
+    "〜の"
+   ],
+   "explanation": "先行詞が Row H という物・場所なので which が正しい。who・whom は人、whose は所有を表しここでは合わない。"
+  },
+  "p6-112": {
+   "text": "空欄(112)に最も適した文を選んでください。",
+   "choices": [
+    "Larkspur Theater はもともと1930年代に映画館として建てられました。",
+    "ロビーのカフェは、各公演の1時間前に開店します。",
+    "チケットは、9月の最初の公演の2週間前に郵送されます。",
+    "多くの観客が、芝居を観る前にレビューを読むことを楽しんでいます。"
+   ],
+   "explanation": "座席を案内した後なので、チケットの送付時期を伝える文が合う。劇場の歴史、カフェ、レビューの話はチケット案内と関係がない。"
+  },
+  "p6-113": {
+   "text": "空欄(113)に最も適した語句を選んでください。",
+   "choices": [
+    "したがって",
+    "例えば",
+    "同様に",
+    "しかし"
+   ],
+   "explanation": "交換は可能だが空き状況によるという制限を加える対比なので However が正しい。Therefore は因果、For example は例示、Similarly は類似を表し文意に合わない。"
+  },
+  "p6-114": {
+   "text": "空欄(114)に最も適した語句を選んでください。",
+   "choices": [
+    "歓迎する（原形）",
+    "歓迎すること",
+    "歓迎した",
+    "歓迎する（三単現）"
+   ],
+   "explanation": "look forward to の to は前置詞なので動名詞 welcoming が続く。welcome・welcomed・welcomes はこの構文に入らない。"
+  },
+  "p6-115": {
+   "text": "空欄(115)に最も適した語句を選んでください。",
+   "choices": [
+    "〜である人",
+    "〜の",
+    "〜であるところの（物）",
+    "〜である人を"
+   ],
+   "explanation": "先行詞が the gears という物なので which が正しい。who・whom は人、whose は所有を表しここでは合わない。"
+  },
+  "p6-116": {
+   "text": "空欄(116)に最も適した文を選んでください。",
+   "choices": [
+    "当店では、あらゆる年齢のライダー向けにヘルメット、ライト、鍵を販売しています。",
+    "自転車通勤は近年、市内でより人気が高まっています。",
+    "当店は今月の最終月曜日に、スタッフの休暇のため休業します。",
+    "チェーンの清掃と注油も行いましたので、帰りの走行はかなり滑らかに感じられるはずです。"
+   ],
+   "explanation": "修理内容を述べた直後なので、追加で行った整備を伝える文が自然である。商品販売、自転車通勤の流行、休業日の話は修理報告と関係がない。"
+  },
+  "p6-117": {
+   "text": "空欄(117)に最も適した語句を選んでください。",
+   "choices": [
+    "もし〜なら",
+    "〜でない限り",
+    "〜にもかかわらず",
+    "〜のために"
+   ],
+   "explanation": "「問題に気づいた場合は持ち帰ってください」という条件なので If が正しい。Unless は条件が逆になり、Despite・Because of の後ろには節が続かない。"
+  },
+  "p6-118": {
+   "text": "空欄(118)に最も適した語句を選んでください。",
+   "choices": [
+    "確認している",
+    "確認する",
+    "確認（名詞）",
+    "確認された"
+   ],
+   "explanation": "can の後ろなので原形 verify が入り、verify your identity で「本人確認をする」となる。confirming・verification・verified は助動詞の後ろの形に合わない。"
+  },
+  "p6-119": {
+   "text": "空欄(119)に最も適した語句を選んでください。",
+   "choices": [
+    "〜されてきた（複数）",
+    "〜である",
+    "〜であること",
+    "〜されてきた（単数）"
+   ],
+   "explanation": "主語 each dog は単数で、過去1年以内の接種完了を表すため has been vaccinated が正しい。have been は複数主語用で、be・being はこの文を完成させない。"
+  },
+  "p6-120": {
+   "text": "空欄(120)に最も適した文を選んでください。",
+   "choices": [
+    "当施設には、犬が自由に走れる大きな屋外プレイスペースがあります。",
+    "ワクチン接種記録のコピーは、当施設のウェブサイトからアップロードするか、チェックイン時にお持ちいただけます。",
+    "多くの犬が、滞在中に新しい友達と会うことを楽しんでいます。",
+    "当施設の隣の建物は動物病院です。"
+   ],
+   "explanation": "ワクチン証明を求めた直後なので、その提出方法を案内する文が合う。プレイスペース、犬同士の交流、隣の建物の話は提出案内と関係がない。"
+  },
+  "p6-121": {
+   "text": "空欄(121)に最も適した語句を選んでください。",
+   "choices": [
+    "もし〜なら",
+    "〜でない限り",
+    "〜にもかかわらず",
+    "〜の間"
+   ],
+   "explanation": "「薬が必要な場合は指示を用意してください」という条件なので If が正しい。Unless は条件が逆になり、Despite・During の後ろには節が続かない。"
+  },
+  "p6-122": {
+   "text": "空欄(122)に最も適した語句を選んでください。",
+   "choices": [
+    "する（原形）",
+    "する（三単現）",
+    "している",
+    "した"
+   ],
+   "explanation": "how your dog is ___ と be動詞の後ろで進行形を作る doing が入る。do・does・done は is の後ろでこの形にならない。"
+  }
+ },
+ "explanations": {
+  "p6-91": "last month という過去の時点が示されているため過去形 opened が入る。opens は現在形で時制が合わず、opening・open はこの位置で文を完成させない。",
+  "p6-92": "注文量が増えたことを述べた直後なので、追加分の配達曜日を依頼する文が自然につながる。創業の経緯、保存方法、近隣カフェの話は注文の依頼と関係がない。",
+  "p6-93": "「合計金額を確認していただければ、記録を更新します」という順序を表す Once が正しい。Unless は条件が逆になり、Despite・Because of の後ろには節ではなく名詞句が必要である。",
+  "p6-94": "let us know で「知らせてください」という定番表現になる。allow・permit は allow us to know の形が必要で、have us know は自然な表現ではない。",
+  "p6-95": "help visitors during the evening sky shows で「ショーの間に来場者を手伝う」となる。between・among は複数の対象の間を表し、through はここでは不自然である。",
+  "p6-96": "ボランティアに求める条件を述べる段落なので、歓迎する条件を追加する文が合う。ショップ、チケット購入、改装の話は募集条件と関係がない。",
+  "p6-97": "手当は支給されるが帰宅手段は自己手配という対比なので Although が正しい。Because・So that は因果・目的になり文意が合わず、Unless は条件が逆になる。",
+  "p6-98": "please complete ... and ___ と命令文が並列しているため原形 include が入る。includes・including・included は並列の形に合わない。",
+  "p6-99": "We would be honored if you could give ... で丁寧な依頼になる。may to・must to は誤った形で、will be の後ろに原形 give は続かない。",
+  "p6-100": "持続可能な包装に関心のある聴衆に講演を依頼する理由として、研究とテーマの関連を述べる文が合う。駐車場、昨年の参加者数、一般論は依頼の理由にならない。",
+  "p6-101": "「お引き受けいただける場合は送ってください」という条件なので If が正しい。Unless は条件が逆になり、Despite・Because of の後ろには節が続かない。",
+  "p6-102": "a ___ for another speaker と冠詞 a の後ろなので名詞 recommendation が入る。recommend は動詞、recommended・recommending はここでは名詞の位置に合わない。",
+  "p6-103": "register as soon as possible で「できるだけ早く登録する」となる。as sooner・more soon は誤った形で、soonest は as ... as の構文に入らない。",
+  "p6-104": "登録を案内する段落なので、スケジュールの確認方法を伝える文が合う。建設年、水泳の一般的な効用、スナックバーの話は登録案内と関係がない。",
+  "p6-105": "「中止になった場合は振替を行う」という条件なので If が正しい。Unless は条件が逆になり、Despite・Without の後ろには節が続かない。",
+  "p6-106": "in advance で「前もって」という定番表現になる。advanced・advancing・advances はこの表現の形に合わない。",
+  "p6-107": "木曜日の代わりに金曜日に配送するという置き換えなので instead of が正しい。in spite of は譲歩、because of は理由、according to は情報源を表し文意に合わない。",
+  "p6-108": "配送日変更を伝えた直後なので、通常スケジュールへの復帰見通しを述べる文が自然である。農場の歴史、洗い方、好みの話は変更案内と関係がない。",
+  "p6-109": "「追加したい場合は知らせてください」という条件なので If が正しい。Unless は条件が逆になり、Despite・During の後ろには節が続かない。",
+  "p6-110": "your ___ と所有格の後ろなので名詞 patience が入る。patient は形容詞、patiently は副詞、patients は「患者」で文意に合わない。",
+  "p6-111": "先行詞が Row H という物・場所なので which が正しい。who・whom は人、whose は所有を表しここでは合わない。",
+  "p6-112": "座席を案内した後なので、チケットの送付時期を伝える文が合う。劇場の歴史、カフェ、レビューの話はチケット案内と関係がない。",
+  "p6-113": "交換は可能だが空き状況によるという制限を加える対比なので However が正しい。Therefore は因果、For example は例示、Similarly は類似を表し文意に合わない。",
+  "p6-114": "look forward to の to は前置詞なので動名詞 welcoming が続く。welcome・welcomed・welcomes はこの構文に入らない。",
+  "p6-115": "先行詞が the gears という物なので which が正しい。who・whom は人、whose は所有を表しここでは合わない。",
+  "p6-116": "修理内容を述べた直後なので、追加で行った整備を伝える文が自然である。商品販売、自転車通勤の流行、休業日の話は修理報告と関係がない。",
+  "p6-117": "「問題に気づいた場合は持ち帰ってください」という条件なので If が正しい。Unless は条件が逆になり、Despite・Because of の後ろには節が続かない。",
+  "p6-118": "can の後ろなので原形 verify が入り、verify your identity で「本人確認をする」となる。confirming・verification・verified は助動詞の後ろの形に合わない。",
+  "p6-119": "主語 each dog は単数で、過去1年以内の接種完了を表すため has been vaccinated が正しい。have been は複数主語用で、be・being はこの文を完成させない。",
+  "p6-120": "ワクチン証明を求めた直後なので、その提出方法を案内する文が合う。プレイスペース、犬同士の交流、隣の建物の話は提出案内と関係がない。",
+  "p6-121": "「薬が必要な場合は指示を用意してください」という条件なので If が正しい。Unless は条件が逆になり、Despite・During の後ろには節が続かない。",
+  "p6-122": "how your dog is ___ と be動詞の後ろで進行形を作る doing が入る。do・does・done は is の後ろでこの形にならない。"
+ }
+}
