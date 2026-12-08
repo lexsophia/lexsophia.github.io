@@ -151,17 +151,34 @@
     copyBtn.textContent = 'コピー';
     copyBtn.style.cssText = 'display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:11.5px;font-weight:700;cursor:pointer;vertical-align:middle';
     copyBtn.addEventListener('click', function () {
+      function markOk() {
+        copyBtn.textContent = 'コピー済 ✓';
+        copyBtn.style.borderColor = '#16a34a';
+        copyBtn.style.color = '#166534';
+        setTimeout(function () {
+          copyBtn.textContent = 'コピー';
+          copyBtn.style.borderColor = '#cbd5e1';
+          copyBtn.style.color = '#334155';
+        }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = phrase;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          markOk();
+        } catch (_) {}
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(phrase).then(function () {
-          copyBtn.textContent = 'コピー済 ✓';
-          copyBtn.style.borderColor = '#16a34a';
-          copyBtn.style.color = '#166534';
-          setTimeout(function () {
-            copyBtn.textContent = 'コピー';
-            copyBtn.style.borderColor = '#cbd5e1';
-            copyBtn.style.color = '#334155';
-          }, 1500);
-        });
+        navigator.clipboard.writeText(phrase).then(markOk).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
     });
     td.appendChild(sayBtn);

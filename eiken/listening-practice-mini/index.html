@@ -160,6 +160,7 @@
     });
   });
 
+  let submitted = false;
   const resetBtn = document.getElementById('btn-ekm-reset');
   const resEl = document.getElementById('ekm-res');
   form.addEventListener('submit', function (e) {
@@ -194,7 +195,7 @@
       ? '正解 ' + ok + '問・誤答 ' + wrong + '問・未回答 ' + unanswered + '問（全問正答率 ' + acc + '%）'
       : '正解 ' + ok + '問・誤答 ' + wrong + '問（正答率 ' + acc + '%）';
     if (resetBtn) resetBtn.hidden = false;
-    if (window.LexSophiaProgress) {
+    if (!submitted && window.LexSophiaProgress) {
       window.LexSophiaProgress.recordSession({
         exam: 'eiken',
         skill: 'listening',
@@ -206,8 +207,10 @@
         acc: acc
       });
     }
+    submitted = true;
   });
   form.addEventListener('reset', function () {
+    submitted = false;
     resEl.textContent = '';
     if (resetBtn) resetBtn.hidden = true;
     form.querySelectorAll('.choice').forEach(function (l) { l.classList.remove('is-correct', 'is-wrong'); });

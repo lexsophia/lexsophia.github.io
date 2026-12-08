@@ -164,7 +164,7 @@
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <button type="submit" class="btn">6問を採点する</button>
-      <button type="reset" class="btn alt">リセット</button>
+      <button type="reset" class="btn alt" id="btn-p34-reset" hidden>同じ6問を最初から解く</button>
       <p id="p34-res" role="status" aria-live="polite" style="margin:0;font-weight:700;color:#1e293b"></p>
     </div>
   </form>
@@ -250,12 +250,21 @@
     });
   });
 
+  let submitted = false;
   const form = document.getElementById('p34-form');
   const resEl = document.getElementById('p34-res');
+  const resetBtn = document.getElementById('btn-p34-reset');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     const qs = Array.from(form.querySelectorAll('article.q'));
-    let ok = 0;
+    const answered = form.querySelectorAll('input[type="radio"]:checked').length;
+    if (answered === 0) {
+      resEl.textContent = 'まだ回答が選ばれていません。まずはQ1から選んでみてください。';
+      if (qs[0]) qs[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const unanswered = qs.length - answered;
+    let ok = 0, wrong = 0;
     qs.forEach(function (card, i) {
       const exp = card.getAttribute('data-ans');
       const checked = form.querySelector('input[name="p34q' + i + '"]:checked');
@@ -267,13 +276,17 @@
       });
       if (checked && checked.value === exp) ok++;
       else {
+        if (checked) wrong++;
         const d = card.querySelector('details.answer');
         if (d) d.open = true;
       }
     });
     const acc = Math.round((ok / qs.length) * 100);
-    resEl.textContent = ok + ' / ' + qs.length + '問正解（正答率 ' + acc + '%）';
-    if (window.LexSophiaProgress) {
+    resEl.textContent = unanswered > 0
+      ? '正解 ' + ok + '問・誤答 ' + wrong + '問・未回答 ' + unanswered + '問（全問正答率 ' + acc + '%）'
+      : '正解 ' + ok + '問・誤答 ' + wrong + '問（正答率 ' + acc + '%）';
+    if (resetBtn) resetBtn.hidden = false;
+    if (!submitted && window.LexSophiaProgress) {
       window.LexSophiaProgress.recordSession({
         exam: 'toeic',
         skill: 'listening',
@@ -285,9 +298,12 @@
         acc: acc
       });
     }
+    submitted = true;
   });
   form.addEventListener('reset', function () {
+    submitted = false;
     resEl.textContent = '';
+    if (resetBtn) resetBtn.hidden = true;
     form.querySelectorAll('.choice').forEach(function (l) { l.classList.remove('is-correct', 'is-wrong'); });
     form.querySelectorAll('details.answer').forEach(function (d) { d.open = false; });
   });
