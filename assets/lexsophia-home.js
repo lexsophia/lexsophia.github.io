@@ -501,6 +501,7 @@ function trackDiagnosticStage(stage) {
 }
 
 function showScreen(id) {
+  if (activeScoreReveal && activeScoreReveal.screen !== id) activeScoreReveal.finish();
   if (id !== 'test') pauseQuestionActiveClock();
   if (id === 'section-transition') {
     const remaining = state.questions.length - state.index;
@@ -4715,16 +4716,78 @@ const COMMON_BASIS = '複数の就活情報サイトで共通して挙げられ�
 const CAREER_SAFETY_NOTE =
   '多くの企業は、新卒採用でスコアによる足切りを設けていません。目安に届いていなくても応募できます。スコアは選考の一要素です。';
 
+let activeScoreReveal = null;
+
 function startScoreReveal(finalScore) {
-  setGauge(finalScore);
-  $('r-label').textContent = '予想TOEIC® Readingスコア';
-  showScoredSections('results');
+  animateScoreReveal('results', 'r', $('r-label'), '予想TOEIC® Readingスコア',
+    finalScore, Math.max(0, Math.min(30, finalScore - SCORING.MIN)), setGauge);
 }
 
-function showScoredSections(screenId) {
-  const screen = $(screenId);
-  screen.querySelectorAll('.is-pending').forEach(el => el.classList.remove('is-pending'));
-  screen.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));
+function animateScoreReveal(screen, prefix, label, finalLabel, score, tail, draw) {
+  activeScoreReveal?.finish();
+  const gauge = $(prefix + '-gauge');
+  const previews = [...$(prefix + '-previews').children];
+  const sections = [...$(screen).querySelectorAll('.reveal')];
+  let raf;
+  function reveal(section) {
+    section.style.removeProperty('visibility');
+    section.style.removeProperty('opacity');
+    section.classList.add('is-in');
+  }
+  function finish() {
+    cancelAnimationFrame(raf);
+    draw(score);
+    label.textContent = finalLabel;
+    label.classList.remove('is-calculating');
+    gauge.classList.remove('is-pulse');
+    previews.forEach(el => el.classList.remove('is-pending'));
+    sections.forEach(reveal);
+    activeScoreReveal = null;
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    finish();
+    return;
+  }
+  activeScoreReveal = { screen, finish };
+  gauge.classList.remove('is-pulse');
+  label.textContent = 'スコアを算出中...';
+  label.classList.add('is-calculating');
+  previews.forEach(el => el.classList.add('is-pending'));
+  sections.forEach(el => {
+    el.classList.remove('is-in');
+    el.style.visibility = 'hidden';
+    el.style.opacity = '0';
+  });
+  draw(0);
+  const start = performance.now();
+  const countMs = 3800, tailMs = 1800, holdMs = 600;
+  const pulseAt = countMs + tailMs + holdMs;
+  const previewsAt = pulseAt + 450;
+  const sectionsAt = previewsAt + previews.length * 130 + 150;
+  function frame(now) {
+    const elapsed = Math.max(0, now - start);
+    if (elapsed < countMs) {
+      draw((score - tail) * (1 - (1 - elapsed / countMs) ** 3));
+    } else if (elapsed < countMs + tailMs) {
+      draw(score - tail * (1 - (elapsed - countMs) / tailMs) ** 2);
+    } else {
+      draw(score);
+      if (elapsed >= pulseAt) {
+        gauge.classList.add('is-pulse');
+        label.textContent = finalLabel;
+        label.classList.remove('is-calculating');
+        previews.forEach((el, i) => {
+          if (elapsed >= previewsAt + i * 130) el.classList.remove('is-pending');
+        });
+        sections.forEach((el, i) => {
+          if (elapsed >= sectionsAt + i * 240 && !el.classList.contains('is-in')) reveal(el);
+        });
+      }
+    }
+    if (elapsed >= sectionsAt + sections.length * 240) finish();
+    else raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
 }
 
 function setAudioGauge(value, maxScore) {
@@ -4736,9 +4799,8 @@ function setAudioGauge(value, maxScore) {
 }
 
 function startAudioScoreReveal(finalScore, maxScore, finalLabel) {
-  setAudioGauge(finalScore, maxScore);
-  $('audio-total-label').textContent = finalLabel;
-  showScoredSections('audio-results');
+  animateScoreReveal('audio-results', 'audio', $('audio-total-label'), finalLabel,
+    finalScore, Math.min(maxScore === 990 ? 50 : 30, finalScore), value => setAudioGauge(value, maxScore));
 }
 
 /* ---------- Results rendering ---------- */
