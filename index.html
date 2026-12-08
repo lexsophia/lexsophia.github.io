@@ -1894,6 +1894,296 @@
 <script src="/assets/lexsophia-progress.js" defer></script>
 <script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/assets/lexsophia-data.js" onerror="const b=document.getElementById('hero-launch-btn'); b.disabled=false; b.querySelector('span').textContent='再読み込み'; b.setAttribute('aria-label','問題データを再読み込み'); b.onclick=()=>location.reload()"></script>
+<script>
+// Apply the result-page recommendations after the shared catalog loads.
+Object.assign(BOOK_CATALOG, {
+  "zeroGrammar": {
+    "code": "英文法",
+    "focus": "英文法",
+    "level": "〜600点",
+    "title": "TOEIC L&Rテスト 英文法 ゼロからスコアが稼げるドリル",
+    "publisher": "アルク",
+    "isbn": "978-4-7574-3012-9",
+    "description": "英文法の基礎をドリルで練習する教材です。",
+    "fit": "文の中で品詞や動詞の形を選ぶ練習から始めたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4757430124?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "ginPhrase": {
+    "code": "基礎語彙",
+    "focus": "基礎語彙",
+    "level": "〜600点",
+    "title": "TOEIC L&R TEST 出る単特急 銀のフレーズ",
+    "publisher": "朝日新聞出版",
+    "isbn": "978-4-02-331684-3",
+    "description": "TOEICの語彙をフレーズで学ぶ単語集です。",
+    "fit": "知らない単語が多く、設問や選択肢を読むのに時間がかかる人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4023316849?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "sekaiichiPart7": {
+    "code": "Part 7 読解",
+    "focus": "Part 7 読解",
+    "level": "〜700点",
+    "title": "世界一わかりやすい TOEICテストの授業［Part 7 読解］改訂版",
+    "publisher": "KADOKAWA",
+    "isbn": "978-4-04-601606-5",
+    "description": "Part 7の読解を扱う教材です。",
+    "fit": "本文から設問の根拠を見つける読み方を学びたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/404601606X?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "sekaiichiPart56": {
+    "code": "Part 5・6 文法",
+    "focus": "Part 5・6 文法",
+    "level": "〜700点",
+    "title": "世界一わかりやすい TOEICテストの授業［Part 5-6 文法］改訂版",
+    "publisher": "KADOKAWA",
+    "isbn": "978-4-04-601604-1",
+    "description": "Part 5・6の文法を扱う教材です。",
+    "fit": "短文と文章の中で文法の判断を練習したい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4046016043?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "kinPhrase": {
+    "code": "語彙",
+    "focus": "語彙",
+    "level": "600点〜",
+    "title": "TOEIC L&R TEST 出る単特急 金のフレーズ",
+    "publisher": "朝日新聞出版",
+    "isbn": "978-4-02-331568-6",
+    "description": "TOEICの単語をフレーズで学ぶ教材です。",
+    "fit": "単語の意味と使われ方を合わせて覚えたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4023315680?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "kabeTraining56": {
+    "code": "Part 5・6",
+    "focus": "Part 5・6",
+    "level": "600点〜",
+    "title": "TOEIC L&Rテスト 壁越えトレーニング Part 5-6",
+    "publisher": "旺文社",
+    "isbn": "978-4-01-094948-1",
+    "description": "Part 5・6を対象にしたトレーニング教材です。",
+    "fit": "文の形や前後のつながりから空欄を埋める練習をしたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4010949481?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "kabeTraining7": {
+    "code": "Part 7",
+    "focus": "Part 7",
+    "level": "600点〜",
+    "title": "TOEIC L&Rテスト 壁越えトレーニング Part 7",
+    "publisher": "旺文社",
+    "isbn": "978-4-01-094949-8",
+    "description": "Part 7を対象にした読解教材です。",
+    "fit": "長文から必要な情報を探す練習を重ねたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/401094949X?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "kinJukugo": {
+    "code": "熟語",
+    "focus": "熟語",
+    "level": "700点〜",
+    "title": "TOEIC L&R TEST 出る単特急 金の熟語",
+    "publisher": "朝日新聞出版",
+    "isbn": "978-4-02-331862-5",
+    "description": "TOEICに向けて熟語を学ぶ教材です。",
+    "fit": "知っている単語の組み合わせでも意味を取りにくい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4023318620?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "seisenReading3": {
+    "code": "Reading模試",
+    "focus": "Reading模試",
+    "level": "700点〜",
+    "title": "TOEIC L&Rテスト 精選模試 リーディング 3",
+    "publisher": "ジャパンタイムズ出版",
+    "isbn": "978-4-7890-1762-6",
+    "description": "Readingの模試形式で演習する教材です。",
+    "fit": "時間を決めて読解に取り組み、失点した箇所を振り返りたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4789017621?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "tokkyu900": {
+    "code": "Part 5・6",
+    "focus": "Part 5・6",
+    "level": "800点〜",
+    "title": "TOEIC L&R TEST 900点特急 パート5&6",
+    "publisher": "朝日新聞出版",
+    "isbn": "978-4-02-331622-5",
+    "description": "900点を目標にPart 5・6を練習する教材です。",
+    "fit": "文法や語法を手掛かりに、似た選択肢を区別したい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4023316229?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "sekaiichiAdvVocab": {
+    "code": "上級語彙",
+    "focus": "上級語彙",
+    "level": "800点〜",
+    "title": "世界一わかりやすい TOEIC L&R TESTの上級英単語",
+    "publisher": "KADOKAWA",
+    "isbn": "978-4-04-607546-8",
+    "description": "TOEICの上級英単語を扱う教材です。",
+    "fit": "基本語彙を学び終え、理解できる語の幅を広げたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4046075465?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "level990": {
+    "code": "総合演習",
+    "focus": "総合演習",
+    "level": "900点〜",
+    "title": "TOEIC L&Rテスト レベル別問題集 990点制覇",
+    "publisher": "ナガセ（東進ブックス）",
+    "isbn": "978-4-89085-737-1",
+    "description": "990点を目標とするレベル別問題集です。",
+    "fit": "高得点を目指して細かな取り違えを見直したい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4890857370?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "zeroListening": {
+    "code": "Listening基礎",
+    "focus": "Listening基礎",
+    "level": "〜600点",
+    "title": "TOEIC L&Rテスト リスニング ゼロからスコアが稼げるドリル",
+    "publisher": "アルク",
+    "isbn": "978-4-7574-3343-4",
+    "description": "TOEICのリスニングを基礎から練習するドリルです。",
+    "fit": "英語の音を聞き取る練習から始めたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4757433433?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "alcPart21": {
+    "code": "Part 1・2",
+    "focus": "Part 1・2",
+    "level": "500点〜",
+    "title": "TOEIC L&Rテスト 究極のゼミ Part2&1",
+    "publisher": "アルク",
+    "isbn": "978-4-7574-2866-9",
+    "description": "写真描写と応答問題を扱う教材です。",
+    "fit": "短い発話の聞き取りと応答の選び方を練習したい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4757428669?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "sekaiichiListening": {
+    "code": "Part 1〜4",
+    "focus": "Part 1〜4",
+    "level": "〜700点",
+    "title": "世界一わかりやすい TOEICテストの授業［Part 1-4 リスニング］改訂版",
+    "publisher": "KADOKAWA",
+    "isbn": "978-4-04-601605-8",
+    "description": "Part 1からPart 4までのリスニングを扱う教材です。",
+    "fit": "会話や説明文を含めて各形式の解き方を学びたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4046016051?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "salarymanListening": {
+    "code": "Listening",
+    "focus": "Listening",
+    "level": "600点〜",
+    "title": "TOEIC L&R TEST サラリーマン特急 新形式リスニング",
+    "publisher": "朝日新聞出版",
+    "isbn": "978-4-02-331837-3",
+    "description": "TOEICのリスニング形式に沿って学ぶ教材です。",
+    "fit": "英語を聞きながら内容を追う練習をしたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/402331837X?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "kabeTraining14": {
+    "code": "Part 1〜4",
+    "focus": "Part 1〜4",
+    "level": "600点〜",
+    "title": "TOEIC L&Rテスト 壁越えトレーニング Part 1-4",
+    "publisher": "旺文社",
+    "isbn": "978-4-01-094947-4",
+    "description": "Part 1〜4を対象にしたトレーニング教材です。",
+    "fit": "写真描写から説明文まで、聞き取りの苦手を確認したい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4010949473?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "seisenListening3": {
+    "code": "Listening模試",
+    "focus": "Listening模試",
+    "level": "700点〜",
+    "title": "TOEIC L&Rテスト 精選模試 リスニング 3",
+    "publisher": "ジャパンタイムズ出版",
+    "isbn": "978-4-7890-1761-9",
+    "description": "リスニングの模試形式で演習する教材です。",
+    "fit": "まとまった量の音声を聞いて理解を確認したい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4789017613?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "deruMockListening700": {
+    "code": "Listening演習",
+    "focus": "Listening演習",
+    "level": "700点〜",
+    "title": "TOEIC L&Rテスト でる模試 リスニング700問",
+    "publisher": "アスク出版",
+    "isbn": "978-4-87217-972-9",
+    "description": "リスニング700問を扱う模試教材です。",
+    "fit": "複数の題材で会話の要点を聞き取る練習を重ねたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4872179722?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "kabeMockListening": {
+    "code": "Listening模試",
+    "focus": "Listening模試",
+    "level": "700点〜",
+    "title": "TOEIC L&Rテスト 壁越え模試 リスニング",
+    "publisher": "旺文社",
+    "isbn": "978-4-01-094996-2",
+    "description": "リスニングを模試形式で練習する教材です。",
+    "fit": "説明文を聞き、設問に必要な情報を拾えるか確かめたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4010949961?tag=lexsophia-22",
+    "affiliateEnabled": true
+  },
+  "shikoMock": {
+    "code": "総合模試",
+    "focus": "総合模試",
+    "level": "800点〜",
+    "title": "TOEIC L&Rテスト 至高の模試600問",
+    "publisher": "アルク",
+    "isbn": "978-4-7574-2899-7",
+    "description": "TOEIC形式の模試600問を収録した教材です。",
+    "fit": "会話問題を含む通し演習で時間配分を確かめたい人。",
+    "image": "",
+    "url": "https://www.amazon.co.jp/dp/4757428995?tag=lexsophia-22",
+    "affiliateEnabled": true
+  }
+});
+Object.assign(READING_BOOK_MAP, {
+  beginner:     { grammar:'zeroGrammar', vocabulary:'ginPhrase', structure:'superIntro', reading:'sekaiichiPart7' },
+  intermediate: { grammar:'sekaiichiPart56', vocabulary:'kinPhrase', structure:'kabeTraining56', reading:'kabeTraining7' },
+  advanced:     { grammar:'grammar1000', vocabulary:'kinJukugo', structure:'tokkyu900', reading:'seisenReading3' },
+  elite:        { grammar:'tokkyu900', vocabulary:'sekaiichiAdvVocab', structure:'level990', reading:'official13' }
+});
+Object.assign(LISTENING_BOOK_MAP, {
+  beginner:     { photo:'zeroListening', response:'alcPart21', conversation:'sekaiichiListening', talk:'salarymanListening' },
+  intermediate: { photo:'alcPart21', response:'part2_600', conversation:'kabeTraining14', talk:'seisenListening3' },
+  advanced:     { photo:'kabeTraining14', response:'alcPart21', conversation:'deruMockListening700', talk:'kabeMockListening' },
+  elite:        { photo:'official13', response:'official13', conversation:'shikoMock', talk:'official13' }
+});
+</script>
 <script src="/assets/lexsophia-home.js?v=3"></script>
 
 <!-- Listening pool v19: 60 questions, random 20-question form -->
