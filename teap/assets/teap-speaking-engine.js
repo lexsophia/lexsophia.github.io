@@ -566,6 +566,10 @@
       root.querySelector('#btn-ts-home').addEventListener('click', function () { window.location.href = '/teap/'; });
       root.querySelector('#btn-ts-back-home').addEventListener('click', function () { window.location.href = '/teap/'; });
       root.querySelector('#btn-ts-again').addEventListener('click', function () { state.view = 'launcher'; window.scrollTo(0, 0); render(); });
+      if (window.LexBooks) {
+        const books = window.LexBooks;
+        books.render(root, books.TEAP_BOOK_MAP.speaking[done >= total * 0.6 && total > 0 ? 'high' : 'low'], books.TEAP_BOOK_CATALOG);
+      }
     }
 
     function render() {
