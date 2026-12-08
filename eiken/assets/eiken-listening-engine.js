@@ -469,6 +469,10 @@
       if (rw) rw.addEventListener('click', function () { startSession(state.grade, 'study', wrongQs); });
       root.querySelector('#btn-el-res-home').addEventListener('click', function () { window.location.href = '/eiken/'; });
       root.querySelector('#btn-el-again').addEventListener('click', function () { window.location.href = '/eiken/'; });
+      if (window.LexBooks) {
+        const books = window.LexBooks;
+        books.render(root, books.EIKEN_BOOK_MAP.listening[state.grade], books.EIKEN_BOOK_CATALOG);
+      }
     }
 
     function render() {

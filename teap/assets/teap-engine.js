@@ -709,6 +709,10 @@
       rootEl.querySelector('#btn-teap-again').addEventListener('click', () => {
         window.location.href = '/teap/';
       });
+      if (window.LexBooks) {
+        const books = window.LexBooks;
+        books.render(rootEl, books.TEAP_BOOK_MAP.reading[correct >= state.questions.length * 0.6 ? 'high' : 'low'], books.TEAP_BOOK_CATALOG);
+      }
     }
 
     function render() {

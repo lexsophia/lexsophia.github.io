@@ -488,6 +488,10 @@
       root.querySelector('#btn-es-res-home').addEventListener('click', function () { window.location.href = '/eiken/'; });
       root.querySelector('#btn-es-back-home').addEventListener('click', function () { window.location.href = '/eiken/'; });
       root.querySelector('#btn-es-again').addEventListener('click', function () { state.view = 'launcher'; window.scrollTo(0, 0); render(); });
+      if (window.LexBooks) {
+        const books = window.LexBooks;
+        books.render(root, books.EIKEN_BOOK_MAP.speaking[state.set.grade], books.EIKEN_BOOK_CATALOG);
+      }
     }
 
     function render() {

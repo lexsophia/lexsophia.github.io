@@ -876,6 +876,10 @@
       root.querySelector('#btn-tl-retry').addEventListener('click', function () {
         window.location.href = '/teap/';
       });
+      if (window.LexBooks) {
+        const books = window.LexBooks;
+        books.render(root, books.TEAP_BOOK_MAP.listening[correct >= total * 0.6 && total > 0 ? 'high' : 'low'], books.TEAP_BOOK_CATALOG);
+      }
     }
 
     function render() {
