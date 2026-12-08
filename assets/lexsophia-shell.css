@@ -3637,7 +3637,8 @@ footer.lx-shared-footer p.lx-shared-footer__copy {
   background: var(--lx-canvas);
   transform: translateY(-2px);
 }
-body.lx-focus-mode .lx-top-btn { display: none !important; }
+body.lx-focus-mode .lx-top-btn,
+body.lx-focus-mode .lx-app-seo-note { display: none !important; }
 @media (max-width: 560px) {
   .lx-top-btn {
     right: 12px;

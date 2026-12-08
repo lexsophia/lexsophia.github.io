@@ -89,6 +89,9 @@ def verify_invariants() -> None:
 
 def verify_seo() -> None:
     htmls = sorted(p for p in ROOT.rglob("index.html") if ".git" not in p.parts)
+    sm_tree = ET.parse(ROOT / "sitemap.xml")
+    sm_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sm_locs = {el.text.strip() for el in sm_tree.findall(".//s:loc", sm_ns) if el.text}
     inlinks = Counter()
     pages = {}
     for p in htmls:
@@ -103,6 +106,9 @@ def verify_seo() -> None:
         rel = p.relative_to(ROOT).as_posix()
         s = p.read_text(encoding="utf-8", errors="ignore")
         is_noindex = bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', s, re.I))
+        if not is_noindex:
+            full_url = "https://mylexsophia.com" + url_path
+            check(full_url in sm_locs, f"Indexable page missing from sitemap.xml: {url_path}")
 
         seen_out = set()
         for href in re.findall(r'href=["\'](/[^"\'#?]*)[#?"\']', s):
