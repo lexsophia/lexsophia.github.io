@@ -4609,6 +4609,7 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
     const getMaterial = isReading ? getStudyMaterial : getListeningStudyMaterial;
     renderRecommendationCard(getMaterial(result.score, analysis.weakest.key), result.score, {
       sectionLabel: selector.value,
+      entryPrefix: 'audio-mat',
       priorityLabels: isReading ? SKILL_PRIORITY_LABELS : LISTENING_SKILL_PRIORITY_LABELS,
       perfect: analysis.parts.every(p => p.correct === p.total)
     });
@@ -4952,7 +4953,7 @@ function renderResults(result, analysis, readingSeconds, wallSeconds = readingSe
   renderRecommendationCard(
     getStudyMaterial(result.score, analysis.weakest.key),
     result.score,
-    { sectionLabel:'Reading', priorityLabels:SKILL_PRIORITY_LABELS, perfect: result.correct === total }
+    { sectionLabel:'Reading', entryPrefix:'res-mat', priorityLabels:SKILL_PRIORITY_LABELS, perfect: result.correct === total }
   );
   state.materialReturnScreen = 'results';
 
@@ -5230,8 +5231,7 @@ function renderRecommendationCard(pick, score, options = {}) {
   $('rec-priority').textContent = priorityText;
 
   // Personalize the result-screen entry cards & curating steps with the user's actual diagnosis data
-  const isAudio = sectionLabel === 'Listening' || options.sectionLabel === 'Listening';
-  const entryPrefix = isAudio ? 'audio-mat' : 'res-mat';
+  const entryPrefix = options.entryPrefix || (sectionLabel === 'Listening' ? 'audio-mat' : 'res-mat');
   const tagEl = $(`${entryPrefix}-tag`);
   const titleEl = $(`${entryPrefix}-title`);
   const subEl = $(`${entryPrefix}-sub`);
