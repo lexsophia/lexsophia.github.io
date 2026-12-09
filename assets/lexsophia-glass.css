@@ -1,0 +1,193 @@
+/* ==========================================================================
+   LexSophia Liquid Glass CSS (v3 — High-Contrast Crisp Text + Clear Glass)
+   - Pure CSS only (no JS, no WebGL, no external libraries)
+   - Scoped strictly to #results and #audio-results
+   - 3 target surfaces:
+     1. Score display cards (.score-card, .section-score)
+     2. Diagnosis result cards (.weak-part-card, .percentile-card)
+     3. Primary CTA buttons (.x-share-btn, .percentile-share, .weak-part-btn,
+        .res-quick-btn, #btn-materials, #btn-audio-materials)
+   - Preserves high text contrast on both light and violet cards (no washout).
+   ========================================================================== */
+
+/* Subtle ambient pastel light behind result screens so glass refraction reads clearly */
+#results,
+#audio-results {
+  background:
+    radial-gradient(620px circle at 14% 12%, rgba(1, 118, 240, 0.16) 0%, rgba(1, 118, 240, 0) 62%),
+    radial-gradient(560px circle at 88% 24%, rgba(125, 59, 255, 0.15) 0%, rgba(125, 59, 255, 0) 60%),
+    radial-gradient(520px circle at 22% 62%, rgba(0, 194, 145, 0.13) 0%, rgba(0, 194, 145, 0) 58%),
+    radial-gradient(540px circle at 84% 72%, rgba(255, 146, 213, 0.16) 0%, rgba(255, 146, 213, 0) 60%),
+    var(--surface-subtle, #f6f8fa);
+}
+
+/* 1. Score display cards — crisp frosted glass with bright specular rim */
+#results .score-card,
+#audio-results .score-card,
+#audio-results .section-score {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.74) 0%,
+      rgba(255, 255, 255, 0.50) 55%,
+      rgba(235, 245, 255, 0.60) 100%
+    );
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  backdrop-filter: blur(22px) saturate(185%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.98),
+    inset 1px 0 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(1, 118, 240, 0.10),
+    0 18px 40px rgba(15, 23, 42, 0.08),
+    0 2px 8px rgba(1, 118, 240, 0.06);
+}
+
+/* 2. Diagnosis result cards — clear glass depth with strong text contrast */
+#results .weak-part-card,
+#audio-results .weak-part-card {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(225, 240, 255, 0.54) 50%,
+      rgba(238, 228, 255, 0.56) 100%
+    );
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(22px) saturate(190%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.98),
+    inset 1px 0 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(125, 59, 255, 0.12),
+    0 16px 36px rgba(1, 118, 240, 0.10),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+/* Violet percentile card: deep jewel-like tinted glass so white text stays razor sharp */
+#results .percentile-card,
+#audio-results .percentile-card {
+  background-color: rgba(102, 42, 235, 0.92);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.04) 18%,
+      rgba(255, 255, 255, 0) 36%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 420' fill='none'%3E%3Cpath d='M-50 360C110 210 260 190 410 260C520 310 600 220 670 80' stroke='rgba(255,255,255,0.14)' stroke-width='80' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  border: 1.5px solid rgba(255, 255, 255, 0.44);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.62),
+    inset 1px 0 1.5px rgba(255, 255, 255, 0.28),
+    inset 0 -2px 4px rgba(40, 10, 110, 0.28),
+    0 20px 44px rgba(95, 34, 217, 0.28);
+}
+
+/* 3. Primary CTA buttons — glossy rim + liquid swell on hover (transform/opacity only) */
+#results .x-share-btn,
+#results .percentile-share,
+#results .weak-part-btn,
+#results .res-quick-btn,
+#results #btn-materials,
+#audio-results .x-share-btn,
+#audio-results .percentile-share,
+#audio-results .weak-part-btn,
+#audio-results .res-quick-btn,
+#audio-results #btn-audio-materials {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 10px 24px rgba(15, 23, 42, 0.16);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #results .x-share-btn:hover,
+  #results .percentile-share:hover,
+  #results .weak-part-btn:hover,
+  #results .res-quick-btn:hover,
+  #results #btn-materials:hover,
+  #audio-results .x-share-btn:hover,
+  #audio-results .percentile-share:hover,
+  #audio-results .weak-part-btn:hover,
+  #audio-results .res-quick-btn:hover,
+  #audio-results #btn-audio-materials:hover {
+    transform: scale(1.03) translateY(-1.5px);
+  }
+}
+
+#results .x-share-btn:active,
+#results .percentile-share:active,
+#results .weak-part-btn:active,
+#results .res-quick-btn:active,
+#results #btn-materials:active,
+#audio-results .x-share-btn:active,
+#audio-results .percentile-share:active,
+#audio-results .weak-part-btn:active,
+#audio-results .res-quick-btn:active,
+#audio-results #btn-audio-materials:active {
+  transform: scale(0.98);
+}
+
+/* Fallback for environments without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #results .score-card,
+  #audio-results .score-card,
+  #audio-results .section-score {
+    background: var(--surface-canvas, #ffffff);
+  }
+
+  #results .weak-part-card,
+  #audio-results .weak-part-card {
+    background: linear-gradient(135deg, #f0f7ff 0%, #f5f0ff 100%);
+  }
+
+  #results .percentile-card,
+  #audio-results .percentile-card {
+    background-color: var(--pop-violet, #7d3bff);
+  }
+}
+
+/* Reduced motion: disable hover swell and transitions */
+@media (prefers-reduced-motion: reduce) {
+  #results .x-share-btn,
+  #results .percentile-share,
+  #results .weak-part-btn,
+  #results .res-quick-btn,
+  #results #btn-materials,
+  #audio-results .x-share-btn,
+  #audio-results .percentile-share,
+  #audio-results .weak-part-btn,
+  #audio-results .res-quick-btn,
+  #audio-results #btn-audio-materials {
+    transition: none;
+  }
+
+  #results .x-share-btn:hover,
+  #results .percentile-share:hover,
+  #results .weak-part-btn:hover,
+  #results .res-quick-btn:hover,
+  #results #btn-materials:hover,
+  #audio-results .x-share-btn:hover,
+  #audio-results .percentile-share:hover,
+  #audio-results .weak-part-btn:hover,
+  #audio-results .res-quick-btn:hover,
+  #audio-results #btn-audio-materials:hover,
+  #results .x-share-btn:active,
+  #results .percentile-share:active,
+  #results .weak-part-btn:active,
+  #results .res-quick-btn:active,
+  #results #btn-materials:active,
+  #audio-results .x-share-btn:active,
+  #audio-results .percentile-share:active,
+  #audio-results .weak-part-btn:active,
+  #audio-results .res-quick-btn:active,
+  #audio-results #btn-audio-materials:active {
+    transform: none;
+  }
+}
