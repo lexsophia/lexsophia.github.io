@@ -664,9 +664,9 @@
   .lx-hero-owls { width: min(90%, 440px); }
 }
 @media (max-width: 720px) {
-  .lx-hero-flow { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
-  .lx-hero-flow-node { padding: 14px 18px 14px 14px; }
-  .lx-hero-flow-line { margin: 0 auto; transform: rotate(90deg); }
+  .lx-hero-flow { grid-template-columns: 1fr; gap: 8px; margin-top: 20px; }
+  .lx-hero-flow-node { padding: 11px 14px; border-radius: 18px; }
+  .lx-hero-flow-line { display: none; }
 }
 
 @keyframes lxFloat {
@@ -2105,19 +2105,19 @@ body #home .rise:nth-child(4) { animation-delay: 0.24s; }
 
 /* All in One TEAP Prep Bento Banner */
 .lx-aio-banner {
-  margin-bottom: 44px;
-  padding: clamp(28px, 4vw, 44px);
-  border-radius: 36px;
+  margin-bottom: 36px;
+  padding: clamp(22px, 3.5vw, 36px);
+  border-radius: 30px;
   background: linear-gradient(135deg, #007a5a 0%, #00a87e 52%, #0e7490 100%);
   color: #ffffff;
-  box-shadow: 0 16px 38px rgba(0, 122, 90, 0.18);
+  box-shadow: 0 14px 32px rgba(0, 122, 90, 0.16);
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 24px;
   align-items: center;
 }
 @media (min-width: 860px) {
-  .lx-aio-banner { grid-template-columns: 0.92fr 1.08fr; gap: 36px; }
+  .lx-aio-banner { grid-template-columns: 0.92fr 1.08fr; gap: 32px; }
 }
 .lx-aio-title {
   margin: 0;
@@ -2135,17 +2135,26 @@ body #home .rise:nth-child(4) { animation-delay: 0.24s; }
 }
 .lx-aio-matrix {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
 }
 .lx-aio-card {
-  padding: 16px;
+  min-width: 0;
+  padding: 14px 15px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   color: var(--lx-ink);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   display: grid;
   gap: 8px;
+  text-decoration: none !important;
+  transition: transform 0.16s var(--lx-ease), box-shadow 0.16s ease, background-color 0.16s ease;
+}
+a.lx-aio-card:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
 }
 .lx-aio-card__head {
   display: flex;
@@ -2168,14 +2177,16 @@ body #home .rise:nth-child(4) { animation-delay: 0.24s; }
   color: var(--lx-ink);
 }
 .lx-aio-card__val {
-  font-size: 20px;
+  font-size: clamp(17px, 4.4vw, 20px);
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--lx-ink);
-  line-height: 1.1;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 .lx-aio-card__val small {
-  font-size: 12px;
+  display: inline-block;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--lx-ink-3);
   margin-left: 4px;
@@ -2477,14 +2488,15 @@ body.lx-focus-mode .lx-fb-fab {
 }
 .lx-micro-opts {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 @media (min-width: 640px) {
-  .lx-micro-opts { grid-template-columns: repeat(4, 1fr); }
+  .lx-micro-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .lx-micro-opt {
-  padding: 12px 14px;
+  min-height: 48px;
+  padding: 11px 14px;
   border-radius: 16px;
   border: 1.5px solid var(--lx-line);
   background: var(--lx-subtle);
@@ -2492,6 +2504,11 @@ body.lx-focus-mode .lx-fb-fab {
   font-family: var(--lx-font);
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   cursor: pointer;
   transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s var(--lx-ease);
 }

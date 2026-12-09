@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-assets/style.css?v=5">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
 <link rel="stylesheet" href="/teap/assets/teap.css?v=5">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="LexSophia">
@@ -47,8 +47,8 @@
     <a class="lx-wordmark" href="/">Lex<span>Sophia</span></a>
     <nav class="lx-brand-nav" aria-label="TEAPナビゲーション">
       <a href="#teap-skills">4技能一覧</a>
-      <a href="/teap/reading/" class="lx-keep">Reading 60問</a>
-      <a href="/teap/listening/" class="lx-keep">Listening 50問</a>
+      <a href="/teap/reading/">Reading 60問</a>
+      <a href="/teap/listening/">Listening 50問</a>
       <a href="/teap/format/">試験形式</a>
       <a href="/dashboard/">学習記録</a>
       <a class="lx-brand-cta" href="/teap/quick-test/">無料診断</a>
@@ -179,27 +179,27 @@
         <h2 id="teap-aio-title" class="lx-aio-title">All in One<br>TEAP Prep</h2>
         <p class="lx-aio-desc">Reading 60問・Listening 50問・Writing・Speaking の4技能すべてをひとつに。弱点パートの特定から復習までブラウザだけで完結します。</p>
       </div>
-      <div class="lx-aio-matrix" aria-hidden="true">
-        <div class="lx-aio-card">
+      <div class="lx-aio-matrix">
+        <a class="lx-aio-card" href="/teap/reading/?mode=exam">
           <div class="lx-aio-card__head"><span class="lx-aio-step s-mint">01</span><span class="lx-aio-card__name">Reading</span></div>
           <div class="lx-aio-card__val">60<small>問 · 6パート</small></div>
           <div class="lx-aio-card__bar"><i style="width:100%"></i></div>
-        </div>
-        <div class="lx-aio-card">
+        </a>
+        <a class="lx-aio-card" href="/teap/listening/?mode=study">
           <div class="lx-aio-card__head"><span class="lx-aio-step s-blue">02</span><span class="lx-aio-card__name">Listening</span></div>
           <div class="lx-aio-card__val">50<small>問 · 音声つき</small></div>
           <div class="lx-aio-card__bar"><i style="width:100%;background:#0176f0"></i></div>
-        </div>
-        <div class="lx-aio-card">
+        </a>
+        <a class="lx-aio-card" href="/teap/writing/?task=W-A-01">
           <div class="lx-aio-card__head"><span class="lx-aio-step s-violet">03</span><span class="lx-aio-card__name">Writing</span></div>
           <div class="lx-aio-card__val">Task A/B<small>語数・丸写し判定</small></div>
           <div class="lx-aio-card__bar"><i style="width:100%;background:#7d3bff"></i></div>
-        </div>
-        <div class="lx-aio-card">
+        </a>
+        <a class="lx-aio-card" href="/teap/speaking/?set=S-SET-1">
           <div class="lx-aio-card__head"><span class="lx-aio-step s-amber">04</span><span class="lx-aio-card__name">Speaking</span></div>
           <div class="lx-aio-card__val">Part 1–4<small>録音・タイマー</small></div>
           <div class="lx-aio-card__bar"><i style="width:100%;background:#d99300"></i></div>
-        </div>
+        </a>
       </div>
     </div>
 
@@ -228,7 +228,7 @@
         </article>
         <article class="teap-skill-card">
           <div>
-            <div class="teap-skill-card__head"><span class="teap-pill is-mint">公開中 · 50問</span><span class="teap-part-meta">約50分</span></div>
+            <div class="teap-skill-card__head"><span class="teap-pill is-blue">公開中 · 50問</span><span class="teap-part-meta">約50分</span></div>
             <div class="lx-skill-title-row">
               <span class="lx-skill-ic is-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></svg></span>
               <h3>Listening</h3>
@@ -242,7 +242,7 @@
         </article>
         <article class="teap-skill-card">
           <div>
-            <div class="teap-skill-card__head"><span class="teap-pill is-mint">公開中 · Task A/B</span><span class="teap-part-meta">2課題 · 70分</span></div>
+            <div class="teap-skill-card__head"><span class="teap-pill is-violet">公開中 · Task A/B</span><span class="teap-part-meta">2課題 · 70分</span></div>
             <div class="lx-skill-title-row">
               <span class="lx-skill-ic is-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
               <h3>Writing</h3>
@@ -256,7 +256,7 @@
         </article>
         <article class="teap-skill-card">
           <div>
-            <div class="teap-skill-card__head"><span class="teap-pill is-mint">公開中 · Part 1–4</span><span class="teap-part-meta">4パート · 約10分</span></div>
+            <div class="teap-skill-card__head"><span class="teap-pill is-amber">公開中 · Part 1–4</span><span class="teap-part-meta">4パート · 約10分</span></div>
             <div class="lx-skill-title-row">
               <span class="lx-skill-ic is-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg></span>
               <h3>Speaking</h3>
@@ -285,21 +285,21 @@
         </div>
 
         <div class="lx-drill-grid" data-drill-panel="reading">
-          <a class="lx-drill-item" href="/teap/reading/part-1/"><div><span class="lx-drill-item__meta">Part 1 · 20問</span><span class="lx-drill-item__title">学術語彙・語法</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/reading/part-2a/"><div><span class="lx-drill-item__meta">Part 2A · 5問</span><span class="lx-drill-item__title">図表・グラフ読解</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/reading/part-2b/"><div><span class="lx-drill-item__meta">Part 2B · 5問</span><span class="lx-drill-item__title">大学掲示・メール</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/reading/part-2c/"><div><span class="lx-drill-item__meta">Part 2C · 10問</span><span class="lx-drill-item__title">短文学術読解</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/reading/part-3a/"><div><span class="lx-drill-item__meta">Part 3A · 8問</span><span class="lx-drill-item__title">長文の論理・穴埋め</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/reading/part-3b/"><div><span class="lx-drill-item__meta">Part 3B · 12問</span><span class="lx-drill-item__title">長文・図表の詳細理解</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/reading/part-1/"><div><span class="lx-drill-item__meta">Part 1 · 20問 · 解説と練習</span><span class="lx-drill-item__title">学術語彙・語法</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/reading/part-2a/"><div><span class="lx-drill-item__meta">Part 2A · 5問 · 解説と練習</span><span class="lx-drill-item__title">図表・グラフ読解</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/reading/part-2b/"><div><span class="lx-drill-item__meta">Part 2B · 5問 · 解説と練習</span><span class="lx-drill-item__title">大学掲示・メール</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/reading/part-2c/"><div><span class="lx-drill-item__meta">Part 2C · 10問 · 解説と練習</span><span class="lx-drill-item__title">短文学術読解</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/reading/part-3a/"><div><span class="lx-drill-item__meta">Part 3A · 8問 · 解説と練習</span><span class="lx-drill-item__title">長文の論理・穴埋め</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/reading/part-3b/"><div><span class="lx-drill-item__meta">Part 3B · 12問 · 解説と練習</span><span class="lx-drill-item__title">長文・図表の詳細理解</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
         </div>
 
         <div class="lx-drill-grid" data-drill-panel="listening" hidden>
-          <a class="lx-drill-item" href="/teap/listening/?part=1A"><div><span class="lx-drill-item__meta">Part 1A · 10問</span><span class="lx-drill-item__title">短い会話</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/listening/?part=1B"><div><span class="lx-drill-item__meta">Part 1B · 10問</span><span class="lx-drill-item__title">短い英文・ミニ講義</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/listening/?part=1C"><div><span class="lx-drill-item__meta">Part 1C · 5問</span><span class="lx-drill-item__title">図表選択（グラフ照合）</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/listening/?part=2A"><div><span class="lx-drill-item__meta">Part 2A · 9問</span><span class="lx-drill-item__title">長い会話（3素材）</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/listening/?part=2B"><div><span class="lx-drill-item__meta">Part 2B · 16問</span><span class="lx-drill-item__title">長い講義・図表対応</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
-          <a class="lx-drill-item" href="/teap/listening/?mode=exam"><div><span class="lx-drill-item__meta">ALL · 50問（1回再生）</span><span class="lx-drill-item__title">本番フル模試に挑戦</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/listening/?part=1A"><div><span class="lx-drill-item__meta">Part 1A · 10問 · 音声演習</span><span class="lx-drill-item__title">短い会話</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/listening/?part=1B"><div><span class="lx-drill-item__meta">Part 1B · 10問 · 音声演習</span><span class="lx-drill-item__title">短い英文・ミニ講義</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/listening/?part=1C"><div><span class="lx-drill-item__meta">Part 1C · 5問 · 音声演習</span><span class="lx-drill-item__title">図表選択（グラフ照合）</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/listening/?part=2A"><div><span class="lx-drill-item__meta">Part 2A · 9問 · 音声演習</span><span class="lx-drill-item__title">長い会話（3素材）</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/listening/?part=2B"><div><span class="lx-drill-item__meta">Part 2B · 16問 · 音声演習</span><span class="lx-drill-item__title">長い講義・図表対応</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
+          <a class="lx-drill-item" href="/teap/listening/?mode=exam"><div><span class="lx-drill-item__meta">ALL · 50問 · 本番1回再生</span><span class="lx-drill-item__title">本番フル模試に挑戦</span></div><span class="lx-drill-item__arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
