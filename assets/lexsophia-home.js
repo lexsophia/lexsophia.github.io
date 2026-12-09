@@ -5221,17 +5221,42 @@ function renderRecommendationCard(pick, score, options = {}) {
   const { band, skill, material } = pick;
   const sectionLabel = options.sectionLabel || 'Reading';
   const priorityLabels = options.priorityLabels || SKILL_PRIORITY_LABELS;
+  const priorityText = priorityLabels[skill] || SKILLS[skill] || skill;
 
   $('mat-lede').textContent = `${sectionLabel}の診断結果から選んだ教材`;
   $('rec-score-label').textContent = `予測${sectionLabel}スコア`;
   $('rec-score').textContent = score;
   $('rec-band').textContent = band.label;
-  $('rec-priority').textContent = priorityLabels[skill] || SKILLS[skill] || skill;
+  $('rec-priority').textContent = priorityText;
 
-  // Cover: real image when supplied, neutral book placeholder otherwise.
+  // Personalize the result-screen entry cards & curating steps with the user's actual diagnosis data
+  const isAudio = sectionLabel === 'Listening' || options.sectionLabel === 'Listening';
+  const entryPrefix = isAudio ? 'audio-mat' : 'res-mat';
+  const tagEl = $(`${entryPrefix}-tag`);
+  const titleEl = $(`${entryPrefix}-title`);
+  const subEl = $(`${entryPrefix}-sub`);
+  if (tagEl) tagEl.textContent = `${sectionLabel} ${score}点 · ${band.label}`;
+  if (titleEl) {
+    titleEl.textContent = options.perfect
+      ? '全問正解のレベルに合う、次の実践教材をピックアップ'
+      : `「${priorityText}」を伸ばす1冊をピックアップしました`;
+  }
+  if (subEl) {
+    subEl.textContent = `予測${sectionLabel}スコア（${score}点）と弱点傾向を照合し、今の実力で最も伸びやすい教材を選定しています。`;
+  }
+
+  const s1 = $('mat-step-1');
+  const s2 = $('mat-step-2');
+  const s3 = $('mat-step-3');
+  if (s1) s1.textContent = `予測${sectionLabel}スコア（${score}点・${band.label}帯）を照合`;
+  if (s2) s2.textContent = `最優先テーマ「${priorityText}」の弱点を分析`;
+  if (s3) s3.textContent = `今の実力に最も合う1冊を抽出完了`;
+
+  // Cover: real image when supplied, dimensional miniature book mockup otherwise.
+  const coverBadge = escapeHtml((material.category || sectionLabel).split('・')[0].trim());
   $('rec-cover').innerHTML = material.image
     ? `<img src="${escapeHtml(material.image)}" alt="" width="120" height="170" loading="lazy" decoding="async">`
-    : '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/></svg>';
+    : `<div class="rec-book-mock" data-section="${sectionLabel === 'Listening' ? 'listening' : 'reading'}"><span class="rec-book-mock__spine"></span><span class="rec-book-mock__badge">${coverBadge}</span><span class="rec-book-mock__icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/></svg></span><span class="rec-book-mock__band">${escapeHtml(band.label)}</span></div>`;
 
   $('recommended-book-guide').hidden = !material.bookId;
   $('recommended-book-guide').href = material.bookId ? '/books/#book-' + material.bookId : '/books/';
@@ -5253,9 +5278,72 @@ function renderRecommendationCard(pick, score, options = {}) {
   $('rec-disclosure').hidden = !(hasUrl && material.affiliateEnabled);
 }
 
+let matCuratingTimers = [];
+function clearMatCuratingTimers() {
+  matCuratingTimers.forEach(id => clearTimeout(id));
+  matCuratingTimers = [];
+}
+
 function openMaterials(returnScreen = currentResultsScreen()) {
   state.materialReturnScreen = returnScreen;
+  clearMatCuratingTimers();
   showScreen('materials');
+
+  const curating = $('mat-curating');
+  const result = $('rec-result');
+  const fill = $('mat-curating-fill');
+  const steps = curating ? [...curating.querySelectorAll('.mat-curating__steps li')] : [];
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!curating || !result || reducedMotion) {
+    if (curating) curating.hidden = true;
+    if (result) {
+      result.hidden = false;
+      result.classList.add('is-revealed');
+    }
+    return;
+  }
+
+  result.hidden = true;
+  result.classList.remove('is-revealed');
+  curating.hidden = false;
+  curating.classList.remove('is-done');
+  steps.forEach(li => li.classList.remove('is-active', 'is-done'));
+  if (fill) {
+    fill.style.transition = 'none';
+    fill.style.width = '8%';
+    void fill.offsetWidth;
+    fill.style.transition = 'width 1.05s cubic-bezier(0.22, 1, 0.36, 1)';
+    fill.style.width = '100%';
+  }
+
+  const scheduleStep = (idx, delay) => {
+    matCuratingTimers.push(setTimeout(() => {
+      if (idx > 0 && steps[idx - 1]) {
+        steps[idx - 1].classList.remove('is-active');
+        steps[idx - 1].classList.add('is-done');
+      }
+      if (steps[idx]) steps[idx].classList.add('is-active');
+    }, delay));
+  };
+
+  scheduleStep(0, 60);
+  scheduleStep(1, 380);
+  scheduleStep(2, 720);
+
+  matCuratingTimers.push(setTimeout(() => {
+    if (steps[2]) {
+      steps[2].classList.remove('is-active');
+      steps[2].classList.add('is-done');
+    }
+    curating.classList.add('is-done');
+  }, 1020));
+
+  matCuratingTimers.push(setTimeout(() => {
+    curating.hidden = true;
+    result.hidden = false;
+    requestAnimationFrame(() => result.classList.add('is-revealed'));
+  }, 1220));
 }
 
 /* =====================================================================

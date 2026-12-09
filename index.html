@@ -154,7 +154,7 @@
 <link rel="preload" as="script" href="assets/lexsophia-data.js">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=4">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=5">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -1200,9 +1200,14 @@
       <div class="skills" id="r-skills"></div>
     </div>
 
-    <div class="section reveal" style="display:grid;gap:12px">
-      <p class="next-lede">今回の結果から、次の練習に使える教材を紹介します。</p>
-      <button class="btn" id="btn-materials">あなたに合う教材を見る</button>
+    <div class="mat-entry-card reveal" id="res-mat-entry">
+      <div class="mat-entry-card__top">
+        <span class="mat-entry-card__kicker">PERSONALIZED MATCH</span>
+        <span class="mat-entry-card__pill" id="res-mat-tag">スコア連動</span>
+      </div>
+      <p class="mat-entry-card__title" id="res-mat-title">あなたの診断結果から、最短で伸びる1冊を選定しました</p>
+      <p class="next-lede" id="res-mat-sub">今回のスコアと弱点テーマをもとに、次の練習に最適な教材をピックアップしています。</p>
+      <button class="btn mat-entry-card__btn" id="btn-materials">あなたに合う教材を見る →</button>
     </div>
 
     <div class="section reveal">
@@ -1335,9 +1340,14 @@
       <div class="part-results" id="audio-part-results"></div>
     </div>
 
-    <div class="section reveal" style="display:grid;gap:12px">
-      <p class="next-lede">今回の結果から、次の練習に使える教材を紹介します。</p>
-      <button class="btn" id="btn-audio-materials">あなたに合う教材を見る</button>
+    <div class="mat-entry-card reveal" id="audio-mat-entry">
+      <div class="mat-entry-card__top">
+        <span class="mat-entry-card__kicker">PERSONALIZED MATCH</span>
+        <span class="mat-entry-card__pill" id="audio-mat-tag">スコア連動</span>
+      </div>
+      <p class="mat-entry-card__title" id="audio-mat-title">あなたの診断結果から、最短で伸びる1冊を選定しました</p>
+      <p class="next-lede" id="audio-mat-sub">今回のスコアと弱点テーマをもとに、次の練習に最適な教材をピックアップしています。</p>
+      <button class="btn mat-entry-card__btn" id="btn-audio-materials">あなたに合う教材を見る →</button>
     </div>
 
     <div class="section reveal">
@@ -1404,32 +1414,51 @@
     </div>
 
     <div class="rec-card">
+      <div class="mat-curating" id="mat-curating" hidden aria-live="polite">
+        <div class="mat-curating__head">
+          <span class="mat-curating__pulse" aria-hidden="true">✦</span>
+          <p class="mat-curating__title">あなた専用に教材を選定しています…</p>
+        </div>
+        <div class="mat-curating__bar" aria-hidden="true"><span class="mat-curating__fill" id="mat-curating-fill"></span></div>
+        <ul class="mat-curating__steps" id="mat-curating-steps">
+          <li data-step="0"><span class="mat-curating__dot" aria-hidden="true"></span><span id="mat-step-1">予測スコアとスコア帯を照合</span></li>
+          <li data-step="1"><span class="mat-curating__dot" aria-hidden="true"></span><span id="mat-step-2">最優先の弱点テーマを分析</span></li>
+          <li data-step="2"><span class="mat-curating__dot" aria-hidden="true"></span><span id="mat-step-3">今の実力に最も合う1冊を抽出</span></li>
+        </ul>
+      </div>
       <div class="rec-result" id="rec-result">
         <label id="material-choice" hidden>同じ予測スコアです。練習したい技能を選んでください。
           <select id="material-section"><option value="Listening">Listening</option><option value="Reading">Reading</option></select>
         </label>
         <div class="rec-meta">
-          <div><p class="k" id="rec-score-label">予測Readingスコア</p><p class="v" id="rec-score">—</p></div>
-          <div><p class="k">スコア帯</p><p class="v" id="rec-band">—</p></div>
-          <div><p class="k">練習テーマ</p><p class="v" id="rec-priority">—</p></div>
+          <div class="rec-meta__item rec-meta__item--score"><p class="k" id="rec-score-label">予測Readingスコア</p><p class="v" id="rec-score">—</p></div>
+          <div class="rec-meta__item rec-meta__item--band"><p class="k">スコア帯</p><p class="v" id="rec-band">—</p></div>
+          <div class="rec-meta__item rec-meta__item--focus"><p class="k">練習テーマ</p><p class="v" id="rec-priority">—</p></div>
         </div>
         <div class="rec-item">
           <div class="rec-cover" id="rec-cover" aria-hidden="true"></div>
           <div class="rec-body">
-            <p class="rec-label">あなたへのおすすめ</p>
+            <p class="rec-label">✦ あなた専用のおすすめ</p>
             <p class="rec-cat" id="rec-cat"></p>
             <h3 class="rec-title" id="rec-title"></h3>
             <p class="rec-desc" id="rec-desc"></p>
           </div>
         </div>
-        <p class="rec-reason" id="rec-reason"></p>
-        <button class="btn btn--primary" id="btn-rec" disabled>Amazonで見る</button>
+        <div class="rec-reason-box">
+          <p class="rec-reason-box__kicker">選出理由 · あなた専用メモ</p>
+          <p class="rec-reason" id="rec-reason"></p>
+        </div>
+        <button class="btn btn--primary rec-cta-main" id="btn-rec" disabled>Amazonで見る ↗</button>
         <p class="rec-note" id="rec-note" hidden><a href="/books/" style="color:var(--ink-blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;">おすすめ教材一覧を見る →</a></p>
         <p class="rec-disclosure" id="rec-disclosure" hidden>広告・アフィリエイトリンクを含みます。Amazonのアソシエイトとして、LexSophiaは適格販売により収入を得ています。</p>
-        <p>同じテーマの教材をお持ちなら、その本の未演習の問題で練習できます。</p>
-        <a class="btn btn--ghost" href="/practice/">無料のPart別演習へ</a>
-        <a id="recommended-book-guide" href="/books/">この教材の使い方を見る</a>
-        <button class="btn btn--ghost" id="btn-all-books">教材10冊を比較する</button>
+        <p class="rec-owned-tip">同じテーマの教材をお持ちなら、その本の未演習の問題で練習できます。</p>
+        <div class="rec-secondary-actions">
+          <a class="rec-guide-pill" id="recommended-book-guide" href="/books/"><span>この教材の使い方・進め方を見る</span><span aria-hidden="true">→</span></a>
+          <div class="rec-secondary-grid">
+            <a class="btn btn--ghost rec-sub-btn" href="/practice/">無料のPart別演習へ</a>
+            <button class="btn btn--ghost rec-sub-btn" id="btn-all-books" type="button">教材10冊を比較する</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2190,7 +2219,7 @@ Object.assign(LISTENING_BOOK_MAP, {
   elite:        { photo:'official13', response:'official13', conversation:'shikoMock', talk:'official13' }
 });
 </script>
-<script src="/assets/lexsophia-home.js?v=3"></script>
+<script src="/assets/lexsophia-home.js?v=4"></script>
 
 <!-- Listening pool v19: 60 questions, random 20-question form -->
 <!-- ============================================================ -->
