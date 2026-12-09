@@ -1020,27 +1020,59 @@ main.container {
     font-size: 12.5px;
   }
   .lx-hero-yoom {
-    padding: 28px 16px 40px;
+    padding: 24px 18px 44px;
+  }
+  .lx-hero-title {
+    font-size: clamp(26px, 6.8vw, 34px);
+    line-height: 1.32;
+  }
+  .lx-hero-arena {
+    margin-top: 22px;
+    min-height: 0;
+  }
+  .lx-command-label {
+    margin: 0 0 12px 4px;
+    font-size: 13.5px;
   }
   .lx-command-box {
-    padding: 22px 18px 18px;
+    padding: 24px 20px 20px;
+    min-height: 0;
+    gap: 18px;
     border-radius: 24px;
+  }
+  .lx-command-preview {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .lx-command-preview strong {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .lx-command-preview span {
+    font-size: 12.5px;
+    color: var(--lx-ink-3);
   }
   .lx-mode-chips {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 10px;
   }
   .lx-chip {
     justify-content: center;
+    min-height: 44px;
     padding: 10px 8px;
-    font-size: 12px;
+    font-size: 12.5px;
     gap: 6px;
+  }
+  .lx-command-foot {
+    padding-top: 16px;
+    gap: 12px;
   }
   .lx-command-meta { display: none; }
   .lx-command-summary { width: 100%; font-size: 12.5px; text-align: center; }
   .lx-cta-btn { width: 100%; height: 50px; font-size: 15px; }
-  .lx-hero-owls { width: min(92%, 340px); margin: 20px auto -14px; }
+  .lx-hero-owls { width: min(88%, 320px); margin: 24px auto -10px; }
   .lx-deck { border-radius: 32px 32px 0 0; padding: 30px 16px 48px; }
   .lx-hub-links__grid { grid-template-columns: 1fr; gap: 16px; }
   .lx-hub-footer { margin: 0 14px 36px !important; border-radius: 24px !important; }
