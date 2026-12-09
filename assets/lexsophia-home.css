@@ -1028,9 +1028,9 @@
     .brandbar { width: calc(100% - 32px); padding: 9px 11px 9px 18px; gap: 8px; }
     .brand-auth { padding: 8px 13px; font-size: 12.5px; max-width: 118px; }
     .brand-cta { padding: 9px 14px; font-size: 12.5px; }
-    .hero-yoom { padding: 24px 18px 52px; }
-    .hero-arena { margin-top: 22px; }
-    .hero-prompt-label { margin-bottom: 12px; font-size: 13.5px; }
+    .hero-yoom { padding: 32px 18px 52px; }
+    .hero-arena { margin-top: 28px; }
+    .hero-prompt-label { margin-bottom: 14px; font-size: 13.5px; }
     .yoom-hero-box { padding: 24px 20px 20px; min-height: 0; gap: 18px; border-radius: 24px; }
     .hero-prompt-preview { flex-direction: column; align-items: flex-start; font-size: 14px; gap: 4px; min-height: 0; }
     .hero-prompt-preview strong { font-size: 18px; line-height: 1.3; }

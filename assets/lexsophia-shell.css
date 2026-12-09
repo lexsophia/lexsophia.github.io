@@ -1020,18 +1020,18 @@ main.container {
     font-size: 12.5px;
   }
   .lx-hero-yoom {
-    padding: 24px 18px 44px;
+    padding: 32px 18px 44px;
   }
   .lx-hero-title {
     font-size: clamp(26px, 6.8vw, 34px);
     line-height: 1.32;
   }
   .lx-hero-arena {
-    margin-top: 22px;
+    margin-top: 28px;
     min-height: 0;
   }
   .lx-command-label {
-    margin: 0 0 12px 4px;
+    margin: 0 0 14px 4px;
     font-size: 13.5px;
   }
   .lx-command-box {
