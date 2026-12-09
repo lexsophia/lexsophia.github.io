@@ -2245,6 +2245,8 @@
     #audio-results.is-combined .part-result { flex: 0 1 calc((100% - 30px) / 4); }
     .story-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
   }
+  /* When the Part radar chart is visible above, hide the redundant Part 1-7 card grid below it */
+  #audio-results #audio-radar-box:not([hidden]) + #audio-part-results { display: none; }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
