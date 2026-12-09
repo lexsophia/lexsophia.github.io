@@ -137,19 +137,8 @@
 }
 
 .lx-exam-pill__dot {
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  flex-shrink: 0;
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
-  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.16);
+  display: none;
 }
-.lx-exam-pill[data-pill="toeic"] .lx-exam-pill__dot { background-image: url("/favicon.svg"); }
-.lx-exam-pill[data-pill="teap"] .lx-exam-pill__dot { background-image: url("/teap/favicon.svg"); }
-.lx-exam-pill[data-pill="eiken"] .lx-exam-pill__dot { background-image: url("/eiken/favicon.svg"); }
-.lx-exam-pill[data-pill="ielts"] .lx-exam-pill__dot { background-image: url("/ielts/favicon.svg"); }
 
 .lx-exam-pill.is-active {
   color: #ffffff;
