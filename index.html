@@ -1653,7 +1653,7 @@
 
         <!-- Scope Switch: Recent 7 (Exponentially Weighted) vs All-Time -->
         <div class="sa-scope-bar" id="sa-scope-bar">
-          <span class="sa-scope-note" id="sa-scope-note">集計方法：直近7回を最新重視（指数加重）で集計中</span>
+          <span class="sa-scope-note" id="sa-scope-note">直近7回を集計</span>
           <div class="sa-scope-toggle" role="group" aria-label="自己分析の集計期間">
             <button type="button" class="sa-scope-btn is-active" data-sa-scope="recent" aria-pressed="true">直近7回（最新重視）</button>
             <button type="button" class="sa-scope-btn" data-sa-scope="all" aria-pressed="false">保存中の全診断</button>
@@ -1694,7 +1694,7 @@
             </div>
           </div>
           <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-            <span class="sa-sub" id="sa-export-status">SNS共有や記録用にカルテを画像保存できます</span>
+            <span class="sa-sub" id="sa-export-status"></span>
             <button type="button" class="btn btn--ghost" id="btn-sa-export-card">カルテ画像を保存（PNG）</button>
           </div>
         </div>
@@ -1706,7 +1706,7 @@
               <span class="sa-kicker">PART GAP ANALYSIS</span>
               <h2 class="sa-title">Part 1–7 累計正答率 ＆ 目標基準ギャップ</h2>
             </div>
-            <span class="sa-sub" id="sa-part-bench-label">基準ライン：75%</span>
+            <span class="sa-sub" id="sa-part-bench-label">目標基準：75%</span>
           </div>
           <div class="sa-part-list" id="sa-part-bars"></div>
         </div>
@@ -1722,14 +1722,14 @@
           </div>
           <div class="sa-two-col">
             <div class="sa-subbox">
-              <h3>繰り返し落としている論点 TOP3</h3>
+              <h3>失点論点 TOP3</h3>
               <div class="sa-focus-list" id="sa-focus-top3"></div>
             </div>
             <div class="sa-subbox">
-              <h3>難易度別ミス傾向 ＆ 弱点リカバリー</h3>
+              <h3>難易度別ミス・克服率</h3>
               <div class="sa-diff-rows" id="sa-diff-profile"></div>
               <div class="sa-diff-row" style="margin-top:6px;">
-                <span>弱点克服率（2回連続正解で卒業）</span>
+                <span>弱点克服率</span>
                 <b id="sa-recovery-rate">—</b>
               </div>
               <div class="sa-recovery-bar" aria-hidden="true"><i id="sa-recovery-fill" style="width:0%"></i></div>
@@ -1738,7 +1738,7 @@
           </div>
 
           <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-            <span class="sa-sub" id="sa-print-status">間違えた問題＋和訳・解説だけをA4見直しシートにまとめられます</span>
+            <span class="sa-sub" id="sa-print-status"></span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn" id="btn-sa-weak-review" hidden>苦手問題を復習する →</button>
               <button type="button" class="btn btn--ghost" id="btn-sa-print-weak">弱点シートを印刷 / PDF保存</button>

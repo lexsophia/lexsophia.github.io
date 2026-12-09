@@ -2734,14 +2734,14 @@ function renderSelfAnalysis(history, targetScore) {
 
   if ($('sa-scope-note')) {
     $('sa-scope-note').textContent = sa.scope === 'recent'
-      ? `直近${sa.runCount}回を最新重視（指数加重）で集計中${sa.totalRunCount > sa.runCount ? `（全${sa.totalRunCount}回中）` : ''}`
-      : `保存中の${sa.totalRunCount}回を集計（最大30回・合計${sa.totalQuestions}問）`;
+      ? `直近${sa.runCount}回を集計${sa.totalRunCount > sa.runCount ? `（全${sa.totalRunCount}回）` : ''}`
+      : `全${sa.totalRunCount}回を集計（${sa.totalQuestions}問）`;
   }
 
   if ($('sa-sample-meta')) {
     $('sa-sample-meta').textContent = sa.scope === 'recent'
-      ? `最近を重くした正答率 ${sa.overallAcc}% · 直近${sa.runCount}回の合計 ${sa.totalCorrect}/${sa.totalQuestions}問`
-      : `累計 ${sa.totalQuestions}問 · 全体正答率 ${sa.overallAcc}%`;
+      ? `正答率 ${sa.overallAcc}%（${sa.totalCorrect}/${sa.totalQuestions}問）`
+      : `全体正答率 ${sa.overallAcc}%（${sa.totalQuestions}問）`;
   }
 
   const latest = history[0];
@@ -2757,15 +2757,15 @@ function renderSelfAnalysis(history, targetScore) {
     return [{ part, currentCorrect, earlierCorrect, currentTotal: Number(current.total), earlierTotal: Number(earlier.total), delta }];
   }).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, 2);
   $('sa-last-comparison').hidden = changes.length === 0;
-  $('sa-comparison-mode').textContent = `${assessmentModeLabel(latest.mode, latest.quick)} · 前回 → 最新`;
+  $('sa-comparison-mode').textContent = `${assessmentModeLabel(latest.mode, latest.quick)}`;
   $('sa-comparison-parts').innerHTML = changes.map(change =>
-    `<li><strong>Part ${change.part}</strong><span>${change.earlierCorrect}/${change.earlierTotal}問 → ${change.currentCorrect}/${change.currentTotal}問</span>` +
-    `<span>${change.delta ? `${change.delta > 0 ? '+' : ''}${change.delta}ポイント` : '正答率は同じ'}</span></li>`
+    `<li><strong>Part ${change.part}</strong><span>${change.earlierCorrect}/${change.earlierTotal} → ${change.currentCorrect}/${change.currentTotal}</span>` +
+    `<span>${change.delta ? `${change.delta > 0 ? '+' : ''}${change.delta}pt` : '±0pt'}</span></li>`
   ).join('');
 
   // 1. 5-Axis Radar + List
   const radarAxes = sa.axes.filter(a => a.pct != null).map(a => ({ label: a.label, pct: a.pct }));
-  renderRadarBox('sa-radar-box', radarAxes, sa.scope === 'recent' ? '直近7回 指数加重パラメータ（0〜100）' : '累計5軸パラメータ（0〜100）');
+  renderRadarBox('sa-radar-box', radarAxes, sa.scope === 'recent' ? '直近7回（0〜100）' : '全診断累計（0〜100）');
 
   if ($('sa-axis-list')) {
     $('sa-axis-list').innerHTML = sa.axes.map(a => {
@@ -2785,23 +2785,23 @@ function renderSelfAnalysis(history, targetScore) {
       const diff = sa.lAcc - sa.rAcc;
       if (Math.abs(diff) <= 6) {
         $('sa-lr-balance').textContent = `バランス良好（L ${sa.lAcc}% / R ${sa.rAcc}%）`;
-        $('sa-lr-sub').textContent = 'L・Rの差が小さく安定しています。目標ラインに届いていないPartから優先的に底上げしましょう。';
+        $('sa-lr-sub').textContent = 'L・R差が小さく安定';
       } else if (diff > 6) {
-        $('sa-lr-balance').textContent = `Listening 優位（+ ${diff}%）`;
-        $('sa-lr-sub').textContent = `L ${sa.lAcc}% / R ${sa.rAcc}%。Readingの底上げがスコア全体の最も大きな伸びしろです。`;
+        $('sa-lr-balance').textContent = `Listening 優位（+${diff}%）`;
+        $('sa-lr-sub').textContent = `L ${sa.lAcc}% / R ${sa.rAcc}% · Reading優先`;
       } else {
-        $('sa-lr-balance').textContent = `Reading 優位（+ ${Math.abs(diff)}%）`;
-        $('sa-lr-sub').textContent = `L ${sa.lAcc}% / R ${sa.rAcc}%。Listeningの聞き取り強化がスコア全体の最も大きな伸びしろです。`;
+        $('sa-lr-balance').textContent = `Reading 優位（+${Math.abs(diff)}%）`;
+        $('sa-lr-sub').textContent = `L ${sa.lAcc}% / R ${sa.rAcc}% · Listening優先`;
       }
     } else if (sa.lAcc != null) {
-      $('sa-lr-balance').textContent = `Listening ${sa.lAcc}%（Reading 未受験）`;
-      $('sa-lr-sub').textContent = 'クイック総合診断またはReading診断を受けるとL/Rバランスを比較できます。';
+      $('sa-lr-balance').textContent = `Listening ${sa.lAcc}%`;
+      $('sa-lr-sub').textContent = 'Reading未受験';
     } else if (sa.rAcc != null) {
-      $('sa-lr-balance').textContent = `Reading ${sa.rAcc}%（Listening 未受験）`;
-      $('sa-lr-sub').textContent = 'クイック総合診断またはListening診断を受けるとL/Rバランスを比較できます。';
+      $('sa-lr-balance').textContent = `Reading ${sa.rAcc}%`;
+      $('sa-lr-sub').textContent = 'Listening未受験';
     } else {
       $('sa-lr-balance').textContent = 'データ収集中';
-      $('sa-lr-sub').textContent = '総合診断を受けるとL/Rバランスが表示されます。';
+      $('sa-lr-sub').textContent = '総合診断で比較';
     }
   }
 
@@ -2810,21 +2810,21 @@ function renderSelfAnalysis(history, targetScore) {
     if (sa.avgSec != null) {
       $('sa-pace-readout').textContent = `平均 ${sa.avgSec}秒 / 問`;
       if (sa.avgSec <= 35) {
-        $('sa-pace-sub').textContent = 'TOEIC本番ペース（目安36秒/問）をクリア。正確性を高めるフェーズです。';
+        $('sa-pace-sub').textContent = '本番目安（36秒/問）クリア';
       } else if (sa.avgSec <= 50) {
-        $('sa-pace-sub').textContent = '標準ペースです。Part 5を20秒以内で解けると後半の長文に余裕が生まれます。';
+        $('sa-pace-sub').textContent = '標準ペース（目安 36秒/問）';
       } else {
-        $('sa-pace-sub').textContent = '本番では時間が不足しやすいペースです。Part 5「1問20秒」タイムアタックで速度を鍛えましょう。';
+        $('sa-pace-sub').textContent = '時間不足に注意（目安 36秒/問）';
       }
     } else {
       $('sa-pace-readout').textContent = '未計測';
-      $('sa-pace-sub').textContent = '診断を完了すると解答スピードが自動計測されます。';
+      $('sa-pace-sub').textContent = '診断完了で自動計測';
     }
   }
 
   // 2. Part 1-7 Gap Bars (clickable to launch that Part directly)
   if ($('sa-part-bench-label')) {
-    $('sa-part-bench-label').textContent = `目標 ${sa.benchScore}点 基準ライン：${sa.benchPct}%（タップで練習）`;
+    $('sa-part-bench-label').textContent = `目標 ${sa.benchScore}点 基準：${sa.benchPct}%`;
   }
   if ($('sa-part-bars')) {
     $('sa-part-bars').innerHTML = sa.parts.map(p => {
@@ -2837,11 +2837,11 @@ function renderSelfAnalysis(history, targetScore) {
       }
       const isShort = p.gap < 0;
       const tagCls = isShort ? 'is-short' : 'is-ok';
-      const tagText = isShort ? `あと ${-p.gap}ポイント` : '基準クリア';
+      const tagText = isShort ? `あと${-p.gap}pt` : '基準クリア';
       const fillCls = isShort ? 'is-short' : 'is-ok';
       return `<button type="button" class="sa-part-row sa-part-row--btn" data-sa-part="${p.part}">` +
         `<div class="sa-part-top"><span class="sa-part-name">Part ${p.part}<small>${escapeHtml(p.name)}</small></span>` +
-        `<span class="sa-part-meta"><span>${p.acc}% (${p.correct}/${p.total})</span><span class="sa-gap-tag ${tagCls}">${tagText}</span><span class="sa-part-go">練習 →</span></span></div>` +
+        `<span class="sa-part-meta"><span class="sa-part-acc">${p.acc}%</span><span class="sa-part-ratio">(${p.correct}/${p.total})</span><span class="sa-gap-tag ${tagCls}">${tagText}</span><span class="sa-part-go">練習 →</span></span></div>` +
         `<div class="sa-part-track"><i class="sa-part-fill ${fillCls}" style="width:${p.acc}%"></i><span class="sa-part-bench" style="left:${sa.benchPct}%" title="基準 ${sa.benchPct}%"></span></div>` +
         `</button>`;
     }).join('');
@@ -2857,14 +2857,14 @@ function renderSelfAnalysis(history, targetScore) {
       $('sa-focus-top3').innerHTML = sa.topFocuses.map((f, i) =>
         `<button type="button" class="sa-focus-item sa-focus-item--btn" data-sa-focus="${escapeHtml(f.key)}" data-part="${f.part}">` +
         `<span class="sa-focus-left"><span class="sa-focus-rank">${i + 1}</span><span class="sa-focus-name">${escapeHtml(f.label)}</span></span>` +
-        `<span class="sa-focus-cnt">${f.count}回失点 · Part ${f.part}を${Math.min(10, focusPool(f.key, f.part).length)}問 →</span>` +
+        `<span class="sa-focus-cnt">${f.count}回失点 · P${f.part} ${Math.min(10, focusPool(f.key, f.part).length)}問 →</span>` +
         `</button>`
       ).join('');
       $('sa-focus-top3').querySelectorAll('[data-sa-focus]').forEach(btn => {
         btn.addEventListener('click', () => launchFocusDrill(btn.dataset.saFocus, Number(btn.dataset.part)));
       });
     } else {
-      $('sa-focus-top3').innerHTML = `<p class="sa-kpi-s">現在、目立つ失点パターンはありません。引き続き演習して精度を保ちましょう。</p>`;
+      $('sa-focus-top3').innerHTML = `<p class="sa-kpi-s">目立つ失点パターンなし</p>`;
     }
   }
 
@@ -2874,11 +2874,11 @@ function renderSelfAnalysis(history, targetScore) {
       const mPct = Math.round((sa.diffCounts.medium / sa.totalDiffMiss) * 100);
       const hPct = Math.max(0, 100 - ePct - mPct);
       $('sa-diff-profile').innerHTML =
-        `<div class="sa-diff-row"><span>基礎問題（easy）の失点</span><b>${sa.diffCounts.easy}回 (${ePct}%)</b></div>` +
-        `<div class="sa-diff-row"><span>標準問題（medium）の失点</span><b>${sa.diffCounts.medium}回 (${mPct}%)</b></div>` +
-        `<div class="sa-diff-row"><span>応用問題（hard）の失点</span><b>${sa.diffCounts.hard}回 (${hPct}%)</b></div>`;
+        `<div class="sa-diff-row"><span>基礎（easy）</span><b>${sa.diffCounts.easy}回 (${ePct}%)</b></div>` +
+        `<div class="sa-diff-row"><span>標準（medium）</span><b>${sa.diffCounts.medium}回 (${mPct}%)</b></div>` +
+        `<div class="sa-diff-row"><span>応用（hard）</span><b>${sa.diffCounts.hard}回 (${hPct}%)</b></div>`;
     } else {
-      $('sa-diff-profile').innerHTML = `<div class="sa-diff-row"><span>失点記録なし</span><b>全問正解ペース</b></div>`;
+      $('sa-diff-profile').innerHTML = `<div class="sa-diff-row"><span>失点記録なし</span><b>全問正解</b></div>`;
     }
   }
 
@@ -2886,11 +2886,11 @@ function renderSelfAnalysis(history, targetScore) {
     if (sa.totalWeak > 0) {
       $('sa-recovery-rate').textContent = `${sa.recoveryPct}%`;
       $('sa-recovery-fill').style.width = `${sa.recoveryPct}%`;
-      $('sa-recovery-sub').textContent = `卒業（2回連続正解でリストから外れた問題）${sa.graduatedWeak}問 / 累計弱点 ${sa.totalWeak}問（残り要復習 ${sa.activeWeak}問）`;
+      $('sa-recovery-sub').textContent = `卒業 ${sa.graduatedWeak}問 / 累計 ${sa.totalWeak}問（残り ${sa.activeWeak}問）`;
     } else {
       $('sa-recovery-rate').textContent = '—';
       $('sa-recovery-fill').style.width = '0%';
-      $('sa-recovery-sub').textContent = 'まだ復習の記録がありません。';
+      $('sa-recovery-sub').textContent = '復習記録なし';
     }
   }
   const saWeakReviewBtn = $('btn-sa-weak-review');
