@@ -1,0 +1,993 @@
+{
+  "meta": {
+    "part": 7,
+    "idRange": "p7-285..p7-314",
+    "questionCount": 30,
+    "created": "2026-12-10",
+    "note": "TOEIC Part 7 stock; not for production until development leader approval"
+  },
+  "passages": {
+    "p7_ferry_schedule": {
+      "part": 7,
+      "type": "notice",
+      "header": "Harborline Ferries — Winter Schedule Notice",
+      "body": "From January 6 to March 15, the weekday ferry from Portside Terminal to Gull Island will depart at 7:10 A.M., 9:40 A.M., 1:20 P.M., and 5:30 P.M. The 11:00 A.M. sailing will not operate during this period because of pier maintenance.\n\nPassengers holding tickets for the 11:00 A.M. sailing may use them on any other sailing on the same day at no extra charge, or request a full refund at the terminal office. Bicycles will still be carried free on the 7:10 A.M. sailing only; on all other sailings, the bicycle fee is $4."
+    },
+    "p7_gym_freeze": {
+      "part": 7,
+      "type": "email",
+      "header": "From: Daniel Cho, Member Services, Pulse Fitness Center\nTo: Rachel Kim\nSubject: Your membership freeze request\nDate: April 2",
+      "body": "Dear Ms. Kim,\n\nThank you for contacting us about freezing your membership while you are working abroad. We have approved your request for a three-month freeze beginning May 1. During the freeze, a $10 monthly holding fee will replace your regular $55 monthly fee, and your membership end date will be extended by three months.\n\nPlease note that the freeze cannot be extended beyond July 31. If you wish to resume earlier, reply to this e-mail at least five days before the date you want to return, and we will reactivate your card. Guest passes will not be available while your membership is frozen.\n\nBest regards,\nDaniel Cho"
+    },
+    "p7_photo_studio": {
+      "part": 7,
+      "type": "advertisement",
+      "header": "Lumen Photo Studio — Rental Rates",
+      "body": "Rent our daylight studio for product photography, portraits, and small video shoots. The studio includes two backdrops, four lights, and a changing room.\n\nWeekday rental: $45 per hour (minimum two hours)\nWeekend rental: $60 per hour (minimum three hours)\nAdditional backdrop: $15 each\nAssistant photographer: $30 per hour\n\nA refundable $100 deposit is required for all bookings. Cancellations made at least 48 hours in advance receive a full refund of the deposit; later cancellations forfeit half of it."
+    },
+    "p7_water_shutoff": {
+      "part": 7,
+      "type": "notice",
+      "header": "Maple Court Apartments — Water Shutoff Notice",
+      "body": "Water service to Buildings A and B will be shut off on Thursday, June 12, from 9:00 A.M. to 1:00 P.M. while workers replace a damaged pipe in the basement. Building C will not be affected.\n\nResidents are advised to store water in advance for drinking and cooking. The laundry room in Building A will also be closed during the shutoff. If the work finishes early, water service will be restored without further notice, so please make sure all faucets are turned off before leaving home that morning."
+    },
+    "p7_supplier_delay": {
+      "part": 7,
+      "type": "double email",
+      "sections": [
+        {
+          "header": "From: Laura Bennett, Purchasing Manager, BrightHome Stores\nTo: Ken Watanabe, Sales Representative, NordPack Supplies\nSubject: Delivery of order #4821\nDate: September 8",
+          "body": "Dear Mr. Watanabe,\n\nOur order #4821 for 600 storage boxes was scheduled to arrive on September 10, in time for our autumn sale starting September 15. Could you confirm that the shipment is on schedule? If there is any delay, please let me know immediately so that we can adjust our advertising.\n\nRegards,\nLaura Bennett"
+        },
+        {
+          "header": "From: Ken Watanabe, Sales Representative, NordPack Supplies\nTo: Laura Bennett, Purchasing Manager, BrightHome Stores\nSubject: RE: Delivery of order #4821\nDate: September 9",
+          "body": "Dear Ms. Bennett,\n\nI am sorry to report that a machine breakdown at our factory has delayed production. Your order will now arrive on September 18. As an apology, we will cover the delivery charge and offer a 10 percent discount on this order.\n\nIf the new date is too late for your sale, we can send 200 boxes from our regional warehouse by September 12 at no extra cost, with the remaining 400 to follow on September 18. Please tell me which option you prefer.\n\nSincerely,\nKen Watanabe"
+        }
+      ]
+    },
+    "p7_warranty_registration": {
+      "part": 7,
+      "type": "webpage",
+      "header": "AeroBlend — Register Your Blender Warranty",
+      "body": "Registering your AeroBlend blender within 30 days of purchase extends the standard one-year warranty to two years at no additional cost. To register, enter the serial number printed on the bottom of the motor base and upload a copy of your receipt.\n\nThe warranty covers defects in materials and workmanship. It does not cover damage caused by dropping the blender or using it for commercial purposes. Replacement blades can be ordered separately through our online store, even after the warranty period has ended."
+    },
+    "p7_referral_program": {
+      "part": 7,
+      "type": "memo",
+      "header": "To: All Staff, Cedar Financial Group\nFrom: Human Resources Department\nSubject: Employee Referral Bonus\nDate: February 3",
+      "body": "We are pleased to announce an increase in our employee referral bonus. Starting this month, employees who refer a candidate who is hired for a full-time position will receive $750, up from $500. The bonus is paid after the new employee completes 90 days of employment.\n\nReferrals for part-time and temporary positions are not eligible. Managers may not refer candidates for positions in their own departments. To submit a referral, complete the form on the company intranet before the candidate applies."
+    },
+    "p7_recycling_bins": {
+      "part": 7,
+      "type": "announcement",
+      "header": "Greenfield Office Park — New Recycling Program",
+      "body": "Starting October 1, recycling bins for paper, cans, and plastic bottles will be placed beside the elevators on every floor. Please empty and rinse containers before placing them in the bins.\n\nFood waste should still go in the general waste bins in the kitchen areas; do not put it in the recycling bins. Batteries and printer cartridges must be taken to the collection box at the security desk on the first floor, as they require special handling. The building management will report recycling totals to tenants every month."
+    },
+    "p7_art_workshop": {
+      "part": 7,
+      "type": "email",
+      "header": "From: Sofia Marino, Willow Creek Art Center\nTo: James Park\nSubject: Watercolor workshop waiting list\nDate: May 6",
+      "body": "Dear Mr. Park,\n\nThank you for your interest in our Saturday watercolor workshop, which begins on May 24. The class is currently full, but you are second on the waiting list. If a place opens, we will e-mail you and hold the place for 24 hours.\n\nIn the meantime, you may be interested in our Thursday evening drawing class, which still has four places available. Students who complete either class receive a 15 percent discount on art supplies at our center shop during the course.\n\nBest wishes,\nSofia Marino"
+    },
+    "p7_trade_show": {
+      "part": 7,
+      "type": "double email",
+      "sections": [
+        {
+          "header": "From: Events Team, City Expo Center\nTo: All Exhibitors, Home Living Fair\nSubject: Booth setup instructions\nDate: November 1",
+          "body": "Exhibitors may set up their booths on Friday, November 14, between 8:00 A.M. and 6:00 P.M. All booths must be ready by 9:00 A.M. on Saturday, November 15, when the fair opens to the public. Vehicles may enter the loading area only with a permit, which can be collected from the information desk on arrival.\n\nElectrical outlets are provided at each booth, but exhibitors must bring their own extension cords. Overnight storage is available in Hall B for boxes and equipment."
+        },
+        {
+          "header": "From: Priya Shah, Marketing Manager, Fernwood Furniture\nTo: Events Team, City Expo Center\nSubject: RE: Booth setup instructions\nDate: November 3",
+          "body": "Hello,\n\nOur delivery truck will arrive at about 4:00 P.M. on November 14 with display shelves. We will collect our loading permit at the information desk as instructed. Could you confirm whether the overnight storage in Hall B is locked? We plan to leave our display lighting there on Friday night.\n\nThank you,\nPriya Shah"
+        }
+      ]
+    }
+  },
+  "passageTranslations": {
+    "p7_ferry_schedule": {
+      "sections": [
+        {
+          "header": "Harborline Ferries — 冬季ダイヤのお知らせ",
+          "body": "1月6日から3月15日まで、Portside TerminalからGull Island行きの平日フェリーは午前7時10分、午前9時40分、午後1時20分、午後5時30分に出発します。桟橋の整備のため、この期間は午前11時の便は運航しません。\n\n午前11時便のチケットをお持ちの乗客は、同日の他の便に追加料金なしで利用するか、ターミナル窓口で全額返金を請求できます。自転車は午前7時10分便のみ引き続き無料で運べます。その他の便では自転車料金は4ドルです。"
+        }
+      ]
+    },
+    "p7_gym_freeze": {
+      "sections": [
+        {
+          "header": "差出人：Daniel Cho、Pulse Fitness Center 会員サービス\n宛先：Rachel Kim\n件名：会員資格の一時停止申請について\n日付：4月2日",
+          "body": "Kim様\n\n海外勤務の間、会員資格を一時停止することについてご連絡いただきありがとうございます。5月1日から3か月間の一時停止を承認しました。一時停止中は通常の月額55ドルに代わり月10ドルの維持費がかかり、会員期限は3か月延長されます。\n\n一時停止は7月31日を超えて延長できないことにご注意ください。早めに再開したい場合は、復帰希望日の少なくとも5日前までにこのメールへ返信してください。カードを再有効化します。一時停止中はゲストパスは利用できません。\n\nよろしくお願いいたします。\nDaniel Cho"
+        }
+      ]
+    },
+    "p7_photo_studio": {
+      "sections": [
+        {
+          "header": "Lumen Photo Studio — レンタル料金",
+          "body": "商品撮影、ポートレート、小規模な動画撮影に当スタジオをご利用ください。背景2点、ライト4台、更衣室が含まれます。\n\n平日レンタル：1時間45ドル（最低2時間）\n週末レンタル：1時間60ドル（最低3時間）\n追加背景：1点15ドル\nアシスタントカメラマン：1時間30ドル\n\nすべての予約に返金可能な100ドルの保証金が必要です。48時間前までのキャンセルでは保証金が全額返金され、それ以降は半額が没収されます。"
+        }
+      ]
+    },
+    "p7_water_shutoff": {
+      "sections": [
+        {
+          "header": "Maple Court Apartments — 断水のお知らせ",
+          "body": "地下の損傷した配管を交換するため、6月12日（木）午前9時から午後1時まで、A棟とB棟への給水を停止します。C棟は影響を受けません。\n\n飲料・調理用に事前に水をためておくことをおすすめします。断水中はA棟のランドリールームも閉鎖されます。作業が早く終わった場合は追加の通知なしに給水が再開されるため、その朝外出する前にすべての蛇口が閉まっていることを確認してください。"
+        }
+      ]
+    },
+    "p7_supplier_delay": {
+      "sections": [
+        {
+          "header": "差出人：Laura Bennett、BrightHome Stores 購買マネージャー\n宛先：Ken Watanabe、NordPack Supplies 営業担当\n件名：注文#4821の配送について\n日付：9月8日",
+          "body": "Watanabe様\n\n収納ボックス600個の注文#4821は、9月15日から始まる秋のセールに間に合うよう、9月10日に到着予定でした。出荷が予定通りか確認していただけますか。遅れがある場合は、広告を調整できるよう直ちにお知らせください。\n\nよろしくお願いいたします。\nLaura Bennett"
+        },
+        {
+          "header": "差出人：Ken Watanabe、NordPack Supplies 営業担当\n宛先：Laura Bennett、BrightHome Stores 購買マネージャー\n件名：返信：注文#4821の配送について\n日付：9月9日",
+          "body": "Bennett様\n\n工場の機械故障により生産が遅れたことをお詫び申し上げます。ご注文は9月18日に到着する予定です。お詫びとして、配送料金を当社が負担し、この注文に10パーセント割引を適用します。\n\n新しい日付ではセールに遅すぎる場合、追加料金なしで9月12日までに地域倉庫から200個を送り、残り400個を9月18日に送ることもできます。どちらの選択肢がよいかお知らせください。\n\nよろしくお願いいたします。\nKen Watanabe"
+        }
+      ]
+    },
+    "p7_warranty_registration": {
+      "sections": [
+        {
+          "header": "AeroBlend — ブレンダーの保証登録",
+          "body": "AeroBlendブレンダーを購入後30日以内に登録すると、標準の1年保証が追加料金なしで2年に延長されます。登録するには、モーターベース底面に印刷されたシリアル番号を入力し、領収書のコピーをアップロードしてください。\n\n保証は材料と製造上の欠陥を対象とします。ブレンダーを落としたことによる損傷や商業目的での使用による損傷は対象外です。交換用ブレードは、保証期間終了後でもオンラインストアから別途注文できます。"
+        }
+      ]
+    },
+    "p7_referral_program": {
+      "sections": [
+        {
+          "header": "宛先：Cedar Financial Group 全社員\n差出人：人事部\n件名：社員紹介ボーナス\n日付：2月3日",
+          "body": "社員紹介ボーナスの増額をお知らせします。今月から、フルタイム職に採用された候補者を紹介した社員には、従来の500ドルから増額した750ドルが支給されます。ボーナスは新入社員が90日間の勤務を終えた後に支払われます。\n\nパートタイムおよび臨時職への紹介は対象外です。マネージャーは自部門の職位に候補者を紹介できません。紹介を提出するには、候補者が応募する前に社内イントラネットのフォームを記入してください。"
+        }
+      ]
+    },
+    "p7_recycling_bins": {
+      "sections": [
+        {
+          "header": "Greenfield Office Park — 新しいリサイクル制度",
+          "body": "10月1日から、紙、缶、ペットボトル用のリサイクルボックスを各階のエレベーター横に設置します。容器は中身を空にし、すすいでからボックスに入れてください。\n\n食品廃棄物は引き続きキッチンエリアの一般ごみ箱に入れ、リサイクルボックスには入れないでください。電池とプリンターカートリッジは特別な処理が必要なため、1階の警備デスクにある回収ボックスへ持って行ってください。ビル管理会社は毎月、入居者にリサイクル量を報告します。"
+        }
+      ]
+    },
+    "p7_art_workshop": {
+      "sections": [
+        {
+          "header": "差出人：Sofia Marino、Willow Creek Art Center\n宛先：James Park\n件名：水彩画ワークショップのキャンセル待ち\n日付：5月6日",
+          "body": "Park様\n\n5月24日に始まる土曜水彩画ワークショップにご関心をお寄せいただきありがとうございます。現在クラスは満員ですが、あなたはキャンセル待ちの2番目です。空きが出た場合はメールでお知らせし、24時間席を確保します。\n\nその間、まだ4席空きのある木曜夜のデッサンクラスにご関心があるかもしれません。どちらのクラスでも、修了した受講生は受講期間中、当センターのショップで画材を15パーセント割引で購入できます。\n\nよろしくお願いいたします。\nSofia Marino"
+        }
+      ]
+    },
+    "p7_trade_show": {
+      "sections": [
+        {
+          "header": "差出人：City Expo Center イベントチーム\n宛先：Home Living Fair 出展者各位\n件名：ブース設営の案内\n日付：11月1日",
+          "body": "出展者は11月14日（金）午前8時から午後6時の間にブースを設営できます。すべてのブースは、フェアが一般公開される11月15日（土）午前9時までに準備を終えなければなりません。車両は許可証がある場合のみ荷さばきエリアに入れます。許可証は到着時にインフォメーションデスクで受け取れます。\n\n各ブースに電源コンセントが用意されていますが、出展者は延長コードを各自持参しなければなりません。箱や機材用に、ホールBで夜間保管が利用できます。"
+        },
+        {
+          "header": "差出人：Priya Shah、Fernwood Furniture マーケティングマネージャー\n宛先：City Expo Center イベントチーム\n件名：返信：ブース設営の案内\n日付：11月3日",
+          "body": "こんにちは。\n\n当社の配送トラックは展示棚を積んで11月14日午後4時ごろ到着します。案内通り、インフォメーションデスクで荷さばき許可証を受け取ります。ホールBの夜間保管場所に鍵がかかるか確認していただけますか。金曜の夜に展示用照明をそこに置く予定です。\n\nありがとうございます。\nPriya Shah"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "p7-285",
+      "part": 7,
+      "passageId": "p7_ferry_schedule",
+      "text": "Why will the 11:00 A.M. ferry not operate in winter?",
+      "choices": [
+        "The pier is being maintained.",
+        "There are too few passengers.",
+        "The terminal office is closed.",
+        "Bicycles are not allowed."
+      ],
+      "answer": 0,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-286",
+      "part": 7,
+      "passageId": "p7_ferry_schedule",
+      "text": "What may passengers with 11:00 A.M. tickets do?",
+      "choices": [
+        "Use them only the following week",
+        "Use them on another sailing the same day",
+        "Exchange them for bicycle passes",
+        "Sell them at the terminal office"
+      ],
+      "answer": 1,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-287",
+      "part": 7,
+      "passageId": "p7_ferry_schedule",
+      "text": "On which sailing are bicycles carried free?",
+      "choices": [
+        "The 9:40 A.M. sailing",
+        "The 1:20 P.M. sailing",
+        "The 7:10 A.M. sailing",
+        "The 5:30 P.M. sailing"
+      ],
+      "answer": 2,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-288",
+      "part": 7,
+      "passageId": "p7_gym_freeze",
+      "text": "What is the main purpose of the e-mail?",
+      "choices": [
+        "To advertise a new gym",
+        "To invite Ms. Kim to bring a guest",
+        "To request payment of $55",
+        "To confirm a membership freeze"
+      ],
+      "answer": 3,
+      "skill": "reading",
+      "focus": "purpose",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-289",
+      "part": 7,
+      "passageId": "p7_gym_freeze",
+      "text": "How much will Ms. Kim pay per month during the freeze?",
+      "choices": [
+        "$65",
+        "$55",
+        "$10",
+        "Nothing"
+      ],
+      "answer": 2,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-290",
+      "part": 7,
+      "passageId": "p7_gym_freeze",
+      "text": "What must Ms. Kim do to resume earlier than planned?",
+      "choices": [
+        "Pay the full year's fee",
+        "Visit the gym in person",
+        "Extend the freeze beyond July 31",
+        "Reply at least five days before returning"
+      ],
+      "answer": 3,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-291",
+      "part": 7,
+      "passageId": "p7_photo_studio",
+      "text": "What is included in the studio rental?",
+      "choices": [
+        "Two backdrops and four lights",
+        "An assistant photographer",
+        "A free additional backdrop",
+        "Product photography service"
+      ],
+      "answer": 0,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-292",
+      "part": 7,
+      "passageId": "p7_photo_studio",
+      "text": "How much would a three-hour weekend rental cost, not including the deposit?",
+      "choices": [
+        "$135",
+        "$180",
+        "$150",
+        "$240"
+      ],
+      "answer": 1,
+      "skill": "reading",
+      "focus": "inference",
+      "difficulty": "hard"
+    },
+    {
+      "id": "p7-293",
+      "part": 7,
+      "passageId": "p7_photo_studio",
+      "text": "What happens if a booking is canceled 24 hours in advance?",
+      "choices": [
+        "The full deposit is refunded.",
+        "The booking is moved to a weekday.",
+        "The entire rental fee is charged.",
+        "Half of the deposit is forfeited."
+      ],
+      "answer": 3,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-294",
+      "part": 7,
+      "passageId": "p7_water_shutoff",
+      "text": "Which buildings will lose water service?",
+      "choices": [
+        "Buildings A and B",
+        "Buildings B and C",
+        "Buildings A and C",
+        "All three buildings"
+      ],
+      "answer": 0,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-295",
+      "part": 7,
+      "passageId": "p7_water_shutoff",
+      "text": "Why are residents advised to turn off all faucets before leaving?",
+      "choices": [
+        "Workers need to enter each apartment.",
+        "Water may return earlier than announced.",
+        "The laundry room will be closed.",
+        "Pipes will be replaced in every unit."
+      ],
+      "answer": 1,
+      "skill": "reading",
+      "focus": "purpose",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-296",
+      "part": 7,
+      "passageId": "p7_water_shutoff",
+      "text": "What will also be closed during the shutoff?",
+      "choices": [
+        "The security desk",
+        "The basement parking area",
+        "The laundry room in Building A",
+        "The management office"
+      ],
+      "answer": 2,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-297",
+      "part": 7,
+      "passageId": "p7_supplier_delay",
+      "text": "When was order #4821 originally scheduled to arrive?",
+      "choices": [
+        "September 10",
+        "September 12",
+        "September 15",
+        "September 18"
+      ],
+      "answer": 0,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-298",
+      "part": 7,
+      "passageId": "p7_supplier_delay",
+      "text": "Why was the order delayed?",
+      "choices": [
+        "A delivery truck broke down.",
+        "A machine at the factory broke down.",
+        "The warehouse ran out of boxes.",
+        "The autumn sale was postponed."
+      ],
+      "answer": 1,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-299",
+      "part": 7,
+      "passageId": "p7_supplier_delay",
+      "text": "What option does Mr. Watanabe offer for the sale?",
+      "choices": [
+        "Canceling the order with a full refund",
+        "Sending all 600 boxes by September 12",
+        "Sending 200 boxes early and the rest later",
+        "Replacing the boxes with another product"
+      ],
+      "answer": 2,
+      "skill": "reading",
+      "focus": "inference",
+      "difficulty": "hard"
+    },
+    {
+      "id": "p7-300",
+      "part": 7,
+      "passageId": "p7_warranty_registration",
+      "text": "What must customers do to extend the warranty to two years?",
+      "choices": [
+        "Pay an additional fee",
+        "Order replacement blades",
+        "Return the receipt to a store",
+        "Register within 30 days of purchase"
+      ],
+      "answer": 3,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-301",
+      "part": 7,
+      "passageId": "p7_warranty_registration",
+      "text": "Which of the following is NOT covered by the warranty?",
+      "choices": [
+        "A defect in materials",
+        "A manufacturing defect",
+        "Damage from dropping the blender",
+        "A faulty motor part"
+      ],
+      "answer": 2,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-302",
+      "part": 7,
+      "passageId": "p7_warranty_registration",
+      "text": "Where is the serial number printed?",
+      "choices": [
+        "On the receipt",
+        "On the online store page",
+        "On the replacement blade",
+        "On the bottom of the motor base"
+      ],
+      "answer": 3,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-303",
+      "part": 7,
+      "passageId": "p7_referral_program",
+      "text": "How much is the new referral bonus?",
+      "choices": [
+        "$750",
+        "$500",
+        "$90",
+        "$1,250"
+      ],
+      "answer": 0,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-304",
+      "part": 7,
+      "passageId": "p7_referral_program",
+      "text": "When is the bonus paid?",
+      "choices": [
+        "When the candidate applies",
+        "After the new employee completes 90 days",
+        "When the candidate is interviewed",
+        "At the end of the year"
+      ],
+      "answer": 1,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-305",
+      "part": 7,
+      "passageId": "p7_referral_program",
+      "text": "Who may NOT refer a candidate under the program?",
+      "choices": [
+        "A manager for a position in another department",
+        "An employee using the intranet form",
+        "An employee referring a full-time candidate",
+        "A manager for a position in their own department"
+      ],
+      "answer": 3,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-306",
+      "part": 7,
+      "passageId": "p7_recycling_bins",
+      "text": "Where will the recycling bins be placed?",
+      "choices": [
+        "Beside the elevators on every floor",
+        "In the kitchen areas",
+        "At the security desk",
+        "In the parking area"
+      ],
+      "answer": 0,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-307",
+      "part": 7,
+      "passageId": "p7_recycling_bins",
+      "text": "What should tenants do before recycling containers?",
+      "choices": [
+        "Remove their labels",
+        "Empty and rinse them",
+        "Crush them flat",
+        "Take them to the first floor"
+      ],
+      "answer": 1,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-308",
+      "part": 7,
+      "passageId": "p7_recycling_bins",
+      "text": "Where should batteries be taken?",
+      "choices": [
+        "To the kitchen waste bins",
+        "To the recycling bins",
+        "To the collection box at the security desk",
+        "To the building management office"
+      ],
+      "answer": 2,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-309",
+      "part": 7,
+      "passageId": "p7_art_workshop",
+      "text": "What is Mr. Park's position regarding the watercolor workshop?",
+      "choices": [
+        "He is second on the waiting list.",
+        "He has a confirmed place.",
+        "He is the instructor.",
+        "He has completed the class."
+      ],
+      "answer": 0,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-310",
+      "part": 7,
+      "passageId": "p7_art_workshop",
+      "text": "How long will an open place be held for Mr. Park?",
+      "choices": [
+        "Four days",
+        "24 hours",
+        "Until May 24",
+        "15 days"
+      ],
+      "answer": 1,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-311",
+      "part": 7,
+      "passageId": "p7_art_workshop",
+      "text": "What discount do students receive?",
+      "choices": [
+        "15 percent off workshop fees",
+        "Free art supplies",
+        "15 percent off art supplies at the center shop",
+        "A discount on the drawing class only"
+      ],
+      "answer": 2,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-312",
+      "part": 7,
+      "passageId": "p7_trade_show",
+      "text": "By when must all booths be ready?",
+      "choices": [
+        "6:00 P.M. on November 14",
+        "4:00 P.M. on November 14",
+        "8:00 A.M. on November 14",
+        "9:00 A.M. on November 15"
+      ],
+      "answer": 3,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "easy"
+    },
+    {
+      "id": "p7-313",
+      "part": 7,
+      "passageId": "p7_trade_show",
+      "text": "What must exhibitors bring themselves?",
+      "choices": [
+        "Electrical outlets",
+        "Loading permits",
+        "Extension cords",
+        "Display shelves"
+      ],
+      "answer": 2,
+      "skill": "reading",
+      "focus": "detail",
+      "difficulty": "medium"
+    },
+    {
+      "id": "p7-314",
+      "part": 7,
+      "passageId": "p7_trade_show",
+      "text": "Why does Ms. Shah write to the Events Team?",
+      "choices": [
+        "To request a loading permit by mail",
+        "To cancel her delivery truck",
+        "To change her booth location",
+        "To ask whether overnight storage is locked"
+      ],
+      "answer": 3,
+      "skill": "reading",
+      "focus": "inference",
+      "difficulty": "medium"
+    }
+  ],
+  "translations": {
+    "p7-285": {
+      "text": "冬に午前11時のフェリーが運航しないのはなぜですか。",
+      "choices": [
+        "桟橋が整備されているため",
+        "乗客が少なすぎるため",
+        "ターミナル窓口が閉まっているため",
+        "自転車が許可されていないため"
+      ],
+      "explanation": "pier maintenance のため運航しないと明記されている。乗客数、窓口閉鎖、自転車禁止はいずれも理由として書かれていない。"
+    },
+    "p7-286": {
+      "text": "午前11時便のチケットを持つ乗客は何ができますか。",
+      "choices": [
+        "翌週のみ利用できる",
+        "同日の別の便に利用できる",
+        "自転車パスと交換できる",
+        "ターミナル窓口で売れる"
+      ],
+      "explanation": "同日の他の便に追加料金なしで利用できる、または全額返金とある。翌週限定、自転車パス交換、転売は書かれていない。"
+    },
+    "p7-287": {
+      "text": "自転車が無料で運べるのはどの便ですか。",
+      "choices": [
+        "午前9時40分便",
+        "午後1時20分便",
+        "午前7時10分便",
+        "午後5時30分便"
+      ],
+      "explanation": "午前7時10分便のみ無料で、他の便は4ドルと明記されているため、他の3便は無料ではない。"
+    },
+    "p7-288": {
+      "text": "このメールの主な目的は何ですか。",
+      "choices": [
+        "新しいジムを宣伝すること",
+        "Kimさんにゲストを連れてくるよう招待すること",
+        "55ドルの支払いを求めること",
+        "会員資格の一時停止を確認すること"
+      ],
+      "explanation": "5月1日から3か月の一時停止を承認したことを伝えるメールである。新規宣伝、55ドルの請求、ゲスト招待は目的ではない。"
+    },
+    "p7-289": {
+      "text": "一時停止中、Kimさんは月いくら支払いますか。",
+      "choices": [
+        "65ドル",
+        "55ドル",
+        "10ドル",
+        "支払いはない"
+      ],
+      "explanation": "通常の55ドルに代わり月10ドルの維持費がかかるとある。65ドルや無料とは書かれていない。"
+    },
+    "p7-290": {
+      "text": "予定より早く再開するためにKimさんは何をしなければなりませんか。",
+      "choices": [
+        "1年分の料金を支払う",
+        "ジムへ直接行く",
+        "7月31日を超えて一時停止を延長する",
+        "復帰の少なくとも5日前に返信する"
+      ],
+      "explanation": "復帰希望日の少なくとも5日前までに返信するよう指示されている。年間料金や来館は求められておらず、7月31日超の延長は不可とある。"
+    },
+    "p7-291": {
+      "text": "スタジオレンタルに含まれるものは何ですか。",
+      "choices": [
+        "背景2点とライト4台",
+        "アシスタントカメラマン",
+        "無料の追加背景",
+        "商品撮影サービス"
+      ],
+      "explanation": "背景2点、ライト4台、更衣室が含まれるとある。アシスタントと追加背景は有料オプションで、撮影サービス自体は含まれていない。"
+    },
+    "p7-292": {
+      "text": "保証金を含めず、週末3時間のレンタルはいくらかかりますか。",
+      "choices": [
+        "135ドル",
+        "180ドル",
+        "150ドル",
+        "240ドル"
+      ],
+      "explanation": "週末は1時間60ドルで3時間なら180ドル。135ドルは平日料金3時間分、150ドル・240ドルは計算が合わない。"
+    },
+    "p7-293": {
+      "text": "24時間前に予約をキャンセルするとどうなりますか。",
+      "choices": [
+        "保証金が全額返金される",
+        "予約が平日に変更される",
+        "レンタル料金全額が請求される",
+        "保証金の半額が没収される"
+      ],
+      "explanation": "48時間前までのキャンセルは全額返金、それ以降は半額没収とある。24時間前はそれ以降に当たる。全額請求や日程変更は書かれていない。"
+    },
+    "p7-294": {
+      "text": "給水が停止するのはどの棟ですか。",
+      "choices": [
+        "A棟とB棟",
+        "B棟とC棟",
+        "A棟とC棟",
+        "3棟すべて"
+      ],
+      "explanation": "A棟とB棟が停止し、C棟は影響を受けないと明記されている。"
+    },
+    "p7-295": {
+      "text": "住民が外出前にすべての蛇口を閉めるよう助言されているのはなぜですか。",
+      "choices": [
+        "作業員が各部屋に入る必要があるため",
+        "告知より早く給水が再開される可能性があるため",
+        "ランドリールームが閉鎖されるため",
+        "全戸の配管が交換されるため"
+      ],
+      "explanation": "作業が早く終われば追加通知なしに再開されるためである。作業員の入室や全戸配管交換は書かれておらず、ランドリー閉鎖は理由ではない。"
+    },
+    "p7-296": {
+      "text": "断水中、他に閉鎖されるものは何ですか。",
+      "choices": [
+        "警備デスク",
+        "地下駐車場",
+        "A棟のランドリールーム",
+        "管理事務所"
+      ],
+      "explanation": "A棟のランドリールームも閉鎖されるとある。警備デスク、駐車場、管理事務所の閉鎖は書かれていない。"
+    },
+    "p7-297": {
+      "text": "注文#4821は当初いつ到着予定でしたか。",
+      "choices": [
+        "9月10日",
+        "9月12日",
+        "9月15日",
+        "9月18日"
+      ],
+      "explanation": "当初は9月10日到着予定だった。9月15日はセール開始、9月18日は遅延後の日付、9月12日は部分配送案の日付である。"
+    },
+    "p7-298": {
+      "text": "注文が遅れたのはなぜですか。",
+      "choices": [
+        "配送トラックが故障したため",
+        "工場の機械が故障したため",
+        "倉庫の箱がなくなったため",
+        "秋のセールが延期されたため"
+      ],
+      "explanation": "工場の機械故障が生産遅延の原因と説明されている。トラック故障、在庫切れ、セール延期は書かれていない。"
+    },
+    "p7-299": {
+      "text": "Watanabe氏はセールに向けてどのような選択肢を提案していますか。",
+      "choices": [
+        "全額返金で注文をキャンセルすること",
+        "600個すべてを9月12日までに送ること",
+        "200個を早めに送り、残りを後で送ること",
+        "箱を別製品に替えること"
+      ],
+      "explanation": "200個を9月12日までに送り残り400個を9月18日に送る案である。全量の早期配送、キャンセル、代替品は提案されていない。"
+    },
+    "p7-300": {
+      "text": "保証を2年に延長するために顧客は何をしなければなりませんか。",
+      "choices": [
+        "追加料金を支払う",
+        "交換用ブレードを注文する",
+        "領収書を店舗へ返す",
+        "購入後30日以内に登録する"
+      ],
+      "explanation": "購入後30日以内の登録で追加料金なしに延長される。領収書はアップロードするもので店舗返却ではなく、ブレード注文は条件ではない。"
+    },
+    "p7-301": {
+      "text": "次のうち保証対象でないものはどれですか。",
+      "choices": [
+        "材料の欠陥",
+        "製造上の欠陥",
+        "ブレンダーを落としたことによる損傷",
+        "モーター部品の不良"
+      ],
+      "explanation": "材料・製造上の欠陥は対象だが、落下による損傷は対象外と明記されている。"
+    },
+    "p7-302": {
+      "text": "シリアル番号はどこに印刷されていますか。",
+      "choices": [
+        "領収書",
+        "オンラインストアのページ",
+        "交換用ブレード",
+        "モーターベースの底面"
+      ],
+      "explanation": "モーターベース底面に印刷されているとある。領収書はアップロード用で、ブレードやストアページではない。"
+    },
+    "p7-303": {
+      "text": "新しい紹介ボーナスはいくらですか。",
+      "choices": [
+        "750ドル",
+        "500ドル",
+        "90ドル",
+        "1,250ドル"
+      ],
+      "explanation": "従来の500ドルから750ドルに増額された。90は勤務日数で金額ではない。"
+    },
+    "p7-304": {
+      "text": "ボーナスはいつ支払われますか。",
+      "choices": [
+        "候補者が応募したとき",
+        "新入社員が90日間の勤務を終えた後",
+        "候補者が面接を受けたとき",
+        "年末"
+      ],
+      "explanation": "新入社員が90日間の勤務を終えた後に支払われるとある。応募時、面接時、年末ではない。"
+    },
+    "p7-305": {
+      "text": "この制度で候補者を紹介できないのは誰ですか。",
+      "choices": [
+        "他部門の職位に紹介するマネージャー",
+        "イントラネットのフォームを使う社員",
+        "フルタイム候補者を紹介する社員",
+        "自部門の職位に紹介するマネージャー"
+      ],
+      "explanation": "マネージャーは自部門の職位には紹介できないとある。他部門への紹介やフルタイム候補者の紹介、フォーム利用は禁止されていない。"
+    },
+    "p7-306": {
+      "text": "リサイクルボックスはどこに設置されますか。",
+      "choices": [
+        "各階のエレベーター横",
+        "キッチンエリア",
+        "警備デスク",
+        "駐車場"
+      ],
+      "explanation": "各階のエレベーター横に設置される。キッチンは一般ごみ、警備デスクは電池等の回収場所である。"
+    },
+    "p7-307": {
+      "text": "入居者は容器をリサイクルする前に何をすべきですか。",
+      "choices": [
+        "ラベルをはがす",
+        "中身を空にし、すすぐ",
+        "平らにつぶす",
+        "1階へ持って行く"
+      ],
+      "explanation": "中身を空にし、すすいでから入れるよう指示されている。ラベル除去、圧縮、1階への持ち込みは求められていない。"
+    },
+    "p7-308": {
+      "text": "電池はどこへ持って行くべきですか。",
+      "choices": [
+        "キッチンのごみ箱",
+        "リサイクルボックス",
+        "警備デスクの回収ボックス",
+        "ビル管理事務所"
+      ],
+      "explanation": "特別な処理が必要なため1階警備デスクの回収ボックスへ持って行くとある。一般ごみやリサイクルボックス、管理事務所ではない。"
+    },
+    "p7-309": {
+      "text": "水彩画ワークショップに関してParkさんの状況は何ですか。",
+      "choices": [
+        "キャンセル待ちの2番目である",
+        "席が確定している",
+        "講師である",
+        "クラスを修了した"
+      ],
+      "explanation": "クラスは満員で、彼はキャンセル待ち2番目とある。席確定、講師、修了ではない。"
+    },
+    "p7-310": {
+      "text": "空きが出た場合、Parkさんの席はどれくらい確保されますか。",
+      "choices": [
+        "4日間",
+        "24時間",
+        "5月24日まで",
+        "15日間"
+      ],
+      "explanation": "メールで知らせ、24時間席を確保するとある。4はデッサンクラスの空席数、15は割引率である。"
+    },
+    "p7-311": {
+      "text": "受講生はどのような割引を受けられますか。",
+      "choices": [
+        "ワークショップ料金15パーセント割引",
+        "画材無料",
+        "センターのショップで画材15パーセント割引",
+        "デッサンクラスのみの割引"
+      ],
+      "explanation": "受講期間中、センターのショップで画材が15パーセント割引になる。受講料割引や無料、デッサン限定ではない。"
+    },
+    "p7-312": {
+      "text": "すべてのブースはいつまでに準備を終えなければなりませんか。",
+      "choices": [
+        "11月14日午後6時",
+        "11月14日午後4時",
+        "11月14日午前8時",
+        "11月15日午前9時"
+      ],
+      "explanation": "一般公開される11月15日午前9時までとある。11月14日午後6時は設営可能時間の終了、午前8時は開始、午後4時はトラック到着時刻である。"
+    },
+    "p7-313": {
+      "text": "出展者が各自持参しなければならないものは何ですか。",
+      "choices": [
+        "電源コンセント",
+        "荷さばき許可証",
+        "延長コード",
+        "展示棚"
+      ],
+      "explanation": "コンセントは用意されるが延長コードは各自持参とある。許可証はデスクで受け取り、展示棚はFernwood Furnitureの荷物である。"
+    },
+    "p7-314": {
+      "text": "Shahさんがイベントチームへ書いたのはなぜですか。",
+      "choices": [
+        "荷さばき許可証の郵送を求めるため",
+        "配送トラックをキャンセルするため",
+        "ブースの場所を変更するため",
+        "夜間保管場所に鍵がかかるか尋ねるため"
+      ],
+      "explanation": "ホールBの夜間保管に鍵がかかるか確認している。許可証はデスクで受け取る予定で、場所変更やキャンセルではない。"
+    }
+  },
+  "explanations": {
+    "p7-285": "pier maintenance のため運航しないと明記されている。乗客数、窓口閉鎖、自転車禁止はいずれも理由として書かれていない。",
+    "p7-286": "同日の他の便に追加料金なしで利用できる、または全額返金とある。翌週限定、自転車パス交換、転売は書かれていない。",
+    "p7-287": "午前7時10分便のみ無料で、他の便は4ドルと明記されているため、他の3便は無料ではない。",
+    "p7-288": "5月1日から3か月の一時停止を承認したことを伝えるメールである。新規宣伝、55ドルの請求、ゲスト招待は目的ではない。",
+    "p7-289": "通常の55ドルに代わり月10ドルの維持費がかかるとある。65ドルや無料とは書かれていない。",
+    "p7-290": "復帰希望日の少なくとも5日前までに返信するよう指示されている。年間料金や来館は求められておらず、7月31日超の延長は不可とある。",
+    "p7-291": "背景2点、ライト4台、更衣室が含まれるとある。アシスタントと追加背景は有料オプションで、撮影サービス自体は含まれていない。",
+    "p7-292": "週末は1時間60ドルで3時間なら180ドル。135ドルは平日料金3時間分、150ドル・240ドルは計算が合わない。",
+    "p7-293": "48時間前までのキャンセルは全額返金、それ以降は半額没収とある。24時間前はそれ以降に当たる。全額請求や日程変更は書かれていない。",
+    "p7-294": "A棟とB棟が停止し、C棟は影響を受けないと明記されている。",
+    "p7-295": "作業が早く終われば追加通知なしに再開されるためである。作業員の入室や全戸配管交換は書かれておらず、ランドリー閉鎖は理由ではない。",
+    "p7-296": "A棟のランドリールームも閉鎖されるとある。警備デスク、駐車場、管理事務所の閉鎖は書かれていない。",
+    "p7-297": "当初は9月10日到着予定だった。9月15日はセール開始、9月18日は遅延後の日付、9月12日は部分配送案の日付である。",
+    "p7-298": "工場の機械故障が生産遅延の原因と説明されている。トラック故障、在庫切れ、セール延期は書かれていない。",
+    "p7-299": "200個を9月12日までに送り残り400個を9月18日に送る案である。全量の早期配送、キャンセル、代替品は提案されていない。",
+    "p7-300": "購入後30日以内の登録で追加料金なしに延長される。領収書はアップロードするもので店舗返却ではなく、ブレード注文は条件ではない。",
+    "p7-301": "材料・製造上の欠陥は対象だが、落下による損傷は対象外と明記されている。",
+    "p7-302": "モーターベース底面に印刷されているとある。領収書はアップロード用で、ブレードやストアページではない。",
+    "p7-303": "従来の500ドルから750ドルに増額された。90は勤務日数で金額ではない。",
+    "p7-304": "新入社員が90日間の勤務を終えた後に支払われるとある。応募時、面接時、年末ではない。",
+    "p7-305": "マネージャーは自部門の職位には紹介できないとある。他部門への紹介やフルタイム候補者の紹介、フォーム利用は禁止されていない。",
+    "p7-306": "各階のエレベーター横に設置される。キッチンは一般ごみ、警備デスクは電池等の回収場所である。",
+    "p7-307": "中身を空にし、すすいでから入れるよう指示されている。ラベル除去、圧縮、1階への持ち込みは求められていない。",
+    "p7-308": "特別な処理が必要なため1階警備デスクの回収ボックスへ持って行くとある。一般ごみやリサイクルボックス、管理事務所ではない。",
+    "p7-309": "クラスは満員で、彼はキャンセル待ち2番目とある。席確定、講師、修了ではない。",
+    "p7-310": "メールで知らせ、24時間席を確保するとある。4はデッサンクラスの空席数、15は割引率である。",
+    "p7-311": "受講期間中、センターのショップで画材が15パーセント割引になる。受講料割引や無料、デッサン限定ではない。",
+    "p7-312": "一般公開される11月15日午前9時までとある。11月14日午後6時は設営可能時間の終了、午前8時は開始、午後4時はトラック到着時刻である。",
+    "p7-313": "コンセントは用意されるが延長コードは各自持参とある。許可証はデスクで受け取り、展示棚はFernwood Furnitureの荷物である。",
+    "p7-314": "ホールBの夜間保管に鍵がかかるか確認している。許可証はデスクで受け取る予定で、場所変更やキャンセルではない。"
+  }
+}
