@@ -167,6 +167,7 @@
 - [TEAP Writing 演習（Task A 要約・Task B 資料統合エッセイ）](https://mylexsophia.com/teap/writing/)
 
 ## 英検（準1級・2級・準2級プラス・S-CBT）無料演習・対策ガイド
+- [英検 CSEスコア計算・合格判定シミュレーター（準1級・2級・準2級プラス・準2級）](https://mylexsophia.com/eiken/cse-calculator/)
 - [英検CSEスコアの仕組み・合格基準と4技能バランス対策ガイド（準1級・2級）](https://mylexsophia.com/eiken/cse-score/)
 - [英検2級と準2級の違い・レベル差・合格ライン比較ガイド](https://mylexsophia.com/eiken/grade2-vs-pre2/)
 - [英検 準1級・2級 無料診断・4技能問題演習（新形式要約・二次面接対応）](https://mylexsophia.com/eiken/)

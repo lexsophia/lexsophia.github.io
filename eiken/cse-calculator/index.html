@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英検 CSEスコア計算・合格判定シミュレーター（準1級・2級・準2級プラス・準2級） | LexSophia</title>
+<meta name="description" content="英検 準1級・2級・準2級プラス・準2級の自己採点（R/L/W/S素点）からCSEスコア概算と一次・二次合格ラインとの差を即時シミュレーション。大学入試の外部検定CSE目安（1950〜2600）と弱点技能も自動判定。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mylexsophia.com/eiken/cse-calculator/">
+<link rel="icon" href="/eiken/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/eiken/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/eiken/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
+<link rel="stylesheet" href="/teap/assets/teap.css?v=5">
+<style>
+  .cse-app{background:#fff;border:1px solid rgba(15,23,42,.1);border-radius:20px;padding:22px;box-shadow:0 8px 26px rgba(15,23,42,.05);margin-top:18px}
+  .cse-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .cse-tab{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .15s}
+  .cse-tab.is-active{background:#a86400;border-color:#a86400;color:#fff;box-shadow:0 4px 12px rgba(168,100,0,.22)}
+  .cse-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+  .cse-inputs{display:grid;gap:14px}
+  .cse-row{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px}
+  .cse-row__head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+  .cse-row__label{font-size:14px;font-weight:700;color:#0f172a}
+  .cse-row__meta{font-family:var(--font-num,'Geist',sans-serif);font-size:14px;font-weight:800;color:#a86400}
+  .cse-row__ctrl{display:flex;align-items:center;gap:12px}
+  .cse-row__ctrl input[type="range"]{flex:1;accent-color:#a86400;cursor:pointer}
+  .cse-row__ctrl input[type="number"]{width:64px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-family:var(--font-num,'Geist',sans-serif);font-size:14px;font-weight:700;text-align:center}
+  .cse-row__sub{margin:6px 0 0;font-size:12px;color:#64748b;display:flex;justify-content:space-between;gap:8px}
+  .cse-result{background:#0f172a;color:#fff;border-radius:18px;padding:20px;display:grid;gap:14px}
+  .cse-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;width:fit-content}
+  .cse-badge.is-pass{background:#10b981;color:#052e16}
+  .cse-badge.is-border{background:#f59e0b;color:#451a03}
+  .cse-badge.is-need{background:#ef4444;color:#fff}
+  .cse-score-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .cse-score-num{font-family:var(--font-num,'Geist',sans-serif);font-size:38px;font-weight:800;line-height:1}
+  .cse-score-den{font-family:var(--font-num,'Geist',sans-serif);font-size:15px;color:#94a3b8;font-weight:600}
+  .cse-diff{font-size:13.5px;font-weight:700;margin:0}
+  .cse-bars{display:grid;gap:8px;margin-top:4px}
+  .cse-bar-item{display:grid;gap:4px}
+  .cse-bar-item__top{display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1}
+  .cse-bar-track{height:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+  .cse-bar-fill{height:100%;border-radius:999px;background:#f59e0b;transition:width .2s}
+  .cse-4skill{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;display:grid;gap:6px;font-size:13px;color:#e2e8f0}
+  .cse-4skill strong{font-family:var(--font-num,'Geist',sans-serif);color:#fff}
+  .cse-rec{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+  .cse-rec__title{font-size:12.5px;font-weight:700;color:#fcd34d;margin:0}
+  .cse-rec__text{font-size:13px;line-height:1.55;margin:0;color:#f1f5f9}
+  .cse-rec__btn{display:inline-flex;justify-content:center;align-items:center;padding:9px 14px;border-radius:10px;background:#f59e0b;color:#0f172a;font-size:13px;font-weight:800;text-decoration:none}
+  .cse-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .cse-copy-btn{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .cse-copy-btn:hover{background:rgba(255,255,255,.1)}
+  .cse-note{font-size:12px;color:#64748b;margin:12px 0 0;line-height:1.6}
+  @media(max-width:820px){.cse-grid{grid-template-columns:1fr}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="英検 CSEスコア計算・合格判定シミュレーター | LexSophia">
+<meta property="og:description" content="英検 準1級・2級・準2級プラス・準2級の自己採点（素点）からCSEスコア概算と合格ラインとの差を即判定。">
+<meta property="og:url" content="https://mylexsophia.com/eiken/cse-calculator/">
+<meta property="og:image" content="https://mylexsophia.com/eiken/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="英検 CSEスコア計算・合格判定シミュレーター | LexSophia">
+<meta name="twitter:description" content="R/L/W/Sの自己採点からCSEスコア概算・合格圏判定・弱点技能をその場でチェック。">
+<meta name="twitter:image" content="https://mylexsophia.com/eiken/ogp.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"英検対策","item":"https://mylexsophia.com/eiken/"},{"@type":"ListItem","position":3,"name":"CSEスコア計算・合格判定シミュレーター"}]},{"@type":"WebApplication","name":"英検 CSEスコア計算・合格判定シミュレーター","url":"https://mylexsophia.com/eiken/cse-calculator/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"英検の素点（正答数）から正確なCSEスコアを計算できますか？","acceptedAnswer":{"@type":"Answer","text":"英検の公式CSEスコアは受験回ごとの統計的手法（IRT：項目応答理論）で算出され、換算表は非公開です。そのため厳密な一致は出せませんが、本シミュレーターでは各級の満点・合格基準スコアと一般的な正答率傾向をもとに自己採点の概算目安を算出しています。"}},{"@type":"Question","name":"英検の一次試験で1技能だけ点数が低くても合格できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。英検の一次試験はリーディング・リスニング・ライティングの3技能合計CSEスコアが合格基準（準1級1792・2級1520・準2級プラス1402・準2級1322）に達していれば合格となります。1技能に足切りはありませんが、ライティングは問題数が少ないため1問の重みが非常に大きくなります。"}},{"@type":"Question","name":"2024年度からの新形式（要約問題・Eメール問題追加）に対応していますか？","acceptedAnswer":{"@type":"Answer","text":"はい。2024年度以降のライティング2題構成（32点満点）およびリーディング設問数（準1級・2級・準2級プラス31問、準2級29問）と、2025年度新設の準2級プラス（一次合格基準1402／二次427）に対応しています。"}},{"@type":"Question","name":"大学入試の外部検定利用でよく求められるCSEスコアの目安は？","acceptedAnswer":{"@type":"Answer","text":"大学・学部により異なりますが、2級合格相当のCSE 1950〜2150、難関私立や英語重視学部では準1級相当のCSE 2300〜2400以上が出願資格・加点基準の目安になることが多いです。必ず志望校の最新募集要項を確認してください。"}}]}]}</script>
+</head>
+<body data-exam="eiken">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/eiken/">英検トップ</a>
+    <a href="/eiken/cse-score/">CSE仕組み</a>
+    <a href="/eiken/pass-score/">何割で合格</a>
+    <a href="/eiken/practice/">Reading診断</a>
+    <a href="/eiken/writing/">Writing演習</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill is-active" data-pill="eiken" href="/eiken/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / <a href="/eiken/">英検対策</a> / CSEスコア計算・合格判定シミュレーター</p>
+
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · FREE EIKEN CSE SIMULATOR</p>
+    <h1>英検 CSEスコア計算・合格判定シミュレーター<br>自己採点から合格ラインと弱点技能を即チェック</h1>
+    <p class="lead">準1級・2級・準2級プラス・準2級の自己採点（正答数）を入力するだけで、一次・二次の概算CSEスコア、合格基準との差、大学入試の外部検定目安（CSE 1950〜2600）をリアルタイムに判定します。</p>
+    <img class="hero-mascot" src="/img/owl-amber.png" alt="" width="236" height="320" decoding="async">
+  </section>
+
+  <section class="cse-app" aria-label="英検CSEスコア計算ツール">
+    <div class="cse-tabs" role="tablist" aria-label="級を選択">
+      <button type="button" class="cse-tab is-active" role="tab" aria-selected="true" data-grade="pre1">準1級</button>
+      <button type="button" class="cse-tab" role="tab" aria-selected="false" data-grade="2">2級</button>
+      <button type="button" class="cse-tab" role="tab" aria-selected="false" data-grade="pre2plus">準2級プラス</button>
+      <button type="button" class="cse-tab" role="tab" aria-selected="false" data-grade="pre2">準2級</button>
+    </div>
+
+    <div class="cse-grid">
+      <div class="cse-inputs">
+        <div class="cse-row">
+          <div class="cse-row__head">
+            <label class="cse-row__label" for="in-r">Reading（リーディング正答数）</label>
+            <span class="cse-row__meta" id="lbl-r">22 / 31問</span>
+          </div>
+          <div class="cse-row__ctrl">
+            <input type="range" id="rng-r" min="0" max="31" value="22">
+            <input type="number" id="in-r" min="0" max="31" value="22">
+          </div>
+          <p class="cse-row__sub"><span id="pct-r">正答率 71%</span><span>概算 CSE: <strong id="cse-r">585</strong> / <span class="cse-max">750</span></span></p>
+        </div>
+
+        <div class="cse-row">
+          <div class="cse-row__head">
+            <label class="cse-row__label" for="in-l">Listening（リスニング正答数）</label>
+            <span class="cse-row__meta" id="lbl-l">21 / 29問</span>
+          </div>
+          <div class="cse-row__ctrl">
+            <input type="range" id="rng-l" min="0" max="29" value="21">
+            <input type="number" id="in-l" min="0" max="29" value="21">
+          </div>
+          <p class="cse-row__sub"><span id="pct-l">正答率 72%</span><span>概算 CSE: <strong id="cse-l">594</strong> / <span class="cse-max">750</span></span></p>
+        </div>
+
+        <div class="cse-row">
+          <div class="cse-row__head">
+            <label class="cse-row__label" for="in-w">Writing（ライティング2題 予想素点）</label>
+            <span class="cse-row__meta" id="lbl-w">24 / 32点</span>
+          </div>
+          <div class="cse-row__ctrl">
+            <input type="range" id="rng-w" min="0" max="32" value="24">
+            <input type="number" id="in-w" min="0" max="32" value="24">
+          </div>
+          <p class="cse-row__sub"><span id="pct-w">得点率 75%（要約16点＋意見16点）</span><span>概算 CSE: <strong id="cse-w">610</strong> / <span class="cse-max">750</span></span></p>
+        </div>
+
+        <div class="cse-row">
+          <div class="cse-row__head">
+            <label class="cse-row__label" for="in-s">Speaking（二次面接 予想素点）</label>
+            <span class="cse-row__meta" id="lbl-s">26 / 38点</span>
+          </div>
+          <div class="cse-row__ctrl">
+            <input type="range" id="rng-s" min="0" max="38" value="26">
+            <input type="number" id="in-s" min="0" max="38" value="26">
+          </div>
+          <p class="cse-row__sub"><span id="pct-s">得点率 68%</span><span>概算 CSE: <strong id="cse-s">571</strong> / <span class="cse-max">750</span></span></p>
+        </div>
+      </div>
+
+      <aside class="cse-result" aria-live="polite">
+        <span class="cse-badge is-pass" id="res-badge">一次試験：合格圏内</span>
+        <div>
+          <p style="margin:0 0 4px;font-size:12px;color:#94a3b8;font-weight:700">一次試験 概算CSE合計（R＋L＋W）</p>
+          <div class="cse-score-main">
+            <span class="cse-score-num" id="res-first">1789</span>
+            <span class="cse-score-den">/ <span id="res-first-max">2250</span>（合格基準 <span id="res-first-pass">1792</span>）</span>
+          </div>
+          <p class="cse-diff" id="res-diff">合格基準まで あと3点</p>
+        </div>
+
+        <div class="cse-bars">
+          <div class="cse-bar-item">
+            <div class="cse-bar-item__top"><span>Reading</span><span id="bar-txt-r">585</span></div>
+            <div class="cse-bar-track"><div class="cse-bar-fill" id="bar-r" style="width:78%"></div></div>
+          </div>
+          <div class="cse-bar-item">
+            <div class="cse-bar-item__top"><span>Listening</span><span id="bar-txt-l">594</span></div>
+            <div class="cse-bar-track"><div class="cse-bar-fill" id="bar-l" style="width:79%"></div></div>
+          </div>
+          <div class="cse-bar-item">
+            <div class="cse-bar-item__top"><span>Writing</span><span id="bar-txt-w">610</span></div>
+            <div class="cse-bar-track"><div class="cse-bar-fill" id="bar-w" style="width:81%"></div></div>
+          </div>
+          <div class="cse-bar-item">
+            <div class="cse-bar-item__top"><span>Speaking（二次基準 <span id="res-sec-pass">512</span>）</span><span id="bar-txt-s">571</span></div>
+            <div class="cse-bar-track"><div class="cse-bar-fill" id="bar-s" style="width:76%;background:#38bdf8"></div></div>
+          </div>
+        </div>
+
+        <div class="cse-4skill">
+          <div>4技能合計（R+L+W+S）：<strong id="res-total">2360</strong> / <span id="res-total-max">3000</span></div>
+          <div>二次試験判定：<strong id="res-sec-status">合格圏内（+59）</strong></div>
+          <div>大学入試CSE目安：<strong id="res-uni">CSE 2300到達（難関私大・準1級水準）</strong></div>
+        </div>
+
+        <div class="cse-rec">
+          <p class="cse-rec__title" id="rec-title">最優先で伸ばすべき技能：Reading</p>
+          <p class="cse-rec__text" id="rec-text">一次3技能の中でReadingが最も伸びしろが大きい状態です。大問1の語彙と長文演習で確実に底上げしましょう。</p>
+          <a class="cse-rec__btn" id="rec-link" href="/eiken/practice/?grade=pre1&amp;mode=quick">準1級 Reading 無料診断を解く →</a>
+        </div>
+
+        <div class="cse-actions">
+          <button type="button" class="cse-copy-btn" id="btn-copy">結果をテキストコピー</button>
+          <span id="copy-msg" style="font-size:12px;color:#fcd34d;align-self:center"></span>
+        </div>
+      </aside>
+    </div>
+
+    <p class="cse-note">※公式の英検CSEスコアは受験回ごとの統計処理（IRT：項目応答理論）によって算出されるため、素点との厳密な換算表は非公開です。本シミュレーターは各級の公式満点・合格基準スコアおよび一般的な正答率傾向をもとにした<strong>自己採点用の概算目安</strong>であり、合否を保証するものではありません。</p>
+  </section>
+
+  <section class="section" aria-labelledby="sec-table">
+    <h2 id="sec-table">級別 英検CSEスコア満点・合格基準スコア一覧</h2>
+    <div style="overflow-x:auto">
+      <table class="teap-table">
+        <thead>
+          <tr>
+            <th>級</th>
+            <th>1技能満点</th>
+            <th>一次満点 / 合格基準</th>
+            <th>二次満点 / 合格基準</th>
+            <th>4技能満点 / 合格目安</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>準1級</strong></td>
+            <td>750</td>
+            <td>2250 / <strong>1792</strong></td>
+            <td>750 / <strong>512</strong></td>
+            <td>3000 / 2304</td>
+          </tr>
+          <tr>
+            <td><strong>2級</strong></td>
+            <td>650</td>
+            <td>1950 / <strong>1520</strong></td>
+            <td>650 / <strong>460</strong></td>
+            <td>2600 / 1980</td>
+          </tr>
+          <tr>
+            <td><strong>準2級プラス</strong></td>
+            <td>625</td>
+            <td>1875 / <strong>1402</strong></td>
+            <td>625 / <strong>427</strong></td>
+            <td>2500 / 1829</td>
+          </tr>
+          <tr>
+            <td><strong>準2級</strong></td>
+            <td>600</td>
+            <td>1800 / <strong>1322</strong></td>
+            <td>600 / <strong>406</strong></td>
+            <td>2400 / 1728</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">※CSEスコアの仕組みや「正答率7割でも落ちるパターン」の詳しい分析は、<a href="/eiken/pass-score/">英検 何割で合格？CSE目安解説</a>および<a href="/eiken/cse-score/">英検CSEスコアの仕組みと対策</a>をご覧ください。</p>
+  </section>
+
+  <section class="section" aria-labelledby="sec-faq">
+    <h2 id="sec-faq">よくある質問（FAQ）</h2>
+    <details>
+      <summary>英検の素点（正答数）から正確なCSEスコアを計算できますか？</summary>
+      <p>公式CSEスコアは受験回ごとの統計的手法（IRT）で算出されるため、素点から1点単位で一致させる換算表は存在しません。本ツールは自己採点直後に「合格圏内か・ボーダー付近か・どの技能を優先して復習すべきか」を素早く判断するための概算シミュレーターです。</p>
+    </details>
+    <details>
+      <summary>英検の一次試験で1技能だけ点数が低くても合格できますか？</summary>
+      <p>はい。一次試験はR・L・Wの3技能合計CSEスコアが合格基準に達していれば合格です。特にライティングは問題数が少なく1点の重みが大きいため、R・Lが6割前後でもライティングで高得点を取れれば逆転合格が可能です。</p>
+    </details>
+    <details>
+      <summary>2024年度からの新形式（要約問題・Eメール問題追加）に対応していますか？</summary>
+      <p>はい。新形式のライティング2題（計32点満点）やリーディング設問数、2025年度新設の準2級プラス（一次1402／二次427）にも対応しています。</p>
+    </details>
+    <details>
+      <summary>大学入試の外部検定利用でよく求められるCSEスコアの目安は？</summary>
+      <p>一般的には2級合格水準のCSE 1950〜2150、難関私立や英語重視学部では準1級水準のCSE 2300〜2400以上が出願資格・得点換算の目安になります。必ず志望大学の最新募集要項を確認してください。</p>
+    </details>
+  </section>
+
+  <nav class="seo-cluster" aria-label="英検関連リンク">
+    <p class="seo-cluster__title">英検 対策ガイド・無料演習メニュー</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>CSE・合格ライン・新形式</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/eiken/">英検 準1級・2級 対策トップ</a></li>
+          <li><a href="/eiken/cse-score/">英検CSEスコアの仕組みと対策</a></li>
+          <li><a href="/eiken/pass-score/">準1級・2級 何割で合格？CSE目安</a></li>
+          <li><a href="/eiken/pre2-plus/">英検 準2級プラス完全ガイド</a></li>
+          <li><a href="/toeic-eiken-ielts/">4試験スコア換算シミュレーター</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>4技能 無料演習アプリ</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/eiken/practice/">英検 Reading 15問レベル診断＆演習</a></li>
+          <li><a href="/eiken/listening/">英検 Listening 演習（音声＆和訳付）</a></li>
+          <li><a href="/eiken/writing/">英検 新形式ライティング演習（語数カウント付）</a></li>
+          <li><a href="/eiken/speaking/">英検 二次試験（面接）模擬シミュレーター</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月10日</p>
+  <p>英検®は公益財団法人 日本英語検定協会の登録商標です。本ツールおよび概算ロジックはLexSophiaが独自に制作した非公式の学習コンテンツです。</p>
+  <a href="/eiken/">英検トップへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約・免責事項</a>
+</footer>
+
+<script>
+(function () {
+  var GRADES = {
+    pre1: {
+      name: '準1級', cseMax: 750, firstPass: 1792, secPass: 512,
+      rMax: 31, lMax: 29, wMax: 32, sMax: 38,
+      def: { r: 22, l: 21, w: 24, s: 26 },
+      wLabel: '要約16点＋意見16点',
+      links: {
+        r: { url: '/eiken/practice/?grade=pre1&mode=quick', btn: '準1級 Reading 15問診断を解く →' },
+        l: { url: '/eiken/listening/?grade=pre1&mode=study', btn: '準1級 Listening 演習を試す →' },
+        w: { url: '/eiken/writing/?task=EW-P1-SUM', btn: '準1級 新形式ライティング演習へ →' },
+        s: { url: '/eiken/speaking/?grade=pre1', btn: '準1級 二次面接シミュレーターへ →' }
+      }
+    },
+    '2': {
+      name: '2級', cseMax: 650, firstPass: 1520, secPass: 460,
+      rMax: 31, lMax: 30, wMax: 32, sMax: 33,
+      def: { r: 22, l: 21, w: 23, s: 23 },
+      wLabel: '要約16点＋意見16点',
+      links: {
+        r: { url: '/eiken/practice/?grade=2&mode=quick', btn: '2級 Reading 15問診断を解く →' },
+        l: { url: '/eiken/listening/?grade=2&mode=study', btn: '2級 Listening 演習を試す →' },
+        w: { url: '/eiken/writing/?task=EW-G2-SUM', btn: '2級 新形式ライティング演習へ →' },
+        s: { url: '/eiken/speaking/?grade=2', btn: '2級 二次面接シミュレーターへ →' }
+      }
+    },
+    pre2plus: {
+      name: '準2級プラス', cseMax: 625, firstPass: 1402, secPass: 427,
+      rMax: 31, lMax: 30, wMax: 32, sMax: 33,
+      def: { r: 21, l: 20, w: 22, s: 22 },
+      wLabel: '要約16点＋意見16点',
+      links: {
+        r: { url: '/eiken/pre2-plus-study/', btn: '準2級プラスの勉強法・教材活用を見る →' },
+        l: { url: '/eiken/listening/?grade=2&mode=study', btn: '2級 Listening 演習で先取り練習 →' },
+        w: { url: '/eiken/summary-writing/', btn: '新形式「英文要約」書き方ガイドを見る →' },
+        s: { url: '/eiken/speaking/?grade=2', btn: '二次面接シミュレーターで練習 →' }
+      }
+    },
+    pre2: {
+      name: '準2級', cseMax: 600, firstPass: 1322, secPass: 406,
+      rMax: 29, lMax: 30, wMax: 32, sMax: 33,
+      def: { r: 20, l: 20, w: 22, s: 22 },
+      wLabel: 'Eメール16点＋意見16点',
+      links: {
+        r: { url: '/eiken/grade2-vs-pre2/', btn: '2級と準2級のレベル差・勉強法を見る →' },
+        l: { url: '/eiken/listening-practice-mini/', btn: '英検リスニング聞き取りミニ演習を試す →' },
+        w: { url: '/eiken/writing/', btn: '英検ライティング演習を見る →' },
+        s: { url: '/eiken/speaking-phrases/', btn: '二次面接 頻出フレーズ集を見る →' }
+      }
+    }
+  };
+
+  var cur = 'pre1';
+  var keys = ['r', 'l', 'w', 's'];
+
+  function estCse(raw, max, cseMax) {
+    if (raw <= 0) return 0;
+    if (raw >= max) return cseMax;
+    var ratio = raw / max;
+    return Math.round(cseMax * Math.pow(ratio, 0.72));
+  }
+
+  function applyGrade(g) {
+    cur = g;
+    var cfg = GRADES[g];
+    document.querySelectorAll('.cse-tab').forEach(function (b) {
+      var active = b.getAttribute('data-grade') === g;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.cse-max').forEach(function (el) { el.textContent = cfg.cseMax; });
+    var maxMap = { r: cfg.rMax, l: cfg.lMax, w: cfg.wMax, s: cfg.sMax };
+    keys.forEach(function (k) {
+      var rng = document.getElementById('rng-' + k);
+      var num = document.getElementById('in-' + k);
+      rng.max = maxMap[k];
+      num.max = maxMap[k];
+      rng.value = cfg.def[k];
+      num.value = cfg.def[k];
+    });
+    update();
+  }
+
+  function update() {
+    var cfg = GRADES[cur];
+    var maxMap = { r: cfg.rMax, l: cfg.lMax, w: cfg.wMax, s: cfg.sMax };
+    var unitMap = { r: '問', l: '問', w: '点', s: '点' };
+    var vals = {};
+    var cses = {};
+
+    keys.forEach(function (k) {
+      var v = Math.max(0, Math.min(maxMap[k], parseInt(document.getElementById('in-' + k).value, 10) || 0));
+      vals[k] = v;
+      cses[k] = estCse(v, maxMap[k], cfg.cseMax);
+      var pct = Math.round((v / maxMap[k]) * 100);
+      document.getElementById('lbl-' + k).textContent = v + ' / ' + maxMap[k] + unitMap[k];
+      document.getElementById('pct-' + k).textContent = (k === 'w' ? '得点率 ' + pct + '%（' + cfg.wLabel + '）' : (k === 's' ? '得点率 ' : '正答率 ') + pct + '%');
+      document.getElementById('cse-' + k).textContent = cses[k];
+      document.getElementById('bar-txt-' + k).textContent = cses[k] + ' / ' + cfg.cseMax;
+      document.getElementById('bar-' + k).style.width = Math.round((cses[k] / cfg.cseMax) * 100) + '%';
+    });
+
+    var firstSum = cses.r + cses.l + cses.w;
+    var firstMax = cfg.cseMax * 3;
+    var diff = firstSum - cfg.firstPass;
+    var totalSum = firstSum + cses.s;
+    var totalMax = cfg.cseMax * 4;
+    var secDiff = cses.s - cfg.secPass;
+
+    document.getElementById('res-first').textContent = firstSum;
+    document.getElementById('res-first-max').textContent = firstMax;
+    document.getElementById('res-first-pass').textContent = cfg.firstPass;
+    document.getElementById('res-sec-pass').textContent = cfg.secPass;
+    document.getElementById('res-total').textContent = totalSum;
+    document.getElementById('res-total-max').textContent = totalMax;
+
+    var badge = document.getElementById('res-badge');
+    badge.className = 'cse-badge';
+    if (diff >= 30) {
+      badge.classList.add('is-pass');
+      badge.textContent = cfg.name + ' 一次試験：合格圏内';
+      document.getElementById('res-diff').textContent = '合格基準より +' + diff + '点（余裕あり）';
+    } else if (diff >= -40) {
+      badge.classList.add('is-border');
+      badge.textContent = cfg.name + ' 一次試験：ボーダーライン';
+      document.getElementById('res-diff').textContent = diff >= 0 ? '合格基準を +' + diff + '点上回り（当落線上）' : '合格基準まで あと' + Math.abs(diff) + '点（逆転圏内）';
+    } else {
+      badge.classList.add('is-need');
+      badge.textContent = cfg.name + ' 一次試験：もう一歩';
+      document.getElementById('res-diff').textContent = '合格基準まで あと' + Math.abs(diff) + '点';
+    }
+
+    document.getElementById('res-sec-status').textContent = secDiff >= 0 ? '合格圏内（+' + secDiff + '）' : 'あと ' + Math.abs(secDiff) + '点';
+
+    var uniText = '基礎固め段階（まずCSE 1950＝2級目安を目標）';
+    if (totalSum >= 2600) uniText = 'CSE 2600到達（1級・トップ難関大優遇水準）';
+    else if (totalSum >= 2400) uniText = 'CSE 2400到達（難関私大・英語重視学部の上位水準）';
+    else if (totalSum >= 2300) uniText = 'CSE 2300到達（準1級合格・難関大出願目安）';
+    else if (totalSum >= 2150) uniText = 'CSE 2150到達（2級上位・私大加点目安）';
+    else if (totalSum >= 1950) uniText = 'CSE 1950到達（2級合格・一般私大出願目安）';
+    document.getElementById('res-uni').textContent = uniText;
+
+    // Identify weakest skill among R, L, W
+    var weakest = 'r';
+    if (cses.l < cses[weakest]) weakest = 'l';
+    if (cses.w < cses[weakest]) weakest = 'w';
+    var skillNames = { r: 'Reading', l: 'Listening', w: 'Writing', s: 'Speaking' };
+    var advice = {
+      r: '一次3技能の中でReadingのスコアが最も低い状態です。大問1の語彙と長文の根拠探しを固めると安定して伸びます。',
+      l: '一次3技能の中でListeningの伸びしろが大きい状態です。選択肢の先読みと音声スクリプトでの復習が効果的です。',
+      w: '一次3技能の中でWritingの伸びしろが最大です。問題数が少なく1点の重みが大きいため、型を覚えるだけで一気に合格圏へ届きます。'
+    };
+    document.getElementById('rec-title').textContent = '最優先で伸ばすべき技能：' + skillNames[weakest];
+    document.getElementById('rec-text').textContent = advice[weakest];
+    var recLink = document.getElementById('rec-link');
+    recLink.href = cfg.links[weakest].url;
+    recLink.textContent = cfg.links[weakest].btn;
+  }
+
+  keys.forEach(function (k) {
+    var rng = document.getElementById('rng-' + k);
+    var num = document.getElementById('in-' + k);
+    rng.addEventListener('input', function () { num.value = rng.value; update(); });
+    num.addEventListener('input', function () { rng.value = num.value; update(); });
+  });
+
+  document.querySelectorAll('.cse-tab').forEach(function (b) {
+    b.addEventListener('click', function () { applyGrade(b.getAttribute('data-grade')); });
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', function () {
+    var cfg = GRADES[cur];
+    var txt = '【英検' + cfg.name + ' CSEスコア概算】一次合計 ' + document.getElementById('res-first').textContent + '/' + (cfg.cseMax * 3) + '（基準' + cfg.firstPass + '） / 4技能合計 ' + document.getElementById('res-total').textContent + '（R:' + document.getElementById('cse-r').textContent + ' L:' + document.getElementById('cse-l').textContent + ' W:' + document.getElementById('cse-w').textContent + ' S:' + document.getElementById('cse-s').textContent + '） https://mylexsophia.com/eiken/cse-calculator/';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        document.getElementById('copy-msg').textContent = 'コピーしました！';
+        setTimeout(function () { document.getElementById('copy-msg').textContent = ''; }, 2000);
+      });
+    }
+  });
+
+  applyGrade('pre1');
+})();
+</script>
+<script src="/assets/lexsophia-shell.js?v=12" defer></script>
+</body>
+</html>
