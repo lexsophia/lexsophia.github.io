@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IELTS Bandスコア計算・素点換算シミュレーター | LexSophia</title>
+<meta name="description" content="IELTS 4技能（L/R/W/S）のバンドやListening・Reading40問の正答数（素点）からOverallスコアを自動計算。0.25切り上げルール、あと+0.5上げる最短ルート、CEFR・TOEIC・英検換算、弱点技能の無料演習まで即時判定。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mylexsophia.com/ielts/band-calculator/">
+<link rel="icon" href="/ielts/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/ielts/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/ielts/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
+<link rel="stylesheet" href="/teap/assets/teap.css?v=5">
+<style>
+  .bc-app{background:#fff;border:1px solid rgba(15,23,42,.1);border-radius:20px;padding:22px;box-shadow:0 8px 26px rgba(15,23,42,.05);margin-top:18px}
+  .bc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .bc-tab{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .15s}
+  .bc-tab.is-active{background:#7d3bff;border-color:#7d3bff;color:#fff;box-shadow:0 4px 12px rgba(125,59,255,.25)}
+  .bc-subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .bc-subtab{border:1px solid #e2e8f0;background:#fff;color:#475569;border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .bc-subtab.is-active{background:#f3e8ff;border-color:#7d3bff;color:#5b21b6}
+  .bc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+  .bc-inputs{display:grid;gap:14px}
+  .bc-row{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px}
+  .bc-row__head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+  .bc-row__label{font-size:14px;font-weight:700;color:#0f172a}
+  .bc-row__meta{font-family:var(--font-num,'Geist',sans-serif);font-size:14px;font-weight:800;color:#6d28d9}
+  .bc-row__ctrl{display:flex;align-items:center;gap:12px}
+  .bc-row__ctrl input[type="range"]{flex:1;accent-color:#7d3bff;cursor:pointer}
+  .bc-row__ctrl input[type="number"]{width:68px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-family:var(--font-num,'Geist',sans-serif);font-size:14px;font-weight:700;text-align:center}
+  .bc-row__sub{margin:6px 0 0;font-size:12px;color:#64748b;display:flex;justify-content:space-between;gap:8px}
+  .bc-result{background:#0f172a;color:#fff;border-radius:18px;padding:20px;display:grid;gap:14px}
+  .bc-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;width:fit-content}
+  .bc-badge.is-high{background:#10b981;color:#052e16}
+  .bc-badge.is-mid{background:#a78bfa;color:#1e1b4b}
+  .bc-badge.is-base{background:#f59e0b;color:#451a03}
+  .bc-score-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .bc-score-num{font-family:var(--font-num,'Geist',sans-serif);font-size:44px;font-weight:800;line-height:1}
+  .bc-score-den{font-family:var(--font-num,'Geist',sans-serif);font-size:14px;color:#94a3b8;font-weight:600}
+  .bc-diff{font-size:13.5px;font-weight:700;margin:0;color:#c4b5fd}
+  .bc-bars{display:grid;gap:8px;margin-top:4px}
+  .bc-bar-item{display:grid;gap:4px}
+  .bc-bar-item__top{display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1}
+  .bc-bar-track{height:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+  .bc-bar-fill{height:100%;border-radius:999px;background:#a78bfa;transition:width .2s}
+  .bc-meta-box{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;display:grid;gap:6px;font-size:13px;color:#e2e8f0}
+  .bc-meta-box strong{font-family:var(--font-num,'Geist',sans-serif);color:#fff}
+  .bc-rec{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+  .bc-rec__title{font-size:12.5px;font-weight:700;color:#c4b5fd;margin:0}
+  .bc-rec__text{font-size:13px;line-height:1.55;margin:0;color:#f1f5f9}
+  .bc-rec__btn{display:inline-flex;justify-content:center;align-items:center;padding:9px 14px;border-radius:10px;background:#7d3bff;color:#fff;font-size:13px;font-weight:800;text-decoration:none}
+  .bc-rec__btn:hover{background:#6d28d9}
+  .bc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .bc-copy-btn{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .bc-copy-btn:hover{background:rgba(255,255,255,.1)}
+  .bc-note{font-size:12px;color:#64748b;margin:12px 0 0;line-height:1.6}
+  .bc-hidden{display:none!important}
+  @media(max-width:820px){.bc-grid{grid-template-columns:1fr}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="IELTS Bandスコア計算・素点換算シミュレーター | LexSophia">
+<meta property="og:description" content="4技能バンドやL/R 40問正答数からOverallを自動計算。あと+0.5上げる最短ルートとCEFR・TOEIC・英検換算も即表示。">
+<meta property="og:url" content="https://mylexsophia.com/ielts/band-calculator/">
+<meta property="og:image" content="https://mylexsophia.com/ielts/band-calculator/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IELTS Bandスコア計算・素点換算シミュレーター | LexSophia">
+<meta name="twitter:description" content="4技能バンド・L/R正答数からOverallとあと+0.5の最短ルートを即計算。">
+<meta name="twitter:image" content="https://mylexsophia.com/ielts/band-calculator/ogp.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"IELTS対策","item":"https://mylexsophia.com/ielts/"},{"@type":"ListItem","position":3,"name":"Bandスコア計算・素点換算シミュレーター"}]},{"@type":"WebApplication","name":"IELTS Bandスコア計算・素点換算シミュレーター","url":"https://mylexsophia.com/ielts/band-calculator/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IELTSのOverallスコアは小数点以下をどう丸めますか？","acceptedAnswer":{"@type":"Answer","text":"Listening・Reading・Writing・Speakingの4技能平均を算出し、小数部が0.25なら0.5へ切り上げ、0.75なら次の整数へ切り上げます。0.125は切り捨て（.0）、0.625は切り捨て（.5）になります。たとえば平均6.25はOverall 6.5になります。"}},{"@type":"Question","name":"IELTS Listening・Readingの40問中何問正解すればBand 6.5になりますか？","acceptedAnswer":{"@type":"Answer","text":"試験回によって若干変動しますが、一般的な目安としてAcademic Reading・Listeningともに40問中27〜29問正解でBand 6.5、23〜26問でBand 6.0、30〜32問でBand 7.0相当です。"}},{"@type":"Question","name":"Overallをあと0.5上げるには合計で何ポイント必要ですか？","acceptedAnswer":{"@type":"Answer","text":"4技能平均を0.25の境目まで押し上げれば切り上がるため、現在が平均6.125（合計24.5）ならあと+0.5（1技能だけ+0.5）、平均6.0（合計24.0）ならあと+1.0（2技能を+0.5ずつ等）でOverall 6.5に到達します。"}},{"@type":"Question","name":"IELTS AcademicとGeneral TrainingでReadingの素点換算は違いますか？","acceptedAnswer":{"@type":"Answer","text":"はい。General TrainingのReadingは日常・実務系の文章が中心のため、同じBand 6.5を取るのに必要な正答数がAcademic（27〜29問）より高く、32〜33問程度が目安になります。本ツールでは両方を切り替えて計算できます。"}}]}]}</script>
+</head>
+<body data-exam="ielts">
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/">Lex<span>Sophia</span></a>
+    <nav aria-label="IELTSナビゲーション">
+      <a href="/ielts/">IELTSガイド</a>
+      <a href="/ielts/band-score/">バンド目安</a>
+      <a href="/ielts/listening-practice/">Listening演習</a>
+      <a href="/ielts/reading-practice/">Reading演習</a>
+      <a class="cta" href="/ielts/writing-practice/">Writing演習</a>
+    </nav>
+  </div>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill is-active" data-pill="ielts" href="/ielts/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main" class="container">
+  <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span>›</span><a href="/ielts/">IELTS対策</a><span>›</span><span>Bandスコア計算シミュレーター</span></nav>
+
+  <h1>IELTS Bandスコア計算・素点換算シミュレーター</h1>
+  <p class="lede">4技能（L・R・W・S）のバンドまたはListening・Reading（40問）の自己採点正答数から、公式の端数処理ルールで <strong>Overall バンドスコア</strong>・<strong>あと+0.5上げる最短ルート</strong>・<strong>CEFR / TOEIC / 英検換算</strong> を即座にシミュレーションできます。</p>
+
+  <div class="teap-pill-row">
+    <span class="teap-pill is-violet">0.25 / 0.75 切り上げ公式準拠</span>
+    <span class="teap-pill">L/R 40問 素点換算対応</span>
+    <span class="teap-pill">Academic / General 切替</span>
+  </div>
+
+  <section class="bc-app" aria-label="IELTS Bandスコア計算シミュレーター">
+    <div class="bc-tabs" role="tablist" aria-label="計算モードを選択">
+      <button type="button" class="bc-tab is-active" data-mode="band" role="tab" aria-selected="true">4技能バンドから計算</button>
+      <button type="button" class="bc-tab" data-mode="raw" role="tab" aria-selected="false">L/R 素点（40問）から換算</button>
+    </div>
+
+    <div class="bc-subtabs bc-hidden" id="bc-mod-tabs" role="tablist" aria-label="Readingモジュール選択">
+      <button type="button" class="bc-subtab is-active" data-mod="academic">Academic（留学・進学）</button>
+      <button type="button" class="bc-subtab" data-mod="general">General Training（移住・就労）</button>
+    </div>
+
+    <div class="bc-grid">
+      <div class="bc-inputs">
+        <!-- Band Mode Inputs -->
+        <div id="bc-panel-band">
+          <div class="bc-row" style="margin-bottom:14px">
+            <div class="bc-row__head">
+              <span class="bc-row__label">Listening（リスニング）</span>
+              <span class="bc-row__meta" id="out-bl">Band 6.5</span>
+            </div>
+            <div class="bc-row__ctrl">
+              <input type="range" id="in-bl" min="1" max="9" step="0.5" value="6.5" aria-label="Listening バンド">
+              <input type="number" id="num-bl" min="1" max="9" step="0.5" value="6.5" aria-label="Listening バンド数値">
+            </div>
+            <div class="bc-row__sub"><span>40問の目安：27〜29問正解</span><span>0.5刻み</span></div>
+          </div>
+
+          <div class="bc-row" style="margin-bottom:14px">
+            <div class="bc-row__head">
+              <span class="bc-row__label">Reading（リーディング）</span>
+              <span class="bc-row__meta" id="out-br">Band 6.5</span>
+            </div>
+            <div class="bc-row__ctrl">
+              <input type="range" id="in-br" min="1" max="9" step="0.5" value="6.5" aria-label="Reading バンド">
+              <input type="number" id="num-br" min="1" max="9" step="0.5" value="6.5" aria-label="Reading バンド数値">
+            </div>
+            <div class="bc-row__sub"><span>Academic 40問目安：27〜29問正解</span><span>0.5刻み</span></div>
+          </div>
+
+          <div class="bc-row" style="margin-bottom:14px">
+            <div class="bc-row__head">
+              <span class="bc-row__label">Writing（ライティング）</span>
+              <span class="bc-row__meta" id="out-bw">Band 6.0</span>
+            </div>
+            <div class="bc-row__ctrl">
+              <input type="range" id="in-bw" min="1" max="9" step="0.5" value="6.0" aria-label="Writing バンド">
+              <input type="number" id="num-bw" min="1" max="9" step="0.5" value="6.0" aria-label="Writing バンド数値">
+            </div>
+            <div class="bc-row__sub"><span>Task 1（1/3）＋ Task 2（2/3）の重み付け</span><span>0.5刻み</span></div>
+          </div>
+
+          <div class="bc-row">
+            <div class="bc-row__head">
+              <span class="bc-row__label">Speaking（スピーキング）</span>
+              <span class="bc-row__meta" id="out-bs">Band 6.0</span>
+            </div>
+            <div class="bc-row__ctrl">
+              <input type="range" id="in-bs" min="1" max="9" step="0.5" value="6.0" aria-label="Speaking バンド">
+              <input type="number" id="num-bs" min="1" max="9" step="0.5" value="6.0" aria-label="Speaking バンド数値">
+            </div>
+            <div class="bc-row__sub"><span>流暢さ・語彙・文法・発音の4基準均等評価</span><span>0.5刻み</span></div>
+          </div>
+        </div>
+
+        <!-- Raw Score Mode Inputs -->
+        <div id="bc-panel-raw" class="bc-hidden">
+          <div class="bc-row" style="margin-bottom:14px">
+            <div class="bc-row__head">
+              <span class="bc-row__label">Listening 正答数（40問中）</span>
+              <span class="bc-row__meta" id="out-rl">28 / 40 → Band 6.5</span>
+            </div>
+            <div class="bc-row__ctrl">
+              <input type="range" id="in-rl" min="0" max="40" step="1" value="28" aria-label="Listening 正答数">
+              <input type="number" id="num-rl" min="0" max="40" step="1" value="28" aria-label="Listening 正答数数値">
+            </div>
+            <div class="bc-row__sub"><span>Academic / General 共通</span><span id="sub-rl">正答率 70%</span></div>
+          </div>
+
+          <div class="bc-row" style="margin-bottom:14px">
+            <div class="bc-row__head">
+              <span class="bc-row__label" id="lbl-rr">Reading（Academic）正答数（40問中）</span>
+              <span class="bc-row__meta" id="out-rr">28 / 40 → Band 6.5</span>
+            </div>
+            <div class="bc-row__ctrl">
+              <input type="range" id="in-rr" min="0" max="40" step="1" value="28" aria-label="Reading 正答数">
+              <input type="number" id="num-rr" min="0" max="40" step="1" value="28" aria-label="Reading 正答数数値">
+            </div>
+            <div class="bc-row__sub"><span id="mod-rr-note">Academic換算基準</span><span id="sub-rr">正答率 70%</span></div>
+          </div>
+
+          <div class="bc-row" style="margin-bottom:14px">
+            <div class="bc-row__head">
+              <span class="bc-row__label">Writing 予想・目標バンド</span>
+              <span class="bc-row__meta" id="out-rw">Band 6.0</span>
+            </div>
+            <div class="bc-row__ctrl">
+              <input type="range" id="in-rw" min="1" max="9" step="0.5" value="6.0" aria-label="Writing 予想バンド">
+              <input type="number" id="num-rw" min="1" max="9" step="0.5" value="6.0" aria-label="Writing 予想バンド数値">
+            </div>
+            <div class="bc-row__sub"><span>自己採点や過去スコアを入力</span><span>0.5刻み</span></div>
+          </div>
+
+          <div class="bc-row">
+            <div class="bc-row__head">
+              <span class="bc-row__label">Speaking 予想・目標バンド</span>
+              <span class="bc-row__meta" id="out-rs">Band 6.0</span>
+            </div>
+            <div class="bc-row__ctrl">
+              <input type="range" id="in-rs" min="1" max="9" step="0.5" value="6.0" aria-label="Speaking 予想バンド">
+              <input type="number" id="num-rs" min="1" max="9" step="0.5" value="6.0" aria-label="Speaking 予想バンド数値">
+            </div>
+            <div class="bc-row__sub"><span>自己採点や過去スコアを入力</span><span>0.5刻み</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="bc-result" aria-live="polite">
+        <span class="bc-badge is-mid" id="res-badge">交換留学・海外大学院 基準圏</span>
+        <div>
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:4px">IELTS Overall バンドスコア</div>
+          <div class="bc-score-main">
+            <span class="bc-score-num" id="res-overall">6.5</span>
+            <span class="bc-score-den" id="res-avg">4技能平均 6.25（.25切り上げ）</span>
+          </div>
+        </div>
+        <p class="bc-diff" id="res-next">あと合計 +2.0 で Overall 7.0 に到達します</p>
+
+        <div class="bc-bars">
+          <div class="bc-bar-item">
+            <div class="bc-bar-item__top"><span>Listening</span><span id="bar-l-txt">6.5 / 9.0</span></div>
+            <div class="bc-bar-track"><div class="bc-bar-fill" id="bar-l" style="width:72%"></div></div>
+          </div>
+          <div class="bc-bar-item">
+            <div class="bc-bar-item__top"><span>Reading</span><span id="bar-r-txt">6.5 / 9.0</span></div>
+            <div class="bc-bar-track"><div class="bc-bar-fill" id="bar-r" style="width:72%"></div></div>
+          </div>
+          <div class="bc-bar-item">
+            <div class="bc-bar-item__top"><span>Writing</span><span id="bar-w-txt">6.0 / 9.0</span></div>
+            <div class="bc-bar-track"><div class="bc-bar-fill" id="bar-w" style="width:67%"></div></div>
+          </div>
+          <div class="bc-bar-item">
+            <div class="bc-bar-item__top"><span>Speaking</span><span id="bar-s-txt">6.0 / 9.0</span></div>
+            <div class="bc-bar-track"><div class="bc-bar-fill" id="bar-s" style="width:67%"></div></div>
+          </div>
+        </div>
+
+        <div class="bc-meta-box">
+          <div>CEFR目安：<strong id="res-cefr">B2上位（準C1）</strong></div>
+          <div>他試験換算：<strong id="res-equiv">TOEIC 820〜880 / 英検準1級上位 / TOEFL 79〜93</strong></div>
+        </div>
+
+        <div class="bc-rec">
+          <p class="bc-rec__title" id="rec-title">次に伸ばすべき最優先技能：Writing / Speaking</p>
+          <p class="bc-rec__text" id="rec-text">まずは1技能を+0.5〜+1.0引き上げる計画が効率的です。LexSophiaの無料演習で型を固めましょう。</p>
+          <a class="bc-rec__btn" id="rec-btn" href="/ielts/writing-practice/">Writing 無料演習を解く →</a>
+        </div>
+
+        <div class="bc-actions">
+          <button type="button" class="bc-copy-btn" id="bc-copy">結果をテキストコピー</button>
+          <button type="button" class="bc-copy-btn" id="bc-reset">6.5モデル値に戻す</button>
+        </div>
+      </aside>
+    </div>
+    <p class="bc-note">※Overallの算出はIELTS公式の0.5刻み丸めルール（.25→.5 / .75→次の整数）に厳密準拠しています。L/R素点→バンド換算は公式サンプル・一般的傾向に基づく目安であり、試験回により1〜2問前後する場合があります。</p>
+  </section>
+
+  <section class="section">
+    <h2>IELTS Overall スコアの端数処理（丸めルール）早見表</h2>
+    <p>IELTSのOverallは、4技能（各0.5刻み）の合計を4で割った平均値から、以下の公式ルールで決まります。<strong>平均の小数部が「.25」または「.75」になれば切り上がる</strong>ため、狙うOverallより「合計で0.5〜1.0点低くても届く」設計になっています。</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>目標 Overall</th><th>必要な4技能合計（最小）</th><th>4技能平均（最小）</th><th>代表的な配分例（L / R / W / S）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>5.5</strong></td><td>21.0</td><td>5.25</td><td>5.5 / 5.5 / 5.0 / 5.0</td></tr>
+          <tr><td><strong>6.0</strong></td><td>23.0</td><td>5.75</td><td>6.0 / 6.0 / 5.5 / 5.5</td></tr>
+          <tr><td><strong>6.5</strong></td><td>25.0</td><td>6.25</td><td>6.5 / 6.5 / 6.0 / 6.0（または 7.0 / 6.5 / 6.0 / 5.5）</td></tr>
+          <tr><td><strong>7.0</strong></td><td>27.0</td><td>6.75</td><td>7.5 / 7.0 / 6.5 / 6.0（または 7.0 / 7.0 / 6.5 / 6.5）</td></tr>
+          <tr><td><strong>7.5</strong></td><td>29.0</td><td>7.25</td><td>8.0 / 7.5 / 7.0 / 6.5</td></tr>
+          <tr><td><strong>8.0</strong></td><td>31.0</td><td>7.75</td><td>8.5 / 8.0 / 7.5 / 7.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Listening・Reading（40問）正答数 → Bandスコア換算目安表</h2>
+    <p>ListeningはAcademic・General共通、Readingはモジュール別に換算基準が異なります。自己採点の目安として活用してください。</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Band目安</th><th>Listening（40問中）</th><th>Academic Reading（40問中）</th><th>General Reading（40問中）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>8.5</strong></td><td>37〜38問</td><td>37〜38問</td><td>39問</td></tr>
+          <tr><td><strong>8.0</strong></td><td>35〜36問</td><td>35〜36問</td><td>37〜38問</td></tr>
+          <tr><td><strong>7.5</strong></td><td>32〜34問</td><td>33〜34問</td><td>36問</td></tr>
+          <tr><td><strong>7.0</strong></td><td>30〜31問</td><td>30〜32問</td><td>34〜35問</td></tr>
+          <tr><td><strong>6.5</strong></td><td>26〜29問</td><td>27〜29問</td><td>32〜33問</td></tr>
+          <tr><td><strong>6.0</strong></td><td>23〜25問</td><td>23〜26問</td><td>30〜31問</td></tr>
+          <tr><td><strong>5.5</strong></td><td>18〜22問</td><td>19〜22問</td><td>27〜29問</td></tr>
+          <tr><td><strong>5.0</strong></td><td>16〜17問</td><td>15〜18問</td><td>23〜26問</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>よくある質問（FAQ）</h2>
+    <details>
+      <summary>IELTSのOverallスコアは小数点以下をどう丸めますか？</summary>
+      <p>4技能の平均が .25 のときは .5 に切り上げ、.75 のときは次の整数に切り上げます。一方で .125 は .0 へ、.625 は .5 へ切り捨てられます。たとえば「6.5 / 6.5 / 6.0 / 6.0」は平均 6.25 なので Overall 6.5 になります。</p>
+    </details>
+    <details>
+      <summary>IELTS Listening・Readingは40問中何問正解すればBand 6.5になりますか？</summary>
+      <p>一般的な目安として、Listening は 26〜29問、Academic Reading は 27〜29問で Band 6.5 相当になります。まずは約7割（28問）を安定して取るのが6.5突破の王道です。</p>
+    </details>
+    <details>
+      <summary>Overallをあと0.5上げるにはどの技能を伸ばすのが最短ですか？</summary>
+      <p>短期間でスコアを動かしやすいのは <strong>Listening と Reading</strong> です。4技能平均が .125（例：6.125）なら、いずれか1技能を +0.5 するだけで切り上げライン（6.25 → Overall 6.5）に届きます。一方、海外大学院などでは「全技能6.0以上（各技能の足切り）」が課される場合もあるため、出願要件もあわせて確認しましょう。</p>
+    </details>
+    <details>
+      <summary>1技能だけ低い場合は One Skill Retake で上げられますか？</summary>
+      <p>はい。コンピューター版 IELTS 受験後60日以内であれば、1技能だけ再受験できる <a href="/ielts/one-skill-retake/">IELTS One Skill Retake</a> が利用できます（出願先大学がOSRを認めているかは事前確認が必要です）。</p>
+    </details>
+  </section>
+
+  <nav class="seo-cluster" aria-label="IELTS対策コンテンツ一覧">
+    <p class="seo-cluster__title">LexSophia IELTS対策ライブラリ</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>無料体験演習＆ツール</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/ielts/">IELTS対策トップ（総合ハブ）</a></li>
+          <li><a href="/ielts/listening-practice/">IELTS Listening 無料ミニ演習（5問・音声付）</a></li>
+          <li><a href="/ielts/reading-practice/">IELTS Reading 無料演習</a></li>
+          <li><a href="/ielts/writing-practice/">IELTS Writing 無料演習（Task 1・Task 2）</a></li>
+          <li><a href="/ielts/speaking-practice/">IELTS Speaking 無料模擬演習（音声＆タイマー）</a></li>
+          <li><a href="/toeic-eiken-ielts/">TOEIC・英検・IELTS・TEAP 4試験スコア換算表</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>バンド別攻略・比較ガイド</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/ielts/band-score/">IELTS バンドスコア（5.5〜7.0）目安と対策ガイド</a></li>
+          <li><a href="/ielts/band-65-guide/">IELTS Band 6.5攻略｜4技能配分とL/R必要正答数</a></li>
+          <li><a href="/ielts/target-scores/">留学・院試のIELTS目標スコア目安</a></li>
+          <li><a href="/ielts/one-skill-retake/">IELTS One Skill Retake（1技能再受験）とは？</a></li>
+          <li><a href="/ielts/vs-toeic/">IELTS と TOEIC の違い・換算比較</a></li>
+          <li><a href="/ielts/vs-toefl/">IELTS と TOEFL iBT の違い・留学の選び方</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</main>
+
+<footer class="lx-hub-footer">
+  <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
+  <p class="lx-hub-footer__note">IELTS は British Council、IDP: IELTS Australia および Cambridge University Press &amp; Assessment の登録商標です。本ツールはLexSophiaが独自に作成した非公式の学習シミュレーターです。</p>
+  <div class="lx-hub-footer__nav">
+    <a href="/">TOEICトップ</a>
+    <a href="/teap/">TEAPトップ</a>
+    <a href="/eiken/">英検トップ</a>
+    <a href="/ielts/">IELTSトップ</a>
+    <a href="/privacy/">プライバシーポリシー・利用規約</a>
+  </div>
+  <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
+</footer>
+
+<script>
+(function(){
+  var mode = 'band';
+  var rMod = 'academic';
+
+  function roundIelts(avg){
+    return Math.round(avg * 2) / 2;
+  }
+
+  function rawToListeningBand(n){
+    if(n >= 39) return 9.0;
+    if(n >= 37) return 8.5;
+    if(n >= 35) return 8.0;
+    if(n >= 32) return 7.5;
+    if(n >= 30) return 7.0;
+    if(n >= 26) return 6.5;
+    if(n >= 23) return 6.0;
+    if(n >= 18) return 5.5;
+    if(n >= 16) return 5.0;
+    if(n >= 13) return 4.5;
+    if(n >= 10) return 4.0;
+    if(n >= 8)  return 3.5;
+    if(n >= 6)  return 3.0;
+    if(n >= 4)  return 2.5;
+    return 2.0;
+  }
+
+  function rawToReadingBand(n, mod){
+    if(mod === 'general'){
+      if(n >= 40) return 9.0;
+      if(n >= 39) return 8.5;
+      if(n >= 37) return 8.0;
+      if(n >= 36) return 7.5;
+      if(n >= 34) return 7.0;
+      if(n >= 32) return 6.5;
+      if(n >= 30) return 6.0;
+      if(n >= 27) return 5.5;
+      if(n >= 23) return 5.0;
+      if(n >= 19) return 4.5;
+      if(n >= 15) return 4.0;
+      if(n >= 12) return 3.5;
+      if(n >= 9)  return 3.0;
+      return 2.5;
+    }
+    if(n >= 39) return 9.0;
+    if(n >= 37) return 8.5;
+    if(n >= 35) return 8.0;
+    if(n >= 33) return 7.5;
+    if(n >= 30) return 7.0;
+    if(n >= 27) return 6.5;
+    if(n >= 23) return 6.0;
+    if(n >= 19) return 5.5;
+    if(n >= 15) return 5.0;
+    if(n >= 13) return 4.5;
+    if(n >= 10) return 4.0;
+    if(n >= 8)  return 3.5;
+    if(n >= 6)  return 3.0;
+    return 2.5;
+  }
+
+  var EQUIV = {
+    '9.0': {cefr:'C2（ネイティブ同等）', eq:'TOEIC 990 / 英検1級上位 / TOEFL 118〜120', badge:'最上位・ネイティブ相当圏', cls:'is-high'},
+    '8.5': {cefr:'C2', eq:'TOEIC 970〜990 / 英検1級上位 / TOEFL 115〜117', badge:'最難関大学院・研究職レベル', cls:'is-high'},
+    '8.0': {cefr:'C1上位〜C2', eq:'TOEIC 950〜990 / 英検1級合格圏 / TOEFL 110〜114', badge:'世界トップ校・プロフェッショナル圏', cls:'is-high'},
+    '7.5': {cefr:'C1', eq:'TOEIC 920〜960 / 英検1級レベル / TOEFL 102〜109', badge:'難関海外大学院・MBA 余裕圏', cls:'is-high'},
+    '7.0': {cefr:'C1', eq:'TOEIC 870〜930 / 英検1級〜準1級上位 / TOEFL 94〜101', badge:'海外大学院・難関学部 基準圏', cls:'is-high'},
+    '6.5': {cefr:'B2上位（準C1）', eq:'TOEIC 820〜880 / 英検準1級上位 / TOEFL 79〜93', badge:'交換留学・海外大学院 定番基準圏', cls:'is-mid'},
+    '6.0': {cefr:'B2', eq:'TOEIC 740〜820 / 英検準1級レベル / TOEFL 60〜78', badge:'海外大学学部・交換留学 基準圏', cls:'is-mid'},
+    '5.5': {cefr:'B2下位', eq:'TOEIC 650〜740 / 英検2級上位〜準1級 / TOEFL 46〜59', badge:'語学留学・大学ファウンデーション圏', cls:'is-base'},
+    '5.0': {cefr:'B1', eq:'TOEIC 550〜650 / 英検2級レベル / TOEFL 35〜45', badge:'基礎定着・まずは5.5〜6.0を目指す段階', cls:'is-base'}
+  };
+
+  function getEquiv(ov){
+    var k = ov.toFixed(1);
+    if(EQUIV[k]) return EQUIV[k];
+    return {cefr:'A2〜B1未満', eq:'TOEIC 〜550 / 英検準2級〜2級', badge:'基礎固め・まずは5.0〜5.5を目指す段階', cls:'is-base'};
+  }
+
+  var REC_MAP = {
+    L: {name:'Listening', href:'/ielts/listening-practice/', btn:'Listening ミニ演習（5問・音声付）を解く →', tip:'設問の先読みとパラフレーズ（言い換え）への慣れが最短で0.5〜1.0伸びるポイントです。'},
+    R: {name:'Reading', href:'/ielts/reading-practice/', btn:'Reading 無料演習を解く →', tip:'T/F/NGの見分け方とスキャニング手順を固めると、60分完走と正答率アップに直結します。'},
+    W: {name:'Writing', href:'/ielts/writing-practice/', btn:'Writing 無料演習（Task 1・2）を解く →', tip:'配点が2倍のTask 2の構成テンプレとパラフレーズ語彙を固定するのが6.0〜6.5突破の近道です。'},
+    S: {name:'Speaking', href:'/ielts/speaking-practice/', btn:'Speaking 模擬演習（音声＆2分タイマー）を試す →', tip:'Part 2の1分メモの型とPart 3の理由展開フレーズを声に出して定着させましょう。'}
+  };
+
+  function bindPair(rangeId, numId, min, max, step){
+    var r = document.getElementById(rangeId);
+    var n = document.getElementById(numId);
+    r.addEventListener('input', function(){ n.value = r.value; render(); });
+    n.addEventListener('input', function(){
+      var v = parseFloat(n.value);
+      if(isNaN(v)) return;
+      if(v < min) v = min;
+      if(v > max) v = max;
+      v = Math.round(v / step) * step;
+      r.value = v;
+      render();
+    });
+  }
+
+  bindPair('in-bl','num-bl',1,9,0.5);
+  bindPair('in-br','num-br',1,9,0.5);
+  bindPair('in-bw','num-bw',1,9,0.5);
+  bindPair('in-bs','num-bs',1,9,0.5);
+  bindPair('in-rl','num-rl',0,40,1);
+  bindPair('in-rr','num-rr',0,40,1);
+  bindPair('in-rw','num-rw',1,9,0.5);
+  bindPair('in-rs','num-rs',1,9,0.5);
+
+  document.querySelectorAll('.bc-tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      mode = btn.dataset.mode;
+      document.querySelectorAll('.bc-tab').forEach(function(b){
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+      document.getElementById('bc-panel-band').classList.toggle('bc-hidden', mode !== 'band');
+      document.getElementById('bc-panel-raw').classList.toggle('bc-hidden', mode !== 'raw');
+      document.getElementById('bc-mod-tabs').classList.toggle('bc-hidden', mode !== 'raw');
+      render();
+    });
+  });
+
+  document.querySelectorAll('.bc-subtab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      rMod = btn.dataset.mod;
+      document.querySelectorAll('.bc-subtab').forEach(function(b){
+        b.classList.toggle('is-active', b === btn);
+      });
+      document.getElementById('lbl-rr').textContent = rMod === 'academic'
+        ? 'Reading（Academic）正答数（40問中）'
+        : 'Reading（General Training）正答数（40問中）';
+      document.getElementById('mod-rr-note').textContent = rMod === 'academic'
+        ? 'Academic換算基準'
+        : 'General Training換算基準';
+      render();
+    });
+  });
+
+  var lastSummary = '';
+
+  function render(){
+    var L, R, W, S;
+    if(mode === 'band'){
+      L = parseFloat(document.getElementById('in-bl').value);
+      R = parseFloat(document.getElementById('in-br').value);
+      W = parseFloat(document.getElementById('in-bw').value);
+      S = parseFloat(document.getElementById('in-bs').value);
+      document.getElementById('out-bl').textContent = 'Band ' + L.toFixed(1);
+      document.getElementById('out-br').textContent = 'Band ' + R.toFixed(1);
+      document.getElementById('out-bw').textContent = 'Band ' + W.toFixed(1);
+      document.getElementById('out-bs').textContent = 'Band ' + S.toFixed(1);
+    } else {
+      var rl = parseInt(document.getElementById('in-rl').value, 10);
+      var rr = parseInt(document.getElementById('in-rr').value, 10);
+      L = rawToListeningBand(rl);
+      R = rawToReadingBand(rr, rMod);
+      W = parseFloat(document.getElementById('in-rw').value);
+      S = parseFloat(document.getElementById('in-rs').value);
+      document.getElementById('out-rl').textContent = rl + ' / 40 → Band ' + L.toFixed(1);
+      document.getElementById('sub-rl').textContent = '正答率 ' + Math.round(rl / 40 * 100) + '%';
+      document.getElementById('out-rr').textContent = rr + ' / 40 → Band ' + R.toFixed(1);
+      document.getElementById('sub-rr').textContent = '正答率 ' + Math.round(rr / 40 * 100) + '%';
+      document.getElementById('out-rw').textContent = 'Band ' + W.toFixed(1);
+      document.getElementById('out-rs').textContent = 'Band ' + S.toFixed(1);
+    }
+
+    var sum = L + R + W + S;
+    var avg = sum / 4;
+    var ov = roundIelts(avg);
+
+    var frac = avg - Math.floor(avg);
+    var roundNote = '';
+    if(Math.abs(frac - 0.25) < 0.001) roundNote = '（.25切り上げ）';
+    else if(Math.abs(frac - 0.75) < 0.001) roundNote = '（.75切り上げ）';
+    else if(Math.abs(frac - 0.125) < 0.001 || Math.abs(frac - 0.625) < 0.001) roundNote = '（端数切り捨て）';
+    else roundNote = '（端数なし）';
+
+    document.getElementById('res-overall').textContent = ov.toFixed(1);
+    document.getElementById('res-avg').textContent = '4技能平均 ' + avg.toFixed(3).replace(/0+$/, '').replace(/\.$/, '.0') + roundNote;
+
+    var eq = getEquiv(ov);
+    var badge = document.getElementById('res-badge');
+    badge.textContent = eq.badge;
+    badge.className = 'bc-badge ' + eq.cls;
+    document.getElementById('res-cefr').textContent = eq.cefr;
+    document.getElementById('res-equiv').textContent = eq.eq;
+
+    // Next +0.5 shortest path
+    var nextEl = document.getElementById('res-next');
+    if(ov >= 9.0){
+      nextEl.textContent = '最高スコア Band 9.0 に到達しています！';
+    } else {
+      var targetOv = ov + 0.5;
+      var neededAvg = targetOv - 0.25;
+      var neededSum = neededAvg * 4;
+      var delta = Math.max(0.5, Math.round((neededSum - sum) * 2) / 2);
+      var steps = Math.round(delta / 0.5);
+      nextEl.textContent = 'あと合計 +' + delta.toFixed(1) + '（0.5刻み×' + steps + '回）で Overall ' + targetOv.toFixed(1) + ' に切り上がります';
+    }
+
+    var skills = [['l', L], ['r', R], ['w', W], ['s', S]];
+    skills.forEach(function(it){
+      document.getElementById('bar-' + it[0] + '-txt').textContent = it[1].toFixed(1) + ' / 9.0';
+      document.getElementById('bar-' + it[0]).style.width = Math.min(100, Math.round(it[1] / 9 * 100)) + '%';
+    });
+
+    // Weakest skill recommendation
+    var arr = [{k:'L',v:L},{k:'R',v:R},{k:'W',v:W},{k:'S',v:S}];
+    arr.sort(function(a,b){ return a.v - b.v; });
+    var weak = REC_MAP[arr[0].k];
+    document.getElementById('rec-title').textContent = '最優先で底上げすべき技能：' + weak.name + '（Band ' + arr[0].v.toFixed(1) + '）';
+    document.getElementById('rec-text').textContent = weak.tip;
+    var rbtn = document.getElementById('rec-btn');
+    rbtn.href = weak.href;
+    rbtn.textContent = weak.btn;
+
+    lastSummary = '【IELTS Bandスコア計算結果】Overall ' + ov.toFixed(1) + '（L:' + L.toFixed(1) + ' / R:' + R.toFixed(1) + ' / W:' + W.toFixed(1) + ' / S:' + S.toFixed(1) + '｜平均' + avg.toFixed(2) + '）https://mylexsophia.com/ielts/band-calculator/';
+  }
+
+  document.getElementById('bc-copy').addEventListener('click', function(){
+    var btn = this;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(function(){
+        btn.textContent = 'コピーしました ✓';
+        setTimeout(function(){ btn.textContent = '結果をテキストコピー'; }, 1800);
+      });
+    }
+  });
+
+  document.getElementById('bc-reset').addEventListener('click', function(){
+    document.getElementById('in-bl').value = document.getElementById('num-bl').value = 6.5;
+    document.getElementById('in-br').value = document.getElementById('num-br').value = 6.5;
+    document.getElementById('in-bw').value = document.getElementById('num-bw').value = 6.0;
+    document.getElementById('in-bs').value = document.getElementById('num-bs').value = 6.0;
+    document.getElementById('in-rl').value = document.getElementById('num-rl').value = 28;
+    document.getElementById('in-rr').value = document.getElementById('num-rr').value = 28;
+    document.getElementById('in-rw').value = document.getElementById('num-rw').value = 6.0;
+    document.getElementById('in-rs').value = document.getElementById('num-rs').value = 6.0;
+    render();
+  });
+
+  render();
+})();
+</script>
+<script src="/assets/lexsophia-shell.js?v=12" defer></script>
+</body>
+</html>
