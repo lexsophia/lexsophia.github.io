@@ -122,14 +122,51 @@ def verify_seo() -> None:
                 inlinks[norm] += 1
                 seen_out.add(norm)
 
+        ld_types = set()
         for ld in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', s, re.S | re.I):
             try:
-                json.loads(ld)
+                obj = json.loads(ld)
+                def _walk_types(o):
+                    if isinstance(o, dict):
+                        t = o.get("@type")
+                        if isinstance(t, str):
+                            ld_types.add(t)
+                        elif isinstance(t, list):
+                            ld_types.update(t)
+                        if isinstance(o.get("@graph"), list):
+                            for it in o["@graph"]:
+                                _walk_types(it)
+                    elif isinstance(o, list):
+                        for it in o:
+                            _walk_types(it)
+                _walk_types(obj)
             except Exception as e:
                 ERRORS.append(f"Invalid JSON-LD in {rel}: {e}")
 
         if is_noindex:
             continue
+
+        # Canonical & essential OG / Twitter tags
+        expected_canon = "https://mylexsophia.com" + url_path
+        mc = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\'](.*?)["\']', s, re.I)
+        check(bool(mc) and mc.group(1).strip() == expected_canon, f"Canonical missing or mismatch in {rel}")
+        for prop in ("og:title", "og:description", "og:image", "og:url"):
+            check(bool(re.search(rf'<meta[^>]+property=["\']{prop}["\'][^>]+content=["\'][^"\']+["\']', s, re.I)),
+                  f"Missing {prop} in {rel}")
+        check(bool(re.search(r'<meta[^>]+name=["\']twitter:card["\']', s, re.I)), f"Missing twitter:card in {rel}")
+
+        # Core JSON-LD entities
+        check("Organization" in ld_types, f"Missing Organization JSON-LD in {rel}")
+        check("WebSite" in ld_types, f"Missing WebSite JSON-LD in {rel}")
+        if url_path != "/":
+            check("BreadcrumbList" in ld_types, f"Missing BreadcrumbList JSON-LD in {rel}")
+
+        # Affiliate disclosure & rel=sponsored hygiene (AFFILIATE.md)
+        if re.search(r'amazon\.co\.jp|amzn\.to|lexsophia-22', s, re.I):
+            check("アフィリエイトリンク" in s or "Amazonアソシエイト" in s,
+                  f"Affiliate link without disclosure in {rel}")
+            for am in re.finditer(r'<a\b[^>]*href=["\'][^"\']*(?:amazon\.co\.jp|amzn\.to)[^"\']*["\'][^>]*>', s, re.I):
+                check("sponsored" in am.group(0).lower(), f"Affiliate link missing rel=sponsored in {rel}")
 
         mt = re.search(r"<title>(.*?)</title>", s, re.S | re.I)
         check(bool(mt), f"Missing <title> in {rel}")
@@ -147,9 +184,17 @@ def verify_seo() -> None:
             check(d not in descs, f"Duplicate meta description in {rel} and {descs.get(d)}")
             descs[d] = rel
 
+    # llms.txt sync with sitemap.xml
+    llms_path = ROOT / "llms.txt"
+    check(llms_path.exists(), "llms.txt missing")
+    if llms_path.exists():
+        llms_urls = set(re.findall(r'https://mylexsophia\.com/[^\s\)]*', llms_path.read_text(encoding="utf-8")))
+        for loc in sorted(sm_locs - llms_urls):
+            ERRORS.append(f"sitemap.xml URL missing from llms.txt: {loc}")
+
     for url_path, cnt in inlinks.items():
         if url_path != "/":
-            check(cnt >= 1, f"Orphan page (0 inbound internal links): {url_path}")
+            check(cnt >= 3, f"Weak internal linking (<3 inbound links, has {cnt}): {url_path}")
 
 
 def main() -> int:
