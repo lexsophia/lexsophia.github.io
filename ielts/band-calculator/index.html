@@ -610,14 +610,20 @@
     lastSummary = '【IELTS Bandスコア計算結果】Overall ' + ov.toFixed(1) + '（L:' + L.toFixed(1) + ' / R:' + R.toFixed(1) + ' / W:' + W.toFixed(1) + ' / S:' + S.toFixed(1) + '｜平均' + avg.toFixed(2) + '）https://mylexsophia.com/ielts/band-calculator/';
   }
 
-  document.getElementById('bc-copy').addEventListener('click', function(){
-    var btn = this;
+  function copyText(text, btn, orig){
+    function done(){ btn.textContent = 'コピーしました ✓'; setTimeout(function(){ btn.textContent = orig; }, 1800); }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(lastSummary).then(function(){
-        btn.textContent = 'コピーしました ✓';
-        setTimeout(function(){ btn.textContent = '結果をテキストコピー'; }, 1800);
-      });
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
     }
+  }
+  document.getElementById('bc-copy').addEventListener('click', function(){
+    copyText(lastSummary, this, '結果をテキストコピー');
   });
 
   document.getElementById('bc-reset').addEventListener('click', function(){

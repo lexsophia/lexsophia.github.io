@@ -510,14 +510,20 @@
     lastSummary = '【TEAPスコア判定結果】合計 ' + total + '/400（R:' + R + ' / L:' + L + ' / W:' + W + ' / S:' + S + '｜' + cefrTxt + '）https://mylexsophia.com/teap/score-calculator/';
   }
 
-  document.getElementById('tc-copy').addEventListener('click', function(){
-    var btn = this;
+  function copyText(text, btn, orig){
+    function done(){ btn.textContent = 'コピーしました ✓'; setTimeout(function(){ btn.textContent = orig; }, 1800); }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(lastSummary).then(function(){
-        btn.textContent = 'コピーしました ✓';
-        setTimeout(function(){ btn.textContent = '結果をテキストコピー'; }, 1800);
-      });
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
     }
+  }
+  document.getElementById('tc-copy').addEventListener('click', function(){
+    copyText(lastSummary, this, '結果をテキストコピー');
   });
 
   document.getElementById('tc-reset').addEventListener('click', function(){

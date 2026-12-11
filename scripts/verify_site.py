@@ -122,6 +122,10 @@ def verify_seo() -> None:
                 inlinks[norm] += 1
                 seen_out.add(norm)
 
+        for src in re.findall(r'src=["\'](/[^"\'#?]+)[#?"\']', s):
+            t_src = ROOT / src.lstrip("/")
+            check(t_src.exists(), f"Broken local asset src in {rel}: {src}")
+
         ld_types = set()
         for ld in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', s, re.S | re.I):
             try:
