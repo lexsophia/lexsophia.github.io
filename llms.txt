@@ -84,6 +84,7 @@
 - [TOEIC リスニング・リーディングの平均点差（337 vs 279）と理想バランス](https://mylexsophia.com/toeic-lr-balance/)
 - [TOEIC Part 3 図表問題（グラフ・地図・スケジュール）の解き方完全ガイド](https://mylexsophia.com/toeic-part3-graph/)
 - [TOEIC Part 5 を10分以内で解くコツ・時間短縮ガイド](https://mylexsophia.com/toeic-part5-time/)
+- [TOEIC Part 7 チャット問題の解き方｜意図問題タップ練習](https://mylexsophia.com/toeic-part7-chat/): 4人のチャットで同じ人が2つ提案する引っかかり例から、That works for me.の根拠をタップで追う練習
 - [TOEIC Part 7 ダブルパッセージの解き方｜根拠を2か所探す練習](https://mylexsophia.com/toeic-part7-double/): クーポン条件とレシート購入日の2か所をタップして突き合わせる2文書照合演習
 - [TOEIC Part 7 トリプルパッセージ攻略｜1セット6分の時間配分と解く順番](https://mylexsophia.com/toeic-part7-triple/)
 - [TOEIC リーディングが時間内に終わらない原因と対策（時間配分・塗り絵ライン）](https://mylexsophia.com/toeic-reading-speed/)

@@ -140,6 +140,43 @@
   </ul>
 </section>
 
+<section class="section" id="sec-recovery">
+  <h2>答えに詰まったら？聞き返し方と立て直し方（音声で練習）</h2>
+  <p>英検2級の面接で一番もったいないのは<strong>「黙り込んでしまうこと」</strong>です。下の2場面を音声で聞き、聞き返しと身近な例での立て直しを体験してみましょう。</p>
+
+  <div style="display:grid;gap:14px;margin-top:12px">
+    <article class="card" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:16px;padding:18px">
+      <span class="badge">場面1 · 質問が聞こえなかったとき</span>
+      <h3 style="margin:8px 0 6px">沈黙せず「聞き返しフレーズ」を選ぶ</h3>
+      <p style="margin:0 0 10px;font-size:13.5px;color:#334155">まずは面接官の速めの質問を聞き、自然な聞き返しを1つ選んでみましょう（1回の聞き直しは減点になりにくいです）。</p>
+      <div class="teap-card-actions" style="margin-bottom:10px">
+        <button type="button" class="btn" id="ek-rec-play1" style="padding:7px 14px;font-size:13px">▶ 面接官の質問を聞く（速め）</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="ek-reask-btns">
+        <button type="button" class="btn alt" data-reask="Could you say that again, please?" style="padding:7px 12px;font-size:13px">Could you say that again, please?</button>
+        <button type="button" class="btn alt" data-reask="Pardon me?" style="padding:7px 12px;font-size:13px">Pardon me?</button>
+        <button type="button" class="btn alt" data-reask="Could you speak a little more slowly, please?" style="padding:7px 12px;font-size:13px">Could you speak more slowly?</button>
+      </div>
+      <p id="ek-reask-res" style="margin:10px 0 0;font-size:13.5px;font-weight:700;color:#065f46" hidden></p>
+    </article>
+
+    <article class="card" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:16px;padding:18px">
+      <span class="badge">場面2 · 理由は浮かばないが答えたいとき</span>
+      <h3 style="margin:8px 0 6px">「身近な例」を1つ選んで立て直す</h3>
+      <p style="margin:0 0 10px;font-size:13.5px;color:#334155">質問：<em>“Do you think more people will buy local food in the future?”</em><br>立派な社会論が浮かばなくても、身近な例を1つ選べば2文で答え切れます。</p>
+      <div class="teap-card-actions" style="margin-bottom:10px">
+        <button type="button" class="btn" id="ek-rec-play2" style="padding:7px 14px;font-size:13px">▶ 質問音声を聞く</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="ek-idea-btns">
+        <button type="button" class="btn alt" data-idea="0" style="padding:7px 12px;font-size:13px">① 自分の買い物・スーパーの例</button>
+        <button type="button" class="btn alt" data-idea="1" style="padding:7px 12px;font-size:13px">② 家族の健康・食卓の例</button>
+        <button type="button" class="btn alt" data-idea="2" style="padding:7px 12px;font-size:13px">③ 学校の給食・地域イベントの例</button>
+      </div>
+      <div id="ek-idea-res" style="margin:10px 0 0;padding:12px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;font-size:13.5px;line-height:1.65" hidden></div>
+    </article>
+  </div>
+</section>
+
 <section class="section">
   <h2>二次面接でよくあるミス</h2>
   <ul>
@@ -226,6 +263,65 @@
   <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
 </footer>
 <script src="/assets/lexsophia-progress.js"></script>
+<script>
+(function(){
+  function speak(txt, rate){
+    if(!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'en-US';
+    u.rate = rate || 1.0;
+    window.speechSynthesis.speak(u);
+  }
+  var q1 = 'Some people say that young people spend too much time watching videos online. What do you think about that?';
+  var q2 = 'Do you think more people will buy local food in the future?';
+  var IDEAS = [
+    {
+      en: 'Yes. Well, let me see... Today, many supermarkets have a special corner for local vegetables. For example, I often buy fresh tomatoes grown near my town because they taste great.',
+      ja: 'はい。ええと…最近は多くのスーパーに地元野菜の専用コーナーがあります。例えば、私はよく町内で育った新鮮なトマトを買います。とてもおいしいからです。'
+    },
+    {
+      en: 'Yes. Well, let me think... More families care about food safety nowadays. For example, my mother prefers local fruit because she wants to know where our food comes from.',
+      ja: 'はい。えーと…最近は食の安全を気にする家族が増えています。例えば、私の母は食べ物がどこで作られたか知りたいので、地元の果物を好んで買います。'
+    },
+    {
+      en: 'Yes. For example, my school uses local rice for lunch, and our town holds a weekend farmers market. So I think more people will enjoy buying local food.',
+      ja: 'はい。例えば私の学校では給食に地元のお米を使っていますし、町では週末に朝市も開かれます。だからもっと多くの人が地元の食材を買うと思います。'
+    }
+  ];
+
+  var p1 = document.getElementById('ek-rec-play1');
+  if(p1) p1.addEventListener('click', function(){ speak(q1, 1.15); });
+  var p2 = document.getElementById('ek-rec-play2');
+  if(p2) p2.addEventListener('click', function(){ speak(q2, 0.98); });
+
+  var rBtns = document.getElementById('ek-reask-btns');
+  var rRes = document.getElementById('ek-reask-res');
+  if(rBtns && rRes){
+    rBtns.addEventListener('click', function(e){
+      var b = e.target.closest('[data-reask]');
+      if(!b) return;
+      var phrase = b.dataset.reask;
+      rRes.hidden = false;
+      rRes.innerHTML = '◎ 良い聞き返しです！<em>“' + phrase + '”</em> と声に出したあと、面接官がゆっくり言い直す音声を確認しましょう。';
+      speak(q1, 0.85);
+    });
+  }
+
+  var iBtns = document.getElementById('ek-idea-btns');
+  var iRes = document.getElementById('ek-idea-res');
+  if(iBtns && iRes){
+    iBtns.addEventListener('click', function(e){
+      var b = e.target.closest('[data-idea]');
+      if(!b) return;
+      var item = IDEAS[Number(b.dataset.idea)];
+      iRes.hidden = false;
+      iRes.innerHTML = '<strong>声に出して言ってみよう（つなぎ言葉＋身近な例）：</strong><br><em>' + item.en + '</em><br><span style="color:#475569;font-size:13px">' + item.ja + '</span>';
+      speak(item.en, 0.95);
+    });
+  }
+})();
+</script>
 <script src="/assets/lexsophia-shell.js?v=12" defer></script>
 </body>
 </html>
