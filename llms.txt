@@ -100,8 +100,10 @@
 - [TOEIC Part 2 対策｜間接応答・変化球パターンを迷わず選ぶ3段階](https://mylexsophia.com/articles/part2-indirect-responses/)
 - [TOEIC Part 3 先読みのコツ｜3問を先に見て聞く場所を予約する方法](https://mylexsophia.com/articles/part3-three-question-preview/)
 - [TOEIC Part 4 対策｜アナウンス・留守電の「話の型」から重要情報を取るコツ](https://mylexsophia.com/articles/part4-structure-listening/)
+- [TOEIC Part 5 空欄の前後だけで何問解ける？｜体感クイズ](https://mylexsophia.com/articles/part5-blank-window/): 空欄の前後だけを見て即決できる品詞問題と全文が必要な意味問題の違いを5問で体感
 - [TOEIC Part 5 品詞問題の解き方｜空欄の前後だけで5秒〜20秒で解くコツ](https://mylexsophia.com/articles/part5-parts-of-speech/)
 - [TOEIC Part 6 対策｜文挿入・接続副詞・時制を前後2文のつながりで解く](https://mylexsophia.com/articles/part6-context-and-sentence-insertion/)
+- [TOEIC Part 7 メールは下から読むと速い？｜順番切替練習](https://mylexsophia.com/articles/part7-reverse-reading/): 日程変更は最新返信から、元の目的は冒頭から読む順番切替を同じメールで体感
 - [TOEIC Part 7 長文読解のコツ｜「根拠探し」と「言い換え（パラフレーズ）」攻略法](https://mylexsophia.com/articles/part7-evidence-and-paraphrase/)
 - [TOEIC 1ヶ月（30日）短期集中勉強法｜診断から本番までつなぐ4週間スケジュール](https://mylexsophia.com/articles/thirty-day-toeic-plan/)
 
@@ -161,6 +163,7 @@
 - [TEAPスコア目標目安（225・260・300点）と大学入試での活用戦略](https://mylexsophia.com/teap/score-target/)
 - [上智大学 TEAPスコア利用方式 vs 共通テスト併用方式の違い・選び方](https://mylexsophia.com/teap/sophia-teap-vs-kyotsu/)
 - [TEAP Speaking 形式解説（Part 1〜4）と面接対策ガイド](https://mylexsophia.com/teap/speaking-guide/)
+- [TEAP面接、質問が浮かばないときは相手の一語を拾える？](https://mylexsophia.com/teap/speaking-follow-up/): 面接官の一語を拾って重複しないフォローアップ質問を返す練習
 - [TEAP Speaking Part 2｜自分から質問するロールプレイ練習](https://mylexsophia.com/teap/speaking-part2/): 4場面カードを選んで30秒準備・60秒発話タイマー・録音再生で練習できるPart 2専用トレーナー
 - [TEAP Speaking 模擬面接（Part 1〜4・音声＆録音対応）](https://mylexsophia.com/teap/speaking/)
 - [TEAP 4技能の勉強順・対策ロードマップ（1ヶ月〜3ヶ月）](https://mylexsophia.com/teap/study-plan/)
@@ -197,6 +200,7 @@
 - [英検 準1級・2級 二次面接（スピーキング）頻出フレーズ集](https://mylexsophia.com/eiken/speaking-phrases/)
 - [英検 準1級・2級 二次試験（面接）模擬面接アプリ](https://mylexsophia.com/eiken/speaking/)
 - [英検準1級・2級 合格に向けた勉強順・対策ロードマップ（1ヶ月〜3ヶ月）](https://mylexsophia.com/eiken/study-plan/)
+- [英検2級の要約、“for example”の後はどこまで削れる？](https://mylexsophia.com/eiken/summary-trim-practice/): 削ってよい具体例と残すべき結論を原文タップで見分ける英文要約練習
 - [英検 準1級・2級 新形式「英文要約問題」攻略ガイド｜語数目安・減点回避・言い換え手順](https://mylexsophia.com/eiken/summary-writing/)
 - [英検 準1級・2級 語彙（大問1）攻略ガイド](https://mylexsophia.com/eiken/vocab-guide/)
 - [英検（準1級・2級）とTOEICの違い・選び方](https://mylexsophia.com/eiken/vs-toeic/)
@@ -214,6 +218,7 @@
 - [IELTS Academic 試験形式・バンドスコア目安・対策ガイド](https://mylexsophia.com/ielts/)
 - [IELTS Listening 対策ガイド｜先読み＆ミス防止](https://mylexsophia.com/ielts/listening-guide/)
 - [IELTS Listening「地図・図表問題」の攻略法｜方角・位置表現と先読み手順](https://mylexsophia.com/ielts/listening-map-guide/)
+- [IELTS Listening“sorry”が聞こえたら答えを書き換える？｜音声クイズ](https://mylexsophia.com/ielts/listening-sorry-trap/): 訂正(Tuesday, sorry, Thursday)と確認(Sorry, did you say Tuesday?)を音声で聞き比べるクイズ
 - [IELTS Academic Listening ミニ体験演習（5問・音声＆解説つき）](https://mylexsophia.com/ielts/listening-practice/)
 - [IELTS One Skill Retake とは｜1技能だけ再受験できる制度・料金・注意点](https://mylexsophia.com/ielts/one-skill-retake/)
 - [IELTS Reading 対策ガイド｜時間配分＆T/F/NG攻略](https://mylexsophia.com/ielts/reading-guide/)
