@@ -25,6 +25,13 @@
     <span class="lx-conv-cefr" id="conv-cefr">CEFR B2（中上級）</span>
   </div>
 
+  <label>持っている成績 <select id="conv-source"><option value="toeic">TOEIC L&amp;R</option><option value="eiken">英検</option><option value="teap">TEAP</option><option value="ielts">IELTS Academic</option></select></label>
+  <div id="conv-reverse" hidden>
+    <label>級・スコア帯 <select id="conv-band"></select></label>
+    <p id="conv-equivalent" aria-live="polite"></p>
+    <small>下のCEFR対照表に基づく学習用の目安です。</small>
+  </div>
+  <div id="conv-forward">
   <div class="lx-conv-presets" role="group" aria-label="目標プリセット">
     <button type="button" class="lx-conv-preset" data-preset="600">就活標準（TOEIC 600）</button>
     <button type="button" class="lx-conv-preset is-active" data-preset="785">上智・GMARCH（TEAP 309 / 準1級）</button>
@@ -55,6 +62,7 @@
       <a class="lx-tool-pill" href="/eiken/">英検診断 →</a>
     </div>
   </div>
+  </div>
 </section>
 
 <section class="section">
@@ -62,7 +70,7 @@
   <p>各試験は測定する技能数（TOEIC L&amp;Rは2技能、TEAP・英検・IELTSは4技能）や語彙ジャンル（ビジネス vs 学術・社会問題）が異なるため「完全な等価換算」はできませんが、CEFR（ヨーロッパ言語共通参照枠）上のレベル帯を軸にすると以下の位置関係になります。</p>
   <div class="seo-table-wrap"><table class="seo-table">
     <thead><tr><th>CEFR目安</th><th>TOEIC L&amp;R</th><th>TEAP（4技能）</th><th>英検</th><th>IELTS Academic</th><th>実力・活用イメージ</th></tr></thead>
-    <tbody>
+    <tbody id="comparison-bands">
       <tr><td><strong>C1（熟練）</strong></td><td><strong>945〜990点</strong></td><td><strong>375〜400点</strong></td><td><strong>1級</strong></td><td><strong>7.0〜8.0</strong></td><td>外資・国際機関・海外大学院レベル</td></tr>
       <tr><td><strong>B2上位</strong></td><td><strong>860〜940点</strong></td><td><strong>335〜374点</strong></td><td><strong>準1級（上位）</strong></td><td><strong>6.0〜6.5</strong></td><td>海外部門・総合商社・欧米大学留学の基準帯</td></tr>
       <tr><td><strong>B2初〜中位</strong></td><td><strong>785〜855点</strong></td><td><strong>309〜334点</strong></td><td><strong>準1級</strong></td><td><strong>5.5〜6.0</strong></td><td>上智・GMARCH外部利用、ビジネス実務で強い水準</td></tr>
@@ -151,6 +159,27 @@
       update(range.value);
     });
   });
+  const source = document.getElementById('conv-source');
+  const bands = document.getElementById('conv-band');
+  const rows = Array.from(document.querySelectorAll('#comparison-bands tr'));
+  function showEquivalent() {
+    const cells = rows[Number(bands.value)].cells;
+    document.getElementById('conv-equivalent').textContent =
+      cells[0].textContent + 'の目安：TOEIC L&R ' + cells[1].textContent +
+      ' ／ TEAP ' + cells[2].textContent + ' ／ 英検 ' + cells[3].textContent +
+      ' ／ IELTS ' + cells[4].textContent;
+  }
+  source.addEventListener('change', () => {
+    const forward = source.value === 'toeic';
+    document.getElementById('conv-forward').hidden = !forward;
+    document.getElementById('conv-reverse').hidden = forward;
+    document.getElementById('conv-cefr').hidden = !forward;
+    if (forward) return;
+    const column = { teap: 2, eiken: 3, ielts: 4 }[source.value];
+    bands.replaceChildren(...rows.map((row, i) => new Option(row.cells[column].textContent, i)));
+    showEquivalent();
+  });
+  bands.addEventListener('change', showEquivalent);
   update(range.value);
 })();
 </script>

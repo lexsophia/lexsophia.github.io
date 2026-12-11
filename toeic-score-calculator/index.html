@@ -21,11 +21,11 @@
   <div class="calc-box">
     <div class="calc-sliders">
       <div class="calc-field">
-        <label for="calc-l"><span>Listening 正解数</span><b id="calc-l-val">72 / 100問</b></label>
+        <label for="calc-l"><span>Listening 正解数</span></label><input aria-label="Listening 正解数を直接入力" id="calc-l-val" type="number" min="0" max="100" step="1" inputmode="numeric" style="width:5em;font-size:16px" value="72"> / 100問
         <input type="range" class="calc-range" id="calc-l" min="0" max="100" value="72">
       </div>
       <div class="calc-field">
-        <label for="calc-r"><span>Reading 正解数</span><b id="calc-r-val">64 / 100問</b></label>
+        <label for="calc-r"><span>Reading 正解数</span></label><input aria-label="Reading 正解数を直接入力" id="calc-r-val" type="number" min="0" max="100" step="1" inputmode="numeric" style="width:5em;font-size:16px" value="64"> / 100問
         <input type="range" class="calc-range" id="calc-r" min="0" max="100" value="64">
       </div>
     </div>
@@ -39,16 +39,17 @@
   <p class="small">※公式TOEIC® L&amp;R本番は「1問＝5点」ではなく、試験回ごとの統計的等化（Equating）で算出されるため、素点からの一律換算とは一致しません。また『公式問題集』付属のテスト別換算範囲とも異なる、当サイト独自の学習用推定値です。</p>
 </section>
 <section class="section">
-  <h2>目標スコア別・必要正答率の目安早見表（200問中）</h2>
+  <h2>目標スコア別・正解数の配分例（200問中）</h2>
+  <p>Listeningの正解数がReadingより約8問多い場合に、推定スコアが目標に届く組み合わせを示します。</p>
   <div class="seo-table-wrap"><table class="seo-table">
-    <thead><tr><th>目標スコア</th><th>全体の正答率目安</th><th>Listening正解目安（100問中）</th><th>Reading正解目安（100問中）</th><th>対策ガイド</th></tr></thead>
+    <thead><tr><th>目標スコア</th><th>合計（200問中）</th><th>Listening正解目安（100問中）</th><th>Reading正解目安（100問中）</th><th>対策ガイド</th></tr></thead>
     <tbody>
-      <tr><td><strong>500点</strong></td><td>約53〜57%</td><td>56〜60問（約260点）</td><td>50〜54問（約240点）</td><td><a href="/toeic-500-guide/">500点ガイド</a></td></tr>
-      <tr><td><strong>600点</strong></td><td>約62〜66%</td><td>66〜70問（約325点）</td><td>58〜62問（約275点）</td><td><a href="/toeic-600-guide/">600点ガイド</a></td></tr>
-      <tr><td><strong>730点</strong></td><td>約74〜78%</td><td>78〜82問（約400点）</td><td>70〜74問（約330点）</td><td><a href="/toeic-700-guide/">700点ガイド</a></td></tr>
-      <tr><td><strong>800点</strong></td><td>約81〜84%</td><td>84〜88問（約435点）</td><td>76〜80問（約365点）</td><td><a href="/toeic-800-guide/">800点ガイド</a></td></tr>
-      <tr><td><strong>860点（Aランク）</strong></td><td>約86〜89%</td><td>89〜92問（約460点）</td><td>82〜86問（約400点）</td><td><a href="/toeic-800-guide/">860点ガイド</a></td></tr>
-      <tr><td><strong>900点</strong></td><td>約90〜93%</td><td>92〜95問（約475点）</td><td>88〜91問（約425点）</td><td><a href="/toeic-900-guide/">900点ガイド</a></td></tr>
+      <tr data-target="500"><td><strong>500点</strong></td><td>112問</td><td>60問</td><td>52問</td><td><a href="/toeic-500-guide/">500点ガイド</a></td></tr>
+      <tr data-target="600"><td><strong>600点</strong></td><td>127問</td><td>68問</td><td>59問</td><td><a href="/toeic-600-guide/">600点ガイド</a></td></tr>
+      <tr data-target="730"><td><strong>730点</strong></td><td>147問</td><td>78問</td><td>69問</td><td><a href="/toeic-700-guide/">700点ガイド</a></td></tr>
+      <tr data-target="800"><td><strong>800点</strong></td><td>160問</td><td>84問</td><td>76問</td><td><a href="/toeic-800-guide/">800点ガイド</a></td></tr>
+      <tr data-target="860"><td><strong>860点（Aランク）</strong></td><td>171問</td><td>90問</td><td>81問</td><td><a href="/toeic-800-guide/">860点ガイド</a></td></tr>
+      <tr data-target="900"><td><strong>900点</strong></td><td>178問</td><td>93問</td><td>85問</td><td><a href="/toeic-900-guide/">900点ガイド</a></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -72,8 +73,8 @@
   function update() {
     const lr = Number(lRange.value);
     const rr = Number(rRange.value);
-    lVal.textContent = lr + ' / 100問';
-    rVal.textContent = rr + ' / 100問';
+    lVal.value = lr;
+    rVal.value = rr;
     const est = rawModel.estimateFromRaw(lr, rr);
     const ls = est.lScore;
     const rs = est.rScore;
@@ -95,6 +96,20 @@
     }
   }
 
+  document.querySelectorAll('tr[data-target]').forEach(row => {
+    const { lRaw, rRaw } = rawModel.exampleForTarget(Number(row.dataset.target));
+    row.cells[1].textContent = (lRaw + rRaw) + '問';
+    row.cells[2].textContent = lRaw + '問';
+    row.cells[3].textContent = rRaw + '問';
+  });
+  for (const [field, slider] of [[lVal, lRange], [rVal, rRange]]) {
+    field.addEventListener('input', () => {
+      if (field.value === '' || !field.validity.valid) return;
+      slider.value = field.value;
+      update();
+    });
+    field.addEventListener('blur', () => { field.value = slider.value; });
+  }
   lRange.addEventListener('input', update);
   rRange.addEventListener('input', update);
   update();

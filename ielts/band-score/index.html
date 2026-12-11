@@ -240,7 +240,7 @@
   const ids = ['ic-l', 'ic-r', 'ic-w', 'ic-s'];
   const defaults = [6.5, 6.5, 6.0, 6.0];
   const opts = [];
-  for (let v = 4.0; v <= 9.0; v += 0.5) opts.push(v.toFixed(1));
+  for (let v = 1.0; v <= 9.0; v += 0.5) opts.push(v.toFixed(1));
   ids.forEach(function (id, idx) {
     const sel = document.getElementById(id);
     if (!sel) return;
