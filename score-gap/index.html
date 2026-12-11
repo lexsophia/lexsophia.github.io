@@ -1,20 +1,82 @@
 <!doctype html>
-<html lang="ja"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>スコアギャップ診断｜4試験のCEFRと次の目標 | LexSophia</title>
-<meta name="description" content="TEAP・英検CSE・TOEIC L&amp;R・IELTSの現在地を確認。次のCEFRまでの点差と学習順を表示します。">
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>スコアギャップ診断｜4試験のCEFRと次の目標まであと何点？ | LexSophia</title>
+<meta name="description" content="TEAP・英検CSE・TOEIC L&amp;R（技能別）・IELTSの現在地とCEFRレベル、次のバンド下限および上智・早稲田など2027年度大学基準までの点差とおすすめ学習順を公式出典ベースで即時診断。">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://mylexsophia.com/score-gap/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-assets/style.css?v=5">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
+<link rel="stylesheet" href="/teap/assets/teap.css?v=5">
 <style>
-#choices {display:flex;flex-wrap:wrap;gap:.5rem}
-#choices button,input,select {font:inherit;padding:.6rem;border:1px solid #94a3b8;border-radius:.5rem;background:white}
-#choices button[aria-pressed=true],form button {background:#163552;color:white}
-#fields label {display:block;margin:1rem 0}
-#fields input,#fields select {display:block;margin-top:.3rem;max-width:100%}
-form button {font:inherit;border:0;border-radius:.5rem;padding:.7rem 1.5rem}
-#result:empty {display:none}
-</style></head><body>
+  .sg-app{background:#fff;border:1px solid rgba(15,23,42,.1);border-radius:20px;padding:24px;box-shadow:0 8px 26px rgba(15,23,42,.05);margin-top:18px}
+  .sg-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:start}
+  #choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  #choices button{font:inherit;font-size:13.5px;font-weight:700;padding:9px 16px;border:1px solid #cbd5e1;border-radius:999px;background:#f8fafc;color:#334155;cursor:pointer;transition:all .15s}
+  #choices button[aria-pressed="true"]{background:#163552;border-color:#163552;color:#fff;box-shadow:0 4px 12px rgba(22,53,82,.22)}
+  #fields{display:grid;gap:12px}
+  #fields label{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:#0f172a;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin:0}
+  #fields input,#fields select{font-family:var(--font-num,'Geist','Noto Sans JP',sans-serif);font-size:15px;font-weight:700;padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;width:100%;max-width:100%}
+  #fields details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px}
+  #fields details summary{font-size:13.5px;font-weight:700;color:#334155;cursor:pointer}
+  #fields details label{background:#fff;margin-top:10px}
+  .sg-guide-note{font-size:12.5px;line-height:1.6;color:#475569;margin:0;padding:10px 12px;background:#eff6ff;border-left:3px solid #0058b8;border-radius:8px}
+  .sg-submit{margin-top:14px;width:100%;font:inherit;font-size:15px;font-weight:800;border:0;border-radius:12px;padding:12px 18px;background:#0058b8;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(0,88,184,.2)}
+  .sg-submit:hover{background:#004a9b}
+  #result:empty{display:none}
+  .sg-res-card{background:#0f172a;color:#fff;border-radius:18px;padding:22px;display:grid;gap:14px}
+  .sg-res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .sg-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#38bdf8;color:#082f49;font-family:var(--font-num,'Geist',sans-serif);font-size:12.5px;font-weight:800}
+  .sg-badge--note{background:rgba(255,255,255,.14);color:#e2e8f0}
+  .sg-cefr-now{margin:0;font-size:28px;font-weight:800;line-height:1.2;color:#fff}
+  .sg-cefr-now small{font-size:13px;font-weight:700;color:#fcd34d;margin-left:6px}
+  .sg-gap-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+  .sg-gap-main{margin:0;font-family:var(--font-num,'Geist','Noto Sans JP',sans-serif);font-size:18px;font-weight:800;color:#fcd34d}
+  .sg-gap-sub{margin:0;font-size:13px;line-height:1.6;color:#cbd5e1}
+  .sg-block{border-top:1px solid rgba(255,255,255,.12);padding-top:12px;display:grid;gap:8px}
+  .sg-block h3{margin:0;font-size:14px;font-weight:800;color:#93c5fd;letter-spacing:.02em}
+  .sg-block p{margin:0;font-size:13px;line-height:1.65;color:#e2e8f0}
+  .sg-block strong{color:#fff}
+  .sg-steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:13.5px}
+  .sg-steps a{color:#7dd3fc;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .sg-disclaimer{margin:0;font-size:11.5px;line-height:1.6;color:#94a3b8;border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
+  .sg-error{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:14px;padding:14px 16px;font-size:13.5px;font-weight:700}
+  .sg-empty{background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:18px;padding:28px 20px;text-align:center;color:#64748b;font-size:13.5px;line-height:1.7}
+  @media(max-width:820px){.sg-grid{grid-template-columns:1fr}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="スコアギャップ診断｜4試験のCEFRと次の目標まであと何点？ | LexSophia">
+<meta property="og:description" content="TEAP・英検CSE・TOEIC L&amp;R・IELTSの現在地（CEFR）、次の目標や上智・早稲田2027年度基準までの点差と学習順を公式出典ベースで即時診断。">
+<meta property="og:url" content="https://mylexsophia.com/score-gap/">
+<meta property="og:image" content="https://mylexsophia.com/score-gap/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="スコアギャップ診断｜4試験のCEFRと次の目標まであと何点？ | LexSophia">
+<meta name="twitter:description" content="TEAP・英検CSE・TOEIC L&amp;R・IELTSの現在地と2027年度大学基準までの点差を公式出典ベースで即時診断。">
+<meta name="twitter:image" content="https://mylexsophia.com/score-gap/ogp.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"4試験スコア換算","item":"https://mylexsophia.com/toeic-eiken-ielts/"},{"@type":"ListItem","position":3,"name":"スコアギャップ診断"}]},{"@type":"WebApplication","name":"英語外部試験スコア 逆引き・目標ギャップ診断","url":"https://mylexsophia.com/score-gap/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","image":"https://mylexsophia.com/score-gap/ogp.png","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"上智大学のTEAPスコア利用方式に出願基準点（足切り）はありますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。2027年度一般選抜のTEAPスコア利用方式には全学部・全学科で出願基準点（足切り）はなく、提出スコアを学科別配点（100・150・200点）に換算して評価します。一方、共通テスト利用方式のみなし得点（B2で180点）や併用方式の加点（B2で+20点）の目標ラインとしてCEFR B2（TEAP 309 / 英検CSE 2300 / IELTS 5.5）が重要な目安になります。"}},{"@type":"Question","name":"TOEIC L&Rはなぜ合計スコアではなくListeningとReadingを別々に入力するのですか？","acceptedAnswer":{"@type":"Answer","text":"ETSおよびIIBCが公表しているCEFR対照表は、合計点ではなくListening・Readingそれぞれの技能別推奨最低スコア（例：B2はL 400以上かつR 385以上）で定義されているためです。片方の技能だけが不足しているボトルネックを正確に表示するために技能別入力を採用しています。"}},{"@type":"Question","name":"早稲田大学（文学部・文化構想学部）の2027年度英語4技能利用方式の基準は？","acceptedAnswer":{"@type":"Answer","text":"2027年度入試の出願基準は、英検CSE 2200以上かつ各技能500以上、TEAP 280以上かつ各技能65以上、IELTS 5.5以上かつ各技能5.0以上です。なお2028年度入試からはTEAPが対象外になることが公式に予告されています。"}},{"@type":"Question","name":"本ツールの数値はどこを出典としていますか？","acceptedAnswer":{"@type":"Answer","text":"日本英語検定協会（TEAP・英検CSE公式対照表）、IELTS公式資料、IIBC・ETS標準設定研究、および上智大学・早稲田大学・立教大学の2027年度公式要項・案内ページで検証できた数値のみを採用しています。"}}]}]}</script>
+</head>
+<body data-exam="toeic">
+<a class="skip" href="#main">本文へ</a>
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -22,41 +84,184 @@ form button {font:inherit;border:0;border-radius:.5rem;padding:.7rem 1.5rem}
       <a href="/">TOEICトップ</a>
       <a href="/teap/">TEAPトップ</a>
       <a href="/eiken/">英検トップ</a>
-      <a href="/toeic-eiken-ielts/">4試験換算</a>
-      <a class="cta" href="/">無料診断</a>
+      <a href="/ielts/">IELTSトップ</a>
+      <a class="cta" href="/toeic-eiken-ielts/">4試験換算</a>
     </nav>
   </div>
 </header>
-<main class="container" id="main"><section class="hero"><h1>スコアギャップ診断</h1><p>成績表のスコアから、現在のCEFRと次の目標までの点差を確認できます。</p></section>
-<section class="section"><h2>試験とスコアを選ぶ</h2><div id="choices" role="group" aria-label="試験"></div>
-<form><div id="fields"></div><button>診断する</button></form><noscript>診断にはJavaScriptを有効にしてください。</noscript></section>
-<section class="section" id="result" aria-live="polite"></section>
-<section class="section"><h2>関連ツール・公式資料</h2>
-<p><a href="/toeic-eiken-ielts/">スライダーで4試験を比較する</a> ／ <a href="/toeic-vs-teap/">TOEICとTEAPの選び方</a></p>
-<p>最終確認: 2026年12月</p>
-<ul>
-<li><a href="https://www.eiken.or.jp/teap/group/pdf/teap-score-cefr.pdf">TEAPとCEFRの調査報告</a></li>
-<li><a href="https://www.eiken.or.jp/ielts/merit/">英検協会の試験対照表</a></li>
-<li><a href="https://www.eiken.or.jp/cse/">英検CSEスコア</a></li>
-<li><a href="https://www.eiken.or.jp/eiken/2025newgrade/index.html">準2級プラス</a></li>
-<li><a href="https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr">IELTSとCEFR</a></li>
-<li><a href="https://www.iibc-global.org/toeic/official_data.html">IIBC対照表</a></li>
-<li><a href="https://www.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf">ETS標準設定研究</a></li>
-<li><a href="https://adm.sophia.ac.jp/jpn/gakubu_ippan_ad/teap_riyohoshiki/">上智大学TEAP利用方式</a></li>
-<li><a href="https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/10/2027_ippan_youkou1028.pdf">上智大学2027年度要項</a></li>
-<li><a href="https://www.waseda.jp/flas/hss/assets/uploads/2026/01/2027_CMSHSS_admissions.pdf">早稲田大学2027年度基準</a></li>
-<li><a href="https://www.rikkyo.ac.jp/admissions/faq/admissions01.html">立教大学一般入試FAQ</a></li>
-</ul>
-</section></main>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main class="container" id="main">
+  <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span>›</span><a href="/toeic-eiken-ielts/">4試験スコア換算</a><span>›</span><span>スコアギャップ診断</span></nav>
+
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · OFFICIAL CEFR SCORE GAP</p>
+    <h1>スコアギャップ診断<br>4試験のCEFR現在地と次の目標まであと何点？</h1>
+    <p class="lead">TEAP・英検CSE・TOEIC L&amp;R（技能別）・IELTSの成績表スコアから、現在のCEFRレベル、次のバンド下限や上智・早稲田（2027年度）基準までの距離、優先すべき学習順を公式出典ベースで即時算出します。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="221" height="320" decoding="async">
+  </section>
+
+  <section class="sg-app" aria-label="スコアギャップ診断アプリ">
+    <h2 style="margin:0 0 12px;font-size:18px">1. 試験とスコアを選ぶ</h2>
+    <div id="choices" role="group" aria-label="試験を選択"></div>
+    <div class="sg-grid">
+      <form id="sg-form">
+        <div id="fields"></div>
+        <button type="submit" class="sg-submit">現在地とギャップを診断する →</button>
+        <noscript><p class="sg-error" style="margin-top:12px">診断にはJavaScriptを有効にしてください。</p></noscript>
+      </form>
+      <div id="result" aria-live="polite">
+        <div class="sg-empty">左のフォームにスコアを入力して「現在地とギャップを診断する」を押すと、CEFRレベル・次の目標までの点差・2027年度大学基準との距離・おすすめ学習順がここに表示されます。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sec-cefr-table">
+    <h2 id="sec-cefr-table">公式出典ベースの CEFR 対応基準一覧</h2>
+    <p>本ツールでは、各試験実施団体の公式資料で検証できた数値のみを使用しています。TOEIC L&amp;R は ETS の標準設定研究に基づく技能別推奨最低スコア（ガイドライン）であり、合計点ではなく L/R それぞれの達成で判定します。</p>
+    <div style="overflow-x:auto">
+      <table class="teap-table">
+        <thead>
+          <tr>
+            <th>CEFR</th>
+            <th>TEAP（合計 /400）</th>
+            <th>英検 CSE（4技能総合）</th>
+            <th>IELTS（Overall）</th>
+            <th>TOEIC L&amp;R（技能別目安：L / R）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>C2</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>8.5 – 9.0</td>
+            <td>設定なし（測定上限はC1相当）</td>
+          </tr>
+          <tr>
+            <td><strong>C1</strong></td>
+            <td>375 – 400</td>
+            <td>2600 ～</td>
+            <td>7.0 – 8.0</td>
+            <td>L 490以上 / R 455以上</td>
+          </tr>
+          <tr>
+            <td><strong>B2</strong></td>
+            <td>309 – 374</td>
+            <td>2300 ～</td>
+            <td>5.5 – 6.5</td>
+            <td>L 400以上 / R 385以上</td>
+          </tr>
+          <tr>
+            <td><strong>B1</strong></td>
+            <td>225 – 308</td>
+            <td>1950 ～</td>
+            <td>4.0 – 5.0</td>
+            <td>L 275以上 / R 275以上</td>
+          </tr>
+          <tr>
+            <td><strong>A2</strong></td>
+            <td>135 – 224</td>
+            <td>1700 ～</td>
+            <td>—</td>
+            <td>L 110以上 / R 115以上</td>
+          </tr>
+          <tr>
+            <td><strong>A1</strong></td>
+            <td>—</td>
+            <td>1400 ～</td>
+            <td>—</td>
+            <td>L 60以上 / R 60以上</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">※IELTSの境界バンド（5.0 / 6.5 / 8.0）は公式資料でも境界域（borderline）とされています。また TOEIC L&amp;R について ETS は最低スコアの厳密な運用を推奨していません。</p>
+  </section>
+
+  <section class="section" aria-labelledby="sec-faq">
+    <h2 id="sec-faq">よくある質問（FAQ）</h2>
+    <details>
+      <summary>上智大学のTEAPスコア利用方式に出願基準点（足切り）はありますか？</summary>
+      <p>いいえ。2027年度一般選抜のTEAPスコア利用方式には全学部・全学科で出願基準点（足切り）はなく、提出スコアを学科別配点（100・150・200点）に換算して合否判定に使います。一方、共通テスト利用方式のみなし得点（B2で180点）や併用方式の加点（B2で+20点）の目標ラインとして CEFR B2（TEAP 309 / 英検CSE 2300 / IELTS 5.5）が重要な目安になります。</p>
+    </details>
+    <details>
+      <summary>TOEIC L&amp;Rはなぜ合計スコアではなくListeningとReadingを別々に入力するのですか？</summary>
+      <p>ETSおよびIIBCが公表しているCEFR対照表は、合計点ではなく Listening・Reading それぞれの技能別推奨最低スコア（例：B2はL 400以上かつR 385以上）で定義されているためです。弱い方の技能がボトルネックであることを正確に表示するために技能別入力を採用しています。</p>
+    </details>
+    <details>
+      <summary>早稲田大学（文学部・文化構想学部）の2027年度英語4技能利用方式の基準は？</summary>
+      <p>2027年度入試の出願基準は、英検CSE 2200以上かつ各技能500以上、TEAP 280以上かつ各技能65以上、IELTS 5.5以上かつ各技能5.0以上です。なお2028年度入試からはTEAPが対象外になることが公式に予告されています。</p>
+    </details>
+    <details>
+      <summary>本ツールの数値はどこを出典としていますか？</summary>
+      <p>下記の公式資料一覧（日本英語検定協会、IELTS公式資料、IIBC・ETS標準設定研究、上智大学・早稲田大学・立教大学の公式要項・案内ページ）で検証できた数値のみを採用しています。</p>
+    </details>
+  </section>
+
+  <section class="section" aria-labelledby="sec-sources">
+    <h2 id="sec-sources">公式出典・参照資料（最終確認: 2026年12月）</h2>
+    <ul>
+      <li><a href="https://www.eiken.or.jp/teap/group/pdf/teap-score-cefr.pdf" target="_blank" rel="noopener noreferrer">日本英語検定協会：TEAP4技能スコアとCEFRレベル対応付け 調査報告書</a></li>
+      <li><a href="https://www.eiken.or.jp/ielts/merit/" target="_blank" rel="noopener noreferrer">日本英語検定協会：他の資格・検定試験とCEFRとの比較対照表</a></li>
+      <li><a href="https://www.eiken.or.jp/cse/" target="_blank" rel="noopener noreferrer">日本英語検定協会：英検CSEスコアとは</a></li>
+      <li><a href="https://www.eiken.or.jp/eiken/2025newgrade/index.html" target="_blank" rel="noopener noreferrer">日本英語検定協会：英検 準2級プラス特設ページ</a></li>
+      <li><a href="https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr" target="_blank" rel="noopener noreferrer">IELTS公式：IELTS and the CEFR</a></li>
+      <li><a href="https://www.iibc-global.org/toeic/official_data.html" target="_blank" rel="noopener noreferrer">IIBC：公式データ・資料（CEFR対照表）</a></li>
+      <li><a href="https://www.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf" target="_blank" rel="noopener noreferrer">ETS：Mapping the TOEIC Tests on the CEFR（標準設定研究）</a></li>
+      <li><a href="https://adm.sophia.ac.jp/jpn/gakubu_ippan_ad/teap_riyohoshiki/" target="_blank" rel="noopener noreferrer">上智大学：TEAPスコア利用方式（一般選抜）</a></li>
+      <li><a href="https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/10/2027_ippan_youkou1028.pdf" target="_blank" rel="noopener noreferrer">上智大学：2027年度 一般選抜入学試験要項（PDF）</a></li>
+      <li><a href="https://www.waseda.jp/flas/hss/assets/uploads/2026/01/2027_CMSHSS_admissions.pdf" target="_blank" rel="noopener noreferrer">早稲田大学：文学部・文化構想学部 2027年度一般選抜基準（PDF）</a></li>
+      <li><a href="https://www.rikkyo.ac.jp/admissions/faq/admissions01.html" target="_blank" rel="noopener noreferrer">立教大学：一般入試よくある質問（英語外部試験）</a></li>
+    </ul>
+  </section>
+
+  <nav class="seo-cluster" aria-label="関連ツール・対策ライブラリ">
+    <p class="seo-cluster__title">LexSophia 4試験比較・無料ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>スコア比較・換算ツール</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/toeic-eiken-ielts/">4試験スコア換算シミュレーター（スライダー比較）</a></li>
+          <li><a href="/eiken/cse-calculator/">英検 CSEスコア計算・合格判定シミュレーター</a></li>
+          <li><a href="/toeic-average-score/">TOEIC 平均点比較ツール（公開テスト L/R別）</a></li>
+          <li><a href="/ielts/japan-average/">IELTS 日本人平均 4技能比較ツール</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>大学入試・試験の選び方</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/teap/sophia-teap-vs-kyotsu/">上智大学 TEAPスコア利用方式 vs 共通テスト併用方式</a></li>
+          <li><a href="/toeic-vs-teap/">TOEIC と TEAP の違い・選び方</a></li>
+          <li><a href="/eiken/cse-score/">英検CSEスコアの仕組みと合格ライン</a></li>
+          <li><a href="/teap/when-to-take/">TEAP いつ受ける？有効期限（2年度）と出願逆算</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</main>
+
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
-  <p class="lx-hub-footer__note">TOEIC®はETSの登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。本ページはLexSophia（上智発の英語学習ツール）が独自に作成した非公式の学習コンテンツであり、各試験実施団体の承認・公認を受けたものではありません。</p>
+  <p class="lx-hub-footer__note">TOEIC®はETSの登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。英検®は公益財団法人日本英語検定協会の登録商標です。本ページはLexSophia（上智発の英語学習ツール）が独自に作成した非公式の学習コンテンツであり、各試験実施団体の承認・公認を受けたものではありません。</p>
   <div class="lx-hub-footer__nav">
     <a href="/">TOEICトップ</a>
     <a href="/teap/">TEAPトップ</a>
     <a href="/eiken/">英検トップ</a>
+    <a href="/ielts/">IELTSトップ</a>
     <a href="/privacy/">プライバシーポリシー・利用規約</a>
   </div>
   <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
 </footer>
-<script src="diagnosis.js" defer></script><script src="/assets/lexsophia-shell.js?v=12" defer></script></body></html>
+<script src="diagnosis.js" defer></script>
+<script src="/assets/lexsophia-progress.js"></script>
+<script src="/assets/lexsophia-shell.js?v=12" defer></script>
+</body>
+</html>
