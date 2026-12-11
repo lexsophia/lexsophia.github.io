@@ -43,6 +43,7 @@
 - [TOEIC 650点のレベル・上位割合は？730点との差と就活での評価](https://mylexsophia.com/toeic-650-level/)
 - [TOEIC 700点から800点への勉強法｜上級者の壁を越える戦略](https://mylexsophia.com/toeic-700-800-gap/)
 - [TOEIC 700点は英検何級？2級・準1級とのレベル比較と違い（CEFR基準）](https://mylexsophia.com/toeic-700-eiken/)
+- [TOEIC 730点攻略｜必要正答数・Bランク評価と勉強法](https://mylexsophia.com/toeic-730-guide/): 就活・転職・昇進で定番のTOEIC 730点（IIBC Bランク）をL400+R330で突破する具体戦略
 - [TOEIC 700点台の勉強法｜捨て問判断と精度で800を目指す](https://mylexsophia.com/toeic-700-guide/)
 - [TOEIC 800点から900点への勉強法｜高得点者の壁を越える精度戦略](https://mylexsophia.com/toeic-800-900-gap/)
 - [TOEIC 800点・860点の勉強法｜700点台の壁を破りAランクへ届く戦略](https://mylexsophia.com/toeic-800-guide/)
@@ -155,6 +156,7 @@
 - [TEAP スコアの見方・4技能バランスと大学入試利用の確認ポイント](https://mylexsophia.com/teap/score-guide/)
 - [TEAP 成績表（スコアレポート）の再発行方法・料金・いつ届くかガイド](https://mylexsophia.com/teap/score-report/)
 - [TEAP スコア判定・大学別出願ラインチェッカー](https://mylexsophia.com/teap/score-calculator/): TEAP 4技能（計400点）からCEFR・英検換算、上智・立教・青学・明治・中央などの出願目安と弱点技能を即時判定
+- [TEAP利用大学・学部一覧とスコア目安｜上智・GMARCH](https://mylexsophia.com/teap/universities/): 上智・立教・青学・明治・中央・学習院・関西大などのTEAP利用方式と目標スコア目安一覧
 - [TEAPスコア目標目安（225・260・300点）と大学入試での活用戦略](https://mylexsophia.com/teap/score-target/)
 - [上智大学 TEAPスコア利用方式 vs 共通テスト併用方式の違い・選び方](https://mylexsophia.com/teap/sophia-teap-vs-kyotsu/)
 - [TEAP Speaking 形式解説（Part 1〜4）と面接対策ガイド](https://mylexsophia.com/teap/speaking-guide/)
@@ -178,6 +180,7 @@
 - [英検 準1級・2級 リスニング無料演習（音声＆和訳スクリプトつき）](https://mylexsophia.com/eiken/listening/)
 - [英検準1級リスニングの形式解説と対策・聞き取りのコツ](https://mylexsophia.com/eiken/listening/pre1/)
 - [英検 準1級・2級 新形式「英文要約」言い換え表現集](https://mylexsophia.com/eiken/paraphrase/)
+- [英検に落ちた原因分析＆次回一発合格リベンジ戦略](https://mylexsophia.com/eiken/fail-recovery/): 英検バンド差（-1〜-6）別の原因分析、一次免除・S-CBT活用の最短リベンジ手順
 - [英検 準1級・2級は何割で合格？正答率目安とCSE合格ライン解説](https://mylexsophia.com/eiken/pass-score/)
 - [英検 準1級・2級 15問レベル診断＆大問別演習](https://mylexsophia.com/eiken/practice/)
 - [英検準1級と2級の違い・レベル差とステップアップ勉強法](https://mylexsophia.com/eiken/pre1-vs-grade2/)
@@ -224,6 +227,7 @@
 - [IELTS と 英検（準1級・1級・2級）の違い・スコア比較｜大学入試・留学での使い分け](https://mylexsophia.com/ielts/vs-eiken/)
 - [IELTS と TOEFL iBT の違い・スコア換算表｜留学ではどっちを選ぶべき？](https://mylexsophia.com/ielts/vs-toefl/)
 - [IELTSとTOEICの違い・留学と就活での使い分けガイド](https://mylexsophia.com/ielts/vs-toeic/)
+- [IELTS Writing Task 1攻略｜グラフ・表・地図の型](https://mylexsophia.com/ielts/writing-task1-guide/): IELTS Academic Writing Task 1を20分・150語以上で書き切る4段落の型と図表別コツ
 - [IELTS Writing（Task 1・Task 2）対策ガイド](https://mylexsophia.com/ielts/writing-guide/)
 - [IELTS Writing 無料演習（Task 1・2 語数＆模範解答）](https://mylexsophia.com/ielts/writing-practice/)
 - [IELTS Writing Task 1 図表描写の頻出表現テンプレート集](https://mylexsophia.com/ielts/writing-task1-phrases/)

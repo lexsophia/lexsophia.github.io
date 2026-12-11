@@ -177,6 +177,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mylexsophia.com/toeic-730-guide/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mylexsophia.com/toeic-700-guide/</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
@@ -769,6 +775,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://mylexsophia.com/teap/universities/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mylexsophia.com/teap/score-target/</loc>
     <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
@@ -776,6 +788,12 @@
   <url>
     <loc>https://mylexsophia.com/ielts/listening-guide/</loc>
     <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/ielts/writing-task1-guide/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
@@ -886,6 +904,12 @@
   <url>
     <loc>https://mylexsophia.com/eiken/paraphrase/</loc>
     <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/eiken/fail-recovery/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
