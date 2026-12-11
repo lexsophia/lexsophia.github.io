@@ -3,6 +3,7 @@
 > 上智大学の学生が開発・運営する無料の英語学習プラットフォーム。TOEIC L&R・通常版TEAP・英検（準1級・2級・準2級プラス）・IELTS Academic の独自問題による無料診断・パート別演習・音声付き模擬練習・対策ガイドを登録不要でブラウザから利用できます。すべての問題・スコア目安は LexSophia が独自に作成した非公式の学習コンテンツです。
 
 ## 主要トップページ・共通ツール・診断・サイト情報
+- [スコアギャップ診断](https://mylexsophia.com/score-gap/)
 - [TOEIC 無料スコア診断・練習トップ](https://mylexsophia.com/): TOEIC L&R 形式の無料診断、パート別演習、スコア予測・弱点分析。
 - [LexSophia について（運営者・無料範囲・免責事項）](https://mylexsophia.com/about/)
 - [マイ学習ダッシュボード（4試験横断・自己分析）](https://mylexsophia.com/dashboard/)
