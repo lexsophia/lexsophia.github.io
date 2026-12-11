@@ -52,6 +52,7 @@
 - [TOEIC初受験の平均点は何点？初回スコア別の現在地と2回目に伸ばす勉強法](https://mylexsophia.com/toeic-first-time-score/)
 - [TOEICを1〜2ヶ月であと100点上げるロードマップ｜現在スコア別の最短ルート](https://mylexsophia.com/toeic-plus-100/)
 - [TOEIC スコアが伸び悩む原因と突破法](https://mylexsophia.com/toeic-score-plateau/)
+- [TOEICの平均点は何点？公開テスト平均とL/R別に比較](https://mylexsophia.com/toeic-average-score/): IIBC公式平均（616点：L337・R279）や受験回の公式平均と自分のL・Rを比較できるツール＆解説
 - [TOEICは何点からすごい？スコア帯ごとの上位割合とレベル目安（平均616点）](https://mylexsophia.com/toeic-score-sugoi/)
 - [TOEIC リスニングだけ高いのはなぜ？ L/Rスコアの差の目安とリーディング対策](https://mylexsophia.com/toeic/listening-reading-gap/)
 
@@ -217,6 +218,7 @@
 ## IELTS Academic 4技能 無料演習・バンドスコア対策ガイド
 - [IELTS Academic 頻出学術語彙・言い換え30選（赤シート暗記付）](https://mylexsophia.com/ielts/academic-vocab/)
 - [IELTS Band 6.5 攻略ガイド｜4技能の目標配分・L/R必要正答数と壁の越え方](https://mylexsophia.com/ielts/band-65-guide/)
+- [IELTS Academic 日本人受験者の平均は？4技能別に比較](https://mylexsophia.com/ielts/japan-average/): IELTS公式統計（2023–2024・日本国籍の受験者・Academic）の4技能平均と自分・志望校要件を同時比較
 - [IELTS Bandスコア計算・素点換算シミュレーター](https://mylexsophia.com/ielts/band-calculator/): 4技能バンドやL/R 40問の正答数からOverallを自動計算し、あと+0.5上げる最短ルート・CEFR/TOEIC/英検換算・弱点技能を即時判定
 - [IELTS バンドスコア（5.5・6.0・6.5・7.0）目安と対策ガイド](https://mylexsophia.com/ielts/band-score/)
 - [IELTS コンピューター版とペーパー版の違い｜どっちが有利か4技能別に比較](https://mylexsophia.com/ielts/computer-vs-paper/)

@@ -651,6 +651,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://mylexsophia.com/ielts/japan-average/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://mylexsophia.com/ielts/band-calculator/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -811,6 +817,12 @@
     <loc>https://mylexsophia.com/toeic-mock-test/</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/toeic-average-score/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-score-sugoi/</loc>
