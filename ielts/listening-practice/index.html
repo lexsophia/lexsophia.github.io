@@ -102,7 +102,7 @@
   </details>
 
   <form id="ielts-l-form" style="display:grid;gap:14px">
-    <article class="q" data-ans="B">
+    <article class="q" id="il-q1" data-qid="il-q1" data-ans="B">
       <p><strong>Q1. [Part 1 · 言い直しトラップ]</strong> When will the research database workshop actually take place?</p>
       <div class="choices">
         <label class="choice"><input type="radio" name="q0" value="A"> A. Tuesday at 2:30 p.m.</label>
@@ -112,7 +112,7 @@
       <details class="answer"><summary>解説・根拠</summary><p><strong>正解：B</strong><br>最初に <em>"originally booked for Tuesday at 2:30 p.m."</em> と言った直後に <em>"but ... we have moved it to Thursday at 11:00 a.m."</em> と訂正しています。IELTS Part 1 で最頻出の「言い直し（Distractor）」です。</p></details>
     </article>
 
-    <article class="q" data-ans="C">
+    <article class="q" id="il-q2" data-qid="il-q2" data-ans="C">
       <p><strong>Q2. [Part 1 · 条件・数値の聞き取り]</strong> What is the borrowing rule for short-loan textbooks?</p>
       <div class="choices">
         <label class="choice"><input type="radio" name="q1" value="A"> A. Only twelve students may borrow them per week.</label>
@@ -122,7 +122,7 @@
       <details class="answer"><summary>解説・根拠</summary><p><strong>正解：C</strong><br>音声の <em>"returned within forty-eight hours"</em>（48時間以内に返却）が、選択肢Cでは <em>"brought back within two days"</em>（2日以内）と言い換えられています。</p></details>
     </article>
 
-    <article class="q" data-ans="A">
+    <article class="q" id="il-q3" data-qid="il-q3" data-ans="A">
       <p><strong>Q3. [Part 4 · 講義の決定要因]</strong> According to recent botanical surveys, what is the main reason rooftop hives thrive in cities?</p>
       <div class="choices">
         <label class="choice"><input type="radio" name="q2" value="A"> A. A wider variety of plants blooming over a longer period</label>
@@ -132,7 +132,7 @@
       <details class="answer"><summary>解説・根拠</summary><p><strong>正解：A</strong><br><em>"Many people assume ... warmer in winter"</em>（Bは一般的な思い込みのトラップ）と前置きした上で、<em>"the decisive factor is floral diversity ... bloom across a much longer season"</em> と述べています。</p></details>
     </article>
 
-    <article class="q" data-ans="B">
+    <article class="q" id="il-q4" data-qid="il-q4" data-ans="B">
       <p><strong>Q4. [Part 4 · 対比の聞き取り]</strong> How does the lecturer contrast city environments with rural farms?</p>
       <div class="choices">
         <label class="choice"><input type="radio" name="q3" value="A"> A. Rural farms have more rooftop space for beehives.</label>
@@ -142,7 +142,7 @@
       <details class="answer"><summary>解説・根拠</summary><p><strong>正解：B</strong><br><em>"across a much longer season than single-crop rural farms"</em> から、農村は単一作物で開花期間が短いことが対比されています。</p></details>
     </article>
 
-    <article class="q" data-ans="C">
+    <article class="q" id="il-q5" data-qid="il-q5" data-ans="C">
       <p><strong>Q5. [Part 4 · 懸念・リスクの特定]</strong> What concern do ecologists raise about adding too many honeybee colonies in one neighborhood?</p>
       <div class="choices">
         <label class="choice"><input type="radio" name="q4" value="A"> A. Honey quality declines due to air pollution.</label>
@@ -153,9 +153,16 @@
     </article>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <button type="submit" class="btn">採点して解説を見る</button>
+      <button type="submit" class="btn" id="btn-il-submit">採点して解説を見る</button>
       <button type="reset" class="btn alt" id="btn-il-reset" hidden>同じ5問を最初から解く</button>
       <p id="ielts-l-res" role="status" aria-live="polite" style="margin:0;font-weight:700;color:#1e293b"></p>
+    </div>
+    <div id="ielts-l-partial-panel" style="display:none;padding:14px 16px;border-radius:14px;background:#f8fafc;border:1px solid #cbd5e1;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <p style="margin:0;font-size:13.5px;font-weight:700;color:#334155" id="ielts-l-partial-msg">未回答の問題が残っています。</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="btn-il-partial-grade"></button>
+        <button type="button" class="btn alt" id="btn-il-continue"></button>
+      </div>
     </div>
   </form>
 </section>
@@ -275,47 +282,61 @@
     if (window.speechSynthesis) window.speechSynthesis.cancel();
   });
 
-  let submitted = false;
+  let sessionRunId = 'ielts-listening-' + Date.now();
   const form = document.getElementById('ielts-l-form');
   const resEl = document.getElementById('ielts-l-res');
   const resetBtn = document.getElementById('btn-il-reset');
+  const partialPanel = document.getElementById('ielts-l-partial-panel');
+  const partialMsg = document.getElementById('ielts-l-partial-msg');
+  const partialGradeBtn = document.getElementById('btn-il-partial-grade');
+  const continueBtn = document.getElementById('btn-il-continue');
   if (!form) return;
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    const qs = Array.from(form.querySelectorAll('article.q'));
-    const answeredCount = form.querySelectorAll('input[type="radio"]:checked').length;
-    if (answeredCount === 0) {
-      resEl.textContent = 'まだ回答が選ばれていません。まずはQ1から選んでみてください。';
-      if (qs[0]) qs[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    const unanswered = qs.length - answeredCount;
+
+  function hidePartialPanel() {
+    if (partialPanel) partialPanel.style.display = 'none';
+  }
+
+  function gradeQuestions(qs) {
+    hidePartialPanel();
+    let answeredCount = 0;
     let ok = 0;
     let wrong = 0;
+    const wrongIds = [];
     qs.forEach(function (card, idx) {
       const exp = card.getAttribute('data-ans');
+      const qid = card.getAttribute('data-qid') || ('il-q' + (idx + 1));
       const checked = form.querySelector('input[name="q' + idx + '"]:checked');
       card.querySelectorAll('.choice').forEach(function (lbl) {
-        const inp = lbl.querySelector('input');
         lbl.classList.remove('is-correct', 'is-wrong');
-        if (inp.value === exp) lbl.classList.add('is-correct');
-        else if (checked && inp.value === checked.value) lbl.classList.add('is-wrong');
       });
-      if (checked && checked.value === exp) {
+      const det = card.querySelector('details.answer');
+      if (!checked) {
+        if (det) det.open = false;
+        return;
+      }
+      answeredCount++;
+      card.querySelectorAll('.choice').forEach(function (lbl) {
+        const inp = lbl.querySelector('input');
+        if (inp.value === exp) lbl.classList.add('is-correct');
+        else if (inp.value === checked.value) lbl.classList.add('is-wrong');
+      });
+      if (checked.value === exp) {
         ok++;
       } else {
-        if (checked) wrong++;
-        const det = card.querySelector('details.answer');
+        wrong++;
+        wrongIds.push(qid);
         if (det) det.open = true;
       }
     });
+    const unanswered = qs.length - answeredCount;
     const acc = Math.round((ok / qs.length) * 100);
     resEl.textContent = unanswered > 0
-      ? '正解 ' + ok + '問・誤答 ' + wrong + '問・未回答 ' + unanswered + '問（全問正答率 ' + acc + '%）'
+      ? '途中採点：' + answeredCount + '/' + qs.length + '問回答 · 正解 ' + ok + '問・誤答 ' + wrong + '問（未回答 ' + unanswered + '問はそのまま残しています）'
       : '正解 ' + ok + '問・誤答 ' + wrong + '問（正答率 ' + acc + '%）';
     if (resetBtn) resetBtn.hidden = false;
-    if (!submitted && window.LexSophiaProgress) {
+    if (window.LexSophiaProgress) {
       window.LexSophiaProgress.recordSession({
+        id: sessionRunId,
         exam: 'ielts',
         skill: 'listening',
         mode: 'mini',
@@ -323,18 +344,78 @@
         path: '/ielts/listening-practice/',
         correct: ok,
         total: qs.length,
-        acc: acc
+        answered: answeredCount,
+        acc: acc,
+        wrongIds: wrongIds
       });
     }
-    submitted = true;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const qs = Array.from(form.querySelectorAll('article.q'));
+    const answeredCount = form.querySelectorAll('input[type="radio"]:checked').length;
+    if (answeredCount === 0) {
+      hidePartialPanel();
+      resEl.textContent = 'まだ回答が選ばれていません。まずはQ1から選んでみてください。';
+      if (qs[0]) qs[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const unanswered = qs.length - answeredCount;
+    if (unanswered > 0 && partialPanel) {
+      if (partialMsg) partialMsg.textContent = answeredCount + '問回答済み・残り' + unanswered + '問が未回答です。';
+      if (partialGradeBtn) partialGradeBtn.textContent = '回答した' + answeredCount + '問を採点';
+      if (continueBtn) continueBtn.textContent = '残り' + unanswered + '問を続ける';
+      partialPanel.style.display = 'flex';
+      partialPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    gradeQuestions(qs);
   });
+
+  if (partialGradeBtn) {
+    partialGradeBtn.addEventListener('click', function () {
+      const qs = Array.from(form.querySelectorAll('article.q'));
+      gradeQuestions(qs);
+    });
+  }
+
+  if (continueBtn) {
+    continueBtn.addEventListener('click', function () {
+      hidePartialPanel();
+      const qs = Array.from(form.querySelectorAll('article.q'));
+      const nextCard = qs.find(function (card, idx) {
+        return !form.querySelector('input[name="q' + idx + '"]:checked');
+      });
+      if (nextCard) nextCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
   form.addEventListener('reset', function () {
-    submitted = false;
+    sessionRunId = 'ielts-listening-' + Date.now();
+    hidePartialPanel();
     resEl.textContent = '';
     if (resetBtn) resetBtn.hidden = true;
     form.querySelectorAll('.choice').forEach(function (l) { l.classList.remove('is-correct', 'is-wrong'); });
     form.querySelectorAll('details.answer').forEach(function (d) { d.open = false; });
   });
+
+  // Deep-link review for ?review=il-q1 (or ?review=1)
+  try {
+    const rev = new URLSearchParams(location.search).get('review');
+    if (rev) {
+      const targetId = /^il-q\d+$/.test(rev) ? rev : ('il-q' + rev.replace(/\D+/g, ''));
+      const targetCard = document.getElementById(targetId);
+      if (targetCard) {
+        const det = targetCard.querySelector('details.answer');
+        if (det) det.open = true;
+        targetCard.style.boxShadow = '0 0 0 2px #7d3bff, 0 10px 26px rgba(125,59,255,.12)';
+        setTimeout(function () {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      }
+    }
+  } catch (_) {}
 })();
 </script>
 </body>

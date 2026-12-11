@@ -144,7 +144,7 @@
       ? window.LexSophiaProgress.computeUnifiedStreak(extraStudyDates)
       : 0;
     const totalSessions = (Array.isArray(toeicHist) ? toeicHist.length : 0) + (prog.sessions ? prog.sessions.length : 0);
-    const totalWeak = toeicWeakCount + teapSum.weakCount + eikenSum.weakCount;
+    const totalWeak = toeicWeakCount + teapSum.weakCount + eikenSum.weakCount + ieltsSum.weakCount;
     const totalDrafts = Object.keys(prog.drafts || {}).length;
 
     const SKILL_LABEL = { reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' };
@@ -155,11 +155,22 @@
     (prog.sessions || []).forEach(function (s) {
       const modeTag = s.mode === 'static-practice' ? '演習' : fmtSkill(s.skill);
       const dStr = s.createdAt || '';
+      const wrongList = Array.isArray(s.wrongIds) ? s.wrongIds.filter(Boolean) : [];
+      const answeredTotal = typeof s.answered === 'number' ? s.answered : s.total;
+      const missCount = wrongList.length || (s.skill !== 'writing' && s.skill !== 'speaking' && answeredTotal > s.correct ? (answeredTotal - s.correct) : 0);
+      let reviewHref = '';
+      let reviewLabel = '';
+      if (s.exam === 'ielts' && s.skill === 'listening' && missCount > 0) {
+        reviewHref = '/ielts/listening-practice/' + (wrongList[0] ? ('?review=' + encodeURIComponent(wrongList[0])) : '?review=1');
+        reviewLabel = '間違えた' + missCount + '問の音声と解説を確認';
+      }
       timeline.push({
         exam: s.exam,
         label: s.exam.toUpperCase() + ' · ' + modeTag,
         detail: (s.title ? s.title + ' — ' : '') + window.LexSophiaProgress.sessionResult(s),
         path: s.path || '',
+        reviewHref: reviewHref,
+        reviewLabel: reviewLabel,
         date: dStr,
         ts: Date.parse(dStr) || 0
       });
@@ -235,6 +246,20 @@
         label: '苦手ストック ' + eikenWeakL + '問',
         href: '/eiken/listening/?mode=weak',
         cta: '苦手Lを復習 →'
+      });
+    }
+    const ieltsLatest = ieltsSum.latest;
+    const ieltsWrongList = ieltsLatest && Array.isArray(ieltsLatest.wrongIds) ? ieltsLatest.wrongIds.filter(Boolean) : [];
+    const ieltsLatestMiss = ieltsLatest && ieltsLatest.skill === 'listening'
+      ? (ieltsWrongList.length || (((typeof ieltsLatest.answered === 'number' ? ieltsLatest.answered : ieltsLatest.total) || 0) - (ieltsLatest.correct || 0)))
+      : 0;
+    if (ieltsLatestMiss > 0) {
+      quickReviewItems.push({
+        badge: 'b-ielts',
+        exam: 'IELTS Listening',
+        label: '直近の誤答 ' + ieltsLatestMiss + '問',
+        href: '/ielts/listening-practice/' + (ieltsWrongList[0] ? ('?review=' + encodeURIComponent(ieltsWrongList[0])) : '?review=1'),
+        cta: '間違えた' + ieltsLatestMiss + '問の音声と解説を確認 →'
       });
     }
 
@@ -342,9 +367,12 @@
             const detailHtml = it.path
               ? '<a href="' + esc(it.path) + '" style="color:inherit;text-decoration:none"><strong>' + esc(it.detail) + '</strong></a>'
               : '<strong>' + esc(it.detail) + '</strong>';
+            const reviewBtn = it.reviewHref
+              ? '<a class="btn alt" href="' + esc(it.reviewHref) + '" style="padding:6px 12px;font-size:12px">' + esc(it.reviewLabel) + ' →</a>'
+              : '';
             return '<div class="lx-dash-row">' +
               '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="lx-dash-badge b-' + esc(it.exam) + '">' + esc(it.label) + '</span>' + detailHtml + '</div>' +
-              '<span style="font-size:12px;color:#57606a">' + esc(fmtDate(it.date)) + '</span>' +
+              '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' + reviewBtn + '<span style="font-size:12px;color:#57606a">' + esc(fmtDate(it.date)) + '</span></div>' +
             '</div>';
           }).join('') + '</div>'
         : '<div class="teap-notice-box">まだ演習記録がありません。まずは TOEIC・TEAP・英検のいずれかの無料診断を解いてみましょう！</div>',

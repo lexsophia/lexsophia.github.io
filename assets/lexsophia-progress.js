@@ -150,6 +150,8 @@
       correct: typeof entry.correct === 'number' ? entry.correct : 0,
       total: typeof entry.total === 'number' ? entry.total : 0,
       acc: typeof entry.acc === 'number' ? entry.acc : 0,
+      answered: typeof entry.answered === 'number' ? entry.answered : null,
+      wrongIds: Array.isArray(entry.wrongIds) ? entry.wrongIds.slice(0, 20) : null,
       weakestPart: entry.weakestPart || null,
       createdAt: entry.createdAt || now
     };
@@ -301,6 +303,9 @@
       return session.words + '語 · 自己チェック ' + session.checked + '/' + session.criteria + '項目';
     }
     if (session.skill === 'speaking') return '自己チェック ' + session.correct + '/' + session.total + '項目';
+    if (typeof session.answered === 'number' && session.total > 0 && session.answered < session.total) {
+      return '途中採点 · ' + session.answered + '/' + session.total + '問回答 · 正解' + session.correct + '問';
+    }
     return session.correct + '/' + session.total + '問（' + session.acc + '%）';
   }
 
