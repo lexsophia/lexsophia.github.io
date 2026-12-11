@@ -75,6 +75,24 @@
       <li><strong>Part 2（ロールプレイ）：</strong>受験生側から面接官へ質問する独自形式です。<em>Could you tell me...? / Do I need to...?</em> など丁寧な質問の型を2〜3個固定しておくと安心です。</li>
       <li><strong>Part 3（1分スピーチ）・Part 4（Q&amp;A）：</strong>30秒の準備時間で「賛否の立場＋理由2つ」を決め、スピーチでは最初に結論を言い切ってから理由を展開します。</li>
     <li><a href="/teap/score-calculator/">TEAP スコア判定・大学別ラインチェッカー</a></li></ul>
+
+    <div style="margin:18px 0;padding:18px 20px;border-radius:16px;background:#f8fafc;border:1px solid #cbd5e1">
+      <h3 style="margin:0 0 8px;font-size:16px;color:#0f172a">Part 2 ロールプレイ場面カード＆受験生の質問例（Set 1より）</h3>
+      <p style="margin:0 0 10px;font-size:13.5px;color:#334155"><strong>場面設定：</strong>あなたは大学の図書館スタッフ（面接官）に、グループ発表用の学習室予約と資料探しについて相談しています。</p>
+      <ul style="margin:0 0 12px;padding-left:20px;font-size:13.5px;color:#334155">
+        <li>1. 今週金曜の午後に4人で使える学習室を予約できるか尋ねる</li>
+        <li>2. プロジェクターや大型モニターが使える部屋があるか確認する</li>
+        <li>3. 発表テーマ（再生可能エネルギー）に関する論文データベースの使い方を案内してほしいと頼む</li>
+      </ul>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.65;color:#1e293b">
+        <p style="margin:0 0 6px"><strong>受験生が聞く質問例①（予約）：</strong><br><em>“I was wondering if we could reserve a study room for four people this Friday afternoon.”</em></p>
+        <p style="margin:0"><strong>受験生が聞く質問例②（設備確認）：</strong><br><em>“Do any of the available rooms have a projector or a large monitor we can connect a laptop to?”</em></p>
+      </div>
+      <div class="teap-card-actions" style="margin-top:12px">
+        <button type="button" class="btn" id="btn-ts-jump-set1">このPart 2を含むSet 1で今すぐ練習する →</button>
+      </div>
+    </div>
+
     <p>各パートの減点ポイントや評価基準の詳細は、<a href="/teap/speaking-guide/">TEAP Speaking（Part 1–4）形式解説・面接対策ガイド</a>をご覧ください。</p>
     <h3>よくある質問（FAQ）</h3>
     <details>
@@ -121,6 +139,16 @@
 <script src="/assets/lexsophia-books.js"></script>
 <script src="/teap/assets/teap-speaking-engine.js"></script>
 <script src="/assets/lexsophia-progress.js"></script>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target && e.target.closest('#btn-ts-jump-set1');
+  if (!btn) return;
+  var startBtn = document.querySelector('[data-ts-start="S-SET-1"]');
+  if (startBtn) startBtn.click();
+  var app = document.getElementById('teap-speaking-app');
+  if (app) app.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
 <script src="/assets/lexsophia-shell.js?v=12" defer></script>
 </body>
 </html>

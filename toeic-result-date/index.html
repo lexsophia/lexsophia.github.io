@@ -85,6 +85,29 @@
 
   <section class="section" aria-labelledby="sec-schedule">
     <h2 id="sec-schedule">公開テスト 結果発表〜認定証発行のスケジュール</h2>
+    <div style="margin:0 0 18px;padding:18px 20px;border-radius:16px;background:#f8fafc;border:1px solid #cbd5e1">
+      <h3 style="margin:0 0 8px;font-size:16px;color:#0f172a">受験日から発表目安日を計算する（標準日数ベースの目安）</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <label for="rd-exam-date" style="font-size:13.5px;font-weight:700;color:#334155">受験日（公開テスト）：</label>
+        <input type="date" id="rd-exam-date" style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:14px;font-weight:700;background:#fff">
+        <button type="button" class="btn alt" id="rd-prev-sun" style="padding:7px 12px;font-size:12.5px">直近の日曜をセット</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px" id="rd-results" aria-live="polite">
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px">
+          <div style="font-size:12px;color:#64748b;font-weight:700">1. オンライン結果表示（17日後目安）</div>
+          <div id="rd-out-online" style="font-size:17px;font-weight:800;color:#0f172a;margin-top:4px">—</div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px">
+          <div style="font-size:12px;color:#64748b;font-weight:700">2. デジタル公式認定証（19日後目安）</div>
+          <div id="rd-out-digital" style="font-size:17px;font-weight:800;color:#0f172a;margin-top:4px">—</div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px">
+          <div style="font-size:12px;color:#64748b;font-weight:700">3. 紙の認定証発送期限（30日以内目安）</div>
+          <div id="rd-out-paper" style="font-size:17px;font-weight:800;color:#0f172a;margin-top:4px">—</div>
+        </div>
+      </div>
+      <p class="small" style="margin:10px 0 0">※上記は標準日数（17日後・19日後・30日以内）から計算した<strong>目安</strong>です。連休・年末年始・日米の祝日等により前後するため、各回の確定日程は必ず<a href="https://www.iibc-global.org/toeic/test/lr/guide01.html" target="_blank" rel="noopener noreferrer">IIBC公式 公開テスト日程・結果スケジュール ↗</a>をご確認ください。</p>
+    </div>
     <div class="seo-table-wrap">
       <table class="seo-table">
         <thead>
@@ -218,10 +241,62 @@
 </main>
 
 <footer>
-  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月10日</p>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月11日</p>
   <p>TOEIC®はETSの登録商標です。本ページはLexSophiaが独自に制作した非公式の学習コンテンツであり、ETSおよびIIBCによる承認・公認を受けたものではありません。</p>
   <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約・免責事項</a>
 </footer>
+<script>
+(function () {
+  var inp = document.getElementById('rd-exam-date');
+  var prevBtn = document.getElementById('rd-prev-sun');
+  var outO = document.getElementById('rd-out-online');
+  var outD = document.getElementById('rd-out-digital');
+  var outP = document.getElementById('rd-out-paper');
+  if (!inp || !outO) return;
+
+  var WDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function fmtYmd(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function fmtJa(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WDAYS[d.getDay()] + '）';
+  }
+  function addDays(base, n) {
+    var d = new Date(base.getTime());
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+  function getLatestSunday() {
+    var now = new Date();
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    d.setDate(d.getDate() - d.getDay());
+    return d;
+  }
+  function render() {
+    if (!inp.value) {
+      outO.textContent = outD.textContent = outP.textContent = '—';
+      return;
+    }
+    var parts = inp.value.split('-').map(Number);
+    if (parts.length !== 3) return;
+    var base = new Date(parts[0], parts[1] - 1, parts[2]);
+    if (isNaN(base.getTime())) return;
+    outO.textContent = fmtJa(addDays(base, 17)) + '頃';
+    outD.textContent = fmtJa(addDays(base, 19)) + '頃';
+    outP.textContent = fmtJa(addDays(base, 30)) + 'まで';
+  }
+  inp.value = fmtYmd(getLatestSunday());
+  inp.addEventListener('change', render);
+  inp.addEventListener('input', render);
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function () {
+      inp.value = fmtYmd(getLatestSunday());
+      render();
+    });
+  }
+  render();
+})();
+</script>
 <script src="/assets/lexsophia-shell.js?v=12" defer></script>
 </body>
 </html>
