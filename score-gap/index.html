@@ -49,113 +49,107 @@
   }
   body { background: var(--sg-subtle); color: var(--sg-ink); }
 
-  /* Full-bleed Home-style #eaeef2 Hero Stage */
+  /* Full-bleed TOEIC-home #eaeef2 Hero Stage */
   .sg-stage {
     background: var(--sg-hero);
-    padding: 28px 20px 56px;
+    padding: 22px 20px 52px;
     border-bottom: 1px solid var(--sg-line);
   }
   .sg-stage__inner {
-    max-width: 760px;
+    max-width: 740px;
     margin: 0 auto;
     text-align: center;
   }
-  .sg-crumb {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    color: var(--sg-ink-3);
-    margin: 0 0 18px;
-  }
-  .sg-crumb a { color: var(--sg-ink-2); text-decoration: none; }
-  .sg-crumb a:hover { color: var(--sg-blue-ink); text-decoration: underline; }
   .sg-hero-title {
-    margin: 0 auto 14px;
-    font-size: clamp(28px, 4.8vw, 44px);
+    margin: 0 auto 10px;
+    font-size: clamp(26px, 4.6vw, 42px);
     font-weight: 700;
     letter-spacing: -0.04em;
-    line-height: 1.22;
+    line-height: 1.2;
     color: var(--sg-ink);
   }
   .sg-hero-lead {
-    max-width: 600px;
-    margin: 0 auto 28px;
-    font-size: 15px;
-    line-height: 1.7;
+    margin: 0 auto 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
     color: var(--sg-ink-2);
   }
+  .sg-owls {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto -12px;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .sg-owls img {
+    width: min(320px, 76vw);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 18px rgba(24, 24, 27, 0.08));
+  }
 
-  /* Iconic White Command Box (same language as TOEIC home .yoom-hero-box) */
+  /* White Command Box */
   .sg-command-box {
-    max-width: 713px;
+    max-width: 680px;
     margin: 0 auto;
     background: var(--sg-canvas);
-    border-radius: 32px;
-    padding: 26px 26px 24px;
+    border-radius: 30px;
+    padding: 26px 24px 22px;
     box-shadow: var(--sg-shadow-prompt);
     text-align: left;
-  }
-  .sg-box-label {
-    margin: 0 0 12px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--sg-ink-3);
-    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 1;
   }
   #choices {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
     margin-bottom: 18px;
   }
   #choices button {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
     font: inherit;
     font-size: 13.5px;
     font-weight: 700;
-    padding: 9px 16px;
+    padding: 8px 16px;
     border: 1px solid var(--sg-line);
     border-radius: 9999px;
     background: var(--sg-subtle);
     color: var(--sg-ink-2);
     cursor: pointer;
-    transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease;
   }
   #choices button:hover { background: var(--sg-hero); color: var(--sg-ink); }
   #choices button[aria-pressed="true"] {
     background: var(--sg-ink);
     border-color: var(--sg-ink);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(24, 24, 27, 0.14);
   }
-  #fields { display: grid; gap: 12px; }
-  .sg-fields-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #fields { display: grid; gap: 10px; }
+  .sg-fields-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   #fields label {
     display: grid;
-    gap: 6px;
-    font-size: 13px;
+    gap: 5px;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--sg-ink-2);
     background: var(--sg-subtle);
     border: 1px solid var(--sg-line);
-    border-radius: 16px;
-    padding: 12px 14px;
+    border-radius: 14px;
+    padding: 10px 14px;
     margin: 0;
   }
   #fields input, #fields select {
     font-family: var(--font-num, 'Geist', 'Noto Sans JP', sans-serif);
     font-size: 16px;
     font-weight: 700;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border: 1px solid #d0d7de;
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--sg-canvas);
     color: var(--sg-ink);
     width: 100%;
-    max-width: 100%;
   }
   #fields input:focus, #fields select:focus {
     outline: 2px solid var(--sg-blue);
@@ -165,46 +159,25 @@
   #fields details {
     background: var(--sg-subtle);
     border: 1px solid var(--sg-line);
-    border-radius: 16px;
-    padding: 12px 14px;
+    border-radius: 14px;
+    padding: 10px 14px;
   }
-  #fields details summary {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--sg-ink-2);
-    cursor: pointer;
-  }
-  .sg-subskills {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 12px;
-  }
-  #fields details label { background: var(--sg-canvas); padding: 10px 12px; }
+  #fields details summary { font-size: 12.5px; font-weight: 700; color: var(--sg-ink-3); cursor: pointer; }
+  .sg-subskills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  #fields details label { background: var(--sg-canvas); padding: 8px 10px; }
   .sg-guide-note {
     margin: 0;
-    padding: 10px 14px;
-    border-radius: 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
     background: var(--sg-amber-bg);
     color: var(--sg-amber-ink);
-    font-size: 12.5px;
-    line-height: 1.6;
-    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
   }
   .sg-box-foot {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--sg-line);
+    margin-top: 16px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .sg-box-hint {
-    margin: 0;
-    font-size: 12.5px;
-    color: var(--sg-ink-3);
+    justify-content: center;
   }
   .sg-submit {
     display: inline-flex;
@@ -212,77 +185,47 @@
     justify-content: center;
     gap: 8px;
     min-height: 48px;
-    padding: 10px 26px;
+    width: 100%;
+    padding: 10px 24px;
     border: 0;
     border-radius: 9999px;
     background: var(--sg-ink);
     color: #ffffff;
     font: inherit;
-    font-size: 14.5px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     box-shadow: var(--sg-shadow-btn);
-    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+    transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
   }
-  .sg-submit:hover {
-    background: var(--sg-ink-hover);
-    transform: translateY(-1px);
-    box-shadow: var(--sg-shadow-btn-hover);
-  }
+  .sg-submit:hover { background: var(--sg-ink-hover); transform: translateY(-1px); box-shadow: var(--sg-shadow-btn-hover); }
 
-  /* Result Card (Clean White LexSophia Surface, zero foreign dark/neon colors) */
-  #result {
-    max-width: 713px;
-    margin: 22px auto 0;
-    text-align: left;
-  }
+  /* Visual Result Card */
+  #result { max-width: 680px; margin: 20px auto 0; text-align: left; }
   #result:empty { display: none; }
   .sg-res-card {
     background: var(--sg-canvas);
-    border-radius: 28px;
-    padding: 26px;
+    border-radius: 26px;
+    padding: 22px;
     box-shadow: var(--sg-shadow-card);
     display: grid;
-    gap: 18px;
+    gap: 16px;
   }
-  .sg-res-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .sg-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 9999px;
-    font-size: 12px;
-    font-weight: 700;
-  }
+  .sg-res-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .sg-pill { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 9999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .sg-pill--blue { background: var(--sg-blue-bg); color: var(--sg-blue-ink); }
   .sg-pill--amber { background: var(--sg-amber-bg); color: var(--sg-amber-ink); }
   .sg-pill--mint { background: var(--sg-mint-bg); color: var(--sg-mint-ink); }
   .sg-pill--neutral { background: var(--sg-subtle); color: var(--sg-ink-3); border: 1px solid var(--sg-line); }
 
-  .sg-summary-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 12px;
-  }
+  .sg-summary-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; }
   .sg-metric {
     background: var(--sg-subtle);
     border: 1px solid var(--sg-line);
-    border-radius: 18px;
-    padding: 16px 18px;
+    border-radius: 16px;
+    padding: 14px 16px;
   }
-  .sg-metric__k {
-    margin: 0 0 6px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--sg-ink-3);
-  }
+  .sg-metric__k { margin: 0 0 4px; font-size: 11.5px; font-weight: 700; color: var(--sg-ink-3); }
   .sg-metric__v {
     margin: 0;
     font-family: var(--font-num, 'Geist', 'Noto Sans JP', sans-serif);
@@ -292,96 +235,98 @@
     color: var(--sg-ink);
     line-height: 1.2;
   }
-  .sg-metric__v small {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--sg-ink-3);
-    margin-left: 4px;
-  }
-  .sg-metric__s {
-    margin: 6px 0 0;
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--sg-ink-2);
-  }
-  .sg-metric--accent {
-    background: var(--sg-blue-bg);
-    border-color: rgba(0, 88, 184, 0.16);
-  }
+  .sg-metric__v small { font-size: 12px; font-weight: 600; color: var(--sg-ink-3); margin-left: 4px; }
+  .sg-metric__s { margin: 4px 0 0; font-size: 12px; color: var(--sg-ink-2); }
+  .sg-metric--accent { background: var(--sg-blue-bg); border-color: rgba(0, 88, 184, 0.16); }
   .sg-metric--accent .sg-metric__v { color: var(--sg-blue-ink); }
-  .sg-metric--mint {
-    background: var(--sg-mint-bg);
-    border-color: rgba(0, 122, 90, 0.16);
-  }
+  .sg-metric--mint { background: var(--sg-mint-bg); border-color: rgba(0, 122, 90, 0.16); }
   .sg-metric--mint .sg-metric__v { color: var(--sg-mint-ink); }
 
-  .sg-block {
-    border-top: 1px solid var(--sg-line);
-    padding-top: 16px;
+  /* Visual CEFR Stepper */
+  .sg-stepper {
     display: grid;
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+    gap: 6px;
   }
-  .sg-block h3 {
-    margin: 0;
-    font-size: 14.5px;
+  .sg-step {
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 12px;
+    background: var(--sg-subtle);
+    border: 1px solid var(--sg-line);
+    font-family: var(--font-num, 'Geist', sans-serif);
+    font-size: 12.5px;
     font-weight: 700;
-    color: var(--sg-ink);
+    color: var(--sg-ink-3);
   }
-  .sg-uni-list {
-    display: grid;
-    gap: 10px;
-  }
-  .sg-uni-item {
+  .sg-step.is-passed { background: var(--sg-mint-bg); border-color: rgba(0, 122, 90, 0.18); color: var(--sg-mint-ink); }
+  .sg-step.is-current { background: var(--sg-ink); border-color: var(--sg-ink); color: #ffffff; }
+  .sg-step.is-next { background: var(--sg-blue-bg); border-color: rgba(0, 88, 184, 0.25); color: var(--sg-blue-ink); }
+  .sg-step span { display: block; font-size: 10px; font-weight: 600; opacity: .82; margin-top: 2px; }
+
+  /* Compact Visual University Rows */
+  .sg-block { border-top: 1px solid var(--sg-line); padding-top: 14px; display: grid; gap: 8px; }
+  .sg-block h3 { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--sg-ink); }
+  .sg-uni-row {
     background: var(--sg-subtle);
     border: 1px solid var(--sg-line);
     border-radius: 14px;
-    padding: 12px 14px;
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: var(--sg-ink-2);
-  }
-  .sg-uni-item strong { color: var(--sg-ink); }
-  .sg-steps {
-    margin: 0;
-    padding-left: 20px;
+    padding: 11px 14px;
     display: grid;
-    gap: 8px;
-    font-size: 14px;
+    gap: 4px;
   }
-  .sg-steps a {
-    color: var(--sg-blue-ink);
+  .sg-uni-row__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sg-uni-row__name { font-size: 13.5px; font-weight: 700; color: var(--sg-ink); }
+  .sg-uni-row__sub { font-size: 12px; color: var(--sg-ink-3); line-height: 1.5; }
+
+  /* Actionable Step Links */
+  .sg-action-list { display: grid; gap: 8px; }
+  .sg-action-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: var(--sg-subtle);
+    border: 1px solid var(--sg-line);
+    color: var(--sg-ink);
+    font-size: 13.5px;
     font-weight: 700;
     text-decoration: none;
+    transition: background-color .15s ease, border-color .15s ease;
   }
-  .sg-steps a:hover { text-decoration: underline; }
-  .sg-disclaimer {
-    margin: 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--sg-line);
-    font-size: 12px;
-    line-height: 1.65;
-    color: var(--sg-ink-3);
+  .sg-action-link:hover { background: var(--sg-blue-bg); border-color: rgba(0, 88, 184, 0.2); color: var(--sg-blue-ink); }
+  .sg-action-link__num {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--sg-ink);
+    color: #fff;
+    font-family: var(--font-num, 'Geist', sans-serif);
+    font-size: 11.5px;
+    flex-shrink: 0;
   }
-  .sg-error {
-    background: var(--sg-amber-bg);
-    border: 1px solid rgba(148, 93, 0, 0.22);
-    color: var(--sg-amber-ink);
-    border-radius: 16px;
-    padding: 14px 16px;
-    font-size: 13.5px;
-    font-weight: 700;
-  }
+  .sg-action-link__body { display: flex; align-items: center; gap: 10px; }
+  .sg-disclaimer { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--sg-ink-3); }
+  .sg-error { background: var(--sg-amber-bg); color: var(--sg-amber-ink); border-radius: 14px; padding: 12px 14px; font-size: 13px; font-weight: 700; }
 
-  .sg-body-wrap {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 36px 20px 64px;
-  }
+  .sg-body-wrap { max-width: 740px; margin: 0 auto; padding: 28px 20px 56px; }
+  .sg-sources-details { background: var(--sg-canvas); border: 1px solid var(--sg-line); border-radius: 16px; padding: 14px 18px; }
+  .sg-sources-details summary { font-size: 14px; font-weight: 700; color: var(--sg-ink); cursor: pointer; }
+  .sg-sources-details ul { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13px; }
 
-  @media (max-width: 680px) {
-    .sg-command-box { padding: 20px 18px; border-radius: 24px; }
+  @media (max-width: 640px) {
+    .sg-command-box { padding: 20px 16px 18px; border-radius: 24px; }
     .sg-fields-2col, .sg-summary-grid, .sg-subskills { grid-template-columns: 1fr; }
-    .sg-submit { width: 100%; }
   }
 </style>
 <meta property="og:type" content="website">
@@ -397,7 +342,7 @@
 <meta name="twitter:title" content="スコアギャップ診断｜4試験のCEFRと次の目標まであと何点？ | LexSophia">
 <meta name="twitter:description" content="TEAP・英検CSE・TOEIC L&amp;R・IELTSの現在地と2027年度大学基準までの点差を公式出典ベースで即時診断。">
 <meta name="twitter:image" content="https://mylexsophia.com/score-gap/ogp.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"4試験スコア換算","item":"https://mylexsophia.com/toeic-eiken-ielts/"},{"@type":"ListItem","position":3,"name":"スコアギャップ診断"}]},{"@type":"WebApplication","name":"英語外部試験スコア 逆引き・目標ギャップ診断","url":"https://mylexsophia.com/score-gap/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","image":"https://mylexsophia.com/score-gap/ogp.png","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"上智大学のTEAPスコア利用方式に出願基準点（足切り）はありますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。2027年度一般選抜のTEAPスコア利用方式には全学部・全学科で出願基準点（足切り）はなく、提出スコアを学科別配点（100・150・200点）に換算して評価します。一方、共通テスト利用方式のみなし得点（B2で180点）や併用方式の加点（B2で+20点）の目標ラインとしてCEFR B2（TEAP 309 / 英検CSE 2300 / IELTS 5.5）が重要な目安になります。"}},{"@type":"Question","name":"TOEIC L&Rはなぜ合計スコアではなくListeningとReadingを別々に入力するのですか？","acceptedAnswer":{"@type":"Answer","text":"ETSおよびIIBCが公表しているCEFR対照表は、合計点ではなくListening・Readingそれぞれの技能別推奨最低スコア（例：B2はL 400以上かつR 385以上）で定義されているためです。片方の技能だけが不足しているボトルネックを正確に表示するために技能別入力を採用しています。"}},{"@type":"Question","name":"早稲田大学（文学部・文化構想学部）の2027年度英語4技能利用方式の基準は？","acceptedAnswer":{"@type":"Answer","text":"2027年度入試の出願基準は、英検CSE 2200以上かつ各技能500以上、TEAP 280以上かつ各技能65以上、IELTS 5.5以上かつ各技能5.0以上です。なお2028年度入試からはTEAPが対象外になることが公式に予告されています。"}},{"@type":"Question","name":"本ツールの数値はどこを出典としていますか？","acceptedAnswer":{"@type":"Answer","text":"日本英語検定協会（TEAP・英検CSE公式対照表）、IELTS公式資料、IIBC・ETS標準設定研究、および上智大学・早稲田大学・立教大学の2027年度公式要項・案内ページで検証できた数値のみを採用しています。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"4試験スコア換算","item":"https://mylexsophia.com/toeic-eiken-ielts/"},{"@type":"ListItem","position":3,"name":"スコアギャップ診断"}]},{"@type":"WebApplication","name":"英語外部試験スコア 逆引き・目標ギャップ診断","url":"https://mylexsophia.com/score-gap/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","image":"https://mylexsophia.com/score-gap/ogp.png","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"上智大学のTEAPスコア利用方式に出願基準点（足切り）はありますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。2027年度一般選抜のTEAPスコア利用方式には全学部・全学科で出願基準点（足切り）はなく、提出スコアを学科別配点（100・150・200点）に換算して評価します。一方、共通テスト利用方式のみなし得点（B2で180点）や併用方式の加点（B2で+20点）の目標ラインとしてCEFR B2（TEAP 309 / 英検CSE 2300 / IELTS 5.5）が重要な目安になります。"}},{"@type":"Question","name":"TOEIC L&Rはなぜ合計スコアではなくListeningとReadingを別々に入力するのですか？","acceptedAnswer":{"@type":"Answer","text":"ETSおよびIIBCが公表しているCEFR対照表は、合計点ではなくListening・Readingそれぞれの技能別推奨最低スコア（例：B2はL 400以上かつR 385以上）で定義されているためです。片方の技能だけが不足しているボトルネックを正確に表示するために技能別入力を採用しています。"}},{"@type":"Question","name":"早稲田大学（文学部・文化構想学部）の2027年度英語4技能利用方式の基準は？","acceptedAnswer":{"@type":"Answer","text":"2027年度入試の出願基準は、英検CSE 2200以上かつ各技能500以上、TEAP 280以上かつ各技能65以上、IELTS 5.5以上かつ各技能5.0以上です。なお2028年度入試からはTEAPが対象外になることが公式に予告されています。"}}]}]}</script>
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main">本文へ</a>
@@ -425,20 +370,21 @@
 <main id="main">
   <section class="sg-stage" aria-labelledby="sg-title">
     <div class="sg-stage__inner">
-      <nav class="sg-crumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span>›</span><a href="/toeic-eiken-ielts/">4試験スコア換算</a><span>›</span><span>スコアギャップ診断</span></nav>
-      <h1 id="sg-title" class="sg-hero-title">今のスコアから、<br>次のCEFRまであと何点？</h1>
-      <p class="sg-hero-lead">TEAP・英検CSE・TOEIC L&amp;R・IELTSの現在地と、次の目標・2027年度大学基準までの距離、優先すべき学習順を公式出典ベースで診断します。</p>
+      <h1 id="sg-title" class="sg-hero-title">今のスコア、<br>次のCEFRまであと何点？</h1>
+      <p class="sg-hero-lead">4試験の現在地と2027年度大学基準までの点差を即診断</p>
+
+      <div class="sg-owls" aria-hidden="true">
+        <img src="/img/lexsophia-owls-hero-sm.png" srcset="/img/lexsophia-owls-hero-sm.png 600w, /img/lexsophia-owls-hero.png 760w" sizes="(max-width: 640px) 260px, 320px" alt="" width="600" height="236" decoding="async" fetchpriority="high">
+      </div>
 
       <div class="sg-command-box" aria-label="スコアギャップ診断フォーム">
-        <p class="sg-box-label">どの英語試験のスコアから診断しますか？</p>
         <div id="choices" role="group" aria-label="試験を選択"></div>
         <form id="sg-form">
           <div id="fields"></div>
           <div class="sg-box-foot">
-            <p class="sg-box-hint">登録不要 · 公式出典の検証済み数値のみで判定</p>
             <button type="submit" class="sg-submit">現在地とギャップを診断する →</button>
           </div>
-          <noscript><p class="sg-error" style="margin-top:12px">診断にはJavaScriptを有効にしてください。</p></noscript>
+          <noscript><p class="sg-error" style="margin-top:10px">診断にはJavaScriptを有効にしてください。</p></noscript>
         </form>
       </div>
 
@@ -448,124 +394,83 @@
 
   <div class="sg-body-wrap">
     <section class="section" aria-labelledby="sec-cefr-table">
-      <h2 id="sec-cefr-table">公式出典ベースの CEFR 対応基準一覧</h2>
-      <p>本ツールでは、各試験実施団体の公式資料で検証できた数値のみを使用しています。TOEIC L&amp;R は ETS の標準設定研究に基づく技能別推奨最低スコア（ガイドライン）であり、合計点ではなく L/R それぞれの達成で判定します。</p>
+      <h2 id="sec-cefr-table">公式 CEFR 対応早見表</h2>
       <div style="overflow-x:auto">
         <table class="teap-table">
           <thead>
             <tr>
               <th>CEFR</th>
-              <th>TEAP（合計 /400）</th>
-              <th>英検 CSE（4技能総合）</th>
-              <th>IELTS（Overall）</th>
-              <th>TOEIC L&amp;R（技能別目安：L / R）</th>
+              <th>TEAP</th>
+              <th>英検CSE</th>
+              <th>IELTS</th>
+              <th>TOEIC L&amp;R（L / R目安）</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>C2</strong></td>
-              <td>—</td>
-              <td>—</td>
-              <td>8.5 – 9.0</td>
-              <td>設定なし（測定上限はC1相当）</td>
-            </tr>
-            <tr>
-              <td><strong>C1</strong></td>
-              <td>375 – 400</td>
-              <td>2600 ～</td>
-              <td>7.0 – 8.0</td>
-              <td>L 490以上 / R 455以上</td>
-            </tr>
-            <tr>
-              <td><strong>B2</strong></td>
-              <td>309 – 374</td>
-              <td>2300 ～</td>
-              <td>5.5 – 6.5</td>
-              <td>L 400以上 / R 385以上</td>
-            </tr>
-            <tr>
-              <td><strong>B1</strong></td>
-              <td>225 – 308</td>
-              <td>1950 ～</td>
-              <td>4.0 – 5.0</td>
-              <td>L 275以上 / R 275以上</td>
-            </tr>
-            <tr>
-              <td><strong>A2</strong></td>
-              <td>135 – 224</td>
-              <td>1700 ～</td>
-              <td>—</td>
-              <td>L 110以上 / R 115以上</td>
-            </tr>
-            <tr>
-              <td><strong>A1</strong></td>
-              <td>—</td>
-              <td>1400 ～</td>
-              <td>—</td>
-              <td>L 60以上 / R 60以上</td>
-            </tr>
+            <tr><td><strong>C2</strong></td><td>—</td><td>—</td><td>8.5–9.0</td><td>設定なし</td></tr>
+            <tr><td><strong>C1</strong></td><td>375–400</td><td>2600～</td><td>7.0–8.0</td><td>L 490 / R 455</td></tr>
+            <tr><td><strong>B2</strong></td><td>309–374</td><td>2300～</td><td>5.5–6.5</td><td>L 400 / R 385</td></tr>
+            <tr><td><strong>B1</strong></td><td>225–308</td><td>1950～</td><td>4.0–5.0</td><td>L 275 / R 275</td></tr>
+            <tr><td><strong>A2</strong></td><td>135–224</td><td>1700～</td><td>—</td><td>L 110 / R 115</td></tr>
+            <tr><td><strong>A1</strong></td><td>—</td><td>1400～</td><td>—</td><td>L 60 / R 60</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small">※IELTSの境界バンド（5.0 / 6.5 / 8.0）は公式資料でも境界域（borderline）とされています。また TOEIC L&amp;R について ETS は最低スコアの厳密な運用を推奨していません。</p>
     </section>
 
     <section class="section" aria-labelledby="sec-faq">
-      <h2 id="sec-faq">よくある質問（FAQ）</h2>
+      <h2 id="sec-faq">よくある質問</h2>
       <details>
-        <summary>上智大学のTEAPスコア利用方式に出願基準点（足切り）はありますか？</summary>
-        <p>いいえ。2027年度一般選抜のTEAPスコア利用方式には全学部・全学科で出願基準点（足切り）はなく、提出スコアを学科別配点（100・150・200点）に換算して合否判定に使います。一方、共通テスト利用方式のみなし得点（B2で180点）や併用方式の加点（B2で+20点）の目標ラインとして CEFR B2（TEAP 309 / 英検CSE 2300 / IELTS 5.5）が重要な目安になります。</p>
+        <summary>上智のTEAPスコア利用方式に足切りはありますか？</summary>
+        <p>2027年度入試に足切りはなく、スコアを学科別配点に換算します。一方、共通テスト利用みなし180点・併用+20点の目安として CEFR B2（TEAP 309 / CSE 2300 / IELTS 5.5）が目標ラインになります。</p>
       </details>
       <details>
-        <summary>TOEIC L&amp;Rはなぜ合計スコアではなくListeningとReadingを別々に入力するのですか？</summary>
-        <p>ETSおよびIIBCが公表しているCEFR対照表は、合計点ではなく Listening・Reading それぞれの技能別推奨最低スコア（例：B2はL 400以上かつR 385以上）で定義されているためです。弱い方の技能がボトルネックであることを正確に表示するために技能別入力を採用しています。</p>
+        <summary>TOEICはなぜLとRを別々に入力するのですか？</summary>
+        <p>ETS・IIBCのCEFR対照表は合計点ではなく技能別の推奨最低スコア（例：B2はL400・R385）で定義されているためです。</p>
       </details>
       <details>
-        <summary>早稲田大学（文学部・文化構想学部）の2027年度英語4技能利用方式の基準は？</summary>
-        <p>2027年度入試の出願基準は、英検CSE 2200以上かつ各技能500以上、TEAP 280以上かつ各技能65以上、IELTS 5.5以上かつ各技能5.0以上です。なお2028年度入試からはTEAPが対象外になることが公式に予告されています。</p>
-      </details>
-      <details>
-        <summary>本ツールの数値はどこを出典としていますか？</summary>
-        <p>下記の公式資料一覧（日本英語検定協会、IELTS公式資料、IIBC・ETS標準設定研究、上智大学・早稲田大学・立教大学の公式要項・案内ページ）で検証できた数値のみを採用しています。</p>
+        <summary>早稲田（文・文化構想）の2027年度基準は？</summary>
+        <p>英検CSE 2200（各500）、TEAP 280（各65）、IELTS 5.5（各5.0）です。2028年度からTEAPは対象外となります。</p>
       </details>
     </section>
 
-    <section class="section" aria-labelledby="sec-sources">
-      <h2 id="sec-sources">公式出典・参照資料（最終確認: 2026年12月）</h2>
-      <ul>
-        <li><a href="https://www.eiken.or.jp/teap/group/pdf/teap-score-cefr.pdf" target="_blank" rel="noopener noreferrer">日本英語検定協会：TEAP4技能スコアとCEFRレベル対応付け 調査報告書</a></li>
-        <li><a href="https://www.eiken.or.jp/ielts/merit/" target="_blank" rel="noopener noreferrer">日本英語検定協会：他の資格・検定試験とCEFRとの比較対照表</a></li>
-        <li><a href="https://www.eiken.or.jp/cse/" target="_blank" rel="noopener noreferrer">日本英語検定協会：英検CSEスコアとは</a></li>
-        <li><a href="https://www.eiken.or.jp/eiken/2025newgrade/index.html" target="_blank" rel="noopener noreferrer">日本英語検定協会：英検 準2級プラス特設ページ</a></li>
-        <li><a href="https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr" target="_blank" rel="noopener noreferrer">IELTS公式：IELTS and the CEFR</a></li>
-        <li><a href="https://www.iibc-global.org/toeic/official_data.html" target="_blank" rel="noopener noreferrer">IIBC：公式データ・資料（CEFR対照表）</a></li>
-        <li><a href="https://www.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf" target="_blank" rel="noopener noreferrer">ETS：Mapping the TOEIC Tests on the CEFR（標準設定研究）</a></li>
-        <li><a href="https://adm.sophia.ac.jp/jpn/gakubu_ippan_ad/teap_riyohoshiki/" target="_blank" rel="noopener noreferrer">上智大学：TEAPスコア利用方式（一般選抜）</a></li>
-        <li><a href="https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/10/2027_ippan_youkou1028.pdf" target="_blank" rel="noopener noreferrer">上智大学：2027年度 一般選抜入学試験要項（PDF）</a></li>
-        <li><a href="https://www.waseda.jp/flas/hss/assets/uploads/2026/01/2027_CMSHSS_admissions.pdf" target="_blank" rel="noopener noreferrer">早稲田大学：文学部・文化構想学部 2027年度一般選抜基準（PDF）</a></li>
-        <li><a href="https://www.rikkyo.ac.jp/admissions/faq/admissions01.html" target="_blank" rel="noopener noreferrer">立教大学：一般入試よくある質問（英語外部試験）</a></li>
-      </ul>
+    <section class="section">
+      <details class="sg-sources-details">
+        <summary>公式出典・参照資料一覧（最終確認: 2026年12月・全11件）</summary>
+        <ul>
+          <li><a href="https://www.eiken.or.jp/teap/group/pdf/teap-score-cefr.pdf" target="_blank" rel="noopener noreferrer">日本英語検定協会：TEAP4技能スコアとCEFR対応 調査報告書</a></li>
+          <li><a href="https://www.eiken.or.jp/ielts/merit/" target="_blank" rel="noopener noreferrer">日本英語検定協会：他の資格・検定試験とCEFR対照表</a></li>
+          <li><a href="https://www.eiken.or.jp/cse/" target="_blank" rel="noopener noreferrer">日本英語検定協会：英検CSEスコアとは</a></li>
+          <li><a href="https://www.eiken.or.jp/eiken/2025newgrade/index.html" target="_blank" rel="noopener noreferrer">日本英語検定協会：英検 準2級プラス特設ページ</a></li>
+          <li><a href="https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr" target="_blank" rel="noopener noreferrer">IELTS公式：IELTS and the CEFR</a></li>
+          <li><a href="https://www.iibc-global.org/toeic/official_data.html" target="_blank" rel="noopener noreferrer">IIBC：公式データ・資料（CEFR対照表）</a></li>
+          <li><a href="https://www.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf" target="_blank" rel="noopener noreferrer">ETS：Mapping the TOEIC Tests on the CEFR</a></li>
+          <li><a href="https://adm.sophia.ac.jp/jpn/gakubu_ippan_ad/teap_riyohoshiki/" target="_blank" rel="noopener noreferrer">上智大学：TEAPスコア利用方式</a></li>
+          <li><a href="https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/10/2027_ippan_youkou1028.pdf" target="_blank" rel="noopener noreferrer">上智大学：2027年度 一般選抜要項（PDF）</a></li>
+          <li><a href="https://www.waseda.jp/flas/hss/assets/uploads/2026/01/2027_CMSHSS_admissions.pdf" target="_blank" rel="noopener noreferrer">早稲田大学：文・文化構想 2027年度基準（PDF）</a></li>
+          <li><a href="https://www.rikkyo.ac.jp/admissions/faq/admissions01.html" target="_blank" rel="noopener noreferrer">立教大学：一般入試よくある質問</a></li>
+        </ul>
+      </details>
     </section>
 
     <nav class="seo-cluster" aria-label="関連ツール・対策ライブラリ">
-      <p class="seo-cluster__title">LexSophia 4試験比較・無料ツール</p>
+      <p class="seo-cluster__title">LexSophia 関連ツール</p>
       <div class="seo-cluster__groups">
         <div class="seo-cluster__group">
-          <h3>スコア比較・換算ツール</h3>
+          <h3>スコア比較・計算</h3>
           <ul class="seo-cluster__links">
-            <li><a href="/toeic-eiken-ielts/">4試験スコア換算シミュレーター（スライダー比較）</a></li>
-            <li><a href="/eiken/cse-calculator/">英検 CSEスコア計算・合格判定シミュレーター</a></li>
-            <li><a href="/toeic-average-score/">TOEIC 平均点比較ツール（公開テスト L/R別）</a></li>
-            <li><a href="/ielts/japan-average/">IELTS 日本人平均 4技能比較ツール</a></li>
+            <li><a href="/toeic-eiken-ielts/">4試験スコア換算シミュレーター</a></li>
+            <li><a href="/eiken/cse-calculator/">英検 CSE合格判定シミュレーター</a></li>
+            <li><a href="/toeic-average-score/">TOEIC 平均点比較ツール</a></li>
+            <li><a href="/ielts/japan-average/">IELTS 日本人平均比較ツール</a></li>
           </ul>
         </div>
         <div class="seo-cluster__group">
-          <h3>大学入試・試験の選び方</h3>
+          <h3>入試・試験の選び方</h3>
           <ul class="seo-cluster__links">
-            <li><a href="/teap/sophia-teap-vs-kyotsu/">上智大学 TEAPスコア利用方式 vs 共通テスト併用方式</a></li>
-            <li><a href="/toeic-vs-teap/">TOEIC と TEAP の違い・選び方</a></li>
-            <li><a href="/eiken/cse-score/">英検CSEスコアの仕組みと合格ライン</a></li>
-            <li><a href="/teap/when-to-take/">TEAP いつ受ける？有効期限（2年度）と出願逆算</a></li>
+            <li><a href="/teap/sophia-teap-vs-kyotsu/">上智 TEAP利用 vs 共通テスト併用</a></li>
+            <li><a href="/toeic-vs-teap/">TOEIC と TEAP の違い</a></li>
+            <li><a href="/eiken/cse-score/">英検CSEスコアの仕組み</a></li>
           </ul>
         </div>
       </div>
@@ -575,7 +480,7 @@
 
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
-  <p class="lx-hub-footer__note">TOEIC®はETSの登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。英検®は公益財団法人日本英語検定協会の登録商標です。本ページはLexSophia（上智発の英語学習ツール）が独自に作成した非公式の学習コンテンツであり、各試験実施団体の承認・公認を受けたものではありません。</p>
+  <p class="lx-hub-footer__note">TOEIC®はETSの登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。英検®は公益財団法人日本英語検定協会の登録商標です。本ページはLexSophiaが独自に作成した非公式の学習コンテンツです。</p>
   <div class="lx-hub-footer__nav">
     <a href="/">TOEICトップ</a>
     <a href="/teap/">TEAPトップ</a>

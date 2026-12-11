@@ -5,7 +5,7 @@ const reference = {
     teap: {name:'TEAP', label:'4技能合計（0–400）', min:0, max:400, placeholder:'例：280', bands:{A2:[135], B1:[225], B2:[309], C1:[375]}, waseda:[280,65]},
     cse: {name:'英検CSE', label:'4技能総合スコア', min:0, placeholder:'例：2150', bands:{A1:[1400], A2:[1700], B1:[1950], B2:[2300], C1:[2600]}, waseda:[2200,500]},
     toeic: {name:'TOEIC L&R', min:5, max:495, step:5, bands:{A1:[60,60], A2:[110,115], B1:[275,275], B2:[400,385], C1:[490,455]}},
-    ielts: {name:'IELTS', label:'Overall Band（0–9.0・0.5刻み）', min:0, max:9, step:0.5, placeholder:'例：5.5', bands:{B1:[4], B2:[5.5], C1:[7], C2:[8.5]}, borderline:[5,6.5,8], waseda:[5.5,5]}
+    ielts: {name:'IELTS', label:'Overall Band（0–9.0）', min:0, max:9, step:0.5, placeholder:'例：5.5', bands:{B1:[4], B2:[5.5], C1:[7], C2:[8.5]}, borderline:[5,6.5,8], waseda:[5.5,5]}
   },
   stages: {'1級':[2028,602], '準1級':[1792,512], '2級':[1520,460], '準2級プラス':[1402,427], '準2級':[1322,406], '3級':[1103,353]},
   sophia: {bonus:{A2:5,B1:10,B2:20,C1:30}, deemed:{B2:180,C1:200}}
@@ -29,7 +29,7 @@ function selectExam(key) {
         numberField('Listening（5–495）', exam.min, exam.max, exam.step, true, '例：380')+
         numberField('Reading（5–495）', exam.min, exam.max, exam.step, true, '例：340')+
       '</div>'+
-      '<p class="sg-guide-note">ETSの技能別推奨最低スコアに基づく目安です。ETSはこの最低スコアの厳密な運用を推奨していません。</p>';
+      '<p class="sg-guide-note">ETSの技能別推奨最低スコアに基づく目安（厳密な運用は非推奨）</p>';
   } else {
     fields.innerHTML = numberField(exam.label, exam.min, exam.max, exam.step || 1, true, exam.placeholder);
   }
@@ -38,7 +38,7 @@ function selectExam(key) {
   }
   if (key === 'teap') {
     fields.insertAdjacentHTML('beforeend',
-      '<details><summary>技能別スコアも入力する（任意・早稲田の技能別判定に利用）</summary>'+
+      '<details><summary>技能別スコアも入力（任意）</summary>'+
       '<div class="sg-subskills">'+['Reading','Listening','Writing','Speaking'].map(label=>numberField(label,0,100,1,false,'0–100')).join('')+'</div></details>'
     );
   }
@@ -56,10 +56,21 @@ for (const [key,exam] of Object.entries(reference.exams)) {
 selectExam('teap');
 
 const distance = (minimum,value) => Math.max(0, Math.round((minimum - value) * 10) / 10);
-function formatGap(minimum, value, isBand) {
-  if (value >= minimum) return '到達';
+function gapPill(minimum, value, isBand) {
+  if (value >= minimum) return '<span class="sg-pill sg-pill--mint">到達</span>';
   const d = distance(minimum, value);
-  return 'あと' + (isBand ? d.toFixed(1) : d + '点');
+  return '<span class="sg-pill sg-pill--blue">あと' + (isBand ? d.toFixed(1) : d + '点') + '</span>';
+}
+
+function buildStepper(bands, reachedLen) {
+  return '<div class="sg-stepper" aria-label="CEFR到達ステップ">' + bands.map(([name, min], idx) => {
+    let cls = 'sg-step';
+    if (idx < reachedLen - 1) cls += ' is-passed';
+    else if (idx === reachedLen - 1) cls += ' is-current';
+    else if (idx === reachedLen) cls += ' is-next';
+    const tag = idx === reachedLen - 1 ? '現在' : (idx === reachedLen ? '次' : min[0]);
+    return '<div class="'+cls+'">'+name+'<span>'+tag+'</span></div>';
+  }).join('') + '</div>';
 }
 
 function admission(exam, value, skills) {
@@ -67,33 +78,38 @@ function admission(exam, value, skills) {
   const b2 = exam.bands.B2[0];
   const [total, each] = exam.waseda;
   const {bonus, deemed} = reference.sophia;
-  let skillStatus = '各技能の成績も確認してください。';
+  let skillSub = '各技能 '+each+' 以上も必要';
   if (skills.length && skills.every(Number.isFinite)) {
-    skillStatus = skills.every(v => v >= each) ? '各技能の条件に到達。' : '最低点に届いていない技能があります。';
+    skillSub = skills.every(v => v >= each) ? '各技能 '+each+' 以上もクリア' : '各技能 '+each+' 未達あり';
   }
-  return '<div class="sg-block"><h3>2027年度入試の目標との距離</h3><div class="sg-uni-list">'+
-    '<div class="sg-uni-item"><strong>上智大学</strong>：B2参照ライン '+b2+'（'+formatGap(b2,value,isBand)+'）。B2到達で共通テスト利用方式のみなし得点'+deemed.B2+'点、併用方式では+'+bonus.B2+'点。TEAPスコア利用方式に出願基準点はなく、スコアを学科別配点に換算します（旧制度の学科別基準点は適用されません）。</div>'+
-    '<div class="sg-uni-item"><strong>早稲田大学 文・文化構想</strong>：総合 '+total+'（'+formatGap(total,value,isBand)+'）に加え、全技能で各'+each+'以上が必要です。'+skillStatus+(selected==='teap'?' なお2028年度からTEAPは対象外です。':'')+'</div>'+
-    '<div class="sg-uni-item"><strong>立教大学</strong>：一般入試では外部試験または共通テストの英語を使用します。原則として出願最低点はありません（法学部国際ビジネス法学科グローバルコースには個別の基準があります）。</div>'+
-    '</div></div>';
+  return '<div class="sg-block"><h3>2027年度 大学基準との距離</h3>'+
+    '<div class="sg-uni-row"><div class="sg-uni-row__top"><span class="sg-uni-row__name">上智大学（B2参照 '+b2+'）</span>'+gapPill(b2,value,isBand)+'</div>'+
+      '<div class="sg-uni-row__sub">共テ利用みなし'+deemed.B2+'点・併用+'+bonus.B2+'点 ／ TEAP方式は足切りなし</div></div>'+
+    '<div class="sg-uni-row"><div class="sg-uni-row__top"><span class="sg-uni-row__name">早稲田 文・文化構想（'+total+'）</span>'+gapPill(total,value,isBand)+'</div>'+
+      '<div class="sg-uni-row__sub">'+skillSub+(selected==='teap'?' ／ 2028年度TEAP対象外':'')+'</div></div>'+
+    '<div class="sg-uni-row"><div class="sg-uni-row__top"><span class="sg-uni-row__name">立教大学</span><span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
+      '<div class="sg-uni-row__sub">外部試験または共テで評価（一部コース除く）</div></div>'+
+    '</div>';
 }
 
 function learning(exam, values, gaps) {
   const links = [];
   if (selected==='teap') {
-    if (values[0] < exam.bands.B2[0]) links.push(['/teap/listening/','TEAP Listening 演習で聴解を固める'],['/teap/reading/','TEAP Reading 60問で読解を練習']);
-    links.push(['/teap/quick-test/','TEAP Reading 12問クイック診断']);
+    if (values[0] < exam.bands.B2[0]) links.push(['/teap/listening/','TEAP Listening 演習'],['/teap/reading/','TEAP Reading 60問']);
+    links.push(['/teap/quick-test/','TEAP 12問クイック診断']);
   } else if (selected==='cse') {
-    if (values[0] < exam.bands.B2[0]) links.push(['/eiken/','英検 準1級・2級 対策トップで技能別に練習']);
-    links.push(['/eiken/cse-score/','英検CSEスコアの仕組みと読み方'],['/eiken/cse-calculator/','英検 CSEスコア合格判定シミュレーター']);
+    if (values[0] < exam.bands.B2[0]) links.push(['/eiken/','英検 準1級・2級 技能別演習']);
+    links.push(['/eiken/cse-score/','英検CSEスコアの仕組み'],['/eiken/cse-calculator/','英検 CSE合格判定シミュレーター']);
   } else if (selected==='toeic') {
-    if (gaps.length && gaps[0] >= gaps[1]) links.push(['/toeic-listening/','TOEIC Listening 無料練習（Part 1〜4）']);
-    if (gaps.length && gaps[1] >= gaps[0]) links.push(['/toeic-part5/','Part 5 短文穴埋め練習'],['/toeic-part7/','Part 7 長文読解練習']);
-    links.push(['/toeic-score-predictor/','TOEIC 無料スコア予測で確認']);
+    if (gaps.length && gaps[0] >= gaps[1]) links.push(['/toeic-listening/','TOEIC Listening 演習']);
+    if (gaps.length && gaps[1] >= gaps[0]) links.push(['/toeic-part5/','Part 5 練習'],['/toeic-part7/','Part 7 練習']);
+    links.push(['/toeic-score-predictor/','TOEIC 無料スコア予測']);
   } else {
-    links.push(['/ielts/study-plan/','IELTS 目標バンド別の学習計画'],['/ielts/reading-tfng/','IELTS Reading T/F/NG 攻略']);
+    links.push(['/ielts/study-plan/','IELTS 目標バンド別計画'],['/ielts/reading-tfng/','IELTS Reading T/F/NG攻略']);
   }
-  return '<div class="sg-block"><h3>おすすめの学習順</h3><ol class="sg-steps">'+links.map(([url,label])=>'<li><a href="'+url+'">'+label+' →</a></li>').join('')+'</ol></div>';
+  return '<div class="sg-block"><h3>次の学習ステップ</h3><div class="sg-action-list">'+
+    links.map(([url,label], i) => '<a class="sg-action-link" href="'+url+'"><span class="sg-action-link__body"><span class="sg-action-link__num">'+(i+1)+'</span><span>'+label+'</span></span><span>→</span></a>').join('')+
+    '</div></div>';
 }
 
 fields.oninput = () => result.replaceChildren();
@@ -104,12 +120,12 @@ document.querySelector('#sg-form').onsubmit = event => {
   const values = Array.from(fields.querySelectorAll('input'), input => input.valueAsNumber);
   const [value, ...skills] = values;
   if (skills.length===4 && skills.every(Number.isFinite) && skills.reduce((a,b)=>a+b,0)!==value) {
-    result.innerHTML = '<div class="sg-error">4技能の合計と入力した合計スコアが一致していません。入力値を確認してください。</div>';
+    result.innerHTML = '<div class="sg-error">4技能の合計と入力した合計スコアが一致していません。</div>';
     return;
   }
   const bands = Object.entries(exam.bands);
   const reached = bands.filter(([,minimum]) => minimum.every((n,i) => values[i] >= n));
-  const current = reached.length ? reached.at(-1)[0] : '対応範囲外';
+  const current = reached.length ? reached.at(-1)[0] : '範囲外';
   const next = bands[reached.length];
   const gaps = next ? next[1].map((n,i) => distance(n, values[i])) : [];
   const toeic = selected === 'toeic';
@@ -118,40 +134,42 @@ document.querySelector('#sg-form').onsubmit = event => {
   let nextCard = '';
   if (next) {
     const gapVal = toeic
-      ? 'L あと' + gaps[0] + ' / R あと' + gaps[1]
+      ? 'L -' + gaps[0] + ' / R -' + gaps[1]
       : 'あと ' + (isBand ? gaps[0].toFixed(1) : gaps[0] + '点');
     const gapSub = toeic
-      ? (gaps[0]===gaps[1] ? '両技能の差は同じです。バランスよく伸ばしましょう。' : 'ボトルネックは ' + (gaps[0]>gaps[1]?'Listening':'Reading') + ' です。こちらを優先しましょう。')
-      : '次のCEFRバンド（' + next[0] + '）下限までの差';
-    nextCard = '<div class="sg-metric sg-metric--accent"><p class="sg-metric__k">次の目標（CEFR '+next[0]+'）まで</p><p class="sg-metric__v">'+gapVal+'</p><p class="sg-metric__s">'+gapSub+'</p></div>';
+      ? (gaps[0]===gaps[1] ? 'L/Rバランス型' : (gaps[0]>gaps[1]?'Listening':'Reading') + ' 優先')
+      : 'CEFR ' + next[0] + ' 下限まで';
+    nextCard = '<div class="sg-metric sg-metric--accent"><p class="sg-metric__k">次の目標（'+next[0]+'）</p><p class="sg-metric__v">'+gapVal+'</p><p class="sg-metric__s">'+gapSub+'</p></div>';
   } else {
-    nextCard = '<div class="sg-metric sg-metric--mint"><p class="sg-metric__k">次の目標</p><p class="sg-metric__v">最高バンド到達</p><p class="sg-metric__s">この試験の対応表における最高バンドに達しています。</p></div>';
+    nextCard = '<div class="sg-metric sg-metric--mint"><p class="sg-metric__k">次の目標</p><p class="sg-metric__v">最高バンド到達</p><p class="sg-metric__s">対応表の上限に到達</p></div>';
   }
 
-  let extraNotes = '';
+  let extra = '';
   if (exam.borderline) {
-    extraNotes += '<p class="sg-guide-note">' + (exam.borderline.includes(value) ? '※境界域（borderline）に該当します。' : '') + 'IELTSとCEFRは1対1の厳密な等価ではありません。</p>';
+    extra += '<p class="sg-guide-note">' + (exam.borderline.includes(value) ? '境界域（borderline）／ ' : '') + 'IELTSとCEFRは厳密な1対1対応ではありません。</p>';
   }
   const grade = fields.querySelector('select')?.value;
   if (grade) {
     const [first, second] = reference.stages[grade];
     const total = first + second;
-    extraNotes += '<div class="sg-block"><h3>'+grade+' 合格基準との位置関係</h3><div class="sg-uni-item">合計 '+total+'（'+formatGap(total,value,false)+'）。一次 '+first+'・二次 '+second+' の各基準を満たす必要があります。'+(['1級','3級'].includes(grade)?' ※合計は一次・二次の公表値を足した合算値です。':'')+'</div></div>';
+    extra += '<div class="sg-uni-row"><div class="sg-uni-row__top"><span class="sg-uni-row__name">'+grade+' 合格基準（'+total+'）</span>'+gapPill(total,value,false)+'</div>'+
+      '<div class="sg-uni-row__sub">一次 '+first+'・二次 '+second+(['1級','3級'].includes(grade)?'（公表値の合算）':'')+'</div></div>';
   }
 
   result.innerHTML =
     '<div class="sg-res-card">'+
       '<div class="sg-res-top">'+
         '<span class="sg-pill sg-pill--blue">'+exam.name+' 診断結果</span>'+
-        (toeic ? '<span class="sg-pill sg-pill--amber">ETS研究に基づく目安</span>' : '<span class="sg-pill sg-pill--neutral">公式対応表</span>')+
+        (toeic ? '<span class="sg-pill sg-pill--amber">ETS目安</span>' : '<span class="sg-pill sg-pill--neutral">公式対応表</span>')+
       '</div>'+
       '<div class="sg-summary-grid">'+
-        '<div class="sg-metric"><p class="sg-metric__k">現在のCEFRレベル</p><p class="sg-metric__v">CEFR '+current+(toeic?'<small>目安</small>':'')+'</p></div>'+
+        '<div class="sg-metric"><p class="sg-metric__k">現在地</p><p class="sg-metric__v">CEFR '+current+(toeic?'<small>目安</small>':'')+'</p></div>'+
         nextCard+
       '</div>'+
-      extraNotes +
+      buildStepper(bands, reached.length)+
+      extra +
       (exam.waseda ? admission(exam, value, skills) : '') +
       learning(exam, values, gaps) +
-      '<p class="sg-disclaimer">本ツールの判定は公式の対応表に基づく目安であり、合否を保証しません。各大学の最新要項を確認してください。</p>'+
+      '<p class="sg-disclaimer">※公式対応表に基づく目安であり合否を保証しません。最新要項をご確認ください。</p>'+
     '</div>';
 };
