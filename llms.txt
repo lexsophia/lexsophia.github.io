@@ -84,6 +84,7 @@
 - [TOEIC リスニング・リーディングの平均点差（337 vs 279）と理想バランス](https://mylexsophia.com/toeic-lr-balance/)
 - [TOEIC Part 3 図表問題（グラフ・地図・スケジュール）の解き方完全ガイド](https://mylexsophia.com/toeic-part3-graph/)
 - [TOEIC Part 5 を10分以内で解くコツ・時間短縮ガイド](https://mylexsophia.com/toeic-part5-time/)
+- [TOEIC Part 7 ダブルパッセージの解き方｜根拠を2か所探す練習](https://mylexsophia.com/toeic-part7-double/): クーポン条件とレシート購入日の2か所をタップして突き合わせる2文書照合演習
 - [TOEIC Part 7 トリプルパッセージ攻略｜1セット6分の時間配分と解く順番](https://mylexsophia.com/toeic-part7-triple/)
 - [TOEIC リーディングが時間内に終わらない原因と対策（時間配分・塗り絵ライン）](https://mylexsophia.com/toeic-reading-speed/)
 - [TOEIC 結果発表はいつ？オンライン確認・デジタル公式認定証と紙の発送日](https://mylexsophia.com/toeic-result-date/)
@@ -97,9 +98,11 @@
 - [TOEIC診断・模試を「受けっぱなし」にしない復習法｜誤答分析から1週間計画へ](https://mylexsophia.com/articles/diagnosis-to-study-plan/)
 - [TOEIC勉強法・パート別解き方コラム一覧（Part 1〜7・学習計画）](https://mylexsophia.com/articles/)
 - [TOEIC Part 1 対策｜写真描写は「動作」と「状態」を分けて聞く](https://mylexsophia.com/articles/part1-photo-description/)
+- [TOEIC Part 2｜最初の一語を聞き逃したときの解き方](https://mylexsophia.com/articles/part2-missed-first-word/): 疑問詞カット音声と完全音声を聞き比べ、消去法と間接応答で拾うコツを体感
 - [TOEIC Part 2 対策｜間接応答・変化球パターンを迷わず選ぶ3段階](https://mylexsophia.com/articles/part2-indirect-responses/)
 - [TOEIC Part 3 先読みのコツ｜3問を先に見て聞く場所を予約する方法](https://mylexsophia.com/articles/part3-three-question-preview/)
 - [TOEIC Part 4 対策｜アナウンス・留守電の「話の型」から重要情報を取るコツ](https://mylexsophia.com/articles/part4-structure-listening/)
+- [TOEIC Part 5｜品詞問題と語彙問題の見分け方（5問判定）](https://mylexsophia.com/articles/part5-pos-vs-vocab/): 選択肢だけ見て「空欄の前後だけ読む」か「文全体を読む」かを0.5秒で見分ける5問
 - [TOEIC Part 5 空欄の前後だけで何問解ける？｜体感クイズ](https://mylexsophia.com/articles/part5-blank-window/): 空欄の前後だけを見て即決できる品詞問題と全文が必要な意味問題の違いを5問で体感
 - [TOEIC Part 5 品詞問題の解き方｜空欄の前後だけで5秒〜20秒で解くコツ](https://mylexsophia.com/articles/part5-parts-of-speech/)
 - [TOEIC Part 6 対策｜文挿入・接続副詞・時制を前後2文のつながりで解く](https://mylexsophia.com/articles/part6-context-and-sentence-insertion/)
@@ -200,6 +203,7 @@
 - [英検 準1級・2級 二次面接（スピーキング）頻出フレーズ集](https://mylexsophia.com/eiken/speaking-phrases/)
 - [英検 準1級・2級 二次試験（面接）模擬面接アプリ](https://mylexsophia.com/eiken/speaking/)
 - [英検準1級・2級 合格に向けた勉強順・対策ロードマップ（1ヶ月〜3ヶ月）](https://mylexsophia.com/eiken/study-plan/)
+- [英検2級の要約が長くなる人へ｜意味を残して短くする練習](https://mylexsophia.com/eiken/summary-shorten-practice/): 78語の長い答案から具体例・重複表現をタップで削り、45〜55語に収めるリアルタイム練習
 - [英検2級の要約、“for example”の後はどこまで削れる？](https://mylexsophia.com/eiken/summary-trim-practice/): 削ってよい具体例と残すべき結論を原文タップで見分ける英文要約練習
 - [英検 準1級・2級 新形式「英文要約問題」攻略ガイド｜語数目安・減点回避・言い換え手順](https://mylexsophia.com/eiken/summary-writing/)
 - [英検 準1級・2級 語彙（大問1）攻略ガイド](https://mylexsophia.com/eiken/vocab-guide/)
