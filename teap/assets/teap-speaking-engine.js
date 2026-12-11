@@ -324,14 +324,15 @@
         '  <div>',
         '    <h2 style="margin:0 0 10px;font-size:19px">2. セットを選ぶ（Part 1〜4）</h2>',
         '    <div class="teap-skill-grid" style="margin:0">',
-        bank.map(function (s) {
+        bank.map(function (s, idx) {
+          var setNum = idx + 1;
           return '<article class="teap-skill-card" style="padding:20px">' +
             '<div>' +
               '<div class="teap-skill-card__head"><span class="teap-pill is-mint">全4パート</span><span class="teap-part-meta">約10分</span></div>' +
               '<h3 style="margin-top:8px;font-size:16.5px">' + esc(s.title) + '</h3>' +
               '<p style="margin-top:6px">Part 1 インタビュー / Part 2 ロールプレイ / Part 3 スピーチ / Part 4 Q&amp;A</p>' +
             '</div>' +
-            '<div class="teap-card-actions"><button type="button" class="btn" data-ts-start="' + s.setId + '">' + (isAuto ? '模擬試験で始める →' : '自由練習で始める →') + '</button></div>' +
+            '<div class="teap-card-actions"><button type="button" class="btn" data-ts-start="' + s.setId + '">' + (isAuto ? ('Set ' + setNum + 'で模擬試験 →') : ('Set ' + setNum + 'で自由練習 →')) + '</button></div>' +
           '</article>';
         }).join(''),
         '    </div>',

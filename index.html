@@ -222,6 +222,7 @@
                   <span>診断を始める</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
+                <button type="button" class="hero-part-link" id="hero-open-part-btn">Partを選んで練習する</button>
 <script>
 (function initYoomHeroLauncher() {
   const promptEl = document.getElementById('hero-prompt-text');
@@ -289,6 +290,20 @@
       launchBtn.querySelector('span').textContent = '問題を準備中…';
     }
   });
+  const partLinkBtn = document.getElementById('hero-open-part-btn');
+  if (partLinkBtn) {
+    partLinkBtn.addEventListener('click', () => {
+      const target = document.getElementById('btn-open-practice-select');
+      if (ready && target) {
+        target.click();
+      } else {
+        document.addEventListener('lex-diagnostics-ready', () => {
+          const t = document.getElementById('btn-open-practice-select');
+          if (t) t.click();
+        }, { once: true });
+      }
+    });
+  }
 })();
 </script>
 

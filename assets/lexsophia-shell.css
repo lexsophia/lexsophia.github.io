@@ -1424,6 +1424,12 @@ body.lx-focus-mode .teap-app.is-wide-stim {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .lx-flag-btn:hover { background: var(--lx-hero); color: var(--lx-ink); }
+button.lx-flag-btn, a.lx-flag-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .lx-flag-btn.is-flagged {
   background: var(--lx-amber-tint);
   color: var(--lx-amber-ink);

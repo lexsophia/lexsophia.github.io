@@ -29,13 +29,13 @@
 <meta property="og:title" content="IELTS Writing 無料演習（Task 1・2 語数＆模範解答）| LexSophia">
 <meta property="og:description" content="Task 1（150語以上）・Task 2（250語以上）をリアルタイム語数カウント＆模範解答つきで無料練習。">
 <meta property="og:url" content="https://mylexsophia.com/ielts/writing-practice/">
-<meta property="og:image" content="https://mylexsophia.com/ielts/ogp.png">
+<meta property="og:image" content="https://mylexsophia.com/ielts/writing-practice/ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IELTS Writing 無料演習（Task 1・2 語数＆模範解答）| LexSophia">
 <meta name="twitter:description" content="IELTS Writing を語数チェック・セルフ添削・模範解答つきで無料練習。">
-<meta name="twitter:image" content="https://mylexsophia.com/ielts/ogp.png">
+<meta name="twitter:image" content="https://mylexsophia.com/ielts/writing-practice/ogp.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"IELTS対策","item":"https://mylexsophia.com/ielts/"},{"@type":"ListItem","position":3,"name":"Writing 無料演習"}]},{"@type":"LearningResource","@id":"https://mylexsophia.com/ielts/writing-practice/#resource","name":"IELTS Academic Writing 無料演習（Task 1・Task 2）","url":"https://mylexsophia.com/ielts/writing-practice/","inLanguage":["ja","en"],"isAccessibleForFree":true,"dateModified":"2026-12-08"}]}</script>
 <style>
   .iw-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -78,7 +78,7 @@
   <p class="eyebrow">LEXSOPHIA · IELTS ACADEMIC WRITING</p>
   <h1>IELTS Writing<br>Task 1・Task 2 無料演習。</h1>
   <p class="lead"><strong>Task 1（図表描写・150語以上）</strong> と <strong>Task 2（エッセイ・250語以上）</strong> を、リアルタイム語数カウント・下書き自動保存・4評価基準セルフチェック・模範解答つきで練習できます。</p>
-  <div class="actions"><a class="btn" href="#ielts-writing-app">さっそく書いてみる ↓</a><a class="btn alt" href="/ielts/writing-guide/">Writing対策ガイドへ</a></div>
+  <div class="actions"><a class="btn" href="#iw-prompt-card" data-iw-jump="task1">Task 1 図表描写</a><a class="btn alt" href="#iw-prompt-card" data-iw-jump="task2">Task 2 エッセイ</a></div>
   <img class="hero-mascot" src="/img/owl-violet.png" alt="" width="221" height="320" decoding="async">
 </section>
 
@@ -297,6 +297,15 @@
 
   tabs.forEach(function (b) {
     b.addEventListener('click', function () { loadTask(b.getAttribute('data-iw-task')); });
+  });
+
+  document.querySelectorAll('[data-iw-jump]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var key = link.getAttribute('data-iw-jump');
+      if (TASKS[key]) loadTask(key);
+      promptEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   });
 
   editor.addEventListener('input', function () {
