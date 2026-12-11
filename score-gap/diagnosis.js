@@ -82,17 +82,13 @@ function buildStepper(bands, reachedLen, values) {
     const intra = Math.max(0, Math.min(1, (values[0] - prevMin) / Math.max(1, nextMin - prevMin)));
     pct = Math.round((reachedLen - 1 + 0.5 + intra * 0.5) * seg);
   }
-  const steps = bands.map(([name, min], idx) => {
-    let cls = 'sg-step';
-    if (idx < reachedLen - 1) cls += ' is-passed';
-    else if (idx === reachedLen - 1) cls += ' is-current';
-    else if (idx === reachedLen) cls += ' is-next';
-    const sub = idx === reachedLen - 1 ? '現在' : (idx === reachedLen ? '次' : min[0]);
-    return '<div class="'+cls+'"><span>'+name+'</span><small>'+sub+'</small></div>';
+  const labels = bands.map(([name], idx) => {
+    const cls = idx === reachedLen - 1 ? ' class="is-current"' : (idx === reachedLen ? ' class="is-next"' : '');
+    return '<span'+cls+'>'+name+'</span>';
   }).join('');
-  return '<div class="sg-progress-wrap" aria-label="CEFR到達ステップ">'+
+  return '<div class="sg-progress-wrap" aria-label="CEFR到達バー">'+
     '<div class="sg-track"><div class="sg-track__fill" style="width:'+pct+'%"></div></div>'+
-    '<div class="sg-stepper">'+steps+'</div></div>';
+    '<div class="sg-scale">'+labels+'</div></div>';
 }
 
 function admission(exam, value, skills) {

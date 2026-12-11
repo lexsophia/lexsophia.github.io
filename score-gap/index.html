@@ -88,20 +88,13 @@
   .sg-metric--mint { background: #e3f9f2; border-color: rgba(0, 122, 90, 0.14); }
   .sg-metric--mint .sg-metric__k, .sg-metric--mint .sg-metric__v { color: #007a5a; }
 
-  /* Exam-colored Progress Track + CEFR Stepper */
-  .sg-progress-wrap { display: grid; gap: 10px; }
+  /* Exam-colored Progress Track + Minimal Scale Labels (no boxes) */
+  .sg-progress-wrap { display: grid; gap: 6px; }
   .sg-track { height: 7px; border-radius: 9999px; background: #eaeef2; overflow: hidden; }
   .sg-track__fill { height: 100%; border-radius: 9999px; background: var(--sg-ac); transition: width .25s ease; }
-  .sg-stepper { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 6px; }
-  .sg-step {
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    padding: 8px 6px; border-radius: 12px; background: #f6f8fa; border: 1px solid #e6ebf0;
-    font-family: 'Geist', 'Noto Sans JP', sans-serif; font-size: 12.5px; font-weight: 700; color: #636c76;
-  }
-  .sg-step.is-passed { background: #ffffff; border-color: #d0d7de; color: #24292f; }
-  .sg-step.is-current { background: #24292f; border-color: #24292f; color: #ffffff; }
-  .sg-step.is-next { background: var(--sg-ac-bg); border: 1.5px dashed var(--sg-ac-ink); color: var(--sg-ac-ink); }
-  .sg-step small { font-size: 10.5px; font-weight: 600; opacity: .78; }
+  .sg-scale { display: flex; justify-content: space-between; gap: 6px; font-family: 'Geist', 'Noto Sans JP', sans-serif; font-size: 11.5px; font-weight: 600; color: #8c959f; padding: 0 2px; }
+  .sg-scale .is-current { color: #24292f; font-weight: 800; }
+  .sg-scale .is-next { color: var(--sg-ac-ink); font-weight: 700; }
 
   /* Single Grouped List Card (no nested boxes) */
   .sg-block { display: grid; gap: 10px; }
