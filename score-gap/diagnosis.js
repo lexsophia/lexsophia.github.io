@@ -100,20 +100,18 @@ function admission(exam, value, skills) {
   const b2 = exam.bands.B2[0];
   const [total, each] = exam.waseda;
   const {bonus, deemed} = reference.sophia;
-  const sophiaOk = value >= b2;
-  const wasedaOk = value >= total && (!skills.length || !skills.every(Number.isFinite) || skills.every(v => v >= each));
   let skillSub = '各技能 '+each+' 以上も必要';
   if (skills.length && skills.every(Number.isFinite)) {
     skillSub = skills.every(v => v >= each) ? '各技能 '+each+' 以上もクリア' : '各技能 '+each+' 未達あり';
   }
   return '<div class="sg-block"><div class="sg-block__head"><h3>2027年度 大学基準との距離</h3></div><div class="sg-list-card">'+
-    '<div class="sg-uni-row"><span class="sg-uni-ic '+(sophiaOk?'is-ok':'is-gap')+'" aria-hidden="true">'+(sophiaOk?'✓':'→')+'</span>'+
+    '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">上智大学（B2参照 '+b2+'）</span><span class="sg-uni-row__sub">共テみなし'+deemed.B2+'点・併用+'+bonus.B2+'点 ／ TEAP方式は足切りなし</span></div>'+
       gapPill(b2,value,isBand)+'</div>'+
-    '<div class="sg-uni-row"><span class="sg-uni-ic '+(wasedaOk?'is-ok':'is-gap')+'" aria-hidden="true">'+(wasedaOk?'✓':'→')+'</span>'+
+    '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">早稲田 文・文化構想（'+total+'）</span><span class="sg-uni-row__sub">'+skillSub+(selected==='teap'?' ／ 2028年度TEAP対象外':'')+'</span></div>'+
       gapPill(total,value,isBand)+'</div>'+
-    '<div class="sg-uni-row"><span class="sg-uni-ic is-info" aria-hidden="true">i</span>'+
+    '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">立教大学</span><span class="sg-uni-row__sub">外部試験または共テで評価（一部コース除く）</span></div>'+
       '<span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
     '</div></div>';
@@ -134,9 +132,9 @@ function learning(exam, values, gaps) {
   } else {
     links.push(['/ielts/study-plan/','IELTS 目標バンド別計画'],['/ielts/reading-tfng/','IELTS Reading T/F/NG攻略']);
   }
-  return '<div class="sg-block"><h3>次の学習ステップ</h3><div class="sg-action-list">'+
+  return '<section class="sg-next-section"><h3>次の学習ステップ</h3><div class="sg-action-list">'+
     links.map(([url,label], i) => '<a class="sg-action-link" href="'+url+'"><span class="sg-action-link__body"><span class="sg-action-link__num">'+(i+1)+'</span><span>'+label+'</span></span><span>→</span></a>').join('')+
-    '</div></div>';
+    '</div></section>';
 }
 
 fields.oninput = () => result.replaceChildren();
@@ -183,7 +181,7 @@ document.querySelector('#sg-form').onsubmit = event => {
   if (grade) {
     const [first, second] = reference.stages[grade];
     const total = first + second;
-    extra += '<div class="sg-list-card"><div class="sg-uni-row"><span class="sg-uni-ic '+(value>=total?'is-ok':'is-gap')+'">'+(value>=total?'✓':'→')+'</span><div class="sg-uni-copy"><span class="sg-uni-row__name">'+grade+' 合格基準（'+total+'）</span><span class="sg-uni-row__sub">一次 '+first+'・二次 '+second+(['1級','3級'].includes(grade)?'（公表値の合算）':'')+'</span></div>'+gapPill(total,value,false)+'</div></div>';
+    extra += '<div class="sg-list-card"><div class="sg-uni-row"><div class="sg-uni-copy"><span class="sg-uni-row__name">'+grade+' 合格基準（'+total+'）</span><span class="sg-uni-row__sub">一次 '+first+'・二次 '+second+(['1級','3級'].includes(grade)?'（公表値の合算）':'')+'</span></div>'+gapPill(total,value,false)+'</div></div>';
   }
 
   result.innerHTML =
@@ -199,8 +197,8 @@ document.querySelector('#sg-form').onsubmit = event => {
       buildStepper(bands, reached.length, values)+
       extra +
       (exam.waseda ? admission(exam, value, skills) : '') +
-      learning(exam, values, gaps) +
       '<p class="sg-disclaimer">※公式対応表に基づく目安であり合否を保証しません。最新要項をご確認ください。</p>'+
-    '</div>';
+    '</div>' +
+    learning(exam, values, gaps);
   result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
