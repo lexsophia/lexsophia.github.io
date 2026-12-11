@@ -118,6 +118,7 @@
 - [TOEIC Part 6 練習問題 #5｜注文番号FP-218の案内（4問・解説和訳）](https://mylexsophia.com/toeic-part6-5/)
 - [TOEIC Part 6 練習問題 #6｜接客研修ワークショップ（4問・解説和訳）](https://mylexsophia.com/toeic-part6-6/)
 - [TOEIC Part 6 練習問題 #7｜週末写真講座の案内（4問・解説和訳）](https://mylexsophia.com/toeic-part6-7/)
+- [TOEIC Part 7 練習問題一覧｜文書タイプ別・全18セット](https://mylexsophia.com/toeic-part7/): 広告・メール・記事・案内・請求書の文書タイプ別にPart 7無料問題18セットを選べる一覧
 - [TOEIC Part 7 練習問題 #1｜賃貸物件の入居募集広告（3問・解説和訳）](https://mylexsophia.com/toeic-part7-1/)
 - [TOEIC Part 7 練習問題 #2｜ベーカリー新規出店記事（3問・解説和訳）](https://mylexsophia.com/toeic-part7-2/)
 - [TOEIC Part 7 練習問題 #3｜ビジネスパーク案内（3問・解説和訳）](https://mylexsophia.com/toeic-part7-3/)
@@ -160,6 +161,7 @@
 - [TEAPスコア目標目安（225・260・300点）と大学入試での活用戦略](https://mylexsophia.com/teap/score-target/)
 - [上智大学 TEAPスコア利用方式 vs 共通テスト併用方式の違い・選び方](https://mylexsophia.com/teap/sophia-teap-vs-kyotsu/)
 - [TEAP Speaking 形式解説（Part 1〜4）と面接対策ガイド](https://mylexsophia.com/teap/speaking-guide/)
+- [TEAP Speaking Part 2｜自分から質問するロールプレイ練習](https://mylexsophia.com/teap/speaking-part2/): 4場面カードを選んで30秒準備・60秒発話タイマー・録音再生で練習できるPart 2専用トレーナー
 - [TEAP Speaking 模擬面接（Part 1〜4・音声＆録音対応）](https://mylexsophia.com/teap/speaking/)
 - [TEAP 4技能の勉強順・対策ロードマップ（1ヶ月〜3ヶ月）](https://mylexsophia.com/teap/study-plan/)
 - [TEAP 頻出の学術語彙・コロケーション攻略ガイド](https://mylexsophia.com/teap/vocab-guide/)
@@ -199,6 +201,7 @@
 - [英検 準1級・2級 語彙（大問1）攻略ガイド](https://mylexsophia.com/eiken/vocab-guide/)
 - [英検（準1級・2級）とTOEICの違い・選び方](https://mylexsophia.com/eiken/vs-toeic/)
 - [英検2級ライティング（新形式・英文要約＆意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/grade2/)
+- [英検 Eメール返信問題｜例題・解答例・無料練習](https://mylexsophia.com/eiken/email-writing/): 2024新形式Eメール問題（準2級40〜50語・3級15〜25語）の質問選択・語数計測・解答例比較練習
 - [英検 準1級・2級 ライティング演習（2024新形式 英文要約＆意見論述）](https://mylexsophia.com/eiken/writing/)
 - [英検準1級ライティング（新形式・英文要約＆意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/pre1/)
 
@@ -227,6 +230,7 @@
 - [IELTS と 英検（準1級・1級・2級）の違い・スコア比較｜大学入試・留学での使い分け](https://mylexsophia.com/ielts/vs-eiken/)
 - [IELTS と TOEFL iBT の違い・スコア換算表｜留学ではどっちを選ぶべき？](https://mylexsophia.com/ielts/vs-toefl/)
 - [IELTSとTOEICの違い・留学と就活での使い分けガイド](https://mylexsophia.com/ielts/vs-toeic/)
+- [IELTS Task 1｜グラフのOverviewを書く練習](https://mylexsophia.com/ielts/writing-task1-overview/): 折れ線・棒グラフ・表の全体傾向を1〜2文で書く練習＋数値列挙NG例とOK例の読み比べ
 - [IELTS Writing Task 1攻略｜グラフ・表・地図の型](https://mylexsophia.com/ielts/writing-task1-guide/): IELTS Academic Writing Task 1を20分・150語以上で書き切る4段落の型と図表別コツ
 - [IELTS Writing（Task 1・Task 2）対策ガイド](https://mylexsophia.com/ielts/writing-guide/)
 - [IELTS Writing 無料演習（Task 1・2 語数＆模範解答）](https://mylexsophia.com/ielts/writing-practice/)
