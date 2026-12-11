@@ -22,7 +22,11 @@ function numberField(label, min, max, step, required, placeholder) {
 function selectExam(key) {
   selected = key;
   const exam = reference.exams[key];
-  for (const button of choices.children) button.setAttribute('aria-pressed', String(button.value===key));
+  for (const button of choices.children) {
+    const active = button.value === key;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
   if (key === 'toeic') {
     fields.innerHTML =
       '<div class="sg-fields-2col">'+
@@ -45,10 +49,13 @@ function selectExam(key) {
   result.replaceChildren();
 }
 
+const DOT_MAP = { teap: 'mint', cse: 'amber', toeic: 'blue', ielts: 'violet' };
 for (const [key,exam] of Object.entries(reference.exams)) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = exam.name;
+  button.className = 'lx-chip';
+  button.setAttribute('data-dot', DOT_MAP[key] || 'blue');
+  button.innerHTML = '<span class="lx-chip__dot" aria-hidden="true"></span>' + exam.name;
   button.value = key;
   button.onclick = () => selectExam(key);
   choices.append(button);
@@ -172,4 +179,5 @@ document.querySelector('#sg-form').onsubmit = event => {
       learning(exam, values, gaps) +
       '<p class="sg-disclaimer">※公式対応表に基づく目安であり合否を保証しません。最新要項をご確認ください。</p>'+
     '</div>';
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
