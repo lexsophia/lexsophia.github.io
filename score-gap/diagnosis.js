@@ -69,15 +69,30 @@ function gapPill(minimum, value, isBand) {
   return '<span class="sg-pill sg-pill--blue">あと' + (isBand ? d.toFixed(1) : d + '点') + '</span>';
 }
 
-function buildStepper(bands, reachedLen) {
-  return '<div class="sg-stepper" aria-label="CEFR到達ステップ">' + bands.map(([name, min], idx) => {
+function buildStepper(bands, reachedLen, values) {
+  let pct = 0;
+  if (reachedLen >= bands.length) pct = 100;
+  else if (reachedLen === 0) {
+    const firstMin = bands[0][1][0];
+    pct = Math.max(4, Math.min(20, Math.round((values[0] / firstMin) * (100 / bands.length))));
+  } else {
+    const seg = 100 / bands.length;
+    const prevMin = bands[reachedLen - 1][1][0];
+    const nextMin = bands[reachedLen][1][0];
+    const intra = Math.max(0, Math.min(1, (values[0] - prevMin) / Math.max(1, nextMin - prevMin)));
+    pct = Math.round((reachedLen - 1 + 0.5 + intra * 0.5) * seg);
+  }
+  const steps = bands.map(([name, min], idx) => {
     let cls = 'sg-step';
     if (idx < reachedLen - 1) cls += ' is-passed';
     else if (idx === reachedLen - 1) cls += ' is-current';
     else if (idx === reachedLen) cls += ' is-next';
-    const tag = idx === reachedLen - 1 ? '現在' : (idx === reachedLen ? '次' : min[0]);
-    return '<div class="'+cls+'">'+name+'<span>'+tag+'</span></div>';
-  }).join('') + '</div>';
+    const sub = idx === reachedLen - 1 ? '現在' : (idx === reachedLen ? '次' : min[0]);
+    return '<div class="'+cls+'"><span>'+name+'</span><small>'+sub+'</small></div>';
+  }).join('');
+  return '<div class="sg-progress-wrap" aria-label="CEFR到達ステップ">'+
+    '<div class="sg-track"><div class="sg-track__fill" style="width:'+pct+'%"></div></div>'+
+    '<div class="sg-stepper">'+steps+'</div></div>';
 }
 
 function admission(exam, value, skills) {
@@ -85,18 +100,23 @@ function admission(exam, value, skills) {
   const b2 = exam.bands.B2[0];
   const [total, each] = exam.waseda;
   const {bonus, deemed} = reference.sophia;
+  const sophiaOk = value >= b2;
+  const wasedaOk = value >= total && (!skills.length || !skills.every(Number.isFinite) || skills.every(v => v >= each));
   let skillSub = '各技能 '+each+' 以上も必要';
   if (skills.length && skills.every(Number.isFinite)) {
     skillSub = skills.every(v => v >= each) ? '各技能 '+each+' 以上もクリア' : '各技能 '+each+' 未達あり';
   }
-  return '<div class="sg-block"><h3>2027年度 大学基準との距離</h3>'+
-    '<div class="sg-uni-row"><div class="sg-uni-row__top"><span class="sg-uni-row__name">上智大学（B2参照 '+b2+'）</span>'+gapPill(b2,value,isBand)+'</div>'+
-      '<div class="sg-uni-row__sub">共テ利用みなし'+deemed.B2+'点・併用+'+bonus.B2+'点 ／ TEAP方式は足切りなし</div></div>'+
-    '<div class="sg-uni-row"><div class="sg-uni-row__top"><span class="sg-uni-row__name">早稲田 文・文化構想（'+total+'）</span>'+gapPill(total,value,isBand)+'</div>'+
-      '<div class="sg-uni-row__sub">'+skillSub+(selected==='teap'?' ／ 2028年度TEAP対象外':'')+'</div></div>'+
-    '<div class="sg-uni-row"><div class="sg-uni-row__top"><span class="sg-uni-row__name">立教大学</span><span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
-      '<div class="sg-uni-row__sub">外部試験または共テで評価（一部コース除く）</div></div>'+
-    '</div>';
+  return '<div class="sg-block"><div class="sg-block__head"><h3>2027年度 大学基準との距離</h3></div><div class="sg-list-card">'+
+    '<div class="sg-uni-row"><span class="sg-uni-ic '+(sophiaOk?'is-ok':'is-gap')+'" aria-hidden="true">'+(sophiaOk?'✓':'→')+'</span>'+
+      '<div class="sg-uni-copy"><span class="sg-uni-row__name">上智大学（B2参照 '+b2+'）</span><span class="sg-uni-row__sub">共テみなし'+deemed.B2+'点・併用+'+bonus.B2+'点 ／ TEAP方式は足切りなし</span></div>'+
+      gapPill(b2,value,isBand)+'</div>'+
+    '<div class="sg-uni-row"><span class="sg-uni-ic '+(wasedaOk?'is-ok':'is-gap')+'" aria-hidden="true">'+(wasedaOk?'✓':'→')+'</span>'+
+      '<div class="sg-uni-copy"><span class="sg-uni-row__name">早稲田 文・文化構想（'+total+'）</span><span class="sg-uni-row__sub">'+skillSub+(selected==='teap'?' ／ 2028年度TEAP対象外':'')+'</span></div>'+
+      gapPill(total,value,isBand)+'</div>'+
+    '<div class="sg-uni-row"><span class="sg-uni-ic is-info" aria-hidden="true">i</span>'+
+      '<div class="sg-uni-copy"><span class="sg-uni-row__name">立教大学</span><span class="sg-uni-row__sub">外部試験または共テで評価（一部コース除く）</span></div>'+
+      '<span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
+    '</div></div>';
 }
 
 function learning(exam, values, gaps) {
@@ -142,14 +162,18 @@ document.querySelector('#sg-form').onsubmit = event => {
   if (next) {
     const gapVal = toeic
       ? 'L -' + gaps[0] + ' / R -' + gaps[1]
-      : 'あと ' + (isBand ? gaps[0].toFixed(1) : gaps[0] + '点');
+      : (isBand ? 'あと ' + gaps[0].toFixed(1) : 'あと ' + gaps[0] + '<span class="u">点</span>');
     const gapSub = toeic
       ? (gaps[0]===gaps[1] ? 'L/Rバランス型' : (gaps[0]>gaps[1]?'Listening':'Reading') + ' 優先')
-      : 'CEFR ' + next[0] + ' 下限まで';
-    nextCard = '<div class="sg-metric sg-metric--accent"><p class="sg-metric__k">次の目標（'+next[0]+'）</p><p class="sg-metric__v">'+gapVal+'</p><p class="sg-metric__s">'+gapSub+'</p></div>';
+      : 'CEFR ' + next[0] + ' 下限（' + next[1][0] + '）まで';
+    nextCard = '<div class="sg-metric sg-metric--accent"><p class="sg-metric__k">次の目標（CEFR '+next[0]+'）</p><p class="sg-metric__v">'+gapVal+'</p><p class="sg-metric__s">'+gapSub+'</p></div>';
   } else {
-    nextCard = '<div class="sg-metric sg-metric--mint"><p class="sg-metric__k">次の目標</p><p class="sg-metric__v">最高バンド到達</p><p class="sg-metric__s">対応表の上限に到達</p></div>';
+    nextCard = '<div class="sg-metric sg-metric--mint"><p class="sg-metric__k">次の目標</p><p class="sg-metric__v">最高バンド</p><p class="sg-metric__s">対応表の上限に到達</p></div>';
   }
+
+  const inputSummary = toeic
+    ? '入力：L ' + values[0] + ' / R ' + values[1]
+    : (selected === 'teap' ? '入力スコア：' + value + ' / 400' : '入力スコア：' + value);
 
   let extra = '';
   if (exam.borderline) {
@@ -159,8 +183,7 @@ document.querySelector('#sg-form').onsubmit = event => {
   if (grade) {
     const [first, second] = reference.stages[grade];
     const total = first + second;
-    extra += '<div class="sg-uni-row"><div class="sg-uni-row__top"><span class="sg-uni-row__name">'+grade+' 合格基準（'+total+'）</span>'+gapPill(total,value,false)+'</div>'+
-      '<div class="sg-uni-row__sub">一次 '+first+'・二次 '+second+(['1級','3級'].includes(grade)?'（公表値の合算）':'')+'</div></div>';
+    extra += '<div class="sg-list-card"><div class="sg-uni-row"><span class="sg-uni-ic '+(value>=total?'is-ok':'is-gap')+'">'+(value>=total?'✓':'→')+'</span><div class="sg-uni-copy"><span class="sg-uni-row__name">'+grade+' 合格基準（'+total+'）</span><span class="sg-uni-row__sub">一次 '+first+'・二次 '+second+(['1級','3級'].includes(grade)?'（公表値の合算）':'')+'</span></div>'+gapPill(total,value,false)+'</div></div>';
   }
 
   result.innerHTML =
@@ -170,10 +193,10 @@ document.querySelector('#sg-form').onsubmit = event => {
         (toeic ? '<span class="sg-pill sg-pill--amber">ETS目安</span>' : '<span class="sg-pill sg-pill--neutral">公式対応表</span>')+
       '</div>'+
       '<div class="sg-summary-grid">'+
-        '<div class="sg-metric"><p class="sg-metric__k">現在地</p><p class="sg-metric__v">CEFR '+current+(toeic?'<small>目安</small>':'')+'</p></div>'+
+        '<div class="sg-metric"><p class="sg-metric__k">現在のレベル</p><p class="sg-metric__v">CEFR '+current+(toeic?'<small>目安</small>':'')+'</p><p class="sg-metric__s">'+inputSummary+'</p></div>'+
         nextCard+
       '</div>'+
-      buildStepper(bands, reached.length)+
+      buildStepper(bands, reached.length, values)+
       extra +
       (exam.waseda ? admission(exam, value, skills) : '') +
       learning(exam, values, gaps) +
