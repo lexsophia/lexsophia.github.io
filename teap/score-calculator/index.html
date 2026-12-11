@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TEAP スコア判定・大学別出願ラインチェッカー | LexSophia</title>
+<meta name="description" content="TEAP 4技能（R/L/W/S 各100点・計400点）からCEFRレベル・英検/TOEIC/IELTS換算・上智/立教/青学/明治/中央などの大学入試出願ライン目安と最弱技能を即時判定。登録不要・無料。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mylexsophia.com/teap/score-calculator/">
+<link rel="icon" href="/teap/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/teap/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/teap/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
+<link rel="stylesheet" href="/teap/assets/teap.css?v=5">
+<style>
+  .tc-app{background:#fff;border:1px solid rgba(15,23,42,.1);border-radius:20px;padding:22px;box-shadow:0 8px 26px rgba(15,23,42,.05);margin-top:18px}
+  .tc-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  .tc-presets__lbl{font-size:12.5px;font-weight:700;color:#64748b;margin-right:4px}
+  .tc-preset{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s}
+  .tc-preset:hover{border-color:#059669;color:#047857}
+  .tc-preset.is-active{background:#059669;border-color:#059669;color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.24)}
+  .tc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+  .tc-inputs{display:grid;gap:14px}
+  .tc-row{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px}
+  .tc-row__head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+  .tc-row__label{font-size:14px;font-weight:700;color:#0f172a}
+  .tc-row__meta{font-family:var(--font-num,'Geist',sans-serif);font-size:14px;font-weight:800;color:#047857}
+  .tc-row__ctrl{display:flex;align-items:center;gap:12px}
+  .tc-row__ctrl input[type="range"]{flex:1;accent-color:#059669;cursor:pointer}
+  .tc-row__ctrl input[type="number"]{width:68px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-family:var(--font-num,'Geist',sans-serif);font-size:14px;font-weight:700;text-align:center}
+  .tc-row__sub{margin:6px 0 0;font-size:12px;color:#64748b;display:flex;justify-content:space-between;gap:8px}
+  .tc-result{background:#0f172a;color:#fff;border-radius:18px;padding:20px;display:grid;gap:14px}
+  .tc-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;width:fit-content}
+  .tc-badge.is-high{background:#10b981;color:#052e16}
+  .tc-badge.is-mid{background:#34d399;color:#022c22}
+  .tc-badge.is-base{background:#f59e0b;color:#451a03}
+  .tc-score-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .tc-score-num{font-family:var(--font-num,'Geist',sans-serif);font-size:44px;font-weight:800;line-height:1}
+  .tc-score-den{font-family:var(--font-num,'Geist',sans-serif);font-size:14px;color:#94a3b8;font-weight:600}
+  .tc-diff{font-size:13.5px;font-weight:700;margin:0;color:#6ee7b7}
+  .tc-bars{display:grid;gap:8px;margin-top:2px}
+  .tc-bar-item{display:grid;gap:4px}
+  .tc-bar-item__top{display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1}
+  .tc-bar-track{height:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+  .tc-bar-fill{height:100%;border-radius:999px;background:#10b981;transition:width .2s}
+  .tc-meta-box{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;display:grid;gap:6px;font-size:13px;color:#e2e8f0}
+  .tc-meta-box strong{font-family:var(--font-num,'Geist',sans-serif);color:#fff}
+  .tc-rec{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+  .tc-rec__title{font-size:12.5px;font-weight:700;color:#6ee7b7;margin:0}
+  .tc-rec__text{font-size:13px;line-height:1.55;margin:0;color:#f1f5f9}
+  .tc-rec__btn{display:inline-flex;justify-content:center;align-items:center;padding:9px 14px;border-radius:10px;background:#10b981;color:#052e16;font-size:13px;font-weight:800;text-decoration:none}
+  .tc-rec__btn:hover{background:#34d399}
+  .tc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .tc-copy-btn{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .tc-copy-btn:hover{background:rgba(255,255,255,.1)}
+  .tc-univ{margin-top:20px;border-top:1px solid #e2e8f0;padding-top:18px}
+  .tc-univ h3{margin:0 0 10px;font-size:16px;color:#0f172a}
+  .tc-univ-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .tc-univ-card{border:1px solid #e2e8f0;border-radius:14px;padding:13px 15px;background:#f8fafc;display:grid;gap:6px}
+  .tc-univ-card.is-ok{border-color:#a7f3d0;background:#ecfdf5}
+  .tc-univ-card.is-close{border-color:#fde68a;background:#fffbeb}
+  .tc-univ-card__top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .tc-univ-card__name{font-size:13.5px;font-weight:800;color:#0f172a}
+  .tc-univ-card__st{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .tc-univ-card.is-ok .tc-univ-card__st{background:#10b981;color:#052e16}
+  .tc-univ-card.is-close .tc-univ-card__st{background:#f59e0b;color:#451a03}
+  .tc-univ-card.is-need .tc-univ-card__st{background:#e2e8f0;color:#334155}
+  .tc-univ-card__desc{font-size:12px;color:#475569;margin:0;line-height:1.5}
+  .tc-note{font-size:12px;color:#64748b;margin:12px 0 0;line-height:1.6}
+  @media(max-width:820px){.tc-grid{grid-template-columns:1fr}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="TEAP スコア判定・大学別出願ラインチェッカー | LexSophia">
+<meta property="og:description" content="TEAP 4技能（計400点）からCEFR・英検/TOEIC換算、上智・立教・青学・明治・中央などの出願目安ライン、弱点技能を即判定。">
+<meta property="og:url" content="https://mylexsophia.com/teap/score-calculator/">
+<meta property="og:image" content="https://mylexsophia.com/teap/score-calculator/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TEAP スコア判定・大学別出願ラインチェッカー | LexSophia">
+<meta name="twitter:description" content="TEAP 4技能スコアから大学別出願目安・CEFR・弱点技能を即チェック。">
+<meta name="twitter:image" content="https://mylexsophia.com/teap/score-calculator/ogp.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"TEAP対策","item":"https://mylexsophia.com/teap/"},{"@type":"ListItem","position":3,"name":"スコア判定・大学別ラインチェッカー"}]},{"@type":"WebApplication","name":"TEAP スコア判定・大学別出願ラインチェッカー","url":"https://mylexsophia.com/teap/score-calculator/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"上智大学のTEAPスコア利用型は合計何点から出願できますか？","acceptedAnswer":{"@type":"Answer","text":"学部・学科によって基準が大きく異なりますが、理系・一部文系学部で225〜250点前後、法・経済・文・総合人間科学などの人気学部で260〜290点前後、外国語（英語）や国際教養・総合グローバルなどの英語重視学部では300〜334点以上が一般的な目安になります。各技能の最低点要件が設定される学科もあるため、必ず最新募集要項を確認してください。"}},{"@type":"Question","name":"TEAP 225点・309点はCEFRや英検でどのレベルですか？","acceptedAnswer":{"@type":"Answer","text":"日本英語検定協会の公式CEFR対応目安では、TEAP 225点以上がCEFR B1（英検2級〜準1級の中間域）、309点以上がCEFR B2（英検準1級相当）、375点以上がCEFR C1（英検1級相当）に位置づけられています。"}},{"@type":"Question","name":"TEAPの合計点を効率よくあと30点上げるにはどの技能から伸ばすべきですか？","acceptedAnswer":{"@type":"Answer","text":"短期間でスコアを動かしやすいのはマーク式のReadingとListeningです。特にReadingはPart 1の語彙とPart 2A/2Bの図表・掲示を確実に拾うだけで65〜75点まで安定させやすく、合計底上げの最短ルートになります。"}},{"@type":"Question","name":"合計点が足りていても1技能だけ低いと出願できないことはありますか？","acceptedAnswer":{"@type":"Answer","text":"はい。大学・学部によっては「合計260点以上かつ各技能50点以上」のように技能別の最低スコア（足切り）が設けられている場合があります。本ツールでは最小技能スコアも自動でチェックして注意表示を出しています。"}}]}]}</script>
+</head>
+<body data-exam="teap">
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/">Lex<span>Sophia</span></a>
+    <nav aria-label="TEAPナビゲーション">
+      <a href="/teap/">TEAPトップ</a>
+      <a href="/teap/reading/">Reading</a>
+      <a href="/teap/listening/">Listening</a>
+      <a href="/teap/writing/">Writing</a>
+      <a href="/teap/speaking/">Speaking</a>
+      <a class="cta" href="/teap/quick-test/">無料診断</a>
+    </nav>
+  </div>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill is-active" data-pill="teap" href="/teap/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main" class="container">
+  <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span>›</span><a href="/teap/">TEAP対策</a><span>›</span><span>スコア判定・大学別ラインチェッカー</span></nav>
+
+  <h1>TEAP スコア判定・大学別出願ラインチェッカー</h1>
+  <p class="lede">通常版TEAPの4技能スコア（各100点・計400点満点）を入力すると、<strong>CEFRレベル</strong>・<strong>英検 / TOEIC / IELTS換算目安</strong>・<strong>上智・立教・青学・明治・中央などの出願ライン到達度</strong>と、最優先で伸ばすべき弱点技能を即時に判定できます。</p>
+
+  <div class="teap-pill-row">
+    <span class="teap-pill is-mint">4技能 計400点満点</span>
+    <span class="teap-pill is-blue">CEFR B1(225)・B2(309) 準拠</span>
+    <span class="teap-pill">上智・GMARCH 目安チェック</span>
+  </div>
+
+  <section class="tc-app" aria-label="TEAPスコア判定シミュレーター">
+    <div class="tc-presets" role="group" aria-label="モデルスコアをセット">
+      <span class="tc-presets__lbl">モデル配分をセット：</span>
+      <button type="button" class="tc-preset" data-preset="225">225点（B1基準）</button>
+      <button type="button" class="tc-preset is-active" data-preset="275">275点（上智標準圏）</button>
+      <button type="button" class="tc-preset" data-preset="309">309点（B2・準1級）</button>
+      <button type="button" class="tc-preset" data-preset="340">340点（難関・高換算）</button>
+    </div>
+
+    <div class="tc-grid">
+      <div class="tc-inputs">
+        <div class="tc-row">
+          <div class="tc-row__head">
+            <span class="tc-row__label">Reading（リーディング）</span>
+            <span class="tc-row__meta" id="out-r">75 / 100</span>
+          </div>
+          <div class="tc-row__ctrl">
+            <input type="range" id="in-r" min="0" max="100" step="1" value="75" aria-label="Reading スコア">
+            <input type="number" id="num-r" min="0" max="100" step="1" value="75" aria-label="Reading スコア数値">
+          </div>
+          <div class="tc-row__sub"><span>60問・70分（Part 1〜3B）</span><span id="cefr-r">B1上位〜B2</span></div>
+        </div>
+
+        <div class="tc-row">
+          <div class="tc-row__head">
+            <span class="tc-row__label">Listening（リスニング）</span>
+            <span class="tc-row__meta" id="out-l">70 / 100</span>
+          </div>
+          <div class="tc-row__ctrl">
+            <input type="range" id="in-l" min="0" max="100" step="1" value="70" aria-label="Listening スコア">
+            <input type="number" id="num-l" min="0" max="100" step="1" value="70" aria-label="Listening スコア数値">
+          </div>
+          <div class="tc-row__sub"><span>50問・約50分（Part 1A〜2B）</span><span id="cefr-l">B1上位</span></div>
+        </div>
+
+        <div class="tc-row">
+          <div class="tc-row__head">
+            <span class="tc-row__label">Writing（ライティング）</span>
+            <span class="tc-row__meta" id="out-w">65 / 100</span>
+          </div>
+          <div class="tc-row__ctrl">
+            <input type="range" id="in-w" min="0" max="100" step="1" value="65" aria-label="Writing スコア">
+            <input type="number" id="num-w" min="0" max="100" step="1" value="65" aria-label="Writing スコア数値">
+          </div>
+          <div class="tc-row__sub"><span>Task A 要約 ＋ Task B 資料統合（70分）</span><span id="cefr-w">B1</span></div>
+        </div>
+
+        <div class="tc-row">
+          <div class="tc-row__head">
+            <span class="tc-row__label">Speaking（スピーキング）</span>
+            <span class="tc-row__meta" id="out-s">65 / 100</span>
+          </div>
+          <div class="tc-row__ctrl">
+            <input type="range" id="in-s" min="0" max="100" step="1" value="65" aria-label="Speaking スコア">
+            <input type="number" id="num-s" min="0" max="100" step="1" value="65" aria-label="Speaking スコア数値">
+          </div>
+          <div class="tc-row__sub"><span>面接形式 Part 1〜4（約10分）</span><span id="cefr-s">B1</span></div>
+        </div>
+      </div>
+
+      <aside class="tc-result" aria-live="polite">
+        <span class="tc-badge is-mid" id="res-badge">CEFR B1上位（上智・難関私大 標準圏）</span>
+        <div>
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:4px">TEAP 4技能 合計スコア</div>
+          <div class="tc-score-main">
+            <span class="tc-score-num" id="res-total">275</span>
+            <span class="tc-score-den" id="res-sub">/ 400（R+L 2技能計 145）</span>
+          </div>
+        </div>
+        <p class="tc-diff" id="res-next">CEFR B2（309点・英検準1級相当）まで あと +34点</p>
+
+        <div class="tc-bars">
+          <div class="tc-bar-item">
+            <div class="tc-bar-item__top"><span>Reading</span><span id="bar-r-txt">75 / 100</span></div>
+            <div class="tc-bar-track"><div class="tc-bar-fill" id="bar-r" style="width:75%"></div></div>
+          </div>
+          <div class="tc-bar-item">
+            <div class="tc-bar-item__top"><span>Listening</span><span id="bar-l-txt">70 / 100</span></div>
+            <div class="tc-bar-track"><div class="tc-bar-fill" id="bar-l" style="width:70%"></div></div>
+          </div>
+          <div class="tc-bar-item">
+            <div class="tc-bar-item__top"><span>Writing</span><span id="bar-w-txt">65 / 100</span></div>
+            <div class="tc-bar-track"><div class="tc-bar-fill" id="bar-w" style="width:65%"></div></div>
+          </div>
+          <div class="tc-bar-item">
+            <div class="tc-bar-item__top"><span>Speaking</span><span id="bar-s-txt">65 / 100</span></div>
+            <div class="tc-bar-track"><div class="tc-bar-fill" id="bar-s" style="width:65%"></div></div>
+          </div>
+        </div>
+
+        <div class="tc-meta-box">
+          <div>CEFR / 英検目安：<strong id="res-cefr">B1上位（英検2級上位〜準1級入口）</strong></div>
+          <div>TOEIC / IELTS換算：<strong id="res-equiv">TOEIC 650〜740 / IELTS 5.0〜5.5</strong></div>
+          <div>技能別バランス：<strong id="res-balance">最小技能 65点（足切りリスク低）</strong></div>
+        </div>
+
+        <div class="tc-rec">
+          <p class="tc-rec__title" id="rec-title">最優先で伸ばすべき技能：Writing（65点）</p>
+          <p class="tc-rec__text" id="rec-text">Task Aの言い換え要約とTask Bの資料統合の型を固めると安定して70点台へ乗せられます。</p>
+          <a class="tc-rec__btn" id="rec-btn" href="/teap/writing/">TEAP Writing 無料演習へ進む →</a>
+        </div>
+
+        <div class="tc-actions">
+          <button type="button" class="tc-copy-btn" id="tc-copy">結果をテキストコピー</button>
+          <button type="button" class="tc-copy-btn" id="tc-reset">275点モデルに戻す</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="tc-univ">
+      <h3>大学入試 出願・得点換算ライン 到達目安チェック</h3>
+      <div class="tc-univ-grid" id="tc-univ-grid"></div>
+    </div>
+
+    <p class="tc-note">※CEFR対応区分（A2:135〜224 / B1:225〜308 / B2:309〜374 / C1:375〜400）は日本英語検定協会の公表基準に基づいています。大学・学部別の出願基準や得点換算率、各技能の最低スコア条件は入試年度・方式により変更されるため、必ず志望大学の最新募集要項をご確認ください。</p>
+  </section>
+
+  <section class="section">
+    <h2>TEAP 合計スコア帯別：CEFR・他試験換算＆大学入試の目安一覧</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>TEAP合計（/400）</th><th>CEFR目安</th><th>英検 / TOEIC / IELTS目安</th><th>大学入試での主な位置づけ（一般目安）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>135〜224点</strong></td><td>A2</td><td>英検準2級〜2級基礎 / TOEIC 〜550</td><td>基礎固め段階。まずは225点（B1基準）突破が第一目標</td></tr>
+          <tr><td><strong>225〜259点</strong></td><td>B1</td><td>英検2級合格圏 / TOEIC 550〜650 / IELTS 4.5〜5.0</td><td>上智（理工・一部学科）・中央・関西大などの基本出願基準帯</td></tr>
+          <tr><td><strong>260〜308点</strong></td><td>B1上位</td><td>英検2級上位〜準1級入口 / TOEIC 650〜760 / IELTS 5.0〜5.5</td><td>上智（文・法・経済・総合人間等）・立教・青学・明治の標準〜上位換算帯</td></tr>
+          <tr><td><strong>309〜333点</strong></td><td>B2</td><td>英検準1級相当 / TOEIC 785〜850 / IELTS 5.5〜6.5</td><td>上智（外国語・総合グローバル等）・立教/明治/青学の大幅加点・高得点換算帯</td></tr>
+          <tr><td><strong>334〜374点</strong></td><td>B2上位</td><td>英検準1級上位 / TOEIC 860〜940 / IELTS 6.5〜7.0</td><td>難関英語重視学部の上位層・満点〜9割超換算を狙える水準</td></tr>
+          <tr><td><strong>375〜400点</strong></td><td>C1</td><td>英検1級相当 / TOEIC 945+ / IELTS 7.0+</td><td>最上位レベル（帰国生・英語特化型でもトップクラス）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>よくある質問（FAQ）</h2>
+    <details>
+      <summary>上智大学のTEAPスコア利用型は合計何点から出願できますか？</summary>
+      <p>学部・学科によって大きく異なりますが、理工学部や一部学科では225〜250点前後、文・法・経済・総合人間科学などの人気学部では260〜290点前後、外国語（英語）や総合グローバルなど英語重視学科では300〜334点以上が目安になります。必ず志望学科の最新募集要項と<a href="/teap/sophia-teap-vs-kyotsu/">上智TEAP利用型と共通テスト併用型の比較ガイド</a>を確認してください。</p>
+    </details>
+    <details>
+      <summary>TEAP 225点・309点はCEFRや英検でどのレベルですか？</summary>
+      <p>日本英語検定協会の公式CEFR対応では、225点以上がCEFR B1（英検2級〜準1級の中間域）、309点以上がCEFR B2（英検準1級相当）に位置づけられています。</p>
+    </details>
+    <details>
+      <summary>合計点を効率よくあと30点上げるにはどの技能から伸ばすべきですか？</summary>
+      <p>短期間で伸びやすいのはマーク式の<strong>ReadingとListening</strong>です。Readingで75点・Listeningで70点前後を軸に作ると、Writing・Speakingが60点台でも合計270〜280点に届きます。</p>
+    </details>
+    <details>
+      <summary>合計点が足りていても1技能だけ低いと出願できないことはありますか？</summary>
+      <p>はい。「合計260点以上かつ各技能50点以上」のように技能別の最低点（足切り）が設定される学部・方式があります。特定技能だけ50点未満にならないよう、最小技能を優先的に底上げするのが安全です。</p>
+    </details>
+  </section>
+
+  <nav class="seo-cluster" aria-label="TEAP対策コンテンツ一覧">
+    <p class="seo-cluster__title">LexSophia TEAP対策ライブラリ（通常版TEAP）</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>4技能・無料模擬演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/teap/">TEAP対策トップ（総合ハブ）</a></li>
+          <li><a href="/teap/quick-test/">TEAP Reading 12問クイック診断（約15分）</a></li>
+          <li><a href="/teap/reading/">TEAP Reading 60問フル模試（70分タイマー付）</a></li>
+          <li><a href="/teap/listening/">TEAP Listening 50問模試（録音音声付）</a></li>
+          <li><a href="/teap/writing/">TEAP Writing 無料演習（Task A/B）</a></li>
+          <li><a href="/teap/speaking/">TEAP Speaking 模擬面接（Part 1〜4）</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>スコア戦略・大学入試・他試験ツール</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/teap/sophia-teap-vs-kyotsu/">上智大学 TEAP利用型と共通テスト併用型の違い</a></li>
+          <li><a href="/teap/score-target/">TEAP 目標スコア目安（225・260・300点）</a></li>
+          <li><a href="/teap/score-guide/">TEAP スコアの仕組み・4技能バランス</a></li>
+          <li><a href="/teap/when-to-take/">TEAP いつ受けるべきか？出願からの逆算</a></li>
+          <li><a href="/toeic-eiken-ielts/">TOEIC・英検・IELTS・TEAP 4試験換算表</a></li>
+          <li><a href="/tools/">4試験 無料計算機・診断ツール一覧</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</main>
+
+<footer class="lx-hub-footer">
+  <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
+  <p class="lx-hub-footer__note">TEAPは上智大学と公益財団法人日本英語検定協会が共同開発した英語試験です。本シミュレーターはLexSophiaが独自に作成した非公式の学習ツールです。</p>
+  <div class="lx-hub-footer__nav">
+    <a href="/">TOEICトップ</a>
+    <a href="/teap/">TEAPトップ</a>
+    <a href="/eiken/">英検トップ</a>
+    <a href="/ielts/">IELTSトップ</a>
+    <a href="/tools/">無料ツール一覧</a>
+    <a href="/privacy/">プライバシーポリシー・利用規約</a>
+  </div>
+  <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
+</footer>
+
+<script>
+(function(){
+  var PRESETS = {
+    '225': {r:65, l:60, w:50, s:50},
+    '275': {r:75, l:70, w:65, s:65},
+    '309': {r:85, l:84, w:70, s:70},
+    '340': {r:90, l:88, w:82, s:80}
+  };
+
+  var UNIV_TIERS = [
+    {name:'基本出願ライン（B1基準）', req:225, minSkill:45, desc:'上智（一部学科）・中央・関西大・学習院などの基本出願目安'},
+    {name:'上智・GMARCH 標準圏', req:260, minSkill:55, desc:'上智（文・法・経済・総合人間等）・青学・明治の標準ライン目安'},
+    {name:'立教・上智 上位換算圏', req:280, minSkill:60, desc:'立教大学の英語スコア換算や上智人気学部で有利に働く目安帯'},
+    {name:'CEFR B2 / 難関上位ライン', req:309, minSkill:65, desc:'英検準1級相当。上智英語系・立教/明治/青学の高得点換算目安'},
+    {name:'最上位・英語重視学部圏', req:334, minSkill:70, desc:'上智 外国語(英語)・総合グローバル等の高基準・満点級換算目安'}
+  ];
+
+  var REC_MAP = {
+    R: {name:'Reading', href:'/teap/reading/', btn:'TEAP Reading 60問模試・パート別演習へ →', tip:'Part 1の語彙とPart 2A/2B（図表・掲示）を落とさず取り切ると、75点以上が安定します。'},
+    L: {name:'Listening', href:'/teap/listening/', btn:'TEAP Listening 50問（録音音声）へ →', tip:'Part 1Cの図表問題とPart 2Bの講義メモ術を練習すると、短期間で10〜15点伸びやすい技能です。'},
+    W: {name:'Writing', href:'/teap/writing/', btn:'TEAP Writing 演習（Task A/B）へ →', tip:'Task Aの言い換え要約とTask Bの資料統合テンプレを固定すると安定して70点台へ乗せられます。'},
+    S: {name:'Speaking', href:'/teap/speaking/', btn:'TEAP Speaking 模擬面接アプリへ →', tip:'Part 2のロールプレイ質問型とPart 3の1分スピーチ構成を録音練習で体に染み込ませましょう。'}
+  };
+
+  function skillCefr(v){
+    if(v >= 94) return 'C1 相当';
+    if(v >= 77) return 'B2 相当';
+    if(v >= 56) return 'B1 相当';
+    if(v >= 34) return 'A2 相当';
+    return 'A1〜A2基礎';
+  }
+
+  function bindPair(rId, nId){
+    var r = document.getElementById(rId);
+    var n = document.getElementById(nId);
+    r.addEventListener('input', function(){ n.value = r.value; clearPresetActive(); render(); });
+    n.addEventListener('input', function(){
+      var v = parseInt(n.value, 10);
+      if(isNaN(v)) return;
+      if(v < 0) v = 0;
+      if(v > 100) v = 100;
+      r.value = v;
+      clearPresetActive();
+      render();
+    });
+  }
+  bindPair('in-r','num-r');
+  bindPair('in-l','num-l');
+  bindPair('in-w','num-w');
+  bindPair('in-s','num-s');
+
+  function clearPresetActive(){
+    document.querySelectorAll('.tc-preset').forEach(function(b){ b.classList.remove('is-active'); });
+  }
+
+  document.querySelectorAll('.tc-preset').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var p = PRESETS[btn.dataset.preset];
+      if(!p) return;
+      clearPresetActive();
+      btn.classList.add('is-active');
+      document.getElementById('in-r').value = document.getElementById('num-r').value = p.r;
+      document.getElementById('in-l').value = document.getElementById('num-l').value = p.l;
+      document.getElementById('in-w').value = document.getElementById('num-w').value = p.w;
+      document.getElementById('in-s').value = document.getElementById('num-s').value = p.s;
+      render();
+    });
+  });
+
+  var lastSummary = '';
+
+  function render(){
+    var R = parseInt(document.getElementById('in-r').value, 10) || 0;
+    var L = parseInt(document.getElementById('in-l').value, 10) || 0;
+    var W = parseInt(document.getElementById('in-w').value, 10) || 0;
+    var S = parseInt(document.getElementById('in-s').value, 10) || 0;
+    var total = R + L + W + S;
+    var minS = Math.min(R, L, W, S);
+
+    document.getElementById('out-r').textContent = R + ' / 100';
+    document.getElementById('out-l').textContent = L + ' / 100';
+    document.getElementById('out-w').textContent = W + ' / 100';
+    document.getElementById('out-s').textContent = S + ' / 100';
+    document.getElementById('cefr-r').textContent = skillCefr(R);
+    document.getElementById('cefr-l').textContent = skillCefr(L);
+    document.getElementById('cefr-w').textContent = skillCefr(W);
+    document.getElementById('cefr-s').textContent = skillCefr(S);
+
+    document.getElementById('res-total').textContent = total;
+    document.getElementById('res-sub').textContent = '/ 400（R+L 2技能計 ' + (R + L) + '）';
+
+    [['r',R],['l',L],['w',W],['s',S]].forEach(function(it){
+      document.getElementById('bar-' + it[0] + '-txt').textContent = it[1] + ' / 100';
+      document.getElementById('bar-' + it[0]).style.width = it[1] + '%';
+    });
+
+    var badge = document.getElementById('res-badge');
+    var cefrTxt = '', eqTxt = '', nextTxt = '';
+    if(total >= 375){
+      badge.textContent = 'CEFR C1 相当（最上位レベル）';
+      badge.className = 'tc-badge is-high';
+      cefrTxt = 'C1（英検1級相当）';
+      eqTxt = 'TOEIC 945+ / IELTS 7.0+';
+      nextTxt = '最上位の CEFR C1 基準（375点）を突破しています！';
+    } else if(total >= 309){
+      badge.textContent = 'CEFR B2 相当（難関・高得点換算圏）';
+      badge.className = 'tc-badge is-high';
+      cefrTxt = 'B2（英検準1級相当）';
+      eqTxt = 'TOEIC 785〜930 / IELTS 5.5〜6.5';
+      nextTxt = total < 334
+        ? '最上位英語学部目安（334点）まで あと +' + (334 - total) + '点'
+        : 'CEFR C1（375点・英検1級相当）まで あと +' + (375 - total) + '点';
+    } else if(total >= 260){
+      badge.textContent = 'CEFR B1上位（上智・難関私大 標準圏）';
+      badge.className = 'tc-badge is-mid';
+      cefrTxt = 'B1上位（英検2級上位〜準1級入口）';
+      eqTxt = 'TOEIC 650〜760 / IELTS 5.0〜5.5';
+      nextTxt = 'CEFR B2（309点・英検準1級相当）まで あと +' + (309 - total) + '点';
+    } else if(total >= 225){
+      badge.textContent = 'CEFR B1 相当（基本出願基準クリア）';
+      badge.className = 'tc-badge is-mid';
+      cefrTxt = 'B1（英検2級合格圏）';
+      eqTxt = 'TOEIC 550〜650 / IELTS 4.5〜5.0';
+      nextTxt = '上智・GMARCH標準目安（260点）まで あと +' + (260 - total) + '点';
+    } else {
+      badge.textContent = 'CEFR A2 相当（まずは225点目標）';
+      badge.className = 'tc-badge is-base';
+      cefrTxt = 'A2（英検準2級〜2級基礎）';
+      eqTxt = 'TOEIC 〜550 / IELTS 〜4.5';
+      nextTxt = '基本出願ライン（225点・CEFR B1）まで あと +' + (225 - total) + '点';
+    }
+
+    document.getElementById('res-cefr').textContent = cefrTxt;
+    document.getElementById('res-equiv').textContent = eqTxt;
+    document.getElementById('res-next').textContent = nextTxt;
+
+    var balEl = document.getElementById('res-balance');
+    if(minS < 50){
+      balEl.textContent = '最小技能 ' + minS + '点（50点未満あり・技能別足切りに注意）';
+    } else if(minS < 60){
+      balEl.textContent = '最小技能 ' + minS + '点（上位学部では60点以上あると安心）';
+    } else {
+      balEl.textContent = '最小技能 ' + minS + '点（4技能バランス良好）';
+    }
+
+    var arr = [{k:'R',v:R},{k:'L',v:L},{k:'W',v:W},{k:'S',v:S}];
+    arr.sort(function(a,b){ return a.v - b.v; });
+    var weak = REC_MAP[arr[0].k];
+    document.getElementById('rec-title').textContent = '最優先で伸ばすべき技能：' + weak.name + '（' + arr[0].v + '点）';
+    document.getElementById('rec-text').textContent = weak.tip;
+    var rbtn = document.getElementById('rec-btn');
+    rbtn.href = weak.href;
+    rbtn.textContent = weak.btn;
+
+    // Render university eligibility cards
+    var grid = document.getElementById('tc-univ-grid');
+    grid.innerHTML = UNIV_TIERS.map(function(t){
+      var diff = total - t.req;
+      var skillOk = minS >= t.minSkill;
+      var cls = 'is-need', st = 'あと +' + Math.abs(diff) + '点';
+      if(diff >= 0 && skillOk){
+        cls = 'is-ok';
+        st = '到達（+' + diff + '点）';
+      } else if(diff >= 0 && !skillOk){
+        cls = 'is-close';
+        st = '合計OK・最小技能注意';
+      } else if(diff >= -20){
+        cls = 'is-close';
+        st = 'あと +' + Math.abs(diff) + '点（射程圏）';
+      }
+      return '<div class="tc-univ-card ' + cls + '">'
+        + '<div class="tc-univ-card__top"><span class="tc-univ-card__name">' + t.name + '（' + t.req + '点〜）</span><span class="tc-univ-card__st">' + st + '</span></div>'
+        + '<p class="tc-univ-card__desc">' + t.desc + '</p>'
+        + '</div>';
+    }).join('');
+
+    lastSummary = '【TEAPスコア判定結果】合計 ' + total + '/400（R:' + R + ' / L:' + L + ' / W:' + W + ' / S:' + S + '｜' + cefrTxt + '）https://mylexsophia.com/teap/score-calculator/';
+  }
+
+  document.getElementById('tc-copy').addEventListener('click', function(){
+    var btn = this;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(function(){
+        btn.textContent = 'コピーしました ✓';
+        setTimeout(function(){ btn.textContent = '結果をテキストコピー'; }, 1800);
+      });
+    }
+  });
+
+  document.getElementById('tc-reset').addEventListener('click', function(){
+    document.querySelector('[data-preset="275"]').click();
+  });
+
+  render();
+})();
+</script>
+<script src="/assets/lexsophia-shell.js?v=12" defer></script>
+</body>
+</html>
