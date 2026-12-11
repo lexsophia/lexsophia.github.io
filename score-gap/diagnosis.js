@@ -7,6 +7,20 @@ const reference = {
     toeic: {name:'TOEIC L&R', min:5, max:495, step:5, bands:{A1:[60,60], A2:[110,115], B1:[275,275], B2:[400,385], C1:[490,455]}},
     ielts: {name:'IELTS', label:'Overall Band（0–9.0）', min:0, max:9, step:0.5, placeholder:'例：5.5', bands:{B1:[4], B2:[5.5], C1:[7], C2:[8.5]}, borderline:[5,6.5,8], waseda:[5.5,5]}
   },
+  programs2027: [
+    {
+      name: '明治大学 商学部', route: '学部別入学試験・英語4技能試験利用方式',
+      minimum: {teap:225, cse:1980, ielts:4.0}, grades:['2級','準1級','1級'],
+      validity: '2025年1月1日以降に受験（英検は2024年度第3回以降）。出願締切までに証明書を提出。',
+      source: 'https://www.meiji.ac.jp/exam/information/guidelines/2027-meiji_guidelines.pdf#page=11', page:10
+    },
+    {
+      name: '中央大学 国際情報学部', route: '英語外部試験利用方式',
+      minimum: {teap:250, cse:2067, ielts:4.5}, grades:['準1級','1級'],
+      validity: '出願期間初日から遡って2年以内に受験（英検は二次試験日）。',
+      source: 'https://www.chuo-u.ac.jp/common_d/connect/admission/2027/youkou_pdf/2027_youkou_v2.pdf#page=25', page:23
+    }
+  ],
   stages: {'1級':[2028,602], '準1級':[1792,512], '2級':[1520,460], '準2級プラス':[1402,427], '準2級':[1322,406], '3級':[1103,353]},
   sophia: {bonus:{A2:5,B1:10,B2:20,C1:30}, deemed:{B2:180,C1:200}}
 };
@@ -91,6 +105,24 @@ function buildStepper(bands, reachedLen, values) {
     '<div class="sg-scale">'+labels+'</div></div>';
 }
 
+function programRow(program, value) {
+  const minimum = program.minimum[selected];
+  const grade = fields.querySelector('select')?.value;
+  let note = 'TEAPの4技能パターンが対象です。';
+  let status = value >= minimum ? 'スコア基準到達' : 'あと' + distance(minimum, value) + (selected === 'ielts' ? 'バンド' : '点');
+  if (selected === 'ielts') note = 'Academicが対象。OnlineおよびOne Skill Retakeの成績は対象外です。';
+  if (selected === 'cse') {
+    note = '対象の受験級は' + program.grades.join('・') + '。合否は問いません。';
+    if (grade && !program.grades.includes(grade)) status = '受験級が対象外';
+    else if (!grade && value >= minimum) status = '受験級を要確認';
+  }
+  return '<div class="sg-uni-row"><div class="sg-uni-copy"><span class="sg-uni-row__name">' +
+    program.name + '（' + minimum + '以上）</span><span class="sg-uni-row__sub">' +
+    program.route + 'の出願スコア基準。' + note + '1回の成績を使用。' + program.validity +
+    ' <a href="' + program.source + '">公式要項 p.' + program.page + '</a></span></div>' +
+    '<span class="sg-pill sg-pill--neutral">' + status + '</span></div>';
+}
+
 function admission(exam, value, skills) {
   const isBand = selected === 'ielts';
   const b2 = exam.bands.B2[0];
@@ -110,6 +142,7 @@ function admission(exam, value, skills) {
     '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">立教大学</span><span class="sg-uni-row__sub">外部試験または共テで評価（一部コース除く）</span></div>'+
       '<span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
+    reference.programs2027.map(program => programRow(program, value)).join('') +
     '</div></div>';
 }
 
