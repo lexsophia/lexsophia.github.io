@@ -185,9 +185,9 @@ document.querySelector('#sg-form').onsubmit = event => {
   }
 
   result.innerHTML =
-    '<div class="sg-res-card">'+
+    '<div class="sg-res-card" data-exam="'+selected+'">'+
       '<div class="sg-res-top">'+
-        '<span class="sg-pill sg-pill--blue">'+exam.name+' 診断結果</span>'+
+        '<span class="sg-pill sg-pill--exam">'+exam.name+' 診断結果</span>'+
         (toeic ? '<span class="sg-pill sg-pill--amber">ETS目安</span>' : '<span class="sg-pill sg-pill--neutral">公式対応表</span>')+
       '</div>'+
       '<div class="sg-summary-grid">'+
