@@ -16,6 +16,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://mylexsophia.com/tools/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://mylexsophia.com/practice/</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.9</priority>
@@ -755,6 +761,12 @@
     <loc>https://mylexsophia.com/eiken/summary-writing/</loc>
     <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/teap/score-calculator/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://mylexsophia.com/teap/score-target/</loc>

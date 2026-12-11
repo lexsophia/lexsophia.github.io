@@ -26,6 +26,7 @@
 - [TOEIC Part 2 練習問題（無料・音声付き10問）間接応答＆ひっかけ対策](https://mylexsophia.com/toeic-part2-practice/)
 - [TOEIC Part 3・4 練習問題（無料・音声付き6問）先読み＆言い換え対策](https://mylexsophia.com/toeic-part3-4-practice/)
 - [TOEIC Part 7 時間配分チェッカー｜リーディング75分タイムライン自動生成](https://mylexsophia.com/toeic-part7-timer/)
+- [無料英語スコア計算機・診断ツール一覧（全15種）](https://mylexsophia.com/tools/): TOEIC・TEAP・英検・IELTSのスコア計算、時間配分、英語力タイプ診断など全15種の無料ツール総合ハブ
 - [TOEIC スコア換算シミュレーター｜素点（正解数）から予想点・必要問数を計算](https://mylexsophia.com/toeic-score-calculator/)
 - [TOEICスコア予測（無料）｜計算の仕組みと結果の見方](https://mylexsophia.com/toeic-score-predictor/)
 - [TOEIC 勉強時間シミュレーター｜目標スコア別の必要時間・期間を自動計算](https://mylexsophia.com/toeic-study-hours/)
@@ -153,6 +154,7 @@
 - [TEAP Reading Part 3B（長文・図表の詳細理解 12問）対策・無料練習問題](https://mylexsophia.com/teap/reading/part-3b/)
 - [TEAP スコアの見方・4技能バランスと大学入試利用の確認ポイント](https://mylexsophia.com/teap/score-guide/)
 - [TEAP 成績表（スコアレポート）の再発行方法・料金・いつ届くかガイド](https://mylexsophia.com/teap/score-report/)
+- [TEAP スコア判定・大学別出願ラインチェッカー](https://mylexsophia.com/teap/score-calculator/): TEAP 4技能（計400点）からCEFR・英検換算、上智・立教・青学・明治・中央などの出願目安と弱点技能を即時判定
 - [TEAPスコア目標目安（225・260・300点）と大学入試での活用戦略](https://mylexsophia.com/teap/score-target/)
 - [上智大学 TEAPスコア利用方式 vs 共通テスト併用方式の違い・選び方](https://mylexsophia.com/teap/sophia-teap-vs-kyotsu/)
 - [TEAP Speaking 形式解説（Part 1〜4）と面接対策ガイド](https://mylexsophia.com/teap/speaking-guide/)
