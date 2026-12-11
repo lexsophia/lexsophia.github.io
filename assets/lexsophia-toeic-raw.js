@@ -130,7 +130,17 @@
     };
   }
 
+  // Illustrative split: eight more correct in Listening, capped at 100 per section.
+  function exampleForTarget(target) {
+    for (var total = 0; total <= 200; total++) {
+      var listening = Math.min(100, total, Math.ceil((total + 8) / 2));
+      var example = estimateFromRaw(listening, total - listening);
+      if (example.total >= target) return example;
+    }
+  }
+
   var api = {
+    exampleForTarget: exampleForTarget,
     METHOD_NAME: METHOD_NAME,
     PART_MAX: PART_MAX,
     PART_NAMES: PART_NAMES,

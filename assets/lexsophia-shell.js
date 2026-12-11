@@ -1390,7 +1390,14 @@
 
     function renderPreset(idx) {
       const p = presets[idx] || presets[0];
-      box.querySelector('#lx-md-target').textContent = p.target;
+      const goals = { general: [600], global: [730], foreign: [800, 860], stem: [650], civil: [600, 730] };
+      const model = window.LexSophiaToeicRaw;
+      box.querySelector('#lx-md-target').textContent = model?.exampleForTarget
+        ? goals[p.id].map(goal => {
+          const { lRaw, rRaw } = model.exampleForTarget(goal);
+          return goal + '点の配分例：合計' + (lRaw + rRaw) + '問（L ' + lRaw + '問・R ' + rRaw + '問）';
+        }).join(' ／ ')
+        : p.target;
       box.querySelector('#lx-md-advice').textContent = p.advice;
       const alt = box.querySelector('#lx-md-alt');
       alt.textContent = p.altLabel;
