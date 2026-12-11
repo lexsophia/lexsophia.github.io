@@ -11,14 +11,20 @@ const reference = {
     {
       name: '明治大学 商学部', route: '学部別入学試験・英語4技能試験利用方式',
       minimum: {teap:225, cse:1980, ielts:4.0}, grades:['2級','準1級','1級'],
-      validity: '2025年1月1日以降に受験（英検は2024年度第3回以降）。出願締切までに証明書を提出。',
+      validity: '1回の成績を使用。2025年1月1日以降に受験（英検は2024年度第3回以降）。出願締切までに証明書を提出。',
       source: 'https://www.meiji.ac.jp/exam/information/guidelines/2027-meiji_guidelines.pdf#page=11', page:10
     },
     {
       name: '中央大学 国際情報学部', route: '英語外部試験利用方式',
       minimum: {teap:250, cse:2067, ielts:4.5}, grades:['準1級','1級'],
-      validity: '出願期間初日から遡って2年以内に受験（英検は二次試験日）。',
+      validity: '1回の成績を使用。出願期間初日から遡って2年以内に受験（英検は二次試験日）。',
       source: 'https://www.chuo-u.ac.jp/common_d/connect/admission/2027/youkou_pdf/2027_youkou_v2.pdf#page=25', page:23
+    },
+    {
+      name: '慶應義塾大学 文学部', route: '一般選抜・英語（外部試験利用）',
+      minimum: {cse:2500},
+      validity: '外国語の得点に換算されます（換算方法は非公表）。従来型・S-Interviewは2024年度第3回以降、S-CBTは2025年1月1日以降が対象。2026年12月31日までに受験し、出願期間中に証明書を提出してください。一次試験免除の場合は二次試験の受験日で確認します。',
+      source: 'https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf#page=21', page:17
     }
   ],
   stages: {'1級':[2028,602], '準1級':[1792,512], '2級':[1520,460], '準2級プラス':[1402,427], '準2級':[1322,406], '3級':[1103,353]},
@@ -111,14 +117,15 @@ function programRow(program, value) {
   let note = 'TEAPの4技能パターンが対象です。';
   let status = value >= minimum ? 'スコア基準到達' : 'あと' + distance(minimum, value) + (selected === 'ielts' ? 'バンド' : '点');
   if (selected === 'ielts') note = 'Academicが対象。OnlineおよびOne Skill Retakeの成績は対象外です。';
-  if (selected === 'cse') {
+  if (selected === 'cse') note = '受験級・合否は問いません。';
+  if (selected === 'cse' && program.grades) {
     note = '対象の受験級は' + program.grades.join('・') + '。合否は問いません。';
     if (grade && !program.grades.includes(grade)) status = '受験級が対象外';
     else if (!grade && value >= minimum) status = '受験級を要確認';
   }
   return '<div class="sg-uni-row"><div class="sg-uni-copy"><span class="sg-uni-row__name">' +
     program.name + '（' + minimum + '以上）</span><span class="sg-uni-row__sub">' +
-    program.route + 'の出願スコア基準。' + note + '1回の成績を使用。' + program.validity +
+    program.route + 'の出願スコア基準。' + note + program.validity +
     ' <a href="' + program.source + '">公式要項 p.' + program.page + '</a></span></div>' +
     '<span class="sg-pill sg-pill--neutral">' + status + '</span></div>';
 }
@@ -142,7 +149,7 @@ function admission(exam, value, skills) {
     '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">立教大学</span><span class="sg-uni-row__sub">外部試験または共テで評価（一部コース除く）</span></div>'+
       '<span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
-    reference.programs2027.map(program => programRow(program, value)).join('') +
+    reference.programs2027.filter(program => selected in program.minimum).map(program => programRow(program, value)).join('') +
     '</div></div>';
 }
 

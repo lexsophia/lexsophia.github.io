@@ -155,6 +155,10 @@ ETS は TOEIC L&R の公式「換算表」を公開していない。存在す�
 - 明治は2025年1月1日以降（英検は2024年度第3回以降）で、締切までに証明書提出。[明治大学一般選抜要項 p.10](https://www.meiji.ac.jp/exam/information/guidelines/2027-meiji_guidelines.pdf#page=11)
 - 中央は出願期間初日から遡って2年以内（英検は二次受験日）。[中央大学入学試験要項 p.23](https://www.chuo-u.ac.jp/common_d/connect/admission/2027/youkou_pdf/2027_youkou_v2.pdf#page=25)
 
+### 3.5 慶應義塾大学 文学部（2027年度一般選抜、2026-12-11確認）
+
+外国語で「英語（外部試験利用）」を選択する場合は英検CSE総合2500以上。受験級・合否は不問。外国語の得点に換算し、換算方法の詳細は非公表。英語（独自試験）との併願は不可。従来型とS-Interviewは2024年度第3回以降、S-CBTは2025年1月1日以降。2026年12月31日までの受験かつ出願期間中に提出できる成績が対象。一次試験免除の場合は二次の受験日で確認する。[公式要項 p.4](https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf#page=8)・[同 p.17](https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf#page=21)
+
 ## 4. 検証できなかった数値（除外 / 目安リスト）
 
 以下は公式ソースで確認できなかったため、ツールに組み込んではいけない：
