@@ -130,6 +130,31 @@ function programRow(program, value) {
     '<span class="sg-pill sg-pill--neutral">' + status + '</span></div>';
 }
 
+function regionalRows(value) {
+  const grade = fields.querySelector('select')?.value;
+  return ['MARCH','関関同立','日東駒専'].map(group => {
+    const rows = regionalPrograms.filter(p => p.group === group && p.rules[selected]).map(p => {
+      const rule = p.rules[selected];
+      let status = rule;
+      let nextStep = '';
+      if (Array.isArray(rule)) {
+        const reached = rule.filter(([minimum]) => value >= minimum);
+        status = reached.length ? reached.at(-1)[1] : '基準未到達';
+        const next = rule[reached.length];
+        if (next) nextStep = next[1] + 'まであと' + distance(next[0], value) + (selected === 'ielts' ? 'バンド。' : '点。');
+        if (selected === 'cse' && p.grades && !p.grades.includes(grade)) {
+          status = grade ? '受験級が対象外' : '受験級を要確認';
+          nextStep = '';
+        }
+      }
+      return '<div class="sg-uni-row"><div class="sg-uni-copy"><strong>'+p.name+'</strong><span class="sg-uni-row__sub">'+p.route+'。'+nextStep+p.note+
+        ' <a href="'+p.source+'">大学公式資料</a>'+ (p.table ? ' ／ <a href="'+p.table+'">指定対照表</a>' : '') +
+        '</span></div><span class="sg-pill sg-pill--neutral">'+status+'</span></div>';
+    });
+    return '<details><summary>'+group+'の追加方式</summary>'+rows.join('')+'</details>';
+  }).join('');
+}
+
 function admission(exam, value, skills) {
   const isBand = selected === 'ielts';
   const b2 = exam.bands.B2[0];
@@ -149,7 +174,7 @@ function admission(exam, value, skills) {
     '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">立教大学</span><span class="sg-uni-row__sub">外部試験または共テで評価（一部コース除く）</span></div>'+
       '<span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
-    reference.programs2027.filter(program => selected in program.minimum).map(program => programRow(program, value)).join('') +
+    reference.programs2027.filter(program => selected in program.minimum).map(program => programRow(program, value)).join('') + regionalRows(value) +
     '</div></div>';
 }
 

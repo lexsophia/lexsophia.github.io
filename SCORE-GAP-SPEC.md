@@ -159,6 +159,21 @@ ETS は TOEIC L&R の公式「換算表」を公開していない。存在す�
 
 外国語で「英語（外部試験利用）」を選択する場合は英検CSE総合2500以上。受験級・合否は不問。外国語の得点に換算し、換算方法の詳細は非公表。英語（独自試験）との併願は不可。従来型とS-Interviewは2024年度第3回以降、S-CBTは2025年1月1日以降。2026年12月31日までの受験かつ出願期間中に提出できる成績が対象。一次試験免除の場合は二次の受験日で確認する。[公式要項 p.4](https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf#page=8)・[同 p.17](https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf#page=21)
 
+### 3.6 2027年度追加方式（大学公式資料照合）
+
+- 青山学院大学 総合文化政策学部 個別学部日程 A方式。英検は4技能・受験級と合否は不問。英検とIELTS Academicは出願期間末日から2年以内。IELTSはOSR不可で電子直送も必要。TEAPは2025年度第1回以降。 [公式資料](https://ac.cdn-aoyamagakuin.com/wp-content/uploads/2026/11/ad_2027_ippan_kyotsutest_20261111_nD71t.pdf#page=9)
+- 法政大学 文学部英文学科 英語外部試験利用入試。TEAP・IELTS Academicは2025年2月以降。IELTS Online・OSR不可。英検は2024年度第3回以降の合格（一次免除の特例は要項参照）。独自試験1科目で合否判定。 [公式資料](https://www.guide.52school.com/export/sites/default/guidance/net-hosei/gid/pdf/hosei2027_youkou_all.pdf#page=27)
+- 関西大学 文学部 一般入試・2教科型（英語外部試験利用方式）。大学指定の基準を満たすと出願でき、スコア・グレードに応じて加点されます。学部別の対象試験と段階は入試要項で確認してください。 [公式資料](https://www.nyusi.kansai-u.ac.jp/pdf/admission/general-common/general-common_guide_2027.pdf#page=2)
+- 関西学院大学 文学部 共通テスト利用〈1月出願〉英語資格・検定試験利用。証明書記載のCEFRを優先し、記載がない場合は大学指定の対照表で確認します。正規スコアかつ試験団体の有効期限内。共通テストの指定科目で選考。 [公式資料](https://www.kwansei.ac.jp/admissions/assets/2027_guidebook.pdf#page=15)
+- 同志社大学 文学部 全学部日程（文系）2月5日。この日程の外国語は大学独自の英語（100分・200点）。外部スコアでの点差判定はありません。 [公式資料](https://www.doshisha.ac.jp/files/nyugk/page/2027nyushi_yoko.pdf#page=9)
+- 立命館大学 共通テスト方式・英語の特例措置。出願時の申請・証明書提出・共通テスト英語受験が必要。共通テスト併用方式と「経営学部で学ぶ感性＋共通テスト」方式は対象外。TEAP・IELTSは2025年4月1日以降、IELTS AcademicはOnline・OSR不可。英検は受験時期不問。 [公式資料](https://admission.ritsumei.ac.jp/assets/file/2027/admission/general/guidelines/11.pdf)
+- 日本大学 文理学部 N全学統一方式 第1期。2025年1月以降、同一回の4技能。英検は2級以上を受験（合否不問）。IELTSはAcademic。外国語を受験した場合は高得点を採用。 [公式資料](https://www.nihon-u.ac.jp/assets/ippan_bunri_260519.pdf#page=2)
+- 東洋大学 全学部 一般入試・前期日程（Enマークの方式）。2025年4月以降。TEAPは同一日。英検は2級・準1級・1級受験（不合格可）。IELTS AcademicはOSR不可。表示は英語のみなし得点（素点）。 [公式資料](https://www.toyo.ac.jp/nyushi/content/dam/toyowebstyle/admission/admission-data/requirements-general/general_entry-exam_2027.pdf#page=21)
+- 駒澤大学 医療健康科学部を除く全学部 全学部統一日程選抜。2025年1月以降。申請書と証明書を提出。TEAPは同一回。英語を当日受験した場合は75点との高得点を採用。 [公式資料](https://think.komazawa-u.ac.jp/admission/list/general-all/)
+- 専修大学 全学部全学科 前期入学試験（スカラシップ・英語重視C方式を除く）。一般・共通テスト利用入試要項 p.22–23。2025年4月1日以降に受験（英検は二次）。1種類・1回を期限内に提出。IELTS AcademicはOnline・OSR不可。当日英語を受験すれば高得点を採用。 [公式資料](https://www.senshu-u.ac.jp/admission/shikenseido/nyushiyokodl.html)
+
+数値・段階は score-gap/programs-2027.js に集約。証明書記載のCEFRや合格級を必要とする方式では入力スコアのみで達成扱いにしない。
+
 ## 4. 検証できなかった数値（除外 / 目安リスト）
 
 以下は公式ソースで確認できなかったため、ツールに組み込んではいけない：
