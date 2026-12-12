@@ -3,7 +3,7 @@
 const reference = {
   exams: {
     teap: {name:'TEAP', label:'4技能合計（0–400）', min:0, max:400, placeholder:'例：280', bands:{A2:[135], B1:[225], B2:[309], C1:[375]}, waseda:[280,65]},
-    cse: {name:'英検CSE', label:'4技能総合スコア', min:0, placeholder:'例：2150', bands:{A1:[1400], A2:[1700], B1:[1950], B2:[2300], C1:[2600]}, waseda:[2200,500]},
+    cse: {name:'英検CSE', label:'4技能総合スコア', min:0, max:3400, placeholder:'例：2150', bands:{A1:[1400], A2:[1700], B1:[1950], B2:[2300], C1:[2600]}, waseda:[2200,500]},
     toeic: {name:'TOEIC L&R', min:5, max:495, step:5, bands:{A1:[60,60], A2:[110,115], B1:[275,275], B2:[400,385], C1:[490,455]}},
     ielts: {name:'IELTS', label:'Overall Band（0–9.0）', min:0, max:9, step:0.5, placeholder:'例：5.5', bands:{B1:[4], B2:[5.5], C1:[7], C2:[8.5]}, borderline:[5,6.5,8], waseda:[5.5,5]}
   },
@@ -27,6 +27,8 @@ const reference = {
       source: 'https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf#page=21', page:17
     }
   ],
+  // https://www.eiken.or.jp/eiken/exam/eiken-cse_admission.html
+  skillMax: {'1級':850, '準1級':750, '2級':650, '準2級プラス':625, '準2級':600, '3級':550},
   stages: {'1級':[2028,602], '準1級':[1792,512], '2級':[1520,460], '準2級プラス':[1402,427], '準2級':[1322,406], '3級':[1103,353]},
   sophia: {bonus:{A2:5,B1:10,B2:20,C1:30}, deemed:{B2:180,C1:200}}
 };
@@ -59,6 +61,16 @@ function selectExam(key) {
   }
   if (key === 'cse') {
     fields.insertAdjacentHTML('beforeend', '<label>受験級（任意）<select><option value="">選択しない</option>'+Object.keys(reference.stages).map(g=>'<option>'+g+'</option>').join('')+'</select></label>');
+    const grade = fields.querySelector('select');
+    grade.onchange = () => {
+      fields.querySelector('.stage-score')?.remove();
+      const max = reference.skillMax[grade.value];
+      fields.querySelector('input').max = max ? max * 4 : exam.max;
+      if (max) {
+        fields.insertAdjacentHTML('beforeend', '<div class="stage-score">' +
+          numberField('二次（Speaking・任意）', 0, max, 1, false, '0〜' + max) + '</div>');
+      }
+    };
   }
   if (key === 'teap') {
     fields.insertAdjacentHTML('beforeend',
@@ -155,22 +167,29 @@ function regionalRows(value) {
   }).join('');
 }
 
-function admission(exam, value, skills) {
+function admission(exam, value, skills, current) {
   const isBand = selected === 'ielts';
   const b2 = exam.bands.B2[0];
   const [total, each] = exam.waseda;
   const {bonus, deemed} = reference.sophia;
-  let skillSub = '各技能 '+each+' 以上も必要';
-  if (skills.length && skills.every(Number.isFinite)) {
-    skillSub = skills.every(v => v >= each) ? '各技能 '+each+' 以上もクリア' : '各技能 '+each+' 未達あり';
+  const skillSub = '各技能 ' + each + ' 以上が必要';
+  const below = skills.some(score => score < each);
+  let status = gapPill(total, value, isBand);
+  if (value >= total && below) {
+    status = '<span class="sg-pill sg-pill--amber">技能基準未達</span>';
+  } else if (value >= total && (skills.length !== 4 || !skills.every(Number.isFinite))) {
+    status = '<span class="sg-pill sg-pill--neutral">技能別要確認</span>';
   }
+  const level = current === 'C2' ? 'C1' : current;
+  const conversion = deemed[level] ? '共テみなし' + deemed[level] + '点・' : '';
+  const sophiaInfo = bonus[level] ? conversion + '併用+' + bonus[level] + '点' : '加点対象外';
   return '<div class="sg-block"><div class="sg-block__head"><h3>2027年度 大学基準との距離</h3></div><div class="sg-list-card">'+
     '<div class="sg-uni-row">'+
-      '<div class="sg-uni-copy"><span class="sg-uni-row__name">上智大学（B2参照 '+b2+'）</span><span class="sg-uni-row__sub">共テみなし'+deemed.B2+'点・併用+'+bonus.B2+'点 ／ TEAP方式は足切りなし</span></div>'+
+      '<div class="sg-uni-copy"><span class="sg-uni-row__name">上智大学（B2目標 '+b2+'）</span><span class="sg-uni-row__sub">現在のCEFR '+current+'：'+sophiaInfo+' ／ TEAP方式は足切りなし</span></div>'+
       gapPill(b2,value,isBand)+'</div>'+
     '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">早稲田 文・文化構想（'+total+'）</span><span class="sg-uni-row__sub">'+skillSub+(selected==='teap'?' ／ 2028年度TEAP対象外':'')+'</span></div>'+
-      gapPill(total,value,isBand)+'</div>'+
+      status+'</div>'+
     '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">立教大学</span><span class="sg-uni-row__sub">外部試験または共テで評価（一部コース除く）</span></div>'+
       '<span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
@@ -198,6 +217,10 @@ function learning(exam, values, gaps) {
     '</div></section>';
 }
 
+fields.addEventListener('invalid', event => {
+  const details = event.target.closest('details');
+  if (details) details.open = true;
+}, true);
 fields.oninput = () => result.replaceChildren();
 
 document.querySelector('#sg-form').onsubmit = event => {
@@ -220,7 +243,7 @@ document.querySelector('#sg-form').onsubmit = event => {
   let nextCard = '';
   if (next) {
     const gapVal = toeic
-      ? 'L -' + gaps[0] + ' / R -' + gaps[1]
+      ? gaps.map((gap, i) => (i ? 'R ' : 'L ') + (gap ? 'あと' + gap + '点' : '達成済み')).join('<br>')
       : (isBand ? 'あと ' + gaps[0].toFixed(1) : 'あと ' + gaps[0] + '<span class="u">点</span>');
     const gapSub = toeic
       ? (gaps[0]===gaps[1] ? 'L/Rバランス型' : (gaps[0]>gaps[1]?'Listening':'Reading') + ' 優先')
@@ -241,8 +264,21 @@ document.querySelector('#sg-form').onsubmit = event => {
   const grade = fields.querySelector('select')?.value;
   if (grade) {
     const [first, second] = reference.stages[grade];
-    const total = first + second;
-    extra += '<div class="sg-list-card"><div class="sg-uni-row"><div class="sg-uni-copy"><span class="sg-uni-row__name">'+grade+' 合格基準（'+total+'）</span><span class="sg-uni-row__sub">一次 '+first+'・二次 '+second+(['1級','3級'].includes(grade)?'（公表値の合算）':'')+'</span></div>'+gapPill(total,value,false)+'</div></div>';
+    const speaking = skills[0];
+    let detail = '一次 ' + first + '点・二次 ' + second + '点がそれぞれ必要です。';
+    if (Number.isFinite(speaking)) {
+      const written = value - speaking;
+      if (written < 0 || written > reference.skillMax[grade] * 3) {
+        result.innerHTML = '<div class="sg-error" role="alert">総合点と二次の点数から一次の点数を算出できません。入力を確認してください。</div>';
+        return;
+      }
+      detail += '<br>一次 ' + written + '点 ' + gapPill(first, written, false) +
+        '<br>二次 ' + speaking + '点 ' + gapPill(second, speaking, false);
+    } else {
+      detail += '二次の点数を入力すると各段階の不足点を確認できます。';
+    }
+    extra += '<div class="sg-list-card"><div class="sg-uni-row"><div class="sg-uni-copy"><strong>' +
+      grade + ' 合格基準</strong><span class="sg-uni-row__sub">' + detail + '</span></div></div></div>';
   }
 
   result.innerHTML =
@@ -257,7 +293,7 @@ document.querySelector('#sg-form').onsubmit = event => {
       '</div>'+
       buildStepper(bands, reached.length, values)+
       extra +
-      (exam.waseda ? admission(exam, value, skills) : '') +
+      (exam.waseda ? admission(exam, value, skills, current) : '') +
       '<p class="sg-disclaimer">※公式対応表に基づく目安であり合否を保証しません。最新要項をご確認ください。</p>'+
     '</div>' +
     learning(exam, values, gaps);
