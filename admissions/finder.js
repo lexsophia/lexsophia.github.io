@@ -354,4 +354,19 @@ form.onsubmit = (e) => {
     .querySelector("#results-top")
     ?.scrollIntoView({ behavior: "smooth", block: "start" });
 };
+// Only public examples are passed between the guide and the finder.
+const guide = new URLSearchParams(location.search).get("guide");
+const examples = new Map([
+  ["1980", ["2級", "不合格", 1980]],
+  ["2100", ["2級", "不合格", 2100]],
+  ["2200", ["準1級", "不合格", 2200]],
+  ["2300", ["準1級", "不合格", 2300]],
+  ["2500", ["準1級", "合格", 2500]],
+  ["eiken-2", ["2級", "合格", 1980]],
+  ["eiken-pre1", ["準1級", "合格", 2304]],
+]);
+if (examples.has(guide)) {
+  form.exam.value = "cse";
+  [form.grade.value, form.pass.value, form.score.value] = examples.get(guide);
+}
 render();
