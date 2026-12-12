@@ -1,0 +1,27 @@
+.site-header__inner,.site-header nav {
+  min-width:0;
+  flex-wrap:wrap}
+.site-header__inner {
+  width:100%;
+  box-sizing:border-box}
+#finder label {
+  display:inline-grid;
+  gap:.3rem;
+  margin:.4rem}
+#finder select,#finder input {
+  font:inherit;
+  padding:.55rem;
+  max-width:100%;
+  box-sizing:border-box}
+.section article {
+  margin-block:1rem}
+@media(max-width:640px) {
+  .site-header__inner {
+  display:flex;
+  flex-wrap:wrap}
+.site-header nav {
+  display:flex;
+  flex-wrap:wrap;
+  width:100%;
+  gap:8px}
+}
