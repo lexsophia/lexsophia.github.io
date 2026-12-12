@@ -2,31 +2,12 @@
 // SCORE-GAP-SPEC.md §§2–3. Bands are ordered by increasing minimum.
 const reference = {
   exams: {
-    teap: {name:'TEAP', label:'4技能合計（0–400）', min:0, max:400, placeholder:'例：280', bands:{A2:[135], B1:[225], B2:[309], C1:[375]}, waseda:[280,65]},
+    teap: {name:'TEAP', label:'4技能合計（0–400）', min:0, max:400, placeholder:'例：280', bands:{A2:[135], B1:[225], B2:[309], C1:[375]}, waseda:[wasedaTeap.minimum.teap,wasedaTeap.each]},
     cse: {name:'英検CSE', label:'4技能総合スコア', min:0, max:3400, placeholder:'例：2150', bands:{A1:[1400], A2:[1700], B1:[1950], B2:[2300], C1:[2600]}, waseda:[2200,500]},
     toeic: {name:'TOEIC L&R', min:5, max:495, step:5, bands:{A1:[60,60], A2:[110,115], B1:[275,275], B2:[400,385], C1:[490,455]}},
     ielts: {name:'IELTS', label:'Overall Band（0–9.0）', min:0, max:9, step:0.5, placeholder:'例：5.5', bands:{B1:[4], B2:[5.5], C1:[7], C2:[8.5]}, borderline:[5,6.5,8], waseda:[5.5,5]}
   },
-  programs2027: [
-    {
-      name: '明治大学 商学部', route: '学部別入学試験・英語4技能試験利用方式',
-      minimum: {teap:225, cse:1980, ielts:4.0}, grades:['2級','準1級','1級'],
-      validity: '1回の成績を使用。2025年1月1日以降に受験（英検は2024年度第3回以降）。出願締切までに証明書を提出。',
-      source: 'https://www.meiji.ac.jp/exam/information/guidelines/2027-meiji_guidelines.pdf#page=11', page:10
-    },
-    {
-      name: '中央大学 国際情報学部', route: '英語外部試験利用方式',
-      minimum: {teap:250, cse:2067, ielts:4.5}, grades:['準1級','1級'],
-      validity: '1回の成績を使用。出願期間初日から遡って2年以内に受験（英検は二次試験日）。',
-      source: 'https://www.chuo-u.ac.jp/common_d/connect/admission/2027/youkou_pdf/2027_youkou_v2.pdf#page=25', page:23
-    },
-    {
-      name: '慶應義塾大学 文学部', route: '一般選抜・英語（外部試験利用）',
-      minimum: {cse:2500},
-      validity: '外国語の得点に換算されます（換算方法は非公表）。従来型・S-Interviewは2024年度第3回以降、S-CBTは2025年1月1日以降が対象。2026年12月31日までに受験し、出願期間中に証明書を提出してください。一次試験免除の場合は二次試験の受験日で確認します。',
-      source: 'https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf#page=21', page:17
-    }
-  ],
+  programs2027,
   // https://www.eiken.or.jp/eiken/exam/eiken-cse_admission.html
   skillMax: {'1級':850, '準1級':750, '2級':650, '準2級プラス':625, '準2級':600, '3級':550},
   stages: {'1級':[2028,602], '準1級':[1792,512], '2級':[1520,460], '準2級プラス':[1402,427], '準2級':[1322,406], '3級':[1103,353]},
@@ -185,13 +166,13 @@ function admission(exam, value, skills, current) {
   const sophiaInfo = bonus[level] ? conversion + '併用+' + bonus[level] + '点' : '加点対象外';
   return '<div class="sg-block"><div class="sg-block__head"><h3>2027年度 大学基準との距離</h3></div><div class="sg-list-card">'+
     '<div class="sg-uni-row">'+
-      '<div class="sg-uni-copy"><span class="sg-uni-row__name">上智大学（B2目標 '+b2+'）</span><span class="sg-uni-row__sub">現在のCEFR '+current+'：'+sophiaInfo+' ／ TEAP方式は足切りなし</span></div>'+
+      '<div class="sg-uni-copy"><span class="sg-uni-row__name">上智大学（B2目標 '+b2+'）</span><span class="sg-uni-row__sub">現在のCEFR '+current+'：'+sophiaInfo+' ／ '+sophiaTeap.route+'は'+sophiaTeap.condition+'</span></div>'+
       gapPill(b2,value,isBand)+'</div>'+
     '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">早稲田 文・文化構想（'+total+'）</span><span class="sg-uni-row__sub">'+skillSub+(selected==='teap'?' ／ 2028年度TEAP対象外':'')+'</span></div>'+
       status+'</div>'+
     '<div class="sg-uni-row">'+
-      '<div class="sg-uni-copy"><span class="sg-uni-row__name">立教大学</span><span class="sg-uni-row__sub">外部試験または共テで評価（一部コース除く）</span></div>'+
+      '<div class="sg-uni-copy"><span class="sg-uni-row__name">立教大学</span><span class="sg-uni-row__sub">'+rikkyoTeap.condition+'</span></div>'+
       '<span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
     reference.programs2027.filter(program => selected in program.minimum).map(program => programRow(program, value)).join('') + regionalRows(value) +
     '</div></div>';
