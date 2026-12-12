@@ -2,6 +2,8 @@
 """Lightweight regression & integrity verifier for LexSophia static site."""
 from pathlib import Path
 from collections import Counter
+import html
+import unicodedata
 import json
 import re
 import sys
@@ -22,6 +24,24 @@ def read(rel: str) -> str:
         ERRORS.append(f"Missing file: {rel}")
         return ""
     return p.read_text(encoding="utf-8")
+
+
+def normalized_text(value: str) -> str:
+    text = html.unescape(re.sub(r"<[^>]+>", "", value))
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
+
+
+def check_faq(page: str, schema: dict, rel: str) -> None:
+    # Compare each question together with its answer, excluding embedded data.
+    body = re.sub(r"<(script|style|head)\b[^>]*>.*?</\1>", "", page, flags=re.S | re.I)
+    visible = normalized_text(body)
+    questions = schema.get("mainEntity", [])
+    check(bool(questions), f"Empty FAQPage in {rel}")
+    for question in questions:
+        name = normalized_text(question["name"])
+        answer = normalized_text(question["acceptedAnswer"]["text"])
+        check(bool(name and answer) and name + answer in visible,
+              f"FAQ differs from page copy in {rel}: {name}")
 
 
 def verify_sitemap() -> None:
@@ -135,6 +155,8 @@ def verify_seo() -> None:
                         t = o.get("@type")
                         if isinstance(t, str):
                             ld_types.add(t)
+                            if t == "FAQPage":
+                                check_faq(s, o, rel)
                         elif isinstance(t, list):
                             ld_types.update(t)
                         if isinstance(o.get("@graph"), list):
