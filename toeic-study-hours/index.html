@@ -137,21 +137,22 @@
     </div>
   </div>
 
+  <p class="actions"><a class="btn" id="open-planner" href="/study-planner/">試験日を指定して毎日の学習計画を作る →</a></p>
   <div class="sim-plan" id="out-plan">
     <strong>このスコア帯で最優先すべき学習配分</strong>
     <span id="out-plan-text">計算中...</span>
   </div>
-  <p class="small" style="margin-top:12px;">※算出される時間・期間は一般的な学習目安（+100点あたり約220〜300時間、高スコア帯ほど負荷増）に基づく参考値であり、公式スコアの到達を保証するものではありません。</p>
+  <p class="small" style="margin-top:12px;">※算出される時間・期間はLexSophiaの独自仮定（10点ごとに600点未満21時間、730点未満24時間、850点未満28時間、それ以上36時間）に基づく参考値であり、公式スコアの到達を保証するものではありません。</p>
 </section>
 
 <section class="section">
   <h2>スコア帯別・100点アップに必要な勉強時間の目安</h2>
   <p>TOEICは現在のスコア帯によって、同じ「+100点」でも必要な学習量が変わります。基礎文法と頻出語彙が固まると500〜700点台は比較的伸びやすい一方、800点以上は処理速度と精読の精度が求められるため、学習時間が増える傾向があります。</p>
   <ul>
-    <li><strong>400点 → 600点（+200点）</strong>：約400〜450時間（基礎文法・中学〜高校語彙・Part 1–2・Part 5中心）</li>
-    <li><strong>600点 → 730点（+130点）</strong>：約280〜330時間（Part 5の高速化・Part 3–4の先読み・Part 7シングルパッセージ）</li>
-    <li><strong>730点 → 860点（+130点）</strong>：約330〜400時間（言い換え表現の習得・Part 7マルチプルパッセージ完走）</li>
-    <li><strong>860点 → 900点超</strong>：約150〜250時間（難語彙・Part 2間接応答・Part 7の細部照合の取りこぼし削減）</li>
+    <li><strong>400点 → 600点（+200点）</strong>：約420時間（基礎文法・中学〜高校語彙・Part 1–2・Part 5中心）</li>
+    <li><strong>600点 → 730点（+130点）</strong>：約312時間（Part 5の高速化・Part 3–4の先読み・Part 7シングルパッセージ）</li>
+    <li><strong>730点 → 860点（+130点）</strong>：約372時間（言い換え表現の習得・Part 7マルチプルパッセージ完走）</li>
+    <li><strong>860点 → 900点</strong>：約144時間（難語彙・Part 2間接応答・Part 7の細部照合の取りこぼし削減）</li>
   </ul>
   <p>現在の実力が分からない場合は、まず <a href="/?mode=quick">LexSophiaの無料クイック診断（約7分）</a> で現在スコアと弱点パートを確認し、<a href="/#analytics">自己分析カルテ</a> で目標ラインとのギャップをチェックするのが近道です。</p>
 </section>
@@ -217,22 +218,19 @@
   <p>TOEIC®はETSの登録商標です。本ページはLexSophiaが独自に制作した非公式の学習コンテンツであり、ETSおよびIIBCによる承認・公認を受けたものではありません。</p>
   <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約・免責事項</a>
 </footer>
+<script src="/study-planner/model.js"></script>
 <script>
 (function(){
   const curEl = document.getElementById('sim-cur');
   const goalEl = document.getElementById('sim-goal');
   const dailyEl = document.getElementById('sim-daily');
-  function calcHours(from, to){
-    if (to <= from) return 0;
-    let h = 0;
-    for (let s = from; s < to; s += 10) {
-      if (s < 600) h += 21;
-      else if (s < 730) h += 24;
-      else if (s < 850) h += 28;
-      else h += 36;
-    }
-    return Math.round(h / 10) * 10;
-  }
+  document.getElementById('open-planner').onclick = () => {
+    try {
+      sessionStorage.setItem('lx.hoursDraft', JSON.stringify({
+        at: Date.now(), current: Number(curEl.value), goal: Number(goalEl.value), daily: Number(dailyEl.value)
+      }));
+    } catch {}
+  };
   function planText(goal){
     if (goal <= 550) return '中学〜高校基礎文法と頻出単語（約60%）、Part 1・2の音声定着（約40%）に絞るのが最短です。まずはPart 5の品詞・時制とPart 2の疑問詞応答を固めましょう。';
     if (goal <= 730) return 'Part 5文法・語彙の高速化（1問20秒以内）と、Part 3・4の先読みトレーニングを軸にしましょう。Part 7はシングルパッセージを確実に取る戦略が有効です。';
@@ -253,7 +251,7 @@
       document.getElementById('out-plan-text').textContent = planText(goal);
       return;
     }
-    const hours = calcHours(cur, goal);
+    const hours = StudyPlanner.hours(cur, goal);
     const days = Math.ceil((hours * 60) / dailyMin);
     const weeks = Math.max(1, Math.round(days / 7));
     const months = (days / 30).toFixed(1);

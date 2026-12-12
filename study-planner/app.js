@@ -1,0 +1,140 @@
+'use strict';
+(() => {
+  const m = StudyPlanner;
+  const el = id => document.getElementById(id);
+  const text = (id, value) => { el(id).textContent = value; };
+  const today = m.dateKey();
+  const fields = ['current','goal','balance','focus','week','weekend','exam'];
+  const read = name => {
+    try { return JSON.parse(localStorage.getItem('lexsophia.' + name + '.v1')); }
+    catch { return null; }
+  };
+  const history = read('history');
+  const recent = Array.isArray(history) && history.find(h => h?.mode === 'combined' && Number.isFinite(h.score));
+  let plan, week = 0;
+  const saved = m.load();
+  for (let i=1;i<=7;i++) el('focus').add(new Option('Part ' + i,i));
+  el('exam').min = m.offset(today,1);
+  el('exam').max = m.offset(today,730);
+  const exam = read('examDate');
+  el('exam').value = typeof exam === 'string' && exam > today && exam <= el('exam').max ? exam : m.offset(today,90);
+  const goal = read('goal');
+  if (Number.isInteger(goal) && goal >= 300 && goal <= 990) el('goal').value = goal;
+
+  function setValues(values) {
+    for (const id of fields) if (id in values) el(id).value = values[id] ?? '';
+    el('result').hidden = true;
+    text('saved-message','');
+    text('error','');
+  }
+  function useDiagnostic() {
+    const weak = Object.entries(recent.parts || {})
+      .filter(([id,p]) => /^[1-7]$/.test(id) && p?.total > 0 && p.correct < p.total)
+      .sort(([,a],[,b]) => a.correct/a.total - b.correct/b.total)[0];
+    setValues({current: recent.score, balance: recent.listeningScore, focus: weak?.[0] || 0});
+    text('source','直近の総合診断から点数と重点Partを反映しました。必要に応じて調整できます。');
+  }
+  el('import-score').hidden = !recent;
+  el('import-score').onclick = useDiagnostic;
+  el('remove').hidden = !saved;
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && (today !== m.dateKey() || JSON.stringify(saved) !== JSON.stringify(m.load()))) location.reload();
+  });
+  if (saved && saved.exam > today && saved.start <= today) {
+    setValues(saved);
+    text('source','保存済みの計画を表示中。変更後は再度保存してください。');
+    show(saved);
+  } else {
+    if (recent) useDiagnostic();
+    else text('source','現在点は入力例です。手元のスコアに変更してください。');
+    if (saved) text('notice','保存した計画の期間外です。新しい試験日で作成できます。');
+  }
+  try {
+    const draft = JSON.parse(sessionStorage.getItem('lx.hoursDraft'));
+    sessionStorage.removeItem('lx.hoursDraft');
+    if (draft && Date.now()-draft.at < 60000 && document.referrer.split('?')[0].endsWith('/toeic-study-hours/')) {
+      setValues({current:draft.current,goal:draft.goal,week:draft.daily,weekend:draft.daily,balance:null,focus:0});
+      text('source','勉強時間シミュレーターから点数と学習時間を反映しました。');
+    }
+  } catch {}
+
+  function calendar() {
+    el('calendar').replaceChildren();
+    const days = m.distance(today,plan.exam);
+    for (let i=week; i<Math.min(days,week+7); i++) {
+      const date = m.offset(today,i);
+      const d = m.schedule(plan,date);
+      const row = document.createElement('p');
+      const title = document.createElement('strong');
+      title.textContent = date + '（' + '日月火水木金土'[new Date(date).getUTCDay()] + '）';
+      row.append(title, d.minutes ? d.phase + ' · ' + d.minutes + '分　' + d.tasks.map(([label,n]) => label+' '+n+'分').join(' ／ ') : '休み');
+      el('calendar').append(row);
+    }
+    el('prev').disabled = !week;
+    el('next').disabled = week+7 >= days;
+  }
+
+  function show(p) {
+    plan = p;
+    week = 0;
+    const {need,minutes,count} = m.summary(p,today);
+    const d = m.schedule(p,today);
+    text('headline', p.current+'点 → '+p.goal+'点 ｜ '+p.exam+' 受験');
+    text('need',need ? Math.round(need*.8)+'〜'+Math.round(need*1.2)+'時間' : '目標到達済み');
+    text('available',Math.floor(minutes/60)+'時間'+minutes%60+'分');
+    const pace = Math.ceil(need*60/count);
+    text('pace', !need ? '今の実力を維持するための練習です。' : !count ? '試験までの学習日がありません。' :
+      '残りの学習日 '+count+'日。試算の中心値 '+need+'時間を確保するには、' +
+      (pace >= 1440 ? '1日分の時間を使っても足りません。目標や日程を見直しましょう。' :
+        '学習日あたり平均'+pace+'分。'+(minutes >= need*60 ? '今の設定で中心値を確保できます。' : '足りない場合は中間目標を設定しましょう。')));
+    text('phase', d.minutes ? '今日の'+d.phase+' · '+d.minutes+'分' : '今日は休みです');
+    el('tasks').replaceChildren();
+    for (const [label,n,href] of d.tasks) {
+      const a = document.createElement('a');
+      a.href = href;
+      const span = document.createElement('span');
+      span.textContent = n+'分 →';
+      a.append(label,span);
+      el('tasks').append(a);
+    }
+    calendar();
+    el('result').hidden = false;
+  }
+
+  el('planner').oninput = () => {
+    el('result').hidden = true;
+    text('source','再計算すると今日からの計画になります。');
+    text('saved-message','');
+    text('error','');
+    text('notice','');
+  };
+  el('planner').onsubmit = e => {
+    e.preventDefault();
+    const p = {start:today};
+    for (const id of fields) p[id] = id === 'exam' ? el(id).value : Number(el(id).value);
+    if (!el('balance').value) p.balance = null;
+    if (!m.valid(p)) return text('error','総合点とListening点を確認してください。Readingも5〜495点の範囲です。');
+    if (!m.summary(p,today).minutes) return text('error','試験前日までに学習時間が取れるように、曜日ごとの時間を変更してください。');
+    show(p);
+    el('result').focus();
+  };
+  el('next').onclick = () => { week += 7; calendar(); };
+  el('prev').onclick = () => { week -= 7; calendar(); };
+  el('print').onclick = () => window.print();
+  el('save').onclick = () => {
+    try {
+      localStorage.setItem(m.key,JSON.stringify(plan));
+      el('remove').hidden = false;
+      text('saved-message','保存しました。ホームの「今日の学習メニュー」で確認できます。');
+    } catch { text('saved-message','保存できません。ブラウザのストレージ設定を確認してください。'); }
+  };
+  el('remove').onclick = () => {
+    try {
+      localStorage.removeItem(m.key);
+      el('remove').hidden = true;
+      text('source','');
+      text('saved-message','');
+      text('notice','保存した計画を削除しました。');
+    } catch { text('notice','削除できませんでした。'); }
+  };
+})();

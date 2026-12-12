@@ -918,6 +918,7 @@ function pairedSection(section) {
 const STORAGE_KEYS = {
   history: 'lexsophia.history.v1',
   selfAnalysisPractice: 'lexsophia.selfAnalysisPractice.v1',
+  planner: 'lexsophia.planner.toeic.v1',
   weak: 'lexsophia.weak.v1',
   career: 'lexsophia.career.v1',
   goal: 'lexsophia.goal.v1',
@@ -1553,6 +1554,7 @@ function ensureLocalOwnerMatchesUser(user) {
   if (prevOwner && prevOwner !== user.id) {
     // Prevent data from a previous signed-in account on the same shared browser from mixing
     localStorage.removeItem(STORAGE_KEYS.history);
+    localStorage.removeItem(STORAGE_KEYS.planner);
     localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
     state.selfAnalysisPractice = false;
     localStorage.removeItem(STORAGE_KEYS.weak);
@@ -2015,6 +2017,7 @@ async function handleLogout() {
   cloudUser = null;
   recoveryPending = false;
   localStorage.removeItem(STORAGE_KEYS.history);
+  localStorage.removeItem(STORAGE_KEYS.planner);
   localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
   state.selfAnalysisPractice = false;
   localStorage.removeItem(STORAGE_KEYS.weak);
@@ -2307,6 +2310,31 @@ function takeGuideGoal() {
   } catch {}
 }
 
+function showSavedPlanner() {
+  if (typeof StudyPlanner === 'undefined') return;
+  const p = StudyPlanner.load();
+  const box = $('planner-today');
+  box.replaceChildren();
+  const day = p && StudyPlanner.schedule(p, localDateKey());
+  $('planner-link').textContent = day ? '計画を確認・編集 →' : '試験日から学習計画を作る →';
+  if (!day) return;
+  const heading = document.createElement('p');
+  heading.textContent = '保存した計画 · ' + p.goal + '点 / ' + p.exam + ' · ' +
+    (day.minutes ? day.phase + ' ' + day.minutes + '分' : '今日は休み');
+  box.append(heading);
+  for (const [title, minutes, href] of day.tasks) {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = title + ' ' + minutes + '分 →';
+    a.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;margin-right:16px;font-size:14px';
+    box.append(a);
+  }
+}
+window.addEventListener('pageshow', showSavedPlanner);
+window.addEventListener('storage', e => {
+  if (e.key === STORAGE_KEYS.planner || !e.key) showSavedPlanner();
+});
+
 function renderStudyPlan(history, target) {
   const host = $('today-plan');
   if (!host) return;
@@ -2350,6 +2378,7 @@ function renderStudyPlan(history, target) {
   else if (!due.length && !dailyLeft) add('20問で現在地を診断', 'quiz_start', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
   $('plan-title').textContent = dailyLeft ? '今日の学習メニュー' : '今日の5問 達成 ✓';
   $('plan-note').hidden = !due.length;
+  showSavedPlanner();
 }
 
 function refreshHomeLearning() {
@@ -7002,6 +7031,16 @@ function handleInitialDeepLink() {
   if (mode === 'combined') { startDiagnosticDirect(startCombinedDiagnostic); return true; }
   if (view === 'paraphrase') {
     window.location.href = '/toeic-paraphrase/#pp-drill';
+    return true;
+  }
+  if (view === 'planner-review') {
+    const due = selectWeakQuestions(5, reviewQueue(getWeakRecords(), localDateKey()));
+    if (due.length) beginTest(due, 'weak', 'weak', { scheduled: true });
+    else if (activeWeakRecords().length) startWeakPractice();
+    else {
+      showScreen('home');
+      $('daily-quiz-card').scrollIntoView({ block: 'center' });
+    }
     return true;
   }
   if (view === 'vocab') {
