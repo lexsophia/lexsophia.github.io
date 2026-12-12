@@ -153,7 +153,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=5">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=6">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -384,6 +384,14 @@
         </div>
       </div>
     </div>
+
+    <section id="today-plan" aria-labelledby="plan-title" hidden>
+      <h2 id="plan-title">今日の学習メニュー</h2>
+      <p id="plan-context"></p>
+      <p id="plan-growth"></p>
+      <div id="plan-actions"></div>
+      <p id="plan-note" hidden>復習は関連設問を含みます。正解すると3日後、さらに正解すると7日後に定着を確認します。</p>
+    </section>
 
     <div class="allinone-banner" aria-labelledby="allinone-title">
       <div class="allinone-copy">
@@ -1165,6 +1173,7 @@
       <div class="mascot-page-head__copy">
         <h2 id="res-title" class="res-title">診断結果</h2>
         <p class="res-lede">20問の回答結果をもとに算出した予測値です。公式スコアではありません。</p>
+        <div class="reveal" id="results-growth"></div>
       </div>
       <img loading="lazy" class="mascot-page-head__img" src="img/owl-pink.png" alt="" width="236" height="320" decoding="async">
     </div>
@@ -1308,6 +1317,7 @@
       <div class="mascot-page-head__copy">
         <h2 id="audio-results-title" class="res-title">診断結果</h2>
         <p class="res-lede" id="audio-results-lede">回答結果をもとに算出した予測値です。公式スコアではありません。</p>
+        <div class="reveal" id="audio-results-growth"></div>
       </div>
       <img loading="lazy" class="mascot-page-head__img" id="audio-results-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
     </div>
@@ -2250,7 +2260,7 @@ Object.assign(LISTENING_BOOK_MAP, {
   elite:        { photo:'official13', response:'official13', conversation:'shikoMock', talk:'official13' }
 });
 </script>
-<script src="/assets/lexsophia-home.js?v=5"></script>
+<script src="/assets/lexsophia-home.js?v=6"></script>
 
 <!-- Listening pool v19: 60 questions, random 20-question form -->
 <!-- ============================================================ -->
