@@ -19,6 +19,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/img/lexsophia-owls-hero-sm.png" imagesrcset="/img/lexsophia-owls-hero-sm.png 600w, /img/lexsophia-owls-hero.png 760w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,168 +27,222 @@
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
 <link rel="stylesheet" href="/admissions/style.css">
 </head>
-<body data-exam="toeic">
-<a class="skip" href="#main">本文へ</a>
-<header>
-  <a class="brand" href="/">Lex<span>Sophia</span></a>
-  <nav aria-label="メイン">
-    <a href="/">TOEIC</a>
-    <a href="/teap/">TEAP</a>
-    <a href="/eiken/">英検</a>
-    <a href="/ielts/">IELTS</a>
-    <a href="/score-gap/">スコア診断</a>
-    <a href="/tools/">ツール一覧</a>
-  </nav>
-</header>
-<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
-  <nav class="lx-exam-pills" aria-label="試験を切り替え">
-    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
-    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
-    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
-    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
-  </nav>
+<body data-exam="toeic" class="lx-hub-body">
+
+<div class="lx-hero-stage">
+  <header class="lx-brandbar">
+    <a class="lx-wordmark" href="/">Lex<span>Sophia</span></a>
+    <nav class="lx-brand-nav" aria-label="メインナビゲーション">
+      <a href="/">TOEIC</a>
+      <a href="/teap/">TEAP</a>
+      <a href="/eiken/">英検</a>
+      <a href="/ielts/">IELTS</a>
+      <a href="/score-gap/">スコア診断</a>
+      <a class="lx-brand-cta" href="/tools/">ツール一覧</a>
+    </nav>
+  </header>
+
+  <div class="lx-exam-bar" data-lx-exam-bar>
+    <nav class="lx-exam-pills" aria-label="試験を切り替え">
+      <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+      <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+      <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+      <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+    </nav>
+  </div>
+
+  <section class="lx-hero-yoom" aria-labelledby="adm-hero-title">
+    <h1 id="adm-hero-title" class="lx-hero-title lx-rise">英語資格で使える大学を逆引き。</h1>
+
+    <div class="lx-hero-arena">
+      <!-- Left Wing: Floating Icon Orbs -->
+      <div class="lx-hero-orbs" aria-hidden="true">
+        <div class="lx-hero-orb lx-hero-orb--1"><svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></svg></div>
+        <div class="lx-hero-orb lx-hero-orb--2"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/></svg></div>
+        <div class="lx-hero-orb lx-hero-orb--3"><span>2027</span></div>
+        <div class="lx-hero-orb lx-hero-orb--4"><svg viewBox="0 0 24 24"><path d="M4 19V11M10 19V5M16 19v-7M22 19H2"/></svg></div>
+        <div class="lx-hero-orb lx-hero-orb--5"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></div>
+        <div class="lx-hero-orb lx-hero-orb--6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      </div>
+
+      <!-- Centerpiece: White Interactive Command Box -->
+      <div class="lx-command-wrap lx-rise">
+        <p class="lx-command-label">スコアを入力して、出願・換算できる2027年度方式を検索</p>
+        <div class="lx-command-box">
+          <form id="finder">
+            <div class="adm-core-grid">
+              <label>英語資格
+                <select name="exam">
+                  <option value="cse">英検CSE</option>
+                  <option value="teap">TEAP</option>
+                  <option value="ielts">IELTS Academic</option>
+                </select>
+              </label>
+              <label>4技能の総合スコア
+                <input name="score" type="number" min="0" required value="2250">
+              </label>
+              <span id="grade-fields">
+                <label>受験級
+                  <select name="grade">
+                    <option value="準1級">準1級</option>
+                    <option value="1級">1級</option>
+                    <option value="2級">2級</option>
+                    <option value="準2級プラス">準2級プラス</option>
+                    <option value="準2級">準2級</option>
+                    <option value="3級">3級</option>
+                  </select>
+                </label>
+                <label>合否
+                  <select name="pass">
+                    <option value="不合格">不合格</option>
+                    <option value="合格">合格</option>
+                  </select>
+                </label>
+              </span>
+            </div>
+
+            <details class="adm-more">
+              <summary>絞り込み・技能別・受験日（任意）</summary>
+              <div class="adm-more__grid">
+                <label>大学群
+                  <select name="group">
+                    <option value="">すべて</option>
+                    <option value="MARCH">MARCH</option>
+                    <option value="関関同立">関関同立</option>
+                    <option value="日東駒専">日東駒専</option>
+                    <option>成成明学獨國武</option>
+                    <option>産近甲龍</option>
+                    <option>女子大学</option>
+                    <option>理工系大学</option>
+                    <option>国公立</option>
+                    <option value="その他">その他</option>
+                  </select>
+                </label>
+                <label>利用方法
+                  <select name="method">
+                    <option value="">すべて</option>
+                    <option value="出願条件">出願条件</option>
+                    <option value="得点換算">得点換算</option>
+                    <option value="加点">加点</option>
+                    <option value="方式案内">方式案内</option>
+                  </select>
+                </label>
+                <label>地域
+                  <select name="region">
+                    <option value="">すべて</option>
+                    <option value="関東">関東</option>
+                    <option>中国</option>
+                    <option value="近畿">近畿</option>
+                  </select>
+                </label>
+                <label>大学・学部名
+                  <input type="search" name="keyword" placeholder="例：文学部">
+                </label>
+                <label>受験日
+                  <input type="date" name="taken">
+                </label>
+                <label class="adm-check">
+                  <input type="checkbox" name="saved">
+                  <span>志望校のみ表示</span>
+                </label>
+              </div>
+              <details id="skills">
+                <summary>技能別スコア（R / L / W / S）</summary>
+                <div>
+                  <label>Reading<input type="number" min="0" class="skill"></label>
+                  <label>Listening<input type="number" min="0" class="skill"></label>
+                  <label>Writing<input type="number" min="0" class="skill"></label>
+                  <label>Speaking<input type="number" min="0" class="skill"></label>
+                </div>
+              </details>
+              <p class="adm-date-tip">英検従来型は二次受験日を入力。期限は各要項で確認してください。</p>
+            </details>
+
+            <div class="lx-command-foot adm-cmd-foot">
+              <p class="lx-command-summary">2027年度要項ベース · 登録不要</p>
+              <button type="submit" class="lx-cta-btn adm-cta-submit">
+                <span>検索結果を見る</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 4-Owl Original Mascot Lineup + Sparkles -->
+      <div class="lx-hero-owls lx-rise" aria-hidden="true">
+        <svg class="lx-hero-owls__spark lx-hero-owls__spark--left" viewBox="0 0 42 64" fill="none">
+          <rect x="14" y="6" width="12" height="12" rx="3.5" transform="rotate(24 14 6)" fill="#00c291"/>
+          <path d="M16 34L19 42L27 45L19 48L16 56L13 48L5 45L13 42L16 34Z" fill="#f5c749"/>
+          <circle cx="31" cy="54" r="3.5" fill="#7d3bff"/>
+        </svg>
+        <img src="/img/lexsophia-owls-hero-sm.png" srcset="/img/lexsophia-owls-hero-sm.png 600w, /img/lexsophia-owls-hero.png 760w" sizes="(max-width: 680px) 340px, 520px" alt="" width="760" height="299" decoding="async" fetchpriority="high">
+        <svg class="lx-hero-owls__spark lx-hero-owls__spark--right" viewBox="0 0 46 68" fill="none">
+          <path d="M14 14L30 30M30 14L14 30" stroke="#19c6ec" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="24" cy="52" r="7" fill="#00a87e"/>
+          <circle cx="9" cy="46" r="3.5" fill="#f5c749"/>
+        </svg>
+      </div>
+
+      <!-- Right Wing: 3-Step Flow -->
+      <div class="lx-hero-flow lx-rise" aria-label="大学逆引き検索の3ステップ">
+        <div class="lx-hero-flow-node">
+          <span class="lx-hero-flow-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span class="lx-hero-flow-copy"><b>スコアを入力</b><small>英検CSE・TEAP・IELTS</small></span>
+        </div>
+        <div class="lx-hero-flow-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        <div class="lx-hero-flow-node">
+          <span class="lx-hero-flow-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="lx-hero-flow-copy"><b>判定を一覧で比較</b><small>到達・あと少しを自動仕分け</small></span>
+        </div>
+        <div class="lx-hero-flow-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        <div class="lx-hero-flow-node">
+          <span class="lx-hero-flow-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+          <span class="lx-hero-flow-copy"><b>志望校を保存</b><small>公式要項へワンクリック</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
-<main id="main">
-  <p class="crumb"><a href="/">ホーム</a> / 英語資格から大学・学部を逆引き</p>
-
-  <section class="hero has-mascot">
-    <p class="eyebrow">LEXSOPHIA · 2027 ADMISSIONS FINDER</p>
-    <h1>英語資格で使える大学を探す</h1>
-    <p class="lead">2027年度の掲載方式を英検の受験級・合否、TEAPやIELTSの成績から逆引き検索。地域・大学群・利用方法を選んで、スコア条件と不足点を確認できます。</p>
-    <div class="actions">
-      <a class="btn" href="/score-gap/">次の目標までの点差と練習メニューを見る →</a>
-      <a class="btn alt" href="/teap/universities/">2027年度 TEAP利用大学一覧</a>
+<main class="lx-deck" id="main">
+  <div class="lx-deck__inner">
+    <div class="adm-status-wrap" id="results-top">
+      <p role="status" id="count"></p>
+      <p id="next"></p>
     </div>
-    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
-  </section>
 
-  <div class="adm-finder-wrap">
-    <form id="finder">
-      <label>英語資格
-        <select name="exam">
-          <option value="cse">英検CSE</option>
-          <option value="teap">TEAP</option>
-          <option value="ielts">IELTS Academic</option>
-        </select>
-      </label>
-      <span id="grade-fields">
-        <label>受験級
-          <select name="grade">
-            <option value="準1級">準1級</option>
-            <option value="1級">1級</option>
-            <option value="2級">2級</option>
-            <option value="準2級プラス">準2級プラス</option>
-            <option value="準2級">準2級</option>
-            <option value="3級">3級</option>
-          </select>
-        </label>
-        <label>合否
-          <select name="pass">
-            <option value="不合格">不合格</option>
-            <option value="合格">合格</option>
-          </select>
-        </label>
-      </span>
-      <label>4技能の総合スコア
-        <input name="score" type="number" min="0" required value="2250">
-      </label>
-      <label>受験日（任意）
-        <input type="date" name="taken">
-      </label>
-      <p>英検従来型は二次受験日を入力。回次指定や出願日基準の期限は各要項で確認してください。</p>
-      <details id="skills">
-        <summary>技能別スコア（任意）</summary>
-        <div>
-          <label>Reading<input type="number" min="0" class="skill"></label>
-          <label>Listening<input type="number" min="0" class="skill"></label>
-          <label>Writing<input type="number" min="0" class="skill"></label>
-          <label>Speaking<input type="number" min="0" class="skill"></label>
+    <div id="matches"></div>
+    <noscript><p class="note">検索にはJavaScriptが必要です。下のガイドから各方式を確認できます。</p></noscript>
+
+    <nav class="lx-hub-links" aria-label="大学入試ガイド・関連ツール">
+      <div class="lx-hub-links__grid">
+        <div class="lx-hub-links__col">
+          <h3>2027年度 大学入試ガイド</h3>
+          <ul>
+            <li><a href="/admissions/waseda/">早稲田大学 文・文化構想の英検・TEAP利用</a></li>
+            <li><a href="/admissions/march-eiken/">MARCHの英検利用一覧</a></li>
+            <li><a href="/admissions/eiken-cse/">英検不合格でもCSEを使える大学</a></li>
+            <li><a href="/teap/sophia-teap-vs-kyotsu/">上智大学のTEAP利用ガイド</a></li>
+          </ul>
         </div>
-      </details>
-      <label>地域
-        <select name="region">
-          <option value="">すべて</option>
-          <option value="関東">関東</option>
-          <option>中国</option>
-          <option value="近畿">近畿</option>
-        </select>
-      </label>
-      <label>大学群
-        <select name="group">
-          <option value="">すべて</option>
-          <option value="MARCH">MARCH</option>
-          <option value="関関同立">関関同立</option>
-          <option value="日東駒専">日東駒専</option>
-          <option>成成明学獨國武</option>
-          <option>産近甲龍</option>
-          <option>女子大学</option>
-          <option>理工系大学</option>
-          <option>国公立</option>
-          <option value="その他">その他</option>
-        </select>
-      </label>
-      <label>利用方法
-        <select name="method">
-          <option value="">すべて</option>
-          <option value="出願条件">出願条件</option>
-          <option value="得点換算">得点換算</option>
-          <option value="加点">加点</option>
-          <option value="方式案内">方式案内</option>
-        </select>
-      </label>
-      <label>大学・学部名
-        <input type="search" name="keyword" placeholder="例：文学部">
-      </label>
-      <label><input type="checkbox" name="saved">志望校のみ</label>
-      <button>検索</button>
-    </form>
+        <div class="lx-hub-links__col">
+          <h3>スコア診断・対策ツール</h3>
+          <ul>
+            <li><a href="/score-gap/">次の目標までの点差と練習メニュー</a></li>
+            <li><a href="/teap/universities/">2027年度 TEAP利用大学一覧</a></li>
+            <li><a href="/eiken/cse-calculator/">英検CSEスコア計算・合格判定</a></li>
+            <li><a href="/tools/">無料ツール・診断一覧</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
   </div>
-
-  <div class="adm-status-wrap">
-    <p role="status" id="count"></p>
-    <p id="next"></p>
-  </div>
-  <div id="matches"></div>
-  <noscript><p class="note">検索にはJavaScriptが必要です。以下のガイドから各方式を確認できます。</p></noscript>
-
-  <nav class="seo-cluster" aria-label="大学入試ガイド">
-    <p class="seo-cluster__title">2027年度 大学入試ガイド・関連ツール</p>
-    <div class="seo-cluster__groups">
-      <div class="seo-cluster__group">
-        <h3>大学別・資格別ガイド</h3>
-        <ul class="seo-cluster__links">
-          <li><a href="/teap/sophia-teap-vs-kyotsu/">上智大学のTEAP利用ガイド</a></li>
-          <li><a href="/admissions/march-eiken/">MARCHの英検利用一覧</a></li>
-          <li><a href="/admissions/eiken-cse/">英検不合格でもCSEを使える大学</a></li>
-          <li><a href="/admissions/waseda/">早稲田大学 文・文化構想の英検・TEAP利用</a></li>
-        </ul>
-      </div>
-      <div class="seo-cluster__group">
-        <h3>スコア診断・換算ツール</h3>
-        <ul class="seo-cluster__links">
-          <li><a href="/score-gap/">次の目標までの点差と練習メニュー</a></li>
-          <li><a href="/toeic-eiken-ielts/">4試験スコア換算シミュレーター</a></li>
-          <li><a href="/teap/score-calculator/">TEAPスコア判定・大学別ライン</a></li>
-          <li><a href="/eiken/cse-calculator/">英検CSEスコア計算・合格判定</a></li>
-        </ul>
-      </div>
-      <div class="seo-cluster__group">
-        <h3>4試験対策トップ</h3>
-        <ul class="seo-cluster__links">
-          <li><a href="/eiken/">英検 準1級・2級 4技能対策</a></li>
-          <li><a href="/teap/">TEAP 4技能対策・60問フル模試</a></li>
-          <li><a href="/ielts/">IELTS Academic 対策・演習</a></li>
-          <li><a href="/tools/">無料ツール・診断一覧</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
 </main>
 
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
-  <p class="lx-hub-footer__note">英検®は公益財団法人日本英語検定協会の登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。本ページはLexSophiaが独自に作成した非公式の学習コンテンツです。最新の出願条件は必ず各大学の公式募集要項でご確認ください。</p>
+  <p class="lx-hub-footer__note">英検®は公益財団法人日本英語検定協会の登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。本ページはLexSophiaが独自に作成した非公式の学習コンテンツです。出願前に必ず各大学の公式募集要項をご確認ください。</p>
   <div class="lx-hub-footer__nav">
     <a href="/">TOEICトップ</a>
     <a href="/teap/">TEAPトップ</a>

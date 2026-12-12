@@ -172,13 +172,14 @@ function element(tag, text) {
 function card({ p, id, method, rank, text, from }) {
   const item = element("article", "");
   item.dataset.rank = rank;
-  const link = element("a", "公式資料を確認");
-  link.href = p.source;
+  const top = element("div", "");
+  top.className = "adm-card__top";
   const button = element(
     "button",
-    saved.has(id) ? "★ 保存済み" : "☆ 志望校に保存",
+    saved.has(id) ? "★ 保存済み" : "☆ 保存",
   );
   button.type = "button";
+  button.className = "adm-save-btn";
   button.setAttribute("aria-pressed", saved.has(id));
   button.onclick = () => {
     if (saved.has(id)) saved.delete(id);
@@ -190,30 +191,49 @@ function card({ p, id, method, rank, text, from }) {
     }
     if (form.saved.checked) render();
     else {
-      button.textContent = saved.has(id) ? "★ 保存済み" : "☆ 志望校に保存";
+      button.textContent = saved.has(id) ? "★ 保存済み" : "☆ 保存";
       button.setAttribute("aria-pressed", saved.has(id));
     }
   };
-  item.append(
-    element("strong", labels[rank]),
-    element("h3", p.name),
-    element("small", method + " ／ " + p.route),
-    element("p", text),
-    element("small", p.validity || p.note || ""),
-  );
+  top.append(element("strong", labels[rank]), button);
+
+  const route = element("small", method + " ／ " + p.route);
+  route.className = "adm-card__route";
+  const result = element("p", text);
+  result.className = "adm-card__result";
+
+  const foot = element("div", "");
+  foot.className = "adm-card__foot";
+  const link = element("a", "公式資料 ↗");
+  link.href = p.source;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "adm-card__link";
+
+  const memoParts = [];
+  if (p.validity || p.note) memoParts.push(p.validity || p.note);
   if (from)
-    item.append(
-      element(
-        "small",
-        "対象は" +
-          from +
-          "以降" +
-          (form.taken.value && form.taken.value >= from
-            ? "（開始日条件を満たします）"
-            : ""),
-      ),
+    memoParts.push(
+      "対象は" +
+        from +
+        "以降" +
+        (form.taken.value && form.taken.value >= from
+          ? "（開始日条件を満たします）"
+          : ""),
     );
-  item.append(link, button);
+  if (memoParts.length) {
+    const details = element("details", "");
+    details.className = "adm-card__note";
+    details.append(element("summary", "要項メモ"));
+    for (const part of memoParts) details.append(element("small", part));
+    foot.append(details);
+  }
+  const actions = element("div", "");
+  actions.className = "adm-card__actions";
+  actions.append(link);
+  foot.append(actions);
+
+  item.append(top, element("h3", p.name), route, result, foot);
   return item;
 }
 function render() {
@@ -318,8 +338,11 @@ form.exam.onchange = () => {
 form.addEventListener(
   "invalid",
   (e) => {
-    if (skills.includes(e.target))
+    if (skills.includes(e.target)) {
+      const more = document.querySelector(".adm-more");
+      if (more) more.open = true;
       document.querySelector("#skills").open = true;
+    }
   },
   true,
 );
@@ -327,5 +350,8 @@ form.addEventListener("input", render);
 form.onsubmit = (e) => {
   e.preventDefault();
   render();
+  document
+    .querySelector("#results-top")
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 render();
