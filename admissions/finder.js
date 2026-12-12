@@ -37,6 +37,40 @@ const count = document.querySelector("#count");
 const next = document.querySelector("#next");
 const grades = ["1級", "準1級", "2級", "準2級プラス", "準2級", "3級"];
 const labels = ["基準到達・換算可", "あと少し", "要確認", "条件外"];
+// 同一判定ランク内の並び順用（一般的な目安偏差値ベースのソート優先度）
+const tierByPrefix = [
+  ["早稲田大学", 67.5],
+  ["慶應義塾大学", 66.0],
+  ["上智大学", 63.5],
+  ["明治大学", 62.5],
+  ["立教大学", 61.5],
+  ["青山学院大学", 61.0],
+  ["東京理科大学", 60.5],
+  ["中央大学", 60.0],
+  ["広島大学", 59.0],
+  ["法政大学 国際文化", 59.0],
+  ["法政大学 法学部", 58.5],
+  ["法政大学 文学部", 58.5],
+  ["法政大学 経済学部", 58.0],
+  ["法政大学", 57.0],
+  ["関西学院大学", 57.5],
+  ["立命館大学", 57.0],
+  ["関西大学", 56.5],
+  ["成蹊大学", 55.5],
+  ["芝浦工業大学", 55.0],
+  ["津田塾大学", 54.5],
+  ["日本女子大学", 53.5],
+  ["東京女子大学", 53.0],
+  ["東洋大学", 52.5],
+  ["日本大学", 51.5],
+  ["駒澤大学", 51.0],
+  ["専修大学", 50.0],
+  ["京都産業大学", 49.5],
+];
+function tierScore(name) {
+  const hit = tierByPrefix.find(([prefix]) => name.startsWith(prefix));
+  return hit ? hit[1] : 50;
+}
 const saved = new Set();
 try {
   for (const id of JSON.parse(localStorage.getItem("lx-admissions-27") || "[]"))
@@ -249,7 +283,7 @@ function render() {
       ...assess(p, exam, total, scores),
     });
   }
-  rows.sort((a, b) => a.rank - b.rank);
+  rows.sort((a, b) => a.rank - b.rank || tierScore(b.p.name) - tierScore(a.p.name));
   count.textContent = rows.length
     ? rows.length +
       "方式中、基準到達・換算可 " +
