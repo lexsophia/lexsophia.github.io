@@ -133,25 +133,29 @@
     el('result').classList.remove('is-entering');
     el('submit-plan').disabled = true;
     el('submit-plan').textContent = '計算中…';
-    el('thinking-bar').style.width = '18%';
+    el('thinking-bar').style.width = '15%';
     text('thinking-step','目標スコアまでの必要時間を試算しています');
     el('thinking').hidden = false;
     el('thinking').scrollIntoView({behavior:'smooth',block:'nearest'});
     thinkTimers.push(
       setTimeout(() => {
-        el('thinking-bar').style.width = '58%';
+        el('thinking-bar').style.width = '42%';
         text('thinking-step','試験日までの残り日数と曜日ペースを逆算中');
-      }, 260),
+      }, 550),
       setTimeout(() => {
-        el('thinking-bar').style.width = '92%';
-        text('thinking-step','重点Partに合わせた日別メニューを組み立てています');
-      }, 560),
+        el('thinking-bar').style.width = '72%';
+        text('thinking-step','重点PartとL/Rバランスを配分に反映しています');
+      }, 1150),
+      setTimeout(() => {
+        el('thinking-bar').style.width = '95%';
+        text('thinking-step','日別メニューと週間カレンダーを仕上げています');
+      }, 1750),
       setTimeout(() => {
         clearThinking();
         show(p);
         el('result').classList.add('is-entering');
         el('result').focus();
-      }, 900)
+      }, 2200)
     );
   };
   el('next').onclick = () => { week += 7; calendar(); };
