@@ -250,5 +250,24 @@
 - [IELTS Writing Task 1 図表描写の頻出表現テンプレート集](https://mylexsophia.com/ielts/writing-task1-phrases/)
 - [IELTS Writing Task 2 エッセイ頻出表現テンプレート集（コピー付）](https://mylexsophia.com/ielts/writing-task2-phrases/)
 
+## 大学入試の英語資格利用
+- [英語資格で使える大学を探す｜2027年度](https://mylexsophia.com/admissions/)
+- [英検CSE1980点で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/cse-1980/)
+- [英検CSE2100点で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/cse-2100/)
+- [英検CSE2200点で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/cse-2200/)
+- [英検CSE2300点で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/cse-2300/)
+- [英検CSE2500点で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/cse-2500/)
+- [英検2級で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/eiken-2/)
+- [英検不合格でもCSEを使える大学｜2027年度](https://mylexsophia.com/admissions/eiken-cse/)
+- [英検準1級で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/eiken-pre1/)
+- [MARCHの英検利用一覧｜2027年度](https://mylexsophia.com/admissions/march-eiken/)
+- [早稲田大学 文・文化構想の英検・TEAP利用｜2027年度](https://mylexsophia.com/admissions/waseda/)
+
+## 英語力の統計・スコア分布
+- [高校生の英検取得率は？2級相当の割合と調査の読み方](https://mylexsophia.com/eiken/high-school-stats/)
+- [英検準1級はどれくらいすごい？高校生の目安と大学入試](https://mylexsophia.com/eiken/pre1-level/)
+- [日本人の英語力は世界何位？EF EPI 2026](https://mylexsophia.com/japan-english-ranking/)
+- [TOEICは上位何％？スコア分布診断](https://mylexsophia.com/toeic-percentile/)
+
 ## サイトマップ
 - [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)
