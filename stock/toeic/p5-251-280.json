@@ -1,0 +1,795 @@
+{
+ "meta": {
+  "part": 5,
+  "ids": "p5-251..p5-280",
+  "count": 30,
+  "created": "2026-12-12",
+  "note": "TOEIC Part 5 stock; not for production without leader instruction"
+ },
+ "questions": [
+  {
+   "id": "p5-251",
+   "part": 5,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "___ the rain, the outdoor market remained open throughout the afternoon.",
+   "choices": [
+    "Despite",
+    "Although",
+    "Because",
+    "Unless"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-252",
+   "part": 5,
+   "focus": "verb forms",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The driver avoided ___ through the city center during the evening rush hour.",
+   "choices": [
+    "to drive",
+    "driving",
+    "drive",
+    "drove"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-253",
+   "part": 5,
+   "focus": "relative pronouns",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The report, ___ was submitted yesterday, contains the latest sales figures.",
+   "choices": [
+    "what",
+    "who",
+    "which",
+    "that"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-254",
+   "part": 5,
+   "focus": "comparatives",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "This printer is ___ than the one in the next office.",
+   "choices": [
+    "more quiet",
+    "quietest",
+    "more quietly",
+    "quieter"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-255",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "We need to make a ___ about the venue by Friday.",
+   "choices": [
+    "decide",
+    "decision",
+    "decisive",
+    "decidedly"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-256",
+   "part": 5,
+   "focus": "passive voice",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "The new bridge ___ in 2022 and opened to traffic the following spring.",
+   "choices": [
+    "built",
+    "builds",
+    "was built",
+    "building"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-257",
+   "part": 5,
+   "focus": "conditionals",
+   "skill": "grammar",
+   "difficulty": "hard",
+   "text": "If you ___ earlier, you would have caught the express train.",
+   "choices": [
+    "leave",
+    "left",
+    "leaves",
+    "had left"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-258",
+   "part": 5,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "The seminar begins ___ 9 a.m. sharp, so please arrive a few minutes early.",
+   "choices": [
+    "at",
+    "on",
+    "in",
+    "by"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-259",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The survey results were ___ to everyone on the project team.",
+   "choices": [
+    "surprised",
+    "surprise",
+    "surprising",
+    "surprisingly"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-260",
+   "part": 5,
+   "focus": "quantifiers",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "We do not have ___ time to finish the presentation today.",
+   "choices": [
+    "many",
+    "few",
+    "several",
+    "much"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-261",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The main hall can ___ up to 200 guests for a reception.",
+   "choices": [
+    "accommodate",
+    "include",
+    "attend",
+    "enter"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-262",
+   "part": 5,
+   "focus": "gerunds",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "She is responsible for ___ the weekly newsletter every Monday.",
+   "choices": [
+    "to edit",
+    "editing",
+    "edit",
+    "edited"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-263",
+   "part": 5,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "You may pay by card ___ by cash at the front desk.",
+   "choices": [
+    "nor",
+    "but",
+    "so",
+    "or"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-264",
+   "part": 5,
+   "focus": "comparatives",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The package was delivered ___ than we had expected.",
+   "choices": [
+    "sooner",
+    "soon",
+    "soonest",
+    "early"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-265",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Your ___ in the workshop is greatly appreciated.",
+   "choices": [
+    "participate",
+    "participation",
+    "participant",
+    "participating"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-266",
+   "part": 5,
+   "focus": "modals",
+   "skill": "grammar",
+   "difficulty": "hard",
+   "text": "He ___ be at home; all the lights are off and his car is gone.",
+   "choices": [
+    "mustn't",
+    "needn't",
+    "can't",
+    "shouldn't"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-267",
+   "part": 5,
+   "focus": "phrasal verbs",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Please turn ___ the lights when you leave the room to save electricity.",
+   "choices": [
+    "off",
+    "on",
+    "up",
+    "down"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-268",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The company hired a ___ consultant to review its safety procedures.",
+   "choices": [
+    "qualify",
+    "qualified",
+    "qualification",
+    "qualifying"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-269",
+   "part": 5,
+   "focus": "verb tenses",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "She ___ for this company since 2019.",
+   "choices": [
+    "works",
+    "worked",
+    "has worked",
+    "is work"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-270",
+   "part": 5,
+   "focus": "infinitives",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "He went to the store ___ some milk and bread.",
+   "choices": [
+    "buy",
+    "buying",
+    "bought",
+    "to buy"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-271",
+   "part": 5,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The decision was made ___ accordance with company policy.",
+   "choices": [
+    "on",
+    "at",
+    "in",
+    "by"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-272",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The two sides reached an ___ after long negotiations.",
+   "choices": [
+    "agree",
+    "agreeable",
+    "agreeing",
+    "agreement"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-273",
+   "part": 5,
+   "focus": "subject-verb agreement",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The list of items ___ on the desk next to the printer.",
+   "choices": [
+    "is",
+    "are",
+    "were",
+    "have"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-274",
+   "part": 5,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "hard",
+   "text": "___ the weather, the outdoor ceremony will be held as scheduled.",
+   "choices": [
+    "Although",
+    "Regardless of",
+    "Because of",
+    "Unless"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-275",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Please ___ to the attached file for the detailed schedule.",
+   "choices": [
+    "look",
+    "see",
+    "check",
+    "refer"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-276",
+   "part": 5,
+   "focus": "passive voice",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The examination results will ___ on the notice board on Friday.",
+   "choices": [
+    "announce",
+    "announced",
+    "be announced",
+    "announcing"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-277",
+   "part": 5,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "___ you hurry, you will miss the last train home.",
+   "choices": [
+    "If",
+    "Unless",
+    "Although",
+    "Because"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-278",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "He speaks English ___ after living abroad for five years.",
+   "choices": [
+    "fluently",
+    "fluent",
+    "fluency",
+    "fluentness"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-279",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "The museum offers a ___ for students with a valid ID card.",
+   "choices": [
+    "reduce",
+    "discounted",
+    "discount",
+    "discounting"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-280",
+   "part": 5,
+   "focus": "relative pronouns",
+   "skill": "grammar",
+   "difficulty": "hard",
+   "text": "The employee ___ proposal was accepted received a company award.",
+   "choices": [
+    "who",
+    "whom",
+    "whose",
+    "which"
+   ],
+   "answer": 2
+  }
+ ],
+ "translations": {
+  "p5-251": {
+   "text": "＿＿＿＿雨にもかかわらず、屋外市場は午後いっぱい開いていました。",
+   "choices": [
+    "〜にもかかわらず",
+    "〜だけれども",
+    "〜だから",
+    "〜でなければ"
+   ],
+   "explanation": "Despite は前置詞で、後ろに名詞句 the rain が来るため正解。Although は接続詞で節が必要、Because は理由を表し文意に合わず、Unless は条件を表すため不適。"
+  },
+  "p5-252": {
+   "text": "運転手は夕方のラッシュアワーに市中心部を＿＿＿＿のを避けました。",
+   "choices": [
+    "運転すること（to不定詞）",
+    "運転すること（動名詞）",
+    "運転する（原形）",
+    "運転した"
+   ],
+   "explanation": "avoid は目的語に動名詞を取るため driving が正解。avoid to do の形は使えず、原形・過去形も目的語の位置に入らない。"
+  },
+  "p5-253": {
+   "text": "昨日提出された＿＿＿＿報告書には、最新の売上数値が含まれています。",
+   "choices": [
+    "〜するもの",
+    "〜する人",
+    "〜するもの・こと（関係代名詞）",
+    "〜する（関係代名詞）"
+   ],
+   "explanation": "先行詞が物（The report）で、コンマ付きの非制限用法のため which が正解。who は人、what は先行詞を取らず、that はコンマの後では使えない。"
+  },
+  "p5-254": {
+   "text": "このプリンターは隣のオフィスのものより＿＿＿＿です。",
+   "choices": [
+    "より静かな（誤形）",
+    "最も静かな",
+    "より静かに",
+    "より静かな"
+   ],
+   "explanation": "than があるため比較級 quieter が正解。quiet は -er 型が標準で more quiet は不自然、quietest は最上級、more quietly は副詞で be動詞の補語にならない。"
+  },
+  "p5-255": {
+   "text": "金曜日までに会場について＿＿＿＿を下す必要があります。",
+   "choices": [
+    "決める（動詞）",
+    "決定（名詞）",
+    "決定的な",
+    "決然と"
+   ],
+   "explanation": "冠詞 a の後ろには名詞 decision が必要で、make a decision（決定を下す）が定型。decide は動詞、decisive は形容詞、decidedly は副詞で名詞の位置に入らない。"
+  },
+  "p5-256": {
+   "text": "新しい橋は2022年に＿＿＿＿、翌春に交通に開放されました。",
+   "choices": [
+    "建てた",
+    "建てる",
+    "建てられた",
+    "建てている"
+   ],
+   "explanation": "橋は建てられる側なので受動態 was built が正解。built・builds は能動態で主語が橋では不自然、building は単独では述語にならない。"
+  },
+  "p5-257": {
+   "text": "もっと早く＿＿＿＿、急行列車に間に合ったでしょう。",
+   "choices": [
+    "出発する",
+    "出発した",
+    "出発する（三単現）",
+    "出発していたら"
+   ],
+   "explanation": "would have caught という過去の仮定には仮定法過去完了 had left が対応する。leave・leaves は現在形、left は仮定法過去で過去の結果とは組み合わない。"
+  },
+  "p5-258": {
+   "text": "セミナーは午前9時＿＿＿＿に始まるので、数分早めにお越しください。",
+   "choices": [
+    "〜時に",
+    "〜の日に",
+    "〜の中で・〜に",
+    "〜までに"
+   ],
+   "explanation": "時刻の前には at を使うため at 9 a.m. が正解。on は日付・曜日、in は月・年や期間、by は期限を表すため時刻の一点には使わない。"
+  },
+  "p5-259": {
+   "text": "調査結果はプロジェクトチームの全員にとって＿＿＿＿ものでした。",
+   "choices": [
+    "驚いた（人の感情）",
+    "驚き（名詞）",
+    "驚くべき",
+    "驚くほど"
+   ],
+   "explanation": "物事が「驚かせる」場合は -ing 形の surprising が正解。surprised は人の感情、surprise は名詞・動詞、surprisingly は副詞で補語にならない。"
+  },
+  "p5-260": {
+   "text": "今日プレゼンテーションを終えるだけの時間は＿＿＿＿ありません。",
+   "choices": [
+    "多くの（可算名詞）",
+    "ほとんど〜ない（可算名詞）",
+    "いくつかの",
+    "多くの（不可算名詞）"
+   ],
+   "explanation": "time は不可算名詞のため much が正解。many・few・several は可算名詞の複数形に使うため time には使えない。"
+  },
+  "p5-261": {
+   "text": "メインホールはレセプションで最大200人のゲストを＿＿＿＿できます。",
+   "choices": [
+    "収容する",
+    "含む",
+    "出席する",
+    "入る"
+   ],
+   "explanation": "人数を収容できるは accommodate が正解。include は含むで収容の意味にならず、attend・enter は人や参加者が主語になる動詞でホールが主語では不自然。"
+  },
+  "p5-262": {
+   "text": "彼女は毎週月曜日に週刊ニュースレターを＿＿＿＿担当です。",
+   "choices": [
+    "編集すること（to不定詞）",
+    "編集すること（動名詞）",
+    "編集する（原形）",
+    "編集した"
+   ],
+   "explanation": "前置詞 for の後ろには動名詞 editing が来るため正解。to不定詞・原形・過去分詞は前置詞の目的語にならない。"
+  },
+  "p5-263": {
+   "text": "フロントではカード＿＿＿＿現金でお支払いいただけます。",
+   "choices": [
+    "〜もまた〜ない",
+    "しかし",
+    "だから",
+    "または"
+   ],
+   "explanation": "選択肢を並べる or が正解。nor は否定の並列、but は逆接、so は結果を表すため、支払い方法の選択には合わない。"
+  },
+  "p5-264": {
+   "text": "荷物は予想していたより＿＿＿＿配達されました。",
+   "choices": [
+    "より早く",
+    "早く",
+    "最も早く",
+    "早くに"
+   ],
+   "explanation": "than があるため比較級 sooner が正解。soon・early は原級で than と組み合わず、soonest は最上級で比較の対象が示されていない。"
+  },
+  "p5-265": {
+   "text": "ワークショップへのあなたの＿＿＿＿に心から感謝いたします。",
+   "choices": [
+    "参加する（動詞）",
+    "参加（名詞）",
+    "参加者",
+    "参加している"
+   ],
+   "explanation": "所有格 Your の後ろには名詞 participation が必要。participate は動詞、participant は人を表し文意に合わず、participating はここでは名詞句を作れない。"
+  },
+  "p5-266": {
+   "text": "彼は家に＿＿＿＿はずです。明かりはすべて消え、車もありません。",
+   "choices": [
+    "〜してはいけない",
+    "〜する必要がない",
+    "〜であるはずがない",
+    "〜すべきでない"
+   ],
+   "explanation": "強い否定的推量「〜であるはずがない」は can't be が正解。mustn't は禁止、needn't は不要、shouldn't は助言・義務の否定で推量の意味にならない。"
+  },
+  "p5-267": {
+   "text": "節電のため、部屋を出るときは明かりを＿＿＿＿ください。",
+   "choices": [
+    "消す",
+    "つける",
+    "上げる・現れる",
+    "下げる"
+   ],
+   "explanation": "電気を消すは turn off が正解。turn on はつけるで文意が逆、turn up・turn down は音量などを上げる・下げる場合に使い、節電の指示には合わない。"
+  },
+  "p5-268": {
+   "text": "会社は安全手順を見直すため、＿＿＿＿コンサルタントを雇いました。",
+   "choices": [
+    "資格を与える（動詞）",
+    "資格のある・有能な",
+    "資格（名詞）",
+    "資格を与える（現在分詞）"
+   ],
+   "explanation": "名詞 consultant を修飾する形容詞 qualified（資格のある）が正解。qualify は動詞、qualification は名詞、qualifying は「予選の」等の意味で人の能力を表さない。"
+  },
+  "p5-269": {
+   "text": "彼女は2019年からこの会社で＿＿＿＿。",
+   "choices": [
+    "働いている（現在形）",
+    "働いた",
+    "ずっと働いている",
+    "働いている（誤形）"
+   ],
+   "explanation": "since 2019 と共に継続を表す現在完了 has worked が正解。works は現在の習慣、worked は過去の完了で since と合わず、is work は文法的に誤り。"
+  },
+  "p5-270": {
+   "text": "彼は牛乳とパンを＿＿＿＿店へ行きました。",
+   "choices": [
+    "買う（原形）",
+    "買うこと（動名詞）",
+    "買った",
+    "買うために"
+   ],
+   "explanation": "目的を表す to不定詞 to buy が正解。原形・動名詞・過去形では「〜するために」という目的を表せない。"
+  },
+  "p5-271": {
+   "text": "その決定は会社の方針に＿＿＿＿行われました。",
+   "choices": [
+    "〜の上に",
+    "〜で",
+    "〜に従って",
+    "〜によって"
+   ],
+   "explanation": "in accordance with（〜に従って）が定型表現のため in が正解。on・at・by ではこの熟語にならない。"
+  },
+  "p5-272": {
+   "text": "両者は長い交渉の末、＿＿＿＿に達しました。",
+   "choices": [
+    "同意する（動詞）",
+    "快い・同意できる",
+    "同意している",
+    "合意（名詞）"
+   ],
+   "explanation": "冠詞 an の後ろには名詞 agreement が必要で、reach an agreement（合意に達する）が定型。agree は動詞、agreeable は形容詞、agreeing は分詞で名詞の位置に入らない。"
+  },
+  "p5-273": {
+   "text": "品目の一覧はプリンターの横の机の上に＿＿＿＿。",
+   "choices": [
+    "ある（単数）",
+    "ある（複数）",
+    "あった（複数）",
+    "持っている"
+   ],
+   "explanation": "主語は単数の The list で、of items は修飾句のため is が正解。are・were は複数主語用、have は所有を表し場所の文に合わない。"
+  },
+  "p5-274": {
+   "text": "天候に＿＿＿＿、屋外の式典は予定どおり行われます。",
+   "choices": [
+    "〜だけれども",
+    "〜にかかわらず",
+    "〜のせいで",
+    "〜でなければ"
+   ],
+   "explanation": "regardless of（〜にかかわらず）は前置詞句で名詞 the weather が続くため正解。Although・Unless は節が必要、Because of は理由を表し「予定どおり」と矛盾する。"
+  },
+  "p5-275": {
+   "text": "詳しい日程については、添付ファイルを＿＿＿＿ください。",
+   "choices": [
+    "見る",
+    "見る・会う",
+    "確認する",
+    "参照する"
+   ],
+   "explanation": "refer to（〜を参照する）が定型表現のため refer が正解。look・see・check は後ろに to を取らないため、この文では使えない。"
+  },
+  "p5-276": {
+   "text": "試験結果は金曜日に掲示板で＿＿＿＿。",
+   "choices": [
+    "発表する",
+    "発表した",
+    "発表される",
+    "発表している"
+   ],
+   "explanation": "結果は発表される側で、will の後ろには原形が来るため be announced が正解。announce は能動態、announced・announcing は will の直後に置けない。"
+  },
+  "p5-277": {
+   "text": "急が＿＿＿＿、帰りの最終電車に乗り遅れます。",
+   "choices": [
+    "もし〜なら",
+    "〜でなければ",
+    "〜だけれども",
+    "〜だから"
+   ],
+   "explanation": "「急がなければ乗り遅れる」という条件は Unless（〜でなければ）が正解。If では意味が逆になり、Although は逆接、Because は理由で文意に合わない。"
+  },
+  "p5-278": {
+   "text": "彼は5年間海外に住んだ後、英語を＿＿＿＿話します。",
+   "choices": [
+    "流暢に",
+    "流暢な",
+    "流暢さ",
+    "流暢さ（誤形）"
+   ],
+   "explanation": "動詞 speaks を修飾する副詞 fluently が正解。fluent は形容詞、fluency は名詞、fluentness は存在しない語形。"
+  },
+  "p5-279": {
+   "text": "その博物館は、有効な学生証を持つ学生に＿＿＿＿を提供しています。",
+   "choices": [
+    "減らす（動詞）",
+    "割引された",
+    "割引（名詞）",
+    "割引している"
+   ],
+   "explanation": "冠詞 a の後ろには名詞 discount が必要。reduce は動詞、discounted・discounting は形容詞・分詞で、a の後ろに単独では置けない。"
+  },
+  "p5-280": {
+   "text": "提案が採用された＿＿＿＿社員は、会社の賞を受けました。",
+   "choices": [
+    "〜する人（主格）",
+    "〜する人（目的格）",
+    "〜の（所有格）",
+    "〜するもの"
+   ],
+   "explanation": "proposal を修飾する所有格の関係代名詞 whose が正解。who は主格、whom は目的格で名詞を直接修飾できず、which は物が先行詞の場合に使う。"
+  }
+ },
+ "explanations": {
+  "p5-251": "Despite は前置詞で、後ろに名詞句 the rain が来るため正解。Although は接続詞で節が必要、Because は理由を表し文意に合わず、Unless は条件を表すため不適。",
+  "p5-252": "avoid は目的語に動名詞を取るため driving が正解。avoid to do の形は使えず、原形・過去形も目的語の位置に入らない。",
+  "p5-253": "先行詞が物（The report）で、コンマ付きの非制限用法のため which が正解。who は人、what は先行詞を取らず、that はコンマの後では使えない。",
+  "p5-254": "than があるため比較級 quieter が正解。quiet は -er 型が標準で more quiet は不自然、quietest は最上級、more quietly は副詞で be動詞の補語にならない。",
+  "p5-255": "冠詞 a の後ろには名詞 decision が必要で、make a decision（決定を下す）が定型。decide は動詞、decisive は形容詞、decidedly は副詞で名詞の位置に入らない。",
+  "p5-256": "橋は建てられる側なので受動態 was built が正解。built・builds は能動態で主語が橋では不自然、building は単独では述語にならない。",
+  "p5-257": "would have caught という過去の仮定には仮定法過去完了 had left が対応する。leave・leaves は現在形、left は仮定法過去で過去の結果とは組み合わない。",
+  "p5-258": "時刻の前には at を使うため at 9 a.m. が正解。on は日付・曜日、in は月・年や期間、by は期限を表すため時刻の一点には使わない。",
+  "p5-259": "物事が「驚かせる」場合は -ing 形の surprising が正解。surprised は人の感情、surprise は名詞・動詞、surprisingly は副詞で補語にならない。",
+  "p5-260": "time は不可算名詞のため much が正解。many・few・several は可算名詞の複数形に使うため time には使えない。",
+  "p5-261": "人数を収容できるは accommodate が正解。include は含むで収容の意味にならず、attend・enter は人や参加者が主語になる動詞でホールが主語では不自然。",
+  "p5-262": "前置詞 for の後ろには動名詞 editing が来るため正解。to不定詞・原形・過去分詞は前置詞の目的語にならない。",
+  "p5-263": "選択肢を並べる or が正解。nor は否定の並列、but は逆接、so は結果を表すため、支払い方法の選択には合わない。",
+  "p5-264": "than があるため比較級 sooner が正解。soon・early は原級で than と組み合わず、soonest は最上級で比較の対象が示されていない。",
+  "p5-265": "所有格 Your の後ろには名詞 participation が必要。participate は動詞、participant は人を表し文意に合わず、participating はここでは名詞句を作れない。",
+  "p5-266": "強い否定的推量「〜であるはずがない」は can't be が正解。mustn't は禁止、needn't は不要、shouldn't は助言・義務の否定で推量の意味にならない。",
+  "p5-267": "電気を消すは turn off が正解。turn on はつけるで文意が逆、turn up・turn down は音量などを上げる・下げる場合に使い、節電の指示には合わない。",
+  "p5-268": "名詞 consultant を修飾する形容詞 qualified（資格のある）が正解。qualify は動詞、qualification は名詞、qualifying は「予選の」等の意味で人の能力を表さない。",
+  "p5-269": "since 2019 と共に継続を表す現在完了 has worked が正解。works は現在の習慣、worked は過去の完了で since と合わず、is work は文法的に誤り。",
+  "p5-270": "目的を表す to不定詞 to buy が正解。原形・動名詞・過去形では「〜するために」という目的を表せない。",
+  "p5-271": "in accordance with（〜に従って）が定型表現のため in が正解。on・at・by ではこの熟語にならない。",
+  "p5-272": "冠詞 an の後ろには名詞 agreement が必要で、reach an agreement（合意に達する）が定型。agree は動詞、agreeable は形容詞、agreeing は分詞で名詞の位置に入らない。",
+  "p5-273": "主語は単数の The list で、of items は修飾句のため is が正解。are・were は複数主語用、have は所有を表し場所の文に合わない。",
+  "p5-274": "regardless of（〜にかかわらず）は前置詞句で名詞 the weather が続くため正解。Although・Unless は節が必要、Because of は理由を表し「予定どおり」と矛盾する。",
+  "p5-275": "refer to（〜を参照する）が定型表現のため refer が正解。look・see・check は後ろに to を取らないため、この文では使えない。",
+  "p5-276": "結果は発表される側で、will の後ろには原形が来るため be announced が正解。announce は能動態、announced・announcing は will の直後に置けない。",
+  "p5-277": "「急がなければ乗り遅れる」という条件は Unless（〜でなければ）が正解。If では意味が逆になり、Although は逆接、Because は理由で文意に合わない。",
+  "p5-278": "動詞 speaks を修飾する副詞 fluently が正解。fluent は形容詞、fluency は名詞、fluentness は存在しない語形。",
+  "p5-279": "冠詞 a の後ろには名詞 discount が必要。reduce は動詞、discounted・discounting は形容詞・分詞で、a の後ろに単独では置けない。",
+  "p5-280": "proposal を修飾する所有格の関係代名詞 whose が正解。who は主格、whom は目的格で名詞を直接修飾できず、which は物が先行詞の場合に使う。"
+ }
+}
