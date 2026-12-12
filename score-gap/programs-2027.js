@@ -2,6 +2,7 @@
 const regionalPrograms = [
   {
     group: "MARCH",
+    teapEligibility: true,
     name: "青山学院大学 総合文化政策学部",
     route: "個別学部日程 A方式",
     source: "https://ac.cdn-aoyamagakuin.com/wp-content/uploads/2026/11/ad_2027_ippan_kyotsutest_20261111_nD71t.pdf#page=9",
@@ -10,6 +11,7 @@ const regionalPrograms = [
   },
   {
     group: "MARCH",
+    teapEligibility: true,
     name: "法政大学 文学部英文学科",
     route: "英語外部試験利用入試",
     source: "https://www.guide.52school.com/export/sites/default/guidance/net-hosei/gid/pdf/hosei2027_youkou_all.pdf#page=27",
@@ -84,3 +86,55 @@ const regionalPrograms = [
     rules: {"teap": [[225, "80点換算"], [253, "90点換算"], [309, "100点換算"]], "ielts": [[4, "80点換算"], [5, "90点換算"], [5.5, "100点換算"]], "cse": "受験級・合否・CSEで換算。要項のフローで確認"}
   },
 ];
+
+const programs2027 = [
+    {
+      name: '明治大学 商学部', route: '学部別入学試験・英語4技能試験利用方式',
+      minimum: {teap:225, cse:1980, ielts:4.0}, grades:['2級','準1級','1級'],
+      validity: '1回の成績を使用。2025年1月1日以降に受験（英検は2024年度第3回以降）。出願締切までに証明書を提出。',
+      source: 'https://www.meiji.ac.jp/exam/information/guidelines/2027-meiji_guidelines.pdf#page=11', page:10
+    },
+    {
+      name: '中央大学 国際情報学部', route: '英語外部試験利用方式',
+      minimum: {teap:250, cse:2067, ielts:4.5}, grades:['準1級','1級'],
+      validity: '1回の成績を使用。出願期間初日から遡って2年以内に受験（英検は二次試験日）。',
+      source: 'https://www.chuo-u.ac.jp/common_d/connect/admission/2027/youkou_pdf/2027_youkou_v2.pdf#page=25', page:23
+    },
+    {
+      name: '慶應義塾大学 文学部', route: '一般選抜・英語（外部試験利用）',
+      minimum: {cse:2500},
+      validity: '外国語の得点に換算されます（換算方法は非公表）。従来型・S-Interviewは2024年度第3回以降、S-CBTは2025年1月1日以降が対象。2026年12月31日までに受験し、出願期間中に証明書を提出してください。一次試験免除の場合は二次試験の受験日で確認します。',
+      source: 'https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf#page=21', page:17
+    }
+  ];
+
+const wasedaTeap = {
+  name: '早稲田大学 文・文化構想学部',
+  route: '一般選抜・英語4技能テスト利用方式',
+  minimum: {teap:280}, each:65,
+  source: 'https://www.waseda.jp/flas/hss/assets/uploads/2026/01/2027_CMSHSS_admissions.pdf'
+};
+
+const sophiaTeap = {
+  name: '上智大学', route: 'TEAPスコア利用方式',
+  condition: '出願最低点なし。4技能の成績を英語の得点に換算',
+  source: 'https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/10/2027_ippan_youkou1028.pdf'
+};
+
+const rikkyoTeap = {
+  name: '立教大学', route: '一般入試',
+  condition: '外部試験または共通テストで評価。原則最低点なし。法学部国際ビジネス法学科グローバルコースは別途基準あり',
+  source: 'https://www.rikkyo.ac.jp/admissions/faq/admissions01.html'
+};
+
+// 出願スコア条件がある方式だけを計算機で判定する。
+const teapRequirements = [
+  ...programs2027.filter(p => p.minimum.teap),
+  ...regionalPrograms.filter(p => p.teapEligibility)
+    .map(p => ({...p, minimum: {teap:p.rules.teap[0][0]}})),
+  wasedaTeap
+].sort((a,b) => a.minimum.teap - b.minimum.teap);
+
+if (typeof module !== 'undefined') {
+  module.exports = {sophiaTeap, rikkyoTeap, teapRequirements, regionalPrograms};
+}
