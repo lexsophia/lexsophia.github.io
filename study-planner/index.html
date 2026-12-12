@@ -82,9 +82,22 @@
       <label>試験日（明日から730日以内）<input required id="exam" type="date"></label>
     </div>
     <p>点数は5点刻み。Readingは総合点からListeningを引いて計算します。休む曜日の時間は0分にしてください。</p>
-    <button class="btn" type="submit">学習計画を作る →</button>
+    <button class="btn" id="submit-plan" type="submit">学習計画を作る →</button>
     <p id="error" role="alert"></p>
   </form>
+  <section id="thinking" class="sheet sp-thinking" hidden aria-live="polite">
+    <div class="sp-thinking__row">
+      <div class="sp-thinking__orb" aria-hidden="true">
+        <img src="/img/owl-blue.png" alt="" width="40" height="56">
+        <span class="sp-thinking__pulse"></span>
+      </div>
+      <div class="sp-thinking__copy">
+        <p class="sp-thinking__title">あなた専用の学習計画を作成中<span class="sp-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></p>
+        <p class="sp-thinking__step" id="thinking-step">目標スコアまでの必要時間を試算しています</p>
+      </div>
+    </div>
+    <div class="sp-progress" aria-hidden="true"><div class="sp-progress__bar" id="thinking-bar"></div></div>
+  </section>
   <section id="result" class="sheet" hidden tabindex="-1">
     <h2 id="headline"></h2>
     <div class="numbers">

@@ -11,7 +11,14 @@
   };
   const history = read('history');
   const recent = Array.isArray(history) && history.find(h => h?.mode === 'combined' && Number.isFinite(h.score));
-  let plan, week = 0;
+  let plan, week = 0, thinkTimers = [];
+  function clearThinking() {
+    for (const id of thinkTimers) clearTimeout(id);
+    thinkTimers = [];
+    el('thinking').hidden = true;
+    el('submit-plan').disabled = false;
+    el('submit-plan').textContent = '学習計画を作る →';
+  }
   const saved = m.load();
   for (let i=1;i<=7;i++) el('focus').add(new Option('Part ' + i,i));
   el('exam').min = m.offset(today,1);
@@ -102,6 +109,7 @@
   }
 
   el('planner').oninput = () => {
+    clearThinking();
     el('result').hidden = true;
     text('source','再計算すると今日からの計画になります。');
     text('saved-message','');
@@ -110,13 +118,41 @@
   };
   el('planner').onsubmit = e => {
     e.preventDefault();
+    clearThinking();
     const p = {start:today};
     for (const id of fields) p[id] = id === 'exam' ? el(id).value : Number(el(id).value);
     if (!el('balance').value) p.balance = null;
     if (!m.valid(p)) return text('error','総合点とListening点を確認してください。Readingも5〜495点の範囲です。');
     if (!m.summary(p,today).minutes) return text('error','試験前日までに学習時間が取れるように、曜日ごとの時間を変更してください。');
-    show(p);
-    el('result').focus();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      show(p);
+      el('result').focus();
+      return;
+    }
+    el('result').hidden = true;
+    el('result').classList.remove('is-entering');
+    el('submit-plan').disabled = true;
+    el('submit-plan').textContent = '計算中…';
+    el('thinking-bar').style.width = '18%';
+    text('thinking-step','目標スコアまでの必要時間を試算しています');
+    el('thinking').hidden = false;
+    el('thinking').scrollIntoView({behavior:'smooth',block:'nearest'});
+    thinkTimers.push(
+      setTimeout(() => {
+        el('thinking-bar').style.width = '58%';
+        text('thinking-step','試験日までの残り日数と曜日ペースを逆算中');
+      }, 260),
+      setTimeout(() => {
+        el('thinking-bar').style.width = '92%';
+        text('thinking-step','重点Partに合わせた日別メニューを組み立てています');
+      }, 560),
+      setTimeout(() => {
+        clearThinking();
+        show(p);
+        el('result').classList.add('is-entering');
+        el('result').focus();
+      }, 900)
+    );
   };
   el('next').onclick = () => { week += 7; calendar(); };
   el('prev').onclick = () => { week -= 7; calendar(); };
