@@ -70,7 +70,7 @@
   white-space: normal;
 }
 
-#main button:not(.btn) {
+#main button:not(.btn):not(.sp-chip) {
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--surface-subtle);
@@ -83,9 +83,58 @@
   transition: background-color 0.16s ease, transform 0.16s var(--ease-ui);
 }
 
-#main button:not(.btn):hover:not(:disabled) {
+#main button:not(.btn):not(.sp-chip):hover:not(:disabled) {
   background: var(--surface-hero);
   transform: translateY(-1px);
+}
+
+.sp-focus-field {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
+
+.sp-focus-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.sp-focus-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#main .sp-chip {
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #d0d7de;
+  background: var(--surface-canvas);
+  color: var(--ink-secondary);
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s var(--ease-ui);
+}
+
+#main .sp-chip:hover {
+  border-color: var(--pop-blue);
+  color: var(--ink-blue);
+  transform: translateY(-1px);
+}
+
+#main .sp-chip.is-active {
+  background: var(--pop-blue);
+  border-color: var(--pop-blue);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(1, 118, 240, 0.2);
 }
 
 #main button:disabled {

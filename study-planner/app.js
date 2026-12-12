@@ -28,8 +28,24 @@
   const goal = read('goal');
   if (Number.isInteger(goal) && goal >= 300 && goal <= 990) el('goal').value = goal;
 
+  function syncFocusChips() {
+    const val = String(el('focus').value || 0);
+    for (const btn of document.querySelectorAll('#focus-chips .sp-chip')) {
+      const active = btn.dataset.part === val;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active);
+    }
+  }
+  for (const btn of document.querySelectorAll('#focus-chips .sp-chip')) {
+    btn.onclick = () => {
+      el('focus').value = btn.dataset.part;
+      syncFocusChips();
+      el('planner').oninput();
+    };
+  }
   function setValues(values) {
     for (const id of fields) if (id in values) el(id).value = values[id] ?? '';
+    syncFocusChips();
     el('result').hidden = true;
     text('saved-message','');
     text('error','');

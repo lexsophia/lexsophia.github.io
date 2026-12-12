@@ -76,7 +76,20 @@
       <label>現在の総合点<input required id="current" type="number" min="10" max="990" step="5" inputmode="numeric" value="550"></label>
       <label>目標点<input required id="goal" type="number" min="300" max="990" step="5" inputmode="numeric" value="730"></label>
       <label>Listening点（任意）<input id="balance" type="number" min="5" max="495" step="5" inputmode="numeric" placeholder="例 300"></label>
-      <label>重点Part<select id="focus"><option value="0">おまかせ</option></select></label>
+      <div class="sp-focus-field">
+        <span class="sp-focus-label">重点Part</span>
+        <select id="focus" hidden><option value="0">おまかせ</option></select>
+        <div class="sp-focus-chips" id="focus-chips" role="group" aria-label="重点Part">
+          <button type="button" class="sp-chip is-active" data-part="0" aria-pressed="true">おまかせ</button>
+          <button type="button" class="sp-chip" data-part="1" aria-pressed="false">Part 1</button>
+          <button type="button" class="sp-chip" data-part="2" aria-pressed="false">Part 2</button>
+          <button type="button" class="sp-chip" data-part="3" aria-pressed="false">Part 3</button>
+          <button type="button" class="sp-chip" data-part="4" aria-pressed="false">Part 4</button>
+          <button type="button" class="sp-chip" data-part="5" aria-pressed="false">Part 5</button>
+          <button type="button" class="sp-chip" data-part="6" aria-pressed="false">Part 6</button>
+          <button type="button" class="sp-chip" data-part="7" aria-pressed="false">Part 7</button>
+        </div>
+      </div>
       <label>平日（分／日）<input required id="week" type="number" min="0" max="720" value="60" inputmode="numeric"></label>
       <label>土日（分／日）<input required id="weekend" type="number" min="0" max="720" value="120" inputmode="numeric"></label>
       <label>試験日（明日から730日以内）<input required id="exam" type="date"></label>
