@@ -1039,6 +1039,7 @@ function getStreakStats() {
   return { streak, studiedToday, totalDays: daySet.size };
 }
 
+let importedGuideGoal = null;
 function getTargetScore() {
   const v = Number(readStored(STORAGE_KEYS.goal, 0));
   return (Number.isFinite(v) && v >= 300 && v <= 990) ? v : null;
@@ -1047,6 +1048,7 @@ function getTargetScore() {
 function setTargetScore(score) {
   const n = Number(score);
   if (!Number.isFinite(n) || n < 300 || n > 990) return;
+  importedGuideGoal = null;
   writeStored(STORAGE_KEYS.goal, n);
   cloudSaveLearningState();
   refreshHomeLearning();
@@ -1186,6 +1188,8 @@ function answerDailyQuiz(chosenIdx, persistAndRecord = true) {
     if (today !== dailyDate) return loadDailySet();
     if (!dailyBonus) {
       dailyAnswers.push({ qId: q.id, choice: chosenIdx });
+      updateWeakRecords([q], [{ choice: chosenIdx }]);
+      if (dailyAnswers.length === dailySet.length) planEvent('daily_complete');
       writeStored(STORAGE_KEYS.daily, { date: today, ...dailyAnswers[0], answers: dailyAnswers });
     }
     if (typeof addWeeklyExtraCount === 'function') addWeeklyExtraCount(1);
@@ -1243,10 +1247,16 @@ function initDailyQuiz() {
   if (!$('daily-quiz-card')) return;
   loadDailySet();
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && dailyDate !== localDateKey(new Date())) loadDailySet();
+    if (!document.hidden && dailyDate !== localDateKey(new Date())) {
+      loadDailySet();
+      refreshHomeLearning();
+    }
   });
   window.addEventListener('storage', event => {
-    if (event.key === STORAGE_KEYS.daily || event.key === null) loadDailySet();
+    if (event.key === STORAGE_KEYS.daily || event.key === null) {
+      loadDailySet();
+      refreshHomeLearning();
+    }
   });
   $('btn-daily-another').addEventListener('click', () => {
     if (dailyDate !== localDateKey(new Date())) return loadDailySet();
@@ -1304,6 +1314,7 @@ function updateWeakRecords(questions, responses, previouslyMissed = false) {
       record.lastWrongAt = now;
       record.graduatedAt = null;
     }
+    scheduleReview(record, correct, now);
   });
   writeStored(STORAGE_KEYS.weak, records);
   cloudSaveLearningState();
@@ -1748,7 +1759,8 @@ async function syncCloudLearningState(cloudHistoryRows) {
 
     const cloudGoal = cloudMeta && Number.isFinite(Number(cloudMeta.targetScore)) && Number(cloudMeta.targetScore) >= 300
       ? Number(cloudMeta.targetScore) : null;
-    const mergedGoal = getTargetScore() || cloudGoal || null;
+    const mergedGoal = (importedGuideGoal && cloudGoal) || getTargetScore() || cloudGoal || null;
+    importedGuideGoal = null;
 
     const cloudDays = (cloudMeta && Array.isArray(cloudMeta.studyDays))
       ? cloudMeta.studyDays.filter(s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)) : [];
@@ -2239,6 +2251,106 @@ function syncTopBannersWrap() {
 }
 
 let homeEmptyGateExpanded = false;
+
+// Review intervals use calendar dates, including across daylight-saving changes.
+function reviewDate(timestamp, interval) {
+  const date = new Date(timestamp);
+  date.setDate(date.getDate() + interval);
+  return localDateKey(date);
+}
+
+function scheduleReview(record, correct, now) {
+  if (!correct) {
+    record.reviewStep = 0;
+    record.reviewOn = reviewDate(now, 1);
+  } else if (record.reviewOn || record.active || record.correctStreak === 2) {
+    // Early practice must not push the scheduled check further away.
+    if (record.reviewOn && record.reviewOn > localDateKey(now)) return;
+    const step = Math.min(3, (record.reviewStep ?? Math.max(0, record.correctStreak - 1)) + 1);
+    record.reviewStep = step;
+    record.reviewOn = step === 3 ? null : reviewDate(now, step === 1 ? 3 : 7);
+  }
+}
+
+function reviewQueue(records, today) {
+  return Object.values(records).filter(r => r && (r.active || r.reviewOn)).map(r => ({
+    ...r, due: r.reviewOn || reviewDate(r.lastAttemptAt || r.lastWrongAt, r.correctStreak ? 3 : 1) || today
+  })).filter(r => r.due <= today).sort((a,b) => a.due.localeCompare(b.due) || b.wrongCount - a.wrongCount);
+}
+
+function growthSummary(history) {
+  const [last, ...older] = history;
+  if (!last) return '';
+  const prev = older.find(h => h.mode === last.mode && !!h.quick === !!last.quick &&
+    h.maxScore === last.maxScore && h.total === last.total);
+  if (!prev || !last.total || ![last.score, prev.score, last.correct, prev.correct].every(Number.isFinite)) return '';
+  const signed = n => (n > 0 ? '+' : '') + n;
+  const diff = Math.round(100 * (last.correct - prev.correct) / last.total);
+  return assessmentModeLabel(last.mode, last.quick) + ' · 前回比　推定 ' +
+    signed(last.score - prev.score) + '点 ／ 正答率 ' + signed(diff) + 'ポイント';
+}
+
+function planEvent(action) {
+  if (typeof gtag === 'function' && !developerSkipEnabled()) gtag('event', 'study_' + action, analyticsPage);
+}
+
+function takeGuideGoal() {
+  try {
+    const pending = JSON.parse(sessionStorage.getItem('lx.guideGoal'));
+    sessionStorage.removeItem('lx.guideGoal');
+    if (!pending || getTargetScore() || Date.now() - pending.at > 60000 ||
+        new URLSearchParams(location.search).get('mode') !== 'quick' ||
+        !Number.isInteger(pending.goal) || pending.goal < 300 || pending.goal > 990) return;
+    if (!writeStored(STORAGE_KEYS.goal, pending.goal)) return;
+    importedGuideGoal = pending.goal;
+    planEvent('goal_import');
+  } catch {}
+}
+
+function renderStudyPlan(history, target) {
+  const host = $('today-plan');
+  if (!host) return;
+  host.hidden = false;
+  const last = history[0];
+  const parts = Object.entries(last?.parts || {}).map(([id, p]) => ({ ...p, part: Number(id) }))
+    .filter(p => p.part >= 1 && p.part <= 7 && p.correct < p.total);
+  const focus = pickWeakestPart(parts);
+  const due = selectWeakQuestions(5, reviewQueue(getWeakRecords(), localDateKey()));
+  const days = daysUntilDateKey(getSavedExamDate());
+  const urgent = days !== null && days >= 0 && days <= 7;
+  const score = history.find(h => h.mode === 'combined')?.score;
+  const stretch = target && score != null && target - score >= 100;
+  const dailyLeft = dailySet.length - dailyAnswers.length;
+  $('plan-context').textContent = [
+    target ? '目標 ' + target + '点' : '',
+    days === 0 ? '試験当日' : days > 0 ? '試験まであと' + days + '日' : '',
+    urgent ? '直前は短めに復習' : stretch ? '弱点を重点練習' : ''
+  ].filter(Boolean).join(' · ');
+  $('plan-growth').textContent = growthSummary(history);
+  const actions = $('plan-actions');
+  actions.replaceChildren();
+  function add(text, action, run) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = text;
+    button.onclick = () => { planEvent(action); run(); };
+    actions.append(button);
+  }
+  if (due.length) add('復習 ' + due.length + '問 →', 'review_start', () => {
+    beginTest(due, 'weak', 'weak', { scheduled: true });
+  });
+  if (dailyLeft) add('今日の5問 · 残り' + dailyLeft + '問', 'daily_open', () => {
+    $('daily-quiz-stem').focus({preventScroll:true});
+    $('daily-quiz-card').scrollIntoView({block:'center'});
+  });
+  if (focus) add('苦手なPart ' + focus.part + 'を練習', 'focus_start', () => {
+    const count = urgent ? 3 : stretch ? 10 : 5;
+    startListeningPractice(focus.part, selectListeningPractice(focus.part, count), { planFocus: true });
+  });
+  else if (!due.length && !dailyLeft) add('20問で現在地を診断', 'quiz_start', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
+  $('plan-title').textContent = dailyLeft ? '今日の学習メニュー' : '今日の5問 達成 ✓';
+  $('plan-note').hidden = !due.length;
+}
 
 function refreshHomeLearning() {
   const history = getHistory();
@@ -3523,8 +3635,7 @@ function openHistory(returnScreen, updateRoute = true) {
   window.scrollTo(0, 0);
 }
 
-function selectWeakQuestions(limit = 20) {
-  const active = activeWeakRecords();
+function selectWeakQuestions(limit = 20, active = activeWeakRecords()) {
   const byId = new Map(ALL_QUESTION_BANK.map(q => [q.id, q]));
   const selected = [];
   const used = new Set();
@@ -3632,6 +3743,8 @@ function startWeakPractice(options = {}) {
 function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
   if (typeof clearSprintTimer === 'function') clearSprintTimer();
   if ($('sprint-bar-wrap')) $('sprint-bar-wrap').hidden = (mode !== 'sprint');
+  state.planFocus = !!options.planFocus;
+  state.scheduled = !!options.scheduled;
   state.activeChallenge = options.challenge || null;
   state.flaggedInSession = new Set();
   state.questions = questions;
@@ -4443,6 +4556,7 @@ function finishTest() {
   const totalSeconds = (Date.now() - state.startedAt) / 1000;
   if (!state.developerSkipped) {
     updateWeakRecords(state.questions, state.responses, state.isQuickReview);
+    if (state.scheduled) planEvent('review_complete');
     recordStudyActivity();
   }
 
@@ -4762,6 +4876,7 @@ function startScoreReveal(finalScore) {
 
 function animateScoreReveal(screen, prefix, label, finalLabel, score, tail, draw) {
   activeScoreReveal?.finish();
+  $(screen + '-growth').textContent = state.developerSkipped ? '' : growthSummary(getHistory());
   const gauge = $(prefix + '-gauge');
   const previews = [...$(prefix + '-previews').children];
   const sections = [...$(screen).querySelectorAll('.reveal')];
@@ -6034,6 +6149,8 @@ function advanceListeningPractice() {
   if (state.index < state.questions.length) {renderQuestion();showScreen('test');focusQuestionLandmark();return;}
   clearInterval(state.timerId);
   stopSpeech();
+  updateWeakRecords(state.questions, state.responses);
+  if (state.planFocus) planEvent('focus_complete');
   recordStudyActivity();
   const correct=state.questions.filter((q,i)=>q.answer===state.responses[i].choice).length;
   saveSelfAnalysisPractice(correct);
@@ -6966,6 +7083,7 @@ function daysUntilDateKey(dateKey) {
 }
 
 function refreshExamCountdown() {
+  renderStudyPlan(getHistory(), getTargetScore());
   refreshDailyProgress();
   const badge = $('home-exam-badge');
   const advice = $('home-exam-advice');
@@ -8314,6 +8432,7 @@ function renderAchievementBadges() {
 }
 
 window.addEventListener('popstate', routeFromHash);
+takeGuideGoal();
 initDailyQuiz();
 initVocabTrainer();
 initDictationGym();

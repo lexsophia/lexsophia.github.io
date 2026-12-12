@@ -3711,3 +3711,30 @@
     .stat, .section-score, .skill, .listen-insight, .goal-coach-card { padding: 24px 26px; }
     .res-actions, .audio-results-actions { margin-top: 36px; gap: 16px; }
   }
+
+#today-plan {
+  margin: 0 0 20px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid #dce4ef;
+  border-radius: 22px;
+  background: #fff;
+  color: #202938;
+}
+#today-plan h2 { font-size: 19px; margin: 0; }
+#today-plan p:not(:empty) { font-size: 14px; color: #475569; margin: 8px 0 0; line-height: 1.65; }
+#plan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#plan-actions button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: #edf3ff;
+  color: #20449a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+#plan-actions button:first-child { background: #2454c5; color: white; }
+#plan-actions button:hover { filter: brightness(.94); }
+@media (max-width: 540px) { #plan-actions button { width: 100%; } }

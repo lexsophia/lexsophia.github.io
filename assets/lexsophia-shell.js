@@ -1418,6 +1418,71 @@
     cta.parentNode.insertBefore(box, cta);
   }
 
+  // Static guides share the same launch targets as the exam hubs.
+  function mountGuideLaunch() {
+    const hero = document.querySelector('main .hero') || document.querySelector('main > .lede') || document.querySelector('main > h1');
+    if (!hero || document.querySelector('form[data-practice]')) return;
+    const path = location.pathname.replace(/index\.html$/, '');
+    const target = path.match(/^\/toeic-(?:\d{3}-)?(\d{3})-(?:guide|level|gap)\/$/)?.[1];
+    let exam, href, label;
+    if (/^\/toeic-[^/]+\/$/.test(path)) {
+      exam = 'toeic';
+      const mode = /^\/toeic-(?:part[1-4]|listening)/.test(path) ? 'listening'
+        : /^\/toeic-(?:part[5-7]|reading)/.test(path) ? 'reading' : 'quick';
+      href = '/?mode=' + mode;
+      label = target ? target + '点を目指す · 無料20問診断'
+        : mode === 'quick' ? 'TOEICの現在地を20問で診断' : (mode === 'reading' ? 'Reading' : 'Listening') + 'の弱点を診断';
+    } else if (/^\/teap\/[^/]+\/$/.test(path) && !/\/(quick-test|listening|reading|writing|speaking|practice)\/$/.test(path)) {
+      exam = 'teap';
+      href = '/teap/quick-test/';
+      label = 'TEAPのクイック診断へ';
+    } else if (/^\/eiken\/[^/]+\/$/.test(path) && !/\/(listening|reading|writing|speaking|practice)\/$/.test(path)) {
+      exam = 'eiken';
+      href = path.includes('pre1-level') ? '/eiken/practice/?grade=pre1&mode=quick' : '/eiken/';
+      label = href === '/eiken/' ? '級を選んで英検の無料診断へ' : '英検準1級の無料診断へ';
+    } else if (/^\/ielts\/[^/]+\/$/.test(path) && !path.endsWith('-practice/')) {
+      exam = 'ielts';
+      const skill = path.match(/^\/ielts\/(listening|reading|writing|speaking)-/)?.[1];
+      href = skill ? '/ielts/' + skill + '-practice/' : '/ielts/';
+      label = skill ? 'IELTS ' + skill[0].toUpperCase() + skill.slice(1) + 'を練習する' : 'IELTSの技能別練習を選ぶ';
+    } else return;
+
+    let link = Array.from(hero.querySelectorAll('a')).find(a => a.getAttribute('href') === href);
+    if (!link) {
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+      link = document.createElement('a');
+      link.className = 'btn';
+      link.href = href;
+      link.textContent = label + ' →';
+      actions.append(link);
+      if (hero.matches('.hero')) hero.append(actions);
+      else hero.after(actions);
+    }
+    document.querySelectorAll('main a[href]').forEach(a => {
+      if (a.href !== link.href && !(exam === 'toeic' && a.getAttribute('href') === '/?mode=quick')) return;
+      a.addEventListener('click', event => {
+        const sameTab = !event.ctrlKey && !event.metaKey && !event.shiftKey && a.target !== '_blank';
+        if (exam === 'toeic' && sameTab) {
+          // The diagnostic immediately replaces the article URL and activates a test screen.
+          const style = document.createElement('style');
+          style.textContent = '@view-transition { navigation: none; }';
+          document.head.append(style);
+          window.addEventListener('pageshow', () => style.remove(), { once: true });
+        }
+        if (target && sameTab) {
+          try {
+            sessionStorage.setItem('lx.guideGoal', JSON.stringify({ goal: Number(target), at: Date.now() }));
+          } catch {}
+        }
+        if (typeof gtag === 'function') gtag('event', 'guide_launch', {
+          exam, placement: a === link ? 'hero' : 'body',
+          page_location: location.origin + path
+        });
+      });
+    });
+  }
+
   function init() {
     mountExamBars();
     initCommandBoxes();
@@ -1428,6 +1493,7 @@
     mountReadingTimeAndTopBtn();
     enhanceStaticPractice();
     mountCareerMiniDiagnostic();
+    mountGuideLaunch();
     mountUnifiedFooter();
   }
 
