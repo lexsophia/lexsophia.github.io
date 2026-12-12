@@ -1,0 +1,85 @@
+#score,
+#share {
+  font: inherit;
+  font-size: 18px;
+  border-radius: 12px;
+  padding: 10px 16px;
+  max-width: 100%;
+}
+#score {
+  width: 7em;
+  border: 1px solid #8695aa;
+  margin: 6px;
+}
+#share {
+  background: #124db1;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+#rank {
+  display: block;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 800;
+  color: #174b99;
+}
+#feedback {
+  overflow-wrap: anywhere;
+}
+#chart {
+  padding: 0;
+  list-style: none;
+  font:
+    14px Geist,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#chart li {
+  display: grid;
+  grid-template-columns: 65px 1fr 58px;
+  gap: 6px;
+  align-items: center;
+  padding: 5px;
+  text-align: right;
+}
+#chart span {
+  background: #edf2f7;
+  border-radius: 5px;
+  overflow: hidden;
+}
+#chart span::before {
+  content: "";
+  display: block;
+  height: 12px;
+  width: var(--share);
+  background: #9abce8;
+}
+#chart [aria-current] {
+  background: #e7f1ff;
+  color: #123976;
+  font-weight: bold;
+  border-radius: 8px;
+}
+#chart [aria-current] span::before {
+  background: #125dcc;
+}
+
+.rank-card {
+  padding: clamp(14px, 4vw, 28px);
+  background: linear-gradient(120deg, #ecf5ff, #ebfaf6);
+  border: 1px solid #d9e8f9;
+  border-radius: 20px;
+}
+.rank-card #summary {
+  font-size: 18px;
+  font-weight: 700;
+  color: #143967;
+}
+.rank-card p {
+  margin: 0.45em 0;
+}
+.rank-card small {
+  display: block;
+  margin-top: 1em;
+  color: #475569;
+}
