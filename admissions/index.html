@@ -65,10 +65,14 @@
 </span>
 <label>4技能の総合スコア<input name="score" type="number" min="0" required value="2250">
 </label>
+<label>受験日（任意）<input type="date" name="taken"></label>
+<p>英検従来型は二次受験日を入力。回次指定や出願日基準の期限は各要項で確認してください。</p>
+<details id="skills"><summary>技能別スコア（任意）</summary>
+<div><label>Reading<input type="number" min="0" class="skill"></label><label>Listening<input type="number" min="0" class="skill"></label><label>Writing<input type="number" min="0" class="skill"></label><label>Speaking<input type="number" min="0" class="skill"></label></div></details>
 <label>地域<select name="region">
 <option value="">すべて</option>
 <option value="関東">関東</option>
-<option value="近畿">近畿</option>
+<option>中国</option><option value="近畿">近畿</option>
 </select>
 </label>
 <label>大学群<select name="group">
@@ -76,7 +80,7 @@
 <option value="MARCH">MARCH</option>
 <option value="関関同立">関関同立</option>
 <option value="日東駒専">日東駒専</option>
-<option value="その他">その他</option>
+<option>成成明学獨國武</option><option>産近甲龍</option><option>女子大学</option><option>理工系大学</option><option>国公立</option><option value="その他">その他</option>
 </select>
 </label>
 <label>利用方法<select name="method">
@@ -89,11 +93,11 @@
 </label>
 <label>大学・学部名<input type="search" name="keyword" placeholder="例：文学部">
 </label>
-<button>検索</button>
+<label><input type="checkbox" name="saved">志望校のみ</label><button>検索</button>
 </form>
 <p role="status" id="count">
 </p>
-<div id="matches">
+<p id="next"></p><div id="matches">
 </div>
 <noscript>検索にはJavaScriptが必要です。以下のガイドから各方式を確認できます。</noscript>
 <p>
@@ -101,6 +105,7 @@
 </p>
 <script defer src="/score-gap/programs-2027.js">
 </script>
+<script defer src="/admissions/additions.js"></script>
 <script defer src="/admissions/finder.js">
 </script>
 <nav aria-label="大学入試ガイド">
