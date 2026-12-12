@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TOEIC学習計画の自動作成｜試験日から逆算する勉強時間 | LexSophia</title>
+<meta name="description" content="TOEICの現在点、目標点、試験日と平日・土日の勉強時間から、毎日の学習計画を無料作成。診断結果や苦手Partを反映してブラウザに保存できます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="canonical" href="https://mylexsophia.com/study-planner/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/admissions/style.css">
+<meta property="og:title" content="TOEIC学習計画の自動作成｜試験日から逆算する勉強時間">
+<meta property="og:description" content="TOEICの現在点、目標点、試験日と平日・土日の勉強時間から、毎日の学習計画を無料作成。診断結果や苦手Partを反映してブラウザに保存できます。">
+<meta property="og:url" content="https://mylexsophia.com/study-planner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://mylexsophia.com/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"TOEIC学習計画の自動作成｜試験日から逆算する勉強時間","item":"https://mylexsophia.com/study-planner/"}]}]}</script>
+<link rel="stylesheet" href="/study-planner/style.css">
+</head>
+<body data-exam="toeic">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/">TOEIC</a>
+    <a href="/teap/">TEAP</a>
+    <a href="/eiken/">英検</a>
+    <a href="/ielts/">IELTS</a>
+    <a href="/score-gap/">スコア診断</a>
+    <a href="/tools/">ツール一覧</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill is-active" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">ツール一覧</a> / 学習計画</p>
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · STUDY PLANNER</p>
+    <h1>TOEIC 学習プランナー</h1>
+    <p class="lead">試験前日までに何時間取れる？ 平日と土日の空き時間を、毎日の練習メニューに変えます。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320">
+  </section>
+  <form id="planner" class="sheet">
+    <h2>目標と学習ペース</h2>
+    <p id="source"></p>
+    <button type="button" id="import-score" hidden>最新の総合診断を反映</button>
+    <div class="fields">
+      <label>現在の総合点<input required id="current" type="number" min="10" max="990" step="5" inputmode="numeric" value="550"></label>
+      <label>目標点<input required id="goal" type="number" min="300" max="990" step="5" inputmode="numeric" value="730"></label>
+      <label>Listening点（任意）<input id="balance" type="number" min="5" max="495" step="5" inputmode="numeric" placeholder="例 300"></label>
+      <label>重点Part<select id="focus"><option value="0">おまかせ</option></select></label>
+      <label>平日（分／日）<input required id="week" type="number" min="0" max="720" value="60" inputmode="numeric"></label>
+      <label>土日（分／日）<input required id="weekend" type="number" min="0" max="720" value="120" inputmode="numeric"></label>
+      <label>試験日（明日から730日以内）<input required id="exam" type="date"></label>
+    </div>
+    <p>点数は5点刻み。Readingは総合点からListeningを引いて計算します。休む曜日の時間は0分にしてください。</p>
+    <button class="btn" type="submit">学習計画を作る →</button>
+    <p id="error" role="alert"></p>
+  </form>
+  <section id="result" class="sheet" hidden tabindex="-1">
+    <h2 id="headline"></h2>
+    <div class="numbers">
+      <div>学習量の試算<strong id="need"></strong></div>
+      <div>確保できる時間<strong id="available"></strong></div>
+    </div>
+    <p id="pace"></p>
+    <h3 id="phase"></h3>
+    <div id="tasks"></div>
+    <p>各項目から練習を開けます。解き直す問題がない場合は「今日の5問」の解説を確認しましょう。時間は配分の目安です。学習時間の自動計測は行いません。</p>
+    <div class="actions"><button class="btn" id="save">この計画を保存</button><button id="print">表示週を印刷・PDF保存</button></div>
+    <p id="saved-message" role="status"></p>
+    <p>このブラウザだけに保存し、ホームに当日の配分を表示します。診断の目標や受験日設定は変更しません。</p>
+    <div class="actions"><button id="prev">← 前の7日</button><button id="next">次の7日 →</button></div>
+    <div id="calendar" aria-live="polite"></div>
+  </section>
+  <p id="notice" role="status"></p>
+  <button id="remove" hidden>保存した計画を削除</button>
+  <section class="section">
+    <h2>勉強時間の計算方法</h2>
+    <p>LexSophia独自の計画用の仮定です。10点あたり600点未満で21時間、600〜729点で24時間、730〜849点で28時間、850点以上で36時間として区間ごとに合計し、時間単位に丸めます。表示幅はその値の±20%で、研究に基づく信頼区間や達成保証ではありません。</p>
+    <p>例えば600点から730点なら、130点分で312時間。90日間毎日1時間だと確保できるのは90時間です。差が大きい場合は、目標を段階に分けて再診断しましょう。</p>
+    <h2>学習計画の使い方</h2>
+    <p>最初の35%は語彙と短い問題、その後は実戦演習を重視します。最後の7日間は期間の長さにかかわらず復習を増やします。総合診断から取り込む場合は正答率が低いPartを優先し、L・Rの点差も配分に反映します。保存後は毎日、試験前日までの残り枠を表示します。学習量の試算を更新するには現在点を更新してください。</p>
+    <p><a href="/?mode=quick">20問で現在地を診断</a> ／ <a href="/toeic-study-hours/">勉強時間から期間を逆算</a> ／ <a href="/articles/diagnosis-to-study-plan/">復習の進め方</a></p>
+  </section>
+</main>
+<script src="/study-planner/model.js"></script>
+<script src="/study-planner/app.js"></script>
+<footer class="lx-hub-footer">
+  <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
+  <p class="lx-hub-footer__note">英検®は公益財団法人日本英語検定協会の登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。本ページはLexSophiaが独自に作成した非公式の学習コンテンツです。</p>
+  <div class="lx-hub-footer__nav">
+    <a href="/">TOEICトップ</a>
+    <a href="/teap/">TEAPトップ</a>
+    <a href="/eiken/">英検トップ</a>
+    <a href="/ielts/">IELTSトップ</a>
+    <a href="/privacy/">プライバシーポリシー・利用規約</a>
+  </div>
+  <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
+</footer>
+
+<script defer src="/assets/lexsophia-shell.js?v=12"></script>
+</body>
+</html>

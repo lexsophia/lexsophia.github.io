@@ -30,6 +30,7 @@
 - [無料英語スコア計算機・診断ツール一覧（全15種）](https://mylexsophia.com/tools/): TOEIC・TEAP・英検・IELTSのスコア計算、時間配分、英語力タイプ診断など全15種の無料ツール総合ハブ
 - [TOEIC スコア換算シミュレーター｜素点（正解数）から予想点・必要問数を計算](https://mylexsophia.com/toeic-score-calculator/)
 - [TOEICスコア予測（無料）｜計算の仕組みと結果の見方](https://mylexsophia.com/toeic-score-predictor/)
+- [TOEIC 学習プランナー](https://mylexsophia.com/study-planner/)
 - [TOEIC 勉強時間シミュレーター｜目標スコア別の必要時間・期間を自動計算](https://mylexsophia.com/toeic-study-hours/)
 - [TOEIC頻出英単語100選｜スコア別音声＆赤シート付](https://mylexsophia.com/toeic-vocab/)
 
