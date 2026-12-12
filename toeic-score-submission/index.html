@@ -37,12 +37,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"就活でTOEICの証明書はどう出す？提出前チェック","item":"https://mylexsophia.com/toeic-score-submission/"}]}]}</script>
 <style>
-#main form {display:grid;gap:16px;max-width:640px}
-#main label {display:block;font-weight:600;line-height:1.7;cursor:pointer}
-#main select {display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid #8796aa;border-radius:12px;padding:12px}
-#main input {width:20px;height:20px;vertical-align:middle}
-#main output:not(:empty),#main blockquote {padding:16px;background:#edf6ff;color:#183c62;border-radius:14px;font-weight:600;line-height:1.8;margin:0}
-#main .btn {cursor:pointer}
+#main form {display:grid;gap:10px;max-width:680px}
+#main label {display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--surface-subtle);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink-primary);line-height:1.6;cursor:pointer}
+#main input {width:18px;height:18px;flex-shrink:0;accent-color:var(--pop-blue)}
+#main output:not(:empty),#main blockquote {padding:16px 18px;background:var(--tint-blue-bg);color:var(--ink-blue);border-radius:16px;font-weight:700;line-height:1.75;margin:6px 0 0}
+#main blockquote {background:var(--surface-subtle);color:var(--ink-primary);border:1px solid var(--line);font-weight:500}
 </style>
 </head>
 <body data-exam="toeic">
@@ -71,43 +70,73 @@
   <p class="crumb"><a href="/">ホーム</a> / 就活でTOEICの証明書はどう出す？提出前チェック</p>
   <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · GUIDE</p>
-    <h1>就活でTOEICの証明書はどう出す？提出前チェック</h1><p class="lead">公開テストとIPテストの区別から、証明書の形式、受験日の条件、提出期限まで。企業への問い合わせ文例も使えます。</p>
+    <h1>就活でTOEICの証明書はどう出す？提出前チェック</h1>
+    <p class="lead">公開テストとIPテストの区別から、証明書の形式、受験日の条件、提出期限まで。企業への問い合わせ文例も使えます。</p>
     <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320">
   </section>
-<section class="section"><h2>応募先ごとに確認する5項目</h2>
-<p>募集要項とマイページを開いて、確認できた項目にチェック。ページを再読み込みするとリセットされます。</p><form id="proof"><label><input type="checkbox"> 応募時に証明が必要か、選考後の提出かを確認した</label>
-<label><input type="checkbox"> 公開テスト限定か、学内・社内のIPも対象か確認した</label>
-<label><input type="checkbox"> 受験日が指定期間内にあり、ESの点数と一致する</label>
-<label><input type="checkbox"> 指定の提出方法（PDF・URL・原本など）を確認した</label>
-<label><input type="checkbox"> 締切時刻と、提出完了の確認方法を把握した</label>
-<output aria-live="polite">0 / 5 項目確認</output></form>
-<script>
-document.querySelector('#proof').onchange = ({currentTarget: form}) => {
-  const n = form.querySelectorAll(':checked').length;
-  form.querySelector('output').textContent = n + ' / 5 項目確認' + (n === 5 ? '。提出後は受付記録を残しましょう。' : '');
-};
-</script>
-</section>
-<section class="section"><h2>IPの結果しかないときの問い合わせ例</h2>
-<p>公開テストの公式認定証とIPテストのスコアレポートは別の書類です。提出欄に「公式認定証」とだけある場合は、送信前に確認しましょう。</p>
-<blockquote>採用ご担当者様<br>貴社の新卒採用に応募予定の〇〇です。英語力の証明として、大学で受験したTOEIC L&amp;R IPテストのスコアレポートを提出できますか。提出可能な場合は、必要なファイル形式もご教示いただけますと幸いです。</blockquote>
-<p>証明書が間に合わない場合は、受験日と提出可能日を明記して後日提出の可否を問い合わせましょう。結果画面のスクリーンショットで代用できるかは応募先の指定に従ってください。</p>
-<p><a href="https://www.iibc-global.org/toeic/test/lr/guide04.html">IIBC公式の結果案内</a> ／ <a href="/toeic-resume/">履歴書の書き方</a> ／ <a href="/toeic-ip-test/">IPテストとの違い</a></p>
-</section>
-<section class="section"><h2>関連ガイド</h2>
-<p><a href="/study-abroad-ielts/">交換留学のIELTSは何点必要？技能別スコア確認 →</a></p>
-<p><a href="/exam-selector/">英語資格はどれを受ける？3問で試験選び診断 →</a></p>
-</section>
-<script>
-document.querySelector('form').addEventListener('input', event => {
-  const form = event.currentTarget;
-  form.querySelector('output').textContent = '';
-  const next = form.querySelector('#next');
-  if (next) next.hidden = true;
-});
-</script>
-</main>
 
+  <section class="section">
+    <h2>応募先ごとに確認する5項目</h2>
+    <div class="card">
+      <p>募集要項とマイページを開いて、確認できた項目にチェック。ページを再読み込みするとリセットされます。</p>
+      <form id="proof">
+        <label><input type="checkbox"> 応募時に証明が必要か、選考後の提出かを確認した</label>
+        <label><input type="checkbox"> 公開テスト限定か、学内・社内のIPも対象か確認した</label>
+        <label><input type="checkbox"> 受験日が指定期間内にあり、ESの点数と一致する</label>
+        <label><input type="checkbox"> 指定の提出方法（PDF・URL・原本など）を確認した</label>
+        <label><input type="checkbox"> 締切時刻と、提出完了の確認方法を把握した</label>
+        <output aria-live="polite">0 / 5 項目確認</output>
+      </form>
+    </div>
+    <script>
+    document.querySelector('#proof').onchange = ({currentTarget: form}) => {
+      const n = form.querySelectorAll(':checked').length;
+      form.querySelector('output').textContent = n + ' / 5 項目確認' + (n === 5 ? '。提出後は受付記録を残しましょう。' : '');
+    };
+    </script>
+  </section>
+
+  <section class="section">
+    <h2>IPの結果しかないときの問い合わせ例</h2>
+    <div class="card">
+      <p>公開テストの公式認定証とIPテストのスコアレポートは別の書類です。提出欄に「公式認定証」とだけある場合は、送信前に確認しましょう。</p>
+      <blockquote>採用ご担当者様<br>貴社の新卒採用に応募予定の〇〇です。英語力の証明として、大学で受験したTOEIC L&amp;R IPテストのスコアレポートを提出できますか。提出可能な場合は、必要なファイル形式もご教示いただけますと幸いです。</blockquote>
+      <p style="margin-top:14px">証明書が間に合わない場合は、受験日と提出可能日を明記して後日提出の可否を問い合わせましょう。結果画面のスクリーンショットで代用できるかは応募先の指定に従ってください。</p>
+      <p><a href="https://www.iibc-global.org/toeic/test/lr/guide04.html">IIBC公式の結果案内 →</a> ／ <a href="/toeic-resume/">履歴書の書き方 →</a> ／ <a href="/toeic-ip-test/">IPテストとの違い →</a></p>
+    </div>
+  </section>
+
+  <nav class="seo-cluster" aria-label="関連ガイド・ツール">
+    <p class="seo-cluster__title">目的別ガイド・TOEIC対策</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>目的別ガイド</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/exam-selector/">英語資格はどれを受ける？3問診断</a></li>
+          <li><a href="/study-abroad-ielts/">交換留学のIELTSは何点必要？</a></li>
+          <li><a href="/toeic-resume/">TOEIC履歴書の書き方</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>TOEICツール</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/toeic-percentile/">TOEICは上位何％？スコア分布診断</a></li>
+          <li><a href="/study-planner/">TOEIC 学習プランナー</a></li>
+          <li><a href="/toeic-score-calculator/">TOEIC スコア換算シミュレーター</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>4試験対策トップ</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/">TOEIC L&amp;R 対策トップ</a></li>
+          <li><a href="/teap/">TEAP 4技能対策トップ</a></li>
+          <li><a href="/eiken/">英検 4技能対策トップ</a></li>
+          <li><a href="/ielts/">IELTS Academic 対策トップ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</main>
 
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>

@@ -37,12 +37,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"英語資格はどれを受ける？3問で試験選び診断","item":"https://mylexsophia.com/exam-selector/"}]}]}</script>
 <style>
-#main form {display:grid;gap:16px;max-width:640px}
-#main label {display:block;font-weight:600;line-height:1.7;cursor:pointer}
-#main select {display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid #8796aa;border-radius:12px;padding:12px}
-#main input {width:20px;height:20px;vertical-align:middle}
-#main output:not(:empty),#main blockquote {padding:16px;background:#edf6ff;color:#183c62;border-radius:14px;font-weight:600;line-height:1.8;margin:0}
-#main .btn {cursor:pointer}
+#main form {display:grid;gap:14px;max-width:640px}
+#main label {display:grid;gap:6px;padding:11px 13px;border-radius:16px;background:var(--surface-subtle);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-secondary);cursor:pointer}
+#main select {display:block;width:100%;font-family:var(--font-sans);font-size:16px;font-weight:700;color:var(--ink-primary);background:var(--surface-canvas);border:1px solid #d0d7de;border-radius:10px;padding:8px 10px}
+#main select:focus {outline:2px solid var(--pop-blue);outline-offset:1px;border-color:var(--pop-blue)}
+#main output:not(:empty) {padding:16px 18px;background:var(--tint-blue-bg);color:var(--ink-blue);border-radius:16px;font-weight:700;line-height:1.75;margin:0}
+#main .btn {justify-self:start}
 </style>
 </head>
 <body data-exam="toeic">
@@ -71,58 +71,98 @@
   <p class="crumb"><a href="/">ホーム</a> / 英語資格はどれを受ける？3問で試験選び診断</p>
   <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · GUIDE</p>
-    <h1>英語資格はどれを受ける？3問で試験選び診断</h1><p class="lead">TOEIC・英検・TEAP・IELTSのどれから調べるかを、目的、提出先の指定、測りたい技能から提案します。</p>
+    <h1>英語資格はどれを受ける？3問で試験選び診断</h1>
+    <p class="lead">TOEIC・英検・TEAP・IELTSのどれから調べるかを、目的、提出先の指定、測りたい技能から提案します。</p>
     <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320">
   </section>
-<section class="section"><h2>受験目的を選ぶ</h2>
-<form id="quiz"><label>1. 使う場面<select required><option value="">選択してください</option><option>就職・転職</option><option>大学入試</option><option>海外大学への留学</option><option>自分の実力確認</option></select></label>
-<label>2. 提出先が指定する試験<select required><option value="">選択してください</option><option>指定なし・提出予定なし</option><option>まだ確認していない</option><option>TOEIC L&R</option><option>英検</option><option>TEAP</option><option>IELTS Academic</option><option>その他・複数指定</option></select></label>
-<label>3. 測りたい技能<select required><option value="">選択してください</option><option>聞く・読む</option><option>話す・書くを含む4技能</option></select></label>
-<button class="btn">候補を見る</button>
-<output aria-live="polite"></output><a id="next" hidden></a></form>
-<script>
-document.querySelector('#quiz').onsubmit = event => {
-  event.preventDefault();
-  const form = event.target;
-  const [goal, rule, skill] = Array.from(form.querySelectorAll('select'), s => s.selectedIndex);
-  const four = skill === 2;
-  const choices = [
-    ['TOEIC L&R','/','聞く・読む力をスコアで確認できます。'],
-    ['英検','/eiken/','目標級を決め、級ごとに対策できます。4技能なら3級以上が候補です。'],
-    ['TEAP','/teap/','大学での学びを想定した4技能を測れます。'],
-    ['IELTS Academic','/ielts/','海外大学で必要な4技能をバンド別に確認できます。']
-  ];
-  const suggested = goal === 3 ? 3 : goal === 2 ? (four ? 2 : 1) : four ? 1 : 0;
-  const fixed = rule >= 3 && rule <= 6;
-  const [name,path,reason] = choices[fixed ? rule - 3 : suggested];
-  const next = document.querySelector('#next');
-  next.hidden = false;
-  next.href = rule === 7 ? '/toeic-eiken-ielts/' : path;
-  next.textContent = rule === 7 ? '4試験の比較を見る →' : name + 'を練習する →';
-  form.querySelector('output').textContent = rule === 7 ? '指定された試験と提出期限を先に確認してください。複数使える場合は必要技能と結果発表日を比較しましょう。' :
-    (fixed ? '提出先の指定を優先。' : rule === 2 ? '申し込み前に募集要項を確認。仮の候補は' : 'おすすめは') +
-    name + '。' + reason + (name === 'TOEIC L&R' && four ? '話す・書く力は別途測りましょう。' : '');
-};
-</script>
-</section>
-<section class="section"><h2>受験を決める前に</h2>
-<p>大学入試では、同じ大学でも学部や方式によって利用できる試験が違います。英検は合格級とCSEスコアのどちらが必要か、TEAPは対象年度と技能別条件を確認してください。</p>
-<p>就活では公開テストとIPの扱い、留学ではAcademicなどの試験種別に注意。診断は学習の候補を示すもので、出願資格は判定しません。</p><a href="/admissions/">大学別の利用条件を探す →</a>
-</section>
-<section class="section"><h2>関連ガイド</h2>
-<p><a href="/study-abroad-ielts/">交換留学のIELTSは何点必要？技能別スコア確認 →</a></p>
-<p><a href="/toeic-score-submission/">就活でTOEICの証明書はどう出す？提出前チェック →</a></p>
-</section>
-<script>
-document.querySelector('form').addEventListener('input', event => {
-  const form = event.currentTarget;
-  form.querySelector('output').textContent = '';
-  const next = form.querySelector('#next');
-  if (next) next.hidden = true;
-});
-</script>
-</main>
 
+  <section class="section">
+    <h2>受験目的を選ぶ</h2>
+    <div class="card">
+      <form id="quiz">
+        <label>1. 使う場面<select required><option value="">選択してください</option><option>就職・転職</option><option>大学入試</option><option>海外大学への留学</option><option>自分の実力確認</option></select></label>
+        <label>2. 提出先が指定する試験<select required><option value="">選択してください</option><option>指定なし・提出予定なし</option><option>まだ確認していない</option><option>TOEIC L&R</option><option>英検</option><option>TEAP</option><option>IELTS Academic</option><option>その他・複数指定</option></select></label>
+        <label>3. 測りたい技能<select required><option value="">選択してください</option><option>聞く・読む</option><option>話す・書くを含む4技能</option></select></label>
+        <button class="btn">候補を見る →</button>
+        <output aria-live="polite"></output>
+        <a id="next" hidden></a>
+      </form>
+    </div>
+    <script>
+    document.querySelector('#quiz').onsubmit = event => {
+      event.preventDefault();
+      const form = event.target;
+      const [goal, rule, skill] = Array.from(form.querySelectorAll('select'), s => s.selectedIndex);
+      const four = skill === 2;
+      const choices = [
+        ['TOEIC L&R','/','聞く・読む力をスコアで確認できます。'],
+        ['英検','/eiken/','目標級を決め、級ごとに対策できます。4技能なら3級以上が候補です。'],
+        ['TEAP','/teap/','大学での学びを想定した4技能を測れます。'],
+        ['IELTS Academic','/ielts/','海外大学で必要な4技能をバンド別に確認できます。']
+      ];
+      const suggested = goal === 3 ? 3 : goal === 2 ? (four ? 2 : 1) : four ? 1 : 0;
+      const fixed = rule >= 3 && rule <= 6;
+      const [name,path,reason] = choices[fixed ? rule - 3 : suggested];
+      const next = document.querySelector('#next');
+      next.hidden = false;
+      next.href = rule === 7 ? '/toeic-eiken-ielts/' : path;
+      next.textContent = rule === 7 ? '4試験の比較を見る →' : name + 'を練習する →';
+      form.querySelector('output').textContent = rule === 7 ? '指定された試験と提出期限を先に確認してください。複数使える場合は必要技能と結果発表日を比較しましょう。' :
+        (fixed ? '提出先の指定を優先。' : rule === 2 ? '申し込み前に募集要項を確認。仮の候補は' : 'おすすめは') +
+        name + '。' + reason + (name === 'TOEIC L&R' && four ? '話す・書く力は別途測りましょう。' : '');
+    };
+    </script>
+  </section>
+
+  <section class="section">
+    <h2>受験を決める前に</h2>
+    <div class="card">
+      <p>大学入試では、同じ大学でも学部や方式によって利用できる試験が違います。英検は合格級とCSEスコアのどちらが必要か、TEAPは対象年度と技能別条件を確認してください。</p>
+      <p>就活では公開テストとIPの扱い、留学ではAcademicなどの試験種別に注意。診断は学習の候補を示すもので、出願資格は判定しません。</p>
+      <p><a href="/admissions/">大学別の利用条件を探す →</a></p>
+    </div>
+  </section>
+
+  <nav class="seo-cluster" aria-label="関連ガイド・ツール">
+    <p class="seo-cluster__title">目的別ガイド・診断ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>目的別ガイド</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/study-abroad-ielts/">交換留学のIELTSは何点必要？</a></li>
+          <li><a href="/toeic-score-submission/">就活でTOEICの証明書はどう出す？</a></li>
+          <li><a href="/admissions/">英語資格から大学・学部を逆引き</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>スコア換算・診断</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/toeic-eiken-ielts/">4試験スコア換算シミュレーター</a></li>
+          <li><a href="/score-gap/">4試験 CEFR・点差診断</a></li>
+          <li><a href="/tools/">無料ツール・診断一覧</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>4試験対策トップ</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/">TOEIC L&amp;R 対策トップ</a></li>
+          <li><a href="/teap/">TEAP 4技能対策トップ</a></li>
+          <li><a href="/eiken/">英検 4技能対策トップ</a></li>
+          <li><a href="/ielts/">IELTS Academic 対策トップ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+  document.querySelector('form').addEventListener('input', event => {
+    const form = event.currentTarget;
+    form.querySelector('output').textContent = '';
+    const next = form.querySelector('#next');
+    if (next) next.hidden = true;
+  });
+  </script>
+</main>
 
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>

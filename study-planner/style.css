@@ -1,16 +1,169 @@
-.sheet {margin:24px 0;padding:clamp(16px,4vw,36px);background:white;color:#152339;border:1px solid #dce3ec;border-radius:24px;box-shadow:0 8px 28px #22426b09}
-.sheet p,#notice {font-size:14px;line-height:1.75;margin:12px 0;color:#475569}
-.fields,.numbers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
-.fields label {font-size:14px;font-weight:650}
-.fields input,.fields select {display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:7px;padding:12px;color:#152339;font-size:16px;background:#f8fafc;border:1px solid #a3b2c6;border-radius:12px}
-#main button {cursor:pointer;min-height:44px;white-space:normal}
-#main button:not(.btn) {border:0;border-radius:12px;background:#edf3fc;color:#15449b;padding:10px 16px;font:inherit}
-#main button:disabled {opacity:.5;cursor:default}
-.numbers div {background:#eef5ff;border-radius:16px;padding:18px;font-size:14px}
-.numbers strong {display:block;color:#1745a4;font-size:clamp(21px,3vw,30px)}
-#tasks a,#calendar p {display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #dde5ef;padding:14px 0}
-#tasks a {font-weight:650;color:#1745a4}
-#planner #error {color:#ae2828}
-#main [hidden] {display:none}
-@media(max-width:560px){.numbers,.fields{grid-template-columns:1fr}.sheet .btn{width:100%}}
-@media print {body header, body footer, nav, #planner, #main button,.lx-exam-bar,.hero-mascot,.section,#notice{display:none!important}.sheet{box-shadow:none;border:0}#calendar p{break-inside:avoid}}
+/* ============================================================
+   LexSophia TOEIC Study Planner UI
+   Aligned with LexSophia Bento / Yoom Design Tokens
+   ============================================================ */
+
+.sheet {
+  margin: 24px 0;
+  padding: clamp(20px, 4vw, 34px);
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.sheet p,
+#notice {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 12px 0;
+  color: var(--ink-secondary);
+}
+
+.fields,
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.fields label {
+  display: grid;
+  gap: 6px;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.fields input,
+.fields select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  color: var(--ink-primary);
+  font-family: var(--font-num);
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--surface-canvas);
+  border: 1px solid #d0d7de;
+  border-radius: 10px;
+}
+
+.fields input:focus,
+.fields select:focus {
+  outline: 2px solid var(--pop-blue);
+  outline-offset: 1px;
+  border-color: var(--pop-blue);
+}
+
+#main button {
+  cursor: pointer;
+  min-height: 44px;
+  white-space: normal;
+}
+
+#main button:not(.btn) {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--ink-primary);
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: var(--shadow-ring-subtle);
+  transition: background-color 0.16s ease, transform 0.16s var(--ease-ui);
+}
+
+#main button:not(.btn):hover:not(:disabled) {
+  background: var(--surface-hero);
+  transform: translateY(-1px);
+}
+
+#main button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.numbers div {
+  background: var(--tint-blue-bg);
+  border: 1px solid rgba(0, 88, 184, 0.14);
+  border-radius: 18px;
+  padding: 16px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.numbers strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-num);
+  color: var(--ink-blue);
+  font-size: clamp(21px, 3vw, 30px);
+  letter-spacing: -0.03em;
+}
+
+#tasks a,
+#calendar p {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+#tasks a {
+  font-weight: 700;
+  color: var(--ink-blue);
+}
+
+#planner #error {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+#main [hidden] {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .numbers,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .sheet .btn {
+    width: 100%;
+  }
+}
+
+@media print {
+  body header,
+  body footer,
+  nav,
+  #planner,
+  #main button,
+  .lx-exam-bar,
+  .hero-mascot,
+  .section,
+  #notice {
+    display: none !important;
+  }
+  .sheet {
+    box-shadow: none;
+    border: 0;
+  }
+  #calendar p {
+    break-inside: avoid;
+  }
+}
