@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TOEICは上位何％？スコア分布診断 | LexSophia</title>
+<meta name="description" content="TOEIC L&amp;Rの点数を入力すると、2026年10月25日午後の国内公開テスト15,183人と比較できます。初期表示は800点の例です。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="canonical" href="https://mylexsophia.com/toeic-percentile/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/admissions/style.css">
+<link rel="stylesheet" href="/toeic-percentile/rank.css">
+<meta property="og:title" content="TOEICは上位何％？スコア分布診断">
+<meta property="og:description" content="TOEIC L&amp;Rの点数を入力すると、2026年10月25日午後の国内公開テスト15,183人と比較できます。初期表示は800点の例です。">
+<meta property="og:url" content="https://mylexsophia.com/toeic-percentile/">
+</head>
+<body data-exam="toeic">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/">TOEIC</a>
+    <a href="/teap/">TEAP</a>
+    <a href="/eiken/">英検</a>
+    <a href="/ielts/">IELTS</a>
+    <a href="/score-gap/">スコア診断</a>
+    <a href="/tools/">ツール一覧</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill is-active" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill " data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / TOEICは上位何％？スコア分布診断</p>
+
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · ENGLISH DATA</p>
+    <h1>TOEICは上位何％？スコア分布診断</h1>
+    <p class="lead">TOEIC L&amp;Rの点数を入力すると、2026年10月25日午後の国内公開テスト15,183人と比較できます。初期表示は800点の例です。</p>
+
+    <img class="hero-mascot" src="/img/owl-amber.png" alt="" width="229" height="320" decoding="async">
+  </section>
+
+
+<section class="section">
+<h2>公開テストでの位置を調べる</h2>
+<label>TOEIC L&amp;R 合計<input id="score" type="number" inputmode="numeric" required min="10" max="990" step="5" value="800">点</label>
+<p class="small">10〜990点、5点刻み。入力すると自動で更新します。</p>
+<p id="feedback" role="status"></p>
+<div id="report" hidden>
+<div class="rank-card" aria-live="polite">
+<span id="summary"></span>
+<strong id="rank"></strong>
+<p id="delta"></p>
+<p id="ten"></p>
+<p id="goal"></p>
+<small>2026年10月25日 午後実施分 · 同点を含む</small>
+</div>
+<p><a id="practice" href="/practice/">練習問題へ</a></p>
+<button type="button" id="share">点数と結果を共有・コピー</button>
+<h3>点数帯別の人数</h3>
+<p>濃い青が入力した点数の区間です。棒の長さは人数に比例します。</p>
+<ul id="chart"></ul>
+</div>
+<noscript>自動計算にはJavaScriptが必要です。下の例と早見表もご覧ください。</noscript>
+</section>
+<section class="section">
+<h2>800点は上位何％？</h2>
+<p>この回の800点以上の割合は約8.9〜15.4％です。845点以上は1,346人。795〜840点の990人のうち何人が800点以上かは公表区間から特定できないため、1,346〜2,336人を15,183人で割って幅を示します。</p>
+<h3>上位10％に入るには？</h3>
+<p>845点なら上位約8.9％です。800点からはあと45点で上位10％以内を確認できます。実際の境目は800〜845点のどこかにあります。</p>
+<h3>同点を含む上位割合の早見表</h3>
+<ul><li>895点以上　697人（約4.6％）</li><li>845点以上　1,346人（約8.9％）</li><li>795点以上　2,336人（約15.4％）</li><li>745点以上　3,487人（約23.0％）</li></ul>
+<p>各区間の下限では、その点以上の人数を合計します。区間の途中では上下の境界の割合を表示します。小数第2位を四捨五入しているため、少人数の区間では差が見えないことがあります。</p>
+<p>母集団は国内公開テストの1回分です。受験回やIPテストでは分布が変わります。公式ページの平均と分布で「2026年10月25日（午後）」を選択してください。</p>
+<a href="https://www.iibc-global.org/toeic/official_data/lr/data_avelist.html">IIBC 公開テスト平均スコア・スコア分布一覧</a>
+</section>
+<script defer src="/toeic-percentile/rank.js"></script>
+<nav class="seo-cluster" aria-label="関連統計"><h2>英語力の統計と診断</h2><ul><li><a href="/japan-english-ranking/">日本人の英語力は世界何位？EF EPI 2026</a></li>
+<li><a href="/eiken/high-school-stats/">高校生の英検取得率は？2級相当の割合と調査の読み方</a></li>
+<li><a href="/eiken/pre1-level/">英検準1級はどれくらいすごい？高校生の目安と大学入試</a></li>
+<li><a href="/toeic-average-score/">TOEICの平均点</a></li></ul></nav>
+</main>
+<footer class="lx-hub-footer">
+  <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
+  <p class="lx-hub-footer__note">英検®は公益財団法人日本英語検定協会の登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。本ページはLexSophiaが独自に作成した非公式の学習コンテンツです。</p>
+  <div class="lx-hub-footer__nav">
+    <a href="/">TOEICトップ</a>
+    <a href="/teap/">TEAPトップ</a>
+    <a href="/eiken/">英検トップ</a>
+    <a href="/ielts/">IELTSトップ</a>
+    <a href="/privacy/">プライバシーポリシー・利用規約</a>
+  </div>
+  <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
+</footer>
+
+<script defer src="/assets/lexsophia-shell.js?v=12"></script>
+</body>
+</html>
