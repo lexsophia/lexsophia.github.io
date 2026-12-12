@@ -73,8 +73,24 @@
       const d = m.schedule(plan,date);
       const row = document.createElement('p');
       const title = document.createElement('strong');
-      title.textContent = date + '（' + '日月火水木金土'[new Date(date).getUTCDay()] + '）';
-      row.append(title, d.minutes ? d.phase + ' · ' + d.minutes + '分　' + d.tasks.map(([label,n]) => label+' '+n+'分').join(' ／ ') : '休み');
+      title.textContent = date.slice(5).replace('-','/') + '（' + '日月火水木金土'[new Date(date).getUTCDay()] + '）';
+      if (!d.minutes) {
+        const rest = document.createElement('span');
+        rest.className = 'sp-cal-rest';
+        rest.textContent = '休み';
+        row.append(title, rest);
+      } else {
+        const meta = document.createElement('span');
+        meta.className = 'sp-cal-meta';
+        const badge = document.createElement('span');
+        badge.className = 'sp-cal-badge';
+        badge.textContent = d.phase + ' · ' + d.minutes + '分';
+        const detail = document.createElement('span');
+        detail.className = 'sp-cal-tasks';
+        detail.textContent = d.tasks.map(([label,n]) => label + ' ' + n + '分').join(' ／ ');
+        meta.append(badge, detail);
+        row.append(title, meta);
+      }
       el('calendar').append(row);
     }
     el('prev').disabled = !week;
@@ -90,10 +106,10 @@
     text('need',need ? Math.round(need*.8)+'〜'+Math.round(need*1.2)+'時間' : '目標到達済み');
     text('available',Math.floor(minutes/60)+'時間'+minutes%60+'分');
     const pace = Math.ceil(need*60/count);
-    text('pace', !need ? '今の実力を維持するための練習です。' : !count ? '試験までの学習日がありません。' :
-      '残りの学習日 '+count+'日。試算の中心値 '+need+'時間を確保するには、' +
-      (pace >= 1440 ? '1日分の時間を使っても足りません。目標や日程を見直しましょう。' :
-        '学習日あたり平均'+pace+'分。'+(minutes >= need*60 ? '今の設定で中心値を確保できます。' : '足りない場合は中間目標を設定しましょう。')));
+    text('pace', !need ? '現状維持の練習メニューです。' : !count ? '試験までの学習日がありません。' :
+      '残り'+count+'日 · 1日平均'+pace+'分必要' +
+      (pace >= 1440 ? '（目標・日程の見直し推奨）' :
+        minutes >= need*60 ? '（今の設定で達成圏内）' : '（不足分は段階目標がおすすめ）'));
     text('phase', d.minutes ? '今日の'+d.phase+' · '+d.minutes+'分' : '今日は休みです');
     el('tasks').replaceChildren();
     for (const [label,n,href] of d.tasks) {

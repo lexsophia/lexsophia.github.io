@@ -65,7 +65,7 @@
   <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · STUDY PLANNER</p>
     <h1>TOEIC 学習プランナー</h1>
-    <p class="lead">試験前日までに何時間取れる？ 平日と土日の空き時間を、毎日の練習メニューに変えます。</p>
+    <p class="lead">平日と土日の空き時間から、毎日のメニューを自動作成。</p>
     <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320">
   </section>
   <form id="planner" class="sheet">
@@ -81,7 +81,7 @@
       <label>土日（分／日）<input required id="weekend" type="number" min="0" max="720" value="120" inputmode="numeric"></label>
       <label>試験日（明日から730日以内）<input required id="exam" type="date"></label>
     </div>
-    <p>点数は5点刻み。Readingは総合点からListeningを引いて計算します。休む曜日の時間は0分にしてください。</p>
+    <p class="sp-hint">5点刻み · 休む曜日は0分</p>
     <button class="btn" id="submit-plan" type="submit">学習計画を作る →</button>
     <p id="error" role="alert"></p>
   </form>
@@ -107,22 +107,21 @@
     <p id="pace"></p>
     <h3 id="phase"></h3>
     <div id="tasks"></div>
-    <p>各項目から練習を開けます。解き直す問題がない場合は「今日の5問」の解説を確認しましょう。時間は配分の目安です。学習時間の自動計測は行いません。</p>
-    <div class="actions"><button class="btn" id="save">この計画を保存</button><button id="print">表示週を印刷・PDF保存</button></div>
+    <p class="sp-hint">タップで演習へ · 時間は目安です</p>
+    <div class="actions"><button class="btn" id="save">この計画を保存</button><button id="print">印刷・PDF</button></div>
     <p id="saved-message" role="status"></p>
-    <p>このブラウザだけに保存し、ホームに当日の配分を表示します。診断の目標や受験日設定は変更しません。</p>
     <div class="actions"><button id="prev">← 前の7日</button><button id="next">次の7日 →</button></div>
     <div id="calendar" aria-live="polite"></div>
   </section>
   <p id="notice" role="status"></p>
   <button id="remove" hidden>保存した計画を削除</button>
   <section class="section">
-    <h2>勉強時間の計算方法</h2>
-    <p>LexSophia独自の計画用の仮定です。10点あたり600点未満で21時間、600〜729点で24時間、730〜849点で28時間、850点以上で36時間として区間ごとに合計し、時間単位に丸めます。表示幅はその値の±20%で、研究に基づく信頼区間や達成保証ではありません。</p>
-    <p>例えば600点から730点なら、130点分で312時間。90日間毎日1時間だと確保できるのは90時間です。差が大きい場合は、目標を段階に分けて再診断しましょう。</p>
-    <h2>学習計画の使い方</h2>
-    <p>最初の35%は語彙と短い問題、その後は実戦演習を重視します。最後の7日間は期間の長さにかかわらず復習を増やします。総合診断から取り込む場合は正答率が低いPartを優先し、L・Rの点差も配分に反映します。保存後は毎日、試験前日までの残り枠を表示します。学習量の試算を更新するには現在点を更新してください。</p>
-    <p><a href="/?mode=quick">20問で現在地を診断</a> ／ <a href="/toeic-study-hours/">勉強時間から期間を逆算</a> ／ <a href="/articles/diagnosis-to-study-plan/">復習の進め方</a></p>
+    <details class="sp-details">
+      <summary>勉強時間の試算ルール・使い方</summary>
+      <p>10点あたり600点未満で21時間、600〜729点で24時間、730〜849点で28時間、850点以上で36時間として区間ごとに合計し、±20%の幅で試算しています（達成保証ではありません）。</p>
+      <p>前半35%は語彙・短文、後半は実戦演習、直前7日は復習を優先します。保存するとホームに今日のメニューが表示されます。</p>
+      <p><a href="/?mode=quick">20問で現在地を診断 →</a> ／ <a href="/toeic-study-hours/">勉強時間から期間を逆算 →</a> ／ <a href="/articles/diagnosis-to-study-plan/">復習の進め方 →</a></p>
+    </details>
   </section>
 </main>
 <script src="/study-planner/model.js"></script>
