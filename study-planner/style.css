@@ -94,32 +94,34 @@
 }
 
 .numbers div {
-  background: var(--tint-blue-bg);
-  border: 1px solid rgba(0, 88, 184, 0.16);
-  border-radius: 18px;
-  padding: 16px 18px;
-  font-size: 13px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 20px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--ink-blue);
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
 }
 
 .numbers div:nth-child(2) {
-  background: var(--tint-mint-bg);
-  border-color: rgba(0, 122, 90, 0.16);
-  color: var(--ink-mint);
+  background: var(--tint-blue-bg);
+  border-color: rgba(0, 88, 184, 0.16);
+  color: var(--ink-blue);
 }
 
 .numbers strong {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
   font-family: var(--font-num);
-  color: var(--ink-blue);
-  font-size: clamp(21px, 3vw, 30px);
-  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+  font-size: clamp(24px, 3.2vw, 32px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
 }
 
 .numbers div:nth-child(2) strong {
-  color: var(--ink-mint);
+  color: var(--ink-blue);
 }
 
 #tasks {
@@ -173,14 +175,15 @@
 }
 
 #pace {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--tint-amber-bg);
-  color: var(--ink-amber) !important;
+  display: block;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink-secondary) !important;
   font-size: 13px !important;
   font-weight: 700;
-  margin: 4px 0 16px !important;
+  margin: 0 0 18px !important;
 }
 
 #calendar {
