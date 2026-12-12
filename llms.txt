@@ -269,5 +269,10 @@
 - [日本人の英語力は世界何位？EF EPI 2026](https://mylexsophia.com/japan-english-ranking/)
 - [TOEICは上位何％？スコア分布診断](https://mylexsophia.com/toeic-percentile/)
 
+## 留学・就活・試験選び
+- [交換留学のIELTSは何点必要？技能別スコア確認](https://mylexsophia.com/study-abroad-ielts/)
+- [就活でTOEICの証明書はどう出す？提出前チェック](https://mylexsophia.com/toeic-score-submission/)
+- [英語資格はどれを受ける？3問で試験選び診断](https://mylexsophia.com/exam-selector/)
+
 ## サイトマップ
 - [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)

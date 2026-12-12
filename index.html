@@ -678,7 +678,7 @@
           <img class="pwa-card__icon" src="/apple-touch-icon.png" alt="" width="80" height="80" loading="lazy">
           <div>
             <p class="pwa-card__title">ホーム画面にLexSophiaを追加</p>
-            <p class="pwa-card__sub" id="pwa-install-sub">アプリアイコンから1タップで毎日の1問・単語帳を起動できます。</p>
+            <p class="pwa-card__sub" id="pwa-install-sub">アプリアイコンから1タップで毎日の5問・単語帳を起動できます。</p>
           </div>
         </div>
         <div class="pwa-card__right">
@@ -691,23 +691,24 @@
     <section class="home-micro" aria-labelledby="micro-title">
       <div class="learning-head">
         <div>
-          <h2 id="micro-title">スキマ1分トレーニング</h2>
+          <h2 id="micro-title">スキマ時間トレーニング</h2>
         </div>
       </div>
 
       <div class="trainer-duo-grid">
-        <!-- Daily 30-Second Part 5 Challenge -->
+        <!-- Daily Part 5 Challenge -->
         <div class="daily-card" id="daily-quiz-card" aria-labelledby="daily-quiz-label">
           <div class="daily-head">
             <div class="daily-badges">
-              <span class="daily-kicker" id="daily-quiz-label">✦ 今日の1問 · 30秒チャレンジ</span>
+              <span class="daily-kicker" id="daily-quiz-label">✦ 今日の5問 · 1問約30秒</span>
               <span class="daily-focus" id="daily-quiz-focus">Part 5</span>
               <span class="daily-done-pill" id="daily-quiz-done" hidden>今日クリア ✓</span>
             </div>
             <img class="daily-owl" id="daily-quiz-owl" src="img/owl-pink.png" alt="" width="236" height="320" loading="lazy" decoding="async">
           </div>
-          <p class="daily-stem" id="daily-quiz-stem"></p>
-          <div class="daily-choices" id="daily-quiz-choices" role="group" aria-label="今日の1問の選択肢"></div>
+          <p id="daily-progress" aria-live="polite" style="font-size:14px;margin:8px 0"></p>
+          <p tabindex="-1" class="daily-stem" id="daily-quiz-stem"></p>
+          <div class="daily-choices" id="daily-quiz-choices" role="group" aria-label="今日の5問の選択肢"></div>
           <div class="daily-feedback" id="daily-quiz-feedback" hidden>
             <div class="daily-fb-head">
               <span class="daily-fb-status" id="daily-fb-status"></span>
@@ -838,6 +839,7 @@
             <li><a href="/toeic-mock-tracker/">TOEIC 模試スコア記録・弱点判定</a></li>
             <li><a href="/teap/">TEAP（通常版）対策・Reading 60問無料演習</a></li>
             <li><a href="/score-gap/">CEFRと大学別基準までの不足点を診断</a></li>
+            <li><a href="/exam-selector/">どの英語資格を受ける？3問で試験選び診断</a></li>
             <li><a href="/toeic-eiken-ielts/">TOEIC・英検・IELTS・CEFR比較換算表</a></li>
             <li><a href="/eiken/cse-calculator/">英検 CSEスコア計算・合格判定シミュレーター</a></li>
             <li><a href="/ielts/band-calculator/">IELTS Bandスコア計算・素点換算シミュレーター</a></li>
@@ -2248,7 +2250,7 @@ Object.assign(LISTENING_BOOK_MAP, {
   elite:        { photo:'official13', response:'official13', conversation:'shikoMock', talk:'official13' }
 });
 </script>
-<script src="/assets/lexsophia-home.js?v=4"></script>
+<script src="/assets/lexsophia-home.js?v=5"></script>
 
 <!-- Listening pool v19: 60 questions, random 20-question form -->
 <!-- ============================================================ -->

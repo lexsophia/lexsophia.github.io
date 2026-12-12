@@ -1113,7 +1113,7 @@ function refreshResultGoalCoaches() {
   if (goalCoachContexts.audio) updateGoalCoachCard('audio', goalCoachContexts.audio);
 }
 
-/* ---------- Daily 1-Question Part 5 Challenge (Home) ---------- */
+/* ---------- Daily 5-Question Part 5 Challenge (Home) ---------- */
 
 let currentDailyQuestion = null;
 
@@ -1144,9 +1144,7 @@ function renderDailyQuizQuestion(q, preselectedChoice = null) {
     box.appendChild(btn);
   });
 
-  const saved = readStored(STORAGE_KEYS.daily, null);
-  const today = localDateKey(new Date());
-  $('daily-quiz-done').hidden = !(saved && saved.date === today);
+  refreshDailyProgress();
   $('daily-quiz-owl').src = 'img/owl-pink.png';
   $('daily-quiz-feedback').hidden = true;
   $('daily-quiz-feedback').classList.remove('is-miss');
@@ -1168,7 +1166,7 @@ function answerDailyQuiz(chosenIdx, persistAndRecord = true) {
 
   const isCorrect = chosenIdx === q.answer;
   $('daily-quiz-owl').src = isCorrect ? 'img/owl-amber.png' : 'img/owl-violet.png';
-  $('daily-quiz-done').hidden = false;
+
 
   const fb = $('daily-quiz-feedback');
   fb.classList.toggle('is-miss', !isCorrect);
@@ -1185,44 +1183,82 @@ function answerDailyQuiz(chosenIdx, persistAndRecord = true) {
 
   if (persistAndRecord) {
     const today = localDateKey(new Date());
-    const prev = readStored(STORAGE_KEYS.daily, null);
-    if (!prev || prev.date !== today) {
-      writeStored(STORAGE_KEYS.daily, { date: today, qId: q.id, choice: chosenIdx });
+    if (today !== dailyDate) return loadDailySet();
+    if (!dailyBonus) {
+      dailyAnswers.push({ qId: q.id, choice: chosenIdx });
+      writeStored(STORAGE_KEYS.daily, { date: today, ...dailyAnswers[0], answers: dailyAnswers });
     }
     if (typeof addWeeklyExtraCount === 'function') addWeeklyExtraCount(1);
     recordStudyActivity();
     refreshHomeLearning();
+    refreshDailyProgress();
   }
+}
+
+let dailyDate = '';
+let dailySet = [];
+let dailyAnswers = [];
+let dailyBonus = false;
+
+function refreshDailyProgress() {
+  if (!dailySet.length) return;
+  const count = dailyAnswers.length;
+  const done = count === dailySet.length;
+  const correct = dailyAnswers.filter((a, i) => a.choice === dailySet[i].answer).length;
+  const days = daysUntilDateKey(getSavedExamDate());
+  const exam = days === 0 ? ' · 今日が試験日' : days > 0 ? ` · 試験まであと${days}日` : '';
+  $('daily-progress').textContent = `${count}/${dailySet.length}問回答 · ${correct}問正解 · ${getStreakStats().streak}日連続${exam}`;
+  $('daily-quiz-done').hidden = !done;
+  $('daily-quiz-label').textContent = dailyBonus ? '✦ 追加練習' : '✦ 今日の5問';
+  $('btn-daily-another').textContent = done ? '追加でもう1問 ↻' : '次の問題へ →';
+}
+
+function loadDailySet() {
+  dailyDate = localDateKey(new Date());
+  dailyBonus = false;
+  const pool = QUESTION_BANK.filter(q => q.part === 5);
+  if (!pool.length) return;
+  const saved = readStored(STORAGE_KEYS.daily, null);
+  // The previous one-question format stores the first answer directly.
+  const entries = saved?.date === dailyDate ? (Array.isArray(saved.answers) ? saved.answers : [saved]) : [];
+  dailySet = [];
+  dailyAnswers = [];
+  for (const entry of entries.slice(0, 5)) {
+    const q = pool.find(item => item.id === entry?.qId);
+    if (!q || dailySet.includes(q) || !Number.isInteger(entry.choice) || !q.choices[entry.choice]) break;
+    dailySet.push(q);
+    dailyAnswers.push(entry);
+  }
+  const start = hashDateString(dailyDate) % pool.length;
+  for (let i = 0; i < pool.length && dailySet.length < 5; i++) {
+    const q = pool[(start + i) % pool.length];
+    if (!dailySet.includes(q)) dailySet.push(q);
+  }
+  const next = dailySet[dailyAnswers.length];
+  if (next) renderDailyQuizQuestion(next);
+  else renderDailyQuizQuestion(dailySet.at(-1), dailyAnswers.at(-1).choice);
 }
 
 function initDailyQuiz() {
   if (!$('daily-quiz-card')) return;
-  const part5Pool = QUESTION_BANK.filter(q => q.part === 5);
-  if (!part5Pool.length) return;
-
-  const today = localDateKey(new Date()) || '2026-01-01';
-  const saved = readStored(STORAGE_KEYS.daily, null);
-  let initialQ = null;
-  let initialChoice = null;
-
-  if (saved && saved.date === today && saved.qId) {
-    initialQ = part5Pool.find(q => q.id === saved.qId) || null;
-    if (initialQ && Number.isInteger(saved.choice)) initialChoice = saved.choice;
-  }
-  if (!initialQ) {
-    initialQ = part5Pool[hashDateString(today) % part5Pool.length];
-  }
-  renderDailyQuizQuestion(initialQ, initialChoice);
-
-  const anotherBtn = $('btn-daily-another');
-  if (anotherBtn) {
-    anotherBtn.addEventListener('click', () => {
-      const candidates = part5Pool.filter(q => !currentDailyQuestion || q.id !== currentDailyQuestion.id);
-      const nextQ = (candidates.length ? candidates : part5Pool)[Math.floor(Math.random() * (candidates.length || part5Pool.length))];
-      $('daily-quiz-label').textContent = '✦ 今日の1問 · おかわり演習';
-      renderDailyQuizQuestion(nextQ, null);
-    });
-  }
+  loadDailySet();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && dailyDate !== localDateKey(new Date())) loadDailySet();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === STORAGE_KEYS.daily || event.key === null) loadDailySet();
+  });
+  $('btn-daily-another').addEventListener('click', () => {
+    if (dailyDate !== localDateKey(new Date())) return loadDailySet();
+    const next = dailySet[dailyAnswers.length];
+    if (next) renderDailyQuizQuestion(next);
+    else {
+      dailyBonus = true;
+      const pool = QUESTION_BANK.filter(q => q.part === 5 && q !== currentDailyQuestion);
+      renderDailyQuizQuestion(pool[Math.floor(Math.random() * pool.length)]);
+    }
+    $('daily-quiz-stem').focus();
+  });
   const part5Btn = $('btn-daily-part5');
   if (part5Btn) {
     part5Btn.addEventListener('click', () => startListeningPractice(5));
@@ -6930,6 +6966,7 @@ function daysUntilDateKey(dateKey) {
 }
 
 function refreshExamCountdown() {
+  refreshDailyProgress();
   const badge = $('home-exam-badge');
   const advice = $('home-exam-advice');
   const calBtn = $('btn-exam-cal');
@@ -6975,7 +7012,7 @@ function refreshExamCountdown() {
   } else {
     badge.classList.add('is-set');
     badge.textContent = `試験日まで あと ${diff}日（${dateKey}）`;
-    advice.textContent = '基礎養成期：毎日の「今日の1問」＋「スピード単語帳10語」で連続学習ストリークを伸ばすのが最短ルートです。';
+    advice.textContent = '基礎養成期：毎日の「今日の5問」＋「スピード単語帳10語」で連続学習ストリークを伸ばすのが最短ルートです。';
     advice.hidden = false;
   }
 }
@@ -7004,7 +7041,7 @@ function downloadExamStudyIcs() {
     `DTEND:${startDateCompact}T201000`,
     `RRULE:FREQ=DAILY;UNTIL=${compactExam}T235959`,
     `SUMMARY:LexSophia 毎日10分TOEIC演習${goalLabel}`,
-    'DESCRIPTION:今日の1問＆スピード単語帳で連続学習をキープ！ https://mylexsophia.com/',
+    'DESCRIPTION:今日の5問＆スピード単語帳で連続学習をキープ！ https://mylexsophia.com/',
     'END:VEVENT',
     'END:VCALENDAR'
   ].join('\r\n');
@@ -8163,7 +8200,7 @@ function renderStudyHeatmap() {
       `</div>`
     : `<div class="streak-nudge">` +
         `<p class="streak-nudge__text">${streak.streak > 0 ? `今日1問解くと <strong>${nextStreak}日連続</strong> をキープできます` : 'まずは30秒の1問から連続記録をスタート'}</p>` +
-        `<button type="button" class="streak-nudge__btn" id="btn-streak-daily-go">今日の1問を解く →</button>` +
+        `<button type="button" class="streak-nudge__btn" id="btn-streak-daily-go">今日の5問を解く →</button>` +
       `</div>`;
 
   const todayMeta = dayMetaMap[todayKey] || { dateText: '今日', statusText: '未学習', isStudied: false };
