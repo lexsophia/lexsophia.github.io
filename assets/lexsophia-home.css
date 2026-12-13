@@ -236,7 +236,7 @@
   .hero-yoom {
     position: relative; z-index: 2;
     max-width: 1400px; margin: 0 auto;
-    padding: clamp(20px, 2.8vw, 34px) clamp(22px, 5vw, 56px) clamp(56px, 5.5vw, 76px);
+    padding: clamp(54px, 7vw, 96px) clamp(22px, 5vw, 56px) clamp(68px, 7.5vw, 96px);
   }
   .hero-title {
     margin: 0 auto; text-align: center;
@@ -247,8 +247,8 @@
   .hero-title .nb { white-space: nowrap; }
 
   .hero-arena {
-    position: relative; margin-top: clamp(22px, 3.2vw, 36px);
-    min-height: 256px;
+    position: relative; margin-top: clamp(36px, 5vw, 54px);
+    min-height: 270px;
   }
 
   /* Center Prompt Box (exact Yoom 713px proportion) */
@@ -309,7 +309,7 @@
   .hero-mode-summary {
     margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-secondary); line-height: 1.45;
   }
-  .hero-box-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-left: auto; }
+  .hero-box-actions { display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
   .hero-part-link {
     background: none; border: 0; padding: 6px 4px; margin: 0;
     font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink-secondary);
@@ -358,11 +358,11 @@
   .hero-orb--5 { top: 162px; left: 48px; width: 58px; height: 58px; color: var(--pop-violet); animation-delay: 1.0s; }
   .hero-orb--6 { top: 186px; right: 24px; width: 52px; height: 52px; color: #e09600; animation-delay: 1.6s; }
 
-  /* 4-Owl Mascot Lineup directly beneath the White Command Box */
+  /* 4-Owl Mascot Lineup directly beneath the White Command Box (1:1 with TEAP .lx-hero-owls) */
   .hero-owls {
     position: relative; z-index: 3;
-    width: min(100%, 500px);
-    margin: 14px auto 0;
+    width: min(100%, 640px);
+    margin: 22px auto 0;
     padding: 0 12px;
     pointer-events: none;
     user-select: none;
@@ -1056,7 +1056,7 @@
     .hero-box-foot { padding-top: 16px; gap: 12px; }
     .hero-box-meta { display: none; }
     .hero-mode-summary { width: 100%; font-size: 12.5px; text-align: center; }
-    .hero-box-actions { width: 100%; align-items: center; }
+    .hero-box-actions { width: 100%; flex-direction: column; align-items: center; }
     .hero-send-btn { width: 100%; height: 50px; font-size: 15px; }
     .hero-part-link { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; }
     .home-deck { border-radius: 38px 38px 0 0; margin-top: -12px; }
