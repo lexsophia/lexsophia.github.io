@@ -3832,17 +3832,18 @@
 #week-report small { color: var(--ink-muted); }
 
 #planner-today { display: grid; gap: 10px; }
-#planner-today > strong { font-size: 15px; color: var(--ink-primary); letter-spacing: -0.01em; }
-#planner-today > p {
-  display: inline-flex;
-  width: fit-content;
+#planner-today > p:first-child {
   margin: 0 !important;
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--tint-mint-bg);
-  color: var(--ink-mint) !important;
-  font-size: 12px !important;
+  font-size: 15.5px !important;
   font-weight: 700;
+  color: var(--ink-primary) !important;
+  letter-spacing: -0.02em;
+}
+#planner-today > p:not(:first-child) {
+  margin: 0 0 2px !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  color: var(--ink-muted) !important;
 }
 
 #planner-today progress,
