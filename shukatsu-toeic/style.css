@@ -1,0 +1,616 @@
+/* ============================================================
+   LexSophia Shukatsu TOEIC Reverse-Lookup Finder UI
+   Yoom Bento + Soft Violet & Dark Monochrome Brand System
+   ============================================================ */
+
+/* Form inside .lx-command-box */
+#shk-finder {
+  display: grid;
+  gap: 10px;
+}
+
+.shk-core-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#shk-finder label {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #424a53;
+  background: #f6f8fa;
+  border: 1px solid #e6ebf0;
+  border-radius: 14px;
+  padding: 9px 11px;
+}
+
+#shk-finder :is(input, select) {
+  font-family: var(--font-num, 'Geist', 'Noto Sans JP', sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #24292f;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 10px;
+  padding: 7px 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#shk-finder :is(input, select):focus {
+  outline: 2px solid #5f22d9;
+  outline-offset: 1px;
+  border-color: #5f22d9;
+}
+
+/* Quick Score Preset Pills */
+.shk-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.shk-presets__label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #636c76;
+  margin-right: 2px;
+}
+
+.shk-preset-btn {
+  appearance: none;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-family: var(--font-num, 'Geist', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.shk-preset-btn:hover {
+  border-color: #c4b5fd;
+  background: #f5f3ff;
+  color: #5f22d9;
+}
+
+.shk-preset-btn.is-active {
+  background: #24292f;
+  border-color: #24292f;
+  color: #ffffff;
+}
+
+/* Extra Filters Collapsible */
+.shk-more {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #f6f8fa;
+  border: 1px solid #e6ebf0;
+}
+
+.shk-more > summary {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #636c76;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.shk-more__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.shk-more__grid label {
+  background: #ffffff;
+  padding: 8px 10px;
+}
+
+.shk-check {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px !important;
+  color: #24292f !important;
+  grid-column: 1 / -1;
+}
+
+.shk-check input[type="checkbox"] {
+  width: 17px !important;
+  height: 17px;
+  margin: 0;
+  padding: 0 !important;
+  flex-shrink: 0;
+  accent-color: #5f22d9;
+}
+
+.shk-cmd-foot {
+  margin-top: 2px;
+}
+
+/* ============================================================
+   Score Evaluation Summary Strip (Dark Monochrome + Soft Violet)
+   ============================================================ */
+.shk-summary-card {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #242a35 0%, #171b24 100%);
+  color: #ffffff;
+  margin-bottom: 20px;
+  box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.35);
+}
+
+.shk-summary-card .shk-summary__kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d8ccff;
+  margin: 0 0 6px;
+}
+
+.shk-summary-card h2.shk-summary__headline {
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.shk-summary-card .shk-summary__desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.shk-summary__right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.shk-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.shk-kpi {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 14px;
+  padding: 10px 10px;
+  text-align: center;
+}
+
+.shk-kpi__num {
+  display: block;
+  font-family: var(--font-num, 'Geist', sans-serif);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.shk-kpi__num--pass {
+  color: #6ee7b7;
+}
+
+.shk-kpi__num--near {
+  color: #d8ccff;
+}
+
+.shk-kpi__label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-top: 3px;
+}
+
+.shk-summary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shk-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.shk-action-btn--primary {
+  background: #ffffff;
+  color: #171b24;
+}
+
+.shk-action-btn--primary:hover {
+  background: #f0ebff;
+  color: #4c1d95;
+  transform: translateY(-1px);
+}
+
+.shk-action-btn--ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.shk-action-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ============================================================
+   Filter Tabs & Status Bar
+   ============================================================ */
+.shk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.shk-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: #f1f5f9;
+  border-radius: 14px;
+}
+
+.shk-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.shk-tab:hover {
+  color: #1e293b;
+}
+
+.shk-tab.is-active {
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.shk-count-note {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ============================================================
+   Company Result Cards Grid
+   ============================================================ */
+.shk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.shk-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 20px 18px;
+  background: #ffffff;
+  border: 1px solid #e6ebf0;
+  border-radius: 20px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.shk-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.18);
+  transform: translateY(-1px);
+}
+
+.shk-card--pass {
+  border-top: 3px solid #10b981;
+}
+
+.shk-card--near {
+  border-top: 3px solid #7c3aed;
+}
+
+.shk-card--gap {
+  border-top: 3px solid #94a3b8;
+}
+
+.shk-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shk-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shk-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.shk-pill--industry {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.shk-pill--type {
+  background: #f5f3ff;
+  color: #5f22d9;
+}
+
+.shk-status {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.shk-status--pass {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.shk-status--near {
+  background: #f0ebff;
+  color: #5f22d9;
+}
+
+.shk-status--gap {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.shk-card__title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 8px 0 6px;
+  line-height: 1.35;
+}
+
+.shk-card__summary {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+/* Score Gauge Bar inside Card */
+.shk-gauge {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 14px;
+  padding: 11px 13px;
+}
+
+.shk-gauge__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  margin-bottom: 7px;
+  color: #475569;
+}
+
+.shk-gauge__row strong {
+  font-family: var(--font-num, 'Geist', sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.shk-gauge__track {
+  position: relative;
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.shk-gauge__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.shk-gauge__fill--pass {
+  background: #10b981;
+}
+
+.shk-gauge__fill--near {
+  background: #7c3aed;
+}
+
+.shk-gauge__fill--gap {
+  background: #64748b;
+}
+
+.shk-gauge__sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.shk-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.shk-card__tip {
+  font-size: 11.5px;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.shk-save-btn {
+  flex-shrink: 0;
+  appearance: none;
+  border: 1px solid #d0d7de;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.shk-save-btn:hover {
+  border-color: #7c3aed;
+  color: #5f22d9;
+}
+
+.shk-save-btn.is-saved {
+  background: #24292f;
+  border-color: #24292f;
+  color: #ffffff;
+}
+
+.shk-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 20px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 18px;
+  color: #475569;
+  font-size: 14px;
+}
+
+/* Soft Violet Industry Overview Bento */
+.shk-industry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.shk-industry-box {
+  background: linear-gradient(180deg, #f8f6ff 0%, #ffffff 100%);
+  border: 1px solid #e7e0ff;
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+
+.shk-industry-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.shk-industry-box h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.shk-industry-box__range {
+  font-family: var(--font-num, 'Geist', sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  color: #5f22d9;
+  background: #f0ebff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.shk-industry-box p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .shk-summary-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .shk-grid,
+  .shk-industry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .shk-core-grid,
+  .shk-more__grid {
+    grid-template-columns: 1fr;
+  }
+  .shk-card__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
