@@ -62,50 +62,50 @@
   function evaluateTier(score) {
     if (score >= 900) {
       return {
-        kicker: `TOEIC ${score}点 · トップクラス（上位約4%）`,
-        headline: '外資系・総合商社を含め、ほぼ全業界で英語力が武器になる水準',
-        desc: 'スコア面での足切りリスクはほぼありません。外資系や商社志望なら、英語面接・ケース対策や専門スキルの発信に時間を配分しましょう。'
+        kicker: `TOEIC ${score}点 · 上位約4%`,
+        headline: '外資系・総合商社を含め、全業界で武器になる水準',
+        desc: 'スコア面の足切りリスクはほぼありません。英語面接やケース対策に注力できます。'
       };
     }
     if (score >= 860) {
       return {
-        kicker: `TOEIC ${score}点 · 国際業務レベル（上位約8%）`,
-        headline: '外資系・総合商社・大手グローバル枠で明確に評価される水準',
-        desc: '多くの企業の選考目安・昇進基準をクリアしています。外資戦略コンサルや投資銀行を狙う場合は、実践的な英語コミュニケーション力も並行して磨きましょう。'
+        kicker: `TOEIC ${score}点 · 上位約8%`,
+        headline: '外資系・総合商社・グローバル枠で高く評価される水準',
+        desc: '多くの選考目安・昇進基準をクリア。外資難関は実践的な英語面接対策へ進みましょう。'
       };
     }
     if (score >= 800) {
       return {
-        kicker: `TOEIC ${score}点 · グローバル基準クリア`,
-        headline: '楽天・大手グローバル企業・総合商社の目安ラインに到達',
-        desc: '履歴書・ESで強力なアピール材料になるスコアです。志望度が特に高い外資系・五大商社に向けて、あと60〜100点上乗せするとさらに盤石になります。'
+        kicker: `TOEIC ${score}点 · グローバル基準`,
+        headline: '楽天・大手グローバル企業・総合商社の目安に到達',
+        desc: '履歴書で明確な強みになる水準です。五大商社・外資上位なら860点超でさらに盤石になります。'
       };
     }
     if (score >= 730) {
       return {
-        kicker: `TOEIC ${score}点 · 大手選考・昇進の安心ライン`,
-        headline: '大手メーカー・金融・国家公務員（+25点）など幅広い業界で強みになる水準',
-        desc: 'ビジネス基礎英語力ありと評価される定番ラインです。総合商社や外資系を狙う場合は、800点突破を次のマイルストーンに設定しましょう。'
+        kicker: `TOEIC ${score}点 · 大手選考の安心ライン`,
+        headline: '大手メーカー・金融・公務員（+25点）で強みになる水準',
+        desc: 'ビジネス基礎英語ありと評価される定番ライン。商社・外資を狙うなら次目標は800点です。'
       };
     }
     if (score >= 700) {
       return {
-        kicker: `TOEIC ${score}点 · 選考で好印象を与える水準`,
-        headline: '多くの大手企業・エアライン・IT企業で履歴書に堂々と書ける水準',
-        desc: '就活生の平均を大きく上回っています。あと30点で「730点」、あと100点で「800点」の壁を越えられるため、短期集中で伸ばすリターンが非常に大きいゾーンです。'
+        kicker: `TOEIC ${score}点 · 選考で好印象`,
+        headline: '多くの大手企業・航空・ITで堂々と書ける水準',
+        desc: 'あと30点で730点、あと100点で800点の壁。短期集中で伸ばすリターンが大きいゾーンです。'
       };
     }
     if (score >= 600) {
       return {
-        kicker: `TOEIC ${score}点 · 履歴書記載のスタートライン`,
-        headline: '大手メーカー・インフラ・航空（CA）・公務員（+15点）の目安に到達',
-        desc: '履歴書・ESに記載できる基準をクリアしています。競争率の高い大手人気企業で差別化するには、まず700〜730点を目指すのが最も効果的です。'
+        kicker: `TOEIC ${score}点 · 履歴書スタートライン`,
+        headline: '大手メーカー・インフラ・CA・公務員（+15点）の目安に到達',
+        desc: '履歴書に記載できる基準をクリア。人気企業での差別化に向けて、まず700〜730点を目指しましょう。'
       };
     }
     return {
       kicker: `TOEIC ${score}点 · 基礎固めフェーズ`,
-      headline: 'まずは履歴書に書ける「600点」突破を最優先の目標に',
-      desc: '現在のスコアは伸びしろが最も大きいゾーンです。Part 5の頻出文法とPart 2の応答パターンを押さえるだけでも、1〜2ヶ月で+100点以上のジャンプアップが狙えます。'
+      headline: 'まずは履歴書に書ける「600点」突破が最優先',
+      desc: '伸びしろが最も大きいゾーンです。Part 5とPart 2から固めると1〜2ヶ月で+100点が狙えます。'
     };
   }
 
@@ -227,24 +227,18 @@
             <p class="shk-card__summary">${escapeHtml(item.summary)}</p>
           </div>
 
-          <div class="shk-gauge">
-            <div class="shk-gauge__row">
-              <span>目安ライン <strong>${item.minScore}点</strong></span>
-              <span>強み・目標 <strong>${item.targetScore}点</strong></span>
+          <div class="shk-card__bottom">
+            <div class="shk-gauge">
+              <div class="shk-gauge__row">
+                <span>目安 <strong>${item.minScore}</strong> / 目標 <strong>${item.targetScore}点</strong></span>
+                <span class="shk-gauge__delta">${score >= item.targetScore ? '目標クリア' : `目標まであと${item.targetScore - score}点`}</span>
+              </div>
+              <div class="shk-gauge__track" aria-hidden="true">
+                <div class="shk-gauge__fill shk-gauge__fill--${item.state}" style="width:${fillPct}%"></div>
+              </div>
             </div>
-            <div class="shk-gauge__track" aria-hidden="true">
-              <div class="shk-gauge__fill shk-gauge__fill--${item.state}" style="width:${fillPct}%"></div>
-            </div>
-            <div class="shk-gauge__sub">
-              <span>現在 ${score}点</span>
-              <span>${score >= item.targetScore ? '目標水準クリア' : `目標まであと ${item.targetScore - score}点`}</span>
-            </div>
-          </div>
-
-          <div class="shk-card__foot">
-            <p class="shk-card__tip">${escapeHtml(item.tip)}</p>
             <button type="button" class="shk-save-btn${isSaved ? ' is-saved' : ''}" data-save-id="${escapeHtml(item.id)}">
-              ${isSaved ? '保存済み' : '志望リストに保存'}
+              ${isSaved ? '保存済み' : '保存'}
             </button>
           </div>
         </article>

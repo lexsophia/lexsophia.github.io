@@ -428,34 +428,55 @@
 }
 
 .shk-card__summary {
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 12.5px;
+  line-height: 1.55;
   color: #475569;
   margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* Score Gauge Bar inside Card */
+/* Compact Bottom Row: Gauge + Save Button */
+.shk-card__bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 2px;
+}
+
 .shk-gauge {
+  flex: 1;
+  min-width: 0;
   background: #f8fafc;
   border: 1px solid #eef2f6;
-  border-radius: 14px;
-  padding: 11px 13px;
+  border-radius: 12px;
+  padding: 9px 12px;
 }
 
 .shk-gauge__row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 12px;
-  margin-bottom: 7px;
+  gap: 8px;
+  font-size: 11.5px;
+  margin-bottom: 6px;
   color: #475569;
 }
 
 .shk-gauge__row strong {
   font-family: var(--font-num, 'Geist', sans-serif);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   color: #1e293b;
+}
+
+.shk-gauge__delta {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  white-space: nowrap;
 }
 
 .shk-gauge__track {
