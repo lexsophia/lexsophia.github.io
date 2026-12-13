@@ -4539,10 +4539,8 @@
   margin-bottom: 22px;
 }
 .yb-stage--dark {
-  background: radial-gradient(circle at 80% 15%, rgba(125, 59, 255, 0.34), transparent 55%),
-              radial-gradient(circle at 18% 85%, rgba(25, 198, 236, 0.25), transparent 55%),
-              rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 /* Yoom Flow Chain inside Admissions Bento */
@@ -4708,8 +4706,8 @@
   margin-top: 3px;
   padding: 2px 7px;
   border-radius: var(--radius-pill);
-  background: var(--tint-violet-bg);
-  color: var(--ink-violet);
+  background: #f1f5f9;
+  color: #475569;
   font-size: 10px;
   font-weight: 800;
   white-space: nowrap;
