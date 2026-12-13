@@ -153,8 +153,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=10">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=19">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -169,17 +169,71 @@
     <header class="brandbar">
       <a class="wordmark" href="/">Lex<span>Sophia</span></a>
       <nav class="brand-nav" aria-label="ホームナビゲーション">
-        <a href="#today" class="brand-nav__keep">今日のメニュー</a>
-        <a href="#practice">Part別練習</a>
+        <div class="brand-dd" id="nav-popular-tools">
+          <button type="button" class="brand-dd__trigger" id="btn-popular-tools" aria-expanded="false" aria-haspopup="true" aria-controls="popular-tools-menu">
+            <span>人気ツール</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="brand-dd__menu" id="popular-tools-menu" hidden>
+            <a class="brand-dd__item" href="/admissions/">
+              <strong>大学入試・資格逆引き</strong>
+              <small>資格スコアから出願・加点できる大学を検索</small>
+            </a>
+            <a class="brand-dd__item" href="/toeic-score-calculator/">
+              <strong>TOEICスコア換算</strong>
+              <small>L/R正答数から予想スコアと不足問数を算出</small>
+            </a>
+            <a class="brand-dd__item" href="/toeic-percentile/">
+              <strong>TOEIC上位何％診断</strong>
+              <small>公式受験者データで今の立ち位置を判定</small>
+            </a>
+            <a class="brand-dd__item" href="/toeic-study-hours/">
+              <strong>勉強時間シミュレーター</strong>
+              <small>目標スコアまでの必要時間と達成日を逆算</small>
+            </a>
+            <a class="brand-dd__item" href="/score-gap/">
+              <strong>CEFR不足点診断</strong>
+              <small>次のCEFR・志望大基準まであと何点か確認</small>
+            </a>
+            <a class="brand-dd__item" href="/toeic-eiken-ielts/">
+              <strong>4試験比較・換算表</strong>
+              <small>TOEIC・英検・IELTS・TEAPを一括比較</small>
+            </a>
+            <a class="brand-dd__all" href="/tools/">全20種のツール一覧を見る →</a>
+          </div>
+        </div>
+        <a href="#practice">Part別演習</a>
         <a href="#analytics" class="brand-nav__keep">自己分析</a>
-        <a href="/dashboard/">学習記録</a>
-        <a href="#about-title">特徴</a>
+        <a href="/dashboard/" class="brand-nav__keep">学習記録</a>
         <button type="button" class="brand-auth" id="btn-auth-nav" aria-haspopup="dialog">
           <span class="brand-auth__dot" id="auth-nav-dot" hidden aria-hidden="true"></span>
           <span class="brand-auth__label" id="auth-nav-label">ログイン</span>
         </button>
         <button type="button" class="brand-cta" id="btn-start">無料診断</button>
       </nav>
+      <script>
+      (function () {
+        var wrap = document.getElementById('nav-popular-tools');
+        var btn = document.getElementById('btn-popular-tools');
+        var menu = document.getElementById('popular-tools-menu');
+        if (!wrap || !btn || !menu) return;
+        function setOpen(open) {
+          menu.hidden = !open;
+          wrap.classList.toggle('is-open', open);
+          btn.setAttribute('aria-expanded', String(open));
+        }
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setOpen(menu.hidden);
+        });
+        document.addEventListener('click', function (e) {
+          if (!wrap.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); }
+        });
+      })();
+      </script>
     </header>
 
     <div class="lx-exam-bar" data-lx-exam-bar>
@@ -448,31 +502,165 @@
           <span class="aio-arrow a-right">↓</span>
           <span class="aio-arrow a-bottom">←</span>
           <span class="aio-arrow a-left">↑</span>
-
-          <!-- Center LexSophia Hub -->
-          <div class="aio-hub">
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="aio-owl-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#252c3b"/>
-                  <stop offset="1" stop-color="#171b24"/>
-                </linearGradient>
-              </defs>
-              <rect width="64" height="64" rx="16" fill="url(#aio-owl-bg)"/>
-              <path d="M15.5 24.5L19.5 14.5L27.2 19.6C30.2 18.6 33.8 18.6 36.8 19.6L44.5 14.5L48.5 24.5C50 27.6 50.5 30.8 50.5 34C50.5 44.2 42.2 50.5 32 50.5C21.8 50.5 13.5 44.2 13.5 34C13.5 30.8 14 27.6 15.5 24.5Z" fill="#ffffff"/>
-              <circle cx="24" cy="31.5" r="6.2" fill="#1b202b"/>
-              <circle cx="40" cy="31.5" r="6.2" fill="#1b202b"/>
-              <circle cx="24.6" cy="31.5" r="2.8" fill="#19c6ec"/>
-              <circle cx="40.6" cy="31.5" r="2.8" fill="#19c6ec"/>
-              <path d="M29.2 37L34.8 37L32 42.2Z" fill="#f5c749" stroke="#f5c749" stroke-width="1.4" stroke-linejoin="round"/>
-            </svg>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
   <div class="wrap">
+    <!-- Tier SS & S: True Yoom Bento Showcase -->
+    <section class="home-featured-tools" aria-labelledby="featured-tools-title">
+      <div class="section-head-row">
+        <div>
+          <p class="yoom-kicker">POPULAR TOOLS · 登録不要・無料</p>
+          <h2 id="featured-tools-title">目的別・人気ツール＆診断</h2>
+        </div>
+        <a class="yoom-head-pill" href="/tools/">
+          <span>全20種のツール一覧</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <!-- Top Row: 2 Signature Yoom Bento Showcase Cards (SS Tier) -->
+      <div class="ss-tools-grid">
+        <!-- SS 1: University Admissions Reverse Search (Yoom Sky-Prism Flow Bento) -->
+        <a class="yb-hero-card yb-hero-card--sky" href="/admissions/">
+          <div class="yb-stage" aria-hidden="true">
+            <div class="yb-flow-chain">
+              <div class="yb-node yb-node--pill">
+                <span class="yb-node-dot" style="background:var(--pop-blue)"></span>
+                <b>英検 準1級</b>
+                <small>TEAP 309+ / IELTS 5.5</small>
+              </div>
+              <span class="yb-connector">→</span>
+              <div class="yb-node yb-node--hub">
+                <svg viewBox="0 0 24 24"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-5.5"/></svg>
+              </div>
+              <span class="yb-connector">→</span>
+              <div class="yb-node yb-node--out">
+                <span class="yb-out-badge">出願・加点 OK</span>
+                <strong>上智・立教・青学…</strong>
+              </div>
+            </div>
+          </div>
+          <div class="yb-body">
+            <div class="yb-body__text">
+              <h3>大学入試 英語資格 逆引き検索</h3>
+              <p>持っている資格スコアから、出願・加点・満点換算に使える大学と学部を一括検索。</p>
+            </div>
+            <span class="yoom-circle-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <!-- SS 2: TOEIC Score Calculator (Yoom Dark Slate × Floating White Widget Bento) -->
+        <a class="yb-hero-card yb-hero-card--dark" href="/toeic-score-calculator/">
+          <div class="yb-stage yb-stage--dark" aria-hidden="true">
+            <div class="yb-calc-widget">
+              <div class="yb-calc-bars">
+                <div class="yb-calc-row">
+                  <span>Listening</span>
+                  <div class="yb-calc-track"><i style="width:82%;background:var(--grad-brand-cyan)"></i></div>
+                  <b>82</b>
+                </div>
+                <div class="yb-calc-row">
+                  <span>Reading</span>
+                  <div class="yb-calc-track"><i style="width:74%;background:var(--grad-brand-prism)"></i></div>
+                  <b>74</b>
+                </div>
+              </div>
+              <div class="yb-calc-score">
+                <small>PREDICTED</small>
+                <strong>785</strong>
+                <span class="yb-calc-diff">800点まであと3問</span>
+              </div>
+            </div>
+          </div>
+          <div class="yb-body">
+            <div class="yb-body__text">
+              <h3>TOEIC 素点・スコア換算</h3>
+              <p>公式問題集や模試のL/R正答数から予想スコアと目標までの不足問数を即算出。</p>
+            </div>
+            <span class="yoom-circle-go yoom-circle-go--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Bottom Row: 4 Yoom Visual Bento Tiles (S Tier) -->
+      <div class="s-tools-grid">
+        <a class="yb-tile" href="/toeic-percentile/">
+          <div class="yb-tile-vis yb-tile-vis--pink" aria-hidden="true">
+            <div class="yb-vis-stat">
+              <small>上位</small>
+              <strong>14.2<span>%</span></strong>
+            </div>
+            <div class="yb-vis-bars">
+              <i style="height:28%"></i><i style="height:52%"></i><i style="height:84%"></i><i style="height:100%" class="is-hi"></i><i style="height:46%"></i>
+            </div>
+          </div>
+          <div class="yb-tile-foot">
+            <div>
+              <h3>TOEIC 上位何％診断</h3>
+              <p>公式受験者データで自分の立ち位置を即判定。</p>
+            </div>
+            <span class="yoom-circle-go yoom-circle-go--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="yb-tile" href="/toeic-study-hours/">
+          <div class="yb-tile-vis yb-tile-vis--mint" aria-hidden="true">
+            <div class="yb-vis-clock">
+              <span class="yb-vis-pill">1日 1.5h</span>
+              <strong>+150<small>時間</small></strong>
+              <span class="yb-vis-sub">約3ヶ月で到達</span>
+            </div>
+          </div>
+          <div class="yb-tile-foot">
+            <div>
+              <h3>勉強時間シミュレーター</h3>
+              <p>目標スコアまでの必要時間と達成日を逆算。</p>
+            </div>
+            <span class="yoom-circle-go yoom-circle-go--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="yb-tile" href="/score-gap/">
+          <div class="yb-tile-vis yb-tile-vis--amber" aria-hidden="true">
+            <div class="yb-vis-cefr">
+              <span class="yb-cefr-chip">B1</span>
+              <span class="yb-cefr-arrow">→</span>
+              <span class="yb-cefr-chip is-target">B2</span>
+            </div>
+            <span class="yb-cefr-gap">あと +45点</span>
+          </div>
+          <div class="yb-tile-foot">
+            <div>
+              <h3>CEFR 不足点診断</h3>
+              <p>次のCEFRランクや志望大基準との差を可視化。</p>
+            </div>
+            <span class="yoom-circle-go yoom-circle-go--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="yb-tile" href="/toeic-eiken-ielts/">
+          <div class="yb-tile-vis yb-tile-vis--blue" aria-hidden="true">
+            <div class="yb-vis-orbs">
+              <span class="yb-mini-orb" style="color:var(--pop-blue)">TO</span>
+              <span class="yb-mini-orb" style="color:var(--ink-amber)">英検</span>
+              <span class="yb-mini-orb" style="color:var(--pop-violet)">IE</span>
+              <span class="yb-mini-orb" style="color:var(--pop-mint)">TE</span>
+            </div>
+          </div>
+          <div class="yb-tile-foot">
+            <div>
+              <h3>4試験比較・換算表</h3>
+              <p>TOEIC・英検・IELTS・TEAPを一括比較。</p>
+            </div>
+            <span class="yoom-circle-go yoom-circle-go--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <section class="practice-home" aria-labelledby="practice-title">
       <div class="practice-gateway">
         <div class="practice-gateway__copy">
@@ -511,6 +699,70 @@
       <nav class="seo-entry-links" aria-label="診断ガイドと練習問題"><a href="/toeic-score-predictor/">スコア予測の仕組み →</a><a href="/toeic-free-test/">無料診断の受け方 →</a><a href="/toeic-part5/">Part 5 練習問題 →</a></nav>
     </section>
 
+    <!-- Tier S & A: 4-Exam Killer Practice & Viral Diagnostics -->
+    <section class="home-cross-exams" aria-labelledby="cross-exams-title">
+      <div class="section-head-row">
+        <div>
+          <p class="yoom-kicker">4 EXAMS &amp; SPECIAL TRAINING</p>
+          <h2 id="cross-exams-title">他試験の特訓・タイプ診断</h2>
+        </div>
+        <a class="yoom-head-pill" href="/exam-selector/">
+          <span>どの資格を受けるか診断</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="cross-exams-grid">
+        <a class="yoom-tile yoom-tile--soft" href="/teap/speaking/">
+          <div class="yoom-tile__top">
+            <span class="yoom-orb yoom-orb--mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+            </span>
+            <span class="yoom-circle-go yoom-circle-go--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <h3>TEAP 模擬面接</h3>
+          <p>本番形式の4パート面接を音声・タイマー付きで体験。モデル解答も確認。</p>
+          <span class="yoom-tile__meta">TEAP · Speaking</span>
+        </a>
+
+        <a class="yoom-tile yoom-tile--soft" href="/eiken/writing/">
+          <div class="yoom-tile__top">
+            <span class="yoom-orb yoom-orb--amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <span class="yoom-circle-go yoom-circle-go--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <h3>英検 ライティング・要約</h3>
+          <p>新形式の英文要約・意見論述を語数カウント＆構成チェック付きで実践。</p>
+          <span class="yoom-tile__meta">英検 · 準1級 / 2級</span>
+        </a>
+
+        <a class="yoom-tile yoom-tile--soft" href="/english-type/">
+          <div class="yoom-tile__top">
+            <span class="yoom-orb yoom-orb--pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+            </span>
+            <span class="yoom-circle-go yoom-circle-go--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <h3>英語力タイプ診断</h3>
+          <p>12問で全8タイプを判定。相性の良い試験と弱点攻略法を提案。</p>
+          <span class="yoom-tile__meta">12問 · 全8タイプ</span>
+        </a>
+
+        <a class="yoom-tile yoom-tile--soft" href="/ielts/band-calculator/">
+          <div class="yoom-tile__top">
+            <span class="yoom-orb yoom-orb--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </span>
+            <span class="yoom-circle-go yoom-circle-go--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <h3>IELTS バンド計算</h3>
+          <p>4技能バンドとL/R正答数からOverallを算出。+0.5の最短ルートを表示。</p>
+          <span class="yoom-tile__meta">IELTS · 素点換算</span>
+        </a>
+      </div>
+    </section>
+
     <section class="home-learning" aria-labelledby="learning-title">
       <div class="learning-head">
         <div>
@@ -520,11 +772,12 @@
 
       <div class="home-empty-gate" id="home-learning-empty-gate" hidden>
         <div class="home-empty-gate__copy">
-          <p class="home-empty-gate__title">初回診断を受けると、あなた専用の学習ダッシュボードが解放されます</p>
-          <p class="home-empty-gate__sub">連続学習カレンダー・苦手問題の自動復習・弱点カルテ・12種のフクロウ称号がすべて自動で記録されます。</p>
+          <p class="home-empty-gate__title">初回診断を受けると、あなた専用の学習カルテ＆弱点復習が解放されます</p>
+          <p class="home-empty-gate__sub">弱点パート分析・苦手問題の自動復習・連続学習カレンダーがすべて自動で記録されます。まずは学習計画だけ作ることもできます。</p>
         </div>
         <div class="home-empty-gate__actions">
           <button type="button" class="home-empty-gate__cta" id="btn-empty-gate-start">7分クイック診断を始める →</button>
+          <a class="home-empty-gate__toggle" href="/study-planner/" style="text-decoration:none">学習プランナーを作る</a>
           <button type="button" class="home-empty-gate__toggle" id="btn-empty-gate-expand" aria-expanded="false" aria-controls="home-learning-body">学習ダッシュボードを先に表示 ▾</button>
         </div>
       </div>
@@ -602,15 +855,10 @@
       <div class="learning-groups">
         <div class="learning-group-card">
           <div>
-            <h3 class="learning-group-title">学習記録</h3>
-            <p class="learning-group-sub">保存した問題・自己分析・苦手な問題</p>
+            <h3 class="learning-group-title">自己分析・学習ループ</h3>
+            <p class="learning-group-sub">弱点分析・自動復習・学習計画（継続の核）</p>
           </div>
           <div class="learning-group-list">
-            <button class="learning-item" id="btn-bookmarks-home" disabled>
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
-              <span><span class="k">自分で保存した問題</span><span class="d" id="home-bookmarks-count">問題画面で「迷ったので保存」した問題</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </button>
             <button class="learning-item" id="btn-history-home">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></span>
               <span><span class="k">自己分析・学習カルテ</span><span class="d" id="home-history-note">診断後に弱点と不足を自動分析</span></span>
@@ -621,30 +869,45 @@
               <span><span class="k">苦手リストから復習</span><span class="d" id="home-weak-count">採点後に自動登録されます（診断後に利用可能）</span></span>
               <span class="arrow" aria-hidden="true">›</span>
             </button>
+            <a class="learning-item" href="/study-planner/">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+              <span><span class="k">TOEIC 学習プランナー</span><span class="d">試験日と学習時間から日別メニューを自動作成</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <button class="learning-item" id="btn-bookmarks-home" disabled>
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+              <span><span class="k">自分で保存した問題</span><span class="d" id="home-bookmarks-count">問題画面で「迷ったので保存」した問題</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </button>
           </div>
         </div>
 
         <div class="learning-group-card">
           <div>
-            <h3 class="learning-group-title">学習ガイド</h3>
-            <p class="learning-group-sub">教材選び・パート別の解き方・問題集</p>
+            <h3 class="learning-group-title">実践ツール・学習ガイド</h3>
+            <p class="learning-group-sub">模試記録・ペース感覚・トラップ図鑑・教材選び</p>
           </div>
           <div class="learning-group-list">
+            <a class="learning-item learning-item--guide" href="/toeic-mock-tracker/">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg></span>
+              <span><span class="k">TOEIC 模試スコア記録</span><span class="d">公式問題集の正答数を記録し弱点パートを可視化</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <a class="learning-item learning-item--guide" href="/toeic-pace-trainer/">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <span><span class="k">1問20秒ペースメーカー</span><span class="d">Part 5・Part 7の解答リズムを体内時計で習得</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <a class="learning-item learning-item--guide" href="/trap-museum/">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L2 19h20L12 2z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+              <span><span class="k">ひっかけトラップ図鑑</span><span class="d">TOEIC・TEAP・IELTSの定番の罠をクイズで攻略</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
             <button class="learning-item learning-item--guide" id="btn-book-guide">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/></svg></span>
-              <span><span class="k">教材ガイド</span><span class="d">診断に使う実在教材10冊を目的別に確認</span></span>
+              <span><span class="k">教材ガイド・学習記事</span><span class="d">目的別おすすめ教材10冊とパート別攻略法</span></span>
               <span class="arrow" aria-hidden="true">›</span>
             </button>
-            <a class="learning-item learning-item--guide" href="/articles/">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
-              <span><span class="k">勉強法・パート別記事</span><span class="d">Part 1〜7の解き方の型と30日学習計画</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </a>
-            <a class="learning-item learning-item--guide" href="/practice/">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-              <span><span class="k">無料練習問題集一覧</span><span class="d">音声・和訳・解説つきPart別演習セット</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </a>
           </div>
         </div>
       </div>
@@ -818,28 +1081,30 @@
           </ul>
         </div>
         <div class="home-seo-lib__col">
-          <h3>就活・IPテスト・参考書・コラム</h3>
+          <h3>大学入試・診断ツール・参考書</h3>
           <ul class="home-seo-lib__list">
+            <li><a href="/admissions/">大学入試 英語資格 逆引き検索（英検・TEAP・TOEIC・IELTS）</a></li>
             <li><a href="/toeic-score-calculator/">TOEIC素点・正解数スコア換算シミュレーター</a></li>
+            <li><a href="/toeic-percentile/">TOEIC上位何％？公式スコア分布診断</a></li>
             <li><a href="/toeic-study-hours/">TOEIC 勉強時間シミュレーター</a></li>
+            <li><a href="/score-gap/">CEFRと大学別基準までの不足点を診断</a></li>
+            <li><a href="/toeic-eiken-ielts/">TOEIC・英検・IELTS・CEFR比較換算表</a></li>
+            <li><a href="/english-type/">英語力タイプ診断（12問・全8タイプ）</a></li>
+            <li><a href="/study-planner/">TOEIC 学習プランナー（試験日逆算）</a></li>
+            <li><a href="/trap-museum/">英語試験ひっかけトラップ図鑑</a></li>
+            <li><a href="/toeic-pace-trainer/">TOEIC 1問20秒ペースメーカー</a></li>
             <li><a href="/toeic-part7-timer/">TOEIC Part 7 時間配分チェッカー</a></li>
             <li><a href="/toeic-mock-tracker/">TOEIC 模試スコア記録・弱点判定</a></li>
-            <li><a href="/teap/">TEAP（通常版）対策・Reading 60問無料演習</a></li>
-            <li><a href="/score-gap/">CEFRと大学別基準までの不足点を診断</a></li>
+            <li><a href="/teap/speaking/">TEAP 模擬面接（Speaking 4パート演習）</a></li>
+            <li><a href="/eiken/writing/">英検 ライティング・要約 添削演習</a></li>
             <li><a href="/exam-selector/">どの英語資格を受ける？3問で試験選び診断</a></li>
-            <li><a href="/toeic-eiken-ielts/">TOEIC・英検・IELTS・CEFR比較換算表</a></li>
             <li><a href="/eiken/cse-calculator/">英検 CSEスコア計算・合格判定シミュレーター</a></li>
             <li><a href="/ielts/band-calculator/">IELTS Bandスコア計算・素点換算シミュレーター</a></li>
             <li><a href="/teap/score-calculator/">TEAP スコア判定・大学別ラインチェッカー</a></li>
-            <li><a href="/tools/">無料英語スコア計算機・診断ツール一覧（全18種）</a></li>
-            <li><a href="/toeic-vs-teap/">TOEICとTEAPの違い・選び方ガイド</a></li>
-            <li><a href="/eiken/cse-score/">英検CSEスコアの仕組みと対策ガイド</a></li>
+            <li><a href="/tools/">無料英語スコア計算機・診断ツール一覧（全20種）</a></li>
+            <li><a href="/books/">TOEICおすすめ参考書・問題集19選</a></li>
             <li><a href="/toeic-shukatsu/">就活のTOEICスコア目安・履歴書の書き方</a></li>
             <li><a href="/toeic-ip-test/">TOEIC IPテスト（オンライン）の特徴と対策</a></li>
-            <li><a href="/toeic-time-management/">TOEIC 時間配分と解く順番（75分攻略）</a></li>
-            <li><a href="/books/">TOEICおすすめ参考書・問題集19選</a></li>
-            <li><a href="/toeic-score-predictor/">TOEICスコア予測の仕組み</a></li>
-            <li><a href="/toeic-free-test/">無料TOEIC診断テストの受け方</a></li>
           </ul>
         </div>
       </div>
@@ -2706,6 +2971,6 @@ const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxiEHd4hZIC8G
   }
 })();
 </script>
-<script src="/assets/lexsophia-shell.js?v=12" defer></script>
+<script src="/assets/lexsophia-shell.js?v=13" defer></script>
 </body>
 </html>

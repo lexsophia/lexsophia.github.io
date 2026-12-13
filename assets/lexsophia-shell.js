@@ -146,12 +146,14 @@
         const fbBtn = document.getElementById('btn-foot-feedback');
         linksBox.innerHTML = [
           '<a href="/">TOEICトップ</a>',
+          '<a href="/admissions/">大学入試逆引き</a>',
+          '<a href="/tools/">無料ツール一覧</a>',
+          '<a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
           '<a href="/practice/">問題集一覧</a>',
           '<a href="/teap/">TEAP対策</a>',
           '<a href="/eiken/">英検対策</a>',
           '<a href="/ielts/">IELTS対策</a>',
           '<a href="/dashboard/">マイ学習ダッシュボード</a>',
-          '<a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
           '<a href="/about/">LexSophia について</a>',
           '<a href="/faq/">よくある質問</a>',
           '<a href="/privacy/">プライバシーポリシー</a>',
@@ -183,12 +185,14 @@
       '<p class="lx-shared-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>',
       '<nav class="lx-shared-footer__nav" aria-label="サイト全体のリンク">',
       '  <a href="/">TOEICトップ</a>',
+      '  <a href="/admissions/">大学入試逆引き</a>',
+      '  <a href="/tools/">無料ツール一覧</a>',
+      '  <a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
       '  <a href="/practice/">問題集一覧</a>',
       '  <a href="/teap/">TEAP対策</a>',
       '  <a href="/eiken/">英検対策</a>',
       '  <a href="/ielts/">IELTS対策</a>',
       '  <a href="/dashboard/">マイ学習ダッシュボード</a>',
-      '  <a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
       '</nav>',
       '<div class="lx-shared-footer__legal">',
       '  <a href="/about/">LexSophia について</a>',
@@ -721,6 +725,30 @@
     sec2.appendChild(examGrid);
     frag.appendChild(sec2);
 
+    // 2.5 Popular SS/S Tools & Calculators
+    const secTools = document.createElement('div');
+    secTools.style.marginTop = '16px';
+    secTools.innerHTML = '<p class="lx-drawer__label">人気の診断・計算ツール</p>';
+    const listTools = document.createElement('div');
+    listTools.className = 'lx-drawer__links';
+    [
+      { href: '/admissions/', label: '大学入試 英語資格 逆引き検索' },
+      { href: '/toeic-score-calculator/', label: 'TOEIC スコア換算シミュレーター' },
+      { href: '/toeic-percentile/', label: 'TOEIC 上位何％診断' },
+      { href: '/toeic-study-hours/', label: '勉強時間シミュレーター' },
+      { href: '/score-gap/', label: 'CEFR・大学基準 不足点診断' },
+      { href: '/tools/', label: '無料ツール・診断一覧（全20種）' }
+    ].forEach(function (tool) {
+      const a = document.createElement('a');
+      a.className = 'lx-drawer__link';
+      a.href = tool.href;
+      a.innerHTML = '<span>' + escHtml(tool.label) + '</span><span aria-hidden="true">→</span>';
+      a.addEventListener('click', function () { closeMobileDrawer(false); });
+      listTools.appendChild(a);
+    });
+    secTools.appendChild(listTools);
+    frag.appendChild(secTools);
+
     // 3. Global Learning Records, Analytics & Login
     const sec3 = document.createElement('div');
     sec3.style.marginTop = '16px';
@@ -730,6 +758,7 @@
 
     [
       { href: isTopSpa ? '#analytics' : '/#analytics', label: '自己分析・学習カルテ' },
+      { href: '/study-planner/', label: 'TOEIC 学習プランナー' },
       { href: '/dashboard/', label: 'マイ学習ダッシュボード' },
       { href: '/toeic-eiken-ielts/', label: '4試験スコア換算シミュレーター' }
     ].forEach(function (util) {

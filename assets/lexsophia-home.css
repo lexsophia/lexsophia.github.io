@@ -1012,6 +1012,15 @@
   @media (max-width: 1279px) {
     .hero-orbs { display: none; }
   }
+  @media (max-width: 980px) {
+    .brand-nav { gap: 6px; }
+    .brand-nav > a { display: none; white-space: nowrap; }
+    .brand-nav > a.brand-nav__keep {
+      display: inline-flex; align-items: center; padding: 7px 12px; font-size: 13px;
+      background: var(--surface-subtle); color: var(--ink-primary);
+    }
+    .brand-dd__trigger { padding: 7px 12px; font-size: 13px; background: var(--surface-subtle); }
+  }
   @media (max-width: 760px) {
     .hero-owls__spark { display: none; }
     .hero-owls { margin-top: 40px; width: min(90%, 440px); padding: 0 6px; }
@@ -4097,3 +4106,889 @@
 .diagnostic-insights .btn { margin:10px 0; }
 .diagnostic-insights summary { padding:12px 0; cursor:pointer; font-weight:700; }
 .diagnostic-insights details { margin-top:12px; border-top:1px solid #d8e6fa; }
+
+/* ============================================================
+   Header "人気ツール" Dropdown (Yoom Popover Menu)
+   ============================================================ */
+.brandbar { position: relative; z-index: 40; }
+.brand-dd { position: relative; display: inline-flex; align-items: center; }
+.brand-dd__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.brand-dd__trigger:hover,
+.brand-dd.is-open .brand-dd__trigger {
+  background: var(--surface-subtle);
+}
+.brand-dd__trigger svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s var(--ease-ui);
+}
+.brand-dd.is-open .brand-dd__trigger svg {
+  transform: rotate(180deg);
+}
+.brand-dd__menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 310px;
+  padding: 10px;
+  border-radius: 22px;
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-popup);
+  display: grid;
+  gap: 4px;
+  z-index: 60;
+}
+.brand-dd__menu[hidden] { display: none; }
+.brand-dd__item {
+  display: flex !important;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px !important;
+  border-radius: 14px !important;
+  text-decoration: none;
+  background: transparent;
+  transition: background-color 0.14s ease;
+}
+.brand-dd__item:hover {
+  background: var(--surface-subtle) !important;
+}
+.brand-dd__item strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+.brand-dd__item small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+.brand-dd__all {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 10px 14px !important;
+  border-radius: 14px !important;
+  background: var(--surface-subtle) !important;
+  color: var(--ink-primary) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.brand-dd__all:hover {
+  background: var(--ink-primary) !important;
+  color: var(--ink-inverse) !important;
+}
+@media (max-width: 680px) {
+  .brand-dd { display: none; }
+}
+
+/* ============================================================
+   Tier-Prioritized Home Architecture (SS / S / A Hub Sections)
+   ============================================================ */
+.hero-quick-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 920px;
+  margin: 26px auto 0;
+  padding: 0 12px;
+}
+.hero-quick-tools__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+.hero-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-ring-subtle);
+  transition: transform 0.16s var(--ease-ui), box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+.hero-quick-pill:hover {
+  background: var(--surface-canvas);
+  color: var(--ink-blue);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-btn);
+}
+.hero-quick-pill--ss {
+  background: var(--surface-canvas);
+  color: var(--ink-blue);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(1, 118, 240, 0.12), 0 0 0 1px rgba(1, 118, 240, 0.24);
+}
+.hero-quick-pill--ss:hover {
+  background: var(--tint-blue-bg);
+  color: var(--ink-blue);
+}
+
+.section-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.section-head-row h2 {
+  margin: 6px 0 0;
+  font-size: clamp(24px, 3.6vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  color: var(--ink-primary);
+}
+.yoom-kicker {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: var(--shadow-ring-subtle);
+}
+.yoom-head-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.18s var(--ease-ui), box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.yoom-head-pill svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s var(--ease-ui);
+}
+.yoom-head-pill:hover {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-btn-hover);
+}
+.yoom-head-pill:hover svg {
+  transform: translateX(3px);
+}
+
+/* Yoom Icon Orb */
+.yoom-orb {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-card);
+}
+.yoom-orb svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.yoom-orb--blue { color: var(--pop-blue); }
+.yoom-orb--violet { color: var(--pop-violet); }
+.yoom-orb--mint { color: var(--pop-mint); }
+.yoom-orb--amber { color: var(--ink-amber); }
+.yoom-orb--pink { color: var(--ink-pink); }
+
+/* Yoom Circle Arrow Button */
+.yoom-circle-go {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-ring-subtle), 0 4px 10px rgba(24, 24, 27, 0.06);
+  transition: transform 0.18s var(--ease-ui), background-color 0.18s ease, color 0.18s ease;
+}
+.yoom-circle-go--sm {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+.yoom-circle-go svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s var(--ease-ui);
+}
+.yoom-circle-go--sm svg {
+  width: 14px;
+  height: 14px;
+}
+
+.home-featured-tools {
+  padding: 40px 0 24px;
+}
+.ss-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+/* ============================================================
+   True Yoom Bento 2.0: Visual-First Stage + Crisp Typography
+   ============================================================ */
+.yb-hero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: var(--radius-bento);
+  padding: 20px 20px 26px;
+  text-decoration: none;
+  color: var(--ink-primary);
+  overflow: hidden;
+  transition: transform 0.22s var(--ease-ui), box-shadow 0.22s ease;
+}
+.yb-hero-card--sky {
+  background: linear-gradient(145deg, #dceeff 0%, #cde7ff 48%, #e2dcff 100%);
+  box-shadow: 0 12px 30px rgba(1, 118, 240, 0.1), inset 0 0 0 1px rgba(1, 118, 240, 0.12);
+}
+.yb-hero-card--dark {
+  background: linear-gradient(155deg, #242a35 0%, #171b24 100%);
+  color: var(--ink-inverse);
+  box-shadow: 0 14px 34px rgba(17, 24, 39, 0.18), 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.yb-hero-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-popup);
+}
+.yb-hero-card:hover .yoom-circle-go {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+.yb-hero-card--dark:hover .yoom-circle-go--dark {
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+.yb-hero-card:hover .yoom-circle-go svg {
+  transform: translateX(2px);
+}
+
+/* Visual Stage (Top 55% of Bento Card) */
+.yb-stage {
+  position: relative;
+  min-height: 158px;
+  border-radius: 26px;
+  padding: 20px 18px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(25, 198, 236, 0.2), transparent 52%),
+    radial-gradient(circle at 84% 82%, rgba(125, 59, 255, 0.16), transparent 54%),
+    rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+.yb-stage--dark {
+  background: radial-gradient(circle at 80% 15%, rgba(125, 59, 255, 0.34), transparent 55%),
+              radial-gradient(circle at 18% 85%, rgba(25, 198, 236, 0.25), transparent 55%),
+              rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Yoom Flow Chain inside Admissions Bento */
+.yb-flow-chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  transition: transform 0.24s var(--ease-ui);
+}
+.yb-hero-card:hover .yb-flow-chain {
+  transform: translateY(-2px);
+}
+.yb-node {
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-prompt);
+  border-radius: 18px;
+}
+.yb-node--pill {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.yb-node-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-bottom: 2px;
+}
+.yb-node--pill b {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+.yb-node--pill small {
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.yb-node--hub {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 15px;
+  background: var(--pop-blue);
+  color: var(--ink-inverse);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(1, 118, 240, 0.18);
+}
+.yb-node--hub svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.yb-node--out {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.yb-out-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-mint-bg);
+  color: var(--ink-mint);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.yb-node--out strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+.yb-connector {
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex: 0 0 auto;
+}
+
+/* Floating White Score Widget inside Dark Bento */
+.yb-calc-widget {
+  width: 100%;
+  max-width: 410px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.24s var(--ease-ui);
+}
+.yb-hero-card:hover .yb-calc-widget {
+  transform: translateY(-2px);
+}
+.yb-calc-bars {
+  flex: 1;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.yb-calc-row {
+  display: grid;
+  grid-template-columns: 58px 1fr 22px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.yb-calc-row b {
+  text-align: right;
+  color: var(--ink-primary);
+}
+.yb-calc-track {
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+.yb-calc-track i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+}
+.yb-calc-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+.yb-calc-score small {
+  font-family: var(--font-num);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+.yb-calc-score strong {
+  font-family: var(--font-num);
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--ink-primary);
+}
+.yb-calc-diff {
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-violet-bg);
+  color: var(--ink-violet);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Bento Card Bottom Text Row */
+.yb-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 10px;
+}
+.yb-body__text {
+  min-width: 0;
+}
+.yb-body h3 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2.3vw, 24px);
+  line-height: 1.28;
+  letter-spacing: -0.035em;
+  color: inherit;
+}
+.yb-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+.yb-hero-card--dark .yb-body p {
+  color: rgba(255, 255, 255, 0.72);
+}
+.yoom-circle-go--dark {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-inverse);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Bottom Row: 4 Visual Bento Tiles (S Tier) */
+.s-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.yb-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 18px;
+  border-radius: 30px;
+  background: var(--grad-neutral-card);
+  color: var(--ink-primary);
+  text-decoration: none;
+  box-shadow: var(--shadow-ring-subtle);
+  transition: transform 0.2s var(--ease-ui), box-shadow 0.2s ease;
+}
+.yb-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-prompt);
+}
+.yb-tile:hover .yoom-circle-go {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+.yb-tile:hover .yoom-circle-go svg {
+  transform: translateX(2px);
+}
+.yb-tile-vis {
+  height: 112px;
+  border-radius: 22px;
+  padding: 14px 16px;
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: transform 0.22s var(--ease-ui);
+}
+.yb-tile:hover .yb-tile-vis {
+  transform: translateY(-2px);
+}
+.yb-tile-vis--pink {
+  background: linear-gradient(145deg, #ffffff 50%, #fff0f8 100%);
+  justify-content: space-between;
+}
+.yb-tile-vis--mint {
+  background: linear-gradient(145deg, #ffffff 50%, #e7fbf4 100%);
+}
+.yb-tile-vis--amber {
+  background: linear-gradient(145deg, #ffffff 50%, #fff8e2 100%);
+  flex-direction: column;
+  gap: 8px;
+}
+.yb-tile-vis--blue {
+  background: linear-gradient(145deg, #ffffff 50%, #eaf3ff 100%);
+}
+
+/* Tile 1: Percentile Stat + Mini Bars */
+.yb-vis-stat {
+  display: flex;
+  flex-direction: column;
+}
+.yb-vis-stat small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.yb-vis-stat strong {
+  font-family: var(--font-num);
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--ink-primary);
+}
+.yb-vis-stat strong span {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-pink);
+}
+.yb-vis-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 54px;
+}
+.yb-vis-bars i {
+  display: block;
+  width: 10px;
+  border-radius: 4px;
+  background: #e5e9f0;
+}
+.yb-vis-bars i.is-hi {
+  background: linear-gradient(180deg, #ff70c0, #b3267a);
+}
+
+/* Tile 2: Study Hours Clock Stat */
+.yb-vis-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.yb-vis-pill {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-mint-bg);
+  color: var(--ink-mint);
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.yb-vis-clock strong {
+  font-family: var(--font-num);
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--ink-primary);
+}
+.yb-vis-clock strong small {
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: 2px;
+  color: var(--ink-secondary);
+}
+.yb-vis-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* Tile 3: CEFR B1 -> B2 Nodes */
+.yb-vis-cefr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.yb-cefr-chip {
+  padding: 6px 13px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: var(--shadow-ring-subtle);
+}
+.yb-cefr-chip.is-target {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  box-shadow: 0 6px 14px rgba(24, 24, 27, 0.18);
+}
+.yb-cefr-arrow {
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+.yb-cefr-gap {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-amber-bg);
+  color: var(--ink-amber);
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Tile 4: 4-Exam Floating Orbs */
+.yb-vis-orbs {
+  display: grid;
+  grid-template-columns: repeat(4, 40px);
+  gap: 8px;
+}
+.yb-mini-orb {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Tile Bottom Text Row */
+.yb-tile-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 8px;
+  flex: 1;
+}
+.yb-tile-foot h3 {
+  margin: 0 0 4px;
+  font-size: 14.8px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+.yb-tile-foot p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Cross Exams Tiles (keep compact Yoom tiles) */
+.cross-exams-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.yoom-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px 18px;
+  border-radius: var(--radius-card);
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s var(--ease-ui), box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.yoom-tile--soft {
+  background: var(--grad-neutral-card);
+  box-shadow: var(--shadow-ring-subtle);
+}
+.yoom-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-btn-hover);
+}
+.yoom-tile--soft:hover {
+  background: var(--surface-canvas);
+}
+.yoom-tile:hover .yoom-circle-go {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+.yoom-tile:hover .yoom-circle-go svg {
+  transform: translateX(2px);
+}
+.yoom-tile__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.yoom-tile h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+.yoom-tile p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+  flex: 1;
+}
+.yoom-tile__meta {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: var(--shadow-ring-subtle);
+}
+.yoom-tile--soft .yoom-tile__meta {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.home-cross-exams {
+  padding: 26px 0 22px;
+}
+
+@media (max-width: 1080px) {
+  .yb-flow-chain {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+@media (max-width: 960px) {
+  .ss-tools-grid {
+    grid-template-columns: 1fr;
+  }
+  .s-tools-grid,
+  .cross-exams-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .hero-quick-tools {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 4px 8px;
+    margin-top: 18px;
+  }
+  .hero-quick-tools__label,
+  .hero-quick-pill {
+    flex: 0 0 auto;
+  }
+  .yb-hero-card {
+    border-radius: 30px;
+    padding: 16px 16px 22px;
+  }
+  .yb-stage {
+    min-height: 132px;
+    padding: 16px 12px;
+    border-radius: 20px;
+  }
+  .s-tools-grid,
+  .cross-exams-grid {
+    grid-template-columns: 1fr;
+  }
+}
