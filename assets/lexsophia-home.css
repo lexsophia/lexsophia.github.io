@@ -3825,19 +3825,60 @@
 @media (max-width: 540px) { #plan-actions button { width: 100%; } }
 
 #week-report {
-  margin: 18px 0;
-  padding: clamp(18px, 3vw, 24px);
+  margin: 18px 0 24px;
+  padding: clamp(20px, 3vw, 28px);
   border: 0;
   border-radius: var(--radius-card);
   background: var(--surface-canvas);
   color: var(--ink-primary);
   box-shadow: var(--shadow-card);
-  line-height: 1.75;
+  line-height: 1.7;
   scroll-margin-top: 70px;
+  display: grid;
+  gap: 8px;
 }
-#week-report strong { color: var(--ink-blue); }
-#week-report p { margin: 6px 0; font-size: 14px; color: var(--ink-secondary); }
-#week-report small { color: var(--ink-muted); }
+#week-report h3 { margin: 0; font-size: 18px; letter-spacing: -0.02em; color: var(--ink-primary); }
+#week-report strong { color: var(--ink-primary); }
+#week-report p { margin: 0; font-size: 13.5px; color: var(--ink-secondary); }
+#week-report small { font-size: 12px; color: var(--ink-muted); }
+#heat-total {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-mint-bg);
+  color: var(--ink-mint) !important;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+#heat-detail {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid #e6ebf0;
+  font-size: 12.5px !important;
+  font-weight: 700;
+  color: var(--ink-primary) !important;
+  margin-top: 6px !important;
+}
+#week-time {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid #e6ebf0;
+  font-size: 14.5px;
+  color: var(--ink-primary) !important;
+}
+#week-advice {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--tint-blue-bg);
+  color: var(--ink-blue) !important;
+  font-weight: 700;
+}
 
 #planner-today { display: grid; gap: 10px; }
 #planner-today > p:first-child {
