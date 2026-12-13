@@ -53,3 +53,16 @@ test('one-time article handoff protects an existing goal', () => {
   assert.equal(saved,730);
   assert.equal(events,1);
 });
+
+test('repeated misses shorten both checks and early practice keeps the due date',()=>{
+  for (const [wrongCount,first,second] of [[1,'05','12'],[2,'04','09'],[3,'03','06']]) {
+    const r={wrongCount,active:true,correctStreak:0};
+    api.scheduleReview(r,false,'2027-01-01T12:00:00');
+    api.scheduleReview(r,true,'2027-01-02T12:00:00');
+    assert.equal(r.reviewOn,'2027-01-'+first);
+    api.scheduleReview(r,true,'2027-01-02T14:00:00');
+    assert.equal(r.reviewStep,1);
+    api.scheduleReview(r,true,r.reviewOn+'T12:00:00');
+    assert.equal(r.reviewOn,'2027-01-'+second);
+  }
+});

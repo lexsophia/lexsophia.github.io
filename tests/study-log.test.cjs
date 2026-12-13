@@ -73,3 +73,19 @@ test('invalid entries cannot break valid days in local storage',t=>{
   t.after(()=>{delete global.localStorage;});
   assert.equal(log.week(log.read(),today).minutes,2);
 });
+
+test('heat levels include untimed activity and graded answers',()=>{
+  assert.equal(log.heatDay().level,0);
+  assert.equal(log.heatDay(null,true).level,1);
+  assert.equal(log.heatDay({parts:{5:{total:3},6:{total:2}}}).answers,5);
+  assert.deepEqual([1,900,1800,3600].map(reading=>log.heatDay({auto:{reading}}).level),[1,2,3,4]);
+});
+
+test('mission respects focus, diagnostic, weekly evidence and locks after starting',()=>{
+  const mission=log.mission(null,6,2,1);
+  assert.equal(mission.count,4);
+  assert.equal(log.mission({mission},3,5,2).part,6);
+  assert.equal(log.mission(null,0,2,1,true,true).count,3);
+  assert.equal(log.mission(null,0,null,1).part,1);
+  assert.equal(log.mission(null,0,5,1,false,true).count,10);
+});
