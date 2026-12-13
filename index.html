@@ -154,7 +154,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=28">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=29">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -860,63 +860,76 @@
         </script>
       </div>
 
-      <div class="learning-groups">
-        <div class="learning-group-card">
-          <div>
-            <h3 class="learning-group-title">自己分析・学習ループ</h3>
-            <p class="learning-group-sub">弱点分析・自動復習・学習計画（継続の核）</p>
-          </div>
-          <div class="learning-group-list">
-            <button class="learning-item" id="btn-history-home">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></span>
-              <span><span class="k">自己分析・学習カルテ</span><span class="d" id="home-history-note">診断後に弱点と不足を自動分析</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </button>
-            <button class="learning-item" id="btn-weak-home" disabled>
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M4.2 7.5l5.2 3M14.6 13.5l5.2 3M19.8 7.5l-5.2 3M9.4 13.5l-5.2 3"/></svg></span>
-              <span><span class="k">苦手リストから復習</span><span class="d" id="home-weak-count">採点後に自動登録されます（診断後に利用可能）</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </button>
-            <a class="learning-item" href="/study-planner/">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-              <span><span class="k">TOEIC 学習プランナー</span><span class="d">試験日と学習時間から日別メニューを自動作成</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </a>
-            <button class="learning-item" id="btn-bookmarks-home" disabled>
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
-              <span><span class="k">自分で保存した問題</span><span class="d" id="home-bookmarks-count">問題画面で「迷ったので保存」した問題</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </button>
-          </div>
+      <!-- Featured 2 Bento Cards (Tier A Core) + 6 Compact Shortcuts (Option 2) -->
+      <div class="learning-bento">
+        <div class="learning-bento__featured">
+          <button type="button" class="lb-hero lb-hero--dark" id="btn-history-home">
+            <div class="lb-hero__copy">
+              <span class="lb-hero__tag">継続の核 · 弱点分析</span>
+              <h3>自己分析・学習カルテ</h3>
+              <p id="home-history-note">診断後に弱点パートと推移を自動分析</p>
+            </div>
+            <span class="yoom-circle-go yoom-circle-go--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+
+          <a class="lb-hero lb-hero--violet" href="/study-planner/">
+            <div class="lb-hero__copy">
+              <span class="lb-hero__tag">計画作成 · 試験日逆算</span>
+              <h3>TOEIC 学習プランナー</h3>
+              <p>試験日と学習時間から日別メニューを自動作成</p>
+            </div>
+            <span class="yoom-circle-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
         </div>
 
-        <div class="learning-group-card">
-          <div>
-            <h3 class="learning-group-title">実践ツール・学習ガイド</h3>
-            <p class="learning-group-sub">模試記録・ペース感覚・トラップ図鑑・教材選び</p>
-          </div>
-          <div class="learning-group-list">
-            <a class="learning-item learning-item--guide" href="/toeic-mock-tracker/">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg></span>
-              <span><span class="k">TOEIC 模試スコア記録</span><span class="d">公式問題集の正答数を記録し弱点パートを可視化</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </a>
-            <a class="learning-item learning-item--guide" href="/toeic-pace-trainer/">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-              <span><span class="k">1問20秒ペースメーカー</span><span class="d">Part 5・Part 7の解答リズムを体内時計で習得</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </a>
-            <a class="learning-item learning-item--guide" href="/trap-museum/">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L2 19h20L12 2z"/><path d="M12 9v4M12 17h.01"/></svg></span>
-              <span><span class="k">ひっかけトラップ図鑑</span><span class="d">TOEIC・TEAP・IELTSの定番の罠をクイズで攻略</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </a>
-            <button class="learning-item learning-item--guide" id="btn-book-guide">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/></svg></span>
-              <span><span class="k">教材ガイド・学習記事</span><span class="d">目的別おすすめ教材10冊とパート別攻略法</span></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </button>
-          </div>
+        <div class="learning-bento__pills">
+          <button type="button" class="lb-pill" id="btn-weak-home" disabled>
+            <span class="lb-pill__copy">
+              <strong>苦手リストから復習</strong>
+              <small id="home-weak-count">採点後に自動登録されます</small>
+            </span>
+            <span class="lb-pill__arrow" aria-hidden="true">›</span>
+          </button>
+
+          <button type="button" class="lb-pill" id="btn-bookmarks-home" disabled>
+            <span class="lb-pill__copy">
+              <strong>自分で保存した問題</strong>
+              <small id="home-bookmarks-count">迷って保存した問題</small>
+            </span>
+            <span class="lb-pill__arrow" aria-hidden="true">›</span>
+          </button>
+
+          <a class="lb-pill" href="/toeic-mock-tracker/">
+            <span class="lb-pill__copy">
+              <strong>TOEIC 模試スコア記録</strong>
+              <small>公式問題集の正答数・推移を可視化</small>
+            </span>
+            <span class="lb-pill__arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="lb-pill" href="/toeic-pace-trainer/">
+            <span class="lb-pill__copy">
+              <strong>1問20秒ペースメーカー</strong>
+              <small>Part 5・7の解答リズムを習得</small>
+            </span>
+            <span class="lb-pill__arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="lb-pill" href="/trap-museum/">
+            <span class="lb-pill__copy">
+              <strong>ひっかけトラップ図鑑</strong>
+              <small>定番の罠をクイズで攻略</small>
+            </span>
+            <span class="lb-pill__arrow" aria-hidden="true">›</span>
+          </a>
+
+          <button type="button" class="lb-pill" id="btn-book-guide">
+            <span class="lb-pill__copy">
+              <strong>教材ガイド・学習記事</strong>
+              <small>目的別おすすめ教材10冊</small>
+            </span>
+            <span class="lb-pill__arrow" aria-hidden="true">›</span>
+          </button>
         </div>
       </div>
 
