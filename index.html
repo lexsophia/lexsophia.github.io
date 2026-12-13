@@ -154,7 +154,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=29">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=30">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -518,8 +518,8 @@
               <span class="aio-name">苦手復習</span>
             </div>
             <div class="aio-checks">
-              <div class="aio-check-item"><span class="aio-check-dot">✓</span><span>不正解を自動で保存</span></div>
-              <div class="aio-check-item"><span class="aio-check-dot">✓</span><span>全問に和訳・解説つき</span></div>
+              <div class="aio-check-item"><span class="aio-check-dot" aria-hidden="true"></span><span>不正解を自動で保存</span></div>
+              <div class="aio-check-item"><span class="aio-check-dot" aria-hidden="true"></span><span>全問に和訳・解説つき</span></div>
             </div>
             <div class="aio-review-prog">
               <div class="aio-review-prog-top"><span>弱点リカバリー</span><b>72%</b></div>
@@ -762,7 +762,7 @@
         <div class="home-growth-top">
           <span class="streak-pill" id="home-streak-pill">
             <span id="home-streak-text">今日から連続学習スタート</span>
-            <span class="streak-pill__done" id="home-streak-done" hidden>今日達成 ✓</span>
+            <span class="streak-pill__done" id="home-streak-done" hidden>今日達成</span>
           </span>
           <div class="growth-tabs" role="tablist" aria-label="学習カードの表示切替">
             <button type="button" class="growth-tab is-active" id="tab-growth-cal" role="tab" aria-selected="true" aria-controls="growth-panel-cal" data-growth-tab="cal">カレンダー</button>
@@ -971,9 +971,9 @@
         <div class="daily-card" id="daily-quiz-card" aria-labelledby="daily-quiz-label">
           <div class="daily-head">
             <div class="daily-badges">
-              <span class="daily-kicker" id="daily-quiz-label">✦ 今日の5問 · 1問約30秒</span>
+              <span class="daily-kicker" id="daily-quiz-label">今日の5問 · 1問約30秒</span>
               <span class="daily-focus" id="daily-quiz-focus">Part 5</span>
-              <span class="daily-done-pill" id="daily-quiz-done" hidden>今日クリア ✓</span>
+              <span class="daily-done-pill" id="daily-quiz-done" hidden>今日クリア</span>
             </div>
             <img class="daily-owl" id="daily-quiz-owl" src="img/owl-pink.png" alt="" width="236" height="320" loading="lazy" decoding="async">
           </div>
@@ -1005,7 +1005,7 @@
             <button type="button" class="vocab-band-btn" data-vocab-band="600">600点</button>
             <button type="button" class="vocab-band-btn" data-vocab-band="730">730点</button>
             <button type="button" class="vocab-band-btn" data-vocab-band="860">860点</button>
-            <button type="button" class="vocab-band-btn" data-vocab-band="review" id="vocab-band-review">要復習 ★</button>
+            <button type="button" class="vocab-band-btn" data-vocab-band="review" id="vocab-band-review">要復習</button>
           </div>
           <div class="vocab-stage__top">
             <span id="vocab-card-meta">500点帯 · 1 / 100</span>
@@ -1024,8 +1024,8 @@
             <p class="vocab-hint" id="vocab-flip-hint">タップして日本語訳を確認</p>
           </div>
           <div class="vocab-actions">
-            <button type="button" class="vocab-act vocab-act--review" id="btn-vocab-review">要復習に入れる ★</button>
-            <button type="button" class="vocab-act vocab-act--ok" id="btn-vocab-master">覚えた ✓</button>
+            <button type="button" class="vocab-act vocab-act--review" id="btn-vocab-review">要復習に入れる</button>
+            <button type="button" class="vocab-act vocab-act--ok" id="btn-vocab-master">覚えた</button>
           </div>
           <div class="vocab-foot" style="justify-content:flex-end">
             <a href="/toeic-vocab/">全100語・赤シートへ →</a>
@@ -1725,7 +1725,7 @@
     <div class="rec-card">
       <div class="mat-curating" id="mat-curating" hidden aria-live="polite">
         <div class="mat-curating__head">
-          <span class="mat-curating__pulse" aria-hidden="true">✦</span>
+          <span class="mat-curating__pulse" aria-hidden="true"></span>
           <p class="mat-curating__title">あなた専用に教材を選定しています…</p>
         </div>
         <div class="mat-curating__bar" aria-hidden="true"><span class="mat-curating__fill" id="mat-curating-fill"></span></div>
@@ -1747,7 +1747,7 @@
         <div class="rec-item">
           <div class="rec-cover" id="rec-cover" aria-hidden="true"></div>
           <div class="rec-body">
-            <p class="rec-label">✦ あなた専用のおすすめ</p>
+            <p class="rec-label">あなた専用のおすすめ</p>
             <p class="rec-cat" id="rec-cat"></p>
             <h3 class="rec-title" id="rec-title"></h3>
             <p class="rec-desc" id="rec-desc"></p>
@@ -2623,7 +2623,7 @@ Object.assign(LISTENING_BOOK_MAP, {
 <script src="/study-planner/model.js?v=2"></script>
 <script src="/study-planner/log.js?v=2"></script>
 <script src="/assets/toeic-insights.js?v=1"></script>
-<script src="/assets/lexsophia-home.js?v=11"></script>
+<script src="/assets/lexsophia-home.js?v=12"></script>
 <script src="/study-planner/home.js?v=4"></script>
 
 <!-- Listening pool v19: 60 questions, random 20-question form -->
@@ -2780,7 +2780,6 @@ Object.assign(LISTENING_BOOK_MAP, {
     </form>
 
     <div class="fb-done" id="fb-done" hidden>
-      <div class="ic" aria-hidden="true">✓</div>
       <h2>フィードバックをありがとうございます！</h2>
       <p>いただいた内容は運営者が確認し、今後の改善に活用します。</p>
       <button type="button" class="btn btn--ghost" id="fb-done-close">閉じる</button>

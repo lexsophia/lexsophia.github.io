@@ -1223,7 +1223,7 @@ function refreshDailyProgress() {
   const exam = days === 0 ? ' · 今日が試験日' : days > 0 ? ` · 試験まであと${days}日` : '';
   $('daily-progress').textContent = `${count}/${dailySet.length}問回答 · ${correct}問正解 · ${getStreakStats().streak}日連続${exam}`;
   $('daily-quiz-done').hidden = !done;
-  $('daily-quiz-label').textContent = dailyBonus ? '✦ 追加練習' : '✦ 今日の5問';
+  $('daily-quiz-label').textContent = dailyBonus ? '追加練習' : '今日の5問';
   $('btn-daily-another').textContent = done ? '追加でもう1問 ↻' : '次の問題へ →';
 }
 
@@ -1514,7 +1514,7 @@ function updateResultsCloudBanners(loggedIn) {
     box.classList.toggle('is-synced', loggedIn);
     if ($(titleId)) {
       $(titleId).textContent = loggedIn
-        ? '✓ 診断結果と苦手問題をクラウドに自動保存しました'
+        ? '診断結果と苦手問題をクラウドに自動保存しました'
         : '今回の診断結果と苦手問題をクラウド保存';
     }
     if ($(subId)) {
@@ -2257,7 +2257,7 @@ function computeGoalProgress(history, targetScore) {
         hasGoal: true,
         badge: `目標 ${targetScore}点 · 達成`,
         caption: `目標 ${targetScore}点クリア！（総合ベスト ${bestCombined}点）`,
-        value: '達成 ✓',
+        value: '達成',
         fillPct: 100
       };
     }
@@ -2426,7 +2426,7 @@ function showSavedPlanner() {
       else launchPlannerView(params.get('view'));
     };
     amount.textContent=done+' / '+minutes+'分 →';
-    a.append((done>=minutes?'✓ ':'')+title,amount);
+    a.append(title,amount);
     box.append(a);
   }
 }
@@ -2494,7 +2494,7 @@ function renderStudyPlan(history, target) {
     const {part,count,reason}=mission || {part:5,count:5,reason:'まずは今日の5問から'};
     const answered=Math.min(count,row?.parts?.[part]?.total || 0);
     const done=answered===count;
-    $('mission-name').textContent=(done?'達成 ✓ ':'今日のミッション · ')+'Part '+part+'　'+answered+' / '+count+'問';
+    $('mission-name').textContent=(done?'達成 · ':'今日のミッション · ')+'Part '+part+'　'+answered+' / '+count+'問';
     $('mission-bar').max=count;
     $('mission-bar').value=answered;
     $('mission-note').textContent=reason+' ｜ 同じPartの採点済み回答を集計';
@@ -2503,7 +2503,7 @@ function renderStudyPlan(history, target) {
     });
   }
   if (!planned && !focus && !due.length && !dailyLeft) add('20問で現在地を診断', 'quiz_start', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
-  $('plan-title').textContent = '今日の学習メニュー'+(dailyLeft ? '' : ' · 5問達成 ✓');
+  $('plan-title').textContent = '今日の学習メニュー'+(dailyLeft ? '' : ' · 5問達成');
   $('plan-note').hidden = !due.length;
   $('plan-actions').hidden = !actions.childElementCount;
   showSavedPlanner();
@@ -2664,7 +2664,7 @@ function renderTrendChart(history) {
   if (effectiveScale==='total' && combinedPts.length) {
     const goal=getTargetScore();
     const gap=goal-combinedPts.at(-1).score;
-    growth.textContent=change('総合',combinedPts)+(goal ? gap>0?' · 目標まであと'+gap+'点':' · 目標達成 ✓':'');
+    growth.textContent=change('総合',combinedPts)+(goal ? gap>0?' · 目標まであと'+gap+'点':' · 目標達成':'');
   } else if (effectiveScale==='lr') {
     growth.textContent=[change('L',listenPts.slice(-10)),change('R',readPts.slice(-10))].filter(Boolean).join(' ／ ');
   }
@@ -3501,7 +3501,7 @@ function exportSelfAnalysisCardPng() {
       const file = new File([blob], fname, { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: 'LexSophia 自己分析カルテ', text: 'LexSophiaでTOEIC自己分析カルテを作成しました #LexSophia #TOEIC' });
-        if (statusEl) statusEl.textContent = 'カルテ画像を共有しました ✓';
+        if (statusEl) statusEl.textContent = 'カルテ画像を共有しました';
         return;
       }
     } catch (e) {
@@ -3515,7 +3515,7 @@ function exportSelfAnalysisCardPng() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
-    if (statusEl) statusEl.textContent = `カルテ画像を保存しました（${fname}） ✓`;
+    if (statusEl) statusEl.textContent = `カルテ画像を保存しました（${fname}）`;
   }, 'image/png');
 }
 
@@ -3565,7 +3565,7 @@ function refreshWeeklyGoal(history) {
   const rem = Math.max(0, target - solved);
   const fillPct = clamp(Math.round((solved / target) * 100), 0, 100);
   labelEl.textContent = rem === 0
-    ? `今週の学習目標クリア ✓（${solved} / ${target}問）`
+    ? `今週の学習目標クリア（${solved} / ${target}問）`
     : `今週の学習目標：${solved} / ${target}問（あと${rem}問）`;
   fillEl.style.width = `${fillPct}%`;
 
@@ -3644,7 +3644,7 @@ function printWeakStudySheet() {
   w.document.open();
   w.document.write(html);
   w.document.close();
-  if (statusEl) statusEl.textContent = `弱点復習シート（${items.length}問）を開きました ✓`;
+  if (statusEl) statusEl.textContent = `弱点復習シート（${items.length}問）を開きました`;
 }
 
 function previousDiagnosticInSameMode(history) {
@@ -3663,7 +3663,7 @@ function renderHistory() {
 
   // 1. 4-Card Summary
   if ($('h-streak')) $('h-streak').textContent = `${streak.streak}日`;
-  if ($('h-streak-sub')) $('h-streak-sub').textContent = streak.studiedToday ? `今日達成 ✓ · 累計${streak.totalDays}日` : `累計 ${streak.totalDays}日`;
+  if ($('h-streak-sub')) $('h-streak-sub').textContent = streak.studiedToday ? `今日達成 · 累計${streak.totalDays}日` : `累計 ${streak.totalDays}日`;
 
   const staticSessions = getStaticToeicSessions();
   if ($('h-count')) {
@@ -4997,7 +4997,7 @@ function renderAudioResults(listeningResult, listeningAnalysis, readingResult, r
   const reviewableCount = buildReviewItems().length;
   if ($('audio-quick-summary')) {
     const qTotal = state.questions.length;
-    $('audio-quick-summary').textContent = `${qTotal}問中${totalCorrect}問正解（正答率${pct(totalCorrect, qTotal)}%）` + (totalCorrect === qTotal ? ' · 全問正解 ✓' : '');
+    $('audio-quick-summary').textContent = `${qTotal}問中${totalCorrect}問正解（正答率${pct(totalCorrect, qTotal)}%）` + (totalCorrect === qTotal ? ' · 全問正解' : '');
   }
   configureDiagnosticRetry($('btn-audio-review-retry'));
   $('btn-audio-review').hidden = reviewableCount === 0;
@@ -5369,7 +5369,7 @@ function renderResults(result, analysis, readingSeconds, wallSeconds = readingSe
   const wrong = result.correct < total;
   $('r-perfect').hidden = wrong;
   if ($('r-quick-summary')) {
-    $('r-quick-summary').textContent = `${total}問中${result.correct}問正解（正答率${pct(result.correct, total)}%）` + (!wrong ? ' · 全問正解 ✓' : '');
+    $('r-quick-summary').textContent = `${total}問中${result.correct}問正解（正答率${pct(result.correct, total)}%）` + (!wrong ? ' · 全問正解' : '');
   }
   const reviewableCount = buildReviewItems().length;
   configureDiagnosticRetry($('btn-review-retry'));
@@ -6380,7 +6380,7 @@ function practiceReviewHtml(q, index) {
   const correct = choice === q.answer;
   const audio = LISTENING_AUDIO[q.audioId];
   const script = audio ? audio.segments.map(segment => segment.text).join('\n\n') : '';
-  return `<article class="lp-review"><h2>${index+1}問目 · ${correct ? '正解 ✓' : '不正解'}</h2>`+
+  return `<article class="lp-review"><h2>${index+1}問目 · ${correct ? '正解' : '不正解'}</h2>`+
     `<p>${escapeHtml(displayedQuestionText(q))}</p><p>あなたの回答：${choice == null ? '未回答' : LETTERS[choice]+' · '+escapeHtml(q.choices[choice])}</p>`+
     `<p><strong>正解：${LETTERS[q.answer]} · ${escapeHtml(q.choices[q.answer])}</strong></p>`+
     (q.part <= 4 ? `<details><summary>音声の英文を見る</summary><p class="lp-script">${escapeHtml(script)}</p></details>` : practiceReadingPassageHtml(q)) +
@@ -7166,7 +7166,7 @@ function initVocabTrainer() {
     const reviewCnt = LEXICON_VOCAB.filter(v => map[v.id] === 'review').length;
     $('vocab-stat-text').textContent = `習得 ${mastered} / ${LEXICON_VOCAB.length}語` + (reviewCnt ? ` · 要復習 ${reviewCnt}` : '');
     if ($('vocab-band-review')) {
-      $('vocab-band-review').textContent = reviewCnt ? `要復習 ★ (${reviewCnt})` : '要復習 ★';
+      $('vocab-band-review').textContent = reviewCnt ? `要復習 (${reviewCnt})` : '要復習';
     }
   }
 
@@ -7183,7 +7183,7 @@ function initVocabTrainer() {
     cursor = ((cursor % pool.length) + pool.length) % pool.length;
     const item = pool[cursor];
     const map = readVocabMap();
-    const statusTag = map[item.id] === 'mastered' ? ' · 習得済 ✓' : map[item.id] === 'review' ? ' · 要復習 ★' : '';
+    const statusTag = map[item.id] === 'mastered' ? ' · 習得済' : map[item.id] === 'review' ? ' · 要復習' : '';
     $('vocab-card-meta').textContent = `${item.band}点帯 · ${cursor + 1} / ${pool.length}${statusTag}`;
     $('vocab-word').textContent = item.word;
     $('vocab-pos').textContent = `（${item.pos}）`;
@@ -7776,7 +7776,7 @@ function finishSprint() {
   $('sprint-all-review').innerHTML = state.questions.map((q, i) => {
     const r = state.responses[i];
     const ok = r.choice === q.answer;
-    const statusLabel = r.timedOut ? '時間切れ' : (ok ? '正解 ✓' : '不正解');
+    const statusLabel = r.timedOut ? '時間切れ' : (ok ? '正解' : '不正解');
     return `<details class="lp-review"><summary>${i + 1}問目 · ${statusLabel}（${r.seconds.toFixed(1)}秒）</summary>` +
       practiceReviewHtml(q, i) + `</details>`;
   }).join('');
@@ -7996,7 +7996,7 @@ function syncTestFlagButton(q) {
     (state.flaggedInSession && state.flaggedInSession.has(item.id)) || savedSet.has(item.id)
   );
   btn.setAttribute('aria-pressed', String(flagged));
-  btn.textContent = flagged ? '迷った保存済み ✓' : '迷ったので保存';
+  btn.textContent = flagged ? '迷った保存済み' : '迷ったので保存';
 }
 
 function toggleTestQuestionFlag() {
@@ -8024,7 +8024,7 @@ function syncReviewFlagButton(q) {
   if (!btn || !q) return;
   const saved = new Set(getBookmarkIds()).has(q.id);
   btn.setAttribute('aria-pressed', String(saved));
-  btn.textContent = saved ? '迷った保存済み ✓' : '迷ったので保存';
+  btn.textContent = saved ? '迷った保存済み' : '迷ったので保存';
 }
 
 function toggleReviewQuestionFlag() {
@@ -8195,7 +8195,7 @@ async function shareFriendChallenge(source) {
   const statusEl = $(statusId);
   if (statusEl) {
     statusEl.textContent = copied
-      ? '✓ 対戦URLをコピーしました！LINEやXで友達に送ると同じ問題セットで対決できます'
+      ? '対戦URLをコピーしました！LINEやXで友達に送ると同じ問題セットで対決できます'
       : `対戦URL: ${url}`;
   }
   if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
@@ -8420,7 +8420,7 @@ function submitDictationAnswer(rawAnswer, clickedChip = null) {
   });
 
   $('dict-fb-head').innerHTML = ok
-    ? `<span style="color:var(--ink-mint)">✓ 正解！ 「${escapeHtml(item.answer)}」を正確に聞き取れました</span>`
+    ? `<span style="color:var(--ink-mint)">正解！ 「${escapeHtml(item.answer)}」を正確に聞き取れました</span>`
     : `<span style="color:#b42318">正解は「${escapeHtml(item.answer)}」</span>`;
   $('dict-fb-ja').textContent = `和訳：${item.ja}`;
   $('dict-fb-tip').textContent = `聞き取りのコツ：${item.tip}`;
@@ -8572,9 +8572,9 @@ function renderStudyHeatmap() {
       const nextStudied = nextDt.getTime() <= todayDate.getTime() && studiedSet.has(localDateKey(nextDt));
 
       const dateText = `${dt.getMonth() + 1}/${dt.getDate()}（${dayNames[d]}）`;
-      let statusText = isFuture ? '予定日' : (isStudied ? '学習済み ✓' : '未学習');
+      let statusText = isFuture ? '予定日' : (isStudied ? '学習済み' : '未学習');
       if (isStudied && st && st.sessions > 0) {
-        statusText = `学習済み ✓ · 演習${st.sessions}回（${st.questions}問）`;
+        statusText = `学習済み · 演習${st.sessions}回（${st.questions}問）`;
       }
       dayMetaMap[key] = { dateText, statusText, isStudied, isToday, isFuture };
 
@@ -8624,7 +8624,7 @@ function renderStudyHeatmap() {
   const nextStreak = streak.studiedToday ? streak.streak + 1 : (streak.streak > 0 ? streak.streak + 1 : 1);
   const nudgeHtml = streak.studiedToday
     ? `<div class="streak-nudge is-done">` +
-        `<p class="streak-nudge__text">今日の学習クリア ✓ 明日も続けると <strong>${nextStreak}日連続</strong>！</p>` +
+        `<p class="streak-nudge__text">今日の学習クリア。明日も続けると <strong>${nextStreak}日連続</strong>！</p>` +
       `</div>`
     : `<div class="streak-nudge">` +
         `<p class="streak-nudge__text">${streak.streak > 0 ? `今日1問解くと <strong>${nextStreak}日連続</strong> をキープできます` : 'まずは30秒の1問から連続記録をスタート'}</p>` +
@@ -8736,7 +8736,7 @@ function renderAchievementBadges() {
     `<div class="ach-badge${b.unlocked ? ' is-unlocked' : ''}">` +
     `<img src="${b.owl}" alt="" width="72" height="72" loading="lazy" decoding="async">` +
     `<span class="ach-badge__name">${escapeHtml(b.name)}</span>` +
-    `<span class="ach-badge__cond">${b.unlocked ? '✓ 獲得済み' : escapeHtml(b.cond)}</span>` +
+    `<span class="ach-badge__cond">${b.unlocked ? '獲得済み' : escapeHtml(b.cond)}</span>` +
     `</div>`
   ).join('');
 }
