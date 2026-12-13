@@ -232,7 +232,69 @@
   color: var(--ink-secondary) !important;
   font-size: 13px !important;
   font-weight: 700;
-  margin: 0 0 18px !important;
+  margin: 0 0 14px !important;
+}
+
+#logged,
+#plan-status,
+#shift-preview {
+  margin: 6px 0 !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  color: var(--ink-secondary) !important;
+}
+#logged:empty,
+#plan-status:empty,
+#shift-preview:empty {
+  display: none;
+}
+
+#plan-progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 10px 0 6px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+#plan-progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: var(--radius-pill);
+}
+#plan-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--pop-blue), var(--pop-mint));
+  border-radius: var(--radius-pill);
+}
+#plan-progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--pop-blue), var(--pop-mint));
+  border-radius: var(--radius-pill);
+}
+
+.sp-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+.sp-toggle input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--pop-blue);
+  cursor: pointer;
 }
 
 #calendar {
