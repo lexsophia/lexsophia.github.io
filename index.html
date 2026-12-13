@@ -1617,17 +1617,30 @@
   <div class="wrap">
     <button class="sub-back" id="btn-today-back">← ホームに戻る</button>
     <section id="today-plan" aria-labelledby="plan-title">
-      <h2 id="plan-title">今日の学習メニュー</h2>
-      <p id="plan-context"></p>
-      <p id="plan-growth"></p>
-      <div id="mission" hidden>
-        <strong id="mission-name"></strong>
-        <progress id="mission-bar" aria-label="デイリーミッションの回答数"></progress>
-        <small id="mission-note"></small>
+      <div class="tm-hero">
+        <div class="tm-hero__copy">
+          <span class="tm-eyebrow">LEXSOPHIA · TODAY'S MENU</span>
+          <h2 id="plan-title">今日の学習メニュー</h2>
+          <p id="plan-context"></p>
+          <p id="plan-growth"></p>
+        </div>
+        <img class="tm-hero__owl" src="/img/owl-blue.png" alt="" width="110" height="154" decoding="async">
       </div>
-      <div id="plan-actions"></div>
-      <div id="planner-today"></div>
-      <button type="button" id="log-continue" hidden>続きから学習する →</button>
+
+      <div class="tm-block tm-block--mission">
+        <div id="mission" hidden>
+          <strong id="mission-name"></strong>
+          <progress id="mission-bar" aria-label="デイリーミッションの回答数"></progress>
+          <small id="mission-note"></small>
+        </div>
+        <div id="plan-actions"></div>
+      </div>
+
+      <div class="tm-block tm-block--tasks">
+        <div id="planner-today"></div>
+        <button type="button" id="log-continue" hidden>続きから学習する →</button>
+      </div>
+
       <details id="return-details" hidden>
         <summary>スコア・苦手問題・自己分析</summary>
         <!-- Returning Learner Compact Progress Strip -->
@@ -1648,6 +1661,7 @@
           </div>
         </div>
       </details>
+
       <details id="log-panel">
         <summary>学習時間を追加・編集</summary>
         <p>参考書・授業など、自動計測に含まれない時間を記録できます。このブラウザにのみ保存します。</p>
@@ -1663,8 +1677,11 @@
         <p>TOEIC診断・Part別演習・復習は表示中、今日の5問・単語帳は操作開始後に計測。別タブ・非表示中と、90秒を超える無操作時間は除きます。</p>
       </details>
       <p id="log-status" role="status"></p>
-      <button id="log-week" type="button">週間レポートを見る →</button>
-      <p><a href="/study-planner/" id="planner-link">試験日から学習計画を作る →</a></p>
+
+      <div class="tm-foot">
+        <button id="log-week" type="button">週間レポートを見る →</button>
+        <p><a href="/study-planner/" id="planner-link">試験日から学習計画を作る →</a></p>
+      </div>
       <p id="plan-note" hidden>復習は関連設問を含みます。誤答は翌日から復習。正解後は通常3日・7日後、繰り返し間違えた問題は1〜2日・3〜5日後に確認します。</p>
     </section>
   </div>
