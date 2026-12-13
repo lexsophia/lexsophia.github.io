@@ -2520,7 +2520,7 @@ function refreshHomeLearning() {
   // Item 11: Progressive disclosure of empty dashboard for undiagnosed first-time visitors
   const hasLearningData = !!StudyPlanner.load() || history.length > 0 || staticSessions.length > 0 || weak.length > 0 || streak.totalDays > 0;
   const heroTodayBtn = $('hero-open-today-btn');
-  if (heroTodayBtn) heroTodayBtn.hidden = !(hasLearningData || getValidSavedSession());
+  if (heroTodayBtn) heroTodayBtn.hidden = false;
   const emptyGate = $('home-learning-empty-gate');
   const learningBody = $('home-learning-body');
   if (emptyGate && learningBody) {
