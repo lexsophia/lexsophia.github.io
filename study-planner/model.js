@@ -33,6 +33,7 @@ const StudyPlanner = (() => {
     } catch { return null; }
   }
   function budget(p,date) {
+    if (p.previousBudgets && Object.hasOwn(p.previousBudgets,date)) return p.previousBudgets[date];
     return [0,6].includes(new Date(date).getUTCDay()) ? p.weekend : p.week;
   }
   function summary(p, today) {
@@ -48,7 +49,7 @@ const StudyPlanner = (() => {
   function schedule(p,date) {
     const left = distance(date,p.exam);
     if (left <= 0 || date < p.start) return null;
-    const minutes = budget(p,date);
+    const minutes = budget(p,date) + (p.extra?.[date] || 0);
     const i = distance(p.start,date);
     const early = i < distance(p.start,p.exam) * .35;
     const phase = left <= 7 ? '直前復習' : early ? '基礎固め' : '実戦演習';
@@ -68,6 +69,6 @@ const StudyPlanner = (() => {
     ].filter(t => t[1] > 0);
     return {minutes, phase, tasks};
   }
-  return {key, dateKey, offset, distance, valid, hours, load, summary, schedule};
+  return {key, dateKey, offset, distance, valid, hours, load, budget, summary, schedule};
 })();
 if (typeof module !== 'undefined') module.exports = StudyPlanner;

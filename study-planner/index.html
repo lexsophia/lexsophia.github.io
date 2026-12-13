@@ -114,13 +114,21 @@
   <section id="result" class="sheet" hidden tabindex="-1">
     <h2 id="headline"></h2>
     <div class="numbers">
-      <div>学習量の試算<strong id="need"></strong></div>
-      <div>確保できる時間<strong id="available"></strong></div>
+      <div>残り学習量の試算<strong id="need"></strong></div>
+      <div>残りの予定時間<strong id="available"></strong></div>
     </div>
     <p id="pace"></p>
+    <p id="logged"></p>
+    <progress id="plan-progress" max="100" value="0" aria-label="試算した学習量に対する進捗" style="width:100%;accent-color:#2162c6"></progress>
+    <p id="plan-status"></p>
+    <p id="shift-preview"></p>
+    <label><input type="checkbox" id="redistribute"> 未達分を自動で再配分する</label>
+    <p class="sp-hint">昨日までの不足分を今日から7日以内の学習日に配分。1日最大30分追加し、休みは維持します。チェックを外すと元のペースに戻ります。</p>
     <h3 id="phase"></h3>
     <div id="tasks"></div>
     <p class="sp-hint">タップで演習へ · 時間は目安です</p>
+    <label><input id="link-home" type="checkbox" checked> ホームの目標点・試験日と連動する</label>
+    <p class="sp-hint">保存時にホームにも反映し、以降の変更を共有します。総合再診断後は新しい予測点から再計算します。以前の時間は週間レポートに残ります。</p>
     <div class="actions"><button class="btn" id="save">この計画を保存</button><button id="print">印刷・PDF</button></div>
     <p id="saved-message" role="status"></p>
     <div class="actions"><button id="prev">← 前の7日</button><button id="next">次の7日 →</button></div>
@@ -137,8 +145,9 @@
     </details>
   </section>
 </main>
-<script src="/study-planner/model.js"></script>
-<script src="/study-planner/app.js"></script>
+<script src="/study-planner/model.js?v=2"></script>
+<script src="/study-planner/log.js"></script>
+<script src="/study-planner/app.js?v=2"></script>
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
   <p class="lx-hub-footer__note">英検®は公益財団法人日本英語検定協会の登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。本ページはLexSophiaが独自に作成した非公式の学習コンテンツです。</p>

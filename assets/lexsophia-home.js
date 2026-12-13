@@ -509,6 +509,7 @@ function showScreen(id) {
   }
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('is-active', s.id === id));
   if (id === 'test') startQuestionActiveClock();
+  document.dispatchEvent(new Event('study-screen'));
   window.scrollTo(0, 0);
   if (id === 'section-transition') trackDiagnosticStage('listening_complete');
 }
@@ -1004,6 +1005,9 @@ function getLastActivity() {
 
 function getAllStudyDaySet() {
   const set = new Set(getStoredStreakDays());
+  for (const [date,row] of Object.entries(StudyLog.read())) {
+    if (row.manual?.length) set.add(date);
+  }
   getHistory().forEach(item => {
     const k = item && item.takenAt ? localDateKey(item.takenAt) : null;
     if (k) set.add(k);
@@ -1051,6 +1055,7 @@ function setTargetScore(score) {
   if (!Number.isFinite(n) || n < 300 || n > 990) return;
   importedGuideGoal = null;
   writeStored(STORAGE_KEYS.goal, n);
+  syncLinkedPlan();
   cloudSaveLearningState();
   refreshHomeLearning();
   renderHistory();
@@ -1187,6 +1192,7 @@ function answerDailyQuiz(chosenIdx, persistAndRecord = true) {
   if (persistAndRecord) {
     const today = localDateKey(new Date());
     if (today !== dailyDate) return loadDailySet();
+    StudyLog.record([q], [{choice:chosenIdx}]);
     if (!dailyBonus) {
       dailyAnswers.push({ qId: q.id, choice: chosenIdx });
       updateWeakRecords([q], [{ choice: chosenIdx }]);
@@ -1331,6 +1337,15 @@ function saveHistoryItem(item) {
   }, item);
   history.unshift(entry);
   writeStored(STORAGE_KEYS.history, history.slice(0, 30));
+  if (entry.mode === 'combined') {
+    const plan = StudyPlanner.load();
+    const today = localDateKey();
+    if (plan && !plan.paused && plan.exam > today) {
+      const focus = pickWeakestPart(Object.entries(entry.parts || {}).map(([part, stats]) => ({part:Number(part), ...stats})).filter(x=>x.correct<x.total));
+      const next = {...plan, current:entry.score, balance:entry.listeningScore, focus:focus?.part || 0};
+      if (StudyPlanner.valid(next)) writeStored(STORAGE_KEYS.planner, StudyLog.baseline(next,today,StudyLog.read()));
+    }
+  }
   cloudSaveHistoryItem(entry);
 }
 
@@ -1555,6 +1570,8 @@ function ensureLocalOwnerMatchesUser(user) {
     // Prevent data from a previous signed-in account on the same shared browser from mixing
     localStorage.removeItem(STORAGE_KEYS.history);
     localStorage.removeItem(STORAGE_KEYS.planner);
+    localStorage.removeItem(StudyLog.key);
+    localStorage.removeItem(STORAGE_KEYS.examDate);
     localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
     state.selfAnalysisPractice = false;
     localStorage.removeItem(STORAGE_KEYS.weak);
@@ -1799,6 +1816,7 @@ async function syncCloudLearningState(cloudHistoryRows) {
     writeStored(STORAGE_KEYS.weak, mergedWeak);
     if (mergedCareer) writeStored(STORAGE_KEYS.career, mergedCareer);
     if (mergedGoal) writeStored(STORAGE_KEYS.goal, mergedGoal);
+    syncLinkedPlan();
     if (mergedDays.length > 0) writeStored(STORAGE_KEYS.streak, mergedDays);
 
     const nextWeakPayload = buildCloudWeakPayload(mergedWeak, mergedGoal, mergedDays);
@@ -2018,6 +2036,8 @@ async function handleLogout() {
   recoveryPending = false;
   localStorage.removeItem(STORAGE_KEYS.history);
   localStorage.removeItem(STORAGE_KEYS.planner);
+  localStorage.removeItem(StudyLog.key);
+  localStorage.removeItem(STORAGE_KEYS.examDate);
   localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
   state.selfAnalysisPractice = false;
   localStorage.removeItem(STORAGE_KEYS.weak);
@@ -2249,8 +2269,7 @@ function syncTopBannersWrap() {
   const wrap = $('home-top-banners');
   if (!wrap) return;
   const hasResume = $('resume-banner') && !$('resume-banner').hidden;
-  const hasReturn = $('home-return-strip') && !$('home-return-strip').hidden;
-  wrap.hidden = !(hasResume || hasReturn);
+  wrap.hidden = !hasResume;
 }
 
 let homeEmptyGateExpanded = false;
@@ -2310,29 +2329,77 @@ function takeGuideGoal() {
   } catch {}
 }
 
-function showSavedPlanner() {
-  if (typeof StudyPlanner === 'undefined') return;
+function syncLinkedPlan() {
   const p = StudyPlanner.load();
-  const box = $('planner-today');
+  if (!p?.linked) return;
+  p.goal=getTargetScore() || p.goal;
+  const exam=getSavedExamDate();
+  p.paused=!exam || exam<=p.start;
+  if (!p.paused) {
+    if (StudyPlanner.distance(p.start,exam)>730) p.start=localDateKey();
+    if (StudyPlanner.distance(p.start,exam)>730) p.paused=true;
+    else p.exam=exam;
+  }
+  if (StudyPlanner.valid(p) && JSON.stringify(p)!==JSON.stringify(StudyPlanner.load())) writeStored(STORAGE_KEYS.planner,p);
+}
+
+function showSavedPlanner() {
+  const p=StudyPlanner.load(), today=localDateKey(), data=StudyLog.read();
+  const box=$('planner-today');
+  $('log-continue').hidden=true;
   box.replaceChildren();
-  const day = p && StudyPlanner.schedule(p, localDateKey());
-  $('planner-link').textContent = day ? '計画を確認・編集 →' : '試験日から学習計画を作る →';
-  if (!day) return;
-  const heading = document.createElement('p');
-  heading.textContent = '保存した計画 · ' + p.goal + '点 / ' + p.exam + ' · ' +
-    (day.minutes ? day.phase + ' ' + day.minutes + '分' : '今日は休み');
-  box.append(heading);
-  for (const [title, minutes, href] of day.tasks) {
-    const a = document.createElement('a');
-    a.href = href;
-    a.textContent = title + ' ' + minutes + '分 →';
-    a.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;margin-right:16px;font-size:14px';
+  const summary=document.createElement('p');
+  box.append(summary);
+  const time=Math.floor(StudyLog.seconds(data[today])/60);
+  const active=p && !p.paused && p.start<=today && today<p.exam;
+  $('planner-link').textContent=active ? '計画を確認・編集 →' : '試験日から学習計画を作る →';
+  if (!active) {
+    summary.textContent='今日の学習 '+StudyLog.duration(time)+(p?.paused?' · 試験日を設定すると計画を再開できます':'');
+    return;
+  }
+  const r=StudyLog.progress(p,today,data);
+  const day=StudyPlanner.schedule(r.adjusted,today);
+  const percent=day.minutes ? Math.min(100,Math.floor(100*time/day.minutes)) : 0;
+  summary.textContent=(p.linked ? '' : '個別計画 '+p.goal+'点 · '+p.exam+' ｜ ') +
+    (day.minutes ? day.phase+'　'+time+' / '+day.minutes+'分（'+percent+'%）' : '今日は休み · '+time+'分記録');
+  if (day.minutes) {
+    const bar=document.createElement('progress');
+    bar.setAttribute('aria-label','今日の学習達成率');
+    bar.max=100;
+    bar.value=percent;
+    box.append(bar);
+  }
+  const status=document.createElement('p');
+  status.textContent=StudyLog.paceText(r)+(r.adjusted.extra[today]?' · 今日に'+r.adjusted.extra[today]+'分追加':'');
+  box.append(status);
+  for (const [title,minutes,href] of day.tasks) {
+    const category=href.includes('vocab')?'vocab':href.includes('review')?'review':title.startsWith('Listening')?'listening':'reading';
+    const done=Math.floor(StudyLog.seconds(data[today],category)/60);
+    const a=document.createElement('a'), amount=document.createElement('span');
+    if (done<minutes) {
+      a.dataset.pending='true';
+      if ($('log-continue').hidden) {
+        $('log-continue').hidden=false;
+        $('log-continue').textContent='続きから学習する · '+title+' →';
+      }
+    }
+    a.href=href;
+    a.onclick=e=>{
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      const params=new URL(a.href).searchParams;
+      const part=Number(params.get('practice'));
+      if (part) startListeningPractice(part,selectListeningPractice(part,0));
+      else launchPlannerView(params.get('view'));
+    };
+    amount.textContent=done+' / '+minutes+'分 →';
+    a.append((done>=minutes?'✓ ':'')+title,amount);
     box.append(a);
   }
 }
-window.addEventListener('pageshow', showSavedPlanner);
-window.addEventListener('storage', e => {
-  if (e.key === STORAGE_KEYS.planner || !e.key) showSavedPlanner();
+window.addEventListener('pageshow', e=>{ if (e.persisted) refreshHomeLearning(); });
+window.addEventListener('storage', e=>{
+  if ([STORAGE_KEYS.planner,STORAGE_KEYS.goal,STORAGE_KEYS.examDate,null].includes(e.key)) refreshHomeLearning();
 });
 
 function renderStudyPlan(history, target) {
@@ -2349,8 +2416,11 @@ function renderStudyPlan(history, target) {
   const score = history.find(h => h.mode === 'combined')?.score;
   const stretch = target && score != null && target - score >= 100;
   const dailyLeft = dailySet.length - dailyAnswers.length;
+  const savedPlan=StudyPlanner.load();
+  const planned=savedPlan && !savedPlan.paused && savedPlan.start<=localDateKey() && savedPlan.exam>localDateKey();
   $('plan-context').textContent = [
-    target ? '目標 ' + target + '点' : '',
+    getStreakStats().streak ? getStreakStats().streak+'日連続' : '今日からスタート',
+    target ? (score!=null ? '現在 '+score+'点 → ' : '')+'目標 '+target+'点' : '',
     days === 0 ? '試験当日' : days > 0 ? '試験まであと' + days + '日' : '',
     urgent ? '直前は短めに復習' : stretch ? '弱点を重点練習' : ''
   ].filter(Boolean).join(' · ');
@@ -2371,13 +2441,14 @@ function renderStudyPlan(history, target) {
     $('daily-quiz-stem').focus({preventScroll:true});
     $('daily-quiz-card').scrollIntoView({block:'center'});
   });
-  if (focus) add('苦手なPart ' + focus.part + 'を練習', 'focus_start', () => {
+  if (!planned && focus) add('苦手なPart ' + focus.part + 'を練習', 'focus_start', () => {
     const count = urgent ? 3 : stretch ? 10 : 5;
     startListeningPractice(focus.part, selectListeningPractice(focus.part, count), { planFocus: true });
   });
-  else if (!due.length && !dailyLeft) add('20問で現在地を診断', 'quiz_start', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
-  $('plan-title').textContent = dailyLeft ? '今日の学習メニュー' : '今日の5問 達成 ✓';
+  else if (!planned && !due.length && !dailyLeft) add('20問で現在地を診断', 'quiz_start', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
+  $('plan-title').textContent = '今日の学習メニュー'+(dailyLeft ? '' : ' · 5問達成 ✓');
   $('plan-note').hidden = !due.length;
+  $('plan-actions').hidden = !actions.childElementCount;
   showSavedPlanner();
 }
 
@@ -2390,7 +2461,7 @@ function refreshHomeLearning() {
   const goalInfo = computeGoalProgress(history, target);
 
   // Item 11: Progressive disclosure of empty dashboard for undiagnosed first-time visitors
-  const hasLearningData = history.length > 0 || staticSessions.length > 0 || weak.length > 0 || streak.totalDays > 0;
+  const hasLearningData = !!StudyPlanner.load() || history.length > 0 || staticSessions.length > 0 || weak.length > 0 || streak.totalDays > 0;
   const emptyGate = $('home-learning-empty-gate');
   const learningBody = $('home-learning-body');
   if (emptyGate && learningBody) {
@@ -2469,6 +2540,7 @@ function refreshHomeLearning() {
       }
     }
   }
+  $('return-details').hidden=returnStrip.hidden;
   syncTopBannersWrap();
 }
 
@@ -4316,6 +4388,7 @@ function renderListeningSetQuestions(set, n, total) {
 }
 
 function renderDiagnosticQuestion() {
+  document.dispatchEvent(new Event('study-flush'));
   const q = state.questions[state.index];
   const n = state.index + 1, total = state.questions.length;
   const isListening = questionSection(q) === 'listening';
@@ -4578,12 +4651,14 @@ function buildResponseLog() {
 }
 
 function finishTest() {
+  document.dispatchEvent(new Event('study-flush'));
   clearInterval(state.timerId);
   stopSpeech();
   if (state.mode === 'diagnostic') clearActiveSession();
   state.responseLog = buildResponseLog();
   const totalSeconds = (Date.now() - state.startedAt) / 1000;
   if (!state.developerSkipped) {
+    StudyLog.record(state.questions,state.responses);
     updateWeakRecords(state.questions, state.responses, state.isQuickReview);
     if (state.scheduled) planEvent('review_complete');
     recordStudyActivity();
@@ -6158,6 +6233,7 @@ function checkListeningPractice() {
       const i=state.index+offset;
       state.responses[i]={choice:grouped ? state.responses[i].choice : state.selected,seconds};
     });
+    StudyLog.record(set,state.responses.slice(state.index,state.index+set.length));
     listeningPracticeChecked=true;
     listeningPracticeSize=set.length;
   }
@@ -7033,22 +7109,27 @@ function handleInitialDeepLink() {
     window.location.href = '/toeic-paraphrase/#pp-drill';
     return true;
   }
+  return launchPlannerView(view);
+}
+
+function launchPlannerView(view) {
+  function focusCard(id) {
+    if (!$('home').classList.contains('is-active')) showScreen('home');
+    requestAnimationFrame(()=>{
+      const target=$(id);
+      target.scrollIntoView({behavior:'instant',block:'center'});
+      target.focus({preventScroll:true});
+    });
+  }
   if (view === 'planner-review') {
     const due = selectWeakQuestions(5, reviewQueue(getWeakRecords(), localDateKey()));
     if (due.length) beginTest(due, 'weak', 'weak', { scheduled: true });
     else if (activeWeakRecords().length) startWeakPractice();
-    else {
-      showScreen('home');
-      $('daily-quiz-card').scrollIntoView({ block: 'center' });
-    }
+    else focusCard('daily-quiz-stem');
     return true;
   }
   if (view === 'vocab') {
-    showScreen('home');
-    setTimeout(() => {
-      const el = $('vocab-card');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 80);
+    focusCard('vocab-stage');
     return true;
   }
   return false;
@@ -7231,6 +7312,7 @@ function initExamCountdown() {
   input.addEventListener('change', () => {
     if (/^\d{4}-\d{2}-\d{2}$/.test(input.value)) {
       writeStored(STORAGE_KEYS.examDate, input.value);
+      syncLinkedPlan();
       picker.hidden = true;
       refreshExamCountdown();
     }
@@ -7244,6 +7326,7 @@ function initExamCountdown() {
       const key = localDateKey(d);
       if (key) {
         writeStored(STORAGE_KEYS.examDate, key);
+        syncLinkedPlan();
         picker.hidden = true;
         refreshExamCountdown();
       }
@@ -7253,6 +7336,7 @@ function initExamCountdown() {
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
       try { localStorage.removeItem(STORAGE_KEYS.examDate); } catch (e) {}
+      syncLinkedPlan();
       picker.hidden = true;
       refreshExamCountdown();
     });
