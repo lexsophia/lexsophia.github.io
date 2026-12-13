@@ -113,4 +113,8 @@ document.querySelector("#share").onclick = async () => {
     if (error.name !== "AbortError") message.textContent = text + " " + url;
   }
 };
+const qScore = Number(new URLSearchParams(location.search).get("score"));
+if (Number.isInteger(qScore) && qScore >= 10 && qScore <= 990 && qScore % 5 === 0) {
+  input.value = String(qScore);
+}
 update();

@@ -88,6 +88,18 @@
       text('source','勉強時間シミュレーターから点数と学習時間を反映しました。');
     }
   } catch {}
+  {
+    const qs = new URLSearchParams(location.search);
+    const qGoal = Number(qs.get('goal'));
+    const qCur = Number(qs.get('current'));
+    const patch = {};
+    if (Number.isInteger(qCur) && qCur >= 10 && qCur <= 990 && qCur % 5 === 0) patch.current = qCur;
+    if (Number.isInteger(qGoal) && qGoal >= 300 && qGoal <= 990 && qGoal % 5 === 0) patch.goal = qGoal;
+    if (Object.keys(patch).length) {
+      setValues(patch);
+      text('source', (patch.goal ? '目標' + patch.goal + '点' : '現在' + patch.current + '点') + 'のガイドから反映しました。条件を調整して作成できます。');
+    }
+  }
 
   function calendar() {
     el('calendar').replaceChildren();
