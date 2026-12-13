@@ -5072,3 +5072,76 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   Tabbed Minimalist Growth Card (Option 3)
+   ============================================================ */
+.growth-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  box-shadow: var(--shadow-ring-subtle);
+  gap: 2px;
+}
+.growth-tab {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.growth-tab:hover {
+  color: var(--ink-primary);
+}
+.growth-tab.is-active {
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.08), var(--shadow-ring-subtle);
+}
+.growth-panel[hidden] {
+  display: none;
+}
+#growth-panel-cal .heatmap-wrap {
+  margin-top: 16px;
+  padding-top: 0;
+  border-top: 0;
+}
+#growth-panel-goals {
+  margin-top: 18px;
+}
+.growth-goal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.growth-goal-head__title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+#growth-panel-goals .goal-progress {
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  #home-growth-card .home-growth-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .growth-tabs {
+    width: 100%;
+  }
+  .growth-tab {
+    flex: 1;
+    text-align: center;
+  }
+}

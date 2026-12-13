@@ -154,7 +154,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=25">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=28">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -764,67 +764,100 @@
             <span id="home-streak-text">今日から連続学習スタート</span>
             <span class="streak-pill__done" id="home-streak-done" hidden>今日達成 ✓</span>
           </span>
-          <button type="button" class="goal-toggle-btn" id="btn-home-goal-toggle" aria-expanded="false">目標スコアを設定</button>
-        </div>
-        <div class="goal-chips" id="home-goal-chips" role="group" aria-label="目標TOEICスコアを選択" hidden>
-          <button type="button" class="goal-chip" data-goal-score="500">500点</button>
-          <button type="button" class="goal-chip" data-goal-score="600">600点</button>
-          <button type="button" class="goal-chip" data-goal-score="730">730点</button>
-          <button type="button" class="goal-chip" data-goal-score="800">800点</button>
-          <button type="button" class="goal-chip" data-goal-score="860">860点</button>
-          <button type="button" class="goal-chip" data-goal-score="900">900点</button>
-        </div>
-        <div class="goal-progress" id="home-goal-progress">
-          <div class="goal-progress-row">
-            <span id="home-goal-caption">目標スコアを設定すると、達成度が一目でわかります</span>
-            <b id="home-goal-value">—</b>
+          <div class="growth-tabs" role="tablist" aria-label="学習カードの表示切替">
+            <button type="button" class="growth-tab is-active" id="tab-growth-cal" role="tab" aria-selected="true" aria-controls="growth-panel-cal" data-growth-tab="cal">カレンダー</button>
+            <button type="button" class="growth-tab" id="tab-growth-goals" role="tab" aria-selected="false" aria-controls="growth-panel-goals" data-growth-tab="goals">目標・受験日</button>
           </div>
-          <div class="goal-bar" aria-hidden="true"><i id="home-goal-bar-fill"></i></div>
         </div>
 
-        <!-- Weekly Question Quota Goal -->
-        <div class="weekly-goal-wrap" id="home-weekly-wrap">
-          <div class="weekly-goal-head">
-            <span id="home-weekly-label">今週の学習目標：0 / 30問</span>
-            <div class="weekly-goal-chips" role="group" aria-label="週間目標問題数">
-              <button type="button" class="weekly-chip" data-weekly-target="30">週30問</button>
-              <button type="button" class="weekly-chip" data-weekly-target="50">週50問</button>
-              <button type="button" class="weekly-chip" data-weekly-target="100">週100問</button>
+        <!-- Tab 1 (Default): Clean Streak Calendar -->
+        <div class="growth-panel" id="growth-panel-cal" role="tabpanel" aria-labelledby="tab-growth-cal">
+          <div class="heatmap-wrap" id="home-heatmap-wrap">
+            <div class="heatmap-head">
+              <span class="heatmap-head__left">
+                <span>学習ストリークカレンダー</span>
+                <span class="heatmap-month-pill" id="home-heatmap-range">直近4週間</span>
+              </span>
+              <span class="heatmap-head__count" id="home-heatmap-count">0 / 28日 学習</span>
+            </div>
+            <div class="streak-cal-layout" id="home-heatmap-grid" aria-label="直近4週間の学習ストリークカレンダー"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Score Goal, Weekly Quota & Exam Countdown -->
+        <div class="growth-panel" id="growth-panel-goals" role="tabpanel" aria-labelledby="tab-growth-goals" hidden>
+          <div class="growth-goal-head">
+            <span class="growth-goal-head__title">目標スコア</span>
+            <button type="button" class="goal-toggle-btn" id="btn-home-goal-toggle" aria-expanded="false">目標スコアを設定</button>
+          </div>
+          <div class="goal-chips" id="home-goal-chips" role="group" aria-label="目標TOEICスコアを選択" hidden>
+            <button type="button" class="goal-chip" data-goal-score="500">500点</button>
+            <button type="button" class="goal-chip" data-goal-score="600">600点</button>
+            <button type="button" class="goal-chip" data-goal-score="730">730点</button>
+            <button type="button" class="goal-chip" data-goal-score="800">800点</button>
+            <button type="button" class="goal-chip" data-goal-score="860">860点</button>
+            <button type="button" class="goal-chip" data-goal-score="900">900点</button>
+          </div>
+          <div class="goal-progress" id="home-goal-progress">
+            <div class="goal-progress-row">
+              <span id="home-goal-caption">目標スコアを設定すると、達成度が一目でわかります</span>
+              <b id="home-goal-value">—</b>
+            </div>
+            <div class="goal-bar" aria-hidden="true"><i id="home-goal-bar-fill"></i></div>
+          </div>
+
+          <!-- Weekly Question Quota Goal -->
+          <div class="weekly-goal-wrap" id="home-weekly-wrap">
+            <div class="weekly-goal-head">
+              <span id="home-weekly-label">今週の学習目標：0 / 30問</span>
+              <div class="weekly-goal-chips" role="group" aria-label="週間目標問題数">
+                <button type="button" class="weekly-chip" data-weekly-target="30">週30問</button>
+                <button type="button" class="weekly-chip" data-weekly-target="50">週50問</button>
+                <button type="button" class="weekly-chip" data-weekly-target="100">週100問</button>
+              </div>
+            </div>
+            <div class="goal-bar" aria-hidden="true"><i id="home-weekly-bar-fill"></i></div>
+          </div>
+
+          <!-- Exam Date Countdown & Reverse Study Phase Strip -->
+          <div class="exam-strip" id="home-exam-strip">
+            <div class="exam-strip__row">
+              <span class="exam-badge" id="home-exam-badge">次の受験日：未設定</span>
+              <div class="exam-actions-inline">
+                <button type="button" class="exam-mini-btn" id="btn-exam-cal" hidden>学習予定をカレンダー登録</button>
+                <button type="button" class="exam-mini-btn" id="btn-exam-toggle">受験日を設定</button>
+              </div>
+            </div>
+            <p class="exam-phase-note" id="home-exam-advice" hidden></p>
+            <div class="exam-picker" id="home-exam-picker" hidden>
+              <input type="date" class="exam-date-input" id="exam-date-input" aria-label="TOEIC受験予定日">
+              <button type="button" class="exam-mini-btn" data-exam-offset="30">30日後</button>
+              <button type="button" class="exam-mini-btn" data-exam-offset="60">60日後</button>
+              <button type="button" class="exam-mini-btn" data-exam-offset="90">90日後</button>
+              <button type="button" class="exam-mini-btn" id="btn-exam-clear">クリア</button>
             </div>
           </div>
-          <div class="goal-bar" aria-hidden="true"><i id="home-weekly-bar-fill"></i></div>
         </div>
-
-        <!-- Exam Date Countdown & Reverse Study Phase Strip -->
-        <div class="exam-strip" id="home-exam-strip">
-          <div class="exam-strip__row">
-            <span class="exam-badge" id="home-exam-badge">次の受験日：未設定</span>
-            <div class="exam-actions-inline">
-              <button type="button" class="exam-mini-btn" id="btn-exam-cal" hidden>学習予定をカレンダー登録</button>
-              <button type="button" class="exam-mini-btn" id="btn-exam-toggle">受験日を設定</button>
-            </div>
-          </div>
-          <p class="exam-phase-note" id="home-exam-advice" hidden></p>
-          <div class="exam-picker" id="home-exam-picker" hidden>
-            <input type="date" class="exam-date-input" id="exam-date-input" aria-label="TOEIC受験予定日">
-            <button type="button" class="exam-mini-btn" data-exam-offset="30">30日後</button>
-            <button type="button" class="exam-mini-btn" data-exam-offset="60">60日後</button>
-            <button type="button" class="exam-mini-btn" data-exam-offset="90">90日後</button>
-            <button type="button" class="exam-mini-btn" id="btn-exam-clear">クリア</button>
-          </div>
-        </div>
-
-        <!-- 28-Day Connected Streak Ribbon Calendar -->
-        <div class="heatmap-wrap" id="home-heatmap-wrap">
-          <div class="heatmap-head">
-            <span class="heatmap-head__left">
-              <span>学習ストリークカレンダー</span>
-              <span class="heatmap-month-pill" id="home-heatmap-range">直近4週間</span>
-            </span>
-            <span class="heatmap-head__count" id="home-heatmap-count">0 / 28日 学習</span>
-          </div>
-          <div class="streak-cal-layout" id="home-heatmap-grid" aria-label="直近4週間の学習ストリークカレンダー"></div>
-        </div>
+        <script>
+        (function () {
+          var tabs = document.querySelectorAll('#home-growth-card .growth-tab[data-growth-tab]');
+          var pCal = document.getElementById('growth-panel-cal');
+          var pGoals = document.getElementById('growth-panel-goals');
+          if (!tabs.length || !pCal || !pGoals) return;
+          tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+              var key = tab.getAttribute('data-growth-tab');
+              tabs.forEach(function (t) {
+                var on = t === tab;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-selected', String(on));
+              });
+              pCal.hidden = key !== 'cal';
+              pGoals.hidden = key !== 'goals';
+            });
+          });
+        })();
+        </script>
       </div>
 
       <div class="learning-groups">
