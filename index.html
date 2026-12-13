@@ -154,7 +154,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=20">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=21">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -277,8 +277,22 @@
                   <span>診断を始める</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
-                <button type="button" class="hero-part-link hero-today-link" id="hero-open-today-btn" hidden>今日の学習メニューを見る →</button>
-                <button type="button" class="hero-part-link" id="hero-open-part-btn">Partを選んで練習する</button>
+                <div class="hero-practice-dd" id="hero-practice-dd">
+                  <button type="button" class="hero-part-link hero-practice-dd__trigger" id="btn-hero-practice-dd" aria-expanded="false" aria-haspopup="true" aria-controls="hero-practice-menu">
+                    <span>練習メニューを選ぶ</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                  </button>
+                  <div class="hero-practice-dd__menu" id="hero-practice-menu" hidden>
+                    <button type="button" class="hero-practice-dd__item" id="hero-open-today-btn">
+                      <strong>今日の学習メニューを見る</strong>
+                      <small>おすすめ問題・復習をまとめて開始</small>
+                    </button>
+                    <button type="button" class="hero-practice-dd__item" id="hero-open-part-btn">
+                      <strong>Partを選んで練習する</strong>
+                      <small>Part 1〜7・弱点テーマ別に演習</small>
+                    </button>
+                  </div>
+                </div>
 <script>
 (function initYoomHeroLauncher() {
   const promptEl = document.getElementById('hero-prompt-text');
@@ -346,9 +360,38 @@
       launchBtn.querySelector('span').textContent = '問題を準備中…';
     }
   });
+  const practiceDd = document.getElementById('hero-practice-dd');
+  const practiceTrigger = document.getElementById('btn-hero-practice-dd');
+  const practiceMenu = document.getElementById('hero-practice-menu');
+  function setPracticeDdOpen(open) {
+    if (!practiceDd || !practiceTrigger || !practiceMenu) return;
+    practiceMenu.hidden = !open;
+    practiceDd.classList.toggle('is-open', open);
+    practiceTrigger.setAttribute('aria-expanded', String(open));
+  }
+  if (practiceTrigger && practiceMenu) {
+    practiceTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPracticeDdOpen(practiceMenu.hidden);
+    });
+    document.addEventListener('click', (e) => {
+      if (!practiceDd.contains(e.target)) setPracticeDdOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !practiceMenu.hidden) {
+        setPracticeDdOpen(false);
+        practiceTrigger.focus();
+      }
+    });
+  }
+  const todayLinkBtn = document.getElementById('hero-open-today-btn');
+  if (todayLinkBtn) {
+    todayLinkBtn.addEventListener('click', () => setPracticeDdOpen(false));
+  }
   const partLinkBtn = document.getElementById('hero-open-part-btn');
   if (partLinkBtn) {
     partLinkBtn.addEventListener('click', () => {
+      setPracticeDdOpen(false);
       const target = document.getElementById('btn-open-practice-select');
       if (ready && target) {
         target.click();
