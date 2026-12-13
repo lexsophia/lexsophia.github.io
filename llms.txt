@@ -263,6 +263,10 @@
 - [英検準1級で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/eiken-pre1/)
 - [MARCHの英検利用一覧｜2027年度](https://mylexsophia.com/admissions/march-eiken/)
 - [早稲田大学 文・文化構想の英検・TEAP利用｜2027年度](https://mylexsophia.com/admissions/waseda/)
+- [早慶上智の英語外部試験利用まとめ｜2027年度](https://mylexsophia.com/admissions/sokeijochi/)
+- [関関同立の英検・TEAP利用一覧｜2027年度](https://mylexsophia.com/admissions/kankandoritsu/)
+- [日東駒専の英検利用・得点換算一覧｜2027年度](https://mylexsophia.com/admissions/nittokomasen/)
+- [大学入試の英検・TEAP有効期限まとめ｜2027年度](https://mylexsophia.com/admissions/validity/)
 
 ## 英語力の統計・スコア分布
 - [高校生の英検取得率は？2級相当の割合と調査の読み方](https://mylexsophia.com/eiken/high-school-stats/)

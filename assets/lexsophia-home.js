@@ -901,6 +901,8 @@ function routeFromHash() {
   if (hash === 'books') { openBookGuide('home', false); return; }
   if (hash === 'articles') { openArticles(false); return; }
   if (hash.startsWith('article/')) { openArticle(hash.slice(8), false); return; }
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (!hash && isStandalone) { openTodayMenu(false); return; }
   document.title = DEFAULT_PAGE_TITLE;
   showScreen('home');
 }
