@@ -2488,6 +2488,8 @@ function refreshHomeLearning() {
 
   // Item 11: Progressive disclosure of empty dashboard for undiagnosed first-time visitors
   const hasLearningData = !!StudyPlanner.load() || history.length > 0 || staticSessions.length > 0 || weak.length > 0 || streak.totalDays > 0;
+  const heroTodayBtn = $('hero-open-today-btn');
+  if (heroTodayBtn) heroTodayBtn.hidden = !(hasLearningData || getValidSavedSession());
   const emptyGate = $('home-learning-empty-gate');
   const learningBody = $('home-learning-body');
   if (emptyGate && learningBody) {
@@ -6423,6 +6425,7 @@ $('btn-articles-back').addEventListener('click', () => {
 $('btn-article-back').addEventListener('click', () => { setRoute('#articles'); openArticles(false); });
 $('btn-article-home').addEventListener('click', () => { clearContentRoute(); showScreen('home'); });
 $('btn-share-article').addEventListener('click', shareCurrentArticle);
+$('hero-open-today-btn')?.addEventListener('click', () => openTodayMenu());
 $('btn-today-back')?.addEventListener('click', () => {
   clearContentRoute();
   showScreen('home');

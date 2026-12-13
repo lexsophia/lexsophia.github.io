@@ -3712,6 +3712,14 @@
     .res-actions, .audio-results-actions { margin-top: 36px; gap: 16px; }
   }
 
+.hero-today-link {
+  color: var(--ink-blue);
+  font-weight: 700;
+}
+.hero-today-link[hidden] {
+  display: none !important;
+}
+
 #today-plan {
   position: relative;
   display: grid;
