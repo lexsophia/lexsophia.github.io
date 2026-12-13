@@ -958,7 +958,7 @@ function writeStored(key, value) {
 
 function getHistory() {
   const value = readStored(STORAGE_KEYS.history, []);
-  return Array.isArray(value) ? value : [];
+  return Array.isArray(value) ? value.filter(h=>h && typeof h==='object' && Number.isFinite(h.score)) : [];
 }
 
 function getWeakRecords() {
@@ -1292,7 +1292,7 @@ function activeWeakRecords() {
     .sort((a, b) => (b.wrongCount - a.wrongCount) || (b.lastWrongAt || '').localeCompare(a.lastWrongAt || ''));
 }
 
-function updateWeakRecords(questions, responses, previouslyMissed = false) {
+function updateWeakRecords(questions, responses, previouslyMissed = false, deferSync = false) {
   const records = getWeakRecords();
   const now = new Date().toISOString();
   questions.forEach((q, i) => {
@@ -1327,7 +1327,7 @@ function updateWeakRecords(questions, responses, previouslyMissed = false) {
     scheduleReview(record, correct, now);
   });
   writeStored(STORAGE_KEYS.weak, records);
-  cloudSaveLearningState();
+  if (!deferSync) cloudSaveLearningState();
 }
 
 function saveHistoryItem(item) {
@@ -1368,7 +1368,7 @@ let authBusy = false;
 let authUIBound = false;
 let cloudAuthConnected = false;
 let recoveryPending = /(?:^|[&#?])type=recovery(?:&|$)/.test(INITIAL_AUTH_HASH) || /(?:^|[?&])type=recovery(?:&|$)/.test(INITIAL_AUTH_SEARCH);
-let syncInFlight = null;
+let syncInFlight = null, syncingOwner = null;
 
 function syncModalBackdropState() {
   const anyOpen = [$('exit-dialog'), $('auth-modal'), $('fb-overlay')].some(el => el && !el.hidden);
@@ -1566,29 +1566,35 @@ function updateAccountUI() {
   }
 }
 
+function resetAccountLearning() {
+  clearActiveSession();
+  for (const key of ['daily','history','planner','examDate','selfAnalysisPractice','weak','career','goal','streak','owner']) {
+    localStorage.removeItem(STORAGE_KEYS[key]);
+  }
+  localStorage.removeItem(StudyLog.key);
+  localStorage.removeItem('lexsophia.lastActivity.v1');
+  // Static TOEIC sessions are included in the next cloud upload. Leave other exams intact.
+  const progress=readStored('lexsophia_progress_v1',null);
+  if (Array.isArray(progress?.sessions)) {
+    progress.sessions=progress.sessions.filter(s=>s?.exam!=='toeic');
+    writeStored('lexsophia_progress_v1',progress);
+  }
+  state.selfAnalysisPractice=false;
+  loadDailySet();
+  document.dispatchEvent(new Event('study-account-reset'));
+}
+
 function ensureLocalOwnerMatchesUser(user) {
   if (!user) return;
   const prevOwner = readStored(STORAGE_KEYS.owner, null);
-  if (prevOwner && prevOwner !== user.id) {
-    // Prevent data from a previous signed-in account on the same shared browser from mixing
-    localStorage.removeItem(STORAGE_KEYS.history);
-    localStorage.removeItem(STORAGE_KEYS.planner);
-    localStorage.removeItem(StudyLog.key);
-    localStorage.removeItem(STORAGE_KEYS.examDate);
-    localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
-    state.selfAnalysisPractice = false;
-    localStorage.removeItem(STORAGE_KEYS.weak);
-    localStorage.removeItem(STORAGE_KEYS.career);
-    localStorage.removeItem(STORAGE_KEYS.goal);
-    localStorage.removeItem(STORAGE_KEYS.streak);
-  }
+  if (prevOwner && prevOwner !== user.id) resetAccountLearning();
   writeStored(STORAGE_KEYS.owner, user.id);
 }
 
 function historyItemSignature(takenAt, mode, score) {
-  const sec = Math.floor(new Date(takenAt).getTime() / 1000);
-  if (Number.isNaN(sec)) return `${takenAt}:${mode}:${score}`;
-  return `${sec}:${mode || ''}:${score != null ? score : ''}`;
+  const timestamp = new Date(takenAt).getTime();
+  if (Number.isNaN(timestamp)) return `${takenAt}:${mode}:${score}`;
+  return `${timestamp}:${mode || ''}:${score != null ? score : ''}`;
 }
 
 function cloudRowFromItem(item) {
@@ -1612,9 +1618,10 @@ function cloudRowFromItem(item) {
 
 async function cloudSaveHistoryItem(item) {
   if (!sbClient || !cloudUser) return;
+  const owner=cloudUser.id;
   try {
     const { error } = await sbClient.from('diagnostic_results').insert(cloudRowFromItem(item));
-    if (!error) {
+    if (!error && owner===cloudUser?.id) {
       const list = getHistory().map(h => h.id === item.id ? Object.assign({}, h, { synced: true }) : h);
       writeStored(STORAGE_KEYS.history, list);
     }
@@ -1691,6 +1698,7 @@ async function cloudSaveLearningState() {
 
 async function syncCloudHistory() {
   if (!sbClient || !cloudUser) return [];
+  const owner=cloudUser.id;
   try {
     const { data, error } = await sbClient
       .from('diagnostic_results')
@@ -1698,6 +1706,7 @@ async function syncCloudHistory() {
       .eq('user_id', cloudUser.id)
       .order('created_at', { ascending: false })
       .limit(30);
+    if (owner!==cloudUser?.id) return [];
     if (error || !data) return data || [];
 
     const cloudItems = data.map(localItemFromCloudRow);
@@ -1707,7 +1716,8 @@ async function syncCloudHistory() {
     // Upload any guest/offline local history items not yet in cloud
     const unsyncedLocal = local.filter(i => {
       if (!i || String(i.id || '').startsWith('cloud-') || i.synced) return false;
-      return !cloudSigs.has(historyItemSignature(i.takenAt, i.mode, i.score));
+      i.synced=cloudSigs.has(historyItemSignature(i.takenAt, i.mode, i.score));
+      return !i.synced;
     });
 
     if (unsyncedLocal.length > 0) {
@@ -1718,10 +1728,14 @@ async function syncCloudHistory() {
       }
     }
 
+    if (owner!==cloudUser?.id) return [];
+    // Include results completed while the upload was in flight.
+    const synced=new Set(local.filter(h=>h.synced).map(h=>h.id));
+    const latest=getHistory().map(h=>synced.has(h.id)?{...h,synced:true}:h);
     // Deduplicate & merge newest 30
     const seen = new Set();
     const merged = [];
-    [...local, ...cloudItems]
+    [...latest, ...cloudItems]
       .sort((a, b) => new Date(b.takenAt) - new Date(a.takenAt))
       .forEach(item => {
         if (!item) return;
@@ -1739,6 +1753,7 @@ async function syncCloudHistory() {
 }
 
 async function syncCloudLearningState(cloudHistoryRows) {
+  const owner=cloudUser?.id;
   if (!sbClient || !cloudUser) return;
   try {
     const { data, error } = await sbClient
@@ -1747,6 +1762,7 @@ async function syncCloudLearningState(cloudHistoryRows) {
       .eq('user_id', cloudUser.id)
       .maybeSingle();
 
+    if (owner!==cloudUser?.id) return;
     // Gracefully skip if optional table is not yet created in Supabase
     if (error) return;
 
@@ -1839,11 +1855,19 @@ async function syncCloudLearningState(cloudHistoryRows) {
 
 async function syncAllCloudData() {
   if (!sbClient || !cloudUser) return;
-  if (syncInFlight) return syncInFlight;
+  const owner=cloudUser.id;
+  if (syncInFlight) {
+    if (syncingOwner===owner) return syncInFlight;
+    await syncInFlight;
+    if (cloudUser?.id===owner) return syncAllCloudData();
+    return;
+  }
+  syncingOwner=owner;
   syncInFlight = (async () => {
     try {
       ensureLocalOwnerMatchesUser(cloudUser);
       const cloudRows = await syncCloudHistory();
+      if (owner!==cloudUser?.id) return;
       await syncCloudLearningState(cloudRows);
       refreshHomeLearning();
       renderHistory();
@@ -2032,21 +2056,26 @@ async function handleLogout() {
   try {
     await syncAllCloudData();
   } catch (e) { /* ログアウト前のベストエフォート同期 */ }
+  const pending=getHistory().some(h=>!h.synced && !String(h.id).startsWith('cloud-'));
+  const warning=(pending?'未同期の診断履歴があります。':'')+
+    'ログアウトすると、端末内のTOEIC学習時間・計画・途中回答・演習記録を消去します。クラウド未保存の記録は復元できません。ログアウトしますか？';
+  if (!window.confirm(warning)) {
+    setAuthBusy(false);
+    return;
+  }
   try {
-    await sbClient.auth.signOut();
-  } catch (e) { /* そのままUIを未ログインに戻す */ }
+    const result=await sbClient.auth.signOut();
+    if (result?.error) throw result.error;
+  } catch (e) {
+    setAuthBusy(false);
+    const message='ログアウトできませんでした。通信状態を確認して再試行してください。';
+    setAccountStatus(message);
+    showModalStatus(message,'error');
+    return;
+  }
   cloudUser = null;
   recoveryPending = false;
-  localStorage.removeItem(STORAGE_KEYS.history);
-  localStorage.removeItem(STORAGE_KEYS.planner);
-  localStorage.removeItem(StudyLog.key);
-  localStorage.removeItem(STORAGE_KEYS.examDate);
-  localStorage.removeItem(STORAGE_KEYS.selfAnalysisPractice);
-  state.selfAnalysisPractice = false;
-  localStorage.removeItem(STORAGE_KEYS.weak);
-  localStorage.removeItem(STORAGE_KEYS.goal);
-  localStorage.removeItem(STORAGE_KEYS.streak);
-  localStorage.removeItem(STORAGE_KEYS.owner);
+  resetAccountLearning();
   setAuthBusy(false);
   refreshHomeLearning();
   renderHistory();
@@ -3913,6 +3942,7 @@ function startWeakPractice(options = {}) {
 function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
   if (typeof clearSprintTimer === 'function') clearSprintTimer();
   if ($('sprint-bar-wrap')) $('sprint-bar-wrap').hidden = (mode !== 'sprint');
+  state.gradedPracticeSets=new Set();
   state.planFocus = !!options.planFocus;
   state.scheduled = !!options.scheduled;
   state.activeChallenge = options.challenge || null;
@@ -3930,6 +3960,7 @@ function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
   state.responseLog = [];
   state.playedAudioItems = new Set();
   state.playedListeningPassages = new Set();
+  state.finished=false;
   state.developerSkipped = false;
   stopSpeech();
   state.index = 0;
@@ -3984,7 +4015,7 @@ function updateTimer() {
 
 function isQuestionActivelyVisible() {
   const testEl = $('test');
-  if (!testEl || !testEl.classList.contains('is-active')) return false;
+  if (!testEl || !testEl.classList.contains('is-active') || !document.hasFocus()) return false;
   const exitEl = $('exit-dialog');
   if (exitEl && !exitEl.hidden) return false;
   if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return false;
@@ -4003,6 +4034,9 @@ function pauseQuestionActiveClock() {
     state.questionActiveSince = 0;
   }
 }
+
+window.addEventListener('blur',pauseQuestionActiveClock);
+window.addEventListener('focus',startQuestionActiveClock);
 
 function peekQuestionActiveSeconds() {
   const live = state.questionActiveSince > 0 ? Math.max(0, (Date.now() - state.questionActiveSince) / 1000) : 0;
@@ -4576,7 +4610,7 @@ function focusQuestionLandmark() {
 }
 
 function prevQuestion() {
-  if (state.mode === 'diagnostic' || state.mode === 'sprint') return;
+  if (state.mode === 'diagnostic' || state.mode === 'sprint' || state.index<=0) return;
   stopSpeech();
   let target = state.index - 1;
   const prevQ = state.questions[target];
@@ -4719,7 +4753,53 @@ function buildResponseLog() {
   });
 }
 
+function renderDiagnosticInsights(id,sections) {
+  const host=$(id);
+  host.replaceChildren();
+  host.hidden=!!state.developerSkipped;
+  if (host.hidden) return;
+  const {parts,weak}=ToeicInsights.breakdown(state.responseLog,SCORING.benchmarkSeconds);
+  function add(tag,label) {
+    const node=document.createElement(tag);
+    node.textContent=label;
+    host.append(node);
+    return node;
+  }
+  add('h3',weak.length?'次に見直すポイント':'全問正解 · 解答ペースを確認');
+  const label=t=>'Part '+t.part+' · '+(FOCUS_LABELS[t.focus] || SKILLS[t.skill] || t.focus);
+  for (const t of weak.slice(0,3)) add('p',label(t)+'　'+t.total+'問中'+t.miss+'問ミス');
+  if (weak.length) {
+    const top=weak[0];
+    const btn=add('button','Part '+top.part+' を重点練習 →');
+    btn.type='button';
+    btn.className='btn';
+    btn.onclick=()=>startListeningPractice(top.part,selectListeningPractice(top.part,5,top.focus));
+  }
+  const outlook=ToeicInsights.forecast(getHistory(),getTargetScore(),localDateKey);
+  if (outlook) add('p',outlook);
+  const detail=add('details','');
+  const summary=document.createElement('summary');
+  summary.textContent='正答率・解答ペースと推定点の見方';
+  detail.append(summary);
+  const line=msg=>{const p=document.createElement('p');p.textContent=msg;detail.append(p);};
+  for (const p of parts) {
+    const target=SCORING.benchmarkSeconds[p.part];
+    line('Part '+p.part+'　'+p.correct+'/'+p.total+'問正解（'+pct(p.correct,p.total)+'%） · 平均'+Math.round(p.seconds/p.total)+'秒'+(target?' ／ 目安'+target+'秒':'（音声込み）'));
+    if (p.fast) line('短時間の誤答 '+p.fast+'問。読み飛ばしがないか、空所の前後を確認しましょう。');
+    if (p.slow) line('時間をかけた誤答 '+p.slow+'問。時間制限なしで解き直し、知識と時間配分のどちらに課題があるか確認しましょう。');
+    if (p.other) line('その他の誤答 '+p.other+'問。'+(target?'語句の意味と正解の根拠を確認しましょう。':'音声とスクリプトを照らし合わせましょう。'));
+  }
+  line('時間は設問の表示中に計測。セット問題は均等配分です。Part 5の目安の4割未満を短時間、Readingの目安の1.4倍超を長時間としており、誤答の原因は断定できません。');
+  for (const [name,section,grade,result] of sections) {
+    const {down,up}=ToeicInsights.sensitivity(section,grade,result);
+    line(name+' '+section.questions.length+'問 · 1問の正誤で最大 −'+down+'点 ／ ＋'+up+'点');
+  }
+  line('解答時間を固定し、難易度の重みを含む採点式で1問ずつ正誤を入れ替えた場合の変化です。予想スコア範囲は問題数別の目安で、統計的な信頼区間ではありません。');
+}
+
 function finishTest() {
+  if (state.finished) return;
+  state.finished=true;
   document.dispatchEvent(new Event('study-flush'));
   clearInterval(state.timerId);
   stopSpeech();
@@ -4753,6 +4833,7 @@ function finishTest() {
     const analysis = analyze(reading.questions, reading.responses, readingSeconds);
     if (!state.developerSkipped) saveDiagnosticHistory(result, analysis, wallSeconds);
     renderResults(result, analysis, readingSeconds, wallSeconds);
+    renderDiagnosticInsights('reading-insights',[['Reading',reading,(qs,rs)=>estimateScore(qs,rs,readingSeconds),result]]);
     refreshHomeLearning();
     showScreen('results');
     trackDiagnosticStage('results_view');
@@ -4773,6 +4854,9 @@ function finishTest() {
   if (!state.developerSkipped) saveListeningHistory(listeningResult, listeningAnalysis, readingResult, readingAnalysis, wallSeconds);
   renderAudioResults(listeningResult, listeningAnalysis, readingResult, readingAnalysis, wallSeconds, readingActiveSeconds);
   refreshHomeLearning();
+  const sections=[['Listening',listening,estimateListeningScore,listeningResult]];
+  if (readingResult) sections.push(['Reading',reading,(qs,rs)=>estimateScore(qs,rs,readingActiveSeconds),readingResult]);
+  renderDiagnosticInsights('audio-insights',sections);
   showScreen('audio-results');
   trackDiagnosticStage('results_view');
   const combined = !!readingResult;
@@ -6195,23 +6279,34 @@ let listeningPracticePart = 1;
 let listeningPracticeChecked = false;
 let listeningPracticeSize = 1;
 const listeningPracticePrevious = {};
-function selectListeningPractice(part, requestedCount = 0) {
+function selectListeningPractice(part, requestedCount = 0, preferred = null) {
   const pool = (part <= 4 ? LISTENING_BANK : QUESTION_BANK).filter(q => q.part === part);
   const seen = new Set(listeningPracticePrevious[part] || []);
-  const groups = new Map();
-  if (part >= 6) pool.forEach(q => { if (!groups.has(q.passageId)) groups.set(q.passageId, []); groups.get(q.passageId).push(q); });
-  let questions;
+  // Keep diagnostic forms independent of personalization. Rank whole practice sets only.
+  let groups, count;
   if (part < 3 || part === 5) {
-    const target = requestedCount > 0 ? requestedCount : (part === 1 ? 6 : 10);
-    questions = pickFreshQuestions(pool, target, seen);
-  } else if (part === 7 && requestedCount === 6) {
-    const setsOf3 = [...groups.values()].filter(g => g.length === 3);
-    questions = pickPassageSets(setsOf3.length >= 2 ? setsOf3 : [...groups.values()], 2, seen).flat();
-  } else if (part === 6 && requestedCount === 4) {
-    questions = pickPassageSets([...groups.values()], 1, seen).flat();
+    groups=pool.map(q=>[q]);
+    count=requestedCount || (part===1 ? 6 : 10);
   } else {
-    questions = pickPassageSets(part <= 4 ? buildAudioSets(pool, part) : [...groups.values()], 2, seen).flat();
+    if (part<=4) groups=buildAudioSets(pool,part);
+    else {
+      const passages=new Map();
+      for (const q of pool) {
+        if (!passages.has(q.passageId)) passages.set(q.passageId,[]);
+        passages.get(q.passageId).push(q);
+      }
+      groups=[...passages.values()];
+    }
+    count=part===6 && requestedCount===4 ? 1 : 2;
+    if (part===7 && requestedCount===6) {
+      const triples=groups.filter(g=>g.length===3);
+      if (triples.length>=2) groups=triples;
+    }
   }
+  const fresh=groups.filter(group=>!group.some(q=>seen.has(q.id)));
+  const candidates=shuffle(fresh.length>=count?fresh:groups);
+  const ranked=ToeicInsights.prioritize(candidates,getWeakRecords(),getHistory(),localDateKey(),preferred);
+  const questions=ranked.slice(0,count).flat();
   listeningPracticePrevious[part] = questions.map(q => q.id);
   return questions;
 }
@@ -6302,7 +6397,13 @@ function checkListeningPractice() {
       const i=state.index+offset;
       state.responses[i]={choice:grouped ? state.responses[i].choice : state.selected,seconds};
     });
-    recordMissionAnswers(set,state.responses.slice(state.index,state.index+set.length));
+    // Backtracking after seeing an explanation is not a second graded attempt.
+    if (!state.gradedPracticeSets.has(state.index)) {
+      const answers=state.responses.slice(state.index,state.index+set.length);
+      recordMissionAnswers(set,answers);
+      updateWeakRecords(set,answers,false,true);
+      state.gradedPracticeSets.add(state.index);
+    }
     listeningPracticeChecked=true;
     listeningPracticeSize=set.length;
   }
@@ -6318,12 +6419,12 @@ function checkListeningPractice() {
   $('lp-feedback-title').focus();
 }
 function advanceListeningPractice() {
+  if (!listeningPracticeChecked) return;
   state.index += listeningPracticeSize;
   listeningPracticeChecked=false;
   if (state.index < state.questions.length) {renderQuestion();showScreen('test');focusQuestionLandmark();return;}
   clearInterval(state.timerId);
   stopSpeech();
-  updateWeakRecords(state.questions, state.responses);
   if (state.planFocus) planEvent('focus_complete');
   recordStudyActivity();
   const correct=state.questions.filter((q,i)=>q.answer===state.responses[i].choice).length;
@@ -6670,7 +6771,7 @@ function showSessionSaveToast(msg) {
 }
 
 function saveActiveSession(screenId = 'test') {
-  if (state.mode !== 'diagnostic' || !state.questions || !state.questions.length) return false;
+  if (state.finished || state.developerSkipped || state.mode !== 'diagnostic' || !state.questions || !state.questions.length) return false;
   if (!Number.isInteger(state.index) || state.index < 0 || state.index >= state.questions.length) return false;
   const curQ = state.questions[state.index];
   if (curQ && !isListeningSetQuestion(curQ) && state.selected !== null) {
@@ -6724,7 +6825,12 @@ function getValidSavedSession() {
   }
   const byId = new Map(ALL_QUESTION_BANK.map(q => [q.id, q]));
   const questions = s.questionIds.map(id => byId.get(id)).filter(Boolean);
-  if (questions.length !== s.questionIds.length) {
+  if (!Number.isFinite(s.elapsedSeconds) || s.elapsedSeconds<0 ||
+      new Set(s.questionIds).size!==questions.length ||
+      questions.length !== s.questionIds.length || s.responses.length!==questions.length ||
+      s.responses.some((r,i)=>!r || !Number.isFinite(r.seconds) || r.seconds<0 ||
+        (r.partialSeconds!=null && (!Number.isFinite(r.partialSeconds) || r.partialSeconds<0)) ||
+        (r.choice!=null && (!Number.isInteger(r.choice) || r.choice<0 || r.choice>=questions[i].choices.length)))) {
     clearActiveSession();
     return null;
   }
@@ -6784,7 +6890,9 @@ function resumeSavedSession() {
   state.responses = saved.responses.slice(0, saved.questions.length);
   state.index = saved.index;
   state.selected = null;
+  state.finished=false;
   state.developerSkipped = false;
+  state.scheduled=false;
   state.playedAudioItems = new Set(saved.playedAudioIds || []);
   state.playedListeningPassages = new Set(saved.playedPassageIds || []);
   trackDiagnosticStage('resume');
@@ -7189,7 +7297,11 @@ function handleInitialDeepLink() {
 
 function launchPlannerView(view) {
   function focusCard(id) {
-    if (!$('home').classList.contains('is-active')) showScreen('home');
+    if (!$('home').classList.contains('is-active')) {
+      setRoute('');
+      document.title=DEFAULT_PAGE_TITLE;
+      showScreen('home');
+    }
     requestAnimationFrame(()=>{
       const target=$(id);
       target.scrollIntoView({behavior:'instant',block:'center'});

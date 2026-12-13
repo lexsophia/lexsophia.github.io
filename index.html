@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" href="/assets/toeic-insights.js?v=1" as="script">
 <link rel="preload" href="/assets/lexsophia-data.js" as="script" fetchpriority="high">
 <!-- Google tag (gtag.js) -->
 <script>
@@ -153,7 +154,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=9">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=10">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -1185,6 +1186,7 @@
       </div>
     </div>
 
+    <section class="diagnostic-insights" id="reading-insights" hidden></section>
     <div class="weak-part-card" id="res-weak-part-card">
       <span class="weak-part-kicker" id="res-weak-part-kicker">最優先の弱点パート</span>
       <p class="weak-part-title" id="res-weak-part-title">Part 5（短文穴埋め）を集中演習</p>
@@ -1328,6 +1330,7 @@
       </div>
     </div>
 
+    <section class="diagnostic-insights" id="audio-insights" hidden></section>
     <div class="weak-part-card" id="audio-weak-part-card">
       <span class="weak-part-kicker" id="audio-weak-part-kicker">最優先の弱点パート</span>
       <p class="weak-part-title" id="audio-weak-part-title">Part 2（応答問題）を集中演習</p>
@@ -2333,8 +2336,9 @@ Object.assign(LISTENING_BOOK_MAP, {
 </script>
 <script src="/study-planner/model.js?v=2"></script>
 <script src="/study-planner/log.js?v=2"></script>
-<script src="/assets/lexsophia-home.js?v=10"></script>
-<script src="/study-planner/home.js?v=3"></script>
+<script src="/assets/toeic-insights.js?v=1"></script>
+<script src="/assets/lexsophia-home.js?v=11"></script>
+<script src="/study-planner/home.js?v=4"></script>
 
 <!-- Listening pool v19: 60 questions, random 20-question form -->
 <!-- ============================================================ -->
