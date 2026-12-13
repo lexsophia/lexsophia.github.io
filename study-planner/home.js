@@ -21,8 +21,44 @@
   for (const [id,label] of Object.entries(names)) el('log-kind').add(new Option(label,id));
   el('log-kind').value = 'other';
 
+  let selectedDay;
+  function heatmap(data,now,monday) {
+    const grid=el('heat-grid'), days=getAllStudyDaySet();
+    const start=m.offset(monday,-63);
+    if (!selectedDay || selectedDay<start || selectedDay>now) selectedDay=now;
+    let count=0;
+    grid.replaceChildren();
+    for (const day of '月火水木金土日') {
+      const label=document.createElement('small');
+      label.textContent=day;
+      grid.append(label);
+    }
+    for (let date=start; date<=now; date=m.offset(date,1)) {
+      const {level,answers,secondsLogged}=log.heatDay(data[date],days.has(date));
+      if (level) count++;
+      const button=document.createElement('button');
+      const detail=date+' · '+(level ? (secondsLogged ? format(secondsLogged) : '時間未計測')+
+        (answers ? ' · '+answers+'問回答':'') : '記録なし');
+      button.type='button';
+      button.dataset.level=level;
+      button.title=detail;
+      button.setAttribute('aria-label',detail);
+      button.setAttribute('aria-pressed',String(selectedDay===date));
+      if (date===selectedDay) text('heat-detail',detail);
+      button.onclick=()=>{
+        grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+        selectedDay=date;
+        button.setAttribute('aria-pressed','true');
+        text('heat-detail',detail);
+      };
+      grid.append(button);
+    }
+    text('heat-total','直近10週間で '+count+'日学習 · '+start.slice(5)+' 〜 '+now.slice(5));
+  }
+
   function report() {
     const data=log.read(), now=today(), a=log.week(data,now), b=log.week(data,now,1);
+    if (el('history').classList.contains('is-active')) heatmap(data,now,a.monday);
     const delta=a.minutes-b.minutes;
     const diff = delta===0 ? '先週と同じ' : '先週比 '+(delta>0?'＋':'−')+log.duration(Math.abs(delta));
     text('week-time',a.monday+' 〜 '+m.offset(a.monday,6)+' ｜ '+log.duration(a.minutes)+' · '+diff);
@@ -145,7 +181,7 @@
     flush();
     activeUntil=last+90000;
     if (el('history').classList.contains('is-active')) report();
-    if (el('home').classList.contains('is-active')) showSavedPlanner();
+    if (el('home').classList.contains('is-active')) renderStudyPlan(getHistory(),getTargetScore());
   });
   document.addEventListener('study-flush',flush);
   document.addEventListener('visibilitychange',()=>{
@@ -162,7 +198,7 @@
   window.addEventListener('focus',()=>{flush();activeUntil=last+90000;});
   window.addEventListener('pagehide',()=>{flush();kind=null;});
   window.addEventListener('storage',e=>{
-    if ([log.key,m.key,null].includes(e.key)) {report();showSavedPlanner();entries();}
+    if ([log.key,m.key,null].includes(e.key)) {report();renderStudyPlan(getHistory(),getTargetScore());entries();}
   });
   let date=today();
   setInterval(()=>{

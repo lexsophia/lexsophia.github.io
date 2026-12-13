@@ -1192,7 +1192,7 @@ function answerDailyQuiz(chosenIdx, persistAndRecord = true) {
   if (persistAndRecord) {
     const today = localDateKey(new Date());
     if (today !== dailyDate) return loadDailySet();
-    StudyLog.record([q], [{choice:chosenIdx}]);
+    recordMissionAnswers([q], [{choice:chosenIdx}]);
     if (!dailyBonus) {
       dailyAnswers.push({ qId: q.id, choice: chosenIdx });
       updateWeakRecords([q], [{ choice: chosenIdx }]);
@@ -2290,7 +2290,8 @@ function scheduleReview(record, correct, now) {
     if (record.reviewOn && record.reviewOn > localDateKey(now)) return;
     const step = Math.min(3, (record.reviewStep ?? Math.max(0, record.correctStreak - 1)) + 1);
     record.reviewStep = step;
-    record.reviewOn = step === 3 ? null : reviewDate(now, step === 1 ? 3 : 7);
+    const intervals = record.wrongCount >= 3 ? [1,3] : record.wrongCount >= 2 ? [2,5] : [3,7];
+    record.reviewOn = step === 3 ? null : reviewDate(now, intervals[step-1]);
   }
 }
 
@@ -2402,6 +2403,11 @@ window.addEventListener('storage', e=>{
   if ([STORAGE_KEYS.planner,STORAGE_KEYS.goal,STORAGE_KEYS.examDate,null].includes(e.key)) refreshHomeLearning();
 });
 
+function recordMissionAnswers(questions,responses) {
+  const active=$('mission').studyMission;
+  StudyLog.record(questions,responses,active?.today===localDateKey() ? active.mission : null);
+}
+
 function renderStudyPlan(history, target) {
   const host = $('today-plan');
   if (!host) return;
@@ -2441,11 +2447,27 @@ function renderStudyPlan(history, target) {
     $('daily-quiz-stem').focus({preventScroll:true});
     $('daily-quiz-card').scrollIntoView({block:'center'});
   });
-  if (!planned && focus) add('苦手なPart ' + focus.part + 'を練習', 'focus_start', () => {
-    const count = urgent ? 3 : stretch ? 10 : 5;
-    startListeningPractice(focus.part, selectListeningPractice(focus.part, count), { planFocus: true });
-  });
-  else if (!planned && !due.length && !dailyLeft) add('20問で現在地を診断', 'quiz_start', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
+  const today=localDateKey();
+  const data=StudyLog.read();
+  const row=data[today];
+  const weekly=Number(StudyLog.week(data,today).weakest);
+  const mission=StudyLog.mission(row,planned && savedPlan.focus,focus?.part,weekly,urgent,stretch);
+  const panel=$('mission');
+  panel.hidden=false;
+  panel.studyMission={today,mission};
+  {
+    const {part,count,reason}=mission || {part:5,count:5,reason:'まずは今日の5問から'};
+    const answered=Math.min(count,row?.parts?.[part]?.total || 0);
+    const done=answered===count;
+    $('mission-name').textContent=(done?'達成 ✓ ':'今日のミッション · ')+'Part '+part+'　'+answered+' / '+count+'問';
+    $('mission-bar').max=count;
+    $('mission-bar').value=answered;
+    $('mission-note').textContent=reason+' ｜ 同じPartの採点済み回答を集計';
+    if (!done && !(part===5 && dailyLeft>=count-answered)) add('Part '+part+' を練習 →','focus_start',()=>{
+      startListeningPractice(part,selectListeningPractice(part,count-answered),{planFocus:true});
+    });
+  }
+  if (!planned && !focus && !due.length && !dailyLeft) add('20問で現在地を診断', 'quiz_start', () => startDiagnosticDirect(startQuickCombinedDiagnostic));
   $('plan-title').textContent = '今日の学習メニュー'+(dailyLeft ? '' : ' · 5問達成 ✓');
   $('plan-note').hidden = !due.length;
   $('plan-actions').hidden = !actions.childElementCount;
@@ -2555,30 +2577,61 @@ function renderTrendChart(history) {
   const legend = $('trend-legend');
   if (!box || !legend) return;
 
+  const format=$('trend-format');
+  const selected=format.value;
+  const key=h=>[h.mode,!!h.quick,h.total,h.maxScore].join('/');
+  const modes=new Map();
+  for (const h of history) {
+    if (h && !modes.has(key(h))) modes.set(key(h),assessmentModeLabel(h.mode,h.quick)+' · '+h.total+'問');
+  }
+  format.replaceChildren(new Option('すべて',''));
+  for (const [id,label] of modes) format.add(new Option(label,id));
+  if (modes.has(selected)) format.value=selected;
+  if (format.value) history=history.filter(h=>key(h)===format.value);
+  format.onchange=()=>{ trendScaleSelected=null; renderTrendChart(getHistory()); };
+
   const combinedPts = [...(history || [])]
     .filter(i => i && (i.maxScore === 990 || i.mode === 'combined') && Number.isFinite(Number(i.score)))
     .reverse()
     .slice(-10);
 
-  const lrSource = [...(history || [])].reverse().slice(-12);
+  const lrSource = [...(history || [])].reverse().slice(-10);
   const listenPts = [];
   const readPts = [];
-  lrSource.forEach(item => {
+  lrSource.forEach((item,index) => {
     if (!item) return;
     if (item.mode === 'listening' && Number.isFinite(Number(item.score))) {
-      listenPts.push({ takenAt: item.takenAt, score: Number(item.score) });
+      listenPts.push({ index, takenAt: item.takenAt, score: Number(item.score) });
     } else if (item.listeningScore != null && Number.isFinite(Number(item.listeningScore))) {
-      listenPts.push({ takenAt: item.takenAt, score: Number(item.listeningScore) });
+      listenPts.push({ index, takenAt: item.takenAt, score: Number(item.listeningScore) });
     }
     if (item.mode === 'reading' && Number.isFinite(Number(item.score))) {
-      readPts.push({ takenAt: item.takenAt, score: Number(item.score) });
+      readPts.push({ index, takenAt: item.takenAt, score: Number(item.score) });
     } else if (item.readingScore != null && Number.isFinite(Number(item.readingScore))) {
-      readPts.push({ takenAt: item.takenAt, score: Number(item.readingScore) });
+      readPts.push({ index, takenAt: item.takenAt, score: Number(item.readingScore) });
     }
   });
 
   const effectiveScale = trendScaleSelected
     || (combinedPts.length > 0 ? 'total' : ((listenPts.length > 0 || readPts.length > 0) ? 'lr' : 'total'));
+
+  const growth=$('trend-growth');
+  growth.textContent='';
+  function change(label,points) {
+    const latest=points.at(-1);
+    if (!latest) return '';
+    const first=points[0];
+    const delta=latest.score-first.score;
+    return label+' '+latest.score+'点'+(points.length>1 && (format.value || modes.size===1)?'（表示中の初回比 '+(delta>0?'+':'')+delta+'点）':'');
+  }
+  if (effectiveScale==='total' && combinedPts.length) {
+    const goal=getTargetScore();
+    const gap=goal-combinedPts.at(-1).score;
+    growth.textContent=change('総合',combinedPts)+(goal ? gap>0?' · 目標まであと'+gap+'点':' · 目標達成 ✓':'');
+  } else if (effectiveScale==='lr') {
+    growth.textContent=[change('L',listenPts.slice(-10)),change('R',readPts.slice(-10))].filter(Boolean).join(' ／ ');
+  }
+  if (!format.value && modes.size>1 && growth.textContent) growth.textContent+='　※複数の診断形式を含みます。';
 
   if ($('trend-tab-total')) {
     $('trend-tab-total').classList.toggle('is-active', effectiveScale === 'total');
@@ -2600,7 +2653,7 @@ function renderTrendChart(history) {
       return;
     }
     const target = getTargetScore();
-    const yMin = 100, yMax = 990;
+    const yMin = 10, yMax = 990;
     const xAt = (idx, len) => len === 1 ? padL + plotW / 2 : padL + (idx / (len - 1)) * plotW;
     const yAt = val => padT + plotH - clamp((val - yMin) / (yMax - yMin), 0, 1) * plotH;
 
@@ -2651,7 +2704,7 @@ function renderTrendChart(history) {
     legend.innerHTML = '';
     return;
   }
-  const yMin = 50, yMax = 495;
+  const yMin = 5, yMax = 495;
   const yAt = val => padT + plotH - clamp((val - yMin) / (yMax - yMin), 0, 1) * plotH;
   const gridSvg = [150, 250, 350, 495].map(v => {
     const y = yAt(v).toFixed(1);
@@ -2662,7 +2715,7 @@ function renderTrendChart(history) {
   const drawSeries = (pts, color, labelOffset) => {
     if (!pts.length) return '';
     const xAt = (idx, len) => len === 1 ? padL + plotW / 2 : padL + (idx / (len - 1)) * plotW;
-    const cs = pts.map((p, i) => ({ x: xAt(i, pts.length), y: yAt(p.score), score: p.score, date: formatShortChartDate(p.takenAt) }));
+    const cs = pts.map((p, i) => ({ x: xAt(p.index, lrSource.length), y: yAt(p.score), score: p.score, date: formatShortChartDate(p.takenAt) }));
     const poly = cs.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
     const line = cs.length > 1 ? `<polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>` : '';
     const labelColor = color === '#00a87e' ? '#007a5a' : '#0058b8';
@@ -2673,7 +2726,7 @@ function renderTrendChart(history) {
     return line + dots;
   };
 
-  const baseForDates = lSlice.length >= rSlice.length ? lSlice : rSlice;
+  const baseForDates = lrSource;
   const dateLabels = baseForDates.map((p, i) => {
     const x = baseForDates.length === 1 ? padL + plotW / 2 : padL + (i / (baseForDates.length - 1)) * plotW;
     return `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#636c76" font-size="10.5" font-weight="600">${escapeHtml(formatShortChartDate(p.takenAt))}</text>`;
@@ -4658,7 +4711,7 @@ function finishTest() {
   state.responseLog = buildResponseLog();
   const totalSeconds = (Date.now() - state.startedAt) / 1000;
   if (!state.developerSkipped) {
-    StudyLog.record(state.questions,state.responses);
+    recordMissionAnswers(state.questions,state.responses);
     updateWeakRecords(state.questions, state.responses, state.isQuickReview);
     if (state.scheduled) planEvent('review_complete');
     recordStudyActivity();
@@ -6233,7 +6286,7 @@ function checkListeningPractice() {
       const i=state.index+offset;
       state.responses[i]={choice:grouped ? state.responses[i].choice : state.selected,seconds};
     });
-    StudyLog.record(set,state.responses.slice(state.index,state.index+set.length));
+    recordMissionAnswers(set,state.responses.slice(state.index,state.index+set.length));
     listeningPracticeChecked=true;
     listeningPracticeSize=set.length;
   }

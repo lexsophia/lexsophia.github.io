@@ -62,10 +62,26 @@ const StudyLog = (() => {
     auto[category] = (auto[category] || 0) + (Math.min(+end,to)-from)/1000;
     if (to > end) logInterval(data,category,+end,to);
   }
-  function record(questions,responses) {
+  function mission(row,focus,weak,weekly,urgent,stretch) {
+    const prior=row?.mission;
+    if (prior && /^[1-7]$/.test(prior.part) && Number.isInteger(prior.count) && prior.count>0 && prior.count<=10) return prior;
+    const part=focus || weak || weekly;
+    if (!Number.isInteger(part) || part<1 || part>7) return null;
+    const count=part===6 ? 4 : [3,4,7].includes(part) ? 6 : urgent ? 3 : stretch ? 10 : 5;
+    return {part,count,reason:focus?'計画の重点Part':weak?'直近の診断から':'今週の正答率から'};
+  }
+  function heatDay(row,studied) {
+    const secondsLogged=seconds(row);
+    const answers=Object.values(row?.parts || {}).reduce((n,p)=>n+p.total,0);
+    const level=secondsLogged>=3600 ? 4 : secondsLogged>=1800 ? 3 : secondsLogged>=900 ? 2 :
+      secondsLogged || answers || studied ? 1 : 0;
+    return {level,answers,secondsLogged};
+  }
+  function record(questions,responses,dailyMission) {
     change(data => {
       const row = data[m.dateKey()] ||= {};
       const parts = row.parts ||= {};
+      if (dailyMission) row.mission ||= dailyMission;
       questions.forEach((q,i) => {
         const r = responses[i];
         if (r?.skipped || r?.choice == null) return;
@@ -174,6 +190,6 @@ const StudyLog = (() => {
       duration(Math.abs(r.difference))+(r.difference>0?'先行':'不足');
     return r.status+' · '+msg;
   }
-  return {key,labels,categories,read,change,seconds,logInterval,record,week,baseline,revise,progress,duration,paceText};
+  return {key,labels,categories,read,change,seconds,logInterval,mission,heatDay,record,week,baseline,revise,progress,duration,paceText};
 })();
 if (typeof module !== 'undefined') module.exports = StudyLog;
