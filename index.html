@@ -1665,7 +1665,7 @@
 
       <details id="log-panel">
         <summary>学習時間を追加・編集</summary>
-        <p>参考書・授業など、自動計測に含まれない時間を記録できます。このブラウザにのみ保存します。</p>
+        <p class="tm-micro">自動計測外の時間をこのブラウザに記録</p>
         <form id="log-form">
           <label>学習日<input type="date" id="log-date" required></label>
           <label>内容<select id="log-kind"></select></label>
@@ -1675,7 +1675,7 @@
         </form>
         <p id="log-auto"></p>
         <div id="log-items"></div>
-        <p>TOEIC診断・Part別演習・復習は表示中、今日の5問・単語帳は操作開始後に計測。別タブ・非表示中と、90秒を超える無操作時間は除きます。</p>
+        <p class="tm-micro">診断・演習中は自動計測（別タブ・90秒無操作は除外）</p>
       </details>
       <p id="log-status" role="status"></p>
 
@@ -1683,7 +1683,7 @@
         <button id="log-week" type="button">週間レポートを見る →</button>
         <p><a href="/study-planner/" id="planner-link">試験日から学習計画を作る →</a></p>
       </div>
-      <p id="plan-note" hidden>復習は関連設問を含みます。誤答は翌日から復習。正解後は通常3日・7日後、繰り返し間違えた問題は1〜2日・3〜5日後に確認します。</p>
+      <p id="plan-note" hidden>誤答は翌日から出題し、正解後は間隔を空けて再出題します。</p>
     </section>
   </div>
 </section>
@@ -1708,7 +1708,7 @@
       <strong id="week-time"></strong>
       <p id="week-goal"></p><p id="week-score"></p>
       <p id="week-split"></p><p id="week-advice"></p>
-      <small>この端末で計測開始後の記録です。正答率は診断・演習・復習の採点済み回答と今日の5問から集計。先週比は先週の月〜日との比較です。</small>
+      <small>この端末の記録（正答率は採点済み回答・先週比は月〜日）</small>
     </section>
     <div class="history-summary">
       <div class="history-stat"><p class="k">連続学習</p><p class="v" id="h-streak">0日</p><p class="s" id="h-streak-sub">累計 0日</p></div>

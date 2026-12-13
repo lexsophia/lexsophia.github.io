@@ -3720,6 +3720,12 @@
   display: none !important;
 }
 
+.tm-micro {
+  font-size: 12px !important;
+  color: var(--ink-muted) !important;
+  margin: 4px 0 0 !important;
+}
+
 #today-plan {
   position: relative;
   display: grid;
