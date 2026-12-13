@@ -4090,3 +4090,10 @@
 #heat-grid button:is([aria-pressed=true], :focus-visible, :hover) { outline: 2px solid var(--pop-blue); outline-offset: 1px; }
 #trend-format { max-width: 100%; padding: 8px 10px; background: var(--surface-canvas); border: 1px solid #d0d7de; border-radius: 10px; color: var(--ink-primary); font: inherit; font-weight: 700; }
 #trend-growth { font-size: 13.5px; color: var(--ink-blue); font-weight: 700; }
+
+.diagnostic-insights { padding:clamp(16px,4vw,24px); background:#f3f8ff; margin:18px 0; border:1px solid #d8e6fa; border-radius:18px; color:#173a65; line-height:1.65; overflow-wrap:anywhere; }
+.diagnostic-insights h3 { font-size:18px; margin:0 0 10px; }
+.diagnostic-insights p { margin:6px 0; font-size:14px; }
+.diagnostic-insights .btn { margin:10px 0; }
+.diagnostic-insights summary { padding:12px 0; cursor:pointer; font-weight:700; }
+.diagnostic-insights details { margin-top:12px; border-top:1px solid #d8e6fa; }

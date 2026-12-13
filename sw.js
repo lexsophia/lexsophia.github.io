@@ -1,15 +1,16 @@
 /* LexSophia PWA Service Worker — Network-First with Accurate Offline Fallbacks */
-const CACHE_NAME = 'lexsophia-shell-v40';
+const CACHE_NAME = 'lexsophia-shell-v41';
 const CORE_ASSETS = [
   '/',
   '/assets/lexsophia-data.js',
   '/assets/lexsophia-progress.js',
   '/assets/lexsophia-toeic-raw.js?v=2',
-  '/assets/lexsophia-home.css?v=9',
+  '/assets/lexsophia-home.css?v=10',
   '/study-planner/model.js?v=2',
   '/study-planner/log.js?v=2',
-  '/study-planner/home.js?v=3',
-  '/assets/lexsophia-home.js?v=10',
+  '/study-planner/home.js?v=4',
+  '/assets/toeic-insights.js?v=1',
+  '/assets/lexsophia-home.js?v=11',
   '/assets/lexsophia-shell.css?v=29',
   '/assets/lexsophia-shell.js?v=12',
   '/favicon.svg',
@@ -86,7 +87,6 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(CORE_ASSETS))
-      .catch(() => {})
       .then(() => self.skipWaiting())
   );
 });
@@ -94,7 +94,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('lexsophia-shell-') && k !== CACHE_NAME).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -134,7 +134,7 @@ self.addEventListener('fetch', event => {
         // Subresources (audio, images, scripts, styles): never return HTML on miss; let caller handle retry/fallback
         const cachedSub = await caches.match(req);
         if (cachedSub) return cachedSub;
-        if (url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
+        if (!url.search && (url.pathname.endsWith('.js') || url.pathname.endsWith('.css'))) {
           const ignoreQs = await caches.match(req, { ignoreSearch: true });
           if (ignoreQs) return ignoreQs;
         }

@@ -75,9 +75,10 @@
       a.total ? '今週の記録は全問正解です。別のPartにも挑戦しましょう。' : '今日の5問から始めましょう。');
   }
   const form=el('log-form');
-  let editing=null;
+  let editing=null, original=null;
   function reset() {
     editing=null;
+    original=null;
     el('log-minutes').value='';
     text('log-add','追加する');
     el('log-cancel').hidden=true;
@@ -94,6 +95,7 @@
       remove.textContent='削除';
       edit.onclick=()=>{
         editing=item.id;
+        original=JSON.stringify(item);
         el('log-kind').value=item.category;
         el('log-minutes').value=item.minutes;
         text('log-add','変更を保存');
@@ -129,9 +131,9 @@
     if (!date || date>today() || !Number.isInteger(minutes) || minutes<1 || minutes>1440) return;
     const row=log.read()[date];
     const old=row?.manual?.find(x=>x.id===editing);
-    if (editing && !old) return refresh('別の画面で記録が変更されました。');
+    if (editing && (!old || JSON.stringify(old)!==original)) return refresh('別の画面で記録が変更されました。');
     if (log.seconds(row)/60+minutes-(old?.minutes||0)>1440) return text('log-status','1日の合計は24時間以内で入力してください。');
-    const item={id:old?.id||crypto.randomUUID(),created:old?.created||Date.now(),category,minutes};
+    const item={id:old?.id || window.crypto?.randomUUID?.() || Date.now()+'-'+Math.random().toString(36).slice(2),created:old?.created||Date.now(),category,minutes};
     if (log.change(data=>{
       const day=data[date] ||= {};
       const items=day.manual ||= [];
@@ -177,6 +179,14 @@
     activeUntil=last+90000;
     if (el('history').classList.contains('is-active')) report();
     if (el('home').classList.contains('is-active') || el('today-menu')?.classList.contains('is-active')) renderStudyPlan(getHistory(),getTargetScore());
+  });
+  document.addEventListener('study-account-reset',()=>{
+    kind=card=null;
+    activeUntil=0;
+    reset();
+    entries();
+    report();
+    text('log-status','');
   });
   document.addEventListener('study-flush',flush);
   document.addEventListener('visibilitychange',()=>{
