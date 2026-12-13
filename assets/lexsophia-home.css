@@ -3700,7 +3700,7 @@
     .choices.is-listening-group { gap: 22px; }
     .listening-group-question { padding: 28px 30px; }
     .tr-panel, .explain-box { padding: 26px 30px; }
-    #results .wrap, #audio-results .wrap, #audio-results.is-combined .wrap, #history .wrap {
+    #results .wrap, #audio-results .wrap, #audio-results.is-combined .wrap, #history .wrap, #today-menu .wrap {
       max-width: 820px; padding-bottom: 96px;
     }
     .score-card { margin-top: 28px; padding: 40px 38px 36px; }

@@ -895,6 +895,7 @@ function routeFromHash() {
     return;
   }
   if (hash === 'diagnosis') { document.title = DEFAULT_PAGE_TITLE; showScreen('mode-select'); return; }
+  if (hash === 'today') { openTodayMenu(false); return; }
   if (hash === 'practice') { openPracticeSelect(false); return; }
   if (hash === 'analytics' || hash === 'history') { openHistory('home', false); return; }
   if (hash === 'books') { openBookGuide('home', false); return; }
@@ -2444,8 +2445,11 @@ function renderStudyPlan(history, target) {
     beginTest(due, 'weak', 'weak', { scheduled: true });
   });
   if (dailyLeft) add('今日の5問 · 残り' + dailyLeft + '問', 'daily_open', () => {
-    $('daily-quiz-stem').focus({preventScroll:true});
-    $('daily-quiz-card').scrollIntoView({block:'center'});
+    if (!$('home').classList.contains('is-active')) { setRoute(''); document.title = DEFAULT_PAGE_TITLE; showScreen('home'); }
+    requestAnimationFrame(() => {
+      $('daily-quiz-stem').focus({preventScroll:true});
+      $('daily-quiz-card').scrollIntoView({block:'center'});
+    });
   });
   const today=localDateKey();
   const data=StudyLog.read();
@@ -3777,6 +3781,14 @@ function launchWeakPartFromResults(partNum) {
   if (!Number.isFinite(p) || p < 1 || p > 7) return;
   stopSpeech();
   startListeningPractice(p);
+}
+
+function openTodayMenu(updateRoute = true) {
+  if (updateRoute) setRoute('#today');
+  renderStudyPlan(getHistory(), getTargetScore());
+  document.title = '今日の学習メニュー｜LexSophia';
+  showScreen('today-menu');
+  window.scrollTo(0, 0);
 }
 
 function openHistory(returnScreen, updateRoute = true) {
@@ -6411,6 +6423,11 @@ $('btn-articles-back').addEventListener('click', () => {
 $('btn-article-back').addEventListener('click', () => { setRoute('#articles'); openArticles(false); });
 $('btn-article-home').addEventListener('click', () => { clearContentRoute(); showScreen('home'); });
 $('btn-share-article').addEventListener('click', shareCurrentArticle);
+$('btn-today-back')?.addEventListener('click', () => {
+  clearContentRoute();
+  showScreen('home');
+  window.scrollTo(0, 0);
+});
 $('btn-history-back').addEventListener('click', () => {
   const back = state.historyReturn || 'home';
   if (back === 'home') {

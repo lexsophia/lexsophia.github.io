@@ -168,6 +168,7 @@
     <header class="brandbar">
       <a class="wordmark" href="/">Lex<span>Sophia</span></a>
       <nav class="brand-nav" aria-label="ホームナビゲーション">
+        <a href="#today" class="brand-nav__keep">今日のメニュー</a>
         <a href="#practice">Part別練習</a>
         <a href="#analytics" class="brand-nav__keep">自己分析</a>
         <a href="/dashboard/">学習記録</a>
@@ -368,58 +369,6 @@
 
 
     </div>
-
-    <section id="today-plan" aria-labelledby="plan-title" hidden>
-      <h2 id="plan-title">今日の学習メニュー</h2>
-      <p id="plan-context"></p>
-      <p id="plan-growth"></p>
-      <div id="mission" hidden>
-        <strong id="mission-name"></strong>
-        <progress id="mission-bar" aria-label="デイリーミッションの回答数"></progress>
-        <small id="mission-note"></small>
-      </div>
-      <div id="plan-actions"></div>
-      <div id="planner-today"></div>
-      <button type="button" id="log-continue" hidden>続きから学習する →</button>
-      <details id="return-details" hidden>
-        <summary>スコア・苦手問題・自己分析</summary>
-      <!-- Returning Learner Compact Progress Strip -->
-      <div class="lx-progress-strip" id="home-return-strip" hidden>
-        <div class="lx-progress-strip__head">
-          <span class="lx-progress-strip__title">TOEIC 学習状況</span>
-          <div class="home-return-actions">
-            <button type="button" class="lx-progress-strip__cta" id="btn-quick-review-home" hidden>前回の間違いから3問 →</button>
-            <button type="button" class="lx-tool-pill" id="btn-return-weak" hidden>苦手一覧を見る</button>
-            <button type="button" class="lx-tool-pill" id="btn-return-history">自己分析・カルテ →</button>
-          </div>
-        </div>
-        <div class="lx-progress-strip__kpis">
-          <div class="lx-progress-kpi"><span class="k">連続学習</span><strong class="v" id="ret-streak">0日</strong></div>
-          <div class="lx-progress-kpi"><span class="k">直近スコア</span><strong class="v" id="ret-score">—</strong></div>
-          <div class="lx-progress-kpi"><span class="k">要復習</span><strong class="v" id="ret-weak">0問</strong></div>
-          <div class="lx-progress-kpi"><span class="k">目標まで</span><strong class="v" id="ret-goal">—</strong></div>
-        </div>
-      </div>
-      </details>
-      <details id="log-panel">
-        <summary>学習時間を追加・編集</summary>
-        <p>参考書・授業など、自動計測に含まれない時間を記録できます。このブラウザにのみ保存します。</p>
-        <form id="log-form">
-          <label>学習日<input type="date" id="log-date" required></label>
-          <label>内容<select id="log-kind"></select></label>
-          <label>時間（分）<input id="log-minutes" type="number" inputmode="numeric" min="1" max="1440" required></label>
-          <button id="log-add">追加する</button>
-          <button type="button" id="log-cancel" hidden>キャンセル</button>
-        </form>
-        <p id="log-auto"></p>
-        <div id="log-items"></div>
-        <p>TOEIC診断・Part別演習・復習は表示中、今日の5問・単語帳は操作開始後に計測。別タブ・非表示中と、90秒を超える無操作時間は除きます。</p>
-      </details>
-      <p id="log-status" role="status"></p>
-      <button id="log-week" type="button">週間レポートを見る →</button>
-      <p><a href="/study-planner/" id="planner-link">試験日から学習計画を作る →</a></p>
-      <p id="plan-note" hidden>復習は関連設問を含みます。誤答は翌日から復習。正解後は通常3日・7日後、繰り返し間違えた問題は1〜2日・3〜5日後に確認します。</p>
-    </section>
 
     <div class="allinone-banner" aria-labelledby="allinone-title">
       <div class="allinone-copy">
@@ -1658,6 +1607,66 @@
       <button class="btn" id="btn-rv-next">次の問題</button>
     </div>
     <p class="kbd-hint" aria-hidden="true"><kbd>←</kbd> / <kbd>→</kbd> 前後の問題 · <kbd>T</kbd> 日本語訳・解説 · <kbd>R</kbd> 音声 · <kbd>F</kbd> 保存</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TODAY MENU                                                    -->
+<!-- ============================================================ -->
+<section id="today-menu" class="screen" aria-labelledby="plan-title">
+  <div class="wrap">
+    <button class="sub-back" id="btn-today-back">← ホームに戻る</button>
+    <section id="today-plan" aria-labelledby="plan-title">
+      <h2 id="plan-title">今日の学習メニュー</h2>
+      <p id="plan-context"></p>
+      <p id="plan-growth"></p>
+      <div id="mission" hidden>
+        <strong id="mission-name"></strong>
+        <progress id="mission-bar" aria-label="デイリーミッションの回答数"></progress>
+        <small id="mission-note"></small>
+      </div>
+      <div id="plan-actions"></div>
+      <div id="planner-today"></div>
+      <button type="button" id="log-continue" hidden>続きから学習する →</button>
+      <details id="return-details" hidden>
+        <summary>スコア・苦手問題・自己分析</summary>
+        <!-- Returning Learner Compact Progress Strip -->
+        <div class="lx-progress-strip" id="home-return-strip" hidden>
+          <div class="lx-progress-strip__head">
+            <span class="lx-progress-strip__title">TOEIC 学習状況</span>
+            <div class="home-return-actions">
+              <button type="button" class="lx-progress-strip__cta" id="btn-quick-review-home" hidden>前回の間違いから3問 →</button>
+              <button type="button" class="lx-tool-pill" id="btn-return-weak" hidden>苦手一覧を見る</button>
+              <button type="button" class="lx-tool-pill" id="btn-return-history">自己分析・カルテ →</button>
+            </div>
+          </div>
+          <div class="lx-progress-strip__kpis">
+            <div class="lx-progress-kpi"><span class="k">連続学習</span><strong class="v" id="ret-streak">0日</strong></div>
+            <div class="lx-progress-kpi"><span class="k">直近スコア</span><strong class="v" id="ret-score">—</strong></div>
+            <div class="lx-progress-kpi"><span class="k">要復習</span><strong class="v" id="ret-weak">0問</strong></div>
+            <div class="lx-progress-kpi"><span class="k">目標まで</span><strong class="v" id="ret-goal">—</strong></div>
+          </div>
+        </div>
+      </details>
+      <details id="log-panel">
+        <summary>学習時間を追加・編集</summary>
+        <p>参考書・授業など、自動計測に含まれない時間を記録できます。このブラウザにのみ保存します。</p>
+        <form id="log-form">
+          <label>学習日<input type="date" id="log-date" required></label>
+          <label>内容<select id="log-kind"></select></label>
+          <label>時間（分）<input id="log-minutes" type="number" inputmode="numeric" min="1" max="1440" required></label>
+          <button id="log-add">追加する</button>
+          <button type="button" id="log-cancel" hidden>キャンセル</button>
+        </form>
+        <p id="log-auto"></p>
+        <div id="log-items"></div>
+        <p>TOEIC診断・Part別演習・復習は表示中、今日の5問・単語帳は操作開始後に計測。別タブ・非表示中と、90秒を超える無操作時間は除きます。</p>
+      </details>
+      <p id="log-status" role="status"></p>
+      <button id="log-week" type="button">週間レポートを見る →</button>
+      <p><a href="/study-planner/" id="planner-link">試験日から学習計画を作る →</a></p>
+      <p id="plan-note" hidden>復習は関連設問を含みます。誤答は翌日から復習。正解後は通常3日・7日後、繰り返し間違えた問題は1〜2日・3〜5日後に確認します。</p>
+    </section>
   </div>
 </section>
 

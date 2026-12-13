@@ -7,11 +7,6 @@
   const minute = n => Math.floor(n/60);
   const format = s => s > 0 && s < 60 ? '1分未満' : log.duration(minute(s));
   const names = log.labels;
-  // Decide placement once on entry, so the first daily answer cannot move the page.
-  if (m.load() || getHistory().length || getStreakStats().totalDays || getValidSavedSession()) {
-    const hero=document.querySelector('#home .hero-yoom');
-    hero.before(el('home-top-banners'),el('today-plan'));
-  }
   el('log-continue').onclick=()=>{
     const task=el('planner-today').querySelector('[data-pending]');
     if (task) task.click();
@@ -181,7 +176,7 @@
     flush();
     activeUntil=last+90000;
     if (el('history').classList.contains('is-active')) report();
-    if (el('home').classList.contains('is-active')) renderStudyPlan(getHistory(),getTargetScore());
+    if (el('home').classList.contains('is-active') || el('today-menu')?.classList.contains('is-active')) renderStudyPlan(getHistory(),getTargetScore());
   });
   document.addEventListener('study-flush',flush);
   document.addEventListener('visibilitychange',()=>{
@@ -212,7 +207,7 @@
       entries();
       refreshHomeLearning();
       report();
-    } else if (previous && el('home').classList.contains('is-active')) showSavedPlanner();
+    } else if (previous && el('today-menu')?.classList.contains('is-active')) showSavedPlanner();
   },5000);
   kind=activity();
   activeUntil=last+90000;
