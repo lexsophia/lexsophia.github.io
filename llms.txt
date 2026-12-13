@@ -273,6 +273,10 @@
 - [英検準1級はどれくらいすごい？高校生の目安と大学入試](https://mylexsophia.com/eiken/pre1-level/)
 - [日本人の英語力は世界何位？EF EPI 2026](https://mylexsophia.com/japan-english-ranking/)
 - [TOEICは上位何％？スコア分布診断](https://mylexsophia.com/toeic-percentile/)
+- [TOEIC 600点は上位何％？公式スコア分布と平均との差](https://mylexsophia.com/toeic-percentile/600/)
+- [TOEIC 700点は上位何％？公式スコア分布と平均との差](https://mylexsophia.com/toeic-percentile/700/)
+- [TOEIC 800点は上位何％？公式スコア分布と平均との差](https://mylexsophia.com/toeic-percentile/800/)
+- [TOEIC 900点は上位何％？公式スコア分布と平均との差](https://mylexsophia.com/toeic-percentile/900/)
 
 ## 留学・就活・試験選び
 - [交換留学のIELTSは何点必要？技能別スコア確認](https://mylexsophia.com/study-abroad-ielts/)
