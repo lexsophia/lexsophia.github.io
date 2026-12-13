@@ -4550,7 +4550,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 14px;
   width: 100%;
   transition: transform 0.24s var(--ease-ui);
 }
@@ -4560,13 +4560,13 @@
 .yb-node {
   background: var(--surface-canvas);
   box-shadow: var(--shadow-prompt);
-  border-radius: 18px;
+  border-radius: 20px;
 }
 .yb-node--pill {
-  padding: 12px 14px;
+  padding: 15px 18px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
 }
 .yb-node-dot {
@@ -4576,68 +4576,61 @@
   margin-bottom: 2px;
 }
 .yb-node--pill b {
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 800;
   color: var(--ink-primary);
   white-space: nowrap;
 }
 .yb-node--pill small {
   font-family: var(--font-num);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ink-muted);
   white-space: nowrap;
 }
-.yb-node--hub {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  border-radius: 15px;
-  background: var(--pop-blue);
-  color: var(--ink-inverse);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 14px rgba(1, 118, 240, 0.18);
-}
-.yb-node--hub svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .yb-node--out {
-  padding: 12px 14px;
+  padding: 15px 18px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
 }
 .yb-out-badge {
   display: inline-flex;
   width: fit-content;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
   background: var(--tint-mint-bg);
   color: var(--ink-mint);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
   white-space: nowrap;
 }
 .yb-node--out strong {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--ink-primary);
   white-space: nowrap;
 }
 .yb-connector {
-  font-family: var(--font-num);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-muted);
-  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-ring-subtle);
+  display: grid;
+  place-items: center;
+}
+.yb-connector svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Floating White Score Widget inside Dark Bento */
