@@ -28,7 +28,7 @@
 - [TOEIC Part 3・4 練習問題（無料・音声付き6問）先読み＆言い換え対策](https://mylexsophia.com/toeic-part3-4-practice/)
 - [TOEIC Part 7 時間配分チェッカー｜リーディング75分タイムライン自動生成](https://mylexsophia.com/toeic-part7-timer/)
 - [無料英語スコア計算機・診断ツール一覧（全15種）](https://mylexsophia.com/tools/): TOEIC・TEAP・英検・IELTSのスコア計算、時間配分、英語力タイプ診断など全15種の無料ツール総合ハブ
-- [TOEICスコア換算表・計算機｜正解数から予想点を自動計算](https://mylexsophia.com/toeic-score-calculator/)
+- [TOEICスコア換算表・計算機｜正解数から予想点を計算・目標点まであと何問？](https://mylexsophia.com/toeic-score-calculator/)
 - [TOEICスコア予測（無料）｜計算の仕組みと結果の見方](https://mylexsophia.com/toeic-score-predictor/)
 - [TOEIC学習計画を無料作成｜試験日と目標点から勉強時間を逆算](https://mylexsophia.com/study-planner/)
 - [TOEIC 勉強時間シミュレーター｜目標スコア別の必要時間・期間を自動計算](https://mylexsophia.com/toeic-study-hours/)
@@ -155,7 +155,7 @@
 - [TEAP Listening 50問模試・学習モード（無料・図表選択対応）](https://mylexsophia.com/teap/listening/)
 - [TEAP Listening Part 1（1A・1B・1C）形式解説・聞き取りのコツ](https://mylexsophia.com/teap/listening/part-1/)
 - [TEAP Listening Part 2（2A 長い会話・2B 講義）形式解説とメモの取り方](https://mylexsophia.com/teap/listening/part-2/)
-- [TEAP 過去問・公式見本問題の入手方法と無料オリジナル問題演習](https://mylexsophia.com/teap/past-papers/)
+- [TEAP過去問は非公開？無料の公式見本問題・音声・4技能別の練習方法](https://mylexsophia.com/teap/past-papers/)
 - [TEAP Reading クイック診断（独自短縮12問・約15分）｜無料・即時採点](https://mylexsophia.com/teap/quick-test/)
 - [TEAP Reading 60問フル模試・学習モード（無料・70分タイマー付）](https://mylexsophia.com/teap/reading/)
 - [TEAP Reading Part 1（語彙・語法 20問）対策・無料練習問題](https://mylexsophia.com/teap/reading/part-1/)
@@ -168,7 +168,7 @@
 - [TEAPの結果・成績表の見方｜スコア確認と再発行の料金・日数](https://mylexsophia.com/teap/score-report/)
 - [TEAP スコア判定・大学別出願ラインチェッカー](https://mylexsophia.com/teap/score-calculator/): TEAP 4技能（計400点）からCEFR・英検換算、上智・立教・青学・明治・中央などの出願目安と弱点技能を即時判定
 - [TEAP利用大学・学部一覧とスコア目安｜上智・GMARCH](https://mylexsophia.com/teap/universities/): 上智・立教・青学・明治・中央・学習院・関西大などのTEAP利用方式と目標スコア目安一覧
-- [TEAPスコア目標目安（225・260・300点）と大学入試での活用戦略](https://mylexsophia.com/teap/score-target/)
+- [TEAPは何点を目指す？200〜350点の難易度・大学別目標スコア](https://mylexsophia.com/teap/score-target/)
 - [上智大学 TEAPスコア利用方式 vs 共通テスト併用方式の違い・選び方](https://mylexsophia.com/teap/sophia-teap-vs-kyotsu/)
 - [TEAP Speaking 形式解説（Part 1〜4）と面接対策ガイド](https://mylexsophia.com/teap/speaking-guide/)
 - [TEAP面接、質問が浮かばないときは相手の一語を拾える？](https://mylexsophia.com/teap/speaking-follow-up/): 面接官の一語を拾って重複しないフォローアップ質問を返す練習
@@ -294,7 +294,7 @@
 - [就活でTOEICの証明書はどう出す？提出前チェック](https://mylexsophia.com/toeic-score-submission/)
 - [英語資格はどれを受ける？3問で試験選び診断](https://mylexsophia.com/exam-selector/)
 
-- [英単語力チェック](https://mylexsophia.com/vocab/)
+- [英単語力テスト・語彙力診断｜あなたは英単語を何語知ってる？無料30問](https://mylexsophia.com/vocab/)
 
 ## サイトマップ
 - [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)

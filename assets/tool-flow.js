@@ -3,7 +3,7 @@ const ToolFlow = (() => {
   const key = 'lx.toolDraft.v1';
   const routes = new Set(['/', '/shukatsu-toeic/', '/toeic-score-calculator/', '/toeic-percentile/',
     '/toeic-study-hours/', '/study-planner/', '/score-gap/', '/admissions/',
-    '/eiken/practice/', '/teap/quick-test/', '/ielts/reading-practice/',
+    '/eiken/practice/', '/teap/quick-test/', '/teap/score-target/', '/teap/score-calculator/', '/ielts/reading-practice/',
     '/eiken/writing/', '/teap/study-plan/', '/ielts/study-plan/', '/tools/']);
   const score = n => Number.isInteger(n) && n >= 10 && n <= 990 && n % 5 === 0;
   function send(link, data) {

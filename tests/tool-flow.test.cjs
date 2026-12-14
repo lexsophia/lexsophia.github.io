@@ -80,3 +80,12 @@ test('shared criteria distinguish a near miss, next bonus, and missing pass info
   assert.equal(judge('広島',2400).rank,2);
   assert.match(judge('芝浦',2150).text,/70点/);
 });
+
+test('TEAP uses the same 20-point window and checks Waseda skill minima',()=>{
+  const judge=(name,scores)=>criteria.assess(criteria.entries.find(p=>p.name.startsWith(name)),
+    'teap',scores.reduce((a,b)=>a+b),scores,{});
+  assert.equal(judge('中央大学',[60,60,60,50]).near,true);
+  assert.equal(!!judge('中央大学',[60,60,60,49]).near,false);
+  assert.equal(judge('早稲田',[70,70,70,70]).rank,0);
+  assert.match(judge('早稲田',[90,65,60,65]).text,/Writing あと5/);
+});
