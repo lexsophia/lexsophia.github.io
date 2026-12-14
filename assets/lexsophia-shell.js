@@ -1517,9 +1517,49 @@
     });
   }
 
+  function mountSelectPills() {
+    document.querySelectorAll('select[data-lx-pills]').forEach(function (sel) {
+      if (sel.dataset.lxPillsMounted) return;
+      sel.dataset.lxPillsMounted = '1';
+      const wrap = document.createElement('div');
+      wrap.className = 'lx-seg-pills';
+      wrap.setAttribute('role', 'group');
+      const btns = [];
+      function sync() {
+        btns.forEach(function (b) {
+          const on = b.dataset.val === sel.value;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      Array.prototype.slice.call(sel.options).forEach(function (opt) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lx-seg-pill';
+        b.dataset.val = opt.value;
+        b.textContent = opt.getAttribute('data-label') || opt.textContent;
+        b.addEventListener('click', function () {
+          if (sel.value === opt.value) return;
+          sel.value = opt.value;
+          sync();
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          sel.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        btns.push(b);
+        wrap.appendChild(b);
+      });
+      sel.hidden = true;
+      sel.setAttribute('aria-hidden', 'true');
+      sel.parentNode.insertBefore(wrap, sel.nextSibling);
+      sel.addEventListener('change', sync);
+      sync();
+    });
+  }
+
   function init() {
     mountExamBars();
     initCommandBoxes();
+    mountSelectPills();
     mountMobileNav();
     mountFeedbackFab();
     enhanceSubpageBackLink();

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
 <style>
   .av-app{background:#fff;border:1px solid rgba(15,23,42,.1);border-radius:20px;padding:22px;box-shadow:0 8px 26px rgba(15,23,42,.05);margin-top:18px}
@@ -96,11 +96,11 @@
           <div class="av-row__head">
             <label for="av-ref">比較する公式平均データ</label>
           </div>
-          <select id="av-ref" class="av-select" style="width:100%">
-            <option value="public2026">公開テスト公式平均（616点：L 337 / R 279）</option>
-            <option value="public2024">2024年度 公開テスト平均（615点目安：L 336 / R 279）</option>
-            <option value="ip">IPテスト公式平均（492点目安：L 272 / R 220）</option>
-            <option value="custom">受験した回の公式平均を自分で入力（IIBC回別一覧から転記）</option>
+          <select id="av-ref" class="av-select" data-lx-pills style="width:100%">
+            <option value="public2026" data-label="公開平均 616">公開テスト公式平均（616点：L 337 / R 279）</option>
+            <option value="public2024" data-label="2024平均 615">2024年度 公開テスト平均（615点目安：L 336 / R 279）</option>
+            <option value="ip" data-label="IP平均 492">IPテスト公式平均（492点目安：L 272 / R 220）</option>
+            <option value="custom" data-label="手動入力">受験した回の公式平均を自分で入力（IIBC回別一覧から転記）</option>
           </select>
           <div class="av-custom" id="av-custom-box">
             <label style="font-size:12.5px;font-weight:700">その回のL平均<input type="number" id="av-cl" value="337" min="5" max="495" style="width:100%;margin-top:4px;padding:6px;border:1px solid #cbd5e1;border-radius:8px"></label>
@@ -269,6 +269,6 @@
   render();
 })();
 </script>
-<script src="/assets/lexsophia-shell.js?v=14" defer></script>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
 <link rel="stylesheet" href="/admissions/style.css?v=3">
 <meta property="og:title" content="英検・TEAP・IELTSが使える大学一覧｜スコア逆引き検索【2027年度】">
@@ -85,10 +85,10 @@
           <form id="finder">
             <div class="adm-core-grid">
               <label>英語資格
-                <select name="exam">
+                <select name="exam" data-lx-pills>
                   <option value="cse">英検CSE</option>
                   <option value="teap">TEAP</option>
-                  <option value="ielts">IELTS Academic</option>
+                  <option value="ielts" data-label="IELTS">IELTS Academic</option>
                 </select>
               </label>
               <label>4技能の総合スコア
@@ -106,7 +106,7 @@
                   </select>
                 </label>
                 <label>合否
-                  <select name="pass">
+                  <select name="pass" data-lx-pills>
                     <option value="不合格">不合格</option>
                     <option value="合格">合格</option><option value="">未選択</option>
                   </select>
@@ -349,6 +349,6 @@
 <script defer src="/admissions/additions.js"></script>
 <script defer src="/admissions/criteria.js?v=2"></script>
 <script defer src="/admissions/finder.js?v=4"></script>
-<script defer src="/assets/lexsophia-shell.js?v=14"></script>
+<script defer src="/assets/lexsophia-shell.js?v=15"></script>
 </body>
 </html>

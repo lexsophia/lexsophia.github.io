@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="LexSophia">
 <meta property="og:locale" content="ja_JP">
@@ -72,29 +72,29 @@
   <div class="tm-grid">
     <div class="tm-field">
       <label for="tm-p5">Part 5（30問）の予定時間</label>
-      <select id="tm-p5">
-        <option value="8">8分（1問16秒・上級）</option>
-        <option value="10" selected>10分（1問20秒・理想）</option>
-        <option value="12">12分（1問24秒・標準）</option>
-        <option value="15">15分（1問30秒・じっくり）</option>
-        <option value="18">18分（1問36秒・初級）</option>
+      <select id="tm-p5" data-lx-pills>
+        <option value="8" data-label="8分">8分（1問16秒・上級）</option>
+        <option value="10" data-label="10分" selected>10分（1問20秒・理想）</option>
+        <option value="12" data-label="12分">12分（1問24秒・標準）</option>
+        <option value="15" data-label="15分">15分（1問30秒・じっくり）</option>
+        <option value="18" data-label="18分">18分（1問36秒・初級）</option>
       </select>
     </div>
     <div class="tm-field">
       <label for="tm-p6">Part 6（16問）の予定時間</label>
-      <select id="tm-p6">
-        <option value="7">7分（1セット1分45秒）</option>
-        <option value="8" selected>8分（1セット2分・理想）</option>
-        <option value="10">10分（1セット2分30秒）</option>
-        <option value="12">12分（1セット3分）</option>
+      <select id="tm-p6" data-lx-pills>
+        <option value="7" data-label="7分">7分（1セット1分45秒）</option>
+        <option value="8" data-label="8分" selected>8分（1セット2分・理想）</option>
+        <option value="10" data-label="10分">10分（1セット2分30秒）</option>
+        <option value="12" data-label="12分">12分（1セット3分）</option>
       </select>
     </div>
     <div class="tm-field">
       <label for="tm-start">リーディング開始時刻</label>
-      <select id="tm-start">
-        <option value="0" selected>0:00 基準（残り時間表示）</option>
-        <option value="645">午前回（10:45 開始）</option>
-        <option value="945">午後回（15:45 開始）</option>
+      <select id="tm-start" data-lx-pills>
+        <option value="0" data-label="残り時間" selected>0:00 基準（残り時間表示）</option>
+        <option value="645" data-label="午前 10:45">午前回（10:45 開始）</option>
+        <option value="945" data-label="午後 15:45">午後回（15:45 開始）</option>
       </select>
     </div>
   </div>
@@ -201,6 +201,6 @@
   update();
 })();
 </script>
-<script src="/assets/lexsophia-shell.js?v=14" defer></script>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/seo-assets/style.css?v=5">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
 <link rel="stylesheet" href="/teap/assets/teap.css?v=5">
 <style>
@@ -89,10 +89,10 @@
       <div>
         <div class="ja-row">
           <div class="ja-row__head"><label for="ja-target">志望校・目的の目標ライン</label></div>
-          <select id="ja-target" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:13.5px;font-weight:700;background:#fff">
-            <option value="6.0-5.5">海外大学 学部・交換留学標準（Overall 6.0 / 各技能 5.5+）</option>
-            <option value="6.5-6.0" selected>交換留学・海外大学院 定番（Overall 6.5 / 各技能 6.0+）</option>
-            <option value="7.0-6.5">難関海外大学院・MBA（Overall 7.0 / 各技能 6.5+）</option>
+          <select id="ja-target" data-lx-pills style="width:100%">
+            <option value="6.0-5.5" data-label="Overall 6.0">海外大学 学部・交換留学標準（Overall 6.0 / 各技能 5.5+）</option>
+            <option value="6.5-6.0" data-label="Overall 6.5" selected>交換留学・海外大学院 定番（Overall 6.5 / 各技能 6.0+）</option>
+            <option value="7.0-6.5" data-label="Overall 7.0">難関海外大学院・MBA（Overall 7.0 / 各技能 6.5+）</option>
           </select>
         </div>
         <div class="ja-row">
@@ -253,6 +253,6 @@
   render();
 })();
 </script>
-<script src="/assets/lexsophia-shell.js?v=14" defer></script>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>
 </html>
