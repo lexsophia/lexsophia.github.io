@@ -1,18 +1,19 @@
 /* LexSophia PWA Service Worker — Network-First with Accurate Offline Fallbacks */
-const CACHE_NAME = 'lexsophia-shell-v41';
+const CACHE_NAME = 'lexsophia-shell-v42';
 const CORE_ASSETS = [
   '/',
   '/assets/lexsophia-data.js',
   '/assets/lexsophia-progress.js',
   '/assets/lexsophia-toeic-raw.js?v=2',
-  '/assets/lexsophia-home.css?v=10',
+  '/assets/lexsophia-home.css?v=31',
   '/study-planner/model.js?v=2',
   '/study-planner/log.js?v=2',
   '/study-planner/home.js?v=4',
+  '/assets/tool-flow.js?v=1',
   '/assets/toeic-insights.js?v=1',
-  '/assets/lexsophia-home.js?v=11',
-  '/assets/lexsophia-shell.css?v=29',
-  '/assets/lexsophia-shell.js?v=12',
+  '/assets/lexsophia-home.js?v=12',
+  '/assets/lexsophia-shell.css?v=30',
+  '/assets/lexsophia-shell.js?v=13',
   '/favicon.svg',
   '/favicon.png',
   '/icon-512.png',

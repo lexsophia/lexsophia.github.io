@@ -292,6 +292,8 @@
 
   // Read initial URL params (?score=730&industry=...)
   const params = new URLSearchParams(window.location.search);
+  const transfer = ToolFlow.take();
+  if (ToolFlow.score(transfer?.current)) scoreInput.value=transfer.current;
   if (params.has('score')) {
     scoreInput.value = clampScore(params.get('score'));
   }

@@ -80,14 +80,26 @@
     else text('source','現在点は入力例です。手元のスコアに変更してください。');
     if (saved) text('notice','保存した計画の期間外です。新しい試験日で作成できます。');
   }
-  try {
-    const draft = JSON.parse(sessionStorage.getItem('lx.hoursDraft'));
-    sessionStorage.removeItem('lx.hoursDraft');
-    if (draft && Date.now()-draft.at < 60000 && document.referrer.split('?')[0].endsWith('/toeic-study-hours/')) {
-      setValues({current:draft.current,goal:draft.goal,week:draft.daily,weekend:draft.daily,balance:null,focus:0});
-      text('source','勉強時間シミュレーターから点数と学習時間を反映しました。');
-    }
-  } catch {}
+  const transfer = ToolFlow.take();
+  if (ToolFlow.score(transfer?.current)) {
+    const {current,goal,balance,daily}=transfer;
+    const hasTime=[15,30,45,60,90,120].includes(daily);
+    const section=n=>Number.isInteger(n) && n>=5 && n<=495 && n%5===0;
+    const patch={current,balance:section(balance) && section(current-balance) ? balance : null};
+    if (hasTime) Object.assign(patch,{week:daily,weekend:daily});
+    if (ToolFlow.score(goal) && goal>=300 && (hasTime || !saved)) patch.goal=goal;
+    setValues(patch);
+    text('source',(hasTime?'勉強時間の試算':'正解数からの予想点')+'を反映しました。保存するまで既存の計画は変わりません。');
+  } else {
+    try {
+      const draft = JSON.parse(sessionStorage.getItem('lx.hoursDraft'));
+      sessionStorage.removeItem('lx.hoursDraft');
+      if (draft && Date.now()-draft.at < 60000 && document.referrer.split('?')[0].endsWith('/toeic-study-hours/')) {
+        setValues({current:draft.current,goal:draft.goal,week:draft.daily,weekend:draft.daily,balance:null,focus:0});
+        text('source','勉強時間シミュレーターから点数と学習時間を反映しました。');
+      }
+    } catch {}
+  }
   {
     const qs = new URLSearchParams(location.search);
     const qGoal = Number(qs.get('goal'));

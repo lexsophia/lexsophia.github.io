@@ -58,6 +58,7 @@
 .book-mini p{font-size:13px;color:#57606a;line-height:1.6;margin:0}
 </style>
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=29">
+<script src="/assets/tool-flow.js?v=1"></script>
 </head>
 <body data-exam="toeic">
 <header class="site-header"><div class="site-header__inner"><a class="brand" href="/">Lex<span>Sophia</span></a><nav aria-label="サイトナビ"><a href="/#analytics">自己分析</a><a href="/practice/">練習問題</a><a href="/books/">参考書</a><a class="cta" href="/?mode=quick">無料診断</a></nav></div></header>
@@ -225,13 +226,19 @@
   const curEl = document.getElementById('sim-cur');
   const goalEl = document.getElementById('sim-goal');
   const dailyEl = document.getElementById('sim-daily');
-  document.getElementById('open-planner').onclick = () => {
-    try {
-      sessionStorage.setItem('lx.hoursDraft', JSON.stringify({
-        at: Date.now(), current: Number(curEl.value), goal: Number(goalEl.value), daily: Number(dailyEl.value)
-      }));
-    } catch {}
-  };
+  const draft = ToolFlow.take();
+  function choose(field, value) {
+    if (![...field.options].some(opt=>Number(opt.value)===value)) field.add(new Option(value+'点',value));
+    field.value=String(value);
+  }
+  if (ToolFlow.score(draft?.current)) {
+    choose(curEl,draft.current);
+    if (ToolFlow.score(draft.goal) && draft.goal>=300) choose(goalEl,draft.goal);
+  }
+  ToolFlow.send(document.getElementById('open-planner'),()=>({
+    current:Number(curEl.value), goal:Number(goalEl.value), daily:Number(dailyEl.value),
+    balance:Number(curEl.value)===draft?.current ? draft.balance : null
+  }));
   function planText(goal){
     if (goal <= 550) return '中学〜高校基礎文法と頻出単語（約60%）、Part 1・2の音声定着（約40%）に絞るのが最短です。まずはPart 5の品詞・時制とPart 2の疑問詞応答を固めましょう。';
     if (goal <= 730) return 'Part 5文法・語彙の高速化（1問20秒以内）と、Part 3・4の先読みトレーニングを軸にしましょう。Part 7はシングルパッセージを確実に取る戦略が有効です。';

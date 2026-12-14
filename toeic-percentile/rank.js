@@ -37,6 +37,7 @@ const panel = document.querySelector("#report");
 const message = document.querySelector("#feedback");
 const chart = document.querySelector("#chart");
 const peak = Math.max(...distribution.map(([, n]) => n));
+const draft = ToolFlow.take();
 let shareText;
 function update() {
   message.textContent = "";
@@ -55,7 +56,8 @@ function update() {
       ? percent(high)
       : percent(low) + "〜" + percent(high);
   const difference = score - 607.6;
-  const target = distribution[index - 1]?.[0] || 990;
+  const target = draft?.current===score && ToolFlow.score(draft.goal) && draft.goal>score
+    ? draft.goal : Math.max(300,distribution[index - 1]?.[0] || 990);
   const rank = "上位 約" + range + "％";
   document.querySelector("#summary").textContent = "TOEIC L&R  " + score + "点";
   document.querySelector("#rank").textContent = rank;
@@ -76,6 +78,12 @@ function update() {
     score === 990
       ? "満点です。"
       : "次の目標は" + target + "点（あと" + (target - score) + "点）";
+  const hours = document.querySelector('#rank-hours');
+  ToolFlow.send(document.querySelector('#rank-career'),()=>({current:score}));
+  const goal = target;
+  hours.hidden = score===990;
+  hours.textContent = goal+'点までの勉強時間を計算 →';
+  ToolFlow.send(hours,()=>({current:score,goal,balance:draft?.current===score ? draft.balance : null}));
   const practice = document.querySelector("#practice");
   practice.href = score < 700 ? "/toeic-part5/" : "/toeic-part7/";
   practice.textContent =
@@ -113,6 +121,7 @@ document.querySelector("#share").onclick = async () => {
     if (error.name !== "AbortError") message.textContent = text + " " + url;
   }
 };
+if (ToolFlow.score(draft?.current)) input.value=String(draft.current);
 const qScore = Number(new URLSearchParams(location.search).get("score"));
 if (Number.isInteger(qScore) && qScore >= 10 && qScore <= 990 && qScore % 5 === 0) {
   input.value = String(qScore);

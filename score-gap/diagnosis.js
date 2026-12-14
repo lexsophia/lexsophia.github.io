@@ -7,7 +7,6 @@ const reference = {
     toeic: {name:'TOEIC L&R', min:5, max:495, step:5, bands:{A1:[60,60], A2:[110,115], B1:[275,275], B2:[400,385], C1:[490,455]}},
     ielts: {name:'IELTS', label:'Overall Band（0–9.0）', min:0, max:9, step:0.5, placeholder:'例：5.5', bands:{B1:[4], B2:[5.5], C1:[7], C2:[8.5]}, borderline:[5,6.5,8], waseda:[5.5,5]}
   },
-  programs2027,
   // https://www.eiken.or.jp/eiken/exam/eiken-cse_admission.html
   skillMax: {'1級':850, '準1級':750, '2級':650, '準2級プラス':625, '準2級':600, '3級':550},
   stages: {'1級':[2028,602], '準1級':[1792,512], '2級':[1520,460], '準2級プラス':[1402,427], '準2級':[1322,406], '3級':[1103,353]},
@@ -42,6 +41,7 @@ function selectExam(key) {
   }
   if (key === 'cse') {
     fields.insertAdjacentHTML('beforeend', '<label>受験級（任意）<select><option value="">選択しない</option>'+Object.keys(reference.stages).map(g=>'<option>'+g+'</option>').join('')+'</select></label>');
+    fields.insertAdjacentHTML('beforeend','<label>合否（任意）<select id="sg-pass"><option value="">未選択</option><option>合格</option><option>不合格</option></select></label>');
     const grade = fields.querySelector('select');
     grade.onchange = () => {
       fields.querySelector('.stage-score')?.remove();
@@ -104,48 +104,25 @@ function buildStepper(bands, reachedLen, values) {
     '<div class="sg-scale">'+labels+'</div></div>';
 }
 
-function programRow(program, value) {
-  const minimum = program.minimum[selected];
-  const grade = fields.querySelector('select')?.value;
-  let note = 'TEAPの4技能パターンが対象です。';
-  let status = value >= minimum ? 'スコア基準到達' : 'あと' + distance(minimum, value) + (selected === 'ielts' ? 'バンド' : '点');
-  if (selected === 'ielts') note = 'Academicが対象。OnlineおよびOne Skill Retakeの成績は対象外です。';
-  if (selected === 'cse') note = '受験級・合否は問いません。';
-  if (selected === 'cse' && program.grades) {
-    note = '対象の受験級は' + program.grades.join('・') + '。合否は問いません。';
-    if (grade && !program.grades.includes(grade)) status = '受験級が対象外';
-    else if (!grade && value >= minimum) status = '受験級を要確認';
-  }
-  return '<div class="sg-uni-row"><div class="sg-uni-copy"><span class="sg-uni-row__name">' +
-    program.name + '（' + minimum + '以上）</span><span class="sg-uni-row__sub">' +
-    program.route + 'の出願スコア基準。' + note + program.validity +
-    ' <a href="' + program.source + '">公式要項 p.' + program.page + '</a></span></div>' +
-    '<span class="sg-pill sg-pill--neutral">' + status + '</span></div>';
+function admissionInput(value, skills) {
+  return {exam:selected,total:value,grade:fields.querySelector('select')?.value,
+    passResult:document.querySelector('#sg-pass')?.value,
+    scores:selected==='cse' ? [null,null,null,skills[0]] : skills};
 }
 
-function regionalRows(value) {
-  const grade = fields.querySelector('select')?.value;
-  return ['MARCH','関関同立','日東駒専'].map(group => {
-    const rows = regionalPrograms.filter(p => p.group === group && p.rules[selected]).map(p => {
-      const rule = p.rules[selected];
-      let status = rule;
-      let nextStep = '';
-      if (Array.isArray(rule)) {
-        const reached = rule.filter(([minimum]) => value >= minimum);
-        status = reached.length ? reached.at(-1)[1] : '基準未到達';
-        const next = rule[reached.length];
-        if (next) nextStep = next[1] + 'まであと' + distance(next[0], value) + (selected === 'ielts' ? 'バンド。' : '点。');
-        if (selected === 'cse' && p.grades && !p.grades.includes(grade)) {
-          status = grade ? '受験級が対象外' : '受験級を要確認';
-          nextStep = '';
-        }
-      }
-      return '<div class="sg-uni-row"><div class="sg-uni-copy"><strong>'+p.name+'</strong><span class="sg-uni-row__sub">'+p.route+'。'+nextStep+p.note+
-        ' <a href="'+p.source+'">大学公式資料</a>'+ (p.table ? ' ／ <a href="'+p.table+'">指定対照表</a>' : '') +
-        '</span></div><span class="sg-pill sg-pill--neutral">'+status+'</span></div>';
-    });
-    return '<details><summary>'+group+'の追加方式</summary>'+rows.join('')+'</details>';
-  }).join('');
+function programRows(value,skills) {
+  const input=admissionInput(value,skills);
+  const groups=new Map();
+  for (const p of entries) {
+    if ((!supportsExam(p,selected) && !p.name.startsWith("同志社")) || [wasedaTeap,sophiaTeap,rikkyoTeap].some(x=>x.name===p.name)) continue;
+    const {text}=assess(p,selected,value,input.scores,input);
+    const group=p.group || 'その他';
+    if (!groups.has(group)) groups.set(group,[]);
+    const source='<a href="'+p.source+'">大学公式資料</a>'+(p.table?' ／ <a href="'+p.table+'">指定対照表</a>':'');
+    groups.get(group).push('<div class="sg-uni-row"><div class="sg-uni-copy"><strong>'+p.name+
+      '</strong><p>'+text+'</p><span class="sg-uni-row__sub">'+p.route+'。'+(p.validity||p.note||'')+' '+source+'</span></div></div>');
+  }
+  return [...groups].map(([name,rows])=>'<details><summary>'+name+'（'+rows.length+'方式）</summary>'+rows.join('')+'</details>').join('');
 }
 
 function admission(exam, value, skills, current) {
@@ -174,7 +151,7 @@ function admission(exam, value, skills, current) {
     '<div class="sg-uni-row">'+
       '<div class="sg-uni-copy"><span class="sg-uni-row__name">立教大学</span><span class="sg-uni-row__sub">'+rikkyoTeap.condition+'</span></div>'+
       '<span class="sg-pill sg-pill--neutral">原則足切りなし</span></div>'+
-    reference.programs2027.filter(program => selected in program.minimum).map(program => programRow(program, value)).join('') + regionalRows(value) +
+    programRows(value,skills) +
     '</div></div>';
 }
 
@@ -209,8 +186,10 @@ document.querySelector('#sg-form').onsubmit = event => {
   const exam = reference.exams[selected];
   const values = Array.from(fields.querySelectorAll('input'), input => input.valueAsNumber);
   const [value, ...skills] = values;
-  if (skills.length===4 && skills.every(Number.isFinite) && skills.reduce((a,b)=>a+b,0)!==value) {
-    result.innerHTML = '<div class="sg-error">4技能の合計と入力した合計スコアが一致していません。</div>';
+  const supplied=skills.filter(Number.isFinite);
+  const sum=supplied.reduce((a,b)=>a+b,0);
+  if (selected==='teap' && (sum>value || sum+(4-supplied.length)*100<value)) {
+    result.innerHTML = '<div class="sg-error">技能別の得点と合計スコアが一致しません。</div>';
     return;
   }
   const bands = Object.entries(exam.bands);
@@ -274,9 +253,22 @@ document.querySelector('#sg-form').onsubmit = event => {
       '</div>'+
       buildStepper(bands, reached.length, values)+
       extra +
-      (exam.waseda ? admission(exam, value, skills, current) : '') +
+      (exam.waseda ? '<p><a id="find-admissions" href="/admissions/">この成績で使える大学・学部を探す →</a></p>'+admission(exam, value, skills, current) : '') +
       '<p class="sg-disclaimer">※公式対応表に基づく目安であり合否を保証しません。最新要項をご確認ください。</p>'+
     '</div>' +
     learning(exam, values, gaps);
+  if (exam.waseda) {
+    const draft=admissionInput(value,skills);
+    ToolFlow.send(document.querySelector('#find-admissions'),()=>draft);
+  }
   result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
+
+const toeicDraft=ToolFlow.take();
+if (ToolFlow.score(toeicDraft?.current)) {
+  const scores=[toeicDraft.balance,toeicDraft.current-toeicDraft.balance];
+  if (scores.every(n=>Number.isInteger(n) && n>=5 && n<=495 && n%5===0)) {
+    selectExam('toeic');
+    fields.querySelectorAll('input').forEach((input,i)=>{input.value=scores[i];});
+  }
+}
