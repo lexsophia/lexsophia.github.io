@@ -25,9 +25,39 @@
     <span class="lx-conv-cefr" id="conv-cefr">CEFR B2（中上級）</span>
   </div>
 
-  <label>持っている成績 <select id="conv-source"><option value="toeic">TOEIC L&amp;R</option><option value="eiken">英検</option><option value="teap">TEAP</option><option value="ielts">IELTS Academic</option></select></label>
+  <style>
+    .conv-source-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 16px}
+    .conv-source-label{font-size:12.5px;font-weight:700;color:#636c76}
+    .conv-pills{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;background:#f1f5f9;border:1px solid #e6ebf0;border-radius:999px}
+    .conv-pill{appearance:none;border:0;background:transparent;color:#475569;font-family:var(--font-sans);font-size:13px;font-weight:700;padding:7px 15px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+    .conv-pill:hover{color:#1e293b}
+    .conv-pill.is-active{background:#24292f;color:#fff;box-shadow:0 2px 8px rgba(15,23,42,.14)}
+    .conv-pill[data-exam="toeic"].is-active{background:#0176f0}
+    .conv-pill[data-exam="teap"].is-active{background:#008a67}
+    .conv-pill[data-exam="eiken"].is-active{background:#d97706}
+    .conv-pill[data-exam="ielts"].is-active{background:#5f22d9}
+    .conv-band-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+    .conv-band-btn{appearance:none;border:1px solid #e2e8f0;background:#fff;color:#334155;font-family:var(--font-num);font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+    .conv-band-btn:hover{border-color:#7c3aed;color:#5f22d9;background:#faf8ff}
+    .conv-band-btn.is-active{background:#24292f;border-color:#24292f;color:#fff}
+    #conv-equivalent{margin:0 0 8px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#f8f6ff 0%,#f0ebff 100%);border:1px solid #e7e0ff;color:#1e293b;font-size:14.5px;font-weight:700;line-height:1.65}
+    #conv-reverse small{color:#64748b;font-size:12px}
+  </style>
+
+  <div class="conv-source-bar">
+    <span class="conv-source-label">持っている成績</span>
+    <div class="conv-pills" id="conv-source-pills" role="tablist" aria-label="持っている成績の試験を選択">
+      <button type="button" class="conv-pill is-active" role="tab" aria-selected="true" data-exam="toeic">TOEIC L&amp;R</button>
+      <button type="button" class="conv-pill" role="tab" aria-selected="false" data-exam="teap">TEAP</button>
+      <button type="button" class="conv-pill" role="tab" aria-selected="false" data-exam="eiken">英検</button>
+      <button type="button" class="conv-pill" role="tab" aria-selected="false" data-exam="ielts">IELTS</button>
+    </div>
+    <select id="conv-source" hidden aria-hidden="true"><option value="toeic">TOEIC L&amp;R</option><option value="teap">TEAP</option><option value="eiken">英検</option><option value="ielts">IELTS Academic</option></select>
+  </div>
   <div id="conv-reverse" hidden>
-    <label>級・スコア帯 <select id="conv-band"></select></label>
+    <span class="conv-source-label">級・スコア帯を選択</span>
+    <div class="conv-band-pills" id="conv-band-pills" role="group" aria-label="級・スコア帯を選択"></div>
+    <select id="conv-band" hidden aria-hidden="true"></select>
     <p id="conv-equivalent" aria-live="polite"></p>
     <small>下のCEFR対照表に基づく学習用の目安です。</small>
   </div>
@@ -183,24 +213,51 @@
   });
   const source = document.getElementById('conv-source');
   const bands = document.getElementById('conv-band');
+  const sourcePills = Array.from(document.querySelectorAll('#conv-source-pills .conv-pill'));
+  const bandPillsBox = document.getElementById('conv-band-pills');
   const rows = Array.from(document.querySelectorAll('#comparison-bands tr'));
   function showEquivalent() {
-    const cells = rows[Number(bands.value)].cells;
+    const idx = Number(bands.value) || 0;
+    const cells = rows[idx].cells;
     document.getElementById('conv-equivalent').textContent =
       cells[0].textContent + 'の目安：TOEIC L&R ' + cells[1].textContent +
       ' ／ TEAP ' + cells[2].textContent + ' ／ 英検 ' + cells[3].textContent +
       ' ／ IELTS ' + cells[4].textContent;
+    Array.from(bandPillsBox.children).forEach((btn, i) => {
+      btn.classList.toggle('is-active', i === idx);
+      btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+    });
   }
-  source.addEventListener('change', () => {
-    const forward = source.value === 'toeic';
+  function applySource(val) {
+    source.value = val;
+    sourcePills.forEach((p) => {
+      const on = p.dataset.exam === val;
+      p.classList.toggle('is-active', on);
+      p.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const forward = val === 'toeic';
     document.getElementById('conv-forward').hidden = !forward;
     document.getElementById('conv-reverse').hidden = forward;
     document.getElementById('conv-cefr').hidden = !forward;
     if (forward) return;
-    const column = { teap: 2, eiken: 3, ielts: 4 }[source.value];
+    const column = { teap: 2, eiken: 3, ielts: 4 }[val];
     bands.replaceChildren(...rows.map((row, i) => new Option(row.cells[column].textContent, i)));
+    bandPillsBox.replaceChildren(...rows.map((row, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'conv-band-btn' + (i === 0 ? ' is-active' : '');
+      btn.textContent = row.cells[column].textContent;
+      btn.addEventListener('click', () => {
+        bands.value = String(i);
+        showEquivalent();
+      });
+      return btn;
+    }));
+    bands.value = '0';
     showEquivalent();
-  });
+  }
+  sourcePills.forEach((p) => p.addEventListener('click', () => applySource(p.dataset.exam)));
+  source.addEventListener('change', () => applySource(source.value));
   bands.addEventListener('change', showEquivalent);
   update(range.value);
 })();
