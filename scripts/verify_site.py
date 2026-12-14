@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Lightweight regression & integrity verifier for LexSophia static site."""
 from pathlib import Path
+from page_dates import modification_dates
 from collections import Counter
+from urllib.parse import urljoin, urlsplit
 import html
 import unicodedata
 import json
@@ -112,7 +114,10 @@ def verify_seo() -> None:
     sm_tree = ET.parse(ROOT / "sitemap.xml")
     sm_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     sm_locs = {el.text.strip() for el in sm_tree.findall(".//s:loc", sm_ns) if el.text}
+    stamps = {item.findtext("s:loc", namespaces=sm_ns): item.findtext("s:lastmod", namespaces=sm_ns)
+              for item in sm_tree.findall("s:url", sm_ns)}
     inlinks = Counter()
+    body_targets = set()
     pages = {}
     for p in htmls:
         rel = p.relative_to(ROOT).as_posix()
@@ -129,6 +134,17 @@ def verify_seo() -> None:
         if not is_noindex:
             full_url = "https://mylexsophia.com" + url_path
             check(full_url in sm_locs, f"Indexable page missing from sitemap.xml: {url_path}")
+
+            for date in modification_dates(s):
+                check(date.isoformat() == stamps.get(full_url), f"Date mismatch in {rel}: run scripts/update-lastmod.py {url_path}")
+
+            # Shared menus and footers can hide pages with no contextual links.
+            body = re.sub(r"<!--.*?-->|<(script|nav|header|footer)\b[^>]*>.*?</\1>", "", s, flags=re.I | re.S)
+            main = re.search(r"<main\b[^>]*>(.*?)</main>", body, re.I | re.S)
+            for href in re.findall(r"""<a\s[^>]*?\bhref=["']([^"']+)["']""", main[1] if main else body, re.I):
+                target = urlsplit(urljoin(full_url, href))
+                if target.hostname == "mylexsophia.com" and target.path != url_path:
+                    body_targets.add(target.path)
 
         seen_out = set()
         for href in re.findall(r'href=["\'](/[^"\'#?]*)[#?"\']', s):
@@ -147,6 +163,7 @@ def verify_seo() -> None:
             check(t_src.exists(), f"Broken local asset src in {rel}: {src}")
 
         ld_types = set()
+        graph_ids = set()
         for ld in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', s, re.S | re.I):
             try:
                 obj = json.loads(ld)
@@ -154,6 +171,9 @@ def verify_seo() -> None:
                     if isinstance(o, dict):
                         t = o.get("@type")
                         if isinstance(t, str):
+                            if t in ("Organization", "WebSite") and o.get("@id"):
+                                check(o["@id"] not in graph_ids, f"Duplicate {t} in {rel}")
+                                graph_ids.add(o["@id"])
                             ld_types.add(t)
                             if t == "FAQPage":
                                 check_faq(s, o, rel)
@@ -209,6 +229,9 @@ def verify_seo() -> None:
             d = re.sub(r"\s+", " ", md.group(1)).strip()
             check(d not in descs, f"Duplicate meta description in {rel} and {descs.get(d)}")
             descs[d] = rel
+
+    for loc in sm_locs:
+        check(urlsplit(loc).path in body_targets, f"No contextual inbound link: {loc}")
 
     # llms.txt sync with sitemap.xml
     llms_path = ROOT / "llms.txt"

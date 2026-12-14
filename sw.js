@@ -1,8 +1,8 @@
 /* LexSophia PWA Service Worker — Network-First with Accurate Offline Fallbacks */
-const CACHE_NAME = 'lexsophia-shell-v42';
+const CACHE_NAME = 'lexsophia-shell-v43';
 const CORE_ASSETS = [
   '/',
-  '/assets/lexsophia-data.js',
+  '/assets/home-bank.js?v=2a2ce8d07b7f',
   '/assets/lexsophia-progress.js',
   '/assets/lexsophia-toeic-raw.js?v=2',
   '/assets/lexsophia-home.css?v=31',
@@ -11,9 +11,9 @@ const CORE_ASSETS = [
   '/study-planner/home.js?v=4',
   '/assets/tool-flow.js?v=1',
   '/assets/toeic-insights.js?v=1',
-  '/assets/lexsophia-home.js?v=12',
+  '/assets/lexsophia-home.js?v=13',
   '/assets/lexsophia-shell.css?v=30',
-  '/assets/lexsophia-shell.js?v=13',
+  '/assets/lexsophia-shell.js?v=14',
   '/favicon.svg',
   '/favicon.png',
   '/icon-512.png',
@@ -87,7 +87,10 @@ function shouldCacheResponse(req, url, res) {
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
+      .then(cache => cache.addAll(CORE_ASSETS.map(url =>
+        // Reuse versioned assets already downloaded by the first navigation.
+        url.includes('?v=') ? new Request(url, { cache: 'force-cache' }) : url
+      )))
       .then(() => self.skipWaiting())
   );
 });

@@ -3576,7 +3576,7 @@ function refreshWeeklyGoal(history) {
   });
 }
 
-function printWeakStudySheet() {
+async function printWeakStudySheet() {
   const statusEl = $('sa-print-status');
   const byId = new Map(ALL_QUESTION_BANK.map(q => [q.id, q]));
   let ids = activeWeakRecords().map(r => r.questionId);
@@ -3595,6 +3595,22 @@ function printWeakStudySheet() {
     return;
   }
 
+  const w = window.open('', '_blank');
+  if (!w) {
+    if (statusEl) statusEl.textContent = 'ポップアップがブロックされました。ブラウザ設定で許可してください。';
+    return;
+  }
+  if (needsListening(items)) {
+    w.document.body.textContent = '復習シートを準備しています…';
+    try {
+      await loadListeningDetails();
+    } catch {
+      w.close();
+      if (statusEl) statusEl.textContent = '通信環境を確認し、もう一度お試しください。';
+      return;
+    }
+    if (w.closed) return;
+  }
   const letters = ['A', 'B', 'C', 'D'];
   const now = new Date();
   const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
@@ -3636,11 +3652,6 @@ function printWeakStudySheet() {
     `<div class="head"><h2>LexSophia 自分専用・弱点復習シート（全${items.length}問）</h2><span>作成日：${dateStr} · mylexsophia.com</span></div>` +
     cardsHtml + `</body></html>`;
 
-  const w = window.open('', '_blank');
-  if (!w) {
-    if (statusEl) statusEl.textContent = 'ポップアップがブロックされました。ブラウザ設定で許可してください。';
-    return;
-  }
   w.document.open();
   w.document.write(html);
   w.document.close();
@@ -3939,7 +3950,60 @@ function startWeakPractice(options = {}) {
 
 /* ---------- Test flow ---------- */
 
+// Reading and the daily quiz are immediately available. Load Listening before
+// starting any clock, including resumed sessions and mixed review sets.
+let listeningLoad;
+let listeningReady = false;
+function installListeningDetails(data) {
+  const maps = { LISTENING_AUDIO, HQ_LISTENING_AUDIO, LISTENING_TRANSLATIONS, LISTENING_EXPLANATIONS };
+  for (const key of Object.keys(maps)) {
+    if (!data[key] || typeof data[key] !== 'object') throw new Error('Invalid ' + key);
+  }
+  for (const key of Object.keys(maps)) Object.assign(maps[key], data[key]);
+  for (const id of data.QUESTION_TRANSLATIONS) QUESTION_TRANSLATIONS[id] = LISTENING_TRANSLATIONS[id];
+  for (const id of data.QUESTION_EXPLANATIONS) QUESTION_EXPLANATIONS[id] = LISTENING_EXPLANATIONS[id];
+  listeningReady = true;
+}
+function loadListeningDetails() {
+  if (!listeningLoad) {
+    listeningLoad = fetch(listeningDataURL, { cache: 'force-cache' })
+      .then(response => {
+        if (!response.ok) throw new Error('Listening HTTP ' + response.status);
+        return response.json();
+      })
+      .then(installListeningDetails)
+      .catch(error => { listeningLoad = null; throw error; });
+  }
+  return listeningLoad;
+}
+function needsListening(questions) {
+  return !listeningReady && questions.some(q => q.part <= 4);
+}
+function prepareListening(start) {
+  const dialog = $('listening-load');
+  if (dialog.open) return;
+  dialog.showModal();
+  const status = dialog.querySelector('p');
+  const retry = dialog.querySelector('button[type=button]');
+  function attempt() {
+    retry.hidden = true;
+    status.textContent = 'Listeningのデータを読み込んでいます…';
+    loadListeningDetails().then(() => {
+      if (!dialog.open || retry.onclick !== attempt) return;
+      dialog.close();
+      start();
+    }, () => {
+      status.textContent = '読み込めませんでした。通信環境を確認してください。';
+      retry.hidden = false;
+    });
+  }
+  retry.onclick = attempt;
+  dialog.onclose = () => { if (!dialog.open) retry.onclick = null; };
+  attempt();
+}
+
 function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
+  if (needsListening(questions)) return prepareListening(() => beginTest(questions, mode, assessmentMode, options));
   if (typeof clearSprintTimer === 'function') clearSprintTimer();
   if ($('sprint-bar-wrap')) $('sprint-bar-wrap').hidden = (mode !== 'sprint');
   state.gradedPracticeSets=new Set();
@@ -6747,6 +6811,10 @@ if ($('btn-audio-weak-part')) {
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
+    // Warm the offline cache for installed apps, without delaying normal visits.
+    const warmListening = () => loadListeningDetails().catch(() => {});
+    window.addEventListener('appinstalled', warmListening);
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) warmListening();
   });
 }
 
@@ -6877,6 +6945,7 @@ function resumeSavedSession() {
     refreshResumeBanner();
     return;
   }
+  if (needsListening(saved.questions)) return prepareListening(resumeSavedSession);
   stopSpeech();
   state.questions = saved.questions;
   state.mode = 'diagnostic';
