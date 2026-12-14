@@ -60,52 +60,10 @@
   }
 
   function evaluateTier(score) {
-    if (score >= 900) {
-      return {
-        kicker: `TOEIC ${score}点 · 上位約4%`,
-        headline: '外資系・総合商社を含め、全業界で武器になる水準',
-        desc: 'スコア面の足切りリスクはほぼありません。英語面接やケース対策に注力できます。'
-      };
-    }
-    if (score >= 860) {
-      return {
-        kicker: `TOEIC ${score}点 · 上位約8%`,
-        headline: '外資系・総合商社・グローバル枠で高く評価される水準',
-        desc: '多くの選考目安・昇進基準をクリア。外資難関は実践的な英語面接対策へ進みましょう。'
-      };
-    }
-    if (score >= 800) {
-      return {
-        kicker: `TOEIC ${score}点 · グローバル基準`,
-        headline: '楽天・大手グローバル企業・総合商社の目安に到達',
-        desc: '履歴書で明確な強みになる水準です。五大商社・外資上位なら860点超でさらに盤石になります。'
-      };
-    }
-    if (score >= 730) {
-      return {
-        kicker: `TOEIC ${score}点 · 大手選考の安心ライン`,
-        headline: '大手メーカー・金融・公務員（+25点）で強みになる水準',
-        desc: 'ビジネス基礎英語ありと評価される定番ライン。商社・外資を狙うなら次目標は800点です。'
-      };
-    }
-    if (score >= 700) {
-      return {
-        kicker: `TOEIC ${score}点 · 選考で好印象`,
-        headline: '多くの大手企業・航空・ITで堂々と書ける水準',
-        desc: 'あと30点で730点、あと100点で800点の壁。短期集中で伸ばすリターンが大きいゾーンです。'
-      };
-    }
-    if (score >= 600) {
-      return {
-        kicker: `TOEIC ${score}点 · 履歴書スタートライン`,
-        headline: '大手メーカー・インフラ・CA・公務員（+15点）の目安に到達',
-        desc: '履歴書に記載できる基準をクリア。人気企業での差別化に向けて、まず700〜730点を目指しましょう。'
-      };
-    }
     return {
-      kicker: `TOEIC ${score}点 · 基礎固めフェーズ`,
-      headline: 'まずは履歴書に書ける「600点」突破が最優先',
-      desc: '伸びしろが最も大きいゾーンです。Part 5とPart 2から固めると1〜2ヶ月で+100点が狙えます。'
+      kicker: 'TOEIC ' + score + '点',
+      headline: '公式情報と練習目標を分けて確認',
+      desc: '編集部の練習例は全業界共通で600点から730点を目指す設定です。到達表示は採用可能性を示しません。'
     };
   }
 
@@ -151,6 +109,7 @@
           item.company,
           item.industry,
           item.requirementType,
+          item.role,
           item.summary,
           ...(item.tags || [])
         ].join(' ').toLowerCase();
@@ -208,7 +167,7 @@
       const isSaved = savedSet.has(item.id);
       const statusText =
         item.state === 'pass'
-          ? (score >= item.targetScore ? '強み・安全圏' : '目安に到達')
+          ? (item.source ? '掲載点に到達' : '練習目安に到達')
           : `あと ${item.gap}点`;
       const fillPct = Math.min(100, Math.round((score / item.targetScore) * 100));
 
@@ -224,14 +183,16 @@
             </div>
 
             <h3 class="shk-card__title">${escapeHtml(item.company)}</h3>
+            <p>${escapeHtml(item.context)} · ${escapeHtml(item.role)}</p>
             <p class="shk-card__summary">${escapeHtml(item.summary)}</p>
           </div>
 
+          <small>${item.source ? '<a href="' + escapeHtml(item.source) + '">公式資料</a> 確認' : '練習例の更新'} ${item.reviewed}</small>
           <div class="shk-card__bottom">
             <div class="shk-gauge">
               <div class="shk-gauge__row">
-                <span>目安 <strong>${item.minScore}</strong> / 目標 <strong>${item.targetScore}点</strong></span>
-                <span class="shk-gauge__delta">${score >= item.targetScore ? '目標クリア' : `目標まであと${item.targetScore - score}点`}</span>
+                <span>${item.source ? '公式資料の点数' : '練習目標'} <strong>${item.minScore}${item.targetScore !== item.minScore ? ' / ' + item.targetScore : ''}点</strong></span>
+                <span class="shk-gauge__delta">${score >= item.targetScore ? '到達' : `あと${item.targetScore - score}点`}</span>
               </div>
               <div class="shk-gauge__track" aria-hidden="true">
                 <div class="shk-gauge__fill shk-gauge__fill--${item.state}" style="width:${fillPct}%"></div>

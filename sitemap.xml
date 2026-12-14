@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mylexsophia.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-score-calculator/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -173,28 +173,28 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-600-guide/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-730-guide/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-700-guide/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-800-guide/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-900-guide/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -516,7 +516,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/teap/speaking/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -562,7 +562,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-study-hours/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -637,7 +637,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/eiken/cse-score/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1160,9 +1160,9 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/score-gap/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
-  <url><loc>https://mylexsophia.com/admissions/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mylexsophia.com/admissions/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mylexsophia.com/shukatsu-toeic/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mylexsophia.com/admissions/march-eiken/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mylexsophia.com/admissions/eiken-cse/</loc><lastmod>2026-12-12</lastmod></url>
@@ -1178,7 +1178,7 @@
   <url><loc>https://mylexsophia.com/admissions/cse-2500/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mylexsophia.com/admissions/eiken-2/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mylexsophia.com/admissions/eiken-pre1/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://mylexsophia.com/toeic-percentile/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://mylexsophia.com/toeic-percentile/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mylexsophia.com/toeic-percentile/600/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mylexsophia.com/toeic-percentile/700/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mylexsophia.com/toeic-percentile/800/</loc><lastmod>2026-12-13</lastmod></url>
@@ -1200,6 +1200,46 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/study-planner/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/sophia/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/rikkyo/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/meiji/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/keio-literature/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/aoyama/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/chuo/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/hosei/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/eiken-failed/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/eiken-pre2-plus/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/cse-2400/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
