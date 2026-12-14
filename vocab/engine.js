@@ -33,15 +33,60 @@ const VocabEngine = ((bank) => {
     return { ability, mastery, score: mastery.reduce((a, b) => a + b) * 20 };
   });
 
+  // Use the same uniform ability prior as the adaptive model for a synthetic
+  // reference until representative national scores are available.
+  const priorMean = grid.reduce((sum, g) => sum + g.score, 0) / grid.length;
+  const priorSD = Math.sqrt(grid.reduce((sum, g) =>
+    sum + (g.score - priorMean) ** 2, 0) / grid.length);
+
+  function deviation(score, mean, sd) {
+    return Math.round((50 + 10 * (score - mean) / sd) * 10) / 10;
+  }
+
+  function validateNorm(norm, mode) {
+    if (norm === null) return null;
+    const { mean, sd, sampleSize, source, population, asOf } = norm;
+    if (norm.version !== version || norm.mode !== mode || norm.metric !== 'score' ||
+        norm.representativeJapan !== true ||
+        !Number.isFinite(mean) || mean <= 0 || mean >= 100 ||
+        !Number.isFinite(sd) || sd < 0.01 || sd > Math.sqrt(mean * (100 - mean)) ||
+        !Number.isSafeInteger(sampleSize) || sampleSize < 2 ||
+        ![source, population, asOf].every(v => typeof v === 'string' && v.trim()))
+      throw new TypeError('Invalid national reference for this assessment');
+    return { mean, sd, sampleSize, source, population, asOf };
+  }
+
+  function estimates(score, range, correct, norm) {
+    // Five hypothetical 2,000-word bands. Round to avoid spurious precision.
+    const words = value => Math.round(value / 5) * 500;
+    const vocabulary = correct === 0 ? null : {
+      label: '推定語彙数（試算）', model: 'equal-bands-v1',
+      estimate: words(score), range: range.map(words),
+      limit: words(score) === 10000 ? 'upper' : words(score) === 0 ? 'lower' : null,
+      note: '1万語を仮定した未校正の換算です。範囲はモデル内のばらつきのみを示します。'
+    };
+    return {
+      vocabulary,
+      referenceDeviation: correct === 0 ? null : {
+        label: '参考偏差値（仮想集団）', value: deviation(score, priorMean, priorSD)
+      },
+      nationalDeviation: norm && correct > 0 ? {
+        label: '全国偏差値', value: deviation(score, norm.mean, norm.sd), ...norm
+      } : null,
+      estimateStatus: !correct ? 'insufficient-evidence' : norm ? 'national-reference' : 'model-only'
+    };
+  }
+
   function summarize(rows) {
     const correct = rows.filter(r => r.correct).length;
     const unknown = rows.filter(r => r.choice === null).length;
     return { total: rows.length, correct, unknown, wrong: rows.length - correct - unknown };
   }
 
-  function create({ seed = String(Math.random()), mode = 'adaptive' } = {}) {
+  function create({ seed = String(Math.random()), mode = 'adaptive', nationalNorm = null } = {}) {
     if (!['adaptive', 'challenge'].includes(mode) || typeof seed !== 'string' || !seed.length)
       throw new TypeError('Invalid mode or seed');
+    const norm = validateNorm(nationalNorm, mode);
     const salt = version + ':' + seed;
     const order = shuffled(skills, salt);
     const pool = shuffled(bank, salt + ':bank');
@@ -113,8 +158,10 @@ const VocabEngine = ((bank) => {
         id: item.id, word: item.word, prompt: item.prompt, skill: item.skill,
         level: item.level, selected: choice, answer: item.key
       }));
-      return { version, seed, mode, ...summarize(rows), elapsedMs, bySkill, byLevel, review,
-        score, modelRange90: [quantile(0.05), quantile(0.95)],
+      const modelRange90 = [quantile(0.05), quantile(0.95)];
+      const summary = summarize(rows);
+      return { version, seed, mode, ...summary, elapsedMs, bySkill, byLevel, review,
+        score, modelRange90, ...estimates(score, modelRange90, summary.correct, norm),
         rank: ['F','E','D','C','B','A','S','SS','SSS'][[10,20,35,50,65,80,90,95].filter(t => score >= t).length] };
     }
     return Object.freeze({ next, answer, result });

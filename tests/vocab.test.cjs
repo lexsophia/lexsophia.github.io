@@ -3,8 +3,8 @@ const assert = require('node:assert/strict');
 const bank = require('../vocab/bank.js');
 const engine = require('../vocab/engine.js');
 
-function play(mode, seed, hits, ms = 1000) {
-  const game = engine.create({ mode, seed });
+function play(mode, seed, hits, ms = 1000, nationalNorm = null) {
+  const game = engine.create({ mode, seed, nationalNorm });
   const turns = [];
   const items = [];
   for (let q; (q = game.next());) {
@@ -81,4 +81,34 @@ test('challenge uses identical questions and choices, six per level, accuracy be
   assert.equal(engine.compare(a.result,play('challenge','group',21,400).result), -1);
   assert.equal(engine.compare(a.result,play('challenge','group',21,null).result), 0);
   assert.throws(() => engine.compare(a.result,play('challenge','other',21).result));
+});
+
+test('experimental vocabulary and synthetic deviation do not imply national data', () => {
+  for (const mode of ['adaptive', 'challenge']) {
+    const low = play(mode, 'range', 0).result;
+    assert.equal(low.vocabulary, null);
+    assert.equal(low.referenceDeviation, null);
+    const mid = play(mode, 'range', 16).result;
+    const high = play(mode, 'range', 30).result;
+    assert.equal(mid.nationalDeviation, null);
+    assert.equal(mid.estimateStatus, 'model-only');
+    assert.ok(mid.referenceDeviation.value < high.referenceDeviation.value);
+    assert.ok(mid.vocabulary.estimate < high.vocabulary.estimate);
+    assert.equal(high.vocabulary.limit, 'upper');
+    assert.equal(mid.vocabulary.estimate % 500, 0);
+    const [lo, hi] = mid.vocabulary.range;
+    assert.ok(lo <= mid.vocabulary.estimate && hi >= mid.vocabulary.estimate);
+  }
+});
+
+test('national deviation requires matching scale and keeps provenance', () => {
+  const norm = { version: engine.version, mode: 'adaptive', metric: 'score',
+    representativeJapan: true, mean: 50, sd: 10, sampleSize: 500,
+    population: 'test only', asOf: '2026-12-14', source: 'synthetic fixture' };
+  const r = play('adaptive', 'norm', 18, 1000, norm).result;
+  assert.equal(r.nationalDeviation.value, r.score);
+  assert.equal(r.nationalDeviation.source, norm.source);
+  for (const bad of [{ sd: 0 }, { mean: NaN }, { version: 'old' }, { source: '' },
+    { representativeJapan: false }, { mode: 'challenge' }, { metric: 'words' }])
+    assert.throws(() => engine.create({ nationalNorm: { ...norm, ...bad } }));
 });
