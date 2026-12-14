@@ -398,7 +398,7 @@
         '<div class="lx-score-card"><p class="lx-score-card__label">セルフチェック達成度</p><div class="lx-gauge"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="lx-gauge__track" cx="120" cy="120" r="96"></circle><circle class="lx-gauge__fill" cx="120" cy="120" r="96" stroke-dasharray="' + circum + '" stroke-dashoffset="' + offset + '"></circle></svg><div class="lx-gauge__center"><p class="lx-gauge__val">' + pct + '<small>%</small></p><p class="lx-gauge__sub">' + checked + ' / ' + t.rubric.length + ' 項目</p></div></div></div>',
         '<div class="lx-res-card"><h2>4観点セルフチェック</h2>' + recheckNoticeHtml + '<div class="lx-checklist">' + t.rubric.map(function (r, i) { return '<label class="lx-check-row"><input type="checkbox" data-ew-chk="' + i + '"' + (state.checks[i] ? ' checked' : '') + '><span>' + esc(r) + '</span></label>'; }).join('') + '</div></div>',
         '<div class="lx-res-card"><h2>あなたの答案 vs 高得点モデル解答</h2><div class="lx-compare-grid"><div class="lx-compare-box"><h3>あなたの答案（' + wc + '語）</h3><p lang="en" style="white-space:pre-line">' + esc(state.draft || '（未入力）') + '</p></div><div class="lx-compare-box is-model"><h3>高得点モデル解答</h3><p lang="en" style="white-space:pre-line">' + esc(t.modelEssay) + '</p></div></div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:13.5px;font-weight:700">和訳・言い換え表現を見る</summary><div class="lx-review-body"><p><b>和訳：</b>' + esc(t.modelJa) + '</p><p><b>要点：</b><br>' + t.keyPoints.map(function (k) { return '・' + esc(k); }).join('<br>') + '</p><p><b>言い換え：</b><br>' + t.paraphrases.map(function (p) { return '・' + esc(p); }).join('<br>') + '</p></div></details></div>',
-        '<div class="lx-res-actions is-two"><button type="button" class="lx-foot-next" id="btn-ew-copy">' + (state.copied ? '✓ AI添削プロンプトをコピーしました！' : 'AI添削用プロンプトをコピー') + '</button><button type="button" class="lx-foot-prev" id="btn-ew-edit">書き直す</button></div>'
+        '<div class="lx-res-actions is-two"><button type="button" class="lx-foot-next" id="btn-ew-copy">' + (state.copied ? 'AI添削プロンプトをコピーしました！' : 'AI添削用プロンプトをコピー') + '</button><button type="button" class="lx-foot-prev" id="btn-ew-edit">書き直す</button></div>'
       ].join('\n');
 
       function syncGauge() {
@@ -432,7 +432,7 @@
         const prompt = '英検' + t.gradeName + 'の' + t.task + '（目安:' + t.targetLabel + '）を内容・構成・語彙・文法の4観点で厳密に日本語添削し、高得点リライト版も示してください。\n\n【課題】\n' + t.instruction + '\n' + t.sources.map(function (s) { return s.body; }).join('\n') + '\n\n【受験者の答案（' + wc + '語）】\n' + (state.draft || '（未入力）');
         const markCopied = function () {
           state.copied = true;
-          copyBtn.textContent = '✓ AI添削プロンプトをコピーしました！';
+          copyBtn.textContent = 'AI添削プロンプトをコピーしました！';
         };
         function manualCopy() {
           let field = root.querySelector('[data-copy-text]');

@@ -635,7 +635,7 @@
   }
 
   function copyText(text, btn, orig){
-    function done(){ btn.textContent = 'コピーしました ✓'; setTimeout(function(){ btn.textContent = orig; }, 1800); }
+    function done(){ btn.textContent = 'コピーしました'; setTimeout(function(){ btn.textContent = orig; }, 1800); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, fallback);
     } else { fallback(); }

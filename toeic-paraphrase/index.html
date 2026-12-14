@@ -91,7 +91,7 @@
           });
           if (ok) writeDone(Array.from(new Set([...readDone(), item.id])));
           document.getElementById('ppd-fb-text').innerHTML = ok
-            ? `<strong style="color:var(--ink-mint)">✓ 正解！</strong> ${esc(item.src)} ＝ <strong>${esc(item.target)}</strong>（${esc(item.ja)}）`
+            ? `<strong style="color:var(--ink-mint)">正解！</strong> ${esc(item.src)} ＝ <strong>${esc(item.target)}</strong>（${esc(item.ja)}）`
             : `<strong style="color:#b42318">惜しい！</strong> 正解は <strong>${esc(item.target)}</strong>（${esc(item.ja)}）`;
           document.getElementById('ppd-fb').hidden = false;
           syncStat();

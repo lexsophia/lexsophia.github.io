@@ -375,7 +375,7 @@
         '  </details>',
         '</div>',
         '<div class="lx-res-actions is-two">',
-        '  <button type="button" class="lx-foot-next" id="btn-tw-copy-ai">' + (state.copied ? '✓ AI添削プロンプトをコピーしました！' : 'AI添削用プロンプトをコピー') + '</button>',
+        '  <button type="button" class="lx-foot-next" id="btn-tw-copy-ai">' + (state.copied ? 'AI添削プロンプトをコピーしました！' : 'AI添削用プロンプトをコピー') + '</button>',
         '  <button type="button" class="lx-foot-prev" id="btn-tw-back-edit">書き直す</button>',
         '</div>'
       ].join('\n');
@@ -406,7 +406,7 @@
         const promptText = buildAiPrompt(t, state.draft);
         const markCopied = function () {
           state.copied = true;
-          copyBtn.textContent = '✓ AI添削プロンプトをコピーしました！';
+          copyBtn.textContent = 'AI添削プロンプトをコピーしました！';
         };
         function manualCopy() {
           let field = root.querySelector('[data-copy-text]');

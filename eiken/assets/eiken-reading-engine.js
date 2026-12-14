@@ -345,7 +345,7 @@
         '  <span class="lx-part-tag">' + esc(g.gradeName) + ' · ' + esc(q.part) + '（' + esc(q.partLabel) + '）</span>',
         '  <div class="lx-flag-actions">',
         '    <button type="button" class="lx-flag-btn" id="btn-ek-palette">問題一覧（回答済み' + answeredCount + '問）</button>',
-        '    <button type="button" class="lx-flag-btn' + (isFlagged ? ' is-flagged' : '') + '" id="btn-ek-flag" aria-pressed="' + String(isFlagged) + '">' + (isFlagged ? '迷った保存済み ✓' : '迷ったので保存') + '</button>',
+        '    <button type="button" class="lx-flag-btn' + (isFlagged ? ' is-flagged' : '') + '" id="btn-ek-flag" aria-pressed="' + String(isFlagged) + '">' + (isFlagged ? '迷った保存済み' : '迷ったので保存') + '</button>',
         '  </div>',
         '</div>',
         paletteHtml,

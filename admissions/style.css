@@ -49,9 +49,9 @@
 }
 
 #finder :is(input, select):focus {
-  outline: 2px solid #0176f0;
+  outline: 2px solid #5f22d9;
   outline-offset: 1px;
-  border-color: #0176f0;
+  border-color: #5f22d9;
 }
 
 /* Collapsible Extra Filters */
@@ -99,7 +99,7 @@
   margin: 0;
   padding: 0 !important;
   flex-shrink: 0;
-  accent-color: #0176f0;
+  accent-color: #5f22d9;
 }
 
 #skills {
