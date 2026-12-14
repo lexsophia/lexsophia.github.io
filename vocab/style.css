@@ -652,63 +652,243 @@
   }
 }
 
-/* Daily challenge, score card and local history */
-.lx-hub-body [id^="vc-"][hidden], #vc-result-stage [hidden], #vc-quiz-stage [hidden] {display:none!important}
+/* Daily challenge, score card and local history — unified Yoom Soft Violet & Dark Monochrome */
+.lx-hub-body [id^="vc-"][hidden], #vc-result-stage [hidden], #vc-quiz-stage [hidden] { display: none !important; }
 .vc-daily, .vc-award, .vc-buttons, .vc-opt {
-  display:flex; align-items:center; gap:12px;
-}
-.vc-daily {
-  position:relative; z-index:4; justify-content:space-between; max-width:700px;
-  margin:18px auto 0; text-align:left; padding:15px 20px; border-radius:22px;
-  background:#f4f1ff; border:1px solid #e3ddfa; color:#31245c; font-size:16px;
-}
-.vc-daily p, #vc-invite {font-size:13px; line-height:1.6; margin:4px 0 0}
-.vc-action, .vc-buttons button {
-  cursor:pointer; font:inherit; font-weight:700; font-size:14px; color:white;
-  background:#5f22d9; border:0; padding:12px 18px; border-radius:16px; min-height:44px;
-}
-.vc-buttons button {background:#f1ecff;color:#48239d; flex:1 1 auto}
-.vc-action:hover, .vc-buttons button:hover {color:white; background:#471ca2}
-.vc-daily button {flex:none}
-.vc-stage, #vc-daily {scroll-margin-top:76px}
-.vc-result-hero {
-  background:linear-gradient(125deg,#151638,#322061);
-  background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 52%),linear-gradient(125deg,#151638,#322061);
-  align-items:center; overflow-wrap:anywhere;
-}
-.vc-award {grid-column:1/-1; border-bottom:1px solid #ffffff33; padding-bottom:14px}
-.vc-award small {font:700 11px sans-serif; letter-spacing:.13em; color:#ddd7ff}
-.vc-award strong {display:block; font-size:22px; color:var(--accent)}
-.vc-award img {object-fit:contain}
-.vc-result-hero .vc-rank-badge {background:var(--accent);color:#161937}
-.vc-result-hero > *, .vc-quiz-top > * {min-width:0}
-.vc-result-hero p:empty {display:none}
-#vc-best, #vc-review-status {font-size:14px; color:var(--accent); font-weight:700; margin:0}
-@media (prefers-reduced-motion:no-preference){
-  .vc-new {animation:vc-record .65s ease-out}
-  @keyframes vc-record {from {transform:translateY(8px); opacity:0} 65% {transform:translateY(-4px)}}
-}
-#vc-clock {font-variant-numeric:tabular-nums; font-size:14px; color:#6024ce}
-.vc-quiz-top,.vc-buttons {flex-wrap:wrap}
-.vc-block {margin:18px 0; overflow-wrap:anywhere; line-height:1.6}
-.vc-block p,.vc-opt {font-size:14px;color:#475569}
-.vc-opt {margin:16px 0; cursor:pointer}
-.vc-opt input {flex:none;width:20px;height:20px;accent-color:#5f22d9}
-.vc-block summary {font-size:16px;font-weight:700;cursor:pointer;color:#432584}
-#vc-images {margin-top:18px; padding-top:16px; border-top:1px solid #e8e3f4}
-#vc-preview {width:min(100%,420px);display:block;margin:20px auto 0;border-radius:16px}
-.vc-block table {width:100%;border-collapse:collapse;font-size:14px}
-.vc-block th,.vc-block td {text-align:center;padding:9px 3px;border-bottom:1px solid #e7e7f2}
-#vc-log svg {max-width:580px;width:100%;display:block;margin:auto}
-#vc-clear {margin-top:18px;background:#f5f5fa;color:#49536c}
-@media(max-width:560px) {
-  .vc-daily {padding:13px;gap:8px;font-size:14px;flex-wrap:wrap}
-  .vc-daily button {padding:10px;font-size:13px}
-  .vc-daily p {font-size:11px}
-  .vc-result-hero {padding:20px 16px;gap:14px}
-  .vc-res-actions .vc-btn {flex:1 1 110px; min-height:44px}
-  .vc-block table {font-size:12px;table-layout:fixed}
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-#vc-highlights {margin:12px 0 0; font-size:13px; line-height:1.7; color:#fff}
-#vc-summary .vc-res-note, #vc-summary .vc-norm-note {color:#d5cee9}
+.vc-daily {
+  position: relative;
+  z-index: 4;
+  justify-content: space-between;
+  max-width: 580px;
+  margin: 14px auto 0;
+  text-align: left;
+  padding: 13px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f8f6ff 0%, #ffffff 100%);
+  border: 1px solid #e7e0ff;
+  color: #1e293b;
+  font-family: var(--font-sans, 'Geist', 'Noto Sans JP', sans-serif);
+  font-size: 14.5px;
+  box-shadow: 0 6px 18px -12px rgba(95, 34, 217, 0.22);
+}
+
+.vc-daily strong {
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.vc-daily p, #vc-invite {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 3px 0 0;
+}
+
+.vc-action, .vc-buttons button {
+  cursor: pointer;
+  font-family: var(--font-sans, 'Geist', 'Noto Sans JP', sans-serif);
+  font-weight: 700;
+  font-size: 13px;
+  color: #ffffff;
+  background: #24292f;
+  border: 1px solid transparent;
+  padding: 10px 18px;
+  border-radius: 999px;
+  min-height: 40px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.vc-buttons button {
+  background: #f5f3ff;
+  border-color: #e7e0ff;
+  color: #5f22d9;
+  flex: 1 1 auto;
+}
+
+.vc-action:hover {
+  background: #5f22d9;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.vc-buttons button:hover {
+  background: #5f22d9;
+  border-color: #5f22d9;
+  color: #ffffff;
+}
+
+.vc-daily button { flex: none; }
+.vc-stage, #vc-daily { scroll-margin-top: 76px; }
+
+.vc-result-hero {
+  background: linear-gradient(135deg, #242a35 0%, #171b24 100%);
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.vc-award {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 14px;
+}
+
+.vc-award small {
+  font-family: var(--font-num, 'Geist', 'Noto Sans JP', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #cbd5e1;
+}
+
+.vc-award strong {
+  display: block;
+  font-family: var(--font-num, 'Geist', 'Noto Sans JP', sans-serif);
+  font-size: 20px;
+  font-weight: 800;
+  color: #d8ccff;
+}
+
+.vc-award img { object-fit: contain; }
+.vc-result-hero .vc-rank-badge { background: #5f22d9; color: #ffffff; }
+.vc-result-hero > *, .vc-quiz-top > * { min-width: 0; }
+.vc-result-hero p:empty { display: none; }
+
+#vc-best, #vc-review-status {
+  font-size: 13px;
+  color: #d8ccff;
+  font-weight: 700;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vc-new { animation: vc-record 0.55s ease-out; }
+  @keyframes vc-record {
+    from { transform: translateY(8px); opacity: 0; }
+    65% { transform: translateY(-3px); }
+  }
+}
+
+#vc-clock {
+  font-family: var(--font-num, 'Geist', sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 800;
+  color: #5f22d9;
+}
+
+.vc-quiz-top, .vc-buttons { flex-wrap: wrap; }
+
+.vc-block {
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.vc-block h2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 6px;
+}
+
+.vc-block p, .vc-opt {
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.vc-opt {
+  margin: 14px 0;
+  cursor: pointer;
+}
+
+.vc-opt input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: #5f22d9;
+}
+
+.vc-block summary {
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #1e293b;
+}
+
+#vc-images {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #eef2f6;
+}
+
+#vc-preview {
+  width: min(100%, 420px);
+  display: block;
+  margin: 18px auto 0;
+  border-radius: 16px;
+  border: 1px solid #e6ebf0;
+}
+
+.vc-block table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-family: var(--font-num, 'Geist', 'Noto Sans JP', sans-serif);
+}
+
+.vc-block th, .vc-block td {
+  text-align: center;
+  padding: 9px 4px;
+  border-bottom: 1px solid #eef2f6;
+  color: #334155;
+}
+
+.vc-block th {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+#vc-log svg {
+  max-width: 580px;
+  width: 100%;
+  display: block;
+  margin: auto;
+}
+
+#vc-clear {
+  margin-top: 16px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+#vc-clear:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+@media (max-width: 560px) {
+  .vc-daily { padding: 13px 14px; gap: 10px; font-size: 13.5px; flex-wrap: wrap; }
+  .vc-daily button { padding: 9px 14px; font-size: 12.5px; }
+  .vc-daily p { font-size: 11.5px; }
+  .vc-result-hero { padding: 20px 16px; gap: 14px; }
+  .vc-res-actions .vc-btn { flex: 1 1 110px; min-height: 42px; }
+  .vc-block table { font-size: 12px; table-layout: fixed; }
+}
+
+#vc-highlights {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+#vc-summary .vc-res-note, #vc-summary .vc-norm-note {
+  color: #94a3b8;
+}
