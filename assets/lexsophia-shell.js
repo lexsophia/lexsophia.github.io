@@ -147,6 +147,8 @@
         linksBox.innerHTML = [
           '<a href="/">TOEICトップ</a>',
           '<a href="/admissions/">大学入試逆引き</a>',
+          '<a href="/shukatsu-toeic/">就活TOEIC逆引き</a>',
+          '<a href="/vocab/">英単語力チェック</a>',
           '<a href="/tools/">無料ツール一覧</a>',
           '<a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
           '<a href="/practice/">問題集一覧</a>',
@@ -186,6 +188,8 @@
       '<nav class="lx-shared-footer__nav" aria-label="サイト全体のリンク">',
       '  <a href="/">TOEICトップ</a>',
       '  <a href="/admissions/">大学入試逆引き</a>',
+      '  <a href="/shukatsu-toeic/">就活TOEIC逆引き</a>',
+      '  <a href="/vocab/">英単語力チェック</a>',
       '  <a href="/tools/">無料ツール一覧</a>',
       '  <a href="/toeic-eiken-ielts/">4試験スコア換算</a>',
       '  <a href="/practice/">問題集一覧</a>',
@@ -733,6 +737,8 @@
     listTools.className = 'lx-drawer__links';
     [
       { href: '/admissions/', label: '大学入試 英語資格 逆引き検索' },
+      { href: '/shukatsu-toeic/', label: '就活TOEIC 企業・業界 逆引き検索' },
+      { href: '/vocab/', label: '英単語力チェック（30問・語彙数測定）' },
       { href: '/toeic-score-calculator/', label: 'TOEIC スコア換算シミュレーター' },
       { href: '/toeic-percentile/', label: 'TOEIC 上位何％診断' },
       { href: '/toeic-study-hours/', label: '勉強時間シミュレーター' },
