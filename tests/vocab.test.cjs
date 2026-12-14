@@ -17,12 +17,12 @@ function play(mode, seed, hits, ms = 1000, nationalNorm = null) {
   const result = game.result();
   assert.equal(result.correct, hits);
   assert.equal(result.review.length, 30 - hits);
-  for (const skill of Object.values(result.bySkill)) assert.equal(skill.total, 6);
+  for (const [skill, stats] of Object.entries(result.bySkill)) assert.equal(stats.total, skill === 'meaning' ? 22 : 2);
   return { result, turns, items };
 }
 
 test('unique vocabulary, complete skill × level cells and unambiguous option keys', () => {
-  for (const field of ['id','word','prompt']) assert.equal(new Set(bank.map(x => x[field])).size, 150);
+  for (const field of ['id','word','prompt']) assert.equal(new Set(bank.map(x => x[field])).size, 1000);
   const counts = {};
   for (const q of bank) {
     const cell = q.skill + q.level;
@@ -33,7 +33,7 @@ test('unique vocabulary, complete skill × level cells and unambiguous option ke
     if (q.skill === 'collocation') assert.ok(q.prompt.includes('___'));
   }
   assert.equal(Object.keys(counts).length, 25);
-  assert.ok(Object.values(counts).every(n => n === 6));
+  for (const [cell, n] of Object.entries(counts)) assert.equal(n, cell.startsWith('meaning') ? 176 : 6);
 });
 
 test('turns are stable, answers stay hidden, invalid or duplicate submissions cannot advance', () => {
@@ -111,4 +111,42 @@ test('national deviation requires matching scale and keeps provenance', () => {
   for (const bad of [{ sd: 0 }, { mean: NaN }, { version: 'old' }, { source: '' },
     { representativeJapan: false }, { mode: 'challenge' }, { metric: 'words' }])
     assert.throws(() => engine.create({ nationalNorm: { ...norm, ...bad } }));
+});
+
+test('breadth covers every band four times without reusing option pools', () => {
+  for (const mode of ['adaptive', 'challenge']) {
+    const seen = new Set();
+    for (let trial = 0; trial < 20; trial++) {
+      const { items, result } = play(mode, 'bands-' + trial, 15);
+      const probes = items.filter(q => q.optionGroup);
+      assert.equal(probes.length, 20);
+      assert.equal(new Set(probes.map(q => q.optionGroup)).size, 20);
+      assert.ok(result.vocabulary.byBand.every(b => b.total === 4));
+      probes.forEach(q => seen.add(q.word));
+    }
+    assert.ok(seen.size > 200);
+  }
+});
+
+test('depth cannot change a fixed vocabulary estimate and guessing differs from skipping', () => {
+  function run(depth, wrong) {
+    const game = engine.create({ mode: 'challenge', seed: 'separate' });
+    for (let q; (q = game.next());) {
+      const item = bank.find(x => x.prompt === q.prompt);
+      const correct = item.optionGroup ? item.level <= 3 : depth;
+      game.answer(q.turn, correct ? q.choices.indexOf(item.key)
+        : wrong ? q.choices.indexOf(item.others[0]) : null);
+    }
+    return game.result();
+  }
+  const skip = run(false, false);
+  assert.deepEqual(skip.vocabulary, run(true, false).vocabulary);
+  assert.ok(skip.vocabulary.estimate > run(false, true).vocabulary.estimate);
+  const game = engine.create();
+  for (let q; (q = game.next());) {
+    const item = bank.find(x => x.prompt === q.prompt);
+    game.answer(q.turn, item.optionGroup ? null : q.choices.indexOf(item.key));
+  }
+  assert.equal(game.result().vocabulary, null);
+  assert.equal(game.result().estimateStatus, 'insufficient-evidence');
 });

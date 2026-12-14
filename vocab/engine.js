@@ -1,6 +1,6 @@
 'use strict';
 const VocabEngine = ((bank) => {
-  const version = 'v1';
+  const version = 'v2';
   const instructions = {
     meaning: 'この単語の意味は？',
     synonym: '最も意味が近い英単語は？',
@@ -56,15 +56,44 @@ const VocabEngine = ((bank) => {
     return { mean, sd, sampleSize, source, population, asOf };
   }
 
-  function estimates(score, range, correct, norm) {
-    // Five hypothetical 2,000-word bands. Round to avoid spurious precision.
+  // Joint posterior over ability and the probability of guessing an unknown
+  // word instead of skipping it. Integrate out guessing before reporting size.
+  function estimateVocabulary(probes) {
+    if (!probes.some(r => r.correct)) return null;
+    const counts = levels.map(l => summarize(probes.filter(r => r.item.level === l)));
+    const likelihood = grid.map(({ mastery }) => {
+      let total = 0;
+      for (let g = 0; g <= 20; g++) {
+        const guess = g / 20;
+        let weight = 1;
+        for (let i = 0; i < counts.length; i++) {
+          const { correct, wrong, unknown } = counts[i];
+          const miss = 1 - mastery[i];
+          weight *= (mastery[i] + miss * guess / 4) ** correct
+            * (miss * guess * 0.75) ** wrong * (miss * (1 - guess)) ** unknown;
+        }
+        total += weight;
+      }
+      return total;
+    });
+    const sum = likelihood.reduce((a, b) => a + b);
     const words = value => Math.round(value / 5) * 500;
-    const vocabulary = correct === 0 ? null : {
-      label: '推定語彙数（試算）', model: 'equal-bands-v1',
-      estimate: words(score), range: range.map(words),
-      limit: words(score) === 10000 ? 'upper' : words(score) === 0 ? 'lower' : null,
-      note: '1万語を仮定した未校正の換算です。範囲はモデル内のばらつきのみを示します。'
+    function quantile(p) {
+      let cumulative = 0;
+      const index = likelihood.findIndex(w => (cumulative += w) >= p * sum);
+      return words(grid[index].score);
+    }
+    const estimate = words(likelihood.reduce((a, w, i) => a + w * grid[i].score, 0) / sum);
+    return {
+      label: '推定語彙数（試算）', model: 'frequency-v2', estimate, byBand: counts,
+      range: [quantile(0.05), quantile(0.95)],
+      limit: estimate === 10000 ? 'upper' : estimate === 0 ? 'lower' : null,
+      note: '頻度別の語義20問から試算した1万語内の目安です。実測データによる校正前です。'
     };
+  }
+
+  function estimates(score, probes, correct, norm) {
+    const vocabulary = estimateVocabulary(probes);
     return {
       vocabulary,
       referenceDeviation: correct === 0 ? null : {
@@ -73,7 +102,7 @@ const VocabEngine = ((bank) => {
       nationalDeviation: norm && correct > 0 ? {
         label: '全国偏差値', value: deviation(score, norm.mean, norm.sd), ...norm
       } : null,
-      estimateStatus: !correct ? 'insufficient-evidence' : norm ? 'national-reference' : 'model-only'
+      estimateStatus: !vocabulary ? 'insufficient-evidence' : norm ? 'national-reference' : 'model-only'
     };
   }
 
@@ -92,6 +121,8 @@ const VocabEngine = ((bank) => {
     const pool = shuffled(bank, salt + ':bank');
     const rows = [];
     const used = new Set();
+    const usedGroups = new Set();
+    const unusedBands = new Set(levels);
     let weights = grid.map(() => 1 / grid.length);
     let pending;
     const mean = key => weights.reduce((sum, w, i) => sum + w * grid[i][key], 0);
@@ -107,14 +138,17 @@ const VocabEngine = ((bank) => {
       if (!pending) {
         const round = Math.floor(n / 5);
         const position = n % 5;
-        const skill = order[position];
-        // Each fixed block covers all five levels. Each skill sees each level
-        // once in the first five blocks. Adaptive blocks keep one anchor each.
+        // Four five-item breadth blocks, each spanning all frequency bands.
+        // Two intervening depth blocks rotate through all five skills.
+        const breadth = round % 3 !== 2;
+        const skill = breadth ? 'meaning' : order[position];
         const fixed = levels[(position + round) % 5];
-        const target = mode === 'challenge' ? fixed :
-          position === round && round < 5 ? [3, 2, 4, 1, 5][round] :
-          Math.min(5, Math.max(1, Math.round(mean('ability'))));
-        const item = pool.find(q => q.skill === skill && q.level === target && !used.has(q.word));
+        const ability = mean('ability');
+        const candidates = breadth ? [...unusedBands] : levels;
+        const target = mode === 'challenge' ? fixed : candidates.reduce((a, b) =>
+          Math.abs(a - ability) <= Math.abs(b - ability) ? a : b);
+        const item = pool.find(q => q.skill === skill && q.level === target &&
+          Boolean(q.optionGroup) === breadth && !used.has(q.word) && !usedGroups.has(q.optionGroup));
         if (!item) throw new Error('Insufficient vocabulary bank coverage');
         const options = shuffled([item.key, ...item.others], salt + ':' + item.id);
         pending = { item, options };
@@ -142,6 +176,11 @@ const VocabEngine = ((bank) => {
       weights = likelihood.map(w => w / sum);
       rows.push({ item, correct, choice: choice === null ? null : options[choice], elapsedMs });
       used.add(item.word);
+      if (item.optionGroup) {
+        usedGroups.add(item.optionGroup);
+        unusedBands.delete(item.level);
+        if (!unusedBands.size) levels.forEach(level => unusedBands.add(level));
+      }
       pending = null;
       return rows.length === length;
     }
@@ -161,7 +200,7 @@ const VocabEngine = ((bank) => {
       const modelRange90 = [quantile(0.05), quantile(0.95)];
       const summary = summarize(rows);
       return { version, seed, mode, ...summary, elapsedMs, bySkill, byLevel, review,
-        score, modelRange90, ...estimates(score, modelRange90, summary.correct, norm),
+        score, modelRange90, ...estimates(score, rows.filter(r => r.item.optionGroup), summary.correct, norm),
         rank: ['F','E','D','C','B','A','S','SS','SSS'][[10,20,35,50,65,80,90,95].filter(t => score >= t).length] };
     }
     return Object.freeze({ next, answer, result });
