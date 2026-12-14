@@ -8,7 +8,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-HY6DTEPF98');
+  gtag('config', 'G-HY6DTEPF98', {page_location:location.origin+location.pathname, page_referrer:document.referrer.split(/[?#]/)[0]});
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TEAP Writing 無料演習（Task A要約・Bエッセイ） | LexSophia</title>
@@ -118,7 +118,8 @@
 </footer>
 
 <script src="/teap/data/teap-writing-bank.js"></script>
-<script src="/teap/assets/teap-writing-engine.js"></script>
+<script src="/assets/learning-events.js?v=1"></script>
+<script src="/teap/assets/teap-writing-engine.js?v=7"></script>
 <script src="/assets/lexsophia-progress.js"></script>
 <script src="/assets/lexsophia-shell.js?v=12" defer></script>
 </body>

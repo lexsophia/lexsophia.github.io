@@ -300,6 +300,7 @@
       Object.values(state.takes).forEach(take => { if (take.url) URL.revokeObjectURL(take.url); });
       state.takes = {};
       state.auto = auto;
+      window.trackLearning?.('teap_start', {skill:'speaking', mode:state.auto ? 'auto' : 'manual'});
       state.visited.clear();
       state.micError = '';
       state.showModel = {};
@@ -486,6 +487,7 @@
         enterPart(state.partIdx + 1);
       });
       function finishSet() {
+        window.trackLearning?.('teap_complete', {skill:'speaking', mode:state.auto ? 'auto' : 'manual'});
         interrupt();
         let total = 0;
         let done = 0;

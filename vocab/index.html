@@ -2,17 +2,24 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
+<script>
+  // Capture private invitations before loading analytics or any third-party resources.
+  const vocabInvite = location.hash.startsWith('#v=') ? location.hash.slice(1) :
+    new URLSearchParams(location.search).get('mode') === 'challenge' ? location.search.slice(1) : '';
+  if (vocabInvite) history.replaceState(null, '', location.pathname);
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-HY6DTEPF98');
+  gtag('config', 'G-HY6DTEPF98', {page_location:location.origin+location.pathname, page_referrer:document.referrer.split(/[?#]/)[0]});
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>英単語力テスト・語彙力診断｜あなたは英単語を何語知ってる？無料30問 | LexSophia</title>
-<meta name="description" content="登録不要の英単語力テスト。1,000問から30問を出題し、推定語彙数とランクを無料診断。多義語や文脈理解など5分野の結果を確認し、間違えた単語を復習できます。">
+<title>英単語力診断・語彙力テスト｜無料30問で推定語彙数をチェック | LexSophia</title>
+<meta name="description" content="1,000問から30問で推定語彙数とランクを無料診断。友達と同じ問題で対戦、毎日10問の60秒チャレンジも登録不要。多義語や文脈理解など5分野の結果を確認し、間違えた単語を復習できます。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#f6f8fa">
 <link rel="canonical" href="https://mylexsophia.com/vocab/">
@@ -25,18 +32,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-assets/style.css?v=5">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
-<link rel="stylesheet" href="/vocab/style.css?v=1">
-<meta property="og:title" content="英単語力テスト・語彙力診断｜あなたは英単語を何語知ってる？無料30問">
-<meta property="og:description" content="登録不要の英単語力テスト。1,000問から30問を出題し、推定語彙数とランクを無料診断。多義語や文脈理解など5分野の結果を確認し、間違えた単語を復習できます。">
+<link rel="stylesheet" href="/vocab/style.css?v=2">
+<meta property="og:title" content="英単語力診断・語彙力テスト｜無料30問で推定語彙数をチェック">
+<meta property="og:description" content="1,000問から30問で推定語彙数とランクを無料診断。友達と同じ問題で対戦、毎日10問の60秒チャレンジも登録不要。多義語や文脈理解など5分野の結果を確認し、間違えた単語を復習できます。">
 <meta property="og:url" content="https://mylexsophia.com/vocab/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LexSophia">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://mylexsophia.com/ogp.png">
+<meta property="og:image" content="https://mylexsophia.com/vocab/ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LexSophia 英単語力診断。30問で推定語彙数とランクをチェック">
+<meta name="twitter:image" content="https://mylexsophia.com/vocab/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"英単語力テスト・語彙力診断｜あなたは英単語を何語知ってる？無料30問","item":"https://mylexsophia.com/vocab/"}]},{"@type":"WebApplication","name":"英単語力テスト・語彙力診断｜あなたは英単語を何語知ってる？無料30問","url":"https://mylexsophia.com/vocab/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"},"description":"登録不要の英単語力テスト。1,000問から30問を出題し、推定語彙数とランクを無料診断。多義語や文脈理解など5分野の結果を確認し、間違えた単語を復習できます。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"推定語彙数はどのように計算されていますか？","acceptedAnswer":{"@type":"Answer","text":"英語の出現頻度上位1万語を2,000語ずつ5帯に分け、頻度別の語義20問の正誤と「わからない」の回答から、未習得時の推測確率も考慮した事後分布で500語単位の試算値と90%幅を算出します。"}},{"@type":"Question","name":"わからない単語は勘で答えたほうがいいですか？","acceptedAnswer":{"@type":"Answer","text":"知らない単語には「わからない」を選んでください。勘で答えた場合もモデル内で推測確率を補正しますが、正直にスキップするほど実力に近い結果が出ます。"}},{"@type":"Question","name":"友達と同じ問題で対戦できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。「友達と対戦」モードで同じ合言葉（シード）を使うと、どのブラウザから挑戦しても同じ30問・同じ順番で出題されます。結果画面から対戦URLをそのまま共有できます。"}},{"@type":"Question","name":"日常会話には何語必要ですか？","acceptedAnswer":{"@type":"Answer","text":"まずは頻度の高い約2,000語を学習の区切りにできます。会話の話題で必要な語は変わります。意味を選べても音で聞き取れないことがあるので、短い会話で確認しましょう。"}},{"@type":"Question","name":"TOEICや英検に必要な語彙数は？","acceptedAnswer":{"@type":"Answer","text":"当サイトの学習目安はTOEIC600点台で約4,000〜5,000語、730点台で約6,000〜7,000語です。英検は級ごとに固定の必要語数が合格条件ではありません。TOEICの点数別目安や英検2級・準1級の語彙対策で実際の形式も確認してください。単語の数え方が異なるため診断値を試験スコアには換算できません。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"英単語力診断・語彙力テスト｜無料30問で推定語彙数をチェック","item":"https://mylexsophia.com/vocab/"}]},{"@type":"WebApplication","name":"英単語力診断・語彙力テスト｜無料30問で推定語彙数をチェック","url":"https://mylexsophia.com/vocab/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"},"description":"1,000問から30問で推定語彙数とランクを無料診断。友達と同じ問題で対戦、毎日10問の60秒チャレンジも登録不要。多義語や文脈理解など5分野の結果を確認し、間違えた単語を復習できます。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"推定語彙数はどのように計算されていますか？","acceptedAnswer":{"@type":"Answer","text":"英語の出現頻度上位1万語を2,000語ずつ5帯に分け、頻度別の語義20問の正誤と「わからない」の回答から、未習得時の推測確率も考慮した事後分布で500語単位の試算値と90%幅を算出します。"}},{"@type":"Question","name":"わからない単語は勘で答えたほうがいいですか？","acceptedAnswer":{"@type":"Answer","text":"知らない単語には「わからない」を選んでください。勘で答えた場合もモデル内で推測確率を補正しますが、正直にスキップするほど実力に近い結果が出ます。"}},{"@type":"Question","name":"友達と同じ問題で対戦できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。「友達と対戦」モードで同じ合言葉（シード）を使うと、どのブラウザから挑戦しても同じ30問・同じ順番で出題されます。結果画面から対戦URLをそのまま共有できます。"}},{"@type":"Question","name":"日常会話には何語必要ですか？","acceptedAnswer":{"@type":"Answer","text":"まずは頻度の高い約2,000語を学習の区切りにできます。会話の話題で必要な語は変わります。意味を選べても音で聞き取れないことがあるので、短い会話で確認しましょう。"}},{"@type":"Question","name":"TOEICや英検に必要な語彙数は？","acceptedAnswer":{"@type":"Answer","text":"当サイトの学習目安はTOEIC600点台で約4,000〜5,000語、730点台で約6,000〜7,000語です。英検は級ごとに固定の必要語数が合格条件ではありません。TOEICの点数別目安や英検2級・準1級の語彙対策で実際の形式も確認してください。単語の数え方が異なるため診断値を試験スコアには換算できません。"}},{"@type":"Question","name":"毎日の10問でも推定語彙数は出ますか？","acceptedAnswer":{"@type":"Answer","text":"60秒チャレンジでは正答数だけを記録します。問題は日本時間の午前0時に切り替わります。推定語彙数を知りたい場合は30問の診断をお試しください。"}},{"@type":"Question","name":"結果を共有すると何が伝わりますか？","acceptedAnswer":{"@type":"Answer","text":"対戦リンクには合言葉が含まれます。成績の共有を選ぶと正答数・ランク・推定語彙数・解答時間も相手に伝わります。リンクを知る全員が読めるため、合言葉に個人情報は使わないでください。"}}]}]}</script>
 </head>
 <body data-exam="toeic" class="lx-hub-body">
 
@@ -78,7 +87,7 @@
 
       <!-- Centerpiece: White Interactive Command Box -->
       <div class="lx-command-wrap lx-rise">
-        <p class="lx-command-label">無料の英単語力テスト · 30問で推定語彙数とランクを診断</p>
+        <p class="lx-command-label">無料30問で推定語彙数とランクを診断</p>
         <div class="lx-command-box">
           <form class="vc-start-form" id="vc-start-form">
             <div class="vc-mode-tabs" role="tablist" aria-label="診断モード選択">
@@ -103,10 +112,15 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
             </div>
+            <p id="vc-invite" role="status" hidden></p>
           </form>
         </div>
       </div>
 
+      <div class="vc-daily" id="vc-daily">
+        <div><strong>今日の英単語チャレンジ</strong><p id="vc-day-info">毎日共通の10問・60秒</p></div>
+        <button type="button" class="vc-action" id="vc-day-start">60秒で挑戦</button>
+      </div>
       <!-- 4-Owl Original Mascot Lineup -->
       <div class="lx-hero-owls lx-rise" aria-hidden="true">
         <svg class="lx-hero-owls__spark lx-hero-owls__spark--left" viewBox="0 0 42 64" fill="none">
@@ -154,6 +168,7 @@
             <span class="vc-turn-pill" id="vc-turn">Q 1 / 30</span>
             <span class="vc-skill-pill" id="vc-skill">語義</span>
           </div>
+          <strong id="vc-clock" role="timer" aria-live="off" hidden></strong>
           <button type="button" class="vc-quit-btn" id="vc-quit-btn">中断して戻る</button>
         </div>
 
@@ -175,7 +190,10 @@
 
     <!-- Result Area -->
     <section class="vc-stage" id="vc-result-stage" hidden aria-live="polite">
-      <div class="vc-result-hero">
+      <div id="vc-summary" class="vc-result-hero">
+        <div class="vc-award"><img id="vc-owl" alt="" width="62" height="76">
+          <div><small>LEXSOPHIA　/　VOCABULARY</small><strong id="vc-title"></strong></div>
+        </div>
         <div>
           <p class="vc-res-kicker" id="vc-res-kicker">通常診断（適応型 · v2）</p>
           <div class="vc-res-main">
@@ -184,10 +202,11 @@
           </div>
           <p class="vc-res-range" id="vc-res-range"></p>
           <p class="vc-res-note" id="vc-res-note"></p>
+          <p id="vc-highlights"></p>
         </div>
 
         <div class="vc-res-right">
-          <div class="vc-res-kpis">
+          <div id="vc-stats" class="vc-res-kpis">
             <div class="vc-res-kpi">
               <span class="vc-res-kpi__num" id="vc-kpi-score">-</span>
               <span class="vc-res-kpi__label">総合スコア / 100</span>
@@ -202,13 +221,39 @@
             </div>
           </div>
           <p class="vc-norm-note" id="vc-norm-note"></p>
+          <p id="vc-best" role="status"></p>
+          <p role="status" id="vc-review-status"></p>
           <div class="vc-res-actions">
             <button type="button" class="vc-btn vc-btn--primary" id="vc-retry-btn">もう一度診断する</button>
-            <button type="button" class="vc-btn vc-btn--ghost" id="vc-share-challenge-btn">友達に対戦リンクを共有</button>
+            <button type="button" class="vc-btn vc-btn--ghost" id="vc-review-btn">間違いだけ解き直す</button>
           </div>
         </div>
       </div>
 
+      <section id="vc-duel" class="vc-panel vc-block" hidden></section>
+      <section class="vc-panel vc-block" id="vc-share">
+        <h2>友達と挑戦する</h2>
+        <p id="vc-share-note"></p>
+        <button id="vc-duel-start" class="vc-action">対戦用の30問を解く</button>
+        <label class="vc-opt"><input type="checkbox" id="vc-include"> <span id="vc-consent"></span></label>
+        <div class="vc-buttons">
+          <button data-share="copy" id="vc-share-challenge-btn">リンクをコピー</button>
+          <button data-share="line">LINEで送る</button>
+          <button data-share="x">Xに投稿</button>
+          <button data-share="native">その他の共有</button>
+        </div>
+        <details id="vc-images">
+          <summary>自分の結果を画像で保存</summary>
+          <p>成績入りの画像を端末内で作成します。QRコードは通常診断用です。</p>
+          <div class="vc-buttons">
+            <button data-image="story">ストーリー 9:16</button>
+            <button data-image="post">Instagram 4:5</button>
+            <button data-image="wide">X 横長</button>
+          </div>
+          <img id="vc-preview" alt="保存用の結果画像" hidden>
+        </details>
+        <p id="vc-share-status" role="status"></p>
+      </section>
       <div class="vc-breakdown">
         <div class="vc-panel">
           <h3>頻度帯別の実測数（Band 1〜5）</h3>
@@ -232,6 +277,11 @@
     <noscript><p class="note">英単語力チェックの利用にはJavaScriptを有効にしてください。</p></noscript>
 
     <!-- Compact Overview -->
+    <details class="vc-panel vc-block" id="vc-history" hidden>
+      <summary>この端末の自己ベストと成長グラフ</summary>
+      <div id="vc-log"></div>
+      <button class="vc-action" id="vc-clear">診断・デイリーの記録を削除</button>
+    </details>
     <section class="section" aria-labelledby="vc-about-title">
       <h2 id="vc-about-title">英単語力テストの仕組みと推定誤差</h2>
       <div class="vc-features">
@@ -267,6 +317,8 @@
     <!-- Compact FAQ -->
     <section class="section" aria-labelledby="vc-faq-title">
       <h2 id="vc-faq-title">よくある質問</h2>
+      <details><summary>毎日の10問でも推定語彙数は出ますか？</summary><p>60秒チャレンジでは正答数だけを記録します。問題は日本時間の午前0時に切り替わります。推定語彙数を知りたい場合は30問の診断をお試しください。</p></details>
+      <details><summary>結果を共有すると何が伝わりますか？</summary><p>対戦リンクには合言葉が含まれます。成績の共有を選ぶと正答数・ランク・推定語彙数・解答時間も相手に伝わります。リンクを知る全員が読めるため、合言葉に個人情報は使わないでください。</p></details>
       <details>
         <summary>推定語彙数はどのように計算されていますか？</summary>
         <p>英語の出現頻度上位1万語を2,000語ずつ5帯に分け、頻度別の語義20問の正誤と「わからない」の回答から、未習得時の推測確率も考慮した事後分布で500語単位の試算値と90%幅を算出します。</p>
@@ -323,8 +375,11 @@
 </footer>
 
 <script defer src="/vocab/bank.js?v=2"></script>
-<script defer src="/vocab/engine.js?v=2"></script>
-<script defer src="/vocab/app.js?v=1"></script>
+<script defer src="/vocab/engine.js?v=3"></script>
+<script defer src="/assets/learning-events.js?v=1"></script>
+<script defer src="/vocab/records.js?v=1"></script>
+<script defer src="/vocab/cards.js?v=1"></script>
+<script defer src="/vocab/app.js?v=2"></script>
 <script defer src="/assets/lexsophia-shell.js?v=14"></script>
 </body>
 </html>
