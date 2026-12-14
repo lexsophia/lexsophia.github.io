@@ -1,0 +1,84 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const bank = require('../vocab/bank.js');
+const engine = require('../vocab/engine.js');
+
+function play(mode, seed, hits, ms = 1000) {
+  const game = engine.create({ mode, seed });
+  const turns = [];
+  const items = [];
+  for (let q; (q = game.next());) {
+    const item = bank.find(x => x.prompt === q.prompt);
+    turns.push(q);
+    items.push(item);
+    game.answer(q.turn, q.turn <= hits ? q.choices.indexOf(item.key) : null, ms);
+  }
+  assert.equal(new Set(items.map(x => x.word)).size, 30);
+  const result = game.result();
+  assert.equal(result.correct, hits);
+  assert.equal(result.review.length, 30 - hits);
+  for (const skill of Object.values(result.bySkill)) assert.equal(skill.total, 6);
+  return { result, turns, items };
+}
+
+test('unique vocabulary, complete skill × level cells and unambiguous option keys', () => {
+  for (const field of ['id','word','prompt']) assert.equal(new Set(bank.map(x => x[field])).size, 150);
+  const counts = {};
+  for (const q of bank) {
+    const cell = q.skill + q.level;
+    counts[cell] = (counts[cell] || 0) + 1;
+    assert.equal(q.others.length, 3);
+    assert.equal(new Set([q.key, ...q.others]).size, 4);
+    assert.ok(q.prompt && q.key && q.others.every(Boolean));
+    if (q.skill === 'collocation') assert.ok(q.prompt.includes('___'));
+  }
+  assert.equal(Object.keys(counts).length, 25);
+  assert.ok(Object.values(counts).every(n => n === 6));
+});
+
+test('turns are stable, answers stay hidden, invalid or duplicate submissions cannot advance', () => {
+  const game = engine.create();
+  const q = game.next();
+  assert.equal(game.result(), null);
+  assert.ok(!('key' in q || 'id' in q));
+  q.choices.length = 0;
+  assert.equal(game.next().choices.length, 4);
+  for (const bad of [undefined, '1', -1, 4, 1.5]) assert.throws(() => game.answer(1, bad));
+  assert.throws(() => game.answer(1, 0, -1));
+  const item = bank.find(x => x.prompt === q.prompt);
+  game.answer(1, game.next().choices.indexOf(item.others[0]));
+  game.next();
+  assert.throws(() => game.answer(1, 0));
+  for (let i = 2; i <= 30; i++) game.answer(game.next().turn, null);
+  const r = game.result();
+  assert.equal(r.wrong, 1);
+  assert.equal(r.unknown, 29);
+  assert.equal(r.review[0].answer, item.key);
+  assert.equal(r.review[0].selected, item.others[0]);
+  assert.equal(r.elapsedMs, null);
+  assert.equal(game.next(), null);
+});
+
+test('adaptive difficulty follows responses, with anchors and bounded estimates', () => {
+  for (let n = 0; n <= 30; n++) {
+    const { result: r } = play('adaptive', String(n), n);
+    assert.ok(r.byLevel.every(b => b.total > 0));
+    assert.ok(r.modelRange90[0] >= 0 && r.modelRange90[1] <= 100);
+  }
+  const high = play('adaptive','x',30);
+  const low = play('adaptive','x',0);
+  assert.ok(high.items[1].level > low.items[1].level);
+  assert.ok(high.result.score >= 95 && low.result.score <= 5);
+  assert.throws(() => engine.compare(high.result, low.result));
+});
+
+test('challenge uses identical questions and choices, six per level, accuracy before speed', () => {
+  const a = play('challenge','group',21,500);
+  const b = play('challenge','group',20,100);
+  assert.deepEqual(a.turns,b.turns);
+  assert.ok(a.result.byLevel.every(x => x.total === 6));
+  assert.equal(engine.compare(a.result,b.result), 1);
+  assert.equal(engine.compare(a.result,play('challenge','group',21,400).result), -1);
+  assert.equal(engine.compare(a.result,play('challenge','group',21,null).result), 0);
+  assert.throws(() => engine.compare(a.result,play('challenge','other',21).result));
+});
