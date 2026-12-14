@@ -5315,3 +5315,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+.tool-shortcuts { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:720px; margin:16px auto 0; }
+.tool-shortcuts a { display:grid; min-height:44px; place-items:center; padding:6px; border:1px solid #d7def7; border-radius:14px; font-size:14px; font-weight:700; text-decoration:none; color:#304697; background:white; }
+.tool-shortcuts a:is(:hover,:focus-visible) { background:#eaf0ff; border-color:#6175c8; }
+@media(max-width:680px) { .tool-shortcuts { grid-template-columns:repeat(2,1fr); } }

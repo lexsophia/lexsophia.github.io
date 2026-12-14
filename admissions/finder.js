@@ -1,41 +1,9 @@
 "use strict";
 const form = document.querySelector("#finder");
 const results = document.querySelector("#matches");
-const maximum = {
-  "3級": 2200,
-  準2級: 2400,
-  準2級プラス: 2500,
-  "2級": 2600,
-  準1級: 3000,
-  "1級": 3400,
-};
-const entries = [
-  ...additional,
-  ...programs2027.map((p) => ({
-    ...p,
-    group: p.name.startsWith("慶應") ? "その他" : "MARCH",
-  })),
-  ...regionalPrograms,
-  {
-    ...wasedaTeap,
-    minimum: { teap: 280, cse: 2200, ielts: 5.5 },
-    group: "その他",
-  },
-  { ...sophiaTeap, group: "その他", rules: { teap: sophiaTeap.condition } },
-  {
-    ...rikkyoTeap,
-    group: "MARCH",
-    rules: {
-      cse: rikkyoTeap.condition,
-      teap: rikkyoTeap.condition,
-      ielts: rikkyoTeap.condition,
-    },
-  },
-];
 const skills = [...form.querySelectorAll(".skill")];
 const count = document.querySelector("#count");
 const next = document.querySelector("#next");
-const grades = ["1級", "準1級", "2級", "準2級プラス", "準2級", "3級"];
 const labels = ["基準到達・換算可", "あと少し", "要確認", "条件外"];
 // 同一判定ランク内の並び順用（一般的な目安偏差値ベースのソート優先度）
 const tierByPrefix = [
@@ -77,99 +45,12 @@ try {
     saved.add(id);
 } catch {}
 
-function startDate(p, exam) {
-  if (p.from) return p.from;
-  if (p.starts) return p.starts[exam];
-  if (/^(日本大学|駒澤大学)/.test(p.name)) return "2025-01-01";
-  if (p.name.startsWith("専修")) return "2025-04-01";
-  if (p.name.startsWith("東洋")) return "2025-04-01";
-  if (exam === "cse") return;
-  if (p.name.startsWith("法政")) return "2025-02-01";
-  if (p.name.startsWith("明治")) return "2025-01-01";
-  if (p.name.startsWith("立命館")) return "2025-04-01";
-}
-function assess(p, exam, total, scores) {
-  const from = startDate(p, exam);
-  const grade = form.grade.value;
-  if (
-    exam === "cse" &&
-    p.name.startsWith("慶應") &&
-    form.taken.value > "2026-12-31"
-  )
-    return { rank: 3, text: "受験期限は2026年12月31日" };
-  const rule = p.rules?.[exam];
-  if (from && form.taken.value && form.taken.value < from)
-    return { rank: 3, text: "受験日が対象期間より前です" };
-  if (exam === "cse") {
-    if (p.convertCse)
-      return {
-        rank: 0,
-        text: "偏差値換算前の得点 " + p.convertCse(total) + "点（100点満点）",
-      };
-    if (p.grades && !p.grades.includes(grade))
-      return { rank: 3, text: "対象級は" + p.grades.join("・") };
-    const pass = p.passGrade || (/^(法政|立命館)/.test(p.name) && "準1級");
-    if (pass) {
-      if (
-        form.pass.value !== "合格" ||
-        grades.indexOf(grade) > grades.indexOf(pass)
-      )
-        return { rank: 3, text: pass + "以上の合格が必要" };
-      return { rank: 0, text: pass + "以上の合格条件に到達" };
-    }
-  }
-  if (typeof rule === "string") return { rank: 2, text: rule };
-  const levels = rule?.filter(
-    ([, , eligible]) => !eligible || eligible.includes(grade),
-  ) || [[p.minimum[exam], "総合点の基準に到達"]];
-  const upcoming = levels.find(([min]) => min > total);
-  const current = levels.filter(([min]) => min <= total).at(-1);
-  const gap = upcoming && upcoming[0] - total;
-  const near =
-    upcoming &&
-    upcoming[0] <= Number(form.score.max) &&
-    gap <= { cse: 50, teap: 10, ielts: 0.5 }[exam];
-  let rank = current ? 0 : near ? 1 : 3;
-  let text = current ? current[1] : "総合点が不足";
-  if (upcoming && upcoming[0] > Number(form.score.max))
-    text += " ／ 次の基準は受験級の満点を超えます";
-  else if (upcoming) text += " ／ " + upcoming[0] + "まであと" + gap;
-  if (p.name === wasedaTeap.name) {
-    const min = { teap: 65, cse: 500, ielts: 5 }[exam];
-    const low = scores.flatMap((score, i) =>
-      score < min
-        ? [skills[i].parentElement.textContent + " あと" + (min - score)]
-        : [],
-    );
-    text += " ／ 各技能" + min + "以上";
-    if (low.length)
-      return { rank: 3, text: text + "（" + low.join("、") + "）" };
-    if (scores.some(Number.isNaN))
-      return { rank: 2, text: text + "・技能別入力で確認" };
-  }
-  if (
-    exam === "cse" &&
-    form.pass.value === "不合格" &&
-    !p.acceptsFail &&
-    !/^(青山学院|日本大学|東洋大学)/.test(p.name)
-  )
-    return {
-      rank: current ? 2 : rank,
-      text: text + " ／ 不合格時の提出可否は要項で確認",
-    };
-  return {
-    rank,
-    text,
-    near: near && !current,
-    upgrade: near && current ? upcoming[1] : null,
-  };
-}
 function element(tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;
   return node;
 }
-function card({ p, id, method, rank, text, from }) {
+function card({ p, id, method, rank, text, from, gap, near, upgrade }) {
   const item = element("article", "");
   item.dataset.rank = rank;
   const top = element("div", "");
@@ -231,6 +112,19 @@ function card({ p, id, method, rank, text, from }) {
   const actions = element("div", "");
   actions.className = "adm-card__actions";
   actions.append(link);
+  if (gap>0) {
+    const exam=form.exam.value;
+    const short=near || upgrade;
+    const route={
+      cse:["/eiken/practice/","/eiken/writing/","英検の練習問題","英作文を練習"],
+      teap:["/teap/study-plan/","/teap/quick-test/","TEAP学習計画","TEAPミニ診断"],
+      ielts:["/ielts/study-plan/","/ielts/reading-practice/","IELTS学習計画","Readingを練習"]
+    }[exam];
+    const action=element("a","あと"+gap+(exam==="ielts"?"バンド":"点")+" · "+route[short?3:2]+" →");
+    action.className="adm-card__link";
+    action.href=route[short?1:0];
+    actions.append(action);
+  }
   foot.append(actions);
 
   item.append(top, element("h3", p.name), route, result, foot);
@@ -240,7 +134,7 @@ function render() {
   results.replaceChildren();
   next.textContent = "";
   const exam = form.exam.value;
-  const max = { cse: maximum[form.grade.value], teap: 400, ielts: 9 }[exam];
+  const max = { cse: (maximum[form.grade.value] || 3400), teap: 400, ielts: 9 }[exam];
   form.score.max = max;
   form.score.step = exam === "ielts" ? 0.5 : 1;
   document.querySelector("#grade-fields").hidden = exam !== "cse";
@@ -267,13 +161,7 @@ function render() {
   }
   const rows = [];
   for (const p of entries) {
-    if (!(
-      p.minimum?.[exam] ||
-      p.rules?.[exam] ||
-      (exam === "cse" && (p.passGrade || p.convertCse))
-    ))
-      continue;
-    if (p.name.startsWith("同志社")) continue;
+    if (!supportsExam(p,exam)) continue;
     const region =
       p.region ||
       (["関関同立", "産近甲龍"].includes(p.group) ? "近畿" : "関東");
@@ -300,7 +188,7 @@ function render() {
       id,
       method,
       from: startDate(p, exam),
-      ...assess(p, exam, total, scores),
+      ...assess(p, exam, total, scores, {grade:form.grade.value,passResult:form.pass.value,taken:form.taken.value}),
     });
   }
   rows.sort((a, b) => a.rank - b.rank || tierScore(b.p.name) - tierScore(a.p.name));
@@ -331,6 +219,7 @@ function render() {
   results.append(...rows.map(card));
 }
 form.exam.onchange = () => {
+  document.querySelector("#transfer-note").hidden=true;
   for (const field of [form.score, ...skills]) field.value = "";
   render();
   form.score.focus();
@@ -365,6 +254,24 @@ const examples = new Map([
   ["eiken-2", ["2級", "合格", 1980]],
   ["eiken-pre1", ["準1級", "合格", 2304]],
 ]);
+const transfer=ToolFlow.take();
+if (!guide && ["teap","cse","ielts"].includes(transfer?.exam) && Number.isFinite(transfer.total)) {
+  form.exam.value=transfer.exam;
+  form.score.value=transfer.total;
+  if (transfer.exam==="cse") {
+    form.grade.value=transfer.grade || "";
+    form.pass.value=transfer.passResult || "";
+  }
+  skills.forEach((field,i)=>{
+    const n=transfer.scores?.[i];
+    if (Number.isFinite(n)) field.value=n;
+  });
+  if (skills.some(field=>field.value)) {
+    document.querySelector(".adm-more").open=true;
+    document.querySelector("#skills").open=true;
+  }
+  document.querySelector("#transfer-note").hidden=false;
+}
 if (examples.has(guide)) {
   form.exam.value = "cse";
   [form.grade.value, form.pass.value, form.score.value] = examples.get(guide);

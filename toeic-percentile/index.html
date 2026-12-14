@@ -37,6 +37,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"TOEICは上位何％？スコア分布診断","item":"https://mylexsophia.com/toeic-percentile/"}]},{"@type":"WebApplication","name":"TOEICは上位何％？スコア分布診断","description":"TOEIC L&amp;Rの点数を入力すると、2026年10月25日午後の国内公開テスト15,183人と比較できます。初期表示は800点の例です。","url":"https://mylexsophia.com/toeic-percentile/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}}]}</script>
+<script src="/assets/tool-flow.js?v=1"></script>
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main">本文へ</a>
@@ -87,6 +88,7 @@
           <p id="delta"></p>
           <p id="ten"></p>
           <p id="goal"></p>
+          <a id="rank-hours" href="/toeic-study-hours/">目標までの勉強時間を計算 →</a>
           <small>2026年10月25日 午後実施分 · 同点を含む</small>
         </div>
         <div class="tp-actions">
@@ -96,6 +98,7 @@
         <h3>点数帯別の人数</h3>
         <p class="small">濃い青が入力した点数の区間です。棒の長さは人数に比例します。</p>
         <ul id="chart"></ul>
+        <p><a id="rank-career" href="/shukatsu-toeic/">このスコアで就活の企業・業界別目安を見る →</a></p>
       </div>
       <noscript><p class="note">自動計算にはJavaScriptが必要です。下の例と早見表もご覧ください。</p></noscript>
     </div>
@@ -177,7 +180,7 @@
   <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
 </footer>
 
-<script defer src="/toeic-percentile/rank.js?v=2"></script>
+<script defer src="/toeic-percentile/rank.js?v=3"></script>
 <script defer src="/assets/lexsophia-shell.js?v=12"></script>
 </body>
 </html>
