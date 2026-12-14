@@ -57,7 +57,7 @@ function card({ p, id, method, rank, text, from, gap, near, upgrade }) {
   top.className = "adm-card__top";
   const button = element(
     "button",
-    saved.has(id) ? "★ 保存済み" : "☆ 保存",
+    saved.has(id) ? "保存済み" : "志望校に保存",
   );
   button.type = "button";
   button.className = "adm-save-btn";
@@ -72,7 +72,7 @@ function card({ p, id, method, rank, text, from, gap, near, upgrade }) {
     }
     if (form.saved.checked) render();
     else {
-      button.textContent = saved.has(id) ? "★ 保存済み" : "☆ 保存";
+      button.textContent = saved.has(id) ? "保存済み" : "志望校に保存";
       button.setAttribute("aria-pressed", saved.has(id));
     }
   };
