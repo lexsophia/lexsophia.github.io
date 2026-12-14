@@ -86,7 +86,7 @@ function assess(p, exam, total, scores, {grade,passResult,taken=""}) {
   const near =
     upcoming &&
     upcoming[0] <= max &&
-    gap <= { cse: 50, teap: 10, ielts: 0.5 }[exam];
+    gap <= { cse: 50, teap: 20, ielts: 0.5 }[exam];
   let rank = current ? 0 : near ? 1 : 3;
   let text = current ? current[1] : "総合点が不足";
   if (upcoming && upcoming[0] > max)

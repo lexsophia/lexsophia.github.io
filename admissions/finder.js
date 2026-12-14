@@ -203,7 +203,7 @@ function render() {
   if (close.length)
     next.textContent =
       "あと" +
-      { cse: "50点", teap: "10点", ielts: "0.5バンド" }[exam] +
+      { cse: "50点", teap: "20点", ielts: "0.5バンド" }[exam] +
       "以内で総合点が届く方式　" +
       close.map((r) => r.p.name).join("、");
   if (upgrades.length)
@@ -211,7 +211,7 @@ function render() {
       element(
         "span",
         " あと" +
-          { cse: "50点", teap: "10点", ielts: "0.5バンド" }[exam] +
+          { cse: "50点", teap: "20点", ielts: "0.5バンド" }[exam] +
           "以内で換算点・加点が上がる方式　" +
           upgrades.map((r) => r.p.name + "（" + r.upgrade + "）").join("、"),
       ),

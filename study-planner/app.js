@@ -87,7 +87,7 @@
     const section=n=>Number.isInteger(n) && n>=5 && n<=495 && n%5===0;
     const patch={current,balance:section(balance) && section(current-balance) ? balance : null};
     if (hasTime) Object.assign(patch,{week:daily,weekend:daily});
-    if (ToolFlow.score(goal) && goal>=300 && (hasTime || !saved)) patch.goal=goal;
+    if (ToolFlow.score(goal) && goal>=300 && (hasTime || !saved || transfer.explicitGoal === true)) patch.goal=goal;
     setValues(patch);
     text('source',(hasTime?'勉強時間の試算':'正解数からの予想点')+'を反映しました。保存するまで既存の計画は変わりません。');
   } else {
