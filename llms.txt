@@ -28,9 +28,9 @@
 - [TOEIC Part 3・4 練習問題（無料・音声付き6問）先読み＆言い換え対策](https://mylexsophia.com/toeic-part3-4-practice/)
 - [TOEIC Part 7 時間配分チェッカー｜リーディング75分タイムライン自動生成](https://mylexsophia.com/toeic-part7-timer/)
 - [無料英語スコア計算機・診断ツール一覧（全15種）](https://mylexsophia.com/tools/): TOEIC・TEAP・英検・IELTSのスコア計算、時間配分、英語力タイプ診断など全15種の無料ツール総合ハブ
-- [TOEIC スコア換算シミュレーター｜素点（正解数）から予想点・必要問数を計算](https://mylexsophia.com/toeic-score-calculator/)
+- [TOEICスコア換算表・計算機｜正解数から予想点を自動計算](https://mylexsophia.com/toeic-score-calculator/)
 - [TOEICスコア予測（無料）｜計算の仕組みと結果の見方](https://mylexsophia.com/toeic-score-predictor/)
-- [TOEIC 学習プランナー](https://mylexsophia.com/study-planner/)
+- [TOEIC学習計画を無料作成｜試験日と目標点から勉強時間を逆算](https://mylexsophia.com/study-planner/)
 - [TOEIC 勉強時間シミュレーター｜目標スコア別の必要時間・期間を自動計算](https://mylexsophia.com/toeic-study-hours/)
 - [TOEIC頻出英単語100選｜スコア別音声＆赤シート付](https://mylexsophia.com/toeic-vocab/)
 
@@ -70,7 +70,7 @@
 - [TOEICの履歴書・ESの正しい書き方｜正式名称・取得年月・IPテスト・有効期限まで解説](https://mylexsophia.com/toeic-resume/)
 - [理系就活・大学院入試のTOEIC目安は何点？研究と両立して600〜730点を取る方法](https://mylexsophia.com/toeic-rikei-shukatsu/)
 - [就活のTOEICはいつまでに取るべき？夏インターン・3月本選考からの逆算スケジュール](https://mylexsophia.com/toeic-shukatsu-schedule/)
-- [就活TOEICスコア逆引き検索｜狙える企業・業界目安一覧](https://mylexsophia.com/shukatsu-toeic/)
+- [就活TOEICは何点必要？企業・業界検索と学習目標](https://mylexsophia.com/shukatsu-toeic/)
 - [TOEICは就活で何点から履歴書に書ける？業界別スコア目安と企業調査まとめ](https://mylexsophia.com/toeic-shukatsu/)
 - [就活・転職でTOEIC S&amp;Wは必要？スコア目安とL&amp;Rとの優先順位ガイド](https://mylexsophia.com/toeic-sw-shukatsu/)
 - [転職・昇進・海外赴任のTOEICスコア目安｜IIBC企業調査データと社会人の隙間勉強法](https://mylexsophia.com/toeic-tenshoku/)
@@ -173,7 +173,7 @@
 - [TEAP Speaking 形式解説（Part 1〜4）と面接対策ガイド](https://mylexsophia.com/teap/speaking-guide/)
 - [TEAP面接、質問が浮かばないときは相手の一語を拾える？](https://mylexsophia.com/teap/speaking-follow-up/): 面接官の一語を拾って重複しないフォローアップ質問を返す練習
 - [TEAP Speaking Part 2｜自分から質問するロールプレイ練習](https://mylexsophia.com/teap/speaking-part2/): 4場面カードを選んで30秒準備・60秒発話タイマー・録音再生で練習できるPart 2専用トレーナー
-- [TEAP Speaking 模擬面接（Part 1〜4・音声＆録音対応）](https://mylexsophia.com/teap/speaking/)
+- [TEAPスピーキング無料練習｜模擬面接・録音・文字起こし対応](https://mylexsophia.com/teap/speaking/)
 - [TEAP 4技能の勉強順・対策ロードマップ（1ヶ月〜3ヶ月）](https://mylexsophia.com/teap/study-plan/)
 - [TEAP 頻出の学術語彙・コロケーション攻略ガイド](https://mylexsophia.com/teap/vocab-guide/)
 - [通常版TEAPとTEAP CBTの違い｜形式・受験方式・対策時の注意点](https://mylexsophia.com/teap/vs-cbt/)
@@ -185,7 +185,7 @@
 
 ## 英検（準1級・2級・準2級プラス・S-CBT）無料演習・対策ガイド
 - [英検 CSEスコア計算・合格判定シミュレーター（準1級・2級・準2級プラス・準2級）](https://mylexsophia.com/eiken/cse-calculator/)
-- [英検CSEスコアの仕組み・合格基準と4技能バランス対策ガイド（準1級・2級）](https://mylexsophia.com/eiken/cse-score/)
+- [英検CSEスコアの合格点一覧｜級別の基準と仕組み](https://mylexsophia.com/eiken/cse-score/)
 - [英検2級と準2級の違い・レベル差・合格ライン比較ガイド](https://mylexsophia.com/eiken/grade2-vs-pre2/)
 - [英検 準1級・2級 無料診断・4技能問題演習（新形式要約・二次面接対応）](https://mylexsophia.com/eiken/)
 - [英検 準1級・2級 リスニング聞き取りミニ演習（6問・音声＆解説付）](https://mylexsophia.com/eiken/listening-practice-mini/)
@@ -253,7 +253,7 @@
 - [IELTS Writing Task 2 エッセイ頻出表現テンプレート集（コピー付）](https://mylexsophia.com/ielts/writing-task2-phrases/)
 
 ## 大学入試の英語資格利用
-- [英語資格で使える大学を探す｜2027年度](https://mylexsophia.com/admissions/)
+- [英検・TEAP・IELTSが使える大学一覧｜スコア逆引き検索【2027年度】](https://mylexsophia.com/admissions/)
 - [英検CSE1980点で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/cse-1980/)
 - [英検CSE2100点で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/cse-2100/)
 - [英検CSE2200点で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/cse-2200/)
@@ -268,12 +268,22 @@
 - [関関同立の英検・TEAP利用一覧｜2027年度](https://mylexsophia.com/admissions/kankandoritsu/)
 - [日東駒専の英検利用・得点換算一覧｜2027年度](https://mylexsophia.com/admissions/nittokomasen/)
 - [大学入試の英検・TEAP有効期限まとめ｜2027年度](https://mylexsophia.com/admissions/validity/)
+- [明治大学商学部の英検利用｜何級・CSE何点から？｜2027年度](https://mylexsophia.com/admissions/meiji/)
+- [中央大学国際情報学部の英検利用｜準1級不合格でも出願できる？｜2027年度](https://mylexsophia.com/admissions/chuo/)
+- [慶應義塾大学文学部の英検利用｜CSE2500点と提出期限｜2027年度](https://mylexsophia.com/admissions/keio-literature/)
+- [青山学院大学の英検利用｜総合文化政策学部A方式の条件｜2027年度](https://mylexsophia.com/admissions/aoyama/)
+- [法政大学の英検利用｜文学部英文学科は何級が必要？｜2027年度](https://mylexsophia.com/admissions/hosei/)
+- [上智大学のTEAP利用｜何点から出願できる？｜2027年度](https://mylexsophia.com/admissions/sophia/)
+- [立教大学一般入試の英検利用｜最低点と例外｜2027年度](https://mylexsophia.com/admissions/rikkyo/)
+- [英検不合格でも大学入試に使える？｜4技能と合格必須の違い｜2027年度](https://mylexsophia.com/admissions/eiken-failed/)
+- [英検準2級プラスを大学入試に使える？｜受験級不問の例｜2027年度](https://mylexsophia.com/admissions/eiken-pre2-plus/)
+- [英検CSE2400点で使える大学は？｜準1級の合否別に比較｜2027年度](https://mylexsophia.com/admissions/cse-2400/)
 
 ## 英語力の統計・スコア分布
 - [高校生の英検取得率は？2級相当の割合と調査の読み方](https://mylexsophia.com/eiken/high-school-stats/)
 - [英検準1級はどれくらいすごい？高校生の目安と大学入試](https://mylexsophia.com/eiken/pre1-level/)
 - [日本人の英語力は世界何位？EF EPI 2026](https://mylexsophia.com/japan-english-ranking/)
-- [TOEICは上位何％？スコア分布診断](https://mylexsophia.com/toeic-percentile/)
+- [TOEICは上位何％？600・700・800・900点の順位を診断](https://mylexsophia.com/toeic-percentile/)
 - [TOEIC 600点は上位何％？公式スコア分布と平均との差](https://mylexsophia.com/toeic-percentile/600/)
 - [TOEIC 700点は上位何％？公式スコア分布と平均との差](https://mylexsophia.com/toeic-percentile/700/)
 - [TOEIC 800点は上位何％？公式スコア分布と平均との差](https://mylexsophia.com/toeic-percentile/800/)
