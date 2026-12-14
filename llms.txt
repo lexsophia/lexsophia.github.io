@@ -55,7 +55,7 @@
 - [TOEICを1〜2ヶ月であと100点上げるロードマップ｜現在スコア別の最短ルート](https://mylexsophia.com/toeic-plus-100/)
 - [TOEIC スコアが伸び悩む原因と突破法](https://mylexsophia.com/toeic-score-plateau/)
 - [TOEICの平均点は何点？公開テスト平均とL/R別に比較](https://mylexsophia.com/toeic-average-score/): IIBC公式平均（616点：L337・R279）や受験回の公式平均と自分のL・Rを比較できるツール＆解説
-- [TOEICは何点からすごい？スコア帯ごとの上位割合とレベル目安（平均616点）](https://mylexsophia.com/toeic-score-sugoi/)
+- [TOEICは何点からすごい？｜600・700・800・900点の上位割合と評価](https://mylexsophia.com/toeic-score-sugoi/)
 - [TOEIC リスニングだけ高いのはなぜ？ L/Rスコアの差の目安とリーディング対策](https://mylexsophia.com/toeic/listening-reading-gap/)
 
 ## TOEIC 就活・転職・公務員・大学単位ガイド
@@ -82,9 +82,9 @@
 - [TOEIC 公式認定証「アビメ」の見方と弱点対策](https://mylexsophia.com/toeic-abime/)
 - [TOEIC 初心者・初受験ガイド｜何から始める？試験の仕組み・持ち物・勉強法3ステップ](https://mylexsophia.com/toeic-beginner/)
 - [TOEIC キャンセル・返金・欠席のルール｜連絡は必要？振替やペナルティの有無](https://mylexsophia.com/toeic-cancel-refund/)
-- [TOEIC公式認定証の有効期限・再発行・デジタル公式認定証の提出方法ガイド](https://mylexsophia.com/toeic-certificate/)
+- [TOEIC公式認定証はいつ届く？｜PDFの出し方・紙の必要性と再発行](https://mylexsophia.com/toeic-certificate/)
 - [TOEIC 時間切れ・塗り絵の対処法｜マークシートを空白にしない手順と時間配分](https://mylexsophia.com/toeic-guessing-strategy/)
-- [TOEIC IPテスト（オンライン）とは？公開テストとの違い・時間・就活での扱い・対策](https://mylexsophia.com/toeic-ip-test/)
+- [TOEIC IPテストとは？｜オンライン90問の時間配分・公開テストとの違い](https://mylexsophia.com/toeic-ip-test/)
 - [TOEIC リスニング・リーディングの平均点差（337 vs 279）と理想バランス](https://mylexsophia.com/toeic-lr-balance/)
 - [TOEIC Part 3 図表問題（グラフ・地図・スケジュール）の解き方完全ガイド](https://mylexsophia.com/toeic-part3-graph/)
 - [TOEIC Part 5 を10分以内で解くコツ・時間短縮ガイド](https://mylexsophia.com/toeic-part5-time/)
@@ -94,7 +94,7 @@
 - [TOEIC リーディングが時間内に終わらない原因と対策（時間配分・塗り絵ライン）](https://mylexsophia.com/toeic-reading-speed/)
 - [TOEIC 結果発表はいつ？オンライン確認・デジタル公式認定証と紙の発送日](https://mylexsophia.com/toeic-result-date/)
 - [TOEIC 試験当日の持ち物・直前チェック](https://mylexsophia.com/toeic-test-day/)
-- [TOEIC 時間配分と解く順番｜リーディング75分で塗り絵を防ぐ実践ガイド](https://mylexsophia.com/toeic-time-management/)
+- [TOEIC時間配分のおすすめ｜Part 5・6・7は何分？目標点別早見表](https://mylexsophia.com/toeic-time-management/)
 - [TOEICの必要単語数はいくつ？600・730・800・900点の語彙量目安](https://mylexsophia.com/toeic-vocab-count/)
 - [TOEICとTEAPの違い・選び方ガイド（受験生・大学生の使い分け）](https://mylexsophia.com/toeic-vs-teap/)
 
@@ -150,7 +150,7 @@
 
 ## TEAP 4技能 無料演習・大学入試対策ガイド
 - [TEAP CBT の形式・特徴とパソコン受験の対策ガイド](https://mylexsophia.com/teap/cbt/)
-- [TEAP（通常版）の試験形式・問題数・時間配分ガイド](https://mylexsophia.com/teap/format/)
+- [TEAPの試験時間と問題数｜4技能の時間配分・当日の流れ](https://mylexsophia.com/teap/format/)
 - [TEAP対策・無料問題演習（通常版）｜Reading 60問フル模試・パート別解説](https://mylexsophia.com/teap/)
 - [TEAP Listening 50問模試・学習モード（無料・図表選択対応）](https://mylexsophia.com/teap/listening/)
 - [TEAP Listening Part 1（1A・1B・1C）形式解説・聞き取りのコツ](https://mylexsophia.com/teap/listening/part-1/)
@@ -165,7 +165,7 @@
 - [TEAP Reading Part 3A（長文の論理・穴埋め 8問）対策・無料練習問題](https://mylexsophia.com/teap/reading/part-3a/)
 - [TEAP Reading Part 3B（長文・図表の詳細理解 12問）対策・無料練習問題](https://mylexsophia.com/teap/reading/part-3b/)
 - [TEAP スコアの見方・4技能バランスと大学入試利用の確認ポイント](https://mylexsophia.com/teap/score-guide/)
-- [TEAP 成績表（スコアレポート）の再発行方法・料金・いつ届くかガイド](https://mylexsophia.com/teap/score-report/)
+- [TEAPの結果・成績表の見方｜スコア確認と再発行の料金・日数](https://mylexsophia.com/teap/score-report/)
 - [TEAP スコア判定・大学別出願ラインチェッカー](https://mylexsophia.com/teap/score-calculator/): TEAP 4技能（計400点）からCEFR・英検換算、上智・立教・青学・明治・中央などの出願目安と弱点技能を即時判定
 - [TEAP利用大学・学部一覧とスコア目安｜上智・GMARCH](https://mylexsophia.com/teap/universities/): 上智・立教・青学・明治・中央・学習院・関西大などのTEAP利用方式と目標スコア目安一覧
 - [TEAPスコア目標目安（225・260・300点）と大学入試での活用戦略](https://mylexsophia.com/teap/score-target/)
@@ -177,7 +177,7 @@
 - [TEAP 4技能の勉強順・対策ロードマップ（1ヶ月〜3ヶ月）](https://mylexsophia.com/teap/study-plan/)
 - [TEAP 頻出の学術語彙・コロケーション攻略ガイド](https://mylexsophia.com/teap/vocab-guide/)
 - [通常版TEAPとTEAP CBTの違い｜形式・受験方式・対策時の注意点](https://mylexsophia.com/teap/vs-cbt/)
-- [TEAPと英検（準1級・2級）の違い・どっちを受けるべきか比較ガイド](https://mylexsophia.com/teap/vs-eiken/)
+- [TEAPと英検はどっちがいい？｜2級・準1級と試験形式・入試利用を比較](https://mylexsophia.com/teap/vs-eiken/)
 - [TEAP いつ受けるべきか？スコア有効期限（2年度）・出願からの逆算ガイド](https://mylexsophia.com/teap/when-to-take/)
 - [TEAP Writing（Task A 要約・Task B 統合論述）形式解説と書き方のコツ](https://mylexsophia.com/teap/writing-guide/)
 - [TEAP Writing（Task A・Task B）頻出表現テンプレート集](https://mylexsophia.com/teap/writing-phrases/)
@@ -293,6 +293,8 @@
 - [交換留学のIELTSは何点必要？技能別スコア確認](https://mylexsophia.com/study-abroad-ielts/)
 - [就活でTOEICの証明書はどう出す？提出前チェック](https://mylexsophia.com/toeic-score-submission/)
 - [英語資格はどれを受ける？3問で試験選び診断](https://mylexsophia.com/exam-selector/)
+
+- [英単語力チェック](https://mylexsophia.com/vocab/)
 
 ## サイトマップ
 - [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)
