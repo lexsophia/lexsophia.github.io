@@ -362,6 +362,7 @@
       state.showScript = {};
       state.statusText = '';
       state.view = 'runner';
+      window.trackLearning?.('teap_start', {skill:'listening', mode:state.mode});
       render();
     }
 
@@ -692,7 +693,9 @@
       });
       const finBtn = root.querySelector('#btn-tl-finish');
       if (finBtn) finBtn.addEventListener('click', function () {
-        SpeechPlayer.stop(); clearCountdown(); state.view = 'result'; window.scrollTo(0, 0); render();
+        SpeechPlayer.stop(); clearCountdown(); state.view = 'result';
+        window.trackLearning?.('teap_complete', {skill:'listening', mode:state.mode});
+        window.scrollTo(0, 0); render();
       });
     }
 

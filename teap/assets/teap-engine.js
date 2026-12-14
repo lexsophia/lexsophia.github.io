@@ -163,6 +163,7 @@
       state.mode = mode;
       state.title = title;
       state.questions = qs;
+      window.trackLearning?.('teap_start', {skill:'reading', mode:state.mode});
       state.answers = {};
       state.flags = {};
       state.idx = 0;
@@ -195,6 +196,7 @@
     function finishSession(autoSubmitted) {
       stopTimer();
       state.view = 'results';
+      window.trackLearning?.('teap_complete', {skill:'reading', mode:state.mode});
 
       let correct = 0;
       const wrongIds = [];

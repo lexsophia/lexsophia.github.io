@@ -206,6 +206,48 @@ const VocabEngine = ((bank) => {
     return Object.freeze({ next, answer, result });
   }
 
+  // Short practice runs deliberately do not estimate vocabulary or update ranks.
+  function practice({day, ids}) {
+    const seed = day ? 'daily:' + version + ':' + day : String(Math.random());
+    const items = [];
+    if (day) {
+      const pool = shuffled(bank, seed);
+      for (const skill of skills) {
+        const level = items.length + 1;
+        const item = pool.find(q => q.level === level && q.skill === skill && !items.some(x => x.word === q.word));
+        items.push(item);
+      }
+      for (const level of levels) {
+        items.push(pool.find(q => q.level === level && q.optionGroup && !items.some(x => x.word === q.word)));
+      }
+    } else {
+      const wanted = new Set(ids);
+      items.push(...bank.filter(q => wanted.has(q.id)));
+    }
+    const queue = shuffled(items, seed + ':order');
+    let index = 0;
+    const review = [];
+    function next() {
+      const q = queue[index];
+      if (!q) return null;
+      return {turn:index+1, skill:q.skill, instruction:instructions[q.skill], prompt:q.prompt,
+        choices:shuffled([q.key, ...q.others], seed + ':' + q.id)};
+    }
+    function answer(turn, choice) {
+      const current = next();
+      if (!current || current.turn !== turn) throw new Error('Unexpected turn');
+      const item = queue[index++];
+      const selected = current.choices[choice] ?? null;
+      if (item.key !== selected) review.push({id:item.id, word:item.word, prompt:item.prompt, selected, answer:item.key});
+      return index === queue.length;
+    }
+    function result() {
+      if (index !== queue.length) return null;
+      return {mode:day ? 'daily' : 'review', day, total:index, correct:index-review.length, review};
+    }
+    return {next, answer, result, length:queue.length};
+  }
+
   function compare(a, b) {
     if (!a || !b || a.mode !== 'challenge' || b.mode !== 'challenge' ||
         a.version !== version || b.version !== version || a.seed !== b.seed)
@@ -214,6 +256,6 @@ const VocabEngine = ((bank) => {
     if (a.elapsedMs === null || b.elapsedMs === null) return 0;
     return Math.sign(b.elapsedMs - a.elapsedMs);
   }
-  return Object.freeze({ version, length, create, compare });
+  return Object.freeze({ version, length, create, practice, compare });
 })(typeof module !== 'undefined' ? require('./bank.js') : VocabBank);
 if (typeof module !== 'undefined') module.exports = VocabEngine;

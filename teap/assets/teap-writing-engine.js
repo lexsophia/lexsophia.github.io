@@ -85,12 +85,14 @@
       const t = bank.find(function (x) { return x.id === taskId; }) || bank[0];
       stopTimer();
       state.task = t;
+      state.completionSent = false;
       state.mobileView = 'passage';
       state.draft = window.LexSophiaProgress ? window.LexSophiaProgress.loadDraft('teap:writing:' + t.id) : '';
       state.remainSec = t.minutes * 60;
       state.checks = {};
       state.copied = false;
       state.view = 'editor';
+      window.trackLearning?.('teap_start', {skill:'writing', mode:'writing'});
       state.timerId = setInterval(function () {
         if (state.remainSec > 0) {
           state.remainSec--;
@@ -252,6 +254,10 @@
         }
       });
       root.querySelector('#btn-tw-finish').addEventListener('click', function () {
+        if (!state.completionSent && countWords(state.draft)) {
+          window.trackLearning?.('teap_complete', {skill:'writing', mode:'writing'});
+          state.completionSent = true;
+        }
         stopTimer();
         if (window.LexSophiaProgress) {
           window.LexSophiaProgress.saveDraft('teap:writing:' + t.id, state.draft);

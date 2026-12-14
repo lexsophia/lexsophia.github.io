@@ -209,6 +209,7 @@
     const nextPlan=StudyLog.revise(saved,p,today,StudyLog.read());
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       show(nextPlan);
+      window.trackLearning?.('planner_create');
       el('result').focus();
       return;
     }
@@ -236,6 +237,7 @@
       setTimeout(() => {
         clearThinking();
         show(nextPlan);
+        window.trackLearning?.('planner_create');
         el('result').classList.add('is-entering');
         el('result').focus();
       }, 2200)
