@@ -12,11 +12,14 @@
     const key = link.dataset.tip;
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = link.textContent;
+    button.className = link.className;
+    button.style.cssText = link.style.cssText;
+    button.append(...link.childNodes);
     button.setAttribute('aria-pressed', String(key === 'rest'));
     buttons.set(key, button);
     button.onclick = () => {
       buttons.forEach((el, id) => el.setAttribute('aria-pressed', String(id === key)));
+      panel.style.setProperty('--c', button.style.getPropertyValue('--c'));
       const [title, body, label] = tips[key];
       panel.querySelector('h3').textContent = title;
       panel.querySelector('#tip-body').textContent = body;
