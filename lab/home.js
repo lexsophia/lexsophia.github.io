@@ -72,7 +72,12 @@
 
     if (modeEl) modeEl.textContent = result.mode;
     if (timeEl) timeEl.textContent = result.time;
-    if (countEl) countEl.textContent = result.count;
+    if (countEl) {
+      countEl.textContent = result.count;
+      countEl.classList.remove('is-pop');
+      void countEl.offsetWidth;
+      countEl.classList.add('is-pop');
+    }
     if (unitEl) unitEl.textContent = result.unit;
     if (planTitleEl) planTitleEl.textContent = result.title;
     if (noteEl) noteEl.textContent = result.note;

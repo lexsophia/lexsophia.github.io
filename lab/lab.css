@@ -1,46 +1,313 @@
-.lab{--green:#006959;--deep:#162a42;--pale:#e0f6ed;color:var(--deep)}
-.lab .hero{background-color:#e3f3f0}
-.lab .hero h1{font-size:clamp(27px,4.3vw,44px);text-wrap:pretty}
-.lab .lead{max-width:43em;line-height:1.85}
-.lab a:focus-visible{outline:3px solid #d77c08;outline-offset:4px}
-.lab .hero .eyebrow,.lab .tag{color:var(--green);font-weight:700;font-size:13px}
-.lab .tag{margin:0 0 9px;letter-spacing:.05em}
-.lab .topics{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-.lab .topics a{background:white;color:var(--green);padding:11px 16px;border-radius:24px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:inset 0 0 0 1px #c5ded9}
-.lab .topics a:hover{background:var(--pale)}
-.lab .group{margin-top:38px;scroll-margin-top:95px}
-.lab .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.lab .tile{display:flex;flex-direction:column;border:1px solid #dfe6ef;border-radius:22px;background:white;padding:24px;text-decoration:none;color:inherit;box-shadow:0 5px 16px #19263b06}
-.lab .tile:hover{border-color:var(--green);box-shadow:0 5px 22px #19263b0e}
-.lab .tile strong{font-size:19px;line-height:1.55}
-.lab .tile span:last-child{margin-top:14px;color:#485b70;font-size:14px;line-height:1.8}
-.lab .tile strong::after{content:' ↗';color:var(--green)}
-.lab .byline,.lab .meta{color:#536376;font-size:13px;line-height:1.8}
-.lab .byline{margin:20px 0 0}
-.lab .text{max-width:728px;margin:30px auto 0}
-.lab .text h2{font-size:clamp(21px,3vw,26px);line-height:1.5;letter-spacing:-.02em;margin:36px 0 12px}
-.lab .text p,.lab .text li,.lab .policy p{color:#33435a;line-height:2.05;font-size:16px;margin:0 0 16px}
-.lab .text .limit{padding:16px 20px;border-left:4px solid #e5a446;background:#fff7e7;border-radius:0 16px 16px 0;font-size:15px}
-.lab .limit b{display:block;color:#814805}
-.lab .practice,.lab .policy{background:white;border:1px solid #dfe6ef;border-radius:22px;margin:36px 0 20px;padding:clamp(18px,3vw,32px)}
-.lab .practice{background:#edf8f4;border-color:#d1ece1}
-.lab .practice h2{margin-top:4px}
-.lab .practice ol{padding-left:1.5em}
-.lab .practice li::marker{font-weight:bold;color:var(--green)}
-.lab .practice .btn{background:var(--green);color:white;white-space:normal;line-height:1.5;min-height:48px;height:auto;text-align:center}
-.lab .refs{padding:0 0 0 1.3em;overflow-wrap:anywhere}
-.lab .refs li{font-size:14px;line-height:1.7}
-.lab .refs a{display:block;color:#18529b;text-underline-offset:3px}
-.lab .refs .meta{display:block}
-.lab .policy p:last-child{margin:0}
-@media(max-width:700px){
- .lab .cards{grid-template-columns:1fr;gap:12px}
- .lab .tile{padding:18px}
- .lab .tile strong{font-size:17px}
- .lab .topics{gap:7px}
- .lab .topics a{padding:10px 12px;font-size:13px}
- .lab .hero.has-mascot{padding:24px 20px 102px}
+/* ============================================================
+   LexSophia Lab Articles — Wise-Inspired Editorial Reading Style
+   Bright white reading canvas (#FFFFFF) + Wise Lime (#9FE870) & Forest (#163300)
+   ============================================================ */
+
+.lab {
+  --wise-lime: #9fe870;
+  --wise-lime-hover: #b2ee8a;
+  --wise-lime-pale: #e8f7dd;
+  --wise-forest: #163300;
+  --wise-ink: #0e0f0c;
+  --wise-ink-2: #3c423a;
+  --wise-muted: #5d645b;
+  --wise-surface: #f2f5f0;
+  --wise-line: #dfe5dc;
+  color: var(--wise-ink);
+}
+
+.lab a:focus-visible {
+  outline: 3px solid var(--wise-forest);
+  outline-offset: 3px;
+}
+
+/* Wise Lime Editorial Hero Banner */
+.lab .hero {
+  background-color: var(--wise-lime);
+  border-radius: 28px;
+  padding: clamp(28px, 4.2vw, 48px);
+  border: 0;
+  box-shadow: none;
+}
+.lab .hero h1 {
+  font-size: clamp(28px, 4.2vw, 46px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  color: var(--wise-forest);
+  text-wrap: pretty;
+}
+.lab .lead {
+  max-width: 42em;
+  line-height: 1.85;
+  color: rgba(22, 51, 0, 0.86);
+  font-weight: 500;
+}
+.lab .hero .eyebrow {
+  color: var(--wise-forest);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+.lab .byline {
+  margin: 22px 0 0;
+  color: rgba(22, 51, 0, 0.76);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.lab .byline a {
+  color: var(--wise-forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Tags & Topic Pills */
+.lab .tag {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--wise-lime-pale);
+  color: var(--wise-forest);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+.lab .topics {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.lab .topics a {
+  background: #ffffff;
+  color: var(--wise-forest);
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.lab .topics a:hover {
+  background: var(--wise-forest);
+  color: var(--wise-lime);
+}
+
+/* Clean Bright Reading Column */
+.lab .text {
+  max-width: 720px;
+  margin: 40px auto 0;
+}
+.lab .text h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  line-height: 1.38;
+  letter-spacing: -0.03em;
+  color: var(--wise-forest);
+  margin: 44px 0 14px;
+}
+.lab .text p,
+.lab .text li,
+.lab .policy p {
+  color: var(--wise-ink-2);
+  line-height: 2;
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+/* Editorial Study Limitation Callout */
+.lab .text .limit {
+  padding: 20px 24px;
+  border-left: 4px solid var(--wise-forest);
+  background: var(--wise-surface);
+  border-radius: 0 18px 18px 0;
+  font-size: 15px;
+  color: var(--wise-ink-2);
+}
+.lab .limit b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--wise-forest);
+  font-weight: 700;
+}
+
+/* Deep Forest Wise Action Card ("今日試せること") */
+.lab .practice {
+  background: var(--wise-forest);
+  color: #ffffff;
+  border: 0;
+  border-radius: 26px;
+  margin: 44px 0 28px;
+  padding: clamp(24px, 3.6vw, 38px);
+}
+.lab .practice .tag {
+  background: var(--wise-lime);
+  color: var(--wise-forest);
+}
+.lab .practice h2 {
+  margin-top: 6px;
+  color: #ffffff;
+}
+.lab .practice ol {
+  padding-left: 1.4em;
+  margin: 14px 0 24px;
+}
+.lab .practice li {
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.85;
+  margin-bottom: 10px;
+}
+.lab .practice li::marker {
+  font-weight: 800;
+  color: var(--wise-lime);
+}
+.lab .practice .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  background: var(--wise-lime);
+  color: var(--wise-forest);
+  font-weight: 700;
+  white-space: normal;
+  line-height: 1.4;
+  min-height: 48px;
+  height: auto;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lab .practice .btn:hover {
+  background: var(--wise-lime-hover);
+  transform: scale(1.03);
+}
+.lab .practice .btn:active {
+  transform: scale(0.98);
+}
+
+/* References */
+.lab .refs {
+  padding: 0 0 0 1.3em;
+  overflow-wrap: anywhere;
+}
+.lab .refs li {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--wise-ink-2);
+}
+.lab .refs a {
+  display: block;
+  color: var(--wise-forest);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.lab .meta {
+  color: var(--wise-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.lab .refs .meta {
+  display: block;
+}
+
+/* Policy & Related Articles */
+.lab .policy {
+  background: var(--wise-surface);
+  border: 0;
+  border-radius: 22px;
+  margin: 36px 0 20px;
+  padding: clamp(20px, 3vw, 32px);
+}
+.lab .policy p:last-child {
+  margin: 0;
+}
+
+.lab .group {
+  margin-top: 56px;
+  scroll-margin-top: 95px;
+}
+.lab .group h2 {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--wise-forest);
+  margin-bottom: 18px;
+}
+.lab .cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.lab .tile {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid transparent;
+  border-radius: 24px;
+  background: var(--wise-surface);
+  padding: 26px;
+  text-decoration: none;
+  color: var(--wise-ink);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.lab .tile:hover {
+  border-color: var(--wise-forest);
+  background: #ffffff;
+}
+.lab .tile strong {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--wise-forest);
+}
+.lab .tile span:last-child {
+  margin-top: 12px;
+  color: var(--wise-ink-2);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.lab .tile strong::after {
+  content: ' ↗';
+  color: var(--wise-forest);
+}
+
+@media (max-width: 700px) {
+  .lab .hero {
+    border-radius: 22px;
+    padding: 24px 20px;
+  }
+  .lab .cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .lab .tile {
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .lab .tile strong {
+    font-size: 16.5px;
+  }
+  .lab .topics {
+    gap: 7px;
+  }
+  .lab .topics a {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab .practice .btn,
+  .lab .tile,
+  .lab .topics a {
+    transition: none;
+  }
 }
 
 /* Keep navigation to practice pages without transition support predictable. */
-@view-transition{navigation:none}
+@view-transition {
+  navigation: none;
+}
