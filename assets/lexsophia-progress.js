@@ -258,7 +258,7 @@
 
   function getExamSummary(exam) {
     const data = load();
-    const list = data.sessions.filter(function (s) { return s.exam === exam; });
+    const list = data.sessions.filter(function (s) { return s && s.exam === exam; });
     const latest = list[0] || null;
     const bySkill = {};
     list.forEach(function (s) {
