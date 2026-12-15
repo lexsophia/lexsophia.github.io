@@ -196,7 +196,9 @@
     function finishSession(autoSubmitted) {
       stopTimer();
       state.view = 'results';
-      window.trackLearning?.('teap_complete', {skill:'reading', mode:state.mode});
+      if (autoSubmitted) window.trackLearning?.('teap_timeout', {skill:'reading', mode:state.mode});
+      window.trackLearning?.('teap_result', {skill:'reading', mode:state.mode});
+      if (Object.keys(state.answers).length) window.trackLearning?.('teap_complete', {skill:'reading', mode:state.mode});
 
       let correct = 0;
       const wrongIds = [];
@@ -234,7 +236,7 @@
         ? weakest[0]
         : null;
 
-      if (window.LexSophiaProgress) {
+      if (Object.keys(state.answers).length && window.LexSophiaProgress) {
         window.LexSophiaProgress.recordSession({
           exam: 'teap',
           skill: 'reading',
@@ -472,6 +474,7 @@
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.optIdx);
           state.answers[q.id] = idx;
+          window.trackLearning?.('teap_first_answer', {skill:'reading', mode:state.mode});
           render();
           const chosenBtn = rootEl.querySelector('[data-opt-idx="' + idx + '"]');
           const nextEl = (chosenBtn && !chosenBtn.disabled) ? chosenBtn : rootEl.querySelector('#btn-teap-next');

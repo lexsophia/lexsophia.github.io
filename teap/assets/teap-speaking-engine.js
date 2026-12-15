@@ -128,6 +128,7 @@
 
     function updateText(part, take) {
       if (state.takes[part] !== take) return;
+      if (take.final.trim()) window.trackLearning?.('teap_first_answer', {skill:'speaking',mode:state.auto?'auto':'manual'});
       if (state.view === 'runner' && part === state.partIdx) {
         const final = root.querySelector('#ts-final');
         const interim = root.querySelector('#ts-interim');
@@ -300,6 +301,7 @@
       Object.values(state.takes).forEach(take => { if (take.url) URL.revokeObjectURL(take.url); });
       state.takes = {};
       state.auto = auto;
+      state.spoken = false;
       window.trackLearning?.('teap_start', {skill:'speaking', mode:state.auto ? 'auto' : 'manual'});
       state.visited.clear();
       state.micError = '';
@@ -419,6 +421,7 @@
         '    <button type="button" class="lx-tool-pill" id="btn-ts-model">' + (modelOpen ? '模範解答を隠す' : '模範解答・フレーズを見る') + '</button>',
         '  </div>',
         '  <div class="lx-checklist" style="margin-top:14px">',
+        '<label class="lx-check-row"><input type="checkbox" id="ts-spoken"' + (state.spoken ? ' checked' : '') + '><span>今回、声に出して回答しました（文字起こしがない場合の学習記録用）</span></label>',
         p.checklist.map(function (c, i) {
           const key = state.partIdx + '-' + i;
           return '<label class="lx-check-row"><input type="checkbox" data-ts-chk="' + key + '"' + (state.checks[key] ? ' checked' : '') + '><span>' + esc(c) + '</span></label>';
@@ -445,6 +448,10 @@
         '</div>'
       ].join('\n');
 
+      root.querySelector('#ts-spoken').onchange = e => {
+        state.spoken = e.target.checked;
+        if (state.spoken) window.trackLearning?.('teap_first_answer', {skill:'speaking',mode:state.auto?'auto':'manual'});
+      };
       root.querySelector('#btn-ts-home').addEventListener('click', function () {
         interrupt(); window.location.href = '/teap/';
       });
@@ -487,8 +494,11 @@
         enterPart(state.partIdx + 1);
       });
       function finishSet() {
-        window.trackLearning?.('teap_complete', {skill:'speaking', mode:state.auto ? 'auto' : 'manual'});
         interrupt();
+        const practiced = state.spoken || Object.values(state.takes).some(take => take.final.trim());
+        const fields = {skill:'speaking', mode:state.auto ? 'auto' : 'manual'};
+        window.trackLearning?.('teap_result', fields);
+        if (practiced) window.trackLearning?.('teap_complete', fields);
         let total = 0;
         let done = 0;
         state.set.parts.forEach(function (p, pi) {
@@ -498,7 +508,7 @@
           });
         });
         const pct = total ? Math.round((done / total) * 100) : 0;
-        if (window.LexSophiaProgress) {
+        if (practiced && window.LexSophiaProgress) {
           window.LexSophiaProgress.recordSession({
             exam: 'teap',
             skill: 'speaking',

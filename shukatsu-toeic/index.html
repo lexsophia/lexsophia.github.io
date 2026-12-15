@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
+<script src="/assets/tool-flow.js?v=2"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-HY6DTEPF98');
+  gtag('config', 'G-HY6DTEPF98', {page_location:location.origin+location.pathname, page_referrer:document.referrer.split(/[?#]/)[0]});
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>就活TOEICは何点必要？企業・業界検索と学習目標 | LexSophia</title>
@@ -299,8 +300,7 @@
 </footer>
 
 <script defer src="/shukatsu-toeic/data.js?v=2"></script>
-<script defer src="/assets/tool-flow.js?v=1"></script>
-<script defer src="/shukatsu-toeic/finder.js?v=4"></script>
+<script defer src="/shukatsu-toeic/finder.js?v=5"></script>
 <script defer src="/assets/lexsophia-shell.js?v=15"></script>
 </body>
 </html>

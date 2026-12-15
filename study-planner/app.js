@@ -101,7 +101,7 @@
     } catch {}
   }
   {
-    const qs = new URLSearchParams(location.search);
+    const qs = ToolFlow.initial;
     const qGoal = Number(qs.get('goal'));
     const qCur = Number(qs.get('current'));
     const patch = {};

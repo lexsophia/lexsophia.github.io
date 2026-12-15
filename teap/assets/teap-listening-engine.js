@@ -672,6 +672,7 @@
           const qid = btn.getAttribute('data-tl-q');
           const opt = parseInt(btn.getAttribute('data-tl-opt'), 10);
           state.answers[qid] = opt;
+          window.trackLearning?.('teap_first_answer', {skill:'listening', mode:state.mode});
           render();
         });
       });
@@ -694,7 +695,8 @@
       const finBtn = root.querySelector('#btn-tl-finish');
       if (finBtn) finBtn.addEventListener('click', function () {
         SpeechPlayer.stop(); clearCountdown(); state.view = 'result';
-        window.trackLearning?.('teap_complete', {skill:'listening', mode:state.mode});
+        window.trackLearning?.('teap_result', {skill:'listening', mode:state.mode});
+        if (Object.keys(state.answers).length) window.trackLearning?.('teap_complete', {skill:'listening', mode:state.mode});
         window.scrollTo(0, 0); render();
       });
     }
@@ -740,7 +742,7 @@
       const weakestPart = (topWeak.length === 1 && partKeys.length >= 2) ? topWeak[0].part : null;
       const weakestPct = weakestPart ? topWeak[0].pct : null;
 
-      if (window.LexSophiaProgress && !state.sessionRecorded) {
+      if (Object.keys(state.answers).length && window.LexSophiaProgress && !state.sessionRecorded) {
         state.sessionRecorded = true;
         const setNums = [...new Set(state.units.map(u => u.setNo))];
         window.LexSophiaProgress.recordSession({

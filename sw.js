@@ -1,5 +1,5 @@
 /* LexSophia PWA Service Worker — Network-First with Accurate Offline Fallbacks */
-const CACHE_NAME = 'lexsophia-shell-v44';
+const CACHE_NAME = 'lexsophia-shell-v45';
 const CORE_ASSETS = [
   '/',
   '/assets/home-bank.js?v=2a2ce8d07b7f',
@@ -9,16 +9,19 @@ const CORE_ASSETS = [
   '/study-planner/model.js?v=2',
   '/study-planner/log.js?v=2',
   '/study-planner/home.js?v=4',
-  '/assets/tool-flow.js?v=1',
+  '/assets/tool-flow.js?v=2',
   '/assets/toeic-insights.js?v=1',
   '/assets/lexsophia-home.js?v=14',
-  '/assets/lexsophia-shell.css?v=30',
+  '/assets/lexsophia-shell.css?v=32',
   '/assets/lexsophia-shell.js?v=14',
   '/favicon.svg',
   '/favicon.png',
   '/icon-512.png',
   '/apple-touch-icon.png',
   '/manifest.json',
+  '/vocab/records.js?v=2',
+  '/img/lexsophia-owls-hero-sm.png',
+  '/img/lexsophia-owls-hero.png',
   '/img/owl-amber.png',
   '/img/owl-pink.png',
   '/img/owl-pink-oops.png',
@@ -71,7 +74,7 @@ function buildUncachedNavigationResponse(pathname) {
 
 function shouldCacheResponse(req, url, res) {
   if (!res || res.status !== 200) return false;
-  if (req.mode === 'navigate') return true;
+  if (req.mode === 'navigate') return !['score','current','goal','seed'].some(k => url.searchParams.has(k));
   const p = url.pathname;
   if (
     p.endsWith('.js') ||

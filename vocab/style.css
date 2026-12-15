@@ -894,3 +894,20 @@
 #vc-summary .vc-res-note, #vc-summary .vc-norm-note {
   color: #94a3b8;
 }
+
+#vc-rule { font-size:12px; line-height:1.6; color:#51586a; margin:8px auto }
+#vc-words { flex-wrap:wrap }
+#vc-words p, #vc-rank-info, #vc-rank-info p { font-size:13px; line-height:1.7; margin:4px 0 }
+#vc-words button:disabled { opacity:.7; cursor:default }
+#vc-rank-info summary { cursor:pointer; text-decoration:underline; text-underline-offset:3px }
+#vc-notice button { margin:4px }
+#vc-notice:focus { outline-offset:4px }
+#vc-missed { overflow-wrap:anywhere }
+.vc-charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:10px; margin-bottom:14px }
+.vc-charts figure {margin:0; padding:12px; background:#f7f8fc; border-radius:14px; font-size:13px}
+#vc-log details {margin-bottom:12px}
+
+#vc-word-list {margin:16px 0}
+#vc-word-rows {max-height:320px; overflow:auto; padding-left:20px; font-size:14px}
+#vc-word-rows li {margin:10px 0; overflow-wrap:anywhere}
+#vc-word-rows small {color:#475569}
