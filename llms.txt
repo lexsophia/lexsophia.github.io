@@ -34,6 +34,7 @@
 - [TOEIC学習計画を無料作成｜試験日と目標点から勉強時間を逆算](https://mylexsophia.com/study-planner/)
 - [TOEIC 勉強時間シミュレーター｜目標スコア別の必要時間・期間を自動計算](https://mylexsophia.com/toeic-study-hours/)
 - [TOEIC頻出英単語100選｜スコア別音声＆赤シート付](https://mylexsophia.com/toeic-vocab/)
+- [英単語力のレベル早見表｜3000・5000・8000・10000語の目安](https://mylexsophia.com/vocab/level-guide/): 英単語3,000〜10,000語とTOEIC・英検・IELTS・CEFRの対応早見表・測定法の違い解説・無料30問語彙診断への導線
 
 ## TOEIC スコア帯別・レベル別・壁突破ガイド
 - [TOEIC 300点台からのやり直し勉強法](https://mylexsophia.com/toeic-300-guide/)
