@@ -77,8 +77,8 @@
 - [航空・エアライン（CA・GS）の就活TOEIC目標と対策](https://mylexsophia.com/shukatsu-toeic/airline/)
 - [IT・通信・メガベンチャーの就活TOEIC目標と対策](https://mylexsophia.com/shukatsu-toeic/it/)
 - [金融・メガバンク・損保の就活TOEIC目標と対策](https://mylexsophia.com/shukatsu-toeic/finance/)
-- [SPI英語の対策とTOEIC換算目安](https://mylexsophia.com/shukatsu-toeic/spi-english/)
-- [玉手箱英語（GAB・IMAGES）の対策とTOEIC換算](https://mylexsophia.com/shukatsu-toeic/tamatebako-english/)
+- [SPI英語の対策・無料練習問題（タイマー付）とTOEIC換算](https://mylexsophia.com/shukatsu-toeic/spi-english/)
+- [玉手箱英語（GAB・IMAGES）対策・無料練習問題とTOEIC換算](https://mylexsophia.com/shukatsu-toeic/tamatebako-english/)
 - [TOEICは就活で何点から履歴書に書ける？業界別スコア目安と企業調査まとめ](https://mylexsophia.com/toeic-shukatsu/)
 - [就活・転職でTOEIC S&amp;Wは必要？スコア目安とL&amp;Rとの優先順位ガイド](https://mylexsophia.com/toeic-sw-shukatsu/)
 - [転職・昇進・海外赴任のTOEICスコア目安｜IIBC企業調査データと社会人の隙間勉強法](https://mylexsophia.com/toeic-tenshoku/)
@@ -206,6 +206,7 @@
 - [英検 準1級・2級 15問レベル診断＆大問別演習](https://mylexsophia.com/eiken/practice/)
 - [英検準1級と2級の違い・レベル差とステップアップ勉強法](https://mylexsophia.com/eiken/pre1-vs-grade2/)
 - [英検 準2級プラスの勉強法｜語彙4,000語目安と2級教材の活用・要約対策](https://mylexsophia.com/eiken/pre2-plus-study/)
+- [英検 準2級プラス「英文要約（25〜35語）」無料演習ドリル](https://mylexsophia.com/eiken/pre2-plus-summary/): 語数カウンター・本文丸写し率チェック・モデル解答＆言い換え解説つきの準2級プラス専用要約演習
 - [英検準2級プラス完全ガイド｜合格点CSE1829・2級との違い・試験形式](https://mylexsophia.com/eiken/pre2-plus/)
 - [英検2級リーディング（大問1語彙・長文読解）形式解説と対策ガイド](https://mylexsophia.com/eiken/reading/grade2/)
 - [英検準1級リーディング（大問1語彙・長文読解）形式解説と対策ガイド](https://mylexsophia.com/eiken/reading/pre1/)
