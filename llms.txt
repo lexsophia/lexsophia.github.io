@@ -326,5 +326,18 @@
 
 - [英単語力テスト・語彙力診断｜あなたは英単語を何語知ってる？無料30問](https://mylexsophia.com/vocab/)
 
+## 英語学習の科学
+- [LexSophia Lab](https://mylexsophia.com/lab/): 睡眠、疲労、運動、カフェインと英語学習の関係を研究から読み解きます。疲れた日の復習や、集中しやすい時間の探し方など、今日試せる工夫を10本の記事で紹介します。
+- [寝る前に英単語を覚えると効果的？夜と翌朝の復習法](https://mylexsophia.com/lab/sleep-memory/)
+- [疲れて勉強できない日はどうする？休むか、英語を1問だけ解くか](https://mylexsophia.com/lab/fatigue-study/)
+- [朝と夜の勉強はどっちが効率的？英語を学ぶ時間の選び方](https://mylexsophia.com/lab/morning-vs-night/)
+- [カフェインは寝る何時間前まで？夜の勉強とコーヒーの考え方](https://mylexsophia.com/lab/caffeine-study/)
+- [英語の聞き流しは寝ながらでも効果がある？睡眠学習の研究](https://mylexsophia.com/lab/sleep-listening/)
+- [音楽を聴きながら勉強すると集中力は落ちる？歌詞と英語読解](https://mylexsophia.com/lab/music-study/)
+- [歩きながら英単語を覚えると効果的？歩行と語彙学習の実験](https://mylexsophia.com/lab/walking-vocab/)
+- [勉強前の昼寝は何分がいい？10分・20分・30分の違い](https://mylexsophia.com/lab/nap-study/)
+- [スマホが机にあるだけで集中力は落ちる？研究結果と勉強中の置き場所](https://mylexsophia.com/lab/smartphone-focus/)
+- [毎日5分の英語学習でも意味はある？思い出す練習と復習間隔](https://mylexsophia.com/lab/five-minute-english/)
+
 ## サイトマップ
 - [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)
