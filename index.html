@@ -91,7 +91,7 @@
       "about": { "@id": "https://mylexsophia.com/#app" },
       "mainEntity": { "@id": "https://mylexsophia.com/#app" },
       "inLanguage": "ja",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-15",
       "description": "TOEICのスコア予測・無料診断ならLexSophia。登録不要、クイック20問・約7〜10分、総合40問でListening・Readingの予想スコアと弱点を確認。"
     },
     {
@@ -900,7 +900,7 @@
           <a class="lb-pill" href="/vocab/">
             <span class="lb-pill__copy">
               <strong>英単語力チェック（30問・毎日10問）</strong>
-              <small>推定語彙数測定・60秒チャレンジ</small>
+              <small id="vocab-due-home">推定語彙数測定・60秒チャレンジ</small>
             </span>
             <span class="lb-pill__arrow" aria-hidden="true">›</span>
           </a>
@@ -2667,10 +2667,20 @@ Object.assign(LISTENING_BOOK_MAP, {
 </script>
 <script src="/study-planner/model.js?v=2"></script>
 <script src="/study-planner/log.js?v=2"></script>
-<script src="/assets/tool-flow.js?v=1"></script>
+<script src="/assets/tool-flow.js?v=2"></script>
 <script src="/assets/toeic-insights.js?v=1"></script>
 <script src="/assets/lexsophia-home.js?v=14"></script>
 <script src="/study-planner/home.js?v=4"></script>
+<script src="/vocab/records.js?v=2" defer></script>
+<script>
+  window.addEventListener('pageshow', () => {
+    if (typeof VocabRecords === 'undefined') return;
+    const n = VocabRecords.due(VocabRecords.read()).length;
+    const text = document.getElementById('vocab-due-home');
+    text.textContent = n ? '今日の苦手単語を復習・'+n+'問' : '推定語彙数測定・60秒チャレンジ';
+    text.closest('a').href = n ? '/vocab/#vc-words' : '/vocab/';
+  });
+</script>
 
 <!-- Listening pool v19: 60 questions, random 20-question form -->
 <!-- ============================================================ -->

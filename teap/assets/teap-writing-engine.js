@@ -86,6 +86,7 @@
       stopTimer();
       state.task = t;
       state.completionSent = false;
+      state.resultSent = false;
       state.mobileView = 'passage';
       state.draft = window.LexSophiaProgress ? window.LexSophiaProgress.loadDraft('teap:writing:' + t.id) : '';
       state.remainSec = t.minutes * 60;
@@ -238,6 +239,7 @@
       const ta = root.querySelector('#tw-textarea');
       ta.addEventListener('input', function () {
         state.draft = ta.value;
+        if (countWords(state.draft)) window.trackLearning?.('teap_first_answer', {skill:'writing',mode:'writing'});
         if (window.LexSophiaProgress) {
           window.LexSophiaProgress.saveDraft('teap:writing:' + t.id, state.draft);
         }
@@ -254,6 +256,11 @@
         }
       });
       root.querySelector('#btn-tw-finish').addEventListener('click', function () {
+        if (!state.resultSent) {
+          if (countWords(state.draft)) window.trackLearning?.('teap_first_answer', {skill:'writing',mode:'writing'});
+          window.trackLearning?.('teap_result', {skill:'writing',mode:'writing'});
+          state.resultSent = true;
+        }
         if (!state.completionSent && countWords(state.draft)) {
           window.trackLearning?.('teap_complete', {skill:'writing', mode:'writing'});
           state.completionSent = true;

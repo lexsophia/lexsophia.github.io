@@ -11,6 +11,8 @@ const VocabEngine = ((bank) => {
   const skills = Object.keys(instructions);
   const levels = [1, 2, 3, 4, 5];
   const length = 30;
+  const thresholds = Object.freeze({F:0,E:10,D:20,C:35,B:50,A:65,S:80,SS:90,SSS:95});
+  const rankFor = score => Object.keys(thresholds).filter(key => thresholds[key] <= score).at(-1);
 
   // Same seed and version must produce the same fixed challenge across browsers.
   function shuffled(items, seed) {
@@ -201,7 +203,7 @@ const VocabEngine = ((bank) => {
       const summary = summarize(rows);
       return { version, seed, mode, ...summary, elapsedMs, bySkill, byLevel, review,
         score, modelRange90, ...estimates(score, rows.filter(r => r.item.optionGroup), summary.correct, norm),
-        rank: ['F','E','D','C','B','A','S','SS','SSS'][[10,20,35,50,65,80,90,95].filter(t => score >= t).length] };
+        rank: rankFor(score) };
     }
     return Object.freeze({ next, answer, result });
   }
@@ -243,7 +245,7 @@ const VocabEngine = ((bank) => {
     }
     function result() {
       if (index !== queue.length) return null;
-      return {mode:day ? 'daily' : 'review', day, total:index, correct:index-review.length, review};
+      return {mode:day ? 'daily' : 'review', day, total:index, correct:index-review.length, unknown:review.filter(r=>r.selected===null).length, review, ids:queue.map(q=>q.id)};
     }
     return {next, answer, result, length:queue.length};
   }
@@ -254,8 +256,8 @@ const VocabEngine = ((bank) => {
       throw new Error('Different challenges');
     if (a.correct !== b.correct) return Math.sign(a.correct - b.correct);
     if (a.elapsedMs === null || b.elapsedMs === null) return 0;
-    return Math.sign(b.elapsedMs - a.elapsedMs);
+    return Math.abs(b.elapsedMs - a.elapsedMs) < 1000 ? 0 : Math.sign(b.elapsedMs - a.elapsedMs);
   }
-  return Object.freeze({ version, length, create, practice, compare });
+  return Object.freeze({ version, length, create, practice, compare, thresholds, rankFor });
 })(typeof module !== 'undefined' ? require('./bank.js') : VocabBank);
 if (typeof module !== 'undefined') module.exports = VocabEngine;

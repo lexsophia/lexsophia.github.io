@@ -122,7 +122,7 @@ document.querySelector("#share").onclick = async () => {
   }
 };
 if (ToolFlow.score(draft?.current)) input.value=String(draft.current);
-const qScore = Number(new URLSearchParams(location.search).get("score"));
+const qScore = Number(ToolFlow.initial.get("score"));
 if (Number.isInteger(qScore) && qScore >= 10 && qScore <= 990 && qScore % 5 === 0) {
   input.value = String(qScore);
 }

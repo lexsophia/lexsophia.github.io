@@ -18,7 +18,7 @@ function browser() {
   let click;
   const store=new Map(),events=[];
   const env={
-    location:new URL('https://mylexsophia.com/toeic-score-calculator/'),URL,
+    location:new URL('https://mylexsophia.com/toeic-score-calculator/'),URL,URLSearchParams,
     document:{addEventListener:(name,handler)=>{click=handler;}},
     sessionStorage:{setItem:(k,v)=>store.set(k,v),getItem:k=>store.get(k),removeItem:k=>store.delete(k)},
     gtag:(...args)=>events.push(args)

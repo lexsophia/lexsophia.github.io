@@ -109,8 +109,24 @@
   const track = (event, fields) => window.trackLearning?.('vocab_'+event, fields);
   let mode, deadline, timer, opponent, remaining;
   const dayNow = () => records.today();
-  function startQuiz(kind = selectedMode) {
+  let firstAnswer, queued = false;
+  function notice(title, message, retry, misses = []) {
+    $('notice-title').textContent = title;
+    $('notice-text').textContent = message;
+    $('missed').innerHTML = misses.map(r=>'<p>'+formatPrompt(r.prompt)+' → <strong>'+escapeHtml(r.answer)+'</strong></p>').join('');
+    $('again').hidden = !retry;
+    $('again').onclick = retry;
+    $('notice').hidden = false;
+    $('notice').focus({preventScroll:true});
+    $('notice').scrollIntoView({block:'start'});
+  }
+  $('top').onclick = () => { $('notice').hidden=true; window.scrollTo(0,0); };
+  $('due').onclick = () => startQuiz('review',true);
+  function startQuiz(kind = selectedMode, fromQueue = false) {
     if (!quizStage.hidden) return;
+    queued = fromQueue;
+    firstAnswer = false;
+    $('notice').hidden = true;
     mode = kind;
     const seed = seedInput.value.trim() || randomSeed();
     if (kind === 'challenge') {
@@ -118,10 +134,14 @@
       inviteNotice();
     }
     if (kind === 'daily') game = VocabEngine.practice({day:dayNow()});
-    else if (kind === 'review') game = VocabEngine.practice({ids:remaining.map(r=>r.id)});
+    else if (kind === 'review') {
+      const items = queued ? records.due(records.read()) : remaining;
+      game = VocabEngine.practice({ids:items.map(r=>r.id)});
+      if (!game.length) { game = null; renderHistory(); return; }
+    }
     else game = VocabEngine.create({mode, seed:kind === 'challenge' ? seed : undefined});
     opponent = kind === 'challenge' && invitation?.seed === seed ? invitation.opponent : null;
-    if (kind === 'review') track('review', {mode:lastResult.mode});
+    if (kind === 'review') track('review', {mode:queued ? 'review' : lastResult.mode});
     else {
       track('start', {mode});
       if (kind === 'challenge') track('challenge_start', {mode});
@@ -129,7 +149,7 @@
     resultStage.hidden = true;
     quizStage.hidden = false;
     startForm.inert = true;
-    $('day-start').disabled = true;
+    $('due').disabled = $('day-start').disabled = true;
     $('clock').hidden = kind !== 'daily';
     document.querySelector('.vc-skip-hint').hidden = !!game.length;
     renderQuestion();
@@ -155,18 +175,40 @@
     currentQ = game = null;
     quizStage.hidden = true;
     startForm.inert = false;
-    $('day-start').disabled = false;
+    $('due').disabled = $('day-start').disabled = false;
   }
   function finish(timeout = false) {
     const res = game.result();
     stop();
     if (mode === 'review') {
+      const saved = records.record(res);
+      renderHistory();
+      if (queued) {
+        const more = records.due(records.read()).length;
+        notice('復習 '+res.correct+' / '+res.total+'問正解',saved ?
+          '2回連続で正解した単語は卒業です。残った単語は翌日にもう一度出題します。' :
+          '記録を保存できませんでした。', more && saved ? () => startQuiz('review',true) : null, res.review);
+        $('again').textContent = '次の'+more+'問を復習';
+        return;
+      }
       remaining = res.review;
       resultStage.hidden = false;
       $('review-btn').hidden = !remaining.length;
       $('review-btn').textContent = '残り'+remaining.length+'問を解き直す';
       $('review-status').textContent = '復習 '+res.correct+' / '+res.total+'問正解。'+(remaining.length ? '間違えた問題だけ再挑戦できます。' : 'すべて解き直せました！');
+      if (!saved) $('review-status').textContent += ' この端末には保存できませんでした。';
       $('review-status').scrollIntoView({block:'center'});
+      return;
+    }
+    track('result',{mode});
+    if (timeout) track('timeout',{mode});
+    if (!records.eligible(res)) {
+      const daily = mode === 'daily';
+      notice((timeout ? '時間終了・' : '')+'回答が不足しています',
+        (daily ? '選択肢への回答は'+records.answered(res)+'問、正解は'+res.correct+'問です。5問以上回答すると連続記録に反映されます。' :
+          '全問スキップのため採点できませんでした。')+' 今回は記録していません。',
+        () => { track('retry',{mode:res.mode}); startQuiz(res.mode); }, daily ? res.review : []);
+      $('again').textContent = 'もう一度挑戦';
       return;
     }
     track('complete',{mode});
@@ -206,6 +248,10 @@
   function submitAnswer(choiceIdx) {
     if (!game || !currentQ) return;
     if (mode === 'daily' && Date.now() >= deadline) return tick();
+    if (choiceIdx !== null && !firstAnswer && mode !== 'review') {
+      firstAnswer = true;
+      track('first_answer',{mode});
+    }
     const elapsed = Math.max(0, Math.round(performance.now() - questionStartedAt));
     const finished = game.answer(currentQ.turn, choiceIdx, elapsed);
     if (!game.length && [10,20].includes(currentQ.turn)) track('progress',{mode,milestone:currentQ.turn});
@@ -316,6 +362,14 @@
     $('summary').style.setProperty('--accent',accent);
     $('owl').src = '/img/owl-'+owl+'.png';
     $('title').textContent = title;
+    $('rank-info').hidden = daily;
+    if (!daily) {
+      const levels = Object.entries(VocabEngine.thresholds);
+      const next = levels.find(([,min])=>min>res.score);
+      $('goal').textContent = next ? '次のランク '+next[0]+' まであと'+(next[1]-res.score)+'点' : '最高ランク達成！';
+      $('scale').textContent = levels.map(([key,min],i)=>key+' '+min+'〜'+((levels[i+1]?.[1] ?? 101)-1)+'点').join(' ／ ');
+      if (records.answered(res)<15) elResNote.textContent += ' 回答数が半分未満のため、結果は参考程度にご覧ください。';
+    }
     $('stats').hidden = daily;
     $('highlights').textContent = '';
     if (!daily) {
@@ -334,7 +388,7 @@
     $('review-status').textContent = '';
     retryBtn.textContent = daily ? '今日の10問に挑戦' : challenge ? '同じ30問で再戦' : 'もう一度診断する';
     const previous = prior.at(-1);
-    const best = prior.length && res.score > Math.max(...prior.map(r=>r.score));
+    const best = stored && prior.length && res.score > Math.max(...prior.map(r=>r.score));
     const delta = previous?.estimate != null && res.vocabulary ? res.vocabulary.estimate-previous.estimate : null;
     $('best').textContent = !stored ? 'この端末には記録を保存できません。' :
       daily ? records.streak(records.read().daily)+'日連続で挑戦中' :
@@ -348,7 +402,7 @@
       $('duel').innerHTML = '<h2>'+(outcome>0?'あなたの勝利！':outcome<0?'友達の勝利！':'引き分け')+'</h2>'+
         '<table><thead><tr><th>対戦結果</th><th>あなた</th><th>友達</th></tr></thead><tbody>'+
         rows.map(([label,get])=>'<tr><th>'+label+'</th><td>'+get(res)+'</td><td>'+get(opponent)+'</td></tr>').join('')+
-        '</tbody></table><p>正答数が同じ場合は解答時間で比較。共有リンクの記録は自己申告です。</p>';
+        '</tbody></table><p>正答数が同じ場合は解答時間で比較し、1秒未満の差は引き分けです。共有リンクの記録は自己申告です。</p>';
     }
     $('include').checked = false;
     $('consent').textContent = daily ? '投稿文に今日の正答数を含める' :
@@ -368,30 +422,77 @@
     };
   }
 
+  function renderWordList() {
+    if (!$('word-list').open) return;
+    const items = new Map(VocabBank.map(item=>[item.id,item]));
+    const words = records.read().words.sort((a,b)=>a.hits-b.hits);
+    $('word-rows').innerHTML = words.map(w=>{
+      const item = items.get(w.id);
+      if (!item) return '';
+      const label = w.hits===2 ? '習得済み' : (w.due<=dayNow() ? '復習できます' : w.due.slice(5)+'から')+' ・ '+w.hits+'/2';
+      return '<li><strong>'+escapeHtml(item.word)+'</strong>　'+escapeHtml(item.key)+'<br><small>'+label+'</small></li>';
+    }).join('');
+  }
+  $('word-list').addEventListener('toggle',renderWordList);
   function renderHistory() {
-    const {daily,runs} = records.read();
+    const data = records.read();
+    const {daily,runs,words} = data;
+    const mastered = words.filter(w=>w.hits===2).length;
+    const due = records.due(data).length;
+    $('word-list').hidden = $('words').hidden = !words.length;
+    if (words.length) renderWordList();
+    else $('word-rows').replaceChildren();
+    $('word-count').textContent = '復習待ち '+(words.length-mastered)+'問・習得済み '+mastered+'問（2回連続正解で卒業）';
+    $('due').disabled = !due || !quizStage.hidden;
+    $('due').textContent = due ? '今日の復習 '+due+'問' : '本日の復習なし';
     const day = dayNow();
     const done = daily.find(d=>d.day===day);
     $('day-info').textContent = day.slice(5).replace('-','/')+' ・ 全員共通10問 ・ '+records.streak(daily)+'日連続'+
       (done ? ' ・ 今日の最高 '+done.correct+'/10' : '');
-    $('history').hidden = !runs.length && !daily.length;
+    $('history').hidden = !runs.length && !daily.length && !words.length;
     $('log').innerHTML = daily.length ? '<p>毎日10問の自己ベスト　'+Math.max(...daily.map(d=>d.correct))+' / 10問</p>' : '';
     for (const kind of ['adaptive','challenge']) {
       const list = runs.filter(r=>r.mode===kind);
       if (!list.length) continue;
       const recent = list.slice(-10);
-      const points = recent.map((r,i)=>[10+280*i/Math.max(1,recent.length-1),90-r.score*.8]);
-      $('log').insertAdjacentHTML('beforeend','<h3>'+(kind==='adaptive'?'通常診断':'友達対戦')+'　最高 '+Math.max(...list.map(r=>r.score))+' / 100点</h3>'+
-        '<p>直近'+recent.length+'回の総合スコア（古い順）。推定語彙数には誤差があります。</p>'+
-        '<svg viewBox="0 0 300 100" aria-hidden="true"><path d="M10 10h280M10 50h280M10 90h280" stroke="#ddd"/>'+
-        '<polyline points="'+points.join(' ')+'" stroke="#6741d9" fill="none" stroke-width="2"/>'+
-        points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#6741d9"/>').join('')+'</svg>'+
+      const best = Math.max(...list.map(r=>r.score));
+      const latest = recent.at(-1);
+      const window5 = recent.slice(-5);
+      const mean = Math.round(window5.reduce((total,r)=>total+r.score,0)/window5.length*10)/10;
+      const diff = n => (n>0?'+':'')+n;
+      function chart(label,get,ceiling,color) {
+        const values = recent.map(get);
+        if (!values.some(v=>v!=null)) return '';
+        const points = values.map((v,i)=>v==null ? null : [10+280*i/Math.max(1,recent.length-1),90-v/ceiling*80]);
+        const marks = points.map((p,i)=>{
+          if (!p) return '';
+          const prev = points[i-1];
+          return (prev?'<line x1="'+prev[0]+'" y1="'+prev[1]+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+color+'" stroke-width="2"/>':'')+
+            '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+color+'"/>';
+        }).join('');
+        return '<figure><figcaption>'+label+'</figcaption><svg viewBox="0 0 300 100" role="img" aria-label="'+label+' '+values.map(v=>v??'記録なし').join('、')+
+          '"><path d="M10 10h280M10 50h280M10 90h280" stroke="#ddd"/>'+marks+'</svg></figure>';
+      }
+      const trends = Object.entries(SKILL_LABELS).map(([key,label])=>{
+        const samples = list.map(r=>r.bySkill[key]).filter(Boolean);
+        if (!samples.length) return '';
+        const pct = r=>Math.round(r.correct/r.total*100);
+        const now = pct(samples.at(-1));
+        return '<li>'+label+'　'+now+'%'+(samples.length>1?'（記録開始時比 '+diff(now-pct(samples[0]))+'pt）':'')+'</li>';
+      }).join('');
+      $('log').insertAdjacentHTML('beforeend','<h3>'+(kind==='adaptive'?'通常診断':'友達対戦')+'　最高 '+best+' / 100点</h3>'+
+        '<p>直近'+window5.length+'回平均 '+mean+'点 ・ 初回比 '+diff(latest.score-list[0].score)+'点 ・ 最高まであと'+(best-latest.score)+'点</p>'+
+        '<p>直近'+recent.length+'回を古い順に表示。推定値には誤差があります。未記録の項目は空白です。</p>'+
+        '<div class="vc-charts">'+chart('総合スコア（0〜100点）',r=>r.score,100,'#6741d9')+
+        chart('推定語彙数（0〜1万語）',r=>r.estimate,10000,'#00836b')+
+        chart('正答率（0〜100%）',r=>r.correct==null?null:Math.round(r.correct/30*100),100,'#2463bb')+'</div>'+
+        (trends?'<details><summary>分野別の正答率と変化</summary><ul>'+trends+'</ul></details>':'')+
         '<table><thead><tr><th>日付</th><th>スコア</th><th>推定語彙数</th><th>ランク</th></tr></thead><tbody>'+
         recent.map(r=>'<tr><td>'+r.day.slice(5)+'</td><td>'+r.score+'</td><td>'+(r.estimate===null?'—':r.estimate===0?'500語未満':r.estimate.toLocaleString()+'語')+'</td><td>'+escapeHtml(r.rank)+'</td></tr>').join('')+'</tbody></table>');
     }
   }
   $('clear').onclick = () => {
-    if (!confirm('この端末の英単語力診断と毎日10問の記録を削除しますか？')) return;
+    if (!confirm('この端末の英単語力診断と毎日10問・苦手単語帳の記録を削除しますか？')) return;
     try { records.clear(); renderHistory(); $('best').textContent = ''; } catch { alert('削除できませんでした。'); }
   };
   $('day-start').onclick = () => startQuiz('daily');
@@ -437,8 +538,10 @@
   skipBtn.addEventListener('click', () => submitAnswer(null));
 
   quitBtn.addEventListener('click', () => {
+    if (mode !== 'review') track('abandon',{mode});
     stop();
-    if (mode === 'review') {
+    renderHistory();
+    if (mode === 'review' && !queued) {
       resultStage.hidden = false;
       resultStage.scrollIntoView();
     } else window.scrollTo({top:0,behavior:'smooth'});

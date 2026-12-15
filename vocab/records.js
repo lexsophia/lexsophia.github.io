@@ -1,4 +1,4 @@
-// Keep only summaries in this browser. No questions, names, seeds or responses.
+// Keep only summaries in this browser. Keep review IDs and streaks, never answer text.
 const VocabRecords = (() => {
   const key = 'lx.vocab.history.v2';
   const ranks = {
@@ -11,25 +11,58 @@ const VocabRecords = (() => {
   const validDay = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d));
   const int = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
   const validEstimate = n => n === null || (int(n,10000) && n%500 === 0);
+  const skills = ['meaning','context','synonym','collocation','polysemy'];
+  const minimum = mode => mode === 'daily' ? 5 : 1;
+  const answered = res => res.total - res.unknown;
+  const eligible = res => answered(res) >= minimum(res.mode);
+  function summaries(run) {
+    const bySkill = {};
+    for (const key of skills) {
+      const stat = run.bySkill?.[key];
+      if (stat && int(stat.total,30) && stat.total && int(stat.correct,stat.total))
+        bySkill[key] = {correct:stat.correct,total:stat.total};
+    }
+    return {correct:int(run.correct,30) ? run.correct : null, bySkill};
+  }
   function read() {
     try {
-      const {daily, runs} = JSON.parse(localStorage.getItem(key));
+      const {daily, runs, words = []} = JSON.parse(localStorage.getItem(key));
       return {
+        words:Array.isArray(words) ? words.filter(w=>w && typeof w.id==='string' && int(w.hits,2) && validDay(w.due)) : [],
         daily:daily.filter(r => validDay(r.day) && int(r.correct,10)),
         runs:runs.filter(r => validDay(r.day) && int(r.score,100) && validEstimate(r.estimate) &&
-          Object.hasOwn(ranks,r.rank) && ['adaptive','challenge'].includes(r.mode))
+          typeof r.rank==='string' && Object.hasOwn(ranks,r.rank) && ['adaptive','challenge'].includes(r.mode)).map(r=>({...r,...summaries(r)}))
       };
-    } catch { return {daily:[], runs:[]}; }
+    } catch { return {daily:[], runs:[], words:[]}; }
+  }
+  function due(data, day = today()) {
+    return data.words.filter(w=>w.hits<2 && w.due<=day).slice(0,10);
+  }
+  function updateWords(data, res) {
+    const tomorrow = today(Date.now()+86400000);
+    const wrong = new Set(res.review.map(r=>r.id));
+    const touched = res.mode==='review' ? res.ids : [...wrong];
+    const queue = new Map(data.words.map(w=>[w.id,w]));
+    for (const id of touched) {
+      const old = queue.get(id);
+      if (!old && res.mode==='review' && !wrong.has(id)) continue;
+      const hits = wrong.has(id) ? 0 : Math.min(2,old.hits+1);
+      queue.delete(id);
+      queue.set(id,{id,hits,due:tomorrow});
+    }
+    data.words = Array.from(queue.values());
   }
   function record(res) {
     const data = read();
+    if (res.mode!=='review' && res.total != null && !eligible(res)) return false;
+    if (res.review) updateWords(data,res);
     if (res.mode === 'daily') {
       const row = data.daily.find(r => r.day === res.day);
       if (row) row.correct = Math.max(row.correct, res.correct);
       else data.daily.push({day:res.day, correct:res.correct});
     } else if (res.mode === 'adaptive' || res.mode === 'challenge') {
-      data.runs.push({day:today(), mode:res.mode, rank:res.rank, score:res.score, estimate:res.vocabulary?.estimate ?? null});
-    } else return true;
+      data.runs.push({day:today(), mode:res.mode, rank:res.rank, score:res.score, estimate:res.vocabulary?.estimate ?? null, ...summaries(res)});
+    } else if (res.mode !== 'review') return true;
     try { localStorage.setItem(key, JSON.stringify(data)); return true; } catch { return false; }
   }
   function streak(rows, date = today()) {
@@ -62,6 +95,6 @@ const VocabRecords = (() => {
     }
     return invite;
   }
-  return {key, today, record, read, streak, ranks, challengeURL, parseInvite, clear:() => localStorage.removeItem(key)};
+  return {key, today, due, answered, eligible, minimum, record, read, streak, ranks, challengeURL, parseInvite, clear:() => localStorage.removeItem(key)};
 })();
 if (typeof module !== 'undefined') module.exports = VocabRecords;
