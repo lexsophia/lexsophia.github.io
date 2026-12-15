@@ -1,0 +1,134 @@
+
+* { box-sizing:border-box}
+body { margin:0; background:#050505; color:#f8f8fa; font:500 16px/1.75 Arial,"Noto Sans JP",sans-serif}
+main,header,footer { width:min(88%,1230px); margin:auto}
+header,nav,.row,.brand,.actions { display:flex; align-items:center; gap:24px}
+header,.row,footer { justify-content:space-between}
+header { height:84px; border-bottom:1px solid #222}
+button,a { font:inherit; cursor:pointer; color:inherit; text-decoration:none}
+button { border:0; background:transparent}
+a:hover,nav a:hover { color:#aebaff}
+button:focus-visible,a:focus-visible { outline:3px solid #9cd7ff; outline-offset:3px}
+.brand { font-size:23px; font-weight:700; letter-spacing:-1.2px; gap:9px}
+.brand span { color:#999; font-weight:400; margin-left:-4px}
+.brand svg { width:35px}
+nav { color:#b5b5be; font-size:14px; gap:36px}
+.outline { font-size:13px; padding:8px 17px; border:1px solid #39393e; border-radius:30px}
+.hero { position:relative; display:flex; align-items:center; min-height:clamp(500px,43vw,653px); isolation:isolate}
+
+.art { width:55%; position:absolute; right:-3%; z-index:-1; pointer-events:none; animation:float 10s ease-in-out 1}
+ @keyframes float { 0%,100% { transform:rotate(-3deg)}
+50% { transform:translateY(-1.4%) rotate(6deg) scale(.97)}
+}
+h1,h2,h3,p { margin:0}
+h1 { font-size:clamp(61px,7.15vw,102px); letter-spacing:-.061em; line-height:.98; margin:22px 0 25px}
+h1 span { background:linear-gradient(94deg,#fff,#92939e); background-clip:text; color:transparent}
+.kicker,.mini { font:500 11px/1.5 monospace; letter-spacing:.135em; color:#a0a2b2}
+.kicker { display:flex; align-items:center; gap:10px}
+.kicker:before { content:""; width:7px; height:7px; border-radius:50%; background:#94b8ff; box-shadow:0 0 12px #5283ff}
+.intro { font-size:clamp(14px,1.2vw,17px); color:#b7b7c2; line-height:1.9}
+.actions { margin-top:30px; font-size:14px; font-weight:600}
+.primary { display:inline-flex; align-items:center; background:#fff; color:#08080a; border-radius:30px; padding:12px 21px; gap:16px}
+.primary:hover { background:#dadfff; color:black}
+.primary b { font-size:19px; line-height:1}
+.actions a+a { color:#dcdce3}
+.row h2 { font-size:26px; letter-spacing:-.045em}
+.row { margin-bottom:19px}
+.row small { font:12px monospace; color:#a8a8b2; letter-spacing:1.5px}
+
+#today,#research,#policy { scroll-margin-top:28px}
+#today { position:relative; padding-top:10px}
+
+.grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.mood { position:relative; isolation:isolate; overflow:hidden; text-align:left; display:flex; align-items:flex-start; flex-direction:column; min-height:196px; border-radius:20px; padding:21px; background:radial-gradient(ellipse at 80% 115%,color-mix(in srgb,var(--c) 27%,#09090c),transparent 80%),#101013; border:1px solid #ffffff20; transition:.25s}
+.mood .mini { color:var(--c); font-weight:bold}
+.mood strong { margin-top:7px; font-size:clamp(16px,1.5vw,22px); letter-spacing:-.04em}
+.mood img { position:absolute; width:100%; right:-6%; bottom:-19%; z-index:-1; transition:transform .5s; filter:drop-shadow(0 0 7px var(--glow))}
+.mood .arr { position:absolute; right:17px; top:13px; font-size:19px; color:var(--c)}
+.mood[aria-pressed=true],.mood:hover { border-color:var(--c)}
+.mood:hover img { transform:translateY(-6px) rotate(4deg)}
+.mood[aria-pressed=true] .arr { transform:rotate(45deg)}
+
+#hint { display:flex; gap:25px; align-items:center; justify-content:space-between; background:#111114; border-radius:18px; margin-top:16px; padding:25px 30px; color:#aaaab6; font-size:14px}
+#hint h3 { color:white; font-size:19px; margin:0 0 6px}
+#hint a { color:var(--c); white-space:nowrap}
+#research,#policy { margin-top:90px}
+#research h2 { font-size:clamp(34px,4vw,58px); letter-spacing:-.065em; margin:8px 0 22px; line-height:1.2}
+.paper { display:grid; grid-template-columns:1fr 4fr 28px; gap:15px; align-items:center; padding:21px 0; border-top:1px solid #28282b; font-size:18px}
+.paper span { color:#b8bac6; font-size:14px}
+.paper i { font-style:normal}
+#policy { background:linear-gradient(120deg,#11121e,#171423); padding:40px; border-radius:24px; color:#c5c4d3}
+#policy h2 { color:white; margin:10px 0}
+#policy p { max-width:740px}
+footer { display:flex; padding:50px 0; color:#aaa; font-size:14px}
+
+@media(max-width:970px) { .grid { grid-template-columns:1fr 1fr}
+.mood img { width:77%; bottom:-30%}
+.mood { min-height:170px}
+nav { gap:15px}
+.hero { min-height:445px}
+h1 { font-size:7.4vw}
+.actions { gap:16px}
+}
+
+@media(max-width:740px) { main,header,footer { width:90%}
+header { height:64px; gap:5px}
+.brand { font-size:19px; gap:7px}
+.brand svg { width:29px}
+nav { display:none}
+.outline { font-size:11px; padding:6px 11px}
+.hero { flex-direction:column; align-items:center; text-align:center; padding-top:43px; min-height:0}
+.hero .kicker,.actions { justify-content:center}
+.kicker { font-size:10px}
+h1 { font-size:min(13vw,76px); margin:18px 0}
+.intro { font-size:clamp(12px,3.42vw,15px)}
+.actions { font-size:13px; margin-top:21px; gap:18px}
+.primary { padding:10px 16px; gap:8px}
+.art { width:min(96%,420px); position:relative; right:0; margin:-3px auto -5px}
+.row { gap:4px; margin-bottom:13px}
+.row h2 { font-size:21px}
+.row small { font-size:10px}
+.grid { gap:9px}
+.mood { padding:13px; min-height:144px; border-radius:15px}
+.mood .mini { font-size:10px}
+.mood strong { font-size:clamp(13px,3.9vw,18px)}
+.mood .arr { font-size:15px; right:10px; top:8px}
+.mood img { width:105%; bottom:-11%}
+#hint { display:block; padding:19px; font-size:13px}
+#hint h3 { font-size:17px}
+#hint a { display:block; margin-top:12px}
+#research,#policy { margin-top:55px}
+.paper { grid-template-columns:1fr 20px; gap:4px; font-size:16px}
+.paper span { grid-column:1/-1; font-size:12px}
+#policy { padding:22px}
+#policy h2 { font-size:20px}
+#policy p { font-size:14px}
+}
+
+@media(prefers-reduced-motion:reduce) { .art { animation:none}
+.mood img { transition:none}
+}
+
+header { position:relative; z-index:1}
+.mood img { bottom:auto; top:42%; overflow:visible; mask-image:linear-gradient(transparent,#000 16%)}
+.mood:hover img { transform:scale(1.05) rotate(3deg)}
+
+.skip { position:absolute; left:-1000px}
+
+.skip:focus { left:10px; top:5px; background:black; padding:10px; z-index:3}
+
+.art { height:auto}
+
+.mood img { height:auto; pointer-events:none}
+
+#policy p+p { margin-top:12px}
+
+#policy a { text-decoration:underline}
+
+#hint a { white-space:normal; flex-shrink:0}
+
+@media(max-width:740px) { #hint a { white-space:normal}
+}
+
+@media(min-width:741px) and (max-width:970px) { .hero { min-height:420px}
+}
