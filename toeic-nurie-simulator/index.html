@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TOEIC塗り絵シミュレーター｜最後20問マークは何点？ | LexSophia</title>
+<meta name="description" content="TOEICリーディングで最後の10〜30問を適当にマーク（塗り絵）したときの予想スコア範囲と4択ランダム的中確率を二項分布で即計算。空白との点差や600・700・800点突破確率も確認できます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="canonical" href="https://mylexsophia.com/toeic-nurie-simulator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<style>
+  .nr-app{background:#fff;border:1px solid #e6ebf0;border-radius:22px;padding:24px;box-shadow:0 8px 24px rgba(24,24,27,.06);margin-top:16px;display:grid;gap:20px}
+  .nr-presets{display:flex;gap:8px;flex-wrap:wrap}
+  .nr-preset{border:1px solid #d0d7de;background:#f6f8fa;color:#424a53;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+  .nr-preset:hover{border-color:#0168d6;color:#004b9e;background:#eef5ff}
+  .nr-preset.is-active{background:#24292f;border-color:#24292f;color:#fff}
+  .nr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media(max-width:680px){.nr-grid{grid-template-columns:1fr}}
+  .nr-field{background:#f6f8fa;border:1px solid #e6ebf0;border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+  .nr-field__top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .nr-field label{font-size:13.5px;font-weight:700;color:#24292f}
+  .nr-num{width:76px;padding:5px 8px;border:1px solid #d0d7de;border-radius:10px;background:#fff;font-family:'Geist','Noto Sans JP',sans-serif;font-size:15px;font-weight:700;color:#24292f;text-align:right}
+  .nr-unit{font-size:12.5px;color:#636c76;font-weight:600;margin-left:4px}
+  .nr-range{width:100%;accent-color:#0168d6;cursor:pointer}
+  .nr-hint{font-size:12px;color:#636c76;margin:0}
+  .nr-result{display:grid;gap:14px}
+  .nr-hero-cards{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+  @media(max-width:680px){.nr-hero-cards{grid-template-columns:1fr}}
+  .nr-card{border-radius:18px;padding:18px 20px;border:1px solid #e6ebf0;background:#f6f8fa;display:grid;gap:6px}
+  .nr-card.is-accent{background:#eef5ff;border-color:#c6ddf8}
+  .nr-card__kicker{font-size:12px;font-weight:700;color:#636c76;letter-spacing:.02em}
+  .nr-card.is-accent .nr-card__kicker{color:#004b9e}
+  .nr-big{font-family:'Geist','Noto Sans JP',sans-serif;font-size:clamp(28px,4.5vw,38px);font-weight:800;color:#24292f;line-height:1.15;letter-spacing:-.02em}
+  .nr-card.is-accent .nr-big{color:#004b9e}
+  .nr-sub{font-size:13px;color:#424a53;margin:0;line-height:1.55}
+  .nr-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  @media(max-width:640px){.nr-stat-row{grid-template-columns:1fr}}
+  .nr-stat{background:#fff;border:1px solid #e6ebf0;border-radius:14px;padding:12px 14px;display:grid;gap:3px}
+  .nr-stat__label{font-size:12px;color:#636c76;font-weight:600}
+  .nr-stat__val{font-family:'Geist','Noto Sans JP',sans-serif;font-size:19px;font-weight:700;color:#24292f}
+  .nr-stat__sub{font-size:12px;color:#636c76}
+  .nr-dist{background:#fff;border:1px solid #e6ebf0;border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+  .nr-dist__title{font-size:14px;font-weight:700;color:#24292f;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .nr-bar-row{display:grid;grid-template-columns:92px 1fr 54px;align-items:center;gap:10px;font-size:13px}
+  .nr-bar-track{height:10px;border-radius:999px;background:#eaeef2;overflow:hidden}
+  .nr-bar-fill{height:100%;border-radius:999px;background:#0168d6;transition:width .25s ease}
+  .nr-bar-fill.is-peak{background:#004b9e}
+  .nr-bar-pct{font-family:'Geist','Noto Sans JP',sans-serif;font-weight:700;color:#24292f;text-align:right}
+  .nr-milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  @media(max-width:640px){.nr-milestones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .nr-ms{background:#f6f8fa;border:1px solid #e6ebf0;border-radius:12px;padding:10px 12px;text-align:center}
+  .nr-ms.is-high{background:#edf9f5;border-color:#c6ebdf}
+  .nr-ms__score{font-size:12px;font-weight:700;color:#636c76}
+  .nr-ms.is-high .nr-ms__score{color:#00694d}
+  .nr-ms__pct{font-family:'Geist','Noto Sans JP',sans-serif;font-size:18px;font-weight:800;color:#24292f;margin-top:2px}
+  .nr-ms.is-high .nr-ms__pct{color:#00694d}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="TOEIC塗り絵シミュレーター｜最後20問マークは何点？ | LexSophia">
+<meta property="og:description" content="TOEICリーディングで最後の10〜30問を適当にマーク（塗り絵）したときの予想スコア範囲と4択ランダム的中確率を二項分布で即計算。">
+<meta property="og:url" content="https://mylexsophia.com/toeic-nurie-simulator/">
+<meta property="og:image" content="https://mylexsophia.com/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOEIC塗り絵シミュレーター｜最後20問マークは何点？ | LexSophia">
+<meta name="twitter:description" content="TOEICで最後の20問を塗り絵したら何点？4択25%の的中確率と予想スコア範囲を即計算。">
+<meta name="twitter:image" content="https://mylexsophia.com/ogp.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://mylexsophia.com/tools/"},{"@type":"ListItem","position":3,"name":"TOEIC塗り絵シミュレーター"}]},{"@type":"WebApplication","name":"TOEIC塗り絵シミュレーター","description":"TOEICリーディングで最後の10〜30問を適当にマーク（塗り絵）したときの予想スコア範囲と4択ランダム的中確率を二項分布で計算する無料ツール。","url":"https://mylexsophia.com/toeic-nurie-simulator/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","image":"https://mylexsophia.com/ogp.jpg","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"Article","headline":"TOEIC塗り絵シミュレーター｜最後20問マークは何点？","description":"TOEICリーディングで最後の10〜30問を適当にマーク（塗り絵）したときの予想スコア範囲と4択ランダム的中確率を二項分布で即計算。空白との点差や600・700・800点突破確率も確認できます。","url":"https://mylexsophia.com/toeic-nurie-simulator/","mainEntityOfPage":{"@type":"WebPage","@id":"https://mylexsophia.com/toeic-nurie-simulator/"},"inLanguage":"ja","image":"https://mylexsophia.com/ogp.jpg","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@id":"https://mylexsophia.com/#organization"},"publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","dateModified":"2026-12-15","mainEntity":[{"@type":"Question","name":"TOEICで最後の20問を塗り絵（適当マーク）したら何問くらい当たりますか？","acceptedAnswer":{"@type":"Answer","text":"4択問題なので期待値はちょうど5問（25%）です。二項分布で計算すると、80%の確率で3〜7問正解の範囲に収まり、空白のまま提出した場合と比べてReadingスコアが約25〜35点ほど上乗せされる計算になります。"}},{"@type":"Question","name":"TOEICで20問塗り絵しても700点や800点は取れますか？","acceptedAnswer":{"@type":"Answer","text":"はい、十分に可能です。たとえば80問を正答率80%（64問正解）で解き切り、残り20問の塗り絵で期待値どおり5問当たればReadingは計69問正解（約325点前後）になります。Listeningが385〜425点あれば合計710〜750点圏に届きます。"}},{"@type":"Question","name":"塗り絵はランダムにバラけさせるのと全部同じ記号で塗るのはどちらが得ですか？","acceptedAnswer":{"@type":"Answer","text":"統計的な期待値はいずれも25%でほぼ変わりませんが、マークズレや塗り残しを防ぐ実務面では、同じ1列（例：すべてBまたはC）に揃えて一気に塗る方が安全です。"}}]}]}</script>
+</head>
+<body data-exam="toeic">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/toeic-free-test/">無料診断</a>
+    <a href="/toeic-score-calculator/">スコア換算</a>
+    <a href="/toeic-part7-timer/">Part 7計測</a>
+    <a href="/toeic-guessing-strategy/">塗り絵手順</a>
+    <a href="/tools/">ツール一覧</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill is-active" data-pill="toeic" href="/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / TOEIC塗り絵シミュレーター</p>
+
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · TOEIC GUESSING SIMULATOR</p>
+    <h1>TOEIC 塗り絵シミュレーター。<br>最後20問マークで何点になる？</h1>
+    <p class="lead">「時間切れで最後の20問を適当にマークした…」という試験直後の不安を数値化。解き終わった問題数・正答率・塗り絵問数・Listening予想点から、4択ランダム的中確率（二項分布）と予想スコア範囲を即計算します。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+
+  <section class="section" id="simulator" aria-label="TOEIC塗り絵スコア計算機">
+    <h2>予想スコア＆塗り絵的中確率を計算</h2>
+    <div class="nr-app" id="nr-app">
+      <div>
+        <p class="nr-hint" style="margin-bottom:8px;font-weight:700;color:#24292f">よくあるケースから選ぶ：</p>
+        <div class="nr-presets" role="group" aria-label="プリセットケース">
+          <button type="button" class="nr-preset is-active" data-preset="80,75,20,365">最後20問塗り絵（600〜700点帯）</button>
+          <button type="button" class="nr-preset" data-preset="90,82,10,415">最後10問塗り絵（730〜800点帯）</button>
+          <button type="button" class="nr-preset" data-preset="70,68,30,310">最後30問塗り絵（500〜600点帯）</button>
+          <button type="button" class="nr-preset" data-preset="85,88,15,455">最後15問塗り絵（800〜860点帯）</button>
+        </div>
+      </div>
+
+      <div class="nr-grid">
+        <div class="nr-field">
+          <div class="nr-field__top">
+            <label for="nr-solved">解き終わった問題数（Reading）</label>
+            <div><input class="nr-num" id="nr-solved-num" type="number" min="0" max="100" value="80" inputmode="numeric"><span class="nr-unit">問</span></div>
+          </div>
+          <input class="nr-range" id="nr-solved" type="range" min="0" max="100" value="80">
+          <p class="nr-hint">Part 5〜7（全100問）のうち、自力で読めた問数</p>
+        </div>
+
+        <div class="nr-field">
+          <div class="nr-field__top">
+            <label for="nr-acc">解いた問題の予想正答率</label>
+            <div><input class="nr-num" id="nr-acc-num" type="number" min="25" max="100" value="75" inputmode="numeric"><span class="nr-unit">%</span></div>
+          </div>
+          <input class="nr-range" id="nr-acc" type="range" min="25" max="100" value="75">
+          <p class="nr-hint" id="nr-acc-hint">自力での予想正解：60問 / 80問</p>
+        </div>
+
+        <div class="nr-field">
+          <div class="nr-field__top">
+            <label for="nr-guess">適当にマーク（塗り絵）した問題数</label>
+            <div><input class="nr-num" id="nr-guess-num" type="number" min="0" max="100" value="20" inputmode="numeric"><span class="nr-unit">問</span></div>
+          </div>
+          <input class="nr-range" id="nr-guess" type="range" min="0" max="100" value="20">
+          <p class="nr-hint" id="nr-guess-hint">空白（未マーク）：0問（残り20問すべてマーク）</p>
+        </div>
+
+        <div class="nr-field">
+          <div class="nr-field__top">
+            <label for="nr-l">Listening 予想スコア</label>
+            <div><input class="nr-num" id="nr-l-num" type="number" min="5" max="495" step="5" value="365" inputmode="numeric"><span class="nr-unit">点</span></div>
+          </div>
+          <input class="nr-range" id="nr-l" type="range" min="5" max="495" step="5" value="365">
+          <p class="nr-hint">前回のL点や手応えを入力（5点刻み）</p>
+        </div>
+      </div>
+
+      <div class="nr-result" role="status" aria-live="polite">
+        <div class="nr-hero-cards">
+          <div class="nr-card is-accent">
+            <span class="nr-card__kicker">予想トータルスコア（80%確率レンジ）</span>
+            <div class="nr-big" id="nr-total-range">650〜685点</div>
+            <p class="nr-sub" id="nr-total-mid">中央値（期待値）：<strong>665点</strong>（L 365点 ＋ R 300点）</p>
+          </div>
+          <div class="nr-card">
+            <span class="nr-card__kicker">塗り絵によるスコア上乗せ効果</span>
+            <div class="nr-big" id="nr-gain">+35点</div>
+            <p class="nr-sub" id="nr-gain-sub">空白のまま提出した場合（630点）との期待差</p>
+          </div>
+        </div>
+
+        <div class="nr-stat-row">
+          <div class="nr-stat">
+            <span class="nr-stat__label">下振れ（運が悪い側 · 下位10%）</span>
+            <span class="nr-stat__val" id="nr-p10">650点</span>
+            <span class="nr-stat__sub" id="nr-p10-sub">塗り絵 3問正解（R 285点）</span>
+          </div>
+          <div class="nr-stat">
+            <span class="nr-stat__label">期待値（もっとも起こりやすい）</span>
+            <span class="nr-stat__val" id="nr-p50">665点</span>
+            <span class="nr-stat__sub" id="nr-p50-sub">塗り絵 5問正解（R 300点）</span>
+          </div>
+          <div class="nr-stat">
+            <span class="nr-stat__label">上振れ（運が良い側 · 上位10%）</span>
+            <span class="nr-stat__val" id="nr-p90">685点</span>
+            <span class="nr-stat__sub" id="nr-p90-sub">塗り絵 7問正解（R 320点）</span>
+          </div>
+        </div>
+
+        <div class="nr-dist">
+          <p class="nr-dist__title">
+            <span>塗り絵の的中数ごとの発生確率（4択 · 1問25%）</span>
+            <span id="nr-dist-meta" style="font-size:12px;color:#636c76;font-weight:600">20問マーク時の二項分布</span>
+          </p>
+          <div id="nr-bars" style="display:grid;gap:8px"></div>
+        </div>
+
+        <div>
+          <p class="nr-hint" style="margin-bottom:8px;font-weight:700;color:#24292f">この条件で目標スコアを超える確率（塗り絵の運を含む）</p>
+          <div class="nr-milestones" id="nr-milestones"></div>
+        </div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:10px">※Reading素点→スコア換算には <a href="/toeic-score-calculator/">LexSophia 共通素点推定モデル</a>（非公式目安）を使用し、塗り絵の的中確率は4択の二項分布（p=0.25）で厳密計算しています。本番は統計的等化（Equating）により±25点程度の誤差が生じます。</p>
+  </section>
+
+  <section class="section">
+    <h2>【早見表】塗り絵問数ごとの期待正解数とスコア上乗せ目安</h2>
+    <p>「空白のまま提出」と「同じ記号で塗り絵」を比べたときの理論値です。</p>
+    <div class="seo-table-wrap">
+      <table class="seo-table">
+        <thead>
+          <tr><th>塗り絵した問数</th><th>期待正解数（25%）</th><th>80%の確率で収まる的中数</th><th>空白とのスコア差目安</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>10問</strong></td><td>2.5問（約2〜3問）</td><td>1〜4問</td><td><strong>+15〜20点</strong></td></tr>
+          <tr><td><strong>15問</strong></td><td>3.75問（約4問）</td><td>2〜6問</td><td><strong>+20〜25点</strong></td></tr>
+          <tr><td><strong>20問</strong></td><td>5.0問</td><td>3〜7問</td><td><strong>+25〜35点</strong></td></tr>
+          <tr><td><strong>25問</strong></td><td>6.25問（約6問）</td><td>4〜9問</td><td><strong>+35〜45点</strong></td></tr>
+          <tr><td><strong>30問</strong></td><td>7.5問（約7〜8問）</td><td>5〜11問</td><td><strong>+45〜55点</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>次回のTOEICで「塗り絵」を10問以上減らす3ステップ</h2>
+    <ol>
+      <li><strong>Part 5を10分以内で抜ける：</strong>品詞問題を空欄の前後だけで即決できるようになると、Part 7に5〜8分の余裕が生まれます（<a href="/toeic-part5-time/">Part 5時間短縮ガイド</a>・<a href="/toeic-part5/">Part 5無料演習</a>）。</li>
+      <li><strong>Part 7のタイムラインを事前に固定する：</strong>残り何分でどの問題番号にいるべきかを <a href="/toeic-part7-timer/">Part 7 時間配分チェッカー</a> で可視化しておくと、後半の焦りによる失速を防げます。</li>
+      <li><strong>残り2〜3分の切り替えルールを決めておく：</strong>時間切れ直前の安全な塗り方とマークズレ防止手順は <a href="/toeic-guessing-strategy/">TOEIC 時間切れ・塗り絵の対処法</a> で確認できます。</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>よくある質問（FAQ）</h2>
+    <details>
+      <summary>TOEICで最後の20問を塗り絵（適当マーク）したら何問くらい当たりますか？</summary>
+      <p>4択問題なので期待値はちょうど5問（25%）です。二項分布で計算すると、80%の確率で3〜7問正解の範囲に収まり、空白のまま提出した場合と比べてReadingスコアが約25〜35点ほど上乗せされる計算になります。</p>
+    </details>
+    <details>
+      <summary>TOEICで20問塗り絵しても700点や800点は取れますか？</summary>
+      <p>はい、十分に可能です。たとえば80問を正答率80%（64問正解）で解き切り、残り20問の塗り絵で期待値どおり5問当たればReadingは計69問正解（約325点前後）になります。Listeningが385〜425点あれば合計710〜750点圏に届きます。</p>
+    </details>
+    <details>
+      <summary>塗り絵はランダムにバラけさせるのと全部同じ記号で塗るのはどちらが得ですか？</summary>
+      <p>統計的な期待値はいずれも25%でほぼ変わりませんが、マークズレや塗り残しを防ぐ実務面では、同じ1列（例：すべてBまたはC）に揃えて一気に塗る方が安全です。</p>
+    </details>
+  </section>
+
+  <nav class="seo-cluster" aria-label="TOEIC関連ツール・ガイド">
+    <p class="seo-cluster__title">あわせて使いたいTOEIC無料ツール・対策ガイド</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>スコア試算・時間管理ツール</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/toeic-score-calculator/">TOEIC素点・スコア換算計算機</a></li>
+          <li><a href="/toeic-part7-timer/">TOEIC Part 7 時間配分チェッカー</a></li>
+          <li><a href="/toeic-pace-trainer/">TOEIC 時間感覚ペースメーカー</a></li>
+          <li><a href="/toeic-percentile/">TOEIC 上位何％？順位チェッカー</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全15種以上）</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>塗り絵を減らす対策・無料演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/toeic-guessing-strategy/">TOEIC 時間切れ・塗り絵の対処法</a></li>
+          <li><a href="/toeic-reading-speed/">TOEIC リーディングが終わらない原因と速読対策</a></li>
+          <li><a href="/toeic-time-management/">TOEIC 時間配分のおすすめ（目標点別）</a></li>
+          <li><a href="/toeic-part5/">TOEIC Part 5 無料練習問題</a></li>
+          <li><a href="/?mode=quick">7分で今の実力を測る TOEIC無料診断</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月15日</p>
+  <p>TOEIC®はETSの登録商標です。本ページおよびスコア試算はLexSophiaが独自に制作した非公式の学習ツールです。</p>
+  <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約・免責事項</a>
+</footer>
+
+<script src="/assets/lexsophia-toeic-raw.js?v=2"></script>
+<script>
+(function () {
+  var rawModel = window.LexSophiaToeicRaw;
+  if (!rawModel) return;
+
+  var elSolved = document.getElementById('nr-solved');
+  var elSolvedNum = document.getElementById('nr-solved-num');
+  var elAcc = document.getElementById('nr-acc');
+  var elAccNum = document.getElementById('nr-acc-num');
+  var elGuess = document.getElementById('nr-guess');
+  var elGuessNum = document.getElementById('nr-guess-num');
+  var elL = document.getElementById('nr-l');
+  var elLNum = document.getElementById('nr-l-num');
+
+  var accHint = document.getElementById('nr-acc-hint');
+  var guessHint = document.getElementById('nr-guess-hint');
+  var totalRange = document.getElementById('nr-total-range');
+  var totalMid = document.getElementById('nr-total-mid');
+  var gainEl = document.getElementById('nr-gain');
+  var gainSub = document.getElementById('nr-gain-sub');
+  var p10El = document.getElementById('nr-p10');
+  var p10Sub = document.getElementById('nr-p10-sub');
+  var p50El = document.getElementById('nr-p50');
+  var p50Sub = document.getElementById('nr-p50-sub');
+  var p90El = document.getElementById('nr-p90');
+  var p90Sub = document.getElementById('nr-p90-sub');
+  var distMeta = document.getElementById('nr-dist-meta');
+  var barsEl = document.getElementById('nr-bars');
+  var msEl = document.getElementById('nr-milestones');
+
+  function binomialPMF(n, p) {
+    var probs = new Array(n + 1).fill(0);
+    if (n === 0) { probs[0] = 1; return probs; }
+    var q = 1 - p;
+    probs[0] = Math.pow(q, n);
+    for (var k = 0; k < n; k++) {
+      probs[k + 1] = probs[k] * ((n - k) / (k + 1)) * (p / q);
+    }
+    return probs;
+  }
+
+  function quantile(probs, q) {
+    var acc = 0;
+    for (var k = 0; k < probs.length; k++) {
+      acc += probs[k];
+      if (acc >= q) return k;
+    }
+    return probs.length - 1;
+  }
+
+  function clamp(v, lo, hi) {
+    v = Number(v);
+    if (!Number.isFinite(v)) return lo;
+    return Math.max(lo, Math.min(hi, Math.round(v)));
+  }
+
+  function render() {
+    var solved = clamp(elSolved.value, 0, 100);
+    var acc = clamp(elAcc.value, 25, 100);
+    var maxGuess = 100 - solved;
+    elGuess.max = String(maxGuess);
+    elGuessNum.max = String(maxGuess);
+    var guess = clamp(elGuess.value, 0, maxGuess);
+    var lScore = Math.max(5, Math.min(495, Math.round(clamp(elL.value, 5, 495) / 5) * 5));
+
+    elSolved.value = elSolvedNum.value = solved;
+    elAcc.value = elAccNum.value = acc;
+    elGuess.value = elGuessNum.value = guess;
+    elL.value = elLNum.value = lScore;
+
+    var solvedCorrect = Math.round(solved * acc / 100);
+    var blank = Math.max(0, maxGuess - guess);
+    accHint.textContent = '自力での予想正解：' + solvedCorrect + '問 / ' + solved + '問';
+    guessHint.textContent = '空白（未マーク）：' + blank + '問（残り' + maxGuess + '問中 ' + guess + '問をマーク）';
+
+    var pmf = binomialPMF(guess, 0.25);
+    var k10 = quantile(pmf, 0.10);
+    var k50 = quantile(pmf, 0.50);
+    var k90 = quantile(pmf, 0.90);
+
+    var rBlank = rawModel.estReading(solvedCorrect);
+    var r10 = rawModel.estReading(solvedCorrect + k10);
+    var r50 = rawModel.estReading(solvedCorrect + k50);
+    var r90 = rawModel.estReading(solvedCorrect + k90);
+
+    var tBlank = lScore + rBlank;
+    var t10 = lScore + r10;
+    var t50 = lScore + r50;
+    var t90 = lScore + r90;
+    var gain = t50 - tBlank;
+
+    totalRange.textContent = (t10 === t90) ? (t50 + '点前後') : (t10 + '〜' + t90 + '点');
+    totalMid.innerHTML = '中央値（期待値）：<strong>' + t50 + '点</strong>（L ' + lScore + '点 ＋ R ' + r50 + '点）';
+    gainEl.textContent = (gain >= 0 ? '+' : '') + gain + '点';
+    gainSub.textContent = guess > 0
+      ? ('空白のまま提出した場合（' + tBlank + '点）との期待差')
+      : '塗り絵問数が0問のため上乗せはありません';
+
+    p10El.textContent = t10 + '点';
+    p10Sub.textContent = '塗り絵 ' + k10 + '問正解（R ' + r10 + '点）';
+    p50El.textContent = t50 + '点';
+    p50Sub.textContent = '塗り絵 ' + k50 + '問正解（R ' + r50 + '点）';
+    p90El.textContent = t90 + '点';
+    p90Sub.textContent = '塗り絵 ' + k90 + '問正解（R ' + r90 + '点）';
+
+    // Distribution bars
+    distMeta.textContent = guess > 0 ? (guess + '問マーク時の二項分布（期待値 ' + (guess * 0.25).toFixed(1) + '問）') : '塗り絵0問';
+    if (guess === 0) {
+      barsEl.innerHTML = '<p class="nr-hint">塗り絵した問題数を1問以上にすると、4択ランダム的中確率の分布が表示されます。</p>';
+    } else {
+      var step = guess <= 10 ? 1 : (guess <= 25 ? 2 : 3);
+      var buckets = [];
+      var start = Math.max(0, k10 - step);
+      var end = Math.min(guess, k90 + step);
+      if (start > 0) {
+        var lowP = 0;
+        for (var i = 0; i < start; i++) lowP += pmf[i];
+        buckets.push({ label: '0〜' + (start - 1) + '問', p: lowP, peak: false });
+      }
+      for (var b = start; b <= end; b += step) {
+        var bEnd = Math.min(end, b + step - 1);
+        var bp = 0;
+        for (var j = b; j <= bEnd; j++) bp += pmf[j];
+        var lbl = (b === bEnd) ? (b + '問正解') : (b + '〜' + bEnd + '問');
+        buckets.push({ label: lbl, p: bp, peak: (k50 >= b && k50 <= bEnd) });
+      }
+      if (end < guess) {
+        var hiP = 0;
+        for (var m = end + 1; m <= guess; m++) hiP += pmf[m];
+        buckets.push({ label: (end + 1) + '問以上', p: hiP, peak: false });
+      }
+      var maxP = Math.max.apply(null, buckets.map(function (x) { return x.p; })) || 1;
+      barsEl.innerHTML = buckets.map(function (bk) {
+        var pct = (bk.p * 100);
+        var w = Math.max(2, Math.round((bk.p / maxP) * 100));
+        return '<div class="nr-bar-row"><span>' + bk.label + '</span>' +
+          '<div class="nr-bar-track"><div class="nr-bar-fill' + (bk.peak ? ' is-peak' : '') + '" style="width:' + w + '%"></div></div>' +
+          '<span class="nr-bar-pct">' + (pct < 0.5 && pct > 0 ? '<1%' : Math.round(pct) + '%') + '</span></div>';
+      }).join('');
+    }
+
+    // Milestone reach probabilities
+    var targets = [600, 700, 730, 800];
+    if (t50 >= 790) targets = [730, 800, 860, 900];
+    else if (t50 < 560) targets = [500, 550, 600, 650];
+    msEl.innerHTML = targets.map(function (tg) {
+      var reachP = 0;
+      for (var k = 0; k <= guess; k++) {
+        if (lScore + rawModel.estReading(solvedCorrect + k) >= tg) reachP += pmf[k];
+      }
+      var pct = Math.round(reachP * 100);
+      var hi = pct >= 50;
+      return '<div class="nr-ms' + (hi ? ' is-high' : '') + '"><div class="nr-ms__score">' + tg + '点以上</div><div class="nr-ms__pct">' + pct + '%</div></div>';
+    }).join('');
+  }
+
+  function clearPresets() {
+    document.querySelectorAll('.nr-preset').forEach(function (b) { b.classList.remove('is-active'); });
+  }
+
+  elSolved.addEventListener('input', function () {
+    clearPresets();
+    elSolvedNum.value = elSolved.value;
+    elGuess.value = elGuessNum.value = 100 - Number(elSolved.value);
+    render();
+  });
+  elSolvedNum.addEventListener('change', function () {
+    clearPresets();
+    elSolved.value = clamp(elSolvedNum.value, 0, 100);
+    elGuess.value = elGuessNum.value = 100 - Number(elSolved.value);
+    render();
+  });
+  elAcc.addEventListener('input', function () { clearPresets(); elAccNum.value = elAcc.value; render(); });
+  elAccNum.addEventListener('change', function () { clearPresets(); elAcc.value = clamp(elAccNum.value, 25, 100); render(); });
+  elGuess.addEventListener('input', function () { clearPresets(); elGuessNum.value = elGuess.value; render(); });
+  elGuessNum.addEventListener('change', function () { clearPresets(); elGuess.value = clamp(elGuessNum.value, 0, 100 - Number(elSolved.value)); render(); });
+  elL.addEventListener('input', function () { clearPresets(); elLNum.value = elL.value; render(); });
+  elLNum.addEventListener('change', function () { clearPresets(); elL.value = clamp(elLNum.value, 5, 495); render(); });
+
+  document.querySelectorAll('.nr-preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.nr-preset').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      var parts = btn.getAttribute('data-preset').split(',').map(Number);
+      elSolved.value = elSolvedNum.value = parts[0];
+      elAcc.value = elAccNum.value = parts[1];
+      elGuess.value = elGuessNum.value = parts[2];
+      elL.value = elLNum.value = parts[3];
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
+</body>
+</html>
