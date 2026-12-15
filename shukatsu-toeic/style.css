@@ -633,8 +633,14 @@
   .shk-more__grid {
     grid-template-columns: 1fr;
   }
+  .shk-toolbar {
+    width: 100%;
+    min-width: 0;
+  }
   .shk-tabs {
-    flex-wrap: nowrap;
+    display: flex !important;
+    width: 100%;
+    flex-wrap: nowrap !important;
     overflow-x: auto;
     max-width: 100%;
     -webkit-overflow-scrolling: touch;

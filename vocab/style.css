@@ -665,7 +665,9 @@
   z-index: 4;
   justify-content: space-between;
   max-width: 580px;
-  margin: 14px auto 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 22px auto 0 !important;
   text-align: left;
   padding: 13px 18px;
   border-radius: 18px;

@@ -443,6 +443,9 @@ select:not([multiple]) {
   padding-right: 34px !important;
   cursor: pointer;
 }
+select::picker-icon {
+  display: none !important;
+}
 
 /* Reusable home-style segmented pill switcher (progressive enhancement for <select data-lx-pills>) */
 .lx-seg-pills {
