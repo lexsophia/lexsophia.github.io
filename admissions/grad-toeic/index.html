@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>大学院入試のTOEIC逆引き検索｜旧帝大・東科学大・早慶 | LexSophia</title>
+<meta name="description" content="東大院・京大院・東京科学大院・地方旧帝大院・早慶・MARCHの主要研究科におけるTOEIC出願要件・IPテスト可否・有効期限・換算傾向を一覧で逆引き検索。手持ちスコアの目安も即確認できます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="canonical" href="https://mylexsophia.com/admissions/grad-toeic/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/admissions/style.css?v=2">
+<style>
+  .gt-app{background:#fff;border:1px solid #e6ebf0;border-radius:22px;padding:24px;box-shadow:0 8px 24px rgba(24,24,27,.06);margin-top:16px;display:grid;gap:18px}
+  .gt-controls{display:grid;gap:14px}
+  .gt-score-box{background:#f6f8fa;border:1px solid #e6ebf0;border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+  .gt-score-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .gt-score-top label{font-size:14px;font-weight:700;color:#24292f}
+  .gt-score-num{width:84px;padding:6px 10px;border:1px solid #d0d7de;border-radius:10px;background:#fff;font-family:'Geist','Noto Sans JP',sans-serif;font-size:16px;font-weight:800;color:#004b9e;text-align:right}
+  .gt-range{width:100%;accent-color:#0168d6;cursor:pointer}
+  .gt-filter-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .gt-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .gt-tab{border:1px solid #d0d7de;background:#f6f8fa;color:#424a53;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+  .gt-tab:hover{border-color:#0168d6;color:#004b9e;background:#eef5ff}
+  .gt-tab.is-active{background:#24292f;border-color:#24292f;color:#fff}
+  .gt-search{padding:8px 12px;border:1px solid #d0d7de;border-radius:12px;font-size:13.5px;min-width:210px;color:#24292f;background:#fff}
+  .gt-count{font-size:13px;color:#636c76;font-weight:600;margin:0}
+  .gt-list{display:grid;gap:12px}
+  .gt-card{background:#fff;border:1px solid #e6ebf0;border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+  .gt-card.is-warn{background:#fdf8e8;border-color:#eee0b8}
+  .gt-card__head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .gt-card__title{margin:0;font-size:16px;font-weight:800;color:#24292f;line-height:1.35}
+  .gt-card__group{font-size:11.5px;font-weight:700;color:#636c76;margin-bottom:2px;display:block}
+  .gt-badges{display:flex;gap:6px;flex-wrap:wrap}
+  .gt-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .gt-badge.is-ok{background:#edf9f5;color:#00694d;border:1px solid #c6ebdf}
+  .gt-badge.is-blue{background:#eef5ff;color:#004b9e;border:1px solid #c6ddf8}
+  .gt-badge.is-amber{background:#fdf8e8;color:#7c4d00;border:1px solid #eee0b8}
+  .gt-badge.is-ng{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+  .gt-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#f6f8fa;border-radius:12px;padding:10px 12px;font-size:12.5px}
+  .gt-card.is-warn .gt-meta{background:rgba(255,255,255,.72)}
+  @media(max-width:640px){.gt-meta{grid-template-columns:1fr}}
+  .gt-meta div{display:grid;gap:2px}
+  .gt-meta dt{font-size:11px;font-weight:700;color:#636c76}
+  .gt-meta dd{margin:0;font-weight:700;color:#24292f}
+  .gt-note{margin:0;font-size:13px;color:#424a53;line-height:1.6}
+  .gt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;padding-top:4px;border-top:1px solid #eaeef2}
+  .gt-foot a{font-weight:700;color:#004b9e;text-decoration:none}
+  .gt-foot a:hover{text-decoration:underline}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="大学院入試のTOEIC逆引き検索｜旧帝大・東科学大・早慶 | LexSophia">
+<meta property="og:description" content="東大院・京大院・東京科学大院・地方旧帝大院・早慶・MARCHの主要研究科におけるTOEIC要件・IPテスト可否・有効期限を逆引き検索。">
+<meta property="og:url" content="https://mylexsophia.com/admissions/grad-toeic/">
+<meta property="og:image" content="https://mylexsophia.com/admissions/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="大学院入試のTOEIC逆引き検索｜旧帝大・東科学大・早慶 | LexSophia">
+<meta name="twitter:description" content="東大・京大・東京科学大・旧帝大・早慶・MARCH大学院のTOEIC利用可否・IPテスト可否・有効期限を一覧で逆引き検索。">
+<meta name="twitter:image" content="https://mylexsophia.com/admissions/ogp.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"大学入試 英語資格 逆引き検索","item":"https://mylexsophia.com/admissions/"},{"@type":"ListItem","position":3,"name":"大学院入試のTOEIC逆引き検索"}]},{"@type":"WebApplication","name":"大学院入試 TOEIC逆引き検索","description":"東大・京大・東京科学大・地方旧帝大・早慶・MARCHの主要研究科のTOEIC利用可否・IPテスト可否・有効期限・換算傾向を逆引き検索できる無料ツール。","url":"https://mylexsophia.com/admissions/grad-toeic/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","image":"https://mylexsophia.com/admissions/ogp.jpg","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"Article","headline":"大学院入試のTOEIC逆引き検索｜旧帝大・東科学大・早慶","description":"東大院・京大院・東京科学大院・地方旧帝大院・早慶・MARCHの主要研究科におけるTOEIC出願要件・IPテスト可否・有効期限・換算傾向を一覧で逆引き検索。","url":"https://mylexsophia.com/admissions/grad-toeic/","mainEntityOfPage":{"@type":"WebPage","@id":"https://mylexsophia.com/admissions/grad-toeic/"},"inLanguage":"ja","image":"https://mylexsophia.com/admissions/ogp.jpg","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@id":"https://mylexsophia.com/#organization"},"publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","dateModified":"2026-12-15","mainEntity":[{"@type":"Question","name":"大学院入試でTOEIC IPテスト（学内受験）は使えますか？","acceptedAnswer":{"@type":"Answer","text":"東大・京大・東京科学大・旧帝大・早稲田理工など大半の主要大学院では、TOEIC IPテストは原則利用不可（無効）です。慶應理工など一部で内部生向けの指定学内IP特例があるケースを除き、全国一斉のTOEIC L&R公開テストを受験する必要があります。"}},{"@type":"Question","name":"難関大学院の理系院試でTOEICは何点くらい必要ですか？","acceptedAnswer":{"@type":"Answer","text":"出願足切りがない場合でも得点換算されるケースが多く、旧帝大・東京科学大・早慶の理工系では700〜750点がひとつの安全圏、800点以上あると英語で大きくアドバンテージを取れる水準が一般的な目安です。"}},{"@type":"Question","name":"院試のTOEICスコア有効期限はいつまでですか？","acceptedAnswer":{"@type":"Answer","text":"多くの大学院で「出願期間（または試験日）から遡って過去2年以内」または「〇年〇月以降に実施された公開テスト」と指定されています。公式認定証の発行に試験日から約3〜4週間かかるため、出願締切の2〜3ヶ月前までに受験を終えるのが安全です。"}}]}]}</script>
+</head>
+<body data-exam="toeic">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/">TOEIC</a>
+    <a href="/admissions/">学部入試逆引き</a>
+    <a href="/toeic-rikei-shukatsu/">理系・院試目安</a>
+    <a href="/toeic-score-calculator/">スコア換算</a>
+    <a href="/tools/">ツール一覧</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill is-active" data-pill="toeic" href="/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / <a href="/admissions/">大学入試 英語資格 逆引き検索</a> / 大学院入試のTOEIC逆引き検索</p>
+
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · GRADUATE ADMISSIONS TOEIC</p>
+    <h1>大学院入試のTOEIC逆引き検索。<br>東大・京大・東科学大・旧帝・早慶。</h1>
+    <p class="lead">主要大学院（理系・情報系中心）の<strong>TOEIC利用可否・IPテスト可否・有効期限・換算傾向</strong>を一覧で逆引き検索。自分のTOEICスコアを入力して、志望研究科での立ち位置と準備すべき試験を確認できます。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+
+  <section class="section" id="grad-search" aria-label="大学院入試TOEIC逆引き検索">
+    <h2>大学群・手持ちスコアから研究科を検索</h2>
+    <div class="gt-app" id="gt-app">
+      <div class="gt-controls">
+        <div class="gt-score-box">
+          <div class="gt-score-top">
+            <label for="gt-score">あなたの現在（または目標）TOEIC L&amp;R スコア</label>
+            <div><input class="gt-score-num" id="gt-score-num" type="number" min="300" max="990" step="5" value="730" inputmode="numeric"> <span style="font-size:13px;font-weight:700;color:#636c76">点</span></div>
+          </div>
+          <input class="gt-range" id="gt-score" type="range" min="300" max="990" step="5" value="730">
+        </div>
+
+        <div class="gt-filter-bar">
+          <div class="gt-tabs" role="tablist" aria-label="大学群で絞り込み">
+            <button type="button" class="gt-tab is-active" data-group="all" role="tab" aria-selected="true">すべて（14）</button>
+            <button type="button" class="gt-tab" data-group="top3" role="tab" aria-selected="false">東大・京大・東科学大</button>
+            <button type="button" class="gt-tab" data-group="imperial" role="tab" aria-selected="false">地方旧帝大</button>
+            <button type="button" class="gt-tab" data-group="sokei" role="tab" aria-selected="false">早慶</button>
+            <button type="button" class="gt-tab" data-group="march" role="tab" aria-selected="false">MARCH</button>
+          </div>
+          <input class="gt-search" id="gt-q" type="search" placeholder="大学名・研究科・IPなどで検索…" aria-label="大学名や研究科で検索">
+        </div>
+      </div>
+
+      <p class="gt-count" id="gt-count">14件の研究科・専攻群を表示中</p>
+      <div class="gt-list" id="gt-list" role="status" aria-live="polite"></div>
+    </div>
+    <p class="small" style="margin-top:10px">※大学院入試は<strong>同一大学内でも研究科・専攻・入試日程（夏/冬）ごとに要件が大きく異なります</strong>。掲載内容は代表的な理工・情報系研究科の公開要項傾向をまとめた目安です。出願前に必ず志望研究科の最新「学生募集要項（PDF）」をご確認ください。</p>
+  </section>
+
+  <section class="section">
+    <h2>院試TOEICで毎年多い「3つの落とし穴」</h2>
+    <ol>
+      <li><strong>「学内TOEIC IPテスト」で出願しようとして詰む：</strong>東大・京大・東京科学大・旧帝大・早稲田理工の大半では <strong>IPテスト不可（公開テストのみ有効）</strong> です。必ず個人申込のTOEIC L&amp;R公開テストを受験しましょう。</li>
+      <li><strong>東大・情報理工など「TOEIC不可（TOEFL iBT必須）」の専攻を見落とす：</strong>同じ大学でも専攻によってTOEICが使えないケースがあります。高3〜大学3年の早い段階で志望専攻の英語提出要項を確認することが最重要です。</li>
+      <li><strong>認定証の到着ラグで出願締切に間に合わない：</strong>公開テストは受験から公式認定証発行まで約3〜4週間かかります。夏の院試（7〜8月出願）なら<strong>遅くとも4〜5月回まで</strong>にスコアを確定させるスケジュールが安全です。</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>よくある質問（FAQ）</h2>
+    <details>
+      <summary>大学院入試でTOEIC IPテスト（学内受験）は使えますか？</summary>
+      <p>東大・京大・東京科学大・旧帝大・早稲田理工など大半の主要大学院では、TOEIC IPテストは原則利用不可（無効）です。慶應理工など一部で内部生向けの指定学内IP特例があるケースを除き、全国一斉のTOEIC L&amp;R公開テストを受験する必要があります。</p>
+    </details>
+    <details>
+      <summary>難関大学院の理系院試でTOEICは何点くらい必要ですか？</summary>
+      <p>出願足切りがない場合でも得点換算されるケースが多く、旧帝大・東京科学大・早慶の理工系では700〜750点がひとつの安全圏、800点以上あると英語で大きくアドバンテージを取れる水準が一般的な目安です。</p>
+    </details>
+    <details>
+      <summary>院試のTOEICスコア有効期限はいつまでですか？</summary>
+      <p>多くの大学院で「出願期間（または試験日）から遡って過去2年以内」または「〇年〇月以降に実施された公開テスト」と指定されています。公式認定証の発行に試験日から約3〜4週間かかるため、出願締切の2〜3ヶ月前までに受験を終えるのが安全です。</p>
+    </details>
+  </section>
+
+  <nav class="seo-cluster" aria-label="大学院入試・TOEIC対策メニュー">
+    <p class="seo-cluster__title">院試・理系TOEIC対策メニュー</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>スコア目標・対策ガイド</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/toeic-rikei-shukatsu/">理系就活・大学院入試のTOEIC目安と両立法</a></li>
+          <li><a href="/toeic-730-guide/">TOEIC 730点攻略（必要正答数と勉強法）</a></li>
+          <li><a href="/toeic-800-guide/">TOEIC 800点・860点突破の勉強法</a></li>
+          <li><a href="/toeic-ip-test/">TOEIC IPテストと公開テストの違い</a></li>
+          <li><a href="/english-exam-fees/">英語資格の受験料比較（TOEIC vs TOEFL）</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>無料診断・スコアツール</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/?mode=quick">7分で今の実力を測る TOEIC無料診断</a></li>
+          <li><a href="/toeic-score-calculator/">TOEIC素点・スコア換算計算機</a></li>
+          <li><a href="/toeic-study-hours/">目標点までの必要勉強時間シミュレーター</a></li>
+          <li><a href="/admissions/">大学学部入試の英語資格 逆引き検索</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月15日</p>
+  <p>TOEIC®はETSの登録商標です。本ページの情報は各研究科の公開要項傾向を整理した非公式の参考情報であり、出願資格を保証するものではありません。必ず各大学院の最新募集要項をご確認ください。</p>
+  <a href="/admissions/">学部入試逆引きへ</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a>
+</footer>
+
+<script>
+(function () {
+  var PROGRAMS = [
+    {
+      group: 'top3', groupLabel: '東大院',
+      name: '東京大学大学院 工学系研究科',
+      status: 'partial', statusLabel: '一部専攻でTOEIC可（TOEFL主軸）',
+      ip: '不可（公開テストのみ）', expiry: '要項指定の過去2年目安', method: 'TOEFL iBT主軸・一部専攻でTOEIC/IELTS選択可',
+      targetMin: 750, targetHigh: 850,
+      note: 'マテリアル・精密・建築・社会基盤など一部専攻ではTOEIC L&R公開テストを選択可。化学生命など独自英語試験の専攻もあるため専攻別要項の確認が必須。',
+      official: 'https://www.t.u-tokyo.ac.jp/soe/admission/general', officialLabel: '東大工学系 入試公式ページ ↗'
+    },
+    {
+      group: 'top3', groupLabel: '東大院',
+      name: '東京大学大学院 新領域創成科学研究科',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可（専攻別）',
+      ip: '不可（公開テストのみ）', expiry: '日程別の指定年月以降（約2年）', method: 'TOEIC L&RまたはTOEFL iBTを得点換算',
+      targetMin: 730, targetHigh: 830,
+      note: '多くの専攻でTOEIC L&R公開テストまたはTOEFL iBTの提出が認められています。出願日程（夏・冬）ごとに有効な受験日カットラインが細かく指定されます。',
+      official: 'https://www.k.u-tokyo.ac.jp/exam/', officialLabel: '東大新領域 入試公式ページ ↗'
+    },
+    {
+      group: 'top3', groupLabel: '東大院',
+      name: '東京大学大学院 情報理工学系研究科',
+      status: 'ng', statusLabel: 'TOEIC不可（TOEFL iBT必須）',
+      ip: '不可（TOEIC自体が対象外）', expiry: 'TOEFL iBT テスト日基準', method: 'TOEFL iBT公式スコア（MyBest不可）',
+      targetMin: 0, targetHigh: 0,
+      note: '【要注意】TOEIC・IELTSは代替不可。TOEFL iBT（Home Edition含む）のTest Date Scoreの提出が必須です。情報理工志望は早めにTOEFL対策へ切り替えましょう。',
+      official: 'https://www.i.u-tokyo.ac.jp/edu/entra/', officialLabel: '東大情報理工 入試公式ページ ↗'
+    },
+    {
+      group: 'top3', groupLabel: '京大院',
+      name: '京都大学大学院 情報学研究科',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可',
+      ip: '不可（公開テストのみ）', expiry: '出願締切日の2年前以降', method: 'TOEIC L&RまたはTOEFL iBTを得点換算',
+      targetMin: 730, targetHigh: 830,
+      note: '公開テストの公式認定証またはデジタル公式認定証を提出。IPテスト・TOEFL ITPは対象外と明記されています。',
+      official: 'https://www.i.kyoto-u.ac.jp/admission/', officialLabel: '京大情報学 入試公式ページ ↗'
+    },
+    {
+      group: 'top3', groupLabel: '京大院',
+      name: '京都大学大学院 工学研究科',
+      status: 'partial', statusLabel: '専攻によりTOEIC/TOEFL指定',
+      ip: '原則不可（公開テスト必須）', expiry: '過去2年以内目安（要項指定）', method: '専攻ごとにTOEIC/TOEFL/独自試験が分岐',
+      targetMin: 730, targetHigh: 830,
+      note: '専攻によりTOEIC公開テスト提出、TOEFL iBT指定、または独自試験に分かれます。まずは志望専攻の募集要項で対象テストを確認してください。',
+      official: 'https://www.t.kyoto-u.ac.jp/ja/admissions/graduate', officialLabel: '京大工学研究科 入試公式ページ ↗'
+    },
+    {
+      group: 'top3', groupLabel: '東京科学大院',
+      name: '東京科学大学大学院 理工学系（旧・東京工業大学）',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可',
+      ip: '不可（公開テストのみ）', expiry: '出願/入試から遡って2年前以降', method: 'TOEIC L&R / TOEFL iBT等を英語得点へ換算',
+      targetMin: 730, targetHigh: 830,
+      note: '工学院・物質理工・情報理工など多くの系でTOEIC L&R公開テストが利用可能。募集要項に具体的な有効受験日（例：〇〇年6月以降）が指定されます。',
+      official: 'https://admissions.isct.ac.jp/', officialLabel: '東京科学大 入試公式ページ ↗'
+    },
+    {
+      group: 'imperial', groupLabel: '地方旧帝大院',
+      name: '大阪大学大学院 工学研究科・情報科学研究科',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可',
+      ip: '不可（公開テストのみ）', expiry: '要項指定の過去2年以内', method: 'TOEIC L&R / TOEFL iBT等を得点換算',
+      targetMin: 700, targetHigh: 800,
+      note: '公開テストの公式認定証（またはデジタル認定証）が必須。IPテストは無効となるため、出願前に公開テストを複数回受けておくのが鉄則です。',
+      official: 'https://www.eng.osaka-u.ac.jp/ja/entrance/', officialLabel: '阪大工学 入試公式ページ ↗'
+    },
+    {
+      group: 'imperial', groupLabel: '地方旧帝大院',
+      name: '東北大学大学院 工学研究科・情報科学研究科',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可',
+      ip: '不可（公開テストのみ）', expiry: '要項指定の受験期間内', method: 'TOEIC L&R / TOEFL iBT等を得点換算',
+      targetMin: 700, targetHigh: 800,
+      note: 'TOEIC公開テストまたはTOEFL iBTの提出が基本。TOEIC IPやTOEFL ITPなどの団体試験は原則対象外です。',
+      official: 'https://www.eng.tohoku.ac.jp/admission/', officialLabel: '東北大工学 入試公式ページ ↗'
+    },
+    {
+      group: 'imperial', groupLabel: '地方旧帝大院',
+      name: '名古屋大学大学院 工学研究科・情報学研究科',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可',
+      ip: '不可（公開テストのみ）', expiry: '要項指定の基準日以降（約2年）', method: 'TOEIC L&R / TOEFL等を得点換算',
+      targetMin: 700, targetHigh: 800,
+      note: '「〇年6月1日以降実施」のように具体的な下限日が指定されます。推薦・筆記免除狙いの場合はさらに提出期限が早まる点に注意。',
+      official: 'https://www.engg.nagoya-u.ac.jp/exam/', officialLabel: '名大工学 入試公式ページ ↗'
+    },
+    {
+      group: 'imperial', groupLabel: '地方旧帝大院',
+      name: '九州大学大学院 工学府・システム情報科学府',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可',
+      ip: '不可（公開テストのみ）', expiry: '試験日（または出願初日）から過去2年以内', method: 'TOEIC L&R / TOEFL等を得点換算',
+      targetMin: 680, targetHigh: 780,
+      note: '募集要項に「TOEIC IP・カレッジTOEIC等の団体受験は認められない」と明記。過去2年以内の公開テストを準備しましょう。',
+      official: 'https://www.eng.kyushu-u.ac.jp/entrance/', officialLabel: '九大工学府 入試公式ページ ↗'
+    },
+    {
+      group: 'sokei', groupLabel: '早慶院',
+      name: '早稲田大学大学院 基幹理工・創造理工・先進理工学研究科',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可（基準点あり）',
+      ip: '不可（公開テストのみ）', expiry: '出願開始日の2年前以降', method: '出願基準（例：550点以上等）＋英語評価',
+      targetMin: 650, targetHigh: 780,
+      note: '専攻により出願最低基準（例：TOEIC 550点以上等）やIIBC経由のスコア提出手続きが指定されます。IPテストは全面不可。',
+      official: 'https://www.waseda.jp/fsci/admissions_gs/', officialLabel: '早稲田理工 院試公式ページ ↗'
+    },
+    {
+      group: 'sokei', groupLabel: '早慶院',
+      name: '慶應義塾大学大学院 理工学研究科',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可（内部IP特例あり）',
+      ip: '外部生は不可／内部向け指定学内IP特例あり', expiry: '要項指定の有効期間内（約2年目安）', method: 'TOEIC / TOEFL等の英語スコア提出',
+      targetMin: 700, targetHigh: 800,
+      note: '慶應内部生向けに指定回の学内IPテストを認める特例がありますが、他大学からの外部受験生はTOEIC公開テストまたはTOEFL等の提出が基本です。',
+      official: 'https://www.st.keio.ac.jp/admissions/', officialLabel: '慶應理工 入試公式ページ ↗'
+    },
+    {
+      group: 'march', groupLabel: 'MARCH院',
+      name: '明治大学・青山学院大学 理工学研究科',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可（方式別）',
+      ip: '原則不可（公開テスト推奨）', expiry: '出願締切から過去2年以内目安', method: '外部スコア提出または独自英語試験の選択・換算',
+      targetMin: 600, targetHigh: 730,
+      note: '一般選抜や推薦・内部進学で英語外部スコア提出（または免除・加点）を活用可能。IPテスト不可の方式が多いため公開テストでの取得が安全です。',
+      official: 'https://www.meiji.ac.jp/sst/grad/', officialLabel: '明治大 理工学研究科公式 ↗'
+    },
+    {
+      group: 'march', groupLabel: 'MARCH院',
+      name: '中央大学・法政大学・立教大学 理工・理学系研究科',
+      status: 'ok', statusLabel: 'TOEIC公開テスト可（専攻別）',
+      ip: '原則不可（一部学内規定を除く）', expiry: '出願締切から過去2年以内目安', method: '英語スコア提出・換算または独自試験',
+      targetMin: 600, targetHigh: 730,
+      note: '専攻・入試区分によりTOEIC L&R公開テストのスコア提出で英語試験を代替・加点できます。600点以上を基礎に700点台あると安心です。',
+      official: 'https://www.chuo-u.ac.jp/academics/graduateschool/science/', officialLabel: '中央大 理工学研究科公式 ↗'
+    }
+  ];
+
+  var scoreRange = document.getElementById('gt-score');
+  var scoreNum = document.getElementById('gt-score-num');
+  var qEl = document.getElementById('gt-q');
+  var countEl = document.getElementById('gt-count');
+  var listEl = document.getElementById('gt-list');
+  var activeGroup = 'all';
+
+  function clampScore(v) {
+    v = Number(v);
+    if (!Number.isFinite(v)) return 730;
+    return Math.max(300, Math.min(990, Math.round(v / 5) * 5));
+  }
+
+  function render() {
+    var score = clampScore(scoreRange.value);
+    scoreRange.value = scoreNum.value = score;
+    var q = (qEl.value || '').trim().toLowerCase();
+
+    var filtered = PROGRAMS.filter(function (p) {
+      if (activeGroup !== 'all' && p.group !== activeGroup) return false;
+      if (q) {
+        var hay = (p.name + ' ' + p.groupLabel + ' ' + p.ip + ' ' + p.method + ' ' + p.note).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    countEl.textContent = filtered.length + '件の研究科・専攻群を表示中（現在スコア：' + score + '点）';
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="gt-card"><p class="gt-note">条件に一致する研究科が見つかりませんでした。検索キーワードを変えるか「すべて」タブを選択してください。</p></div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(function (p) {
+      var statusCls = p.status === 'ok' ? 'is-ok' : (p.status === 'partial' ? 'is-amber' : 'is-ng');
+      var fitBadge = '';
+      if (p.status === 'ng') {
+        fitBadge = '<span class="gt-badge is-ng">TOEFL iBT対策が必要</span>';
+      } else if (score >= p.targetHigh) {
+        fitBadge = '<span class="gt-badge is-blue">英語で大きく有利（目安 ' + p.targetHigh + '点+ 到達）</span>';
+      } else if (score >= p.targetMin) {
+        fitBadge = '<span class="gt-badge is-ok">標準〜安全圏目安（' + p.targetMin + '点+）</span>';
+      } else {
+        fitBadge = '<span class="gt-badge is-amber">目安 ' + p.targetMin + '点まであと +' + (p.targetMin - score) + '点</span>';
+      }
+
+      return '<article class="gt-card' + (p.status === 'ng' ? ' is-warn' : '') + '">' +
+        '<div class="gt-card__head">' +
+          '<div><span class="gt-card__group">' + p.groupLabel + '</span><h3 class="gt-card__title">' + p.name + '</h3></div>' +
+          '<div class="gt-badges"><span class="gt-badge ' + statusCls + '">' + p.statusLabel + '</span>' + fitBadge + '</div>' +
+        '</div>' +
+        '<dl class="gt-meta">' +
+          '<div><dt>TOEIC IPテスト</dt><dd>' + p.ip + '</dd></div>' +
+          '<div><dt>有効期限の目安</dt><dd>' + p.expiry + '</dd></div>' +
+          '<div><dt>換算・評価方式</dt><dd>' + p.method + '</dd></div>' +
+        '</dl>' +
+        '<p class="gt-note">' + p.note + '</p>' +
+        '<div class="gt-foot">' +
+          '<a href="' + p.official + '" target="_blank" rel="noopener noreferrer">' + p.officialLabel + '</a>' +
+          '<a href="/?mode=quick">今のTOEIC予想点を7分で測る →</a>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  scoreRange.addEventListener('input', function () { scoreNum.value = scoreRange.value; render(); });
+  scoreNum.addEventListener('change', function () { scoreRange.value = clampScore(scoreNum.value); render(); });
+  qEl.addEventListener('input', render);
+  document.querySelectorAll('.gt-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      activeGroup = tab.getAttribute('data-group');
+      document.querySelectorAll('.gt-tab').forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
+</body>
+</html>

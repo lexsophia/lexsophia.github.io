@@ -72,6 +72,7 @@
 - [TOEICを履歴書に書けるのは何点から？書くなら600点・武器は730点の理由と書き方](https://mylexsophia.com/toeic-resume-score/)
 - [TOEICの履歴書・ESの正しい書き方｜正式名称・取得年月・IPテスト・有効期限まで解説](https://mylexsophia.com/toeic-resume/)
 - [理系就活・大学院入試のTOEIC目安は何点？研究と両立して600〜730点を取る方法](https://mylexsophia.com/toeic-rikei-shukatsu/)
+- [大学院入試のTOEIC逆引き検索｜旧帝大・東科学大・早慶](https://mylexsophia.com/admissions/grad-toeic/): 東大・京大・東京科学大・地方旧帝大・早慶・MARCHの主要研究科のTOEIC利用可否・IPテスト可否・有効期限・換算傾向を逆引き検索
 - [就活のTOEICはいつまでに取るべき？夏インターン・3月本選考からの逆算スケジュール](https://mylexsophia.com/toeic-shukatsu-schedule/)
 - [就活TOEICは何点必要？企業・業界検索と学習目標](https://mylexsophia.com/shukatsu-toeic/)
 - [総合商社・専門商社の就活TOEIC目標と対策](https://mylexsophia.com/shukatsu-toeic/shosha/)
