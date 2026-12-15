@@ -1176,7 +1176,7 @@ function answerDailyQuiz(chosenIdx, persistAndRecord = true) {
   });
 
   const isCorrect = chosenIdx === q.answer;
-  $('daily-quiz-owl').src = isCorrect ? 'img/owl-amber.png' : 'img/owl-violet.png';
+  $('daily-quiz-owl').src = isCorrect ? 'img/owl-amber.png' : 'img/owl-pink-oops.png';
 
 
   const fb = $('daily-quiz-feedback');
@@ -5107,6 +5107,11 @@ function renderWeakResults(result, totalSeconds) {
   relatedButton.onclick = related ? () => startListeningPractice(related.part, [related], { selfAnalysisPractice: true, relatedPractice: true }) : null;
   $('weak-back-to-analysis').hidden = !state.selfAnalysisPractice;
   $('weak-correct').innerHTML = `${result.correct} <small>/ ${total}</small>`;
+  const weakOwl = document.querySelector('.weak-result-card__owl');
+  if (weakOwl) {
+    const isOops = total > 0 && (result.correct / total) < 0.5;
+    weakOwl.src = isOops ? 'img/owl-pink-oops.png' : 'img/owl-amber.png';
+  }
   if (state.isQuickReview) trackReturnReview('complete');
   const nextQuick = state.isQuickReview ? selectQuickReviewMeta(getHistory()[0]) : { questions: [], hasPastFallback: false };
   const nextQuickCount = nextQuick.questions.length;
@@ -6474,7 +6479,10 @@ function checkListeningPractice() {
   $('lp-relisten').hidden = q.part > 4;
   if ($('lp-speed-bar')) $('lp-speed-bar').hidden = q.part > 4;
   const fbOwl = $('lp-feedback-owl');
-  if (fbOwl) fbOwl.src = q.part <= 4 ? 'img/owl-blue.png' : 'img/owl-pink.png';
+  if (fbOwl) {
+    const hasMiss = set.some((item, offset) => state.responses[state.index + offset]?.choice !== item.answer);
+    fbOwl.src = q.part <= 4 ? 'img/owl-blue.png' : (hasMiss ? 'img/owl-pink-oops.png' : 'img/owl-pink.png');
+  }
   stopSpeech();
   $('lp-feedback-body').innerHTML = set.map((item,offset)=>practiceReviewHtml(item,state.index+offset)).join('');
   if (typeof renderShadowingGym === 'function') renderShadowingGym('lp-shadow-gym', q);
@@ -7807,7 +7815,7 @@ function finishSprint() {
 
   let rank = 'C';
   let comment = 'まずは品詞・動詞の形を「全文和訳せず空欄前後で即決」する型を身につけましょう！';
-  let owl = 'img/owl-blue.png';
+  let owl = 'img/owl-pink-oops.png';
   if (correct >= 9 && avgSec <= 14) {
     rank = 'S';
     comment = '圧巻のSランク！本番860点超ペースのスピード＆精度です！';
