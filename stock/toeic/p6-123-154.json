@@ -1,0 +1,1027 @@
+{
+ "meta": {
+  "part": 6,
+  "ids": "p6-123..p6-154",
+  "count": 32,
+  "created": "2026-12-15",
+  "note": "TOEIC Part 6 stock (8 passages x 4 questions); not for production without leader instruction"
+ },
+ "passages": {
+  "p6_garden_plot": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Willow Creek Garden Association\nTo: Garden Members\nSubject: Renewal of garden plots",
+   "body": "Dear Garden Members,\n\nThank you for another successful growing season at Willow Creek Community Garden. If you would like to keep your current plot for next year, please [123] the renewal form and return it to the garden office by March 1.\n\n[124]\n\nPlots that are not renewed by the deadline will be offered to people on the waiting list. [125], we recommend that you submit your form as early as possible. If you have questions about plot fees, please contact the association office at 555-0184. To reserve a plot for the coming season, members must [126] a deposit of $20 with the form.\n\nSincerely,\nThe Willow Creek Garden Association"
+  },
+  "p6_conference_booking": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Harborview Hotel Events Team\nTo: Ms. Alvarez\nSubject: Confirmation of your conference room reservation",
+   "body": "Dear Ms. Alvarez,\n\nThank you for reserving the Maple Room at the Harborview Hotel for your company's annual meeting on June 14. The room will be available [127] 8:00 A.M., and our staff will arrange the chairs and tables before your group arrives.\n\n[128]\n\nPlease note that outside food is not permitted in the conference rooms. [129], you may order refreshments from our catering menu at any time during the event. To confirm the final number of attendees, please reply to this e-mail [130] June 7.\n\nBest regards,\nHarborview Hotel Events Team"
+  },
+  "p6_clinic_hours": {
+   "part": 6,
+   "type": "announcement",
+   "header": "Brightpath Dental Clinic — Notice to Patients",
+   "body": "Beginning April 1, our clinic will extend its evening hours on Tuesdays and Thursdays. On those days, appointments will be available until 8:00 P.M. instead of 6:00 P.M.\n\n[131]\n\nPatients who already have appointments [132] for April will not be affected by this change. [133], anyone who wishes to move an appointment to an evening slot may call the front desk. We appreciate your [134] as we work to make our services more convenient.\n\nBrightpath Dental Clinic"
+  },
+  "p6_courier_delay": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Swiftline Courier Service\nTo: Mr. Bennett\nSubject: Delay in the delivery of your package",
+   "body": "Dear Mr. Bennett,\n\nWe are sorry to inform you that your package, which was scheduled to arrive today, has been delayed because of severe weather along the delivery route. It is now expected to reach you [135] Friday afternoon.\n\n[136]\n\nYou do not need to be at home to receive the package, as our driver will leave it in a secure location. [137], if you would prefer to pick it up at our local office, you may arrange to do so on our website. We apologize for any [138] this delay may cause.\n\nSincerely,\nSwiftline Courier Service"
+  },
+  "p6_parking_permit": {
+   "part": 6,
+   "type": "memo",
+   "header": "To: All Employees\nSubject: Parking permit renewal",
+   "body": "All parking permits for the company lot will expire on December 31. Employees who wish to continue parking on site must [139] for a new permit through the employee portal by December 15.\n\n[140]\n\nThe new permits will be distributed during the last week of December. [141], employees who do not renew will need to use the public parking garage on Elm Street beginning January 1. Questions about permit fees should be [142] to the Facilities office.\n\nFacilities Management"
+  },
+  "p6_cooking_class": {
+   "part": 6,
+   "type": "announcement",
+   "header": "Riverside Community Center — Evening Cooking Classes",
+   "body": "We are pleased to announce that a new series of evening cooking classes will begin at the Riverside Community Center on September 9. Each class will focus on a different [143], such as fresh pasta, seasonal soups, or homemade bread.\n\n[144]\n\nBecause class sizes are limited to twelve participants, early registration is strongly recommended. Registration will close one week before each class begins. [145], late registrations cannot be accepted. All ingredients and cooking equipment will be [146] by the center, so participants do not need to bring anything.\n\nRiverside Community Center"
+  },
+  "p6_museum_membership": {
+   "part": 6,
+   "type": "letter",
+   "header": "From: Northfield Museum of Art\nTo: Ms. Chen\nSubject: Renewal of your museum membership",
+   "body": "Dear Ms. Chen,\n\nThank you for being a member of the Northfield Museum of Art. Your membership will expire on May 31, and we hope you will [147] it for another year.\n\n[148]\n\nMembers receive free admission to all exhibitions, as well as discounts at the museum shop and café. [149], members are invited to special preview events before new exhibitions open to the public. To renew, simply complete the enclosed form and return it in the [150] envelope.\n\nSincerely,\nNorthfield Museum of Art"
+  },
+  "p6_volunteer_training": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Harbor City Food Bank\nTo: New Volunteers\nSubject: Required training session",
+   "body": "Dear New Volunteers,\n\nWelcome to the Harbor City Food Bank. Before you begin your first shift, you are required to attend a short training session [151] safety procedures and food handling.\n\n[152]\n\nTraining sessions are held every Saturday morning at 10:00 A.M. in the main warehouse. [153], volunteers who cannot attend on Saturday may join the Wednesday evening session instead. Please bring a photo ID with you so that we can [154] your registration.\n\nThank you for your support,\nHarbor City Food Bank"
+  }
+ },
+ "passageTranslations": {
+  "p6_garden_plot": {
+   "sections": [
+    {
+     "header": "差出人: Willow Creek Garden Association\n宛先: 庭園メンバー\n件名: 庭園区画の更新について",
+     "body": "庭園メンバーの皆さま\n\nWillow Creek Community Garden での今年の栽培シーズンも成功に終わり、ありがとうございました。来年も現在の区画を使い続けたい場合は、更新申込書を[123]、3月1日までに庭園事務所へご返送ください。\n\n[124]\n\n期限までに更新されなかった区画は、順番待ちの方々に提供されます。[125]、できるだけ早めに申込書を提出することをおすすめします。区画料金についてご質問がある場合は、協会事務所（555-0184）へご連絡ください。来シーズンの区画を予約するには、申込書と一緒に20ドルの保証金を[126]必要があります。\n\nよろしくお願いいたします。\nThe Willow Creek Garden Association"
+    }
+   ]
+  },
+  "p6_conference_booking": {
+   "sections": [
+    {
+     "header": "差出人: Harborview Hotel イベントチーム\n宛先: Alvarez 様\n件名: 会議室予約の確認",
+     "body": "Alvarez 様\n\n6月14日の貴社の年次会議のため、Harborview Hotel の Maple Room をご予約いただきありがとうございます。会議室は午前8時[127]ご利用いただけます。皆さまの到着前に、スタッフが椅子とテーブルを配置いたします。\n\n[128]\n\n会議室への飲食物の持ち込みはご遠慮いただいております。[129]、イベント中いつでもケータリングメニューから軽食をご注文いただけます。最終的な参加者数を確認するため、6月7日[130]このメールへご返信ください。\n\nよろしくお願いいたします。\nHarborview Hotel イベントチーム"
+    }
+   ]
+  },
+  "p6_clinic_hours": {
+   "sections": [
+    {
+     "header": "Brightpath Dental Clinic — 患者の皆さまへのお知らせ",
+     "body": "4月1日より、当クリニックは火曜日と木曜日の夜間診療時間を延長いたします。その両日は、午後6時ではなく午後8時まで予約が可能になります。\n\n[131]\n\nすでに4月の予約を[132]患者さまは、この変更の影響を受けません。[133]、予約を夜間の枠へ変更したい方は、受付へお電話いただけます。より便利なサービスを目指す取り組みへのご[134]に感謝いたします。\n\nBrightpath Dental Clinic"
+    }
+   ]
+  },
+  "p6_courier_delay": {
+   "sections": [
+    {
+     "header": "差出人: Swiftline Courier Service\n宛先: Bennett 様\n件名: お荷物の配達遅延について",
+     "body": "Bennett 様\n\n本日到着予定だったお荷物が、配達経路上の悪天候のため遅延していることをお知らせいたします。現在、金曜日の午後[135]お届けできる見込みです。\n\n[136]\n\nドライバーが安全な場所に置いていきますので、受け取りのために在宅していただく必要はありません。[137]、地元の営業所での受け取りをご希望の場合は、ウェブサイトで手続きできます。この遅延によりご[138]をおかけすることをお詫びいたします。\n\nよろしくお願いいたします。\nSwiftline Courier Service"
+    }
+   ]
+  },
+  "p6_parking_permit": {
+   "sections": [
+    {
+     "header": "宛先: 全従業員\n件名: 駐車許可証の更新",
+     "body": "会社の駐車場の許可証はすべて12月31日に期限切れとなります。敷地内への駐車を続けたい従業員は、12月15日までに従業員ポータルから新しい許可証を[139]必要があります。\n\n[140]\n\n新しい許可証は12月の最終週に配布されます。[141]、更新しない従業員は1月1日から Elm Street の公共駐車場を利用する必要があります。許可証料金に関する質問は、施設管理オフィスへ[142]ください。\n\n施設管理部"
+    }
+   ]
+  },
+  "p6_cooking_class": {
+   "sections": [
+    {
+     "header": "Riverside Community Center — 夜間料理教室",
+     "body": "9月9日より、Riverside Community Center で新しい夜間料理教室シリーズを開始いたします。各クラスでは、生パスタ、季節のスープ、手作りパンなど、異なる[143]に焦点を当てます。\n\n[144]\n\n各クラスの定員は12名のため、早めの登録を強くおすすめします。登録は各クラス開始の1週間前に締め切られます。[145]、遅れての登録は受け付けられません。材料と調理器具はすべてセンターが[146]ため、参加者が持参する必要はありません。\n\nRiverside Community Center"
+    }
+   ]
+  },
+  "p6_museum_membership": {
+   "sections": [
+    {
+     "header": "差出人: Northfield Museum of Art\n宛先: Chen 様\n件名: 美術館会員資格の更新について",
+     "body": "Chen 様\n\nNorthfield Museum of Art の会員でいていただきありがとうございます。会員資格は5月31日に期限切れとなります。もう1年[147]いただければ幸いです。\n\n[148]\n\n会員はすべての展覧会に無料で入場でき、ミュージアムショップとカフェで割引を受けられます。[149]、会員は新しい展覧会の一般公開前に、特別プレビューイベントへ招待されます。更新するには、同封の申込書に記入し、[150]封筒でご返送ください。\n\nよろしくお願いいたします。\nNorthfield Museum of Art"
+    }
+   ]
+  },
+  "p6_volunteer_training": {
+   "sections": [
+    {
+     "header": "差出人: Harbor City Food Bank\n宛先: 新規ボランティアの皆さま\n件名: 必須研修について",
+     "body": "新規ボランティアの皆さま\n\nHarbor City Food Bank へようこそ。最初のシフトを始める前に、安全手順と食品の取り扱いを[151]短い研修への参加が必要です。\n\n[152]\n\n研修は毎週土曜日の午前10時にメイン倉庫で行われます。[153]、土曜日に参加できないボランティアは、代わりに水曜日の夜の研修に参加できます。登録を[154]ため、写真付き身分証明書をお持ちください。\n\nご支援ありがとうございます。\nHarbor City Food Bank"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "p6-123",
+   "part": 6,
+   "passageId": "p6_garden_plot",
+   "blank": 123,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (123).",
+   "choices": [
+    "complete",
+    "completes",
+    "completing",
+    "completed"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-124",
+   "part": 6,
+   "passageId": "p6_garden_plot",
+   "blank": 124,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (124).",
+   "choices": [
+    "The office is open on weekdays from 9:00 A.M. to 4:00 P.M.",
+    "Last summer, tomatoes were the most popular crop in the garden.",
+    "Garden tools must be returned to the shed after each use.",
+    "Watering schedules may change during periods of dry weather."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-125",
+   "part": 6,
+   "passageId": "p6_garden_plot",
+   "blank": 125,
+   "focus": "transition words",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (125).",
+   "choices": [
+    "However",
+    "Therefore",
+    "Meanwhile",
+    "Instead"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-126",
+   "part": 6,
+   "passageId": "p6_garden_plot",
+   "blank": 126,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (126).",
+   "choices": [
+    "include",
+    "includes",
+    "including",
+    "included"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-127",
+   "part": 6,
+   "passageId": "p6_conference_booking",
+   "blank": 127,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (127).",
+   "choices": [
+    "since",
+    "until",
+    "from",
+    "during"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-128",
+   "part": 6,
+   "passageId": "p6_conference_booking",
+   "blank": 128,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (128).",
+   "choices": [
+    "Our fitness center is open to hotel guests twenty-four hours a day.",
+    "The hotel swimming pool will be closed for maintenance in July.",
+    "Breakfast is served in the restaurant on the first floor.",
+    "A projector and screen are included in the rental fee."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-129",
+   "part": 6,
+   "passageId": "p6_conference_booking",
+   "blank": 129,
+   "focus": "transition words",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (129).",
+   "choices": [
+    "Therefore",
+    "Meanwhile",
+    "However",
+    "Similarly"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-130",
+   "part": 6,
+   "passageId": "p6_conference_booking",
+   "blank": 130,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (130).",
+   "choices": [
+    "at",
+    "by",
+    "since",
+    "among"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-131",
+   "part": 6,
+   "passageId": "p6_clinic_hours",
+   "blank": 131,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (131).",
+   "choices": [
+    "Parking validation is available at the reception desk.",
+    "The new schedule is intended to help patients who cannot visit during regular working hours.",
+    "Please bring your insurance card to every appointment.",
+    "Reminder calls are made one day before each appointment."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-132",
+   "part": 6,
+   "passageId": "p6_clinic_hours",
+   "blank": 132,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (132).",
+   "choices": [
+    "scheduling",
+    "schedules",
+    "scheduled",
+    "schedule"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-133",
+   "part": 6,
+   "passageId": "p6_clinic_hours",
+   "blank": 133,
+   "focus": "transition words",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (133).",
+   "choices": [
+    "However",
+    "Otherwise",
+    "Instead",
+    "In addition"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-134",
+   "part": 6,
+   "passageId": "p6_clinic_hours",
+   "blank": 134,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (134).",
+   "choices": [
+    "patience",
+    "patiently",
+    "patients",
+    "patient"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-135",
+   "part": 6,
+   "passageId": "p6_courier_delay",
+   "blank": 135,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (135).",
+   "choices": [
+    "until",
+    "by",
+    "at",
+    "since"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-136",
+   "part": 6,
+   "passageId": "p6_courier_delay",
+   "blank": 136,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (136).",
+   "choices": [
+    "You can check the updated delivery time at any time by entering your tracking number on our website.",
+    "Our company was founded more than thirty years ago.",
+    "Gift wrapping is available for an additional fee.",
+    "Please recycle the packaging materials after opening your package."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-137",
+   "part": 6,
+   "passageId": "p6_courier_delay",
+   "blank": 137,
+   "focus": "transition words",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (137).",
+   "choices": [
+    "Therefore",
+    "For example",
+    "However",
+    "Meanwhile"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-138",
+   "part": 6,
+   "passageId": "p6_courier_delay",
+   "blank": 138,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (138).",
+   "choices": [
+    "inconvenient",
+    "inconvenience",
+    "inconveniently",
+    "inconveniences"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-139",
+   "part": 6,
+   "passageId": "p6_parking_permit",
+   "blank": 139,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (139).",
+   "choices": [
+    "applies",
+    "applying",
+    "applied",
+    "apply"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-140",
+   "part": 6,
+   "passageId": "p6_parking_permit",
+   "blank": 140,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (140).",
+   "choices": [
+    "The cafeteria will offer a special menu during the holiday season.",
+    "Office meeting rooms can be reserved through the same portal.",
+    "Please remember to turn off the lights when leaving the office.",
+    "The application takes only a few minutes and requires your employee ID number."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-141",
+   "part": 6,
+   "passageId": "p6_parking_permit",
+   "blank": 141,
+   "focus": "transition words",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (141).",
+   "choices": [
+    "On the other hand",
+    "Therefore",
+    "Similarly",
+    "For example"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-142",
+   "part": 6,
+   "passageId": "p6_parking_permit",
+   "blank": 142,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (142).",
+   "choices": [
+    "direction",
+    "directs",
+    "directed",
+    "directing"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-143",
+   "part": 6,
+   "passageId": "p6_cooking_class",
+   "blank": 143,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (143).",
+   "choices": [
+    "topics",
+    "topical",
+    "topic",
+    "topically"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-144",
+   "part": 6,
+   "passageId": "p6_cooking_class",
+   "blank": 144,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (144).",
+   "choices": [
+    "An art exhibition will be held in the main hall next month.",
+    "Classes will meet every Tuesday from 6:30 P.M. to 8:30 P.M. for six weeks.",
+    "The center parking lot will be repaved in October.",
+    "Refunds are available up to three days before the first class."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-145",
+   "part": 6,
+   "passageId": "p6_cooking_class",
+   "blank": 145,
+   "focus": "transition words",
+   "skill": "reading",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (145).",
+   "choices": [
+    "However",
+    "Meanwhile",
+    "Therefore",
+    "Instead"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-146",
+   "part": 6,
+   "passageId": "p6_cooking_class",
+   "blank": 146,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (146).",
+   "choices": [
+    "provide",
+    "providing",
+    "provides",
+    "provided"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-147",
+   "part": 6,
+   "passageId": "p6_museum_membership",
+   "blank": 147,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (147).",
+   "choices": [
+    "renewing",
+    "renew",
+    "renewed",
+    "renews"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-148",
+   "part": 6,
+   "passageId": "p6_museum_membership",
+   "blank": 148,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (148).",
+   "choices": [
+    "This spring, the museum will present a major exhibition of landscape paintings from the nineteenth century.",
+    "The museum café has recently added several new desserts to its menu.",
+    "Visitors are asked not to touch the artworks on display.",
+    "Lost items are kept at the information desk for thirty days."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-149",
+   "part": 6,
+   "passageId": "p6_museum_membership",
+   "blank": 149,
+   "focus": "transition words",
+   "skill": "reading",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (149).",
+   "choices": [
+    "However",
+    "In addition",
+    "Instead",
+    "Otherwise"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-150",
+   "part": 6,
+   "passageId": "p6_museum_membership",
+   "blank": 150,
+   "focus": "word forms",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (150).",
+   "choices": [
+    "enclosing",
+    "enclose",
+    "encloses",
+    "enclosed"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-151",
+   "part": 6,
+   "passageId": "p6_volunteer_training",
+   "blank": 151,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (151).",
+   "choices": [
+    "covered",
+    "covers",
+    "covering",
+    "cover"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-152",
+   "part": 6,
+   "passageId": "p6_volunteer_training",
+   "blank": 152,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (152).",
+   "choices": [
+    "Donations of canned food are accepted at the front entrance.",
+    "The food bank will be closed during the winter holidays.",
+    "Free parking is available behind the warehouse.",
+    "The session lasts about one hour and includes a tour of the facility."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-153",
+   "part": 6,
+   "passageId": "p6_volunteer_training",
+   "blank": 153,
+   "focus": "transition words",
+   "skill": "reading",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (153).",
+   "choices": [
+    "However",
+    "Therefore",
+    "Similarly",
+    "For example"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-154",
+   "part": 6,
+   "passageId": "p6_volunteer_training",
+   "blank": 154,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (154).",
+   "choices": [
+    "confirms",
+    "confirming",
+    "confirmed",
+    "confirm"
+   ],
+   "answer": 3
+  }
+ ],
+ "translations": {
+  "p6-123": {
+   "text": "空欄(123)に最も適した語句を選んでください。",
+   "choices": [
+    "記入する（原形）",
+    "記入する（三単現）",
+    "記入している",
+    "記入した"
+   ],
+   "explanation": "please の後ろには動詞の原形が来るため complete が正解。completes は三単現、completing は動名詞・現在分詞、completed は過去形で、いずれも please の直後には置けない。"
+  },
+  "p6-124": {
+   "text": "空欄(124)に最も適した語句を選んでください。",
+   "choices": [
+    "事務所は平日の午前9時から午後4時まで開いています。",
+    "昨夏、庭園で最も人気のあった作物はトマトでした。",
+    "園芸道具は使用後、毎回小屋に戻さなければなりません。",
+    "乾燥した時期には水やりの日程が変わることがあります。"
+   ],
+   "explanation": "直前で申込書を事務所へ返すよう案内しているため、事務所の営業時間を伝える文が最も自然につながる。作物の人気、道具の返却、水やりの日程は、更新手続きの流れとは関係がない。"
+  },
+  "p6-125": {
+   "text": "空欄(125)に最も適した語句を選んでください。",
+   "choices": [
+    "しかし",
+    "したがって",
+    "その間に",
+    "代わりに"
+   ],
+   "explanation": "期限を過ぎると区画が順番待ちの人に回るという前文を受けて、早めの提出を勧める結論につなぐため Therefore（したがって）が正解。However は逆接、Meanwhile は同時進行、Instead は代替を表し、ここでの因果関係に合わない。"
+  },
+  "p6-126": {
+   "text": "空欄(126)に最も適した語句を選んでください。",
+   "choices": [
+    "同封する・含める（原形）",
+    "含める（三単現）",
+    "含めて",
+    "含めた"
+   ],
+   "explanation": "must の後ろには動詞の原形 include が必要で、「保証金を同封する」という意味になる。includes は三単現、including は分詞、included は過去形で助動詞の後ろには置けない。"
+  },
+  "p6-127": {
+   "text": "空欄(127)に最も適した語句を選んでください。",
+   "choices": [
+    "〜以来",
+    "〜まで",
+    "〜から",
+    "〜の間"
+   ],
+   "explanation": "「午前8時から利用できる」という開始時刻を表すため from が正解。since は過去の起点から現在まで、until は終了時点、during は期間を表し、開始時刻の表現には合わない。"
+  },
+  "p6-128": {
+   "text": "空欄(128)に最も適した語句を選んでください。",
+   "choices": [
+    "フィットネスセンターは宿泊客に24時間ご利用いただけます。",
+    "ホテルのプールは7月にメンテナンスのため閉鎖されます。",
+    "朝食は1階のレストランで提供されます。",
+    "プロジェクターとスクリーンはレンタル料金に含まれています。"
+   ],
+   "explanation": "会議室の予約確認という文脈では、会議設備が料金に含まれることを伝える文が最も適切。フィットネスセンター、プール、朝食の案内は会議室利用の説明とは関係がない。"
+  },
+  "p6-129": {
+   "text": "空欄(129)に最も適した語句を選んでください。",
+   "choices": [
+    "したがって",
+    "その間に",
+    "しかしながら",
+    "同様に"
+   ],
+   "explanation": "飲食物の持ち込みは不可だが、ケータリングは注文できるという対比を示すため However が正解。Therefore は結論、Meanwhile は同時進行、Similarly は類似を表し、対比の関係に合わない。"
+  },
+  "p6-130": {
+   "text": "空欄(130)に最も適した語句を選んでください。",
+   "choices": [
+    "〜に（時刻）",
+    "〜までに",
+    "〜以来",
+    "〜の間で"
+   ],
+   "explanation": "「6月7日までに返信する」という期限を表すため by が正解。at は時刻、since は起点、among は「〜の間で」を表し、期限の表現には使えない。"
+  },
+  "p6-131": {
+   "text": "空欄(131)に最も適した語句を選んでください。",
+   "choices": [
+    "駐車券の認証は受付で受けられます。",
+    "新しい日程は、通常の勤務時間内に来院できない患者さまを支援するためのものです。",
+    "毎回の予約には保険証をお持ちください。",
+    "予約の前日に確認のお電話をいたします。"
+   ],
+   "explanation": "夜間診療を延長する理由を説明する文が、変更内容の直後に最も自然に入る。駐車、保険証、確認電話の案内は、時間延長の理由とは関係がない。"
+  },
+  "p6-132": {
+   "text": "空欄(132)に最も適した語句を選んでください。",
+   "choices": [
+    "予定している",
+    "予定する（三単現）",
+    "予定された",
+    "予定する（原形）"
+   ],
+   "explanation": "have appointments scheduled for April（4月に予定された予約がある）という形で、過去分詞 scheduled が appointments を後ろから修飾する。scheduling・schedules・schedule はこの位置で名詞を修飾できない。"
+  },
+  "p6-133": {
+   "text": "空欄(133)に最も適した語句を選んでください。",
+   "choices": [
+    "しかし",
+    "そうでなければ",
+    "代わりに",
+    "さらに"
+   ],
+   "explanation": "既存の予約は影響を受けないことに加え、変更も可能であることを追加するため In addition が正解。However は逆接、Otherwise は条件、Instead は代替を表し、情報の追加には合わない。"
+  },
+  "p6-134": {
+   "text": "空欄(134)に最も適した語句を選んでください。",
+   "choices": [
+    "忍耐・ご理解",
+    "辛抱強く",
+    "患者たち",
+    "患者／辛抱強い"
+   ],
+   "explanation": "your の後ろには名詞が必要で、「ご理解に感謝する」という意味の patience が正解。patiently は副詞、patients は「患者たち」で文意に合わず、patient は名詞では「患者」、形容詞では「辛抱強い」でここには入らない。"
+  },
+  "p6-135": {
+   "text": "空欄(135)に最も適した語句を選んでください。",
+   "choices": [
+    "〜までずっと",
+    "〜までに",
+    "〜に（時刻）",
+    "〜以来"
+   ],
+   "explanation": "「金曜日の午後までにお届けする」という到着期限を表すため by が正解。until は継続の終了、at は時刻、since は起点を表し、到着の期限には合わない。"
+  },
+  "p6-136": {
+   "text": "空欄(136)に最も適した語句を選んでください。",
+   "choices": [
+    "追跡番号をウェブサイトに入力すれば、更新された配達時刻をいつでも確認できます。",
+    "当社は30年以上前に設立されました。",
+    "ギフト包装は追加料金でご利用いただけます。",
+    "開封後は梱包材をリサイクルしてください。"
+   ],
+   "explanation": "遅延の連絡を受けた顧客が次に必要とするのは、配達状況の確認方法であるため、追跡番号の案内が最も適切。会社の歴史、ギフト包装、リサイクルの案内は遅延連絡の流れに合わない。"
+  },
+  "p6-137": {
+   "text": "空欄(137)に最も適した語句を選んでください。",
+   "choices": [
+    "したがって",
+    "例えば",
+    "しかしながら",
+    "その間に"
+   ],
+   "explanation": "在宅不要であることと対比して、営業所受け取りという別の選択肢を示すため However が正解。Therefore は結論、For example は例示、Meanwhile は同時進行を表し、対比には合わない。"
+  },
+  "p6-138": {
+   "text": "空欄(138)に最も適した語句を選んでください。",
+   "choices": [
+    "不便な",
+    "ご不便",
+    "不便に",
+    "不便なこと（複数形）"
+   ],
+   "explanation": "any の後ろには名詞が来て、「ご不便をおかけする」という定型表現になるため inconvenience が正解。inconvenient は形容詞、inconveniently は副詞、inconveniences は複数形で any の後ろの単数扱いに合わない。"
+  },
+  "p6-139": {
+   "text": "空欄(139)に最も適した語句を選んでください。",
+   "choices": [
+    "申請する（三単現）",
+    "申請している",
+    "申請した",
+    "申請する（原形）"
+   ],
+   "explanation": "must の後ろには動詞の原形 apply が必要で、apply for（〜を申請する）という形になる。applies は三単現、applying は分詞、applied は過去形で助動詞の後ろには置けない。"
+  },
+  "p6-140": {
+   "text": "空欄(140)に最も適した語句を選んでください。",
+   "choices": [
+    "食堂ではホリデーシーズンに特別メニューを提供します。",
+    "会議室も同じポータルから予約できます。",
+    "退室時には照明を消すことをお忘れなく。",
+    "申請は数分で完了し、従業員ID番号が必要です。"
+   ],
+   "explanation": "申請手続きの説明の直後には、所要時間と必要なものを伝える文が最も自然につながる。食堂、会議室、照明の案内は駐車許可証の更新とは関係がない。"
+  },
+  "p6-141": {
+   "text": "空欄(141)に最も適した語句を選んでください。",
+   "choices": [
+    "一方で",
+    "したがって",
+    "同様に",
+    "例えば"
+   ],
+   "explanation": "更新した従業員への配布と、更新しない従業員の扱いを対比するため On the other hand が正解。Therefore は結論、Similarly は類似、For example は例示を表し、対比には合わない。"
+  },
+  "p6-142": {
+   "text": "空欄(142)に最も適した語句を選んでください。",
+   "choices": [
+    "方向・指示（名詞）",
+    "向ける（三単現）",
+    "向けられる（過去分詞）",
+    "向けている"
+   ],
+   "explanation": "should be directed to（〜へ向けられるべきである）という受動態の形になるため、過去分詞 directed が正解。direction は名詞、directs は三単現、directing は現在分詞で be動詞の後ろの受動態にはならない。"
+  },
+  "p6-143": {
+   "text": "空欄(143)に最も適した語句を選んでください。",
+   "choices": [
+    "話題（複数形）",
+    "話題の（形容詞）",
+    "話題（単数形）",
+    "話題として（副詞）"
+   ],
+   "explanation": "a different の後ろには単数名詞 topic が必要である。topics は複数形で a と合わず、topical は形容詞、topically は副詞で名詞の位置に入らない。"
+  },
+  "p6-144": {
+   "text": "空欄(144)に最も適した語句を選んでください。",
+   "choices": [
+    "来月、メインホールで美術展が開催されます。",
+    "クラスは6週間、毎週火曜日の午後6時30分から8時30分まで行われます。",
+    "センターの駐車場は10月に舗装し直されます。",
+    "返金は初回クラスの3日前まで可能です。"
+   ],
+   "explanation": "クラス内容の紹介の次に、開催曜日と時間・期間を伝える文が最も自然である。美術展、駐車場、返金の案内は、クラスの基本情報の説明としては優先度が低く、文脈の流れに合わない。"
+  },
+  "p6-145": {
+   "text": "空欄(145)に最も適した語句を選んでください。",
+   "choices": [
+    "しかし",
+    "その間に",
+    "したがって",
+    "代わりに"
+   ],
+   "explanation": "登録が開始1週間前に締め切られるため、遅れての登録は受け付けられないという結論につなぐ Therefore が正解。However は逆接、Meanwhile は同時進行、Instead は代替を表し、因果関係に合わない。"
+  },
+  "p6-146": {
+   "text": "空欄(146)に最も適した語句を選んでください。",
+   "choices": [
+    "提供する（原形）",
+    "提供している",
+    "提供する（三単現）",
+    "提供される（過去分詞）"
+   ],
+   "explanation": "will be provided by the center（センターによって提供される）という受動態になるため過去分詞 provided が正解。provide は原形、providing は現在分詞、provides は三単現で、be動詞の後ろの受動態にはならない。"
+  },
+  "p6-147": {
+   "text": "空欄(147)に最も適した語句を選んでください。",
+   "choices": [
+    "更新している",
+    "更新する（原形）",
+    "更新した",
+    "更新する（三単現）"
+   ],
+   "explanation": "will の後ろには動詞の原形 renew が必要である。renewing は分詞、renewed は過去形、renews は三単現で助動詞の後ろには置けない。"
+  },
+  "p6-148": {
+   "text": "空欄(148)に最も適した語句を選んでください。",
+   "choices": [
+    "この春、美術館では19世紀の風景画の大規模な展覧会を開催します。",
+    "美術館のカフェでは最近、新しいデザートが数種類メニューに加わりました。",
+    "来館者は展示作品に触れないようお願いいたします。",
+    "落とし物は案内デスクで30日間保管されます。"
+   ],
+   "explanation": "更新を勧める手紙では、今後の主要な展覧会を紹介する文が更新の動機として最も適切である。カフェのメニュー、作品への注意、落とし物の案内は更新の勧誘とは関係がない。"
+  },
+  "p6-149": {
+   "text": "空欄(149)に最も適した語句を選んでください。",
+   "choices": [
+    "しかし",
+    "さらに",
+    "代わりに",
+    "そうでなければ"
+   ],
+   "explanation": "無料入場や割引に加えて、プレビューへの招待という特典を追加するため In addition が正解。However は逆接、Instead は代替、Otherwise は条件を表し、特典の追加には合わない。"
+  },
+  "p6-150": {
+   "text": "空欄(150)に最も適した語句を選んでください。",
+   "choices": [
+    "同封している",
+    "同封する（原形）",
+    "同封する（三単現）",
+    "同封された"
+   ],
+   "explanation": "the enclosed envelope（同封の封筒）という形で、過去分詞 enclosed が名詞 envelope を修飾する。enclosing・enclose・encloses はこの位置で名詞を修飾する形にならない。"
+  },
+  "p6-151": {
+   "text": "空欄(151)に最も適した語句を選んでください。",
+   "choices": [
+    "扱われた",
+    "扱う（三単現）",
+    "扱う（現在分詞）",
+    "扱う（原形）"
+   ],
+   "explanation": "a training session covering safety procedures（安全手順を扱う研修）という形で、現在分詞 covering が session を後ろから修飾する。covered は過去分詞で「扱われた研修」となり文意に合わず、covers・cover はこの位置に入らない。"
+  },
+  "p6-152": {
+   "text": "空欄(152)に最も適した語句を選んでください。",
+   "choices": [
+    "缶詰食品の寄付は正面入口で受け付けています。",
+    "フードバンクは冬期休暇中は閉館します。",
+    "倉庫の裏に無料駐車場があります。",
+    "研修は約1時間で、施設の見学も含まれます。"
+   ],
+   "explanation": "研修の概要を説明する流れでは、所要時間と内容を伝える文が最も自然である。寄付、休館、駐車場の案内は研修内容の説明とは関係がない。"
+  },
+  "p6-153": {
+   "text": "空欄(153)に最も適した語句を選んでください。",
+   "choices": [
+    "しかしながら",
+    "したがって",
+    "同様に",
+    "例えば"
+   ],
+   "explanation": "通常は土曜日だが、参加できない人には水曜日の代替枠があるという対比を示すため However が正解。Therefore は結論、Similarly は類似、For example は例示を表し、対比には合わない。"
+  },
+  "p6-154": {
+   "text": "空欄(154)に最も適した語句を選んでください。",
+   "choices": [
+    "確認する（三単現）",
+    "確認している",
+    "確認した",
+    "確認する（原形）"
+   ],
+   "explanation": "can の後ろには動詞の原形 confirm が必要である。confirms は三単現、confirming は分詞、confirmed は過去形で助動詞の後ろには置けない。"
+  }
+ },
+ "explanations": {
+  "p6-123": "please の後ろには動詞の原形が来るため complete が正解。completes は三単現、completing は動名詞・現在分詞、completed は過去形で、いずれも please の直後には置けない。",
+  "p6-124": "直前で申込書を事務所へ返すよう案内しているため、事務所の営業時間を伝える文が最も自然につながる。作物の人気、道具の返却、水やりの日程は、更新手続きの流れとは関係がない。",
+  "p6-125": "期限を過ぎると区画が順番待ちの人に回るという前文を受けて、早めの提出を勧める結論につなぐため Therefore（したがって）が正解。However は逆接、Meanwhile は同時進行、Instead は代替を表し、ここでの因果関係に合わない。",
+  "p6-126": "must の後ろには動詞の原形 include が必要で、「保証金を同封する」という意味になる。includes は三単現、including は分詞、included は過去形で助動詞の後ろには置けない。",
+  "p6-127": "「午前8時から利用できる」という開始時刻を表すため from が正解。since は過去の起点から現在まで、until は終了時点、during は期間を表し、開始時刻の表現には合わない。",
+  "p6-128": "会議室の予約確認という文脈では、会議設備が料金に含まれることを伝える文が最も適切。フィットネスセンター、プール、朝食の案内は会議室利用の説明とは関係がない。",
+  "p6-129": "飲食物の持ち込みは不可だが、ケータリングは注文できるという対比を示すため However が正解。Therefore は結論、Meanwhile は同時進行、Similarly は類似を表し、対比の関係に合わない。",
+  "p6-130": "「6月7日までに返信する」という期限を表すため by が正解。at は時刻、since は起点、among は「〜の間で」を表し、期限の表現には使えない。",
+  "p6-131": "夜間診療を延長する理由を説明する文が、変更内容の直後に最も自然に入る。駐車、保険証、確認電話の案内は、時間延長の理由とは関係がない。",
+  "p6-132": "have appointments scheduled for April（4月に予定された予約がある）という形で、過去分詞 scheduled が appointments を後ろから修飾する。scheduling・schedules・schedule はこの位置で名詞を修飾できない。",
+  "p6-133": "既存の予約は影響を受けないことに加え、変更も可能であることを追加するため In addition が正解。However は逆接、Otherwise は条件、Instead は代替を表し、情報の追加には合わない。",
+  "p6-134": "your の後ろには名詞が必要で、「ご理解に感謝する」という意味の patience が正解。patiently は副詞、patients は「患者たち」で文意に合わず、patient は名詞では「患者」、形容詞では「辛抱強い」でここには入らない。",
+  "p6-135": "「金曜日の午後までにお届けする」という到着期限を表すため by が正解。until は継続の終了、at は時刻、since は起点を表し、到着の期限には合わない。",
+  "p6-136": "遅延の連絡を受けた顧客が次に必要とするのは、配達状況の確認方法であるため、追跡番号の案内が最も適切。会社の歴史、ギフト包装、リサイクルの案内は遅延連絡の流れに合わない。",
+  "p6-137": "在宅不要であることと対比して、営業所受け取りという別の選択肢を示すため However が正解。Therefore は結論、For example は例示、Meanwhile は同時進行を表し、対比には合わない。",
+  "p6-138": "any の後ろには名詞が来て、「ご不便をおかけする」という定型表現になるため inconvenience が正解。inconvenient は形容詞、inconveniently は副詞、inconveniences は複数形で any の後ろの単数扱いに合わない。",
+  "p6-139": "must の後ろには動詞の原形 apply が必要で、apply for（〜を申請する）という形になる。applies は三単現、applying は分詞、applied は過去形で助動詞の後ろには置けない。",
+  "p6-140": "申請手続きの説明の直後には、所要時間と必要なものを伝える文が最も自然につながる。食堂、会議室、照明の案内は駐車許可証の更新とは関係がない。",
+  "p6-141": "更新した従業員への配布と、更新しない従業員の扱いを対比するため On the other hand が正解。Therefore は結論、Similarly は類似、For example は例示を表し、対比には合わない。",
+  "p6-142": "should be directed to（〜へ向けられるべきである）という受動態の形になるため、過去分詞 directed が正解。direction は名詞、directs は三単現、directing は現在分詞で be動詞の後ろの受動態にはならない。",
+  "p6-143": "a different の後ろには単数名詞 topic が必要である。topics は複数形で a と合わず、topical は形容詞、topically は副詞で名詞の位置に入らない。",
+  "p6-144": "クラス内容の紹介の次に、開催曜日と時間・期間を伝える文が最も自然である。美術展、駐車場、返金の案内は、クラスの基本情報の説明としては優先度が低く、文脈の流れに合わない。",
+  "p6-145": "登録が開始1週間前に締め切られるため、遅れての登録は受け付けられないという結論につなぐ Therefore が正解。However は逆接、Meanwhile は同時進行、Instead は代替を表し、因果関係に合わない。",
+  "p6-146": "will be provided by the center（センターによって提供される）という受動態になるため過去分詞 provided が正解。provide は原形、providing は現在分詞、provides は三単現で、be動詞の後ろの受動態にはならない。",
+  "p6-147": "will の後ろには動詞の原形 renew が必要である。renewing は分詞、renewed は過去形、renews は三単現で助動詞の後ろには置けない。",
+  "p6-148": "更新を勧める手紙では、今後の主要な展覧会を紹介する文が更新の動機として最も適切である。カフェのメニュー、作品への注意、落とし物の案内は更新の勧誘とは関係がない。",
+  "p6-149": "無料入場や割引に加えて、プレビューへの招待という特典を追加するため In addition が正解。However は逆接、Instead は代替、Otherwise は条件を表し、特典の追加には合わない。",
+  "p6-150": "the enclosed envelope（同封の封筒）という形で、過去分詞 enclosed が名詞 envelope を修飾する。enclosing・enclose・encloses はこの位置で名詞を修飾する形にならない。",
+  "p6-151": "a training session covering safety procedures（安全手順を扱う研修）という形で、現在分詞 covering が session を後ろから修飾する。covered は過去分詞で「扱われた研修」となり文意に合わず、covers・cover はこの位置に入らない。",
+  "p6-152": "研修の概要を説明する流れでは、所要時間と内容を伝える文が最も自然である。寄付、休館、駐車場の案内は研修内容の説明とは関係がない。",
+  "p6-153": "通常は土曜日だが、参加できない人には水曜日の代替枠があるという対比を示すため However が正解。Therefore は結論、Similarly は類似、For example は例示を表し、対比には合わない。",
+  "p6-154": "can の後ろには動詞の原形 confirm が必要である。confirms は三単現、confirming は分詞、confirmed は過去形で助動詞の後ろには置けない。"
+ }
+}
