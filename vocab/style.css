@@ -602,7 +602,7 @@
 /* Feature Bento below */
 .vc-features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
   margin-top: 12px;
 }
@@ -874,7 +874,7 @@
 }
 
 @media (max-width: 560px) {
-  .vc-daily { padding: 13px 14px; gap: 10px; font-size: 13.5px; flex-wrap: wrap; }
+  .vc-daily { margin-top: 16px; padding: 13px 14px; gap: 10px; font-size: 13.5px; flex-wrap: wrap; }
   .vc-daily button { padding: 9px 14px; font-size: 12.5px; }
   .vc-daily p { font-size: 11.5px; }
   .vc-result-hero { padding: 20px 16px; gap: 14px; }

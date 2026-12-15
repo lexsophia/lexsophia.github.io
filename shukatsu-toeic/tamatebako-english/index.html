@@ -11,7 +11,7 @@
   gtag('config', 'G-HY6DTEPF98');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>玉手箱英語（GAB・IMAGES）対策とTOEIC換算 | LexSophia</title>
+<title>玉手箱英語（GAB・IMAGES）対策・無料練習問題とTOEIC換算 | LexSophia</title>
 <meta name="description" content="就活の玉手箱英語（論理的読解GAB形式・趣旨把握IMAGES形式）の解き方・10分24問の時間配分・TOEIC換算目安を整理。論理判定A/B/Cの見分け方と無料演習への導線付き。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#f6f8fa">
@@ -69,6 +69,20 @@
     </div>
     <p class="small">※玉手箱の出題形式は企業により異なります。TOEIC換算は学習計画用の参考目安です。</p>
     <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+
+  <section class="section" id="gab-drill">
+    <h2>玉手箱英語（GAB形式）本番スピード体験ドリル（長文2本・計6問）</h2>
+    <p>本番と同じ「1長文75秒（10分24問ペース）」で、論理判定 <strong>A（正しい）／B（誤り）／C（判断できない）</strong> を体験できます。</p>
+    <div id="gab-app" style="background:#fff;border:1px solid #e6ebf0;border-radius:20px;padding:22px;box-shadow:0 8px 20px rgba(24,24,27,.06);margin-top:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:16px;color:#24292f">GAB形式 論理読解ドリル（全6問）</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:#636c76">1長文75秒タイマー · 全問和訳＆B/C見分け解説つき · 登録不要</p>
+        </div>
+        <button type="button" id="gab-start-btn" class="btn" style="margin:0">ドリルを始める →</button>
+      </div>
+    </div>
   </section>
 
   <section class="section">
@@ -145,6 +159,162 @@
   <p>TOEIC®はETSの登録商標です。本ページはLexSophiaが独自に制作した非公式の学習ガイドです。</p>
   <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a>
 </footer>
+<script>
+(function () {
+  var SETS = [
+    {
+      title: 'Passage 1：ハイブリッド勤務とオフィス面積',
+      passage: 'A regional business survey conducted last autumn found that 64% of mid-sized firms now allow employees to work remotely at least two days a week. Among these companies, nearly half reduced their leased office space within two years of adopting the policy, citing lower utility and rent expenses. However, managers also noted that newly hired staff took longer to learn internal procedures compared with periods when teams worked in person every day.',
+      jaPassage: '昨年秋に行われた地域の企業調査によると、中堅企業の64%が現在、従業員に週2日以上のリモートワークを認めている。これらの企業のうち約半数は、光熱費や賃料の削減を理由に、制度導入から2年以内に賃借オフィス面積を縮小した。一方で管理職は、チームが毎日出社していた時期に比べ、新入社員が社内手続きを習得するのに時間がかかることも指摘している。',
+      qs: [
+        {
+          q: 'More than half of the surveyed mid-sized firms permit remote work for at least two days per week.',
+          jaQ: '調査対象の中堅企業の半数以上が、週2日以上のリモートワークを認めている。',
+          ans: 'A',
+          exp: '正解は A（正しい）。本文の "64% of mid-sized firms now allow employees to work remotely at least two days a week"（64%＝半数以上）と一致します。'
+        },
+        {
+          q: 'Reducing leased office space increased employee satisfaction among newly hired staff.',
+          jaQ: '賃借オフィス面積の縮小によって、新入社員の従業員満足度が向上した。',
+          ans: 'C',
+          exp: '正解は C（判断できない）。オフィス縮小の理由（経費削減）と新人の習得時間については書かれていますが、従業員満足度の増減には一切言及がありません。'
+        },
+        {
+          q: 'Newly hired employees learned internal procedures faster under remote work than under daily in-person work.',
+          jaQ: '新入社員は毎日出社していた時期より、リモートワーク下の方が社内手続きを速く習得した。',
+          ans: 'B',
+          exp: '正解は B（誤り）。本文では "took longer to learn internal procedures"（時間がかかった）と述べており、「速く習得した」は明確な矛盾です。'
+        }
+      ]
+    },
+    {
+      title: 'Passage 2：都市部の電動シェアサイクル',
+      passage: 'Over the past three years, daily trips made on electric shared bicycles in the city center have more than doubled, particularly during weekday commuting hours. City planners welcomed the drop in short-distance car traffic, yet several residential districts have reported a shortage of docking stations near major train exits. In response, the transport bureau plans to test compact solar-powered racks next spring before deciding whether to expand the program citywide.',
+      jaPassage: '過去3年間で、都心部における電動シェアサイクルの1日あたり利用回数は、特に平日の通勤時間帯を中心に2倍以上に増えた。都市計画担当者は短距離の自動車交通量の減少を歓迎した一方、複数の住宅地区では主要駅の出口付近で駐輪ポート不足が報告されている。これを受け交通局は、全市展開を判断する前に来春、小型ソーラー式ラックの試験導入を予定している。',
+      qs: [
+        {
+          q: 'The transport bureau has already approved a citywide rollout of solar-powered racks.',
+          jaQ: '交通局はすでに、ソーラー式ラックの全市展開を承認済みである。',
+          ans: 'B',
+          exp: '正解は B（誤り）。本文は "plans to test ... before deciding whether to expand the program citywide"（全市展開するか決める前に試験導入する予定）であり、すでに承認済みという記述と矛盾します。'
+        },
+        {
+          q: 'Daily electric shared bicycle trips in the city center grew sharply over the last three years.',
+          jaQ: '過去3年間で、都心部の電動シェアサイクルの1日あたり利用回数は急増した。',
+          ans: 'A',
+          exp: '正解は A（正しい）。本文の "have more than doubled"（2倍以上に増えた）を適切に言い換えています。'
+        },
+        {
+          q: 'Solar-powered bicycle racks cost less to maintain than standard electric docking stations.',
+          jaQ: 'ソーラー式自転車ラックは、通常の電動駐輪ポートより維持費が安い。',
+          ans: 'C',
+          exp: '正解は C（判断できない）。一般常識では安そうに見えても、本文には維持費の比較が一切書かれていないため必ず C を選びます。'
+        }
+      ]
+    }
+  ];
+
+  var LABELS = { A: 'A：本文から論理的に正しい', B: 'B：本文の内容と明らかに誤り', C: 'C：本文からは判断できない' };
+  var app = document.getElementById('gab-app');
+  if (!app) return;
+  var setIdx = 0, totalScore = 0, totalSec = 0, timerId = null, left = 75, startedAt = 0;
+
+  function clearT() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+  function renderSet() {
+    clearT();
+    var s = SETS[setIdx];
+    left = 75;
+    startedAt = Date.now();
+    app.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">' +
+        '<span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f6f8fa;border:1px solid #e6ebf0;color:#24292f">' + s.title + '（' + (setIdx + 1) + ' / ' + SETS.length + '）</span>' +
+        '<span id="gab-timer" style="font-family:Geist,sans-serif;font-size:13px;font-weight:700;color:#24292f">目安残り 75秒</span>' +
+      '</div>' +
+      '<div style="height:5px;border-radius:999px;background:#eaeef2;overflow:hidden;margin-bottom:14px"><div id="gab-bar" style="height:100%;width:100%;background:#24292f;transition:width .25s linear"></div></div>' +
+      '<p lang="en" style="margin:0 0 16px;padding:14px 16px;background:#f6f8fa;border:1px solid #e6ebf0;border-radius:14px;font-size:14.5px;line-height:1.7;color:#24292f">' + s.passage + '</p>' +
+      '<form id="gab-form" style="display:grid;gap:14px">' +
+        s.qs.map(function (item, qi) {
+          return '<div data-q="' + qi + '" style="padding:12px 14px;border:1px solid #e6ebf0;border-radius:14px;background:#fff">' +
+            '<p lang="en" style="margin:0 0 8px;font-size:14px;font-weight:700;color:#24292f">Q' + (qi + 1) + '. ' + item.q + '</p>' +
+            '<div style="display:grid;gap:6px">' +
+              ['A', 'B', 'C'].map(function (k) {
+                return '<label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;padding:6px 8px;border-radius:8px;background:#f6f8fa">' +
+                  '<input type="radio" name="gabq' + qi + '" value="' + k + '" required> <span>' + LABELS[k] + '</span></label>';
+              }).join('') +
+            '</div>' +
+            '<div class="gab-qfb" style="margin-top:8px"></div>' +
+          '</div>';
+        }).join('') +
+        '<button type="submit" id="gab-grade-btn" class="btn" style="margin:0">この3問を採点する →</button>' +
+      '</form>' +
+      '<div id="gab-set-foot" style="margin-top:14px"></div>';
+
+    var tEl = document.getElementById('gab-timer');
+    var bEl = document.getElementById('gab-bar');
+    timerId = setInterval(function () {
+      left -= 1;
+      if (tEl) tEl.textContent = left > 0 ? '目安残り ' + left + '秒' : '75秒経過（本番ペース超過）';
+      if (bEl) bEl.style.width = Math.max(0, (left / 75) * 100) + '%';
+      if (left <= 15 && tEl) tEl.style.color = '#945d00';
+      if (left <= 0) clearT();
+    }, 1000);
+
+    document.getElementById('gab-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearT();
+      var elapsed = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+      totalSec += elapsed;
+      var setOk = 0;
+      s.qs.forEach(function (item, qi) {
+        var checked = app.querySelector('input[name="gabq' + qi + '"]:checked');
+        var val = checked ? checked.value : '';
+        var ok = val === item.ans;
+        if (ok) { setOk += 1; totalScore += 1; }
+        app.querySelectorAll('input[name="gabq' + qi + '"]').forEach(function (inp) { inp.disabled = true; });
+        var fb = app.querySelector('[data-q="' + qi + '"] .gab-qfb');
+        fb.innerHTML =
+          '<div style="padding:10px 12px;border-radius:10px;background:' + (ok ? '#e3f9f2' : '#fef6dc') + ';font-size:13px;line-height:1.6;color:#24292f">' +
+            '<strong style="color:' + (ok ? '#007a5a' : '#945d00') + '">' + (ok ? '正解！' : '不正解（選択：' + val + '）') + '</strong> — ' + item.exp +
+            '<div style="margin-top:4px;color:#424a53;font-size:12.5px">設問和訳：' + item.jaQ + '</div>' +
+          '</div>';
+      });
+      var gBtn = document.getElementById('gab-grade-btn');
+      if (gBtn) gBtn.hidden = true;
+      var nextLabel = setIdx + 1 < SETS.length ? 'Passage 2（残り3問）へ進む →' : '全6問の総合結果を見る →';
+      document.getElementById('gab-set-foot').innerHTML =
+        '<details style="margin-bottom:12px;background:#f6f8fa;border:1px solid #e6ebf0;border-radius:12px;padding:10px 14px"><summary style="cursor:pointer;font-size:13px;font-weight:700">本文の全訳を見る</summary><p style="margin:8px 0 0;font-size:13px;line-height:1.65;color:#424a53">' + s.jaPassage + '</p></details>' +
+        '<p style="margin:0 0 10px;font-size:13.5px;font-weight:700;color:#24292f">この長文の結果：' + setOk + ' / 3問正解（所要 ' + elapsed + '秒 / 目安75秒）</p>' +
+        '<button type="button" id="gab-next-btn" class="btn" style="margin:0">' + nextLabel + '</button>';
+      document.getElementById('gab-next-btn').addEventListener('click', function () {
+        setIdx += 1;
+        if (setIdx < SETS.length) renderSet();
+        else renderFinal();
+      });
+    });
+  }
+
+  function renderFinal() {
+    var avg = Math.round(totalSec / 6);
+    var advice = totalScore >= 5 ? '論理判定の精度が非常に高いです！1問25秒以内のペースを意識して本番に臨みましょう。' : 'B（矛盾）とC（言及なし）の切り分けを強化すると正答率が一気に伸びます。下のT/F/NG演習もおすすめです。';
+    app.innerHTML =
+      '<div style="display:grid;gap:12px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">' +
+          '<strong style="font-size:22px;font-family:Geist,sans-serif;color:#24292f">総合スコア：' + totalScore + ' / 6 問正解</strong>' +
+          '<span style="font-size:13px;font-weight:700;color:#636c76">合計 ' + totalSec + '秒（1問平均 ' + avg + '秒）</span>' +
+        '</div>' +
+        '<p style="margin:0;font-size:14px;color:#424a53">' + advice + '</p>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<button type="button" id="gab-retry" class="btn alt" style="margin:0">もう1回挑戦する</button>' +
+          '<a class="btn" href="/ielts/reading-practice/" style="margin:0">同形式 T/F/NG 5問演習へ →</a>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('gab-retry').addEventListener('click', function () { setIdx = 0; totalScore = 0; totalSec = 0; renderSet(); });
+  }
+
+  document.getElementById('gab-start-btn').addEventListener('click', function () { setIdx = 0; totalScore = 0; totalSec = 0; renderSet(); });
+})();
+</script>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>
 </html>

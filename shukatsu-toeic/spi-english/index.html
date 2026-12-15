@@ -11,7 +11,7 @@
   gtag('config', 'G-HY6DTEPF98');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SPI英語の対策とTOEIC換算目安 | LexSophia</title>
+<title>SPI英語の対策・無料練習問題（タイマー付）とTOEIC換算 | LexSophia</title>
 <meta name="description" content="就活のSPI英語（テストセンター・WEBテスティング）の出題範囲・時間配分とTOEIC換算目安を簡潔に整理。同意語・反意語・英英辞典・空欄補充・長文の最短対策手順と無料演習への導線付き。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#f6f8fa">
@@ -69,6 +69,20 @@
     </div>
     <p class="small">※SPIは受験形式・企業によって構成が異なります。TOEIC換算は学習計画用の参考目安です。</p>
     <img class="hero-mascot" src="/img/owl-violet.png" alt="" width="221" height="320" decoding="async">
+  </section>
+
+  <section class="section" id="spi-drill">
+    <h2>SPI英語 本番スピード体験ドリル（5問・1問25秒タイマー）</h2>
+    <p>テストセンターと同じ「1問確定・戻り不可」の形式で、同意語・反意語・英英辞典・空欄補充の全5問を無料で体験できます。</p>
+    <div id="spi-app" style="background:#fff;border:1px solid #e6ebf0;border-radius:20px;padding:22px;box-shadow:0 8px 20px rgba(24,24,27,.06);margin-top:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:16px;color:#24292f">SPI英語 5問スピードチェック</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:#636c76">1問25秒目安 · 全問和訳＆解説つき · 登録不要</p>
+        </div>
+        <button type="button" id="spi-start-btn" class="btn" style="margin:0">ドリルを始める →</button>
+      </div>
+    </div>
   </section>
 
   <section class="section">
@@ -146,6 +160,146 @@
   <p>TOEIC®はETSの登録商標です。本ページはLexSophiaが独自に制作した非公式の学習ガイドです。</p>
   <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a>
 </footer>
+<script>
+(function () {
+  var QS = [
+    {
+      cat: '同意語',
+      prompt: '次の単語に最も近い意味の語を選びなさい。',
+      stem: 'postpone',
+      choices: ['(A) confirm', '(B) delay', '(C) expand', '(D) replace'],
+      ans: 1,
+      ja: 'postpone = 「延期する」。',
+      exp: '正解は (B) delay（遅らせる・延期する）。(A) confirm は「確認する」、(C) expand は「拡大する」、(D) replace は「取り替える」で意味が異なります。'
+    },
+    {
+      cat: '反意語',
+      prompt: '次の単語と反対の意味を持つ語を選びなさい。',
+      stem: 'scarce',
+      choices: ['(A) brief', '(B) fragile', '(C) remote', '(D) abundant'],
+      ans: 3,
+      ja: 'scarce = 「乏しい・不足している」。',
+      exp: '正解は (D) abundant（豊富な・あり余る）。(A) brief は「短い」、(B) fragile は「壊れやすい」、(C) remote は「遠い」です。'
+    },
+    {
+      cat: '英英辞典',
+      prompt: '次の英語の定義にあてはまる単語を選びなさい。',
+      stem: '"to officially end or put a stop to a system, rule, or law"',
+      choices: ['(A) abolish', '(B) appoint', '(C) assess', '(D) attract'],
+      ans: 0,
+      ja: '「制度・規則・法律を公式に終わらせる、廃止する」',
+      exp: '正解は (A) abolish（廃止する）。"officially end" と "rule, or law" が決め手です。(B) appoint は「任命する」、(C) assess は「評価する」、(D) attract は「引きつける」。'
+    },
+    {
+      cat: '空欄補充（文法）',
+      prompt: '空欄に入る最も適切な語を選びなさい。',
+      stem: 'The committee decided to review the proposal ______ receiving feedback from all departments.',
+      choices: ['(A) because', '(B) although', '(C) after', '(D) unless'],
+      ans: 2,
+      ja: '委員会は、全部署からのフィードバックを受け取った後に提案を見直すことを決定した。',
+      exp: '正解は (C) after。空欄の直後が動名詞 receiving のため、前置詞として使える after が文法的に成立します。(A) because・(B) although・(D) unless は後ろに「主語＋動詞（SV）」が必要な接続詞です。'
+    },
+    {
+      cat: '空欄補充（語彙）',
+      prompt: '空欄に入る最も適切な語を選びなさい。',
+      stem: 'Because the new tool reduced manual errors, overall team productivity rose ______.',
+      choices: ['(A) barely', '(B) significantly', '(C) narrowly', '(D) rarely'],
+      ans: 1,
+      ja: '新しいツールが手作業のミスを減らしたため、チーム全体の生産性は大幅に向上した。',
+      exp: '正解は (B) significantly（大幅に・著しく）。ミス削減による生産性上昇という肯定的な因果関係に合致します。(A) barely「かろうじて」、(C) narrowly「辛うじて」、(D) rarely「めったに〜ない」は文意に合いません。'
+    }
+  ];
+
+  var app = document.getElementById('spi-app');
+  if (!app) return;
+  var idx = 0, score = 0, totalSec = 0, timerId = null, left = 25, startedAt = 0;
+
+  function clearT() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+  function renderQ() {
+    clearT();
+    var q = QS[idx];
+    left = 25;
+    startedAt = Date.now();
+    app.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">' +
+        '<span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f6f8fa;border:1px solid #e6ebf0;color:#24292f">Q' + (idx + 1) + ' / ' + QS.length + ' · ' + q.cat + '</span>' +
+        '<span id="spi-timer" style="font-family:Geist,sans-serif;font-size:13px;font-weight:700;color:#24292f">残り 25秒</span>' +
+      '</div>' +
+      '<div style="height:5px;border-radius:999px;background:#eaeef2;overflow:hidden;margin-bottom:14px"><div id="spi-bar" style="height:100%;width:100%;background:#24292f;transition:width .25s linear"></div></div>' +
+      '<p style="margin:0 0 8px;font-size:13px;color:#636c76;font-weight:600">' + q.prompt + '</p>' +
+      '<p lang="en" style="margin:0 0 14px;padding:14px 16px;background:#f6f8fa;border:1px solid #e6ebf0;border-radius:14px;font-size:16px;font-weight:700;color:#24292f;line-height:1.55">' + q.stem + '</p>' +
+      '<div id="spi-opts" style="display:grid;gap:8px">' +
+        q.choices.map(function (c, i) {
+          return '<button type="button" data-i="' + i + '" style="text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #d0d7de;background:#fff;font-size:14.5px;font-weight:600;color:#24292f;cursor:pointer">' + c + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div id="spi-fb" style="margin-top:14px"></div>';
+
+    var tEl = document.getElementById('spi-timer');
+    var bEl = document.getElementById('spi-bar');
+    timerId = setInterval(function () {
+      left -= 1;
+      if (tEl) tEl.textContent = left > 0 ? '残り ' + left + '秒' : '時間切れ（目安25秒超過）';
+      if (bEl) bEl.style.width = Math.max(0, (left / 25) * 100) + '%';
+      if (left <= 5 && tEl) tEl.style.color = '#945d00';
+      if (left <= 0) clearT();
+    }, 1000);
+
+    app.querySelectorAll('#spi-opts button').forEach(function (btn) {
+      btn.addEventListener('click', function () { answer(Number(btn.getAttribute('data-i'))); });
+    });
+  }
+
+  function answer(choice) {
+    clearT();
+    var elapsed = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+    totalSec += elapsed;
+    var q = QS[idx];
+    var ok = choice === q.ans;
+    if (ok) score += 1;
+    app.querySelectorAll('#spi-opts button').forEach(function (btn, i) {
+      btn.disabled = true;
+      btn.style.cursor = 'default';
+      if (i === q.ans) { btn.style.background = '#e3f9f2'; btn.style.borderColor = '#007a5a'; btn.style.color = '#007a5a'; }
+      else if (i === choice && !ok) { btn.style.background = '#fef6dc'; btn.style.borderColor = '#945d00'; btn.style.color = '#945d00'; }
+    });
+    var nextLabel = idx + 1 < QS.length ? '次の問題へ →' : '結果を見る →';
+    document.getElementById('spi-fb').innerHTML =
+      '<div style="padding:14px 16px;border-radius:14px;background:#f6f8fa;border:1px solid #e6ebf0;font-size:13.5px;line-height:1.6">' +
+        '<p style="margin:0 0 6px;font-weight:800;color:' + (ok ? '#007a5a' : '#945d00') + '">' + (ok ? '正解！' : '不正解') + '（' + elapsed + '秒）</p>' +
+        '<p style="margin:0 0 4px;color:#424a53"><strong>和訳：</strong>' + q.ja + '</p>' +
+        '<p style="margin:0;color:#24292f">' + q.exp + '</p>' +
+      '</div>' +
+      '<button type="button" id="spi-next" class="btn" style="margin-top:12px">' + nextLabel + '</button>';
+    document.getElementById('spi-next').addEventListener('click', function () {
+      idx += 1;
+      if (idx < QS.length) renderQ();
+      else renderResult();
+    });
+  }
+
+  function renderResult() {
+    var avg = Math.round(totalSec / QS.length);
+    var msg = score >= 4 ? '高水準です！このテンポを維持しつつ長文読解で仕上げましょう。' : '語彙の瞬発力を上げると一気に安定します。下の無料演習で穴を埋めましょう。';
+    app.innerHTML =
+      '<div style="display:grid;gap:12px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">' +
+          '<strong style="font-size:22px;font-family:Geist,sans-serif;color:#24292f">スコア：' + score + ' / ' + QS.length + ' 問正解</strong>' +
+          '<span style="font-size:13px;font-weight:700;color:#636c76">1問平均 ' + avg + '秒（目安25秒）</span>' +
+        '</div>' +
+        '<p style="margin:0;font-size:14px;color:#424a53">' + msg + '</p>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<button type="button" id="spi-retry" class="btn alt" style="margin:0">もう1回挑戦する</button>' +
+          '<a class="btn" href="/vocab/" style="margin:0">英単語力チェック（30問）へ →</a>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('spi-retry').addEventListener('click', function () { idx = 0; score = 0; totalSec = 0; renderQ(); });
+  }
+
+  document.getElementById('spi-start-btn').addEventListener('click', function () { idx = 0; score = 0; totalSec = 0; renderQ(); });
+})();
+</script>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>
 </html>

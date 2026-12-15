@@ -393,3 +393,6 @@
   gap: 6px;
 }
 .tl-review-body p { margin: 0; }
+
+/* mobile full-width card actions */
+@media (max-width: 560px) { .teap-card-actions { display: grid; grid-template-columns: 1fr; } .teap-card-actions .btn { width: 100%; justify-content: center; text-align: center; } }

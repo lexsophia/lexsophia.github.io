@@ -44,6 +44,13 @@
   box-sizing: border-box;
 }
 
+#shk-finder select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  padding-right: 34px !important;
+}
+
 #shk-finder :is(input, select):focus {
   outline: 2px solid #5f22d9;
   outline-offset: 1px;
@@ -625,6 +632,22 @@
   .shk-core-grid,
   .shk-more__grid {
     grid-template-columns: 1fr;
+  }
+  .shk-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .shk-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .shk-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 11px;
+    font-size: 12px;
   }
   .shk-card__foot {
     flex-direction: column;
