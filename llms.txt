@@ -29,7 +29,11 @@
 - [TOEIC Part 3・4 練習問題（無料・音声付き6問）先読み＆言い換え対策](https://mylexsophia.com/toeic-part3-4-practice/)
 - [TOEIC Part 7 時間配分チェッカー｜リーディング75分タイムライン自動生成](https://mylexsophia.com/toeic-part7-timer/)
 - [TOEIC塗り絵シミュレーター｜最後20問マークは何点？](https://mylexsophia.com/toeic-nurie-simulator/): 解き終わった問題数・正答率・塗り絵問数・L予想点から、4択二項分布の的中確率と予想スコア範囲を即計算
-- [無料英語スコア計算機・診断ツール一覧（全15種）](https://mylexsophia.com/tools/): TOEIC・TEAP・英検・IELTSのスコア計算、時間配分、英語力タイプ診断など全15種の無料ツール総合ハブ
+- [無料英語ツール一覧（全30種）](https://mylexsophia.com/tools/)
+- [英文読み上げツール](https://mylexsophia.com/tools/read-aloud/): 英文を貼り付けて、英語の発音やリズムを耳で確認。音読練習やスピーチの予行に、声と速さを選んで再生できます。
+- [英語スピーチ時間計算機](https://mylexsophia.com/tools/speech-time/): 英語の3分スピーチは、毎分100〜150語なら300〜450語が目安。制限時間と話す速さから目標語数を計算し、英文から発表時間を見積もります。
+- [日本語住所の英語変換](https://mylexsophia.com/tools/address/): 郵便番号または日本語の住所から町名と市区町村を検索。番地や建物名を整えて、海外通販や英文書類に使える英語表記を作れます。
+- [名前のローマ字変換](https://mylexsophia.com/tools/romaji/): 姓と名の読みを入れるとローマ字に変換。名を先にする英語順や、すべて大文字の表記も選べます。
 - [TOEICスコア換算表・計算機｜正解数から予想点を計算・目標点まであと何問？](https://mylexsophia.com/toeic-score-calculator/)
 - [TOEICスコア予測（無料）｜計算の仕組みと結果の見方](https://mylexsophia.com/toeic-score-predictor/)
 - [TOEIC学習計画を無料作成｜試験日と目標点から勉強時間を逆算](https://mylexsophia.com/study-planner/)
