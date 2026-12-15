@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>住所を英語に変換｜郵便番号・日本語住所から海外宛名を作成 | LexSophia</title>
+<meta name="description" content="郵便番号または日本語の住所から町名と市区町村を検索。番地や建物名を整えて、海外通販や英文書類に使える英語表記を作れます。">
+<link rel="canonical" href="https://mylexsophia.com/tools/address/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="住所を英語に変換｜郵便番号・日本語住所から海外宛名を作成 | LexSophia">
+<meta property="og:description" content="郵便番号または日本語の住所から町名と市区町村を検索。番地や建物名を整えて、海外通販や英文書類に使える英語表記を作れます。">
+<meta property="og:url" content="https://mylexsophia.com/tools/address/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mylexsophia.com/tools/address/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/tools/utilities.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"無料ツール","item":"https://mylexsophia.com/tools/"},{"@type":"ListItem","position":3,"name":"日本語住所の英語変換","item":"https://mylexsophia.com/tools/address/"}]},{"@type":"WebApplication","name":"日本語住所の英語変換","url":"https://mylexsophia.com/tools/address/","description":"郵便番号または日本語の住所から町名と市区町村を検索。番地や建物名を整えて、海外通販や英文書類に使える英語表記を作れます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-15"}]}</script>
+<script src="/tools/utility-core.js" defer></script>
+<script src="/tools/utilities.js" defer></script>
+</head>
+<body data-tool="address">
+<header><div><a href="/" class="brand">Lex<span>Sophia</span></a><a href="/tools/">無料ツール一覧 →</a></div></header>
+<main>
+<p class="eyebrow">ADDRESS FORMAT　 /　 FREE TOOL</p>
+<h1>日本語住所の英語変換</h1>
+<p>郵便番号または日本語の住所から町名と市区町村を検索。番地や建物名を整えて、海外通販や英文書類に使える英語表記を作れます。</p>
+<section aria-label="日本語住所の英語変換">
+<noscript>ツールを使うにはJavaScriptを有効にしてください。</noscript>
+<form id="lookup" autocomplete="off">
+<label>郵便番号または日本語住所<input autocomplete="off" id="query" placeholder="100-0005 または 東京都千代田区丸の内1-9-1" required maxlength="180"></label>
+<div class="actions"><button class="primary">住所を検索</button><button type="button" id="example">例を試す</button><button type="button" id="manual">手入力</button></div></form>
+<small>初回検索時に全国の辞書（約1.8MB）を読み込みます。入力した住所は検索先に送信せず、この画面で処理します。</small>
+<label id="choose" hidden>町域の候補<select id="choices"></select></label>
+<div id="editor" hidden><div class="grid pair">
+<label>郵便番号 / ZIP<input autocomplete="off" id="postal" inputmode="numeric"></label><label>都道府県 / State<input autocomplete="off" id="pref"></label></div>
+<label>市区町村 / City<input autocomplete="off" id="city"></label>
+<label>番地・町名 / Address Line 1<input autocomplete="off" id="street" placeholder="1-9-1 Marunouchi"></label>
+<label>建物・部屋番号 / Line 2（任意）<input autocomplete="off" id="building" placeholder="Room 301, Sakura Heights"></label><div class="result"><div class="big" id="answer" aria-live="polite" lang="en">—</div><button id="copy" disabled>コピー</button></div></div>
+<div role="status" id="notice"></div>
+</section>
+<section><h2>日本の住所を英語で書く順番</h2><p>宛名では部屋番号・建物名から始め、番地と町名、市区町村、都道府県と郵便番号、最後に国名の順で並べます。海外通販では入力先の欄に合わせて分けてください。</p>
+<h3>東京都千代田区丸の内1丁目9番1号の例</h3><p lang="en">1-9-1 Marunouchi<br>Chiyoda-ku, Tokyo 100-0005<br>JAPAN</p>
+<h3>変換できる範囲は？</h3><p>町域までを辞書で照合し、数字の丁目・番・号をハイフンでつなぎます。郵便番号だけで検索した場合は番地を補ってください。建物名や漢数字は手入力です。個別事業所の郵便番号、一部の京都の通り名や複雑な町域は手入力をご利用ください。</p>
+<p>出典は<a href="https://www.post.japanpost.jp/service/search/zipcode/download/roman-zip.html">日本郵便の郵便番号データ（ローマ字版）</a>。2026年11月版を加工し、大文字・小文字や行政区分の表記を整えています。長音などは慣用表記と異なる場合があります。</p></section>
+<section class="related"><h2>ほかの無料ツール</h2>
+<a href="/tools/read-aloud/">英文読み上げツール</a>
+<a href="/tools/speech-time/">英語スピーチ時間計算機</a>
+<a href="/tools/romaji/">名前のローマ字変換</a>
+</section>
+</main>
+<footer><a href="/">LexSophia</a>　·　<a href="/privacy/">プライバシーポリシー</a>　·　<a href="/privacy/#terms">利用規約</a></footer>
+</body>
+</html>
