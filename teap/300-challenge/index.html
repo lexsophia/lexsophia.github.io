@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TEAP 300点チャレンジ｜不足点と伸ばす技能を逆算 | LexSophia</title>
+<meta name="description" content="現在のTEAP 4技能スコアを入力すると、300点（またはCEFR B2の309点）までの不足点と「どの技能をあと何点伸ばすべきか」を自動提案。該当技能の無料演習と大学逆引き検索へそのまま進めます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="canonical" href="https://mylexsophia.com/teap/300-challenge/">
+<link rel="icon" href="/teap/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/teap/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/teap/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/teap/assets/teap.css?v=5">
+<style>
+  .t3-app{background:#fff;border:1px solid #e6ebf0;border-radius:22px;padding:24px;box-shadow:0 8px 24px rgba(24,24,27,.06);margin-top:16px;display:grid;gap:20px}
+  .t3-top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .t3-mode-tabs,.t3-presets{display:flex;gap:8px;flex-wrap:wrap}
+  .t3-tab,.t3-preset{border:1px solid #d0d7de;background:#f6f8fa;color:#424a53;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+  .t3-tab:hover,.t3-preset:hover{border-color:#00a87e;color:#00694d;background:#edf9f5}
+  .t3-tab.is-active,.t3-preset.is-active{background:#24292f;border-color:#24292f;color:#fff}
+  .t3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(max-width:680px){.t3-grid{grid-template-columns:1fr}}
+  .t3-field{background:#f6f8fa;border:1px solid #e6ebf0;border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+  .t3-field__head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .t3-field label{font-size:14px;font-weight:700;color:#24292f}
+  .t3-num{width:68px;padding:5px 8px;border:1px solid #d0d7de;border-radius:10px;background:#fff;font-family:'Geist','Noto Sans JP',sans-serif;font-size:15px;font-weight:700;color:#24292f;text-align:right}
+  .t3-range{width:100%;accent-color:#00a87e;cursor:pointer}
+  .t3-summary{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
+  @media(max-width:680px){.t3-summary{grid-template-columns:1fr}}
+  .t3-card{border-radius:18px;padding:18px 20px;border:1px solid #e6ebf0;background:#f6f8fa;display:grid;gap:6px}
+  .t3-card.is-mint{background:#edf9f5;border-color:#c6ebdf}
+  .t3-card__kicker{font-size:12px;font-weight:700;color:#636c76}
+  .t3-card.is-mint .t3-card__kicker{color:#00694d}
+  .t3-big{font-family:'Geist','Noto Sans JP',sans-serif;font-size:clamp(28px,4.5vw,38px);font-weight:800;color:#24292f;line-height:1.15;letter-spacing:-.02em}
+  .t3-card.is-mint .t3-big{color:#00694d}
+  .t3-sub{font-size:13px;color:#424a53;margin:0;line-height:1.55}
+  .t3-progress{height:8px;border-radius:999px;background:#eaeef2;overflow:hidden}
+  .t3-progress__fill{height:100%;border-radius:999px;background:#00a87e;transition:width .25s ease}
+  .t3-plan-list{display:grid;gap:10px}
+  .t3-plan-item{background:#fff;border:1px solid #e6ebf0;border-radius:16px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .t3-plan-item.is-primary{border-color:#c6ebdf;background:#edf9f5}
+  .t3-plan-meta{display:grid;gap:4px;max-width:520px}
+  .t3-plan-badge{display:inline-flex;width:fit-content;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:#fff;border:1px solid #c6ebdf;color:#00694d}
+  .t3-plan-title{font-size:15.5px;font-weight:800;color:#24292f;margin:0}
+  .t3-plan-desc{font-size:13px;color:#424a53;margin:0;line-height:1.55}
+  .t3-plan-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:12px;background:#24292f;color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .t3-plan-btn:hover{background:#00694d}
+  .t3-univ-bar{background:#f6f8fa;border:1px solid #e6ebf0;border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .t3-univ-bar p{margin:0;font-size:13.5px;color:#424a53;line-height:1.55}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="TEAP 300点チャレンジ｜不足点と伸ばす技能を逆算 | LexSophia">
+<meta property="og:description" content="現在のTEAP 4技能スコアから300点（または309点）までの不足点と最優先で伸ばすべき技能を自動提案。無料演習と大学逆引き検索に直結。">
+<meta property="og:url" content="https://mylexsophia.com/teap/300-challenge/">
+<meta property="og:image" content="https://mylexsophia.com/teap/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TEAP 300点チャレンジ｜不足点と伸ばす技能を逆算 | LexSophia">
+<meta name="twitter:description" content="現在の4技能スコアを入力するだけで、TEAP 300点までの不足点と最優先で伸ばすべき技能・無料演習を自動提案。">
+<meta name="twitter:image" content="https://mylexsophia.com/teap/ogp.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"TEAP対策","item":"https://mylexsophia.com/teap/"},{"@type":"ListItem","position":3,"name":"TEAP 300点チャレンジ"}]},{"@type":"WebApplication","name":"TEAP 300点チャレンジ（不足点・優先技能プランナー）","description":"現在のTEAP 4技能スコアから300点（または309点）までの不足点と最優先で伸ばすべき技能を自動計算し、該当技能の無料演習へ誘導するツール。","url":"https://mylexsophia.com/teap/300-challenge/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","image":"https://mylexsophia.com/teap/ogp.jpg","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"Article","headline":"TEAP 300点チャレンジ｜不足点と伸ばす技能を逆算","description":"現在のTEAP 4技能スコアを入力すると、300点（またはCEFR B2の309点）までの不足点とどの技能をあと何点伸ばすべきかを自動提案。","url":"https://mylexsophia.com/teap/300-challenge/","mainEntityOfPage":{"@type":"WebPage","@id":"https://mylexsophia.com/teap/300-challenge/"},"inLanguage":"ja","image":"https://mylexsophia.com/teap/ogp.jpg","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@id":"https://mylexsophia.com/#organization"},"publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","dateModified":"2026-12-15","mainEntity":[{"@type":"Question","name":"TEAP 300点は英検やCEFRでどのくらいのレベルですか？","acceptedAnswer":{"@type":"Answer","text":"TEAP 300点はCEFR B1最上位（B2下限の309点まであと9点）に位置し、英検2級上位〜準1級挑戦レベルに相当します。上智大学やGMARCHのTEAP利用方式で競争力を持つ定番の目標ラインです。"}},{"@type":"Question","name":"TEAP 300点に届かせるにはどの技能から伸ばすのが効率的ですか？","acceptedAnswer":{"@type":"Answer","text":"現在65点未満の技能がある場合、まずは最も低い技能を70点台に乗せるのが最も効率的です。特にReadingとWriting（Task A要約・Task B統合論述の型）は短期間の演習で10〜15点伸ばしやすい傾向があります。"}},{"@type":"Question","name":"TEAP 300点と309点（CEFR B2）では大学入試でどんな差がありますか？","acceptedAnswer":{"@type":"Answer","text":"309点以上になるとCEFR B2基準に達し、法政大学文学部英文学科の出願条件や、東洋・専修などの英語満点換算ライン（309点以上）をクリアできます。300点が見えたらあと9点上乗せして309点を目指す価値が非常に高いです。"}}]}]}</script>
+</head>
+<body data-exam="teap">
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/">Lex<span>Sophia</span></a>
+    <nav aria-label="TEAPナビゲーション">
+      <a href="/teap/">TEAPトップ</a>
+      <a href="/teap/score-calculator/">スコア計算</a>
+      <a href="/teap/universities/">利用大学一覧</a>
+      <a href="/teap/reading/">Reading</a>
+      <a class="cta" href="/teap/quick-test/">無料診断</a>
+    </nav>
+  </div>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill is-active" data-pill="teap" href="/teap/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main" class="container">
+  <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span>›</span><a href="/teap/">TEAP対策</a><span>›</span><span>TEAP 300点チャレンジ</span></nav>
+
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · TEAP 300 CHALLENGE</p>
+    <h1>TEAP 300点チャレンジ。<br>不足点と伸ばす技能を逆算。</h1>
+    <p class="lead">現在の4技能スコアを入力すると、300点（またはCEFR B2の309点）までの不足点と「どの技能をあと何点伸ばすのが最短か」を自動提案。そのまま該当技能の無料演習と大学逆引き検索へ進めます。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+
+  <section class="section" id="challenge" aria-label="TEAP 300点逆算プランナー">
+    <h2>現在の4技能スコアを入力</h2>
+    <div class="t3-app" id="t3-app">
+      <div class="t3-top-row">
+        <div class="t3-mode-tabs" role="tablist" aria-label="目標スコアを選択">
+          <button type="button" class="t3-tab is-active" data-target="300" role="tab" aria-selected="true">目標：300点（定番ライン）</button>
+          <button type="button" class="t3-tab" data-target="309" role="tab" aria-selected="false">目標：309点（CEFR B2）</button>
+        </div>
+        <div class="t3-presets" role="group" aria-label="モデルケース">
+          <button type="button" class="t3-preset is-active" data-preset="70,68,60,64">計262点（W弱め）</button>
+          <button type="button" class="t3-preset" data-preset="74,72,68,66">計280点（あと20点）</button>
+          <button type="button" class="t3-preset" data-preset="60,58,62,60">計240点（底上げ）</button>
+        </div>
+      </div>
+
+      <div class="t3-grid">
+        <div class="t3-field">
+          <div class="t3-field__head">
+            <label for="t3-r">Reading（0〜100）</label>
+            <input class="t3-num" id="t3-r-num" type="number" min="0" max="100" value="70" inputmode="numeric">
+          </div>
+          <input class="t3-range" id="t3-r" type="range" min="0" max="100" value="70">
+        </div>
+        <div class="t3-field">
+          <div class="t3-field__head">
+            <label for="t3-l">Listening（0〜100）</label>
+            <input class="t3-num" id="t3-l-num" type="number" min="0" max="100" value="68" inputmode="numeric">
+          </div>
+          <input class="t3-range" id="t3-l" type="range" min="0" max="100" value="68">
+        </div>
+        <div class="t3-field">
+          <div class="t3-field__head">
+            <label for="t3-w">Writing（0〜100）</label>
+            <input class="t3-num" id="t3-w-num" type="number" min="0" max="100" value="60" inputmode="numeric">
+          </div>
+          <input class="t3-range" id="t3-w" type="range" min="0" max="100" value="60">
+        </div>
+        <div class="t3-field">
+          <div class="t3-field__head">
+            <label for="t3-s">Speaking（0〜100）</label>
+            <input class="t3-num" id="t3-s-num" type="number" min="0" max="100" value="64" inputmode="numeric">
+          </div>
+          <input class="t3-range" id="t3-s" type="range" min="0" max="100" value="64">
+        </div>
+      </div>
+
+      <div class="t3-summary" role="status" aria-live="polite">
+        <div class="t3-card">
+          <span class="t3-card__kicker">現在の4技能合計</span>
+          <div class="t3-big" id="t3-total">262点</div>
+          <p class="t3-sub" id="t3-cefr">現在 CEFR B1（225〜308点）</p>
+        </div>
+        <div class="t3-card is-mint">
+          <span class="t3-card__kicker" id="t3-gap-kicker">300点までの不足点</span>
+          <div class="t3-big" id="t3-gap">あと 38点</div>
+          <p class="t3-sub" id="t3-gap-sub">平均75点/技能が300点ライン。まずは伸び代の大きい2技能に集中しましょう。</p>
+        </div>
+      </div>
+
+      <div class="t3-progress" aria-hidden="true">
+        <div class="t3-progress__fill" id="t3-bar" style="width:87%"></div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 10px;font-size:16px;color:#24292f" id="t3-plan-heading">最短で300点に届く「伸ばす技能」の優先候補</h3>
+        <div class="t3-plan-list" id="t3-plan-list"></div>
+      </div>
+
+      <div class="t3-univ-bar">
+        <p id="t3-univ-text"><strong>大学逆引き検索と連動：</strong>300点〜309点（CEFR B2）に到達すると、上智の得点換算で有利になるほか、法政・東洋・専修などの出願・満点換算ラインに届きます。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="/admissions/">自分の点数で大学を逆引き →</a>
+          <a class="btn alt" href="/admissions/teap-309/">TEAP 309点大学一覧</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>TEAP 300点到達の3大スコア配分パターン</h2>
+    <p>4技能すべてを均等に75点にする必要はありません。自分の得意・不得意に合わせて以下の配分モデルを参考にしてください。</p>
+    <div class="seo-table-wrap">
+      <table class="seo-table">
+        <thead>
+          <tr><th>タイプ</th><th>Reading</th><th>Listening</th><th>Writing</th><th>Speaking</th><th>合計</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>バランス型</strong></td><td>75点</td><td>75点</td><td>75点</td><td>75点</td><td><strong>300点</strong></td></tr>
+          <tr><td><strong>R・L先行型（日本人に多い）</strong></td><td>82点</td><td>80点</td><td>70点</td><td>68点</td><td><strong>300点</strong></td></tr>
+          <tr><td><strong>CEFR B2（309点）突破型</strong></td><td>84点</td><td>81点</td><td>74点</td><td>70点</td><td><strong>309点</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>よくある質問（FAQ）</h2>
+    <details>
+      <summary>TEAP 300点は英検やCEFRでどのくらいのレベルですか？</summary>
+      <p>TEAP 300点はCEFR B1最上位（B2下限の309点まであと9点）に位置し、英検2級上位〜準1級挑戦レベルに相当します。上智大学やGMARCHのTEAP利用方式で競争力を持つ定番の目標ラインです。</p>
+    </details>
+    <details>
+      <summary>TEAP 300点に届かせるにはどの技能から伸ばすのが効率的ですか？</summary>
+      <p>現在65点未満の技能がある場合、まずは最も低い技能を70点台に乗せるのが最も効率的です。特にReadingとWriting（Task A要約・Task B統合論述の型）は短期間の演習で10〜15点伸ばしやすい傾向があります。</p>
+    </details>
+    <details>
+      <summary>TEAP 300点と309点（CEFR B2）では大学入試でどんな差がありますか？</summary>
+      <p>309点以上になるとCEFR B2基準に達し、法政大学文学部英文学科の出願条件や、東洋・専修などの英語満点換算ライン（309点以上）をクリアできます。300点が見えたらあと9点上乗せして309点を目指す価値が非常に高いです。</p>
+    </details>
+  </section>
+
+  <nav class="seo-cluster" aria-label="TEAP関連コンテンツ">
+    <p class="seo-cluster__title">TEAP 4技能 無料演習・入試ガイド</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>4技能 無料演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/teap/reading/">TEAP Reading 60問フル模試・学習モード</a></li>
+          <li><a href="/teap/listening/">TEAP Listening 50問模試・音声＆和訳付</a></li>
+          <li><a href="/teap/writing/">TEAP Writing 演習（Task A要約・Task B論述）</a></li>
+          <li><a href="/teap/speaking/">TEAP Speaking 模擬面接・録音聴き返し</a></li>
+          <li><a href="/teap/quick-test/">TEAP Reading 12問クイック診断</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>目標スコア・大学入試逆引き</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/teap/score-calculator/">TEAP スコア計算機（CEFR・大学判定）</a></li>
+          <li><a href="/teap/score-target/">TEAPは何点を目指す？200〜350点の目安</a></li>
+          <li><a href="/teap/universities/">TEAP利用大学・学部一覧（上智・GMARCH）</a></li>
+          <li><a href="/admissions/teap-309/">TEAP 309点で使える大学一覧</a></li>
+          <li><a href="/admissions/sophia/">上智大学のTEAP・英検CSE利用ガイド</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</main>
+
+<footer class="lx-hub-footer">
+  <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
+  <p class="lx-hub-footer__note">TEAPは公益財団法人 日本英語検定協会および上智大学が共同開発した英語試験です。本ページおよび提案ロジックはLexSophiaが独自に作成した非公式の学習ツールです。更新日：2026年12月15日</p>
+  <div class="lx-hub-footer__nav">
+    <a href="/">TOEICトップ</a>
+    <a href="/teap/">TEAPトップ</a>
+    <a href="/eiken/">英検トップ</a>
+    <a href="/admissions/">大学入試逆引き</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+  </div>
+  <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
+</footer>
+
+<script>
+(function () {
+  var SKILLS = [
+    { key: 'r', name: 'Reading', weight: 1.15, href: '/teap/reading/', cta: 'Reading 60問演習へ →', tip: 'Part 1語彙・Part 2A/2Bの取りこぼし削減とPart 3の時間配分で+10〜15点狙えます。' },
+    { key: 'l', name: 'Listening', weight: 1.10, href: '/teap/listening/', cta: 'Listening 50問演習へ →', tip: 'Part 1の図表先読みとPart 2講義メモの型を固めると安定して75点以上に届きます。' },
+    { key: 'w', name: 'Writing', weight: 1.20, href: '/teap/writing/', cta: 'Writing 要約・論述演習へ →', tip: 'Task A要約（70語前後）とTask B統合論述のテンプレを固定すると短期間で最も伸びやすい技能です。' },
+    { key: 's', name: 'Speaking', weight: 0.95, href: '/teap/speaking/', cta: 'Speaking 模擬面接へ →', tip: 'Part 2の質問ロールプレイとPart 3の30秒スピーチを声に出して録音復習すると底上げできます。' }
+  ];
+
+  var target = 300;
+  var inputs = {};
+  SKILLS.forEach(function (s) {
+    inputs[s.key] = {
+      range: document.getElementById('t3-' + s.key),
+      num: document.getElementById('t3-' + s.key + '-num')
+    };
+  });
+
+  var totalEl = document.getElementById('t3-total');
+  var cefrEl = document.getElementById('t3-cefr');
+  var gapKicker = document.getElementById('t3-gap-kicker');
+  var gapEl = document.getElementById('t3-gap');
+  var gapSub = document.getElementById('t3-gap-sub');
+  var barEl = document.getElementById('t3-bar');
+  var planHead = document.getElementById('t3-plan-heading');
+  var planList = document.getElementById('t3-plan-list');
+
+  function clamp(v) {
+    v = Number(v);
+    if (!Number.isFinite(v)) return 0;
+    return Math.max(0, Math.min(100, Math.round(v)));
+  }
+
+  function cefrLabel(sum) {
+    if (sum >= 375) return '現在 CEFR C1（375点以上）';
+    if (sum >= 309) return '現在 CEFR B2（309〜374点）';
+    if (sum >= 225) return '現在 CEFR B1（225〜308点）';
+    if (sum >= 135) return '現在 CEFR A2（135〜224点）';
+    return '現在 CEFR A1相当（134点以下）';
+  }
+
+  function render() {
+    var scores = {};
+    var sum = 0;
+    SKILLS.forEach(function (s) {
+      var val = clamp(inputs[s.key].range.value);
+      inputs[s.key].range.value = inputs[s.key].num.value = val;
+      scores[s.key] = val;
+      sum += val;
+    });
+
+    var gap = Math.max(0, target - sum);
+    totalEl.textContent = sum + '点';
+    cefrEl.textContent = cefrLabel(sum);
+    gapKicker.textContent = target + '点までの不足点';
+    barEl.style.width = Math.min(100, Math.round((sum / target) * 100)) + '%';
+
+    if (gap === 0) {
+      gapEl.textContent = '目標到達！';
+      gapSub.textContent = target === 300
+        ? '300点を突破しています。次はCEFR B2の「309点」モードに切り替えて上乗せを狙いましょう。'
+        : 'CEFR B2（309点）を突破しています！上智・GMARCHの得点換算で大きな武器になります。';
+      planHead.textContent = 'さらに上乗せするならこの技能（弱点補強）';
+    } else {
+      gapEl.textContent = 'あと ' + gap + '点';
+      gapSub.textContent = '1技能あたり平均' + (target / 4).toFixed(1) + '点が目安。伸び代が大きい優先2技能から固めましょう。';
+      planHead.textContent = '最短で' + target + '点に届く「伸ばす技能」の優先候補';
+    }
+
+    // Rank skills by (room to grow) * ease weight
+    var ranked = SKILLS.map(function (s) {
+      var cur = scores[s.key];
+      var room = Math.max(0, 92 - cur);
+      return Object.assign({}, s, { cur: cur, room: room, priority: room * s.weight });
+    }).sort(function (a, b) { return b.priority - a.priority; });
+
+    // Allocate gap across top skills
+    var remaining = gap;
+    var alloc = {};
+    ranked.forEach(function (s, idx) {
+      if (remaining <= 0) { alloc[s.key] = 0; return; }
+      var cap = Math.max(0, Math.min(95 - s.cur, idx === 0 ? Math.ceil(remaining * 0.55) : (idx === 1 ? Math.ceil(remaining * 0.75) : remaining)));
+      alloc[s.key] = Math.min(remaining, cap);
+      remaining -= alloc[s.key];
+    });
+    if (remaining > 0) {
+      ranked.forEach(function (s) {
+        if (remaining <= 0) return;
+        var extra = Math.min(remaining, 100 - s.cur - alloc[s.key]);
+        alloc[s.key] += extra;
+        remaining -= extra;
+      });
+    }
+
+    var shown = gap === 0 ? ranked.slice(0, 2) : ranked.filter(function (s) { return alloc[s.key] > 0; }).slice(0, 3);
+    planList.innerHTML = shown.map(function (s, idx) {
+      var add = alloc[s.key];
+      var goal = gap === 0 ? Math.min(100, s.cur + 5) : (s.cur + add);
+      var badge = idx === 0 ? '最優先 · 候補1' : ('優先 · 候補' + (idx + 1));
+      var headline = gap === 0
+        ? (s.name + '（現在 ' + s.cur + '点 → ' + goal + '点へ上乗せ）')
+        : (s.name + '：' + s.cur + '点 → ' + goal + '点（+' + add + '点）');
+      return '<div class="t3-plan-item' + (idx === 0 ? ' is-primary' : '') + '">' +
+        '<div class="t3-plan-meta">' +
+          '<span class="t3-plan-badge">' + badge + '</span>' +
+          '<p class="t3-plan-title">' + headline + '</p>' +
+          '<p class="t3-plan-desc">' + s.tip + '</p>' +
+        '</div>' +
+        '<a class="t3-plan-btn" href="' + s.href + '">' + s.cta + '</a>' +
+      '</div>';
+    }).join('');
+  }
+
+  function clearPresets() {
+    document.querySelectorAll('.t3-preset').forEach(function (b) { b.classList.remove('is-active'); });
+  }
+
+  SKILLS.forEach(function (s) {
+    inputs[s.key].range.addEventListener('input', function () { clearPresets(); inputs[s.key].num.value = inputs[s.key].range.value; render(); });
+    inputs[s.key].num.addEventListener('change', function () { clearPresets(); inputs[s.key].range.value = clamp(inputs[s.key].num.value); render(); });
+  });
+
+  document.querySelectorAll('.t3-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      target = Number(tab.getAttribute('data-target'));
+      document.querySelectorAll('.t3-tab').forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll('.t3-preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.t3-preset').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      var vals = btn.getAttribute('data-preset').split(',').map(Number);
+      SKILLS.forEach(function (s, i) { inputs[s.key].range.value = inputs[s.key].num.value = vals[i]; });
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
+</body>
+</html>

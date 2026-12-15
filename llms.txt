@@ -191,6 +191,7 @@
 - [TEAP スコア判定・大学別出願ラインチェッカー](https://mylexsophia.com/teap/score-calculator/): TEAP 4技能（計400点）からCEFR・英検換算、上智・立教・青学・明治・中央などの出願目安と弱点技能を即時判定
 - [TEAP利用大学・学部一覧とスコア目安｜上智・GMARCH](https://mylexsophia.com/teap/universities/): 上智・立教・青学・明治・中央・学習院・関西大などのTEAP利用方式と目標スコア目安一覧
 - [TEAPは何点を目指す？200〜350点の難易度・大学別目標スコア](https://mylexsophia.com/teap/score-target/)
+- [TEAP 300点チャレンジ｜不足点と伸ばす技能を逆算](https://mylexsophia.com/teap/300-challenge/): 現在の4技能スコアから300点（または309点）までの不足点と最優先で伸ばす技能・無料演習を自動提案
 - [上智大学 TEAPスコア利用方式 vs 共通テスト併用方式の違い・選び方](https://mylexsophia.com/teap/sophia-teap-vs-kyotsu/)
 - [TEAP Speaking 形式解説（Part 1〜4）と面接対策ガイド](https://mylexsophia.com/teap/speaking-guide/)
 - [TEAP面接、質問が浮かばないときは相手の一語を拾える？](https://mylexsophia.com/teap/speaking-follow-up/): 面接官の一語を拾って重複しないフォローアップ質問を返す練習
