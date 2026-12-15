@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=M+PLUS+1p:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
-<link rel="stylesheet" href="/lab/home.css?v=27">
+<link rel="stylesheet" href="/lab/home.css?v=30">
 <meta property="og:title" content="LexSophia Lab｜英語学習の科学と生活習慣">
 <meta property="og:description" content="睡眠、疲労、運動、カフェインと英語学習の関係を研究から読み解きます。疲れた日の復習や、集中しやすい時間の探し方など、今日試せる工夫を10本の記事で紹介します。">
 <meta property="og:url" content="https://mylexsophia.com/lab/">
@@ -57,53 +57,14 @@
     </nav>
   </header>
 
-  <!-- Oversized Half-Peeking Lab Props (Left & Right Viewport Edges) -->
-  <div class="hero-bleed hero-bleed--left" aria-hidden="true">
-    <svg viewBox="0 0 260 300" fill="none">
-      <!-- Flask Glass Body -->
-      <path d="M98 34h64v16h-10v56l66 118c11 19-3 44-25 44H67c-22 0-36-25-25-44l66-118V50H98V34Z" fill="#ffffff" fill-opacity="0.58" stroke="#163300" stroke-width="6" stroke-linejoin="round"/>
-      <!-- Liquid Fill -->
-      <path d="M74 176c26-10 48 12 78 4 14-4 24-8 34-4l26 46c8 15-3 34-20 34H68c-17 0-28-19-20-34l26-46Z" fill="#163300" fill-opacity="0.14"/>
-      <path d="M72 178c28-10 50 12 80 4 14-4 24-8 36-4" stroke="#163300" stroke-width="5" stroke-linecap="round"/>
-      <!-- Measurement Ticks -->
-      <path d="M108 126h18M102 150h14M92 204h22M84 228h16" stroke="#163300" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
-      <!-- Neck Rim -->
-      <rect x="90" y="24" width="80" height="18" rx="9" fill="#ffffff" fill-opacity="0.85" stroke="#163300" stroke-width="6"/>
-      <!-- Rising Bubbles -->
-      <circle cx="116" cy="216" r="8" fill="#163300" fill-opacity="0.22"/>
-      <circle cx="148" cy="202" r="11" fill="#163300" fill-opacity="0.18"/>
-      <circle cx="132" cy="144" r="6" fill="#163300" fill-opacity="0.28"/>
-      <circle cx="122" cy="90" r="5" fill="#163300" fill-opacity="0.22"/>
-      <circle cx="140" cy="10" r="7" fill="#ffffff" fill-opacity="0.7" stroke="#163300" stroke-width="4"/>
-    </svg>
-  </div>
-
-  <div class="hero-bleed hero-bleed--right" aria-hidden="true">
-    <svg viewBox="0 0 260 300" fill="none">
-      <!-- Graduated Beaker -->
-      <path d="M52 54h156l-10 184c-1 17-15 30-32 30H94c-17 0-31-13-32-30L52 54Z" fill="#ffffff" fill-opacity="0.54" stroke="#163300" stroke-width="6" stroke-linejoin="round"/>
-      <!-- Spout Rim -->
-      <path d="M40 54h180" stroke="#163300" stroke-width="7" stroke-linecap="round"/>
-      <!-- Liquid Fill -->
-      <path d="M59 156c34-12 68 12 104 2 14-4 26-6 38-2l-5 82c-1 14-12 24-26 24H90c-14 0-25-10-26-24l-5-82Z" fill="#163300" fill-opacity="0.13"/>
-      <path d="M59 156c34-12 68 12 104 2 14-4 26-6 38-2" stroke="#163300" stroke-width="5" stroke-linecap="round"/>
-      <!-- Measurement Lines -->
-      <path d="M84 96h34M84 126h22M84 186h34M84 216h22" stroke="#163300" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
-      <!-- Floating Molecule Accent -->
-      <circle cx="152" cy="112" r="9" fill="#ffffff" stroke="#163300" stroke-width="4.5"/>
-      <circle cx="182" cy="94" r="6" fill="#163300" fill-opacity="0.25" stroke="#163300" stroke-width="4"/>
-      <path d="M160 107l16-9" stroke="#163300" stroke-width="4" stroke-linecap="round"/>
-    </svg>
-  </div>
-
   <section class="lab-hero" aria-labelledby="lab-hero-title">
     <div class="lab-hero-stack">
       <h1 id="lab-hero-title">科学的勉強法</h1>
-      <p class="lab-hero-sub">Learn smarter. Live better.</p>
+      <p class="lab-hero-sub">睡眠と疲れに合わせて、今日の英語を決めよう。</p>
 
       <div class="lab-hero-actions">
-        <a class="wise-btn-primary" href="#simulator">今日の学習量を測る ↓</a>
-        <a class="wise-btn-link" href="#archive">研究書庫（10本）を見る →</a>
+        <a class="wise-btn-primary" href="#simulator">今日の学習量を決める ↓</a>
+        <a class="wise-btn-link" href="#archive">研究記事を読む →</a>
       </div>
 
       <div class="lab-mascot-squad" aria-hidden="true">
@@ -120,48 +81,73 @@
   <section id="simulator" class="sim-section" aria-labelledby="sim-title">
     <div class="sim-grid">
       <div class="sim-copy">
-        <h2 id="sim-title">今日の体調から、<br>ちょうどいい量を決める。</h2>
-        <p class="sim-desc">睡眠と疲労を2タップ選ぶだけ。無理な日にゼロにせず、続けられる量へ調整します。入力は保存されず、外部にも送信されません。</p>
-
+        <h2 id="sim-title">今日は何問解く？</h2>
+        <p class="sim-desc">まずは昨夜の睡眠と今の疲れを選んでください。体調の入力は保存・送信されません。</p>
         <div class="sim-controls">
-          <div class="sim-group">
-            <span class="sim-label">昨夜の睡眠</span>
-            <div class="sim-pills" role="group" aria-label="昨夜の睡眠時間">
-              <button type="button" class="sim-pill" data-sleep="low" aria-pressed="false">6時間未満</button>
-              <button type="button" class="sim-pill is-active" data-sleep="mid" aria-pressed="true">6〜7時間</button>
-              <button type="button" class="sim-pill" data-sleep="high" aria-pressed="false">7時間以上</button>
-            </div>
+          <div>
+            <label class="sim-label" for="sleep-hours">昨夜の睡眠 <output id="hours" for="sleep-hours">6時間30分</output></label>
+            <input id="sleep-hours" type="range" min="0" max="12" step="0.5" value="6.5">
           </div>
-
-          <div class="sim-group">
-            <span class="sim-label">今の疲労感</span>
-            <div class="sim-pills" role="group" aria-label="今の疲労感">
+          <div>
+            <span class="sim-label">今の疲れ</span>
+            <div class="sim-pills" role="group" aria-label="今の疲れ">
               <button type="button" class="sim-pill" data-fatigue="light" aria-pressed="false">軽い</button>
               <button type="button" class="sim-pill is-active" data-fatigue="normal" aria-pressed="true">普通</button>
               <button type="button" class="sim-pill" data-fatigue="heavy" aria-pressed="false">重い</button>
             </div>
           </div>
+          <div>
+            <span class="sim-label">使える時間（任意）</span>
+            <div class="sim-pills" role="group" aria-label="使える時間（任意）">
+              <button type="button" class="sim-pill is-active" data-minutes="0" aria-pressed="true">指定なし</button>
+              <button type="button" class="sim-pill" data-minutes="5" aria-pressed="false">5分</button>
+              <button type="button" class="sim-pill" data-minutes="10" aria-pressed="false">10分</button>
+              <button type="button" class="sim-pill" data-minutes="15" aria-pressed="false">15分</button>
+            </div>
+          </div>
+          <div>
+            <span class="sim-label">TOEICの演習内容</span>
+            <div class="sim-pills" role="group" aria-label="TOEICの演習内容">
+              <button type="button" class="sim-pill is-active" data-part="5" aria-pressed="true">Part 5 短文穴埋め</button>
+              <button type="button" class="sim-pill" data-part="2" aria-pressed="false">Part 2 応答問題</button>
+            </div>
+          </div>
         </div>
+        <a class="sim-jump" href="#today-plan">おすすめを見る ↓</a>
       </div>
 
-      <!-- Live Scientific Output Card -->
-      <div class="sim-card" aria-live="polite" aria-atomic="true">
+      <div class="sim-card" id="today-plan" tabindex="-1">
         <div class="sim-card-top">
-          <span class="sim-mode-badge" id="sim-mode">STANDARD PROTOCOL</span>
-          <span class="sim-time" id="sim-time">目安 8〜10分</span>
+          <div aria-live="polite" aria-atomic="true">
+            <span class="sim-mode-badge" id="sim-mode">標準コース</span>
+            <div class="sim-metric"><strong id="sim-count">10</strong><span>問</span><span id="sim-time">約10分</span></div>
+          </div>
+          <img id="plan-owl" src="/lab/owl-lab.png?v=4" alt="">
         </div>
-
-        <div class="sim-metric">
-          <strong id="sim-count">10</strong>
-          <span id="sim-unit">問</span>
-        </div>
-
-        <p class="sim-plan-title" id="sim-plan-title">通常セット（新規＋弱点復習）</p>
-        <p class="sim-note" id="sim-note">標準的なコンディション。集中が続くうちに10問まとめて解くのが進めやすい目安です。</p>
-
+        <p class="sim-plan-title" id="sim-plan-title">いつものペースでいこう。</p>
+        <dl id="sim-lines">
+          <div><dt id="sim-task">Part 5 短文穴埋め</dt><dd id="solve-time">6分</dd></div>
+          <div><dt>解説の確認</dt><dd id="review-time">4分</dd></div>
+          <div><dt>今始めたら</dt><dd id="finish"></dd></div>
+        </dl>
+        <details id="sim-reason"><summary>どうやって決めた？</summary>
+          <p class="sim-note" id="sim-note"></p>
+        </details>
         <div class="sim-card-actions">
-          <a class="sim-cta-primary" id="sim-practice" href="/practice/">本体で演習を始める ↗</a>
-          <a class="sim-cta-secondary" id="sim-article" href="/lab/five-minute-english/">関連する研究を読む →</a>
+          <a class="sim-cta-primary" id="sim-practice" href="/?practice=5&amp;count=10">10問を始める →</a>
+          <div class="sim-adjust">
+            <label>問題数
+              <select id="quantity">
+                <option value="0">おまかせ</option>
+                <option value="1">1問</option>
+                <option value="5">5問</option>
+                <option value="10">10問</option>
+                <option value="15">15問</option>
+              </select>
+            </label>
+            <button type="button" id="rest" aria-pressed="false">今日は休む</button>
+          </div>
+          <a id="sim-article" href="/lab/five-minute-english/">5分学習の研究を読む →</a>
         </div>
       </div>
     </div>
@@ -258,6 +244,6 @@
   <a href="/privacy/">プライバシーポリシー</a>
   <a href="#top">↑ トップ</a>
 </footer>
-<script src="/lab/home.js?v=13" defer></script>
+<script src="/lab/home.js?v=14" defer></script>
 </body>
 </html>

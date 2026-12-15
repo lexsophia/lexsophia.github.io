@@ -1,119 +1,111 @@
 (() => {
-  // 1. Study Load Simulator (Local-only, never sent to GA4)
-  let sleep = 'mid';
-  let fatigue = 'normal';
+  const byId = id => document.getElementById(id);
+  const hours = byId('sleep-hours');
+  const quantity = byId('quantity');
+  const rest = byId('rest');
+  const owl = byId('plan-owl');
+  const selected = key => document.querySelector(`#simulator [data-${key}][aria-pressed="true"]`);
+  let duration = 0;
 
-  const sleepBtns = document.querySelectorAll('[data-sleep]');
-  const fatigueBtns = document.querySelectorAll('[data-fatigue]');
-  const modeEl = document.getElementById('sim-mode');
-  const timeEl = document.getElementById('sim-time');
-  const countEl = document.getElementById('sim-count');
-  const unitEl = document.getElementById('sim-unit');
-  const planTitleEl = document.getElementById('sim-plan-title');
-  const noteEl = document.getElementById('sim-note');
-  const practiceEl = document.getElementById('sim-practice');
-  const articleEl = document.getElementById('sim-article');
+  function updateFinish() {
+    const end = new Date(Date.now() + duration * 60000);
+    byId('finish').textContent = end.toLocaleTimeString('ja-JP', {
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }) + ' 頃に終了';
+  }
+
+  const plans = {
+    1: ['ひと息コース', 'まずは1問。休んでも大丈夫。', 'sleep', 'fatigue-study', '疲れた日の勉強法'],
+    5: ['軽めコース', '短く区切って、気軽にいこう。', 'focus', 'five-minute-english', '5分の学習法'],
+    10: ['標準コース', 'いつものペースでいこう。', 'main', 'sleep-memory', '睡眠と記憶'],
+    15: ['集中コース', '解説を読む時間も確保しよう。', 'focus', 'morning-vs-night', '朝と夜の学習効率'],
+    0: ['休息モード', '今日はここまで。ゆっくり休もう。', 'sleep', 'fatigue-study', '疲れた日の勉強法']
+  };
 
   function updateSimulator() {
-    let result;
-    if (fatigue === 'heavy' && sleep === 'low') {
-      result = {
-        mode: 'RECOVERY PROTOCOL',
-        time: '目安 2〜3分（休んでもOK）',
-        count: '1〜5',
-        unit: '問',
-        title: 'まずは休憩。できたら復習を1〜5問だけ',
-        note: '睡眠6時間未満＋疲労が重い日は、無理に新規問題を増やさず「明日再開する位置を決める」か短い復習だけに絞る方が継続しやすい仮設定です。',
-        practiceLabel: '本体で1問だけ復習する ↗',
-        practiceHref: '/practice/',
-        articleLabel: '疲れた日の勉強法を読む →',
-        articleHref: '/lab/fatigue-study/'
-      };
-    } else if (fatigue === 'heavy' || sleep === 'low') {
-      result = {
-        mode: 'LIGHT PROTOCOL',
-        time: '目安 3〜5分',
-        count: '5',
-        unit: '問',
-        title: '軽量セット（復習・短いListening中心）',
-        note: '疲労が重い日や睡眠が短い日は、負荷を半分の5問に落として「始められる日」を増やす検証用の仮設定です。',
-        practiceLabel: '本体で5問だけ始める ↗',
-        practiceHref: '/practice/',
-        articleLabel: '疲れた日・睡眠不足の研究を読む →',
-        articleHref: sleep === 'low' ? '/lab/sleep-memory/' : '/lab/fatigue-study/'
-      };
-    } else if (sleep === 'high' && fatigue === 'light') {
-      result = {
-        mode: 'DEEP PROTOCOL',
-        time: '目安 10〜15分',
-        count: '10',
-        unit: '問+',
-        title: '通常10問＋苦手パートをもう1セット',
-        note: '十分な睡眠と軽い疲労の日は、新しい単語や読解・リスニングの弱点補強に時間を使いやすいコンディションです。',
-        practiceLabel: '本体で演習を始める ↗',
-        practiceHref: '/practice/',
-        articleLabel: '朝と夜の学習効率を読む →',
-        articleHref: '/lab/morning-vs-night/'
-      };
-    } else {
-      result = {
-        mode: 'STANDARD PROTOCOL',
-        time: '目安 8〜10分',
-        count: '10',
-        unit: '問',
-        title: '通常セット（新規＋弱点復習）',
-        note: '標準的なコンディション。集中が続くうちに10問まとめて解くのが進めやすい目安です。',
-        practiceLabel: '本体で演習を始める ↗',
-        practiceHref: '/practice/',
-        articleLabel: '毎日5分〜の復習間隔を読む →',
-        articleHref: '/lab/five-minute-english/'
-      };
+    const sleep = Number(hours.value);
+    const label = Math.floor(sleep) + '時間' + (sleep % 1 ? '30分' : '');
+    byId('hours').textContent = label;
+    hours.setAttribute('aria-valuetext', label);
+    const fatigue = selected('fatigue').dataset.fatigue;
+    const cap = Number(selected('minutes').dataset.minutes);
+    const part = selected('part');
+    const tired = fatigue === 'heavy';
+    let target = 10;
+    let why = '標準の目安は10問です。';
+    if (sleep < 6 && tired) {
+      target = 1;
+      why = '睡眠が6時間未満で疲れも重いので、休むか1問だけを提案しています。';
+    } else if (sleep < 6 || tired) {
+      target = 5;
+      why = (tired ? '疲れが重い' : '睡眠が6時間未満の') + 'ため、軽めの5問です。';
+    } else if (sleep >= 7 && fatigue === 'light') {
+      target = 15;
+      why = '睡眠が7時間以上で疲れが軽いため、少し多めの15問です。';
     }
+    const manual = Number(quantity.value);
+    const resting = rest.getAttribute('aria-pressed') === 'true';
+    const count = resting ? 0 : manual || Math.min(target, cap || target);
+    const [mode, title, mascot, slug, article] = plans[count];
+    duration = count;
+    document.querySelector('.sim-jump').textContent = resting
+      ? '休息モードを見る ↓' : count + '問・約' + duration + '分の内訳を見る ↓';
+    const review = count * 0.4;
+    const format = minutes => minutes < 1 ? Math.round(minutes * 60) + '秒' : minutes + '分';
+    byId('sim-mode').textContent = manual && !resting ? '自分で設定' : mode;
+    byId('sim-count').textContent = count;
+    byId('sim-time').textContent = '約' + duration + '分';
+    byId('sim-plan-title').textContent = manual > cap && cap && !resting
+      ? '使える時間を' + (manual - cap) + '分超えます。' : title;
+    byId('sim-task').textContent = part.textContent;
+    byId('solve-time').textContent = format(count - review);
+    byId('review-time').textContent = format(review);
+    updateFinish();
+    if (manual) why = '手動で選んだ問題数を優先しています。';
+    else if (count < target) why += '空き時間に合わせて短縮しました。';
+    byId('sim-note').textContent = why + ' 解答36秒＋解説24秒を1問の目安にした、Lab独自の提案です。';
+    const practice = byId('sim-practice');
+    if (resting) practice.removeAttribute('href');
+    else practice.href = '/?practice=' + part.dataset.part + '&count=' + count;
+    practice.textContent = count + '問を始める →';
+    for (const el of [practice, byId('sim-lines'), byId('sim-reason'), quantity.parentElement, byId('sim-count').parentElement]) {
+      el.hidden = resting;
+    }
+    rest.textContent = resting ? '演習に戻る' : '今日は休む';
+    byId('sim-article').href = '/lab/' + slug + '/';
+    byId('sim-article').textContent = article + 'を読む →';
+    owl.src = document.querySelector(`[data-owl="${mascot}"]`).src;
+    owl.dataset.mood = mascot;
+  }
 
-    if (modeEl) modeEl.textContent = result.mode;
-    if (timeEl) timeEl.textContent = result.time;
-    if (countEl) {
-      countEl.textContent = result.count;
-      countEl.classList.remove('is-pop');
-      void countEl.offsetWidth;
-      countEl.classList.add('is-pop');
-    }
-    if (unitEl) unitEl.textContent = result.unit;
-    if (planTitleEl) planTitleEl.textContent = result.title;
-    if (noteEl) noteEl.textContent = result.note;
-    if (practiceEl) {
-      practiceEl.href = result.practiceHref;
-      practiceEl.textContent = result.practiceLabel;
-    }
-    if (articleEl) {
-      articleEl.href = result.articleHref;
-      articleEl.textContent = result.articleLabel;
+  function changePlan(resetCount = false) {
+    if (resetCount) quantity.value = '0';
+    rest.setAttribute('aria-pressed', 'false');
+    updateSimulator();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && owl.animate) {
+      owl.animate([{ transform: 'translateY(-6px) rotate(-6deg)' }, { transform: 'none' }], { duration: 320 });
     }
   }
 
-  sleepBtns.forEach((btn) => {
+  document.querySelectorAll('.sim-pill').forEach(btn => {
     btn.addEventListener('click', () => {
-      sleep = btn.dataset.sleep;
-      sleepBtns.forEach((el) => {
-        const active = el === btn;
-        el.classList.toggle('is-active', active);
-        el.setAttribute('aria-pressed', String(active));
-      });
-      updateSimulator();
+      for (const el of btn.parentElement.children) {
+        el.classList.toggle('is-active', el === btn);
+        el.setAttribute('aria-pressed', String(el === btn));
+      }
+      changePlan(!btn.dataset.part);
     });
   });
-
-  fatigueBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      fatigue = btn.dataset.fatigue;
-      fatigueBtns.forEach((el) => {
-        const active = el === btn;
-        el.classList.toggle('is-active', active);
-        el.setAttribute('aria-pressed', String(active));
-      });
-      updateSimulator();
-    });
+  hours.addEventListener('input', () => changePlan(true));
+  quantity.addEventListener('change', () => changePlan());
+  rest.addEventListener('click', () => {
+    rest.setAttribute('aria-pressed', String(rest.getAttribute('aria-pressed') !== 'true'));
+    updateSimulator();
   });
+  updateSimulator();
+  setInterval(updateFinish, 15000);
+  document.addEventListener('visibilitychange', updateFinish);
+  window.addEventListener('pageshow', updateSimulator);
 
   // 2. Research Archive Search & Category Filter
   const searchInput = document.getElementById('archive-search');
