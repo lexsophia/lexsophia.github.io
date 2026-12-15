@@ -1,42 +1,56 @@
-*{box-sizing:border-box}
-body{margin:0;background:#f5f7fb;color:#172440;font:16px/1.75 system-ui,"Noto Sans JP",sans-serif;--accent:#3451cd;--tint:#edf1ff}
-body[data-tool=romaji],body[data-tool=address]{--accent:#006f64;--tint:#e6f7f2}
-a{color:var(--accent);text-underline-offset:4px}
-header{background:white;border-bottom:1px solid #e0e5ef}
-header div,main,footer{width:min(94%,840px);margin:auto}
-header div,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
-header div{padding:13px 4px}
-header a{font-size:14px;text-decoration:none;font-weight:700}
-header .brand{font:bold 24px Georgia;color:#182742}
-.brand span,.eyebrow{color:var(--accent)}
-.eyebrow{font:bold 12px/1.5 system-ui;letter-spacing:.13em;margin:28px 0 6px}
-h1,h2,h3,p{margin:0 0 12px}
-h1{font-size:clamp(25px,4vw,36px);line-height:1.4;letter-spacing:-.035em}
-h2{font-size:21px}h3{font-size:16px;margin-top:18px}
-p,footer{color:#485871}
-section{background:white;border:1px solid #e2e7f0;border-radius:22px;padding:clamp(16px,4vw,32px);margin:20px 0;box-shadow:0 6px 22px #142d5908}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:block;font-size:14px;font-weight:700;margin-bottom:12px}
-input,textarea,select,button{font:inherit;font-size:16px;color:inherit;border:1px solid #becadd;border-radius:11px;padding:11px;background:white}
-input,textarea,select{display:block;width:100%;margin-top:5px;font-weight:400}
-textarea{resize:vertical;line-height:1.6}
-button{font-weight:700;cursor:pointer;color:var(--accent);padding:10px 17px}
-.primary{background:var(--accent);border-color:var(--accent);color:white}
-button:disabled{opacity:.48;cursor:default}
-:focus-visible{outline:3px solid #e79e28;outline-offset:2px}
-.result{background:var(--tint);border-radius:15px;padding:18px;margin-top:14px;overflow-wrap:anywhere;white-space:pre-line}
-.big{color:var(--accent);font-size:clamp(22px,4vw,30px);font-weight:750;line-height:1.45}
-small,.note,[role=status],footer{display:block;font-size:13px;margin:10px 0;color:#485871}
-[role=status]:empty{margin:0}
-.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin:14px 0}
-td,th{padding:9px 4px;border-bottom:1px solid #dae2ee}
-.related a{display:block;text-decoration:none;font-weight:700;padding:12px 0;border-top:1px solid #e3e9f2}
-.related a:after{content:'→';float:right}
-footer{margin:28px auto;text-align:center}
+/* LexSophia Utility Tools — layered on /seo-assets/style.css + /assets/lexsophia-shell.css */
+body[data-tool]{--ut-accent:#0168d6;--ut-ink:#004b9e;--ut-tint:#eef5ff;--ut-border:#c6ddf8}
+body[data-tool="romaji"],body[data-tool="address"]{--ut-accent:#00a87e;--ut-ink:#00694d;--ut-tint:#edf9f5;--ut-border:#c6ebdf}
+
+.ut-app{background:#fff;border:1px solid #e6ebf0;border-radius:22px;padding:clamp(18px,3.5vw,26px);box-shadow:0 8px 24px rgba(24,24,27,.06);margin-top:14px;display:grid;gap:14px}
+.ut-app .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ut-app .row strong{font-size:14.5px;color:#24292f}
+.ut-app .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+.ut-app label{display:block;font-size:13.5px;font-weight:700;color:#24292f;margin:0}
+.ut-app input:not([type="checkbox"]),.ut-app textarea,.ut-app select{
+  display:block;width:100%;margin-top:6px;padding:11px 13px;
+  font-family:'Geist','Noto Sans JP',sans-serif;font-size:15px;font-weight:500;color:#24292f;
+  background:#fff;border:1px solid #d0d7de;border-radius:12px;
+  transition:border-color .15s,box-shadow .15s
+}
+.ut-app textarea{resize:vertical;line-height:1.65}
+.ut-app input:focus,.ut-app textarea:focus,.ut-app select:focus{
+  outline:none;border-color:var(--ut-accent);box-shadow:0 0 0 3px var(--ut-tint)
+}
+.ut-app .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.ut-app button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-family:'Geist','Noto Sans JP',sans-serif;font-size:13.5px;font-weight:700;
+  padding:9px 16px;border-radius:12px;border:1px solid #d0d7de;
+  background:#f6f8fa;color:#24292f;cursor:pointer;
+  transition:background-color .15s,border-color .15s,color .15s
+}
+.ut-app button:hover:not(:disabled){border-color:var(--ut-accent);color:var(--ut-ink);background:var(--ut-tint)}
+.ut-app button.primary{background:#24292f;border-color:#24292f;color:#fff}
+.ut-app button.primary:hover:not(:disabled){background:var(--ut-ink);border-color:var(--ut-ink);color:#fff}
+.ut-app button:disabled{opacity:.45;cursor:default}
+
+.ut-app .result{
+  background:var(--ut-tint);border:1px solid var(--ut-border);border-radius:16px;
+  padding:18px 20px;overflow-wrap:anywhere;white-space:pre-line;display:grid;gap:8px
+}
+.ut-app .big{
+  font-family:'Geist','Noto Sans JP',sans-serif;
+  color:var(--ut-ink);font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.35;letter-spacing:-.02em
+}
+.ut-app .result button{width:fit-content;background:#fff;border-color:var(--ut-border);color:var(--ut-ink)}
+.ut-app .result button:hover:not(:disabled){background:#24292f;border-color:#24292f;color:#fff}
+.ut-app small,.ut-app [role="status"]{display:block;font-size:12.5px;color:#636c76;margin:0;line-height:1.6}
+.ut-app [role="status"]:empty{display:none}
+.ut-check{display:inline-flex!important;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.ut-check input[type="checkbox"]{width:16px;height:16px;margin:0;accent-color:var(--ut-accent);cursor:pointer}
+
+#editor{display:grid;gap:12px;padding-top:12px;border-top:1px solid #eaeef2}
+#choose{padding-top:6px}
+#answer:lang(en){font-family:'Geist',system-ui,sans-serif;letter-spacing:.01em}
 [hidden]{display:none!important}
-@media(max-width:540px){.grid:not(.pair){grid-template-columns:1fr;gap:0}.pair{gap:8px}button{padding:10px 12px;font-size:14px}}
-.result button{margin-top:12px}
-#editor{margin-top:16px}
-#choose{margin-top:14px}
-#answer:lang(en){font-family:system-ui,sans-serif;letter-spacing:.01em}
+
+@media(max-width:600px){
+  .ut-app .grid:not(.pair){grid-template-columns:1fr}
+  .ut-app .pair{gap:10px}
+}

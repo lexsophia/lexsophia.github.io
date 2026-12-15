@@ -13,46 +13,133 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>名前のローマ字変換｜ひらがな・カタカナをヘボン式に | LexSophia</title>
 <meta name="description" content="姓と名の読みを入れるとローマ字に変換。名を先にする英語順や、すべて大文字の表記も選べます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f8fa">
 <link rel="canonical" href="https://mylexsophia.com/tools/romaji/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/tools/utilities.css?v=2">
 <meta property="og:title" content="名前のローマ字変換｜ひらがな・カタカナをヘボン式に | LexSophia">
 <meta property="og:description" content="姓と名の読みを入れるとローマ字に変換。名を先にする英語順や、すべて大文字の表記も選べます。">
 <meta property="og:url" content="https://mylexsophia.com/tools/romaji/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://mylexsophia.com/tools/romaji/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/tools/utilities.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"無料ツール","item":"https://mylexsophia.com/tools/"},{"@type":"ListItem","position":3,"name":"名前のローマ字変換","item":"https://mylexsophia.com/tools/romaji/"}]},{"@type":"WebApplication","name":"名前のローマ字変換","url":"https://mylexsophia.com/tools/romaji/","description":"姓と名の読みを入れるとローマ字に変換。名を先にする英語順や、すべて大文字の表記も選べます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-15"}]}</script>
 <script src="/tools/utility-core.js" defer></script>
 <script src="/tools/utilities.js" defer></script>
 </head>
-<body data-tool="romaji">
-<header><div><a href="/" class="brand">Lex<span>Sophia</span></a><a href="/tools/">無料ツール一覧 →</a></div></header>
-<main>
-<p class="eyebrow">ROMAJI　 /　 FREE TOOL</p>
-<h1>名前のローマ字変換</h1>
-<p>姓と名の読みを入れるとローマ字に変換。名を先にする英語順や、すべて大文字の表記も選べます。</p>
-<section aria-label="名前のローマ字変換">
-<noscript>ツールを使うにはJavaScriptを有効にしてください。</noscript>
-<div class="row"><strong>名前の読み</strong><button id="example">例を試す</button></div>
-<div class="grid pair"><label>姓（せい）<input autocomplete="off" id="family" maxlength="60" placeholder="さとう"></label>
-<label>名（めい）<input autocomplete="off" id="given" maxlength="60" placeholder="しょうた"></label></div>
-<div class="grid"><label>表記<select id="style"><option value="standard">ヘボン式の目安（長音省略）</option><option value="literal">母音を残す（例 Satou）</option></select></label>
-<label>表示順<select id="order"><option value="given">名 → 姓</option><option value="family">姓 → 名</option></select></label></div>
-<label><input autocomplete="off" style="display:inline;width:auto" type="checkbox" id="upper"> すべて大文字にする</label><div class="result"><div class="big" id="answer" aria-live="polite" lang="en">—</div><button id="copy" disabled>コピー</button></div><small>ひらがな・カタカナに対応。入力した名前はブラウザ内で変換します。</small>
-<div role="status" id="notice"></div>
-</section>
-<section><h2>名前をヘボン式で表す例</h2>
-<table><thead><tr><th>読み</th><th>長音を省略</th><th>母音を残す</th></tr></thead><tbody>
-<tr><td>さとう</td><td>Sato</td><td>Satou</td></tr><tr><td>おおの</td><td>Ono</td><td>Oono</td></tr><tr><td>ゆうき</td><td>Yuki</td><td>Yuuki</td></tr><tr><td>なんば</td><td>Namba</td><td>Namba</td></tr></tbody></table>
-<h3>「し」「ち」「つ」や小さい「っ」は？</h3><p>shi、chi、tsu と表記します。「はっとり」は Hattori、「ほっち」は Hotchi です。姓か名の片方だけでも変換できます。</p>
-<h3>パスポートや航空券にそのまま使える？</h3><p>このツールは一般的な表記の候補を示します。母音の区切りや外国由来の名前には例外があります。「まつ・うら」のように中点を入れると、そこで長音の判定を区切れます。予約では必ず手元のパスポートにある綴りと姓・名の欄を確認してください。</p></section>
-<section class="related"><h2>ほかの無料ツール</h2>
-<a href="/tools/read-aloud/">英文読み上げツール</a>
-<a href="/tools/speech-time/">英語スピーチ時間計算機</a>
-<a href="/tools/address/">日本語住所の英語変換</a>
-</section>
+<body data-exam="teap" data-tool="romaji">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/">TOEIC</a>
+    <a href="/teap/">TEAP</a>
+    <a href="/eiken/">英検</a>
+    <a href="/ielts/">IELTS</a>
+    <a href="/tools/">ツール一覧</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 名前のローマ字変換</p>
+
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · ROMAJI CONVERTER</p>
+    <h1>名前のローマ字変換。<br>ひらがな・カタカナをヘボン式に。</h1>
+    <p class="lead">姓と名の読みを入れるとローマ字に変換。名を先にする英語順や、パスポート・航空券向けのすべて大文字表記も選べます。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+
+  <section class="section" aria-label="名前のローマ字変換">
+    <div class="ut-app">
+      <noscript>ツールを使うにはJavaScriptを有効にしてください。</noscript>
+      <div class="row"><strong>名前の読み</strong><button type="button" id="example">例を試す</button></div>
+      <div class="grid pair">
+        <label>姓（せい）<input autocomplete="off" id="family" maxlength="60" placeholder="さとう"></label>
+        <label>名（めい）<input autocomplete="off" id="given" maxlength="60" placeholder="しょうた"></label>
+      </div>
+      <div class="grid">
+        <label>表記<select id="style"><option value="standard">ヘボン式の目安（長音省略）</option><option value="literal">母音を残す（例 Satou）</option></select></label>
+        <label>表示順<select id="order"><option value="given">名 → 姓</option><option value="family">姓 → 名</option></select></label>
+      </div>
+      <label class="ut-check"><input autocomplete="off" type="checkbox" id="upper"> すべて大文字にする</label>
+      <div class="result">
+        <div class="big" id="answer" aria-live="polite" lang="en">—</div>
+        <button type="button" id="copy" disabled>コピー</button>
+      </div>
+      <small>ひらがな・カタカナに対応。入力した名前はブラウザ内で変換します。</small>
+      <div role="status" id="notice"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>名前をヘボン式で表す例</h2>
+    <div class="seo-table-wrap">
+      <table class="seo-table">
+        <thead><tr><th>読み</th><th>長音を省略</th><th>母音を残す</th></tr></thead>
+        <tbody>
+          <tr><td>さとう</td><td>Sato</td><td>Satou</td></tr>
+          <tr><td>おおの</td><td>Ono</td><td>Oono</td></tr>
+          <tr><td>ゆうき</td><td>Yuki</td><td>Yuuki</td></tr>
+          <tr><td>なんば</td><td>Namba</td><td>Namba</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>「し」「ち」「つ」や小さい「っ」は？</h3>
+    <p>shi、chi、tsu と表記します。「はっとり」は Hattori、「ほっち」は Hotchi です。姓か名の片方だけでも変換できます。</p>
+    <h3>パスポートや航空券にそのまま使える？</h3>
+    <p>このツールは一般的な表記の候補を示します。母音の区切りや外国由来の名前には例外があります。「まつ・うら」のように中点を入れると、そこで長音の判定を区切れます。予約では必ず手元のパスポートにある綴りと姓・名の欄を確認してください。</p>
+  </section>
+
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">ほかの無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>英語ユーティリティ</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/address/">日本語住所の英語変換</a></li>
+          <li><a href="/tools/read-aloud/">英文読み上げツール</a></li>
+          <li><a href="/tools/speech-time/">英語スピーチ時間計算機</a></li>
+          <li><a href="/tools/">無料英語ツール一覧へ戻る</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>海外留学・英語資格ガイド</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/study-abroad-ielts/">交換留学のIELTSは何点必要？</a></li>
+          <li><a href="/english-exam-fees/">英語資格の受験料比較（2026最新）</a></li>
+          <li><a href="/toeic-resume/">TOEIC履歴書・ESの書き方</a></li>
+          <li><a href="/exam-selector/">英語資格選び診断</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
-<footer><a href="/">LexSophia</a>　·　<a href="/privacy/">プライバシーポリシー</a>　·　<a href="/privacy/#terms">利用規約</a></footer>
+
+<footer>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月15日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
+</footer>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>
 </html>

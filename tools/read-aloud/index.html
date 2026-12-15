@@ -13,46 +13,117 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>英語の読み上げ無料ツール｜声・速度を選んで英文を再生 | LexSophia</title>
 <meta name="description" content="英文を貼り付けて、英語の発音やリズムを耳で確認。音読練習やスピーチの予行に、声と速さを選んで再生できます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f8fa">
 <link rel="canonical" href="https://mylexsophia.com/tools/read-aloud/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/tools/utilities.css?v=2">
 <meta property="og:title" content="英語の読み上げ無料ツール｜声・速度を選んで英文を再生 | LexSophia">
 <meta property="og:description" content="英文を貼り付けて、英語の発音やリズムを耳で確認。音読練習やスピーチの予行に、声と速さを選んで再生できます。">
 <meta property="og:url" content="https://mylexsophia.com/tools/read-aloud/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://mylexsophia.com/tools/read-aloud/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/tools/utilities.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"無料ツール","item":"https://mylexsophia.com/tools/"},{"@type":"ListItem","position":3,"name":"英文読み上げツール","item":"https://mylexsophia.com/tools/read-aloud/"}]},{"@type":"WebApplication","name":"英文読み上げツール","url":"https://mylexsophia.com/tools/read-aloud/","description":"英文を貼り付けて、英語の発音やリズムを耳で確認。音読練習やスピーチの予行に、声と速さを選んで再生できます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-15"}]}</script>
 <script src="/tools/utility-core.js" defer></script>
 <script src="/tools/utilities.js" defer></script>
 </head>
-<body data-tool="read-aloud">
-<header><div><a href="/" class="brand">Lex<span>Sophia</span></a><a href="/tools/">無料ツール一覧 →</a></div></header>
-<main>
-<p class="eyebrow">READ ALOUD　 /　 FREE TOOL</p>
-<h1>英文読み上げツール</h1>
-<p>英文を貼り付けて、英語の発音やリズムを耳で確認。音読練習やスピーチの予行に、声と速さを選んで再生できます。</p>
-<section aria-label="英文読み上げツール">
-<noscript>ツールを使うにはJavaScriptを有効にしてください。</noscript>
-<div class="row"><strong>英文原稿</strong><div class="actions"><button id="example">例文を入れる</button><button id="clear">クリア</button></div></div>
-<label><textarea id="script" lang="en" rows="5" maxlength="30000" aria-label="英文原稿" placeholder="Good morning, everyone."></textarea></label>
-<small id="count">0語</small><div class="grid">
-<label>英語の声<select id="voice"></select></label>
-<label>再生速度<select id="rate"><option value="0.5">0.5倍</option><option value="0.75">0.75倍</option><option value="1" selected>1倍（標準）</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select></label></div>
-<div class="actions"><button class="primary" id="play" disabled>▶ 読み上げる</button><button id="pause" disabled>一時停止</button><button id="stop" disabled>停止</button></div>
-<small>音声によっては端末の外部サービスで処理されます。個人情報や機密情報は入力しないでください。</small>
-<div role="status" id="notice"></div>
-</section>
-<section><h2>英文を聞いて、声に出して練習する</h2>
-<p>まずは「例文を入れる」で短い英文を再生。最初は0.75倍で単語のつながりを確認し、次は1倍で一文ずつまねしてみましょう。原稿を編集すると再生は止まります。</p>
-<h3>アメリカ英語とイギリス英語を切り替えるには？</h3><p>声の一覧に en-US があれば米国英語、en-GB があれば英国英語です。利用できる声や一時停止の動作は端末やブラウザによって変わります。</p>
-<h3>音が出ないときは？</h3><p>端末の音量と出力先を確認し、OSの音声設定から英語音声を追加して再読み込みしてください。長文は短い区切りに分けて再生します。</p></section>
-<section class="related"><h2>ほかの無料ツール</h2>
-<a href="/tools/speech-time/">英語スピーチ時間計算機</a>
-<a href="/tools/address/">日本語住所の英語変換</a>
-<a href="/tools/romaji/">名前のローマ字変換</a>
-</section>
+<body data-exam="toeic" data-tool="read-aloud">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/">TOEIC</a>
+    <a href="/teap/">TEAP</a>
+    <a href="/eiken/">英検</a>
+    <a href="/ielts/">IELTS</a>
+    <a href="/tools/">ツール一覧</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 英文読み上げツール</p>
+
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · READ ALOUD TOOL</p>
+    <h1>英文読み上げツール。<br>声と速度を選んで耳で確認。</h1>
+    <p class="lead">英文を貼り付けて、英語の発音やリズムを耳で確認。音読練習やスピーチの予行に、声と速さを選んで無料で再生できます。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+
+  <section class="section" aria-label="英文読み上げツール">
+    <div class="ut-app">
+      <noscript>ツールを使うにはJavaScriptを有効にしてください。</noscript>
+      <div class="row"><strong>英文原稿</strong><div class="actions"><button type="button" id="example">例文を入れる</button><button type="button" id="clear">クリア</button></div></div>
+      <label><textarea id="script" lang="en" rows="5" maxlength="30000" aria-label="英文原稿" placeholder="Good morning, everyone."></textarea></label>
+      <small id="count">0語</small>
+      <div class="grid">
+        <label>英語の声<select id="voice"></select></label>
+        <label>再生速度<select id="rate"><option value="0.5">0.5倍</option><option value="0.75">0.75倍</option><option value="1" selected>1倍（標準）</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select></label>
+      </div>
+      <div class="actions"><button type="button" class="primary" id="play" disabled>▶ 読み上げる</button><button type="button" id="pause" disabled>一時停止</button><button type="button" id="stop" disabled>停止</button></div>
+      <small>音声によっては端末の外部サービスで処理されます。個人情報や機密情報は入力しないでください。</small>
+      <div role="status" id="notice"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>英文を聞いて、声に出して練習する</h2>
+    <p>まずは「例文を入れる」で短い英文を再生。最初は0.75倍で単語のつながりを確認し、次は1倍で一文ずつまねしてみましょう。原稿を編集すると再生は止まります。</p>
+    <h3>アメリカ英語とイギリス英語を切り替えるには？</h3>
+    <p>声の一覧に en-US があれば米国英語、en-GB があれば英国英語です。利用できる声や一時停止の動作は端末やブラウザによって変わります。</p>
+    <h3>音が出ないときは？</h3>
+    <p>端末の音量と出力先を確認し、OSの音声設定から英語音声を追加して再読み込みしてください。長文は短い区切りに分けて再生します。</p>
+  </section>
+
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">ほかの無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>英語ユーティリティ</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/speech-time/">英語スピーチ時間計算機</a></li>
+          <li><a href="/tools/address/">日本語住所の英語変換</a></li>
+          <li><a href="/tools/romaji/">名前のローマ字変換</a></li>
+          <li><a href="/tools/">無料英語ツール一覧へ戻る</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>発音・リスニング・語彙演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/toeic-listening/">TOEIC リスニング無料練習（音声付）</a></li>
+          <li><a href="/vocab/">英単語力診断（無料30問）</a></li>
+          <li><a href="/eiken/speaking/">英検 二次試験 模擬面接</a></li>
+          <li><a href="/ielts/speaking-practice/">IELTS Speaking 模擬演習</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
-<footer><a href="/">LexSophia</a>　·　<a href="/privacy/">プライバシーポリシー</a>　·　<a href="/privacy/#terms">利用規約</a></footer>
+
+<footer>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月15日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
+</footer>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>
 </html>
