@@ -12,7 +12,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>マイ学習ダッシュボード（4試験横断・自己分析） | LexSophia</title>
-<meta name="description" content="TOEIC・TEAP・英検・IELTSの学習履歴、連続学習日数、今日の最短復習（要復習ストック）を1画面で横断管理できるLexSophiaマイ学習ダッシュボード。登録不要・JSON書き出し対応。">
+<meta name="description" content="TOEIC・TEAP・英検・IELTSの履歴、英単語力診断、学習時間、連続学習日数、今日の最短復習（要復習ストック）を1画面で横断管理できるLexSophiaマイ学習ダッシュボード。登録不要・JSON書き出し対応。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://mylexsophia.com/dashboard/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -22,18 +22,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-assets/style.css?v=5">
-<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=32">
 <link rel="stylesheet" href="/teap/assets/teap.css?v=5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LexSophia">
 <meta property="og:title" content="マイ学習ダッシュボード（4試験横断・自己分析） | LexSophia">
-<meta property="og:description" content="TOEIC・TEAP・英検・IELTSの学習記録と要復習問題を1画面で管理。">
+<meta property="og:description" content="TOEIC・TEAP・英検・IELTSの履歴、英単語力診断、学習時間と要復習問題を1画面で管理。">
 <meta property="og:url" content="https://mylexsophia.com/dashboard/">
 <meta property="og:image" content="https://mylexsophia.com/dashboard/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/"},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"},"dateModified":"2026-12-11"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"マイ学習ダッシュボード"}]},{"@type":"WebApplication","name":"マイ学習ダッシュボード（4試験横断・自己分析）","description":"TOEIC・TEAP・英検・IELTSの学習履歴、連続学習日数、今日の最短復習（要復習ストック）を1画面で横断管理できるLexSophiaマイ学習ダッシュボード。登録不要・JSON書き出し対応。","url":"https://mylexsophia.com/dashboard/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","image":"https://mylexsophia.com/dashboard/ogp.jpg","publisher":{"@id":"https://mylexsophia.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/"},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"},"dateModified":"2026-12-15"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"マイ学習ダッシュボード"}]},{"@type":"WebApplication","name":"マイ学習ダッシュボード（4試験横断・自己分析）","description":"TOEIC・TEAP・英検・IELTSの履歴、英単語力診断、学習時間、連続学習日数、今日の最短復習（要復習ストック）を1画面で横断管理できるLexSophiaマイ学習ダッシュボード。登録不要・JSON書き出し対応。","url":"https://mylexsophia.com/dashboard/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","image":"https://mylexsophia.com/dashboard/ogp.jpg","publisher":{"@id":"https://mylexsophia.com/#organization"}}]}</script>
+<style>
+@view-transition { navigation: none; }
+.lx-dash-badge.b-vocab {background:#fff1df;color:#864000}
+.lx-dash-badge.b-time {background:#ddf6f5;color:#125e61}
+.lx-dash-row {overflow-wrap:anywhere}
+.lx-dash-row > div {min-width:0}
+#activity select {font:inherit;color:inherit;background:white;border:1px solid #ccd2dc;border-radius:12px;padding:10px}
+#activity {scroll-margin-top:80px}
+</style>
 </head>
 <body data-exam="all" class="lx-hub-body">
 
@@ -53,7 +62,7 @@
 
   <section class="lx-hero-yoom" style="padding-top:34px;padding-bottom:28px" aria-labelledby="dash-title">
     <h1 id="dash-title" class="lx-hero-title" style="font-size:clamp(26px,4vw,44px);color:#1c2024">マイ学習ダッシュボード</h1>
-    <p class="lx-hero-sub" style="color:#384048">TOEIC・TEAP・英検・IELTSの学習記録、連続学習日数、要復習問題をこの1画面でまとめて確認できます。</p>
+    <p class="lx-hero-sub" style="color:#384048">TOEIC・TEAP・英検・IELTSの演習、英単語力診断、プランナーの学習時間をまとめて確認できます。</p>
   </section>
 </div>
 
@@ -75,21 +84,32 @@
   <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
 </footer>
 
+<script src="/study-planner/model.js?v=2"></script>
+<script src="/study-planner/log.js?v=2"></script>
+<script src="/vocab/records.js?v=2"></script>
+<script src="/assets/study-records.js?v=1"></script>
 <script src="/assets/lexsophia-progress.js"></script>
 <script src="/assets/lexsophia-shell.js?v=14" defer></script>
 <script>
 (function () {
   function esc(s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function safeJson(key, fb) {
     try { const v = JSON.parse(localStorage.getItem(key)); return v != null ? v : fb; } catch (_) { return fb; }
   }
   function fmtDate(iso) {
+    if (/^\d{4}-\d\d-\d\d$/.test(iso)) return iso.replaceAll('-', '/');
     if (!iso) return '';
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
     return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  let filter = 'all';
+  let limit = 15;
+  function duration(seconds) {
+    return seconds > 0 && seconds < 60 ? '1分未満' : StudyLog.duration(Math.floor(seconds / 60));
   }
 
   function renderDashboard() {
@@ -97,7 +117,8 @@
     if (!root) return;
 
     // 1. Read TOEIC localStorage (compatible with both diagnostic history and static practice)
-    const toeicHist = safeJson('lexsophia.history.v1', []);
+    const rawHistory = safeJson('lexsophia.history.v1', []);
+    const toeicHist = Array.isArray(rawHistory) ? rawHistory.filter(h => h && typeof h === 'object') : [];
     const toeicWeakRaw = safeJson('lexsophia.weak.v1', {});
     const toeicWeakCount = Array.isArray(toeicWeakRaw)
       ? toeicWeakRaw.length
@@ -123,27 +144,10 @@
     const eikenSum = window.LexSophiaProgress ? window.LexSophiaProgress.getExamSummary('eiken') : { streak: 0, totalSessions: 0, latest: null, weakCount: 0, draftCount: 0 };
     const ieltsSum = window.LexSophiaProgress ? window.LexSophiaProgress.getExamSummary('ielts') : { streak: 0, totalSessions: 0, latest: null, weakCount: 0, draftCount: 0 };
 
-    // Merge study dates across ALL exams first, then count consecutive days
-    const extraStudyDates = [];
-    if (Array.isArray(toeicStreakRaw)) {
-      toeicStreakRaw.forEach(function (d) { extraStudyDates.push(d); });
-    } else if (toeicStreakRaw && typeof toeicStreakRaw.lastDate === 'string' && toeicStreakRaw.count > 0) {
-      const sp = toeicStreakRaw.lastDate.split('-').map(Number);
-      for (let i = 0; i < toeicStreakRaw.count; i++) {
-        const dt = new Date(sp[0], sp[1] - 1, sp[2] - i);
-        extraStudyDates.push(dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'));
-      }
-    }
-    if (Array.isArray(toeicHist)) {
-      toeicHist.forEach(function (h) {
-        const dt = h && (h.takenAt || h.date || h.createdAt);
-        if (dt) extraStudyDates.push(dt);
-      });
-    }
-    const totalStreak = (window.LexSophiaProgress && typeof window.LexSophiaProgress.computeUnifiedStreak === 'function')
-      ? window.LexSophiaProgress.computeUnifiedStreak(extraStudyDates)
-      : 0;
-    const totalSessions = (Array.isArray(toeicHist) ? toeicHist.length : 0) + (prog.sessions ? prog.sessions.length : 0);
+    const sessions = prog.sessions.filter(s => s && typeof s.exam === 'string');
+    const records = StudyRecords.collect(toeicHist, toeicStreakRaw, prog);
+    const totalStreak = records.streak;
+    const totalSessions = toeicHist.length + sessions.length + records.diagnoses.length + records.daily.length;
     const totalWeak = toeicWeakCount + teapSum.weakCount + eikenSum.weakCount + ieltsSum.weakCount;
     const totalDrafts = Object.keys(prog.drafts || {}).length;
 
@@ -152,7 +156,7 @@
 
     // Merge ALL records across exams first, sort chronologically, then slice to recent 15
     const timeline = [];
-    (prog.sessions || []).forEach(function (s) {
+    sessions.forEach(function (s) {
       const modeTag = s.mode === 'static-practice' ? '演習' : fmtSkill(s.skill);
       const dStr = s.createdAt || '';
       const wrongList = Array.isArray(s.wrongIds) ? s.wrongIds.filter(Boolean) : [];
@@ -168,7 +172,7 @@
         exam: s.exam,
         label: s.exam.toUpperCase() + ' · ' + modeTag,
         detail: (s.title ? s.title + ' — ' : '') + window.LexSophiaProgress.sessionResult(s),
-        path: s.path || '',
+        path: /^\/(?![\/\\])/.test(s.path) ? s.path : '',
         reviewHref: reviewHref,
         reviewLabel: reviewLabel,
         date: dStr,
@@ -189,11 +193,26 @@
         });
       });
     }
-    timeline.sort(function (a, b) {
-      if (b.ts !== a.ts) return b.ts - a.ts;
-      return String(b.date).localeCompare(String(a.date));
-    });
-    const recentTimeline = timeline.slice(0, 15);
+    const vocabResult = r => r.rank + 'ランク · ' + r.score + '点' +
+      (r.estimate == null ? '' : ' · 推定' + r.estimate.toLocaleString('ja-JP') + '語');
+    // Records with day precision follow timed results on that date.
+    for (const r of [...records.diagnoses].reverse()) {
+      timeline.push({exam:'vocab', label:r.mode === 'challenge' ? '英単語 · 対戦' : '英単語力診断',
+        date:r.day, detail:vocabResult(r), path:'/vocab/'});
+    }
+    for (const r of records.daily) {
+      timeline.push({exam:'vocab', label:'英単語 · 60秒', date:r.day,
+        detail:'この日の最高 ' + r.correct + '/10問正解', path:'/vocab/#vc-daily'});
+    }
+    for (const r of records.times) {
+      const breakdown = [];
+      if (r.seconds > r.manual) breakdown.push('自動 ' + duration(r.seconds - r.manual));
+      if (r.manual) breakdown.push('手動 ' + duration(r.manual));
+      timeline.push({exam:'time', label:'学習時間', date:r.day, path:'/study-planner/',
+        detail:duration(r.seconds) + '（' + breakdown.join(' / ') + '）'});
+    }
+    timeline.forEach(item => { item.day = StudyRecords.dayOf(item.date) || ''; });
+    timeline.sort((a,b) => b.day.localeCompare(a.day) || (b.ts || 0) - (a.ts || 0));
 
     const teapWeakR = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('teap', 'reading').length : 0;
     const teapWeakL = window.LexSophiaProgress ? window.LexSophiaProgress.getWeakIds('teap', 'listening').length : 0;
@@ -263,6 +282,11 @@
       });
     }
 
+    if (records.due) quickReviewItems.push({
+      badge:'b-vocab', exam:'英単語', label:'今日の苦手単語 ' + records.due + '問',
+      href:'/vocab/#vc-words', cta:'単語を復習 →'
+    });
+
     const todayReviewHtml = quickReviewItems.length
       ? '<section class="section" style="margin-top:0">' +
           '<p class="lx-eyebrow">TODAY\'S SHORTEST REVIEW</p>' +
@@ -291,12 +315,12 @@
           '</div>' +
         '</section>';
 
-    const isFirstVisit = totalSessions === 0 && totalWeak === 0 && totalDrafts === 0;
+    const isFirstVisit = !records.days.size && totalSessions === 0 && totalWeak === 0 && totalDrafts === 0;
     const kpisHtml = [
       '<div class="lx-dash-kpis">',
-      '  <div class="lx-dash-kpi"><span class="k">全試験の連続学習</span><strong class="v">' + totalStreak + '日</strong></div>',
-      '  <div class="lx-dash-kpi"><span class="k">累計演習（全試験）</span><strong class="v">' + totalSessions + '回</strong></div>',
-      '  <div class="lx-dash-kpi"><span class="k">要復習ストック<small style="display:block;font-size:10.5px;font-weight:500;color:#64748b">間違えた問題の自動保存</small></span><strong class="v">' + totalWeak + '問</strong></div>',
+      '  <div class="lx-dash-kpi"><span class="k">連続学習</span><strong class="v">' + totalStreak + '日</strong></div>',
+      '  <div class="lx-dash-kpi"><span class="k">診断・演習記録</span><strong class="v">' + totalSessions + '回</strong></div>',
+      '  <div class="lx-dash-kpi"><span class="k">4試験の要復習<small style="display:block;font-size:10.5px;font-weight:500;color:#64748b">間違えた問題の自動保存</small></span><strong class="v">' + totalWeak + '問</strong></div>',
       '  <div class="lx-dash-kpi"><span class="k">Writing下書き</span><strong class="v">' + totalDrafts + '件</strong></div>',
       '</div>'
     ].join('\n');
@@ -308,13 +332,21 @@
       ? ('最終実施：' + (fmtDate(ieltsSum.latest.createdAt) || '記録済み') + (ieltsSum.draftCount > 0 ? ' · 下書き ' + ieltsSum.draftCount + '件' : ''))
       : 'Listening・Reading・Writing・Speakingの演習結果がここに保存されます';
 
+    const latestRun = records.diagnoses.at(-1);
+    const latestDaily = records.daily.sort((a,b) => b.day.localeCompare(a.day))[0];
+    const overview = kpisHtml + `
+      <div class="lx-dash-row" style="margin-bottom:24px">
+        <div><strong>直近7日間　${records.weekDays}日学習</strong>
+          <div>記録した時間　${duration(records.weekSeconds)}</div></div>
+        <a class="btn alt" href="#activity">履歴を見る ↓</a>
+      </div>`;
     root.innerHTML = [
-      isFirstVisit ? todayReviewHtml : kpisHtml,
-      isFirstVisit ? kpisHtml : todayReviewHtml,
+      isFirstVisit ? todayReviewHtml : overview,
+      isFirstVisit ? overview : todayReviewHtml,
 
       '<section class="section" style="margin-top:0">',
-      '  <p class="lx-eyebrow">EXAM STATUS · 4 EXAMS</p>',
-      '  <h2 style="margin:0 0 16px">試験別ステータス</h2>',
+      '  <p class="lx-eyebrow">STUDY STATUS</p>',
+      '  <h2 style="margin:0 0 16px">試験・教材別の学習状況</h2>',
       '  <div class="teap-skill-grid" style="margin:0">',
       '    <article class="teap-skill-card">',
       '      <div>',
@@ -327,7 +359,7 @@
       '    <article class="teap-skill-card">',
       '      <div>',
       '        <div class="teap-skill-card__head"><span class="lx-dash-badge b-teap">TEAP</span><span class="teap-part-meta">履歴 ' + teapSum.totalSessions + '回</span></div>',
-      '        <h3 style="margin-top:10px">' + (teapSum.latest ? (fmtSkill(teapSum.latest.skill) + ' ' + window.LexSophiaProgress.sessionResult(teapSum.latest)) : 'まだ記録がありません') + '</h3>',
+      '        <h3 style="margin-top:10px">' + esc(teapSum.latest ? (fmtSkill(teapSum.latest.skill) + ' ' + window.LexSophiaProgress.sessionResult(teapSum.latest)) : 'まだ記録がありません') + '</h3>',
       '        <p style="margin-top:6px">要復習：R ' + teapWeakR + '問 / L ' + teapWeakL + '問 · 下書き ' + teapSum.draftCount + '件</p>',
       '      </div>',
       '      <div class="teap-card-actions">' +
@@ -337,7 +369,7 @@
       '    <article class="teap-skill-card">',
       '      <div>',
       '        <div class="teap-skill-card__head"><span class="lx-dash-badge b-eiken">英検（準1・2級）</span><span class="teap-part-meta" style="color:#945d00">履歴 ' + eikenSum.totalSessions + '回</span></div>',
-      '        <h3 style="margin-top:10px">' + (eikenSum.latest ? (fmtSkill(eikenSum.latest.skill) + ' ' + window.LexSophiaProgress.sessionResult(eikenSum.latest)) : 'まだ記録がありません') + '</h3>',
+      '        <h3 style="margin-top:10px">' + esc(eikenSum.latest ? (fmtSkill(eikenSum.latest.skill) + ' ' + window.LexSophiaProgress.sessionResult(eikenSum.latest)) : 'まだ記録がありません') + '</h3>',
       '        <p style="margin-top:6px">要復習：Reading ' + eikenWeakR + '問 / Listening ' + eikenWeakL + '問 · 下書き ' + eikenSum.draftCount + '件</p>',
       '      </div>',
       '      <div class="teap-card-actions">' +
@@ -353,15 +385,67 @@
       '      </div>',
       '      <div class="teap-card-actions"><a class="btn" href="/ielts/listening-practice/">Listening 5問 →</a><a class="btn alt" href="/ielts/reading-practice/">Reading 5問</a><a class="btn alt" href="/ielts/">IELTSガイド</a></div>',
       '    </article>',
+      `<article class="teap-skill-card">
+        <div>
+          <div class="teap-skill-card__head"><span class="lx-dash-badge b-vocab">英単語力診断</span>
+            <span class="teap-part-meta">診断・対戦 ${records.diagnoses.length}回</span></div>
+          <h3>${latestRun ? esc(vocabResult(latestRun)) : '30問で語彙力を診断'}</h3>
+          <p>60秒チャレンジ ${records.daily.length}日${latestDaily ? ' · 直近の最高 ' + latestDaily.correct + '/10問正解' : ''}</p>
+        </div>
+        <div class="teap-card-actions"><a class="btn" href="/vocab/">単語力を診断 →</a><a class="btn alt" href="/vocab/#vc-daily">今日の10問</a></div>
+      </article>
+      <article class="teap-skill-card">
+        <div>
+          <div class="teap-skill-card__head"><span class="lx-dash-badge b-time">学習プランナー</span>
+            <span class="teap-part-meta">時間記録 ${records.times.length}日</span></div>
+          <h3>累計 ${duration(records.times.reduce((n,r) => n + r.seconds,0))}</h3>
+          <p>ホームで自動計測した時間と、手動で追加した時間の合計です。</p>
+        </div>
+        <div class="teap-card-actions"><a class="btn" href="/study-planner/">学習計画を見る →</a><a class="btn alt" href="/#log-panel">時間を記録</a></div>
+      </article>`,
       '  </div>',
       '</section>',
 
+      `<section class="section" id="activity">
+        <p class="lx-eyebrow">RECENT ACTIVITY</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+          <h2 style="margin:0">学習履歴</h2>
+          <select aria-label="学習履歴の絞り込み">
+            <option value="all">すべて</option><option value="toeic">TOEIC</option>
+            <option value="teap">TEAP</option><option value="eiken">英検</option>
+            <option value="ielts">IELTS</option><option value="vocab">英単語</option>
+            <option value="time">学習時間</option>
+          </select>
+        </div>
+        <p style="font-size:13px">60秒チャレンジは日本時間で1日1件、最高成績を表示します。学習時間は日ごとにまとめ、診断・演習の回数には含めません。</p>
+        <p id="record-count" role="status"></p>
+        <div id="record-list"></div>
+        <button type="button" class="btn alt" id="record-more" style="margin-top:14px">さらに表示</button>`,
+      '  <nav aria-label="各試験の全履歴へのリンク" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">',
+      '    <a class="lx-tool-pill" href="/#history" style="text-decoration:none">TOEIC 全診断・演習履歴 →</a>',
+      '    <a class="lx-tool-pill" href="/toeic-mock-tracker/" style="text-decoration:none">TOEIC 模試記録一覧 →</a>',
+      '    <a class="lx-tool-pill" href="/teap/" style="text-decoration:none">TEAP 学習記録 →</a>',
+      '    <a class="lx-tool-pill" href="/eiken/" style="text-decoration:none">英検 学習記録 →</a>',
+      '  </nav>',
+      '</section>',
+
       '<section class="section">',
-      '  <p class="lx-eyebrow">RECENT ACTIVITY</p>',
-      '  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">',
-      '    <h2 style="margin:0">直近の演習履歴（直近15件）</h2>',
-      (timeline.length > 0 ? '    <span style="font-size:12.5px;font-weight:600;color:#57606a">全 ' + timeline.length + '件中 直近' + recentTimeline.length + '件を表示</span>' : ''),
+      '  <div class="lx-res-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">',
+      '    <div><h2 style="margin:0 0 4px">記録をファイルに書き出す</h2><p style="margin:0;font-size:13px;color:#424a53">TOEIC診断履歴、共通の演習履歴・苦手リスト・作文下書き、英単語の成績と日別学習時間をJSONで保存します。TOEICのブックマークは対象外です。このファイルは閲覧用です。</p></div>',
+      '    <button type="button" class="lx-tool-pill" id="btn-dash-export">JSONを書き出す</button>',
       '  </div>',
+      '</section>'
+    ].join('\n');
+
+    const select = root.querySelector('#activity select');
+    const more = root.querySelector('#record-more');
+    select.value = filter;
+    function showRows() {
+      const matches = timeline.filter(it => filter === 'all' || it.exam === filter);
+      const recentTimeline = matches.slice(0, limit);
+      root.querySelector('#record-count').textContent = matches.length + '件中 ' + recentTimeline.length + '件を表示';
+      more.hidden = matches.length <= limit;
+      root.querySelector('#record-list').innerHTML =
       recentTimeline.length
         ? '<div class="lx-dash-timeline">' + recentTimeline.map(function (it) {
             const detailHtml = it.path
@@ -375,28 +459,22 @@
               '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' + reviewBtn + '<span style="font-size:12px;color:#57606a">' + esc(fmtDate(it.date)) + '</span></div>' +
             '</div>';
           }).join('') + '</div>'
-        : '<div class="teap-notice-box">まだ演習記録がありません。まずは TOEIC・TEAP・英検のいずれかの無料診断を解いてみましょう！</div>',
-      '  <nav aria-label="各試験の全履歴へのリンク" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">',
-      '    <a class="lx-tool-pill" href="/#history" style="text-decoration:none">TOEIC 全診断・演習履歴 →</a>',
-      '    <a class="lx-tool-pill" href="/toeic-mock-tracker/" style="text-decoration:none">TOEIC 模試記録一覧 →</a>',
-      '    <a class="lx-tool-pill" href="/teap/" style="text-decoration:none">TEAP 学習記録 →</a>',
-      '    <a class="lx-tool-pill" href="/eiken/" style="text-decoration:none">英検 学習記録 →</a>',
-      '  </nav>',
-      '</section>',
-
-      '<section class="section">',
-      '  <div class="lx-res-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">',
-      '    <div><h2 style="margin:0 0 4px">記録をファイルに書き出す</h2><p style="margin:0;font-size:13px;color:#424a53">TOEIC診断履歴、共通の演習履歴・苦手リスト・作文下書きをJSONで保存します。TOEICのブックマークは対象外です。このファイルは閲覧用です。</p></div>',
-      '    <button type="button" class="lx-tool-pill" id="btn-dash-export">JSONを書き出す</button>',
-      '  </div>',
-      '</section>'
-    ].join('\n');
+        : '<div class="teap-notice-box">該当する学習記録はまだありません。</div>';
+    }
+    select.onchange = () => { filter = select.value; limit = 15; showRows(); };
+    more.onclick = () => { limit += 15; showRows(); };
+    showRows();
 
     root.querySelector('#btn-dash-export').addEventListener('click', function () {
       const payload = {
         exportedAt: new Date().toISOString(),
         multiExam: prog,
-        toeicHistory: toeicHist
+        toeicHistory: toeicHist,
+        vocabulary: {
+          runs: records.diagnoses.map(({day,mode,rank,score,estimate,correct}) => ({day,mode,rank,score,estimate,correct})),
+          daily: records.daily.map(({day,correct}) => ({day,correct}))
+        },
+        studyTime: records.times.map(r => ({day:r.day,seconds:r.seconds,manualSeconds:r.manual}))
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -408,6 +486,11 @@
     });
   }
 
+  window.addEventListener('pageshow', e => { if (e.persisted) renderDashboard(); });
+  window.addEventListener('storage', e => {
+    if (!e.key || [StudyLog.key, VocabRecords.key, 'lexsophia_progress_v1', 'lexsophia.history.v1',
+        'lexsophia.weak.v1', 'lexsophia.streak.v1'].includes(e.key)) renderDashboard();
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderDashboard);
   else renderDashboard();
 })();

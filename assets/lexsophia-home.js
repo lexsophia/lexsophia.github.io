@@ -895,6 +895,13 @@ function routeFromHash() {
     return;
   }
   if (hash === 'diagnosis') { document.title = DEFAULT_PAGE_TITLE; showScreen('mode-select'); return; }
+  if (hash === 'log-panel') {
+    openTodayMenu(false);
+    const panel = document.getElementById('log-panel');
+    panel.open = true;
+    requestAnimationFrame(() => panel.scrollIntoView({block:'center'}));
+    return;
+  }
   if (hash === 'today') { openTodayMenu(false); return; }
   if (hash === 'practice') { openPracticeSelect(false); return; }
   if (hash === 'analytics' || hash === 'history') { openHistory('home', false); return; }
@@ -1006,20 +1013,13 @@ function getLastActivity() {
   }
 }
 
+function getStudyRecords() {
+  return StudyRecords.collect(readStored(STORAGE_KEYS.history, []), readStored(STORAGE_KEYS.streak, []),
+    readStored('lexsophia_progress_v1', {}));
+}
+
 function getAllStudyDaySet() {
-  const set = new Set(getStoredStreakDays());
-  for (const [date,row] of Object.entries(StudyLog.read())) {
-    if (row.manual?.length) set.add(date);
-  }
-  getHistory().forEach(item => {
-    const k = item && item.takenAt ? localDateKey(item.takenAt) : null;
-    if (k) set.add(k);
-  });
-  getStaticToeicSessions().forEach(s => {
-    const k = s && s.createdAt ? localDateKey(s.createdAt) : null;
-    if (k) set.add(k);
-  });
-  return set;
+  return getStudyRecords().days;
 }
 
 function recordStudyActivity() {
@@ -1030,21 +1030,8 @@ function recordStudyActivity() {
   cloudSaveLearningState();
 }
 
-function getStreakStats() {
-  const daySet = getAllStudyDaySet();
-  const now = new Date();
-  const todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const yestDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-  const today = localDateKey(todayDate);
-  const yesterday = localDateKey(yestDate);
-  const studiedToday = daySet.has(today);
-  let cursor = studiedToday ? todayDate : (daySet.has(yesterday) ? yestDate : null);
-  let streak = 0;
-  while (cursor && daySet.has(localDateKey(cursor))) {
-    streak += 1;
-    cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
-  }
-  return { streak, studiedToday, totalDays: daySet.size };
+function getStreakStats(records = getStudyRecords()) {
+  return { streak: records.streak, studiedToday: records.days.has(localDateKey(new Date())), totalDays: records.days.size };
 }
 
 let importedGuideGoal = null;
@@ -2432,7 +2419,8 @@ function showSavedPlanner() {
 }
 window.addEventListener('pageshow', e=>{ if (e.persisted) refreshHomeLearning(); });
 window.addEventListener('storage', e=>{
-  if ([STORAGE_KEYS.planner,STORAGE_KEYS.goal,STORAGE_KEYS.examDate,null].includes(e.key)) refreshHomeLearning();
+  if ([STORAGE_KEYS.planner,STORAGE_KEYS.goal,STORAGE_KEYS.examDate,STORAGE_KEYS.streak,
+       STORAGE_KEYS.history,StudyLog.key,VocabRecords.key,'lexsophia_progress_v1',null].includes(e.key)) refreshHomeLearning();
 });
 
 function recordMissionAnswers(questions,responses) {
@@ -8573,8 +8561,9 @@ function renderStudyHeatmap() {
   const rangeEl = $('home-heatmap-range');
   if (!host || !countEl) return;
 
-  const studiedSet = getAllStudyDaySet();
-  const streak = getStreakStats();
+  const records = getStudyRecords();
+  const studiedSet = records.days;
+  const streak = getStreakStats(records);
   const history = getHistory();
 
   // Count per-day diagnostic sessions & questions for intensity level
@@ -8592,7 +8581,6 @@ function renderStudyHeatmap() {
       unified.sessions.forEach(s => {
         const k = s && s.createdAt ? localDateKey(s.createdAt) : null;
         if (!k) return;
-        studiedSet.add(k);
         if (!dayStats[k]) dayStats[k] = { sessions: 0, questions: 0 };
         dayStats[k].sessions += 1;
         dayStats[k].questions += Number(s.total) || 1;
