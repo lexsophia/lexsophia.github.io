@@ -45,6 +45,7 @@
 
 ## TOEIC スコア帯別・レベル別・壁突破ガイド
 - [TOEIC 300点台からのやり直し勉強法](https://mylexsophia.com/toeic-300-guide/)
+- [TOEIC 400点の壁の越え方｜300点台からの最短戦略](https://mylexsophia.com/toeic-400-wall/)
 - [TOEIC 400点台の勉強法｜まずPart 5とPart 2で土台作り](https://mylexsophia.com/toeic-400-guide/)
 - [TOEIC 500点から600点への勉強法｜最初の壁を越える対策順](https://mylexsophia.com/toeic-500-600-gap/)
 - [TOEIC 500点台の勉強法｜Part 5を固めて600を目指す](https://mylexsophia.com/toeic-500-guide/)
@@ -66,6 +67,7 @@
 - [TOEICの平均点は何点？公開テスト平均とL/R別に比較](https://mylexsophia.com/toeic-average-score/): IIBC公式平均（616点：L337・R279）や受験回の公式平均と自分のL・Rを比較できるツール＆解説
 - [TOEICは何点からすごい？｜600・700・800・900点の上位割合と評価](https://mylexsophia.com/toeic-score-sugoi/)
 - [TOEIC リスニングだけ高いのはなぜ？ L/Rスコアの差の目安とリーディング対策](https://mylexsophia.com/toeic/listening-reading-gap/)
+- [TOEICリスニングだけ伸びない原因と突破法](https://mylexsophia.com/toeic/listening-plateau/)
 
 ## TOEIC 就活・転職・公務員・大学単位ガイド
 - [推薦・総合型で大学が決まった人へ｜入学までの4ヶ月、TOEICをやっておくべき3つの理由](https://mylexsophia.com/toeic-after-acceptance/)
@@ -123,6 +125,7 @@
 - [TOEIC Part 7 チャット問題の解き方｜意図問題タップ練習](https://mylexsophia.com/toeic-part7-chat/): 4人のチャットで同じ人が2つ提案する引っかかり例から、That works for me.の根拠をタップで追う練習
 - [TOEIC Part 7 ダブルパッセージの解き方｜根拠を2か所探す練習](https://mylexsophia.com/toeic-part7-double/): クーポン条件とレシート購入日の2か所をタップして突き合わせる2文書照合演習
 - [TOEIC Part 7 トリプルパッセージ攻略｜1セット6分の時間配分と解く順番](https://mylexsophia.com/toeic-part7-triple/)
+- [TOEIC Part 7 捨て問戦略｜終わらない人の取捨選択](https://mylexsophia.com/toeic-part7-skip-strategy/)
 - [TOEIC リーディングが時間内に終わらない原因と対策（時間配分・塗り絵ライン）](https://mylexsophia.com/toeic-reading-speed/)
 - [TOEIC 結果発表はいつ？オンライン確認・デジタル公式認定証と紙の発送日](https://mylexsophia.com/toeic-result-date/)
 - [TOEIC 試験当日の持ち物・直前チェック](https://mylexsophia.com/toeic-test-day/)
