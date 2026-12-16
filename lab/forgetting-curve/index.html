@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>忘却曲線と復習日計算機｜次の復習はいつ？カレンダーに追加 | LexSophia</title>
+<meta name="description" content="学習日と苦手度から、次の復習日を3回分計算。英単語や資格勉強の予定をカレンダー用ファイルにできます。">
+<link rel="canonical" href="https://mylexsophia.com/lab/forgetting-curve/">
+<meta property="og:title" content="忘却曲線と復習日計算機｜次の復習はいつ？カレンダーに追加">
+<meta property="og:description" content="学習日と苦手度から、次の復習日を3回分計算。英単語や資格勉強の予定をカレンダー用ファイルにできます。">
+<meta property="og:url" content="https://mylexsophia.com/lab/forgetting-curve/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mylexsophia.com/lab/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/short-study.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "LexSophia", "url": "https://mylexsophia.com/"}, {"@type": "WebSite", "name": "LexSophia", "url": "https://mylexsophia.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LexSophia", "item": "https://mylexsophia.com/"}, {"@type": "ListItem", "position": 2, "name": "忘却曲線・復習日計算機", "item": "https://mylexsophia.com/lab/forgetting-curve/"}]}, {"@type": "WebPage", "url": "https://mylexsophia.com/lab/forgetting-curve/", "name": "忘却曲線と復習日計算機｜次の復習はいつ？カレンダーに追加", "description": "学習日と苦手度から、次の復習日を3回分計算。英単語や資格勉強の予定をカレンダー用ファイルにできます。"}]}</script>
+
+<script defer src="/assets/short-study.js"></script>
+</head>
+<body data-page="review">
+<header><a href="/">LexSophia</a><nav><a href="/lab/">Lab</a><a href="/tools/">ツール一覧</a></nav></header>
+<main>
+<div class="stage">
+<div class="lead">
+<small>05　/　REVIEW PLANNER</small>
+<h1><span>忘却曲線・復習日計算機</span>覚えた今日に、<br>復習日を決める。</h1>
+<p>学習日と苦手度から、次の復習日を3回分計算。英単語や資格勉強の予定をカレンダー用ファイルにできます。</p>
+<img src="/lab/owl-lab-sleep.png?v=3" alt="">
+</div>
+<div class="panel">
+<h2>復習日を計算する</h2>
+<label for="start">今回の学習日</label><input type="date" id="start" min="1900-01-01" max="9999-12-20" required>
+<label for="misses">同じ問題で間違えた回数</label>
+<select id="misses"><option value="1">初めて覚えた・1回</option><option value="2">2回</option><option value="3">3回以上</option></select>
+<ol id="dates" aria-live="polite"></ol>
+<button class="go" id="download">復習予定を保存（.ics）↓</button>
+<p class="note">3日分の終日予定をまとめて保存します。端末のカレンダーでファイルを開くか、インポートしてください。</p>
+<noscript>この機能はJavaScriptを有効にしてお使いください。</noscript>
+</div>
+</div>
+<div class="reading">
+<article><section><h2>忘却曲線から何が分かる？</h2><p>エビングハウスの実験で翌日の節約率は33.7%。最初に比べて覚え直す手間がどれだけ減ったかを表す値です。覚えていた単語の割合とは異なります。<a href="/lab/#science">グラフを見る</a> ・ <a href="https://doi.org/10.1371/journal.pone.0120644.t003">研究の表3</a></p></section>
+<section><h2>復習間隔の決め方</h2><p>初回は翌日。以降は直前の復習から、誤答1回なら3日・7日、2回なら2日・5日、3回以上なら1日・3日空けます。LexSophiaのTOEIC復習ルールを使い、新しく覚えたものは1回と同じ扱いにしています。</p></section>
+<section><h2>予定日に思い出せなかったら</h2><p>予定どおり正解した場合の日程です。間違えたら、その日を学習日にして誤答回数を増やし、再計算してください。保存済みのカレンダーは自動では更新されません。最適な間隔には個人差があり、日程は目安です。</p></section></article>
+<aside><h2>短い時間で学ぶ</h2><a href="/toeic-working-adults/">社会人のTOEIC勉強法 <span>→</span></a>
+<a href="/commute-english/">通勤英語トレーニング <span>→</span></a>
+<a href="/dictation/">英語ディクテーション <span>→</span></a>
+<a href="/shadowing/">英語シャドーイング <span>→</span></a></aside>
+</div>
+</main>
+<footer>LexSophia 編集部　<a href="/privacy/">プライバシー</a>　<a href="/about/">運営情報</a><p>TOEIC対策用の独自教材です。試験実施団体の公式サービスではありません。</p></footer>
+</body></html>
