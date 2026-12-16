@@ -30,6 +30,7 @@
 - [TOEIC Part 7 時間配分チェッカー｜リーディング75分タイムライン自動生成](https://mylexsophia.com/toeic-part7-timer/)
 - [TOEIC塗り絵シミュレーター｜最後20問マークは何点？](https://mylexsophia.com/toeic-nurie-simulator/): 解き終わった問題数・正答率・塗り絵問数・L予想点から、4択二項分布の的中確率と予想スコア範囲を即計算
 - [TOEIC Part 5 裏技チャレンジ｜黒塗り問題文で何問解ける？](https://mylexsophia.com/toeic-no-read-quiz/): 問題文を黒塗りで隠した状態から選択肢と空欄前後1〜2語だけで解く3秒即決裏技体験クイズ（全6問）
+- [TOEIC Part 5 語尾チート｜意味を知らずに3秒で品詞判定](https://mylexsophia.com/toeic-part5-suffix-hack/): 単語の意味を知らなくても語尾（-tion/-ive/-ly/-ize等）だけで品詞を即決する10問タイムアタック＆頻出語尾チートシート
 - [無料英語ツール一覧（全37種）](https://mylexsophia.com/tools/)
 - [英文読み上げツール](https://mylexsophia.com/tools/read-aloud/): 英文を貼り付けて、英語の発音やリズムを耳で確認。音読練習やスピーチの予行に、声と速さを選んで再生できます。
 - [英語スピーチ時間計算機](https://mylexsophia.com/tools/speech-time/): 英語の3分スピーチは、毎分100〜150語なら300〜450語が目安。制限時間と話す速さから目標語数を計算し、英文から発表時間を見積もります。
