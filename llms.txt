@@ -29,7 +29,7 @@
 - [TOEIC Part 3・4 練習問題（無料・音声付き6問）先読み＆言い換え対策](https://mylexsophia.com/toeic-part3-4-practice/)
 - [TOEIC Part 7 時間配分チェッカー｜リーディング75分タイムライン自動生成](https://mylexsophia.com/toeic-part7-timer/)
 - [TOEIC塗り絵シミュレーター｜最後20問マークは何点？](https://mylexsophia.com/toeic-nurie-simulator/): 解き終わった問題数・正答率・塗り絵問数・L予想点から、4択二項分布の的中確率と予想スコア範囲を即計算
-- [無料英語ツール一覧（全34種）](https://mylexsophia.com/tools/)
+- [無料英語ツール一覧（全37種）](https://mylexsophia.com/tools/)
 - [英文読み上げツール](https://mylexsophia.com/tools/read-aloud/): 英文を貼り付けて、英語の発音やリズムを耳で確認。音読練習やスピーチの予行に、声と速さを選んで再生できます。
 - [英語スピーチ時間計算機](https://mylexsophia.com/tools/speech-time/): 英語の3分スピーチは、毎分100〜150語なら300〜450語が目安。制限時間と話す速さから目標語数を計算し、英文から発表時間を見積もります。
 - [日本語住所の英語変換](https://mylexsophia.com/tools/address/): 郵便番号または日本語の住所から町名と市区町村を検索。番地や建物名を整えて、海外通販や英文書類に使える英語表記を作れます。
@@ -345,6 +345,11 @@
 - [英語ディクテーション](https://mylexsophia.com/dictation/)
 - [英語シャドーイング](https://mylexsophia.com/shadowing/)
 - [忘却曲線・復習日計算機](https://mylexsophia.com/lab/forgetting-curve/)
+
+## 英語力診断
+- [英語リスニング力診断](https://mylexsophia.com/english-listening-test/)
+- [英文法力診断](https://mylexsophia.com/english-grammar-test/)
+- [英語長文読解速度テスト（WPM）](https://mylexsophia.com/english-reading-speed/)
 
 ## サイトマップ
 - [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)
