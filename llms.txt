@@ -100,6 +100,10 @@
 - [入社前のTOEIC目安と新入社員の英語研修対策](https://mylexsophia.com/new-grad-english/)
 - [ESに書ける英語資格の目安｜TOEIC・英検・IELTS](https://mylexsophia.com/shukatsu-toeic/es-qualifications/)
 - [春から英語を習慣にする方法｜1日5分の続け方](https://mylexsophia.com/spring-english-habit/)
+- [朝活英語ルーティン｜出勤前30分でTOEICを伸ばす型](https://mylexsophia.com/morning-english-routine/)
+- [昼休み15分英語｜職場で音なしOKの隙間時間メニュー](https://mylexsophia.com/lunch-english-15min/)
+- [英語日記のはじめ方｜3行日記の型と使い回し表現](https://mylexsophia.com/english-diary-guide/)
+- [AI活用の英語学習｜ChatGPT・Geminiで添削＆会話練習](https://mylexsophia.com/ai-english-study/)
 - [英作文で使い回せる語彙・表現集｜英検・TEAP・IELTS](https://mylexsophia.com/writing-phrases/)
 - [TOEIC 単位認定の調べ方｜履修要項で確認すべき5つの条件と申請の注意点](https://mylexsophia.com/toeic-university-credit/)
 
@@ -108,6 +112,7 @@
 - [TOEIC 直前1週間・前日の対策｜今から30〜50点底上げする優先順位とやることリスト](https://mylexsophia.com/toeic-1week/)
 - [TOEIC 公式認定証「アビメ」の見方と弱点対策](https://mylexsophia.com/toeic-abime/)
 - [TOEIC 初心者・初受験ガイド｜何から始める？試験の仕組み・持ち物・勉強法3ステップ](https://mylexsophia.com/toeic-beginner/)
+- [TOEIC申し込みガイド｜手順・締切・抽選の有無を解説](https://mylexsophia.com/toeic-application/)
 - [TOEIC キャンセル・返金・欠席のルール｜連絡は必要？振替やペナルティの有無](https://mylexsophia.com/toeic-cancel-refund/)
 - [TOEIC公式認定証はいつ届く？｜PDFの出し方・紙の必要性と再発行](https://mylexsophia.com/toeic-certificate/)
 - [TOEIC 時間切れ・塗り絵の対処法｜マークシートを空白にしない手順と時間配分](https://mylexsophia.com/toeic-guessing-strategy/)
