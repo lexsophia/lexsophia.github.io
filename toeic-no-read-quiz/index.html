@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HY6DTEPF98');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TOEIC Part 5 裏技チャレンジ｜黒塗り問題文で何問解ける？ | LexSophia</title>
+<meta name="description" content="問題文を黒塗りで隠したまま、選択肢と空欄の前後1〜2語だけでTOEIC Part 5を解く裏技体験クイズ（全6問）。回答すると黒塗りがめくれて全文・和訳・3秒即決ロジックが開きます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="canonical" href="https://mylexsophia.com/toeic-no-read-quiz/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<style>
+  .nrq-app{background:#fff;border:1px solid #e6ebf0;border-radius:22px;padding:24px;box-shadow:0 8px 24px rgba(24,24,27,.06);margin-top:16px;display:grid;gap:18px}
+  .nrq-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .nrq-pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#eef5ff;color:#004b9e;border:1px solid #c6ddf8}
+  .nrq-pill.is-mint{background:#edf9f5;color:#00694d;border-color:#c6ebdf}
+  .nrq-pill.is-amber{background:#fdf8e8;color:#7c4d00;border-color:#eee0b8}
+  .nrq-track{height:6px;border-radius:999px;background:#eaeef2;overflow:hidden}
+  .nrq-fill{height:100%;border-radius:999px;background:#0168d6;transition:width .25s ease}
+  .nrq-sentence{background:#f6f8fa;border:1px solid #e6ebf0;border-radius:16px;padding:20px;font-family:'Geist','Noto Sans JP',sans-serif;font-size:clamp(16px,2.4vw,19px);line-height:1.85;color:#24292f;font-weight:600}
+  .nrq-mask{display:inline-block;background:#24292f;color:#24292f;border-radius:6px;padding:0 6px;margin:0 2px;user-select:none;transition:background-color .3s ease,color .3s ease}
+  .nrq-mask.is-open{background:#eef5ff;color:#24292f;user-select:auto}
+  .nrq-blank{display:inline-block;min-width:68px;text-align:center;border-bottom:2.5px solid #0168d6;color:#004b9e;font-weight:800;padding:0 6px;margin:0 4px}
+  .nrq-clue{display:inline-block;background:#fdf8e8;border:1px solid #eee0b8;color:#7c4d00;border-radius:6px;padding:0 6px;margin:0 2px;font-weight:700}
+  .nrq-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media(max-width:580px){.nrq-opts{grid-template-columns:1fr}}
+  .nrq-opt{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid #d0d7de;border-radius:14px;background:#fff;color:#24292f;font-family:'Geist','Noto Sans JP',sans-serif;font-size:15px;font-weight:700;cursor:pointer;text-align:left;transition:border-color .15s,background-color .15s,transform .1s}
+  .nrq-opt:hover:not(:disabled){border-color:#0168d6;background:#eef5ff;color:#004b9e}
+  .nrq-opt__key{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#f6f8fa;border:1px solid #e6ebf0;font-size:12.5px;font-weight:800;color:#424a53;flex-shrink:0}
+  .nrq-opt.is-ok{background:#edf9f5;border-color:#00a87e;color:#00694d}
+  .nrq-opt.is-ok .nrq-opt__key{background:#00a87e;border-color:#00a87e;color:#fff}
+  .nrq-opt.is-ng{background:#fff1f2;border-color:#f43f5e;color:#be123c}
+  .nrq-opt.is-ng .nrq-opt__key{background:#f43f5e;border-color:#f43f5e;color:#fff}
+  .nrq-opt:disabled{cursor:default}
+  .nrq-fb{background:#f6f8fa;border:1px solid #e6ebf0;border-radius:16px;padding:16px 18px;display:grid;gap:8px;font-size:14px;line-height:1.7;color:#24292f}
+  .nrq-fb.is-ok{background:#edf9f5;border-color:#c6ebdf}
+  .nrq-fb__head{font-weight:800;font-size:15px}
+  .nrq-fb__ja{font-size:13px;color:#424a53;margin:0;padding-top:6px;border-top:1px solid rgba(36,41,47,.08)}
+  .nrq-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .nrq-hint-btn{border:1px solid #d0d7de;background:#fff;color:#424a53;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer}
+  .nrq-hint-btn:hover{border-color:#0168d6;color:#004b9e;background:#eef5ff}
+  .nrq-summary{display:grid;gap:14px;text-align:center;padding:8px 0}
+  .nrq-score{font-family:'Geist','Noto Sans JP',sans-serif;font-size:clamp(34px,6vw,48px);font-weight:800;color:#004b9e;line-height:1.1}
+  .nrq-rank{font-size:18px;font-weight:800;color:#24292f;margin:0}
+  .nrq-summary p{margin:0;font-size:14px;color:#424a53;line-height:1.65}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LexSophia">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="TOEIC Part 5 裏技チャレンジ｜黒塗り問題文で何問解ける？ | LexSophia">
+<meta property="og:description" content="問題文を黒塗りで隠したまま、選択肢と空欄前後だけでTOEIC Part 5を解く裏技体験クイズ（全6問）。">
+<meta property="og:url" content="https://mylexsophia.com/toeic-no-read-quiz/">
+<meta property="og:image" content="https://mylexsophia.com/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOEIC Part 5 裏技チャレンジ｜黒塗り問題文で何問解ける？ | LexSophia">
+<meta name="twitter:description" content="問題文を黒塗りで隠したまま解ける？TOEIC Part 5の3秒即決裏技を6問で体感！">
+<meta name="twitter:image" content="https://mylexsophia.com/ogp.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://mylexsophia.com/tools/"},{"@type":"ListItem","position":3,"name":"TOEIC Part 5 裏技チャレンジ"}]},{"@type":"Quiz","name":"TOEIC Part 5 裏技チャレンジ（黒塗り問題文6問）","description":"問題文を黒塗りで隠した状態で選択肢と空欄の前後1〜2語だけから正解を導く、TOEIC Part 5の速解き裏技体験クイズ。","url":"https://mylexsophia.com/toeic-no-read-quiz/","inLanguage":["ja","en"],"isAccessibleForFree":true,"numberOfQuestions":6,"provider":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"Article","headline":"TOEIC Part 5 裏技チャレンジ｜黒塗り問題文で何問解ける？","description":"問題文を黒塗りで隠したまま、選択肢と空欄の前後1〜2語だけでTOEIC Part 5を解く裏技体験クイズ（全6問）。","url":"https://mylexsophia.com/toeic-no-read-quiz/","mainEntityOfPage":{"@type":"WebPage","@id":"https://mylexsophia.com/toeic-no-read-quiz/"},"inLanguage":"ja","image":"https://mylexsophia.com/ogp.jpg","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@id":"https://mylexsophia.com/#organization"},"publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"FAQPage","dateModified":"2026-12-16","mainEntity":[{"@type":"Question","name":"本当にTOEIC Part 5は全文を読まずに解ける問題があるのですか？","acceptedAnswer":{"@type":"Answer","text":"はい。Part 5全30問のうち約半数は「品詞・動詞の形・前置詞と接続詞の区別・代名詞」などの文法構造問題で、選択肢と空欄の前後1〜2語を見るだけで5〜10秒以内に即決できます。"}},{"@type":"Question","name":"この裏技（前後だけ読む解き方）が使えない問題はどう見分けますか？","acceptedAnswer":{"@type":"Answer","text":"選択肢4つがすべて同じ品詞の別単語（例：4つとも動詞や名詞）の場合は「語彙問題」なので、全文の意味を読む必要があります。最初に選択肢を見て3秒で「裏技OK（構造問題）」か「全文読む（語彙問題）」かを仕分けるのがコツです。"}},{"@type":"Question","name":"Part 5を速く解けるとTOEICのスコアはどれくらい変わりますか？","acceptedAnswer":{"@type":"Answer","text":"Part 5を15分から10分以内に縮められると、後半のPart 7に5分以上（約5〜10問分）の余裕が生まれ、リーディングの塗り絵を減らして+30〜50点ほど伸びるケースが多いです。"}}]}]}</script>
+</head>
+<body data-exam="toeic">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/?mode=quick">7分無料診断</a>
+    <a href="/toeic-part5/">Part 5演習</a>
+    <a href="/trap-museum/">トラップ図鑑</a>
+    <a href="/toeic-nurie-simulator/">塗り絵試算</a>
+    <a href="/tools/">ツール一覧</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill is-active" data-pill="toeic" href="/" aria-current="page"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
+</div>
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / TOEIC Part 5 裏技チャレンジ</p>
+
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · SECRET HACK QUIZ</p>
+    <h1>TOEIC Part 5 裏技チャレンジ。<br>黒塗りの問題文で何問解ける？</h1>
+    <p class="lead">「TOEICは全部読まなくていい」って本当？——問題文を<strong>黒塗りで隠した状態</strong>で、選択肢と空欄の前後1〜2語だけを頼りに6問勝負！回答すると黒塗りがめくれて、3秒即決の裏技ロジックが開きます。</p>
+    <img class="hero-mascot" src="/img/owl-pink.png" alt="" width="236" height="320" decoding="async">
+  </section>
+
+  <section class="section" id="quiz" aria-label="黒塗りTOEIC裏技クイズ">
+    <h2>全6問：問題文を読まずに透視せよ</h2>
+    <div class="nrq-app" id="nrq-app"></div>
+  </section>
+
+  <section class="section">
+    <h2>本番でそのまま使える「Part 5 3秒即決」4大裏技まとめ</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="badge">HACK 01 · 品詞の語尾</span>
+        <h3>冠詞（a / the）＋ 空欄 ＋ 名詞 → 形容詞</h3>
+        <p><code>a ( ) proposal</code> のように冠詞と名詞に挟まれたら形容詞が鉄板。語尾が <code>-ive / -al / -ful / -ous</code> の選択肢を3秒で拾えます。</p>
+      </article>
+      <article class="card">
+        <span class="badge">HACK 02 · 前置詞 vs 接続詞</span>
+        <h3>後ろに「動詞」がなければ前置詞一択</h3>
+        <p>選択肢に <code>despite / although</code> が混ざったら後ろだけ確認。名詞句だけなら前置詞（<code>despite</code>）、S+Vがあれば接続詞（<code>although</code>）。</p>
+      </article>
+      <article class="card">
+        <span class="badge">HACK 03 · 動詞の形</span>
+        <h3><code>be + ( ) + 過去分詞</code> は副詞（-ly）</h3>
+        <p>受け身や完了形の間に空欄が入ったら、動詞を修飾する副詞（<code>-ly</code>）が最有力。意味を訳す前に構造で決着がつきます。</p>
+      </article>
+      <article class="card">
+        <span class="badge">HACK 04 · 限界を見抜く</span>
+        <h3>4択が同じ品詞なら「裏技禁止」で全文読む</h3>
+        <p>4つとも違う意味の動詞や名詞なら語彙問題。無理に前後だけで当てようとせず、素直に文全体を読む切り替えこそ上級者の裏技です。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>よくある質問（FAQ）</h2>
+    <details>
+      <summary>本当にTOEIC Part 5は全文を読まずに解ける問題があるのですか？</summary>
+      <p>はい。Part 5全30問のうち約半数は「品詞・動詞の形・前置詞と接続詞の区別・代名詞」などの文法構造問題で、選択肢と空欄の前後1〜2語を見るだけで5〜10秒以内に即決できます。</p>
+    </details>
+    <details>
+      <summary>この裏技（前後だけ読む解き方）が使えない問題はどう見分けますか？</summary>
+      <p>選択肢4つがすべて同じ品詞の別単語（例：4つとも動詞や名詞）の場合は「語彙問題」なので、全文の意味を読む必要があります。最初に選択肢を見て3秒で「裏技OK（構造問題）」か「全文読む（語彙問題）」かを仕分けるのがコツです。</p>
+    </details>
+    <details>
+      <summary>Part 5を速く解けるとTOEICのスコアはどれくらい変わりますか？</summary>
+      <p>Part 5を15分から10分以内に縮められると、後半のPart 7に5分以上（約5〜10問分）の余裕が生まれ、リーディングの塗り絵を減らして+30〜50点ほど伸びるケースが多いです。</p>
+    </details>
+  </section>
+
+  <nav class="seo-cluster" aria-label="関連する裏技・体験クイズ・TOEIC演習">
+    <p class="seo-cluster__title">あわせて挑戦したい体験クイズ＆TOEIC演習</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>体験型クイズ・シミュレーター</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/trap-museum/">英語試験ひっかけトラップ図鑑</a></li>
+          <li><a href="/wasei-eigo-quiz/">それ和製英語！NG英語クイズ10問</a></li>
+          <li><a href="/toeic-nurie-simulator/">TOEIC 塗り絵シミュレーター（最後20問は何点？）</a></li>
+          <li><a href="/articles/part5-blank-window/">Part 5 空欄の前後だけで何問解ける？体感クイズ</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>Part 5 速解き＆無料診断</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/?mode=quick">7分で今の実力を測る TOEIC無料診断（20問）</a></li>
+          <li><a href="/toeic-part5/">TOEIC Part 5 無料練習問題（全5セット）</a></li>
+          <li><a href="/toeic-part5-time/">TOEIC Part 5を10分以内で解くコツ</a></li>
+          <li><a href="/toeic-pace-trainer/">TOEIC 1問20秒ペースメーカー</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月16日</p>
+  <p>TOEIC®はETSの登録商標です。本ページおよび収録問題はLexSophiaが独自に制作した非公式の学習コンテンツです。</p>
+  <a href="/">LexSophia ホームへ</a> ｜ <a href="/tools/">無料ツール一覧</a> ｜ <a href="/privacy/">プライバシーポリシー</a>
+</footer>
+
+<script>
+(function () {
+  var QS = [
+    {
+      tag: '裏技① · 品詞サンドイッチ',
+      beforeMask: 'The logistics team submitted',
+      beforeClue: 'a',
+      afterClue: 'schedule',
+      afterMask: 'before the quarterly audit began.',
+      opts: ['revise', 'revision', 'revised', 'revising'],
+      ans: 2,
+      hint: '「冠詞 a ＋ (空欄) ＋ 名詞 schedule」の形。名詞を修飾する「改訂された（形容詞的過去分詞）」を選ぶだけ！',
+      exp: '全文を読まなくても a ( ) schedule で「改訂されたスケジュール」と即決できます。a revision schedule ではなく過去分詞の形容詞用法 revised が自然です。',
+      ja: '和訳：物流チームは四半期監査が始まる前に、改訂されたスケジュールを提出した。'
+    },
+    {
+      tag: '裏技② · 後ろ1語で前置詞vs接続詞',
+      beforeMask: 'The outdoor workshop continued',
+      beforeClue: '',
+      afterClue: 'the sudden rain',
+      afterMask: 'that started shortly after noon.',
+      opts: ['although', 'despite', 'unless', 'whereas'],
+      ans: 1,
+      hint: '空欄の後ろは the sudden rain（名詞句）だけ。S+Vが続いていないので「前置詞」を1つ選べば勝ち！',
+      exp: 'although / unless / whereas はすべて接続詞（後ろにS+Vが必要）。名詞句 the sudden rain を取れるのは前置詞の despite だけです。',
+      ja: '和訳：屋外ワークショップは、正午過ぎに始まった突然の雨にもかかわらず続けられた。'
+    },
+    {
+      tag: '裏技③ · be＋( )＋過去分詞',
+      beforeMask: 'All badge readers in the east wing',
+      beforeClue: 'will be',
+      afterClue: 'replaced',
+      afterMask: 'over the upcoming holiday weekend.',
+      opts: ['complete', 'completion', 'completely', 'completed'],
+      ans: 2,
+      hint: '助動詞＋be＋(空欄)＋過去分詞。すでに文の骨格（受け身）は完成しているので、真ん中に入るのは「副詞（-ly）」一択！',
+      exp: 'will be replaced（交換される予定だ）という完成した受け身の間に入るのは副詞の completely（完全に）だけ。意味を読まず3秒で正解できます。',
+      ja: '和訳：東棟のすべてのカードリーダーは、次の連休中に完全に交換される予定です。'
+    },
+    {
+      tag: '裏技④ · 複数名詞のサイン',
+      beforeMask: 'Please review the attached checklist',
+      beforeClue: 'several',
+      afterClue: 'before',
+      afterMask: 'submitting the final budget report.',
+      opts: ['time', 'times', 'timely', 'timing'],
+      ans: 1,
+      hint: '空欄の直前に several（いくつかの）。後ろには「複数形の名詞」しか来られません！',
+      exp: 'several の直後は必ず可算名詞の複数形。選択肢の中で複数形は times（何回か）のみです。',
+      ja: '和訳：最終予算報告書を提出する前に、添付のチェックリストを何度か確認してください。'
+    },
+    {
+      tag: '裏技⑤ · 代名詞の所有格トラップ',
+      beforeMask: 'Every applicant must upload',
+      beforeClue: 'a signed copy of',
+      afterClue: 'resume',
+      afterMask: 'through the recruitment portal.',
+      opts: ['they', 'them', 'their', 'theirs'],
+      ans: 2,
+      hint: '空欄の後ろに名詞 resume がある！「〜の履歴書」を作る「所有格」を選べば1秒で終了。',
+      exp: '後ろに名詞 resume が続くため、所有格の their のみが文法的に成立します（theirs は単独で使う所有代名詞なので不可）。',
+      ja: '和訳：すべての応募者は、採用ポータルから署名入りの履歴書の写しをアップロードしなければなりません。'
+    },
+    {
+      tag: '最終問題 · 裏技の限界を見抜け！',
+      beforeMask: 'Because the conference room was double-booked, Ms. Sato had to',
+      beforeClue: 'had to',
+      afterClue: 'the meeting',
+      afterMask: 'to Thursday afternoon.',
+      opts: ['postpone', 'manufacture', 'decorate', 'hesitate'],
+      ans: 0,
+      hint: '4択がすべて動詞の原形！こういう「語彙問題」だけは前後だけでは解けないことも。でも the meeting（会議）をどうするか考えれば即バレ！',
+      exp: '4つとも動詞の語彙問題ですが、「会議（the meeting）を木曜午後に延期する（postpone）」が文脈に完全一致。裏技が効く構造問題と、意味を読む語彙問題を一瞬で見分けるのがPart 5攻略の極意です。',
+      ja: '和訳：会議室が二重予約されていたため、佐藤さんは会議を木曜日の午後に延期しなければならなかった。'
+    }
+  ];
+
+  var app = document.getElementById('nrq-app');
+  var idx = 0;
+  var score = 0;
+  var showHint = false;
+  var chosen = null;
+
+  function render() {
+    if (idx >= QS.length) {
+      var rank = score === 6 ? 'Part 5 透視マスター（全問正解！）'
+        : (score >= 4 ? '速解きハイランカー（実戦レベル）'
+        : '裏技見習い（もう1周で感覚がつかめます）');
+      var msg = score >= 5
+        ? '問題文を隠した状態でも構造を一瞬で見抜けています。本番でもPart 5を10分以内で抜ける武器になります！'
+        : '「冠詞＋( )＋名詞」「後ろにS+Vがあるか」「be＋( )＋過去分詞」の3型を覚えるだけで、解答スピードが一気に倍になります。';
+      app.innerHTML =
+        '<div class="nrq-summary">' +
+          '<span class="nrq-pill is-mint" style="margin:0 auto">CHALLENGE COMPLETE</span>' +
+          '<div class="nrq-score">' + score + ' / ' + QS.length + ' 問正解</div>' +
+          '<p class="nrq-rank">' + rank + '</p>' +
+          '<p>' + msg + '</p>' +
+          '<div class="actions" style="justify-content:center;margin-top:6px">' +
+            '<button type="button" class="btn" id="nrq-retry">もう一度チャレンジ</button>' +
+            '<a class="btn alt" href="/?mode=quick">本番形式で7分無料診断 →</a>' +
+          '</div>' +
+        '</div>';
+      document.getElementById('nrq-retry').addEventListener('click', function () {
+        idx = 0; score = 0; chosen = null; showHint = false; render();
+      });
+      return;
+    }
+
+    var q = QS[idx];
+    var done = chosen !== null;
+    var pct = Math.round(((idx + (done ? 1 : 0)) / QS.length) * 100);
+    var keys = ['A', 'B', 'C', 'D'];
+
+    var sentenceHtml =
+      (q.beforeMask ? '<span class="nrq-mask' + (done ? ' is-open' : '') + '">' + q.beforeMask + '</span> ' : '') +
+      (q.beforeClue ? '<span class="nrq-clue">' + q.beforeClue + '</span> ' : '') +
+      '<span class="nrq-blank">' + (done ? q.opts[q.ans] : '( &nbsp;&nbsp;&nbsp;&nbsp; )') + '</span> ' +
+      (q.afterClue ? '<span class="nrq-clue">' + q.afterClue + '</span> ' : '') +
+      (q.afterMask ? '<span class="nrq-mask' + (done ? ' is-open' : '') + '">' + q.afterMask + '</span>' : '');
+
+    app.innerHTML =
+      '<div class="nrq-top">' +
+        '<span class="nrq-pill">' + q.tag + '</span>' +
+        '<span style="font-size:13px;font-weight:700;color:#636c76">Q' + (idx + 1) + ' / ' + QS.length + ' · 正解 ' + score + '</span>' +
+      '</div>' +
+      '<div class="nrq-track"><div class="nrq-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="nrq-sentence" lang="en">' + sentenceHtml + '</div>' +
+      '<div class="nrq-opts">' +
+        q.opts.map(function (o, i) {
+          var c = 'nrq-opt';
+          if (done) {
+            if (i === q.ans) c += ' is-ok';
+            else if (i === chosen) c += ' is-ng';
+          }
+          return '<button type="button" class="' + c + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' +
+            '<span class="nrq-opt__key">' + keys[i] + '</span><span>' + o + '</span></button>';
+        }).join('') +
+      '</div>' +
+      (!done ? (
+        '<div class="nrq-actions">' +
+          '<button type="button" class="nrq-hint-btn" id="nrq-hint-btn">' + (showHint ? 'ヒントを隠す' : '💡 3秒裏技ヒントを見る') + '</button>' +
+          '<span style="font-size:12.5px;color:#636c76">回答すると黒塗りがめくれます</span>' +
+        '</div>' +
+        (showHint ? '<div class="nrq-fb"><span style="font-weight:700;color:#7c4d00">💡 裏技ヒント：</span>' + q.hint + '</div>' : '')
+      ) : (
+        '<div class="nrq-fb' + (chosen === q.ans ? ' is-ok' : '') + '">' +
+          '<div class="nrq-fb__head">' + (chosen === q.ans ? '◎ 透視成功！正解は ' : '✕ おしい！正解は ') + keys[q.ans] + '. ' + q.opts[q.ans] + '</div>' +
+          '<div>' + q.exp + '</div>' +
+          '<p class="nrq-fb__ja">' + q.ja + '</p>' +
+        '</div>' +
+        '<div class="nrq-actions" style="justify-content:flex-end">' +
+          '<button type="button" class="btn" id="nrq-next">' + (idx + 1 < QS.length ? '次の黒塗り問題へ →' : '結果を見る →') + '</button>' +
+        '</div>'
+      ));
+
+    app.querySelectorAll('[data-i]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        chosen = Number(b.getAttribute('data-i'));
+        if (chosen === q.ans) score++;
+        showHint = false;
+        render();
+      });
+    });
+    var hb = document.getElementById('nrq-hint-btn');
+    if (hb) hb.addEventListener('click', function () { showHint = !showHint; render(); });
+    var nb = document.getElementById('nrq-next');
+    if (nb) nb.addEventListener('click', function () { idx++; chosen = null; showHint = false; render(); });
+  }
+
+  render();
+})();
+</script>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
+</body>
+</html>
