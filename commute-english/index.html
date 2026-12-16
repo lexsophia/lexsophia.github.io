@@ -18,36 +18,58 @@
 <meta property="og:description" content="空港のアナウンスや職場の会話を想定した短い英語を、1本ずつ2回再生。1回目は用件を、2回目は細部を聞き取ります。">
 <meta property="og:url" content="https://mylexsophia.com/commute-english/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mylexsophia.com/lab/ogp.jpg">
+<meta property="og:image" content="https://mylexsophia.com/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/short-study.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/assets/short-practice.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "LexSophia", "url": "https://mylexsophia.com/"}, {"@type": "WebSite", "name": "LexSophia", "url": "https://mylexsophia.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LexSophia", "item": "https://mylexsophia.com/"}, {"@type": "ListItem", "position": 2, "name": "通勤英語トレーニング", "item": "https://mylexsophia.com/commute-english/"}]}, {"@type": "WebPage", "url": "https://mylexsophia.com/commute-english/", "name": "通勤中の英語リスニング｜無料の連続再生トレーニング", "description": "空港のアナウンスや職場の会話を想定した短い英語を、1本ずつ2回再生。1回目は用件を、2回目は細部を聞き取ります。"}]}</script>
 <script defer src="/assets/practice-clips.js"></script>
 <script defer src="/assets/short-study.js"></script>
 </head>
-<body data-page="commute">
-<header><a href="/">LexSophia</a><nav><a href="/lab/">Lab</a><a href="/tools/">ツール一覧</a></nav></header>
-<main>
-<div class="stage">
-<div class="lead">
-<small>02　/　COMMUTE</small>
-<h1><span>通勤英語トレーニング</span>通勤時間を、<br>英語の時間に。</h1>
-<p>空港のアナウンスや職場の会話を想定した短い英語を、1本ずつ2回再生。1回目は用件を、2回目は細部を聞き取ります。</p>
-<img src="/lab/owl-lab.png?v=4" alt="">
+<body data-exam="toeic" data-page="commute">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/">TOEIC</a>
+    <a href="/teap/">TEAP</a>
+    <a href="/eiken/">英検</a>
+    <a href="/ielts/">IELTS</a>
+    <a href="/tools/">ツール一覧</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
 </div>
-<div class="panel">
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 通勤英語トレーニング</p>
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · COMMUTE</p>
+    <h1>通勤英語トレーニング</h1>
+    <p class="lx-read-meta">3本・6本・12本</p>
+    <p class="lead">空港のアナウンスや職場の会話を想定した短い英語を、1本ずつ2回再生。1回目は用件を、2回目は細部を聞き取ります。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <div class="card panel">
 <div class="row"><strong id="position"></strong><span id="round"></span></div>
 <progress aria-label="現在の音声番号" max="12" value="1"></progress>
 <div class="row"><label>再生速度<select id="rate"><option value="0.75">0.75倍</option><option value="0.9">0.9倍</option><option value="1" selected>標準</option><option value="1.2">1.2倍</option></select></label><label>連続再生<select id="size"><option value="3">短い質問 3本</option><option value="6">短い質問 6本</option><option value="12">全12本</option></select></label></div>
 <audio preload="none" id="clip"></audio>
-<button id="play" class="go">▶ 音声を再生</button><p id="message" role="status"></p>
+<button id="play" class="btn go">▶ 音声を再生</button><p id="message" role="status"></p>
 
-<details id="script" ><summary>英文・和訳・聞き取りのコツ</summary><p class="english" lang="en" id="sentence"></p><p id="ja"></p><p class="note" id="tip"></p></details>
-<div class="row"><button id="prev">← 前へ</button><button id="next">次へ →</button></div>
-<p class="note">各音声を2回ずつ再生して次へ進みます。移動前に設定し、歩行・運転中の画面操作は避けてください。</p>
+<details id="script" ><summary>英文・和訳・聞き取りのコツ</summary><p class="english" lang="en" id="sentence"></p><p id="ja"></p><p class="practice-note" id="tip"></p></details>
+<div class="row"><button class="btn alt" id="prev">← 前へ</button><button class="btn alt" id="next">次へ →</button></div>
+<p class="practice-note">各音声を2回ずつ再生して次へ進みます。移動前に設定し、歩行・運転中の画面操作は避けてください。</p>
 <noscript>この機能はJavaScriptを有効にしてお使いください。</noscript>
-</div>
 </div>
 <div class="reading">
 <article><section><h2>混んだ電車では耳だけで</h2><p>最初の3本で「いつ・誰が・何を頼んだか」を探しましょう。英語を日本語に置き換える前に、予定表や会議室の様子を頭に浮かべます。</p></section>
@@ -60,4 +82,5 @@
 </div>
 </main>
 <footer>LexSophia 編集部　<a href="/privacy/">プライバシー</a>　<a href="/about/">運営情報</a><p>TOEIC対策用の独自教材です。試験実施団体の公式サービスではありません。</p></footer>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body></html>

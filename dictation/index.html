@@ -18,39 +18,61 @@
 <meta property="og:description" content="短い英文を聞いて、空欄に入る英語を入力。答え合わせで和訳と聞き取りのコツを確認できます。">
 <meta property="og:url" content="https://mylexsophia.com/dictation/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mylexsophia.com/lab/ogp.jpg">
+<meta property="og:image" content="https://mylexsophia.com/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/short-study.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
+<link rel="stylesheet" href="/assets/short-practice.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "LexSophia", "url": "https://mylexsophia.com/"}, {"@type": "WebSite", "name": "LexSophia", "url": "https://mylexsophia.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LexSophia", "item": "https://mylexsophia.com/"}, {"@type": "ListItem", "position": 2, "name": "英語ディクテーション", "item": "https://mylexsophia.com/dictation/"}]}, {"@type": "WebPage", "url": "https://mylexsophia.com/dictation/", "name": "英語ディクテーション無料練習｜音声と穴埋め採点・和訳付き", "description": "短い英文を聞いて、空欄に入る英語を入力。答え合わせで和訳と聞き取りのコツを確認できます。"}]}</script>
 <script defer src="/assets/practice-clips.js"></script>
 <script defer src="/assets/short-study.js"></script>
 </head>
-<body data-page="dictation">
-<header><a href="/">LexSophia</a><nav><a href="/lab/">Lab</a><a href="/tools/">ツール一覧</a></nav></header>
-<main>
-<div class="stage">
-<div class="lead">
-<small>03　/　DICTATION</small>
-<h1><span>英語ディクテーション</span>聞こえた英語を、<br>書いてみよう。</h1>
-<p>短い英文を聞いて、空欄に入る英語を入力。答え合わせで和訳と聞き取りのコツを確認できます。</p>
-<img src="/lab/owl-lab-focus.png?v=3" alt="">
+<body data-exam="toeic" data-page="dictation">
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <a class="brand" href="/">Lex<span>Sophia</span></a>
+  <nav aria-label="メイン">
+    <a href="/">TOEIC</a>
+    <a href="/teap/">TEAP</a>
+    <a href="/eiken/">英検</a>
+    <a href="/ielts/">IELTS</a>
+    <a href="/tools/">ツール一覧</a>
+  </nav>
+</header>
+<div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
+  <nav class="lx-exam-pills" aria-label="試験を切り替え">
+    <a class="lx-exam-pill" data-pill="toeic" href="/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TOEIC</a>
+    <a class="lx-exam-pill" data-pill="teap" href="/teap/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>TEAP</a>
+    <a class="lx-exam-pill" data-pill="eiken" href="/eiken/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>英検</a>
+    <a class="lx-exam-pill" data-pill="ielts" href="/ielts/"><span class="lx-exam-pill__dot" aria-hidden="true"></span>IELTS</a>
+  </nav>
 </div>
-<div class="panel">
+
+<main id="main">
+  <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 英語ディクテーション</p>
+  <section class="hero has-mascot">
+    <p class="eyebrow">LEXSOPHIA · DICTATION</p>
+    <h1>英語ディクテーション</h1>
+    <p class="lx-read-meta">全12問</p>
+    <p class="lead">短い英文を聞いて、空欄に入る英語を入力。答え合わせで和訳と聞き取りのコツを確認できます。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <div class="card panel">
 <div class="row"><strong id="position"></strong><span id="round"></span></div>
 <progress aria-label="現在の音声番号" max="12" value="1"></progress>
 <div class="row"><label>再生速度<select id="rate"><option value="0.75">0.75倍</option><option value="0.9">0.9倍</option><option value="1" selected>標準</option><option value="1.2">1.2倍</option></select></label></div>
 <audio preload="none" id="clip"></audio>
-<button id="play" class="go">▶ 音声を再生</button><p id="message" role="status"></p>
+<button id="play" class="btn go">▶ 音声を再生</button><p id="message" role="status"></p>
 <form id="quiz"><p id="gap" class="english" lang="en"></p><label for="answer">空欄に入る英語</label>
 <input id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" lang="en" maxlength="120" required>
-<div class="row"><button class="go">答え合わせ</button><button id="reveal" type="button">答えを見る</button></div></form>
+<div class="row"><button class="btn go">答え合わせ</button><button class="btn alt" id="reveal" type="button">答えを見る</button></div></form>
 <strong role="status" id="verdict"></strong>
-<details id="script" ><summary>英文・和訳・聞き取りのコツ</summary><p class="english" lang="en" id="sentence"></p><p id="ja"></p><p class="note" id="tip"></p></details>
-<div class="row"><button id="prev">← 前へ</button><button id="next">次へ →</button></div>
-<p class="note">大文字・小文字、句読点、アポストロフィの違いは問いません。答えや英文を先に見ると初回は不正解になります。記録はページを閉じるまでです。</p>
+<details id="script" ><summary>英文・和訳・聞き取りのコツ</summary><p class="english" lang="en" id="sentence"></p><p id="ja"></p><p class="practice-note" id="tip"></p></details>
+<div class="row"><button class="btn alt" id="prev">← 前へ</button><button class="btn alt" id="next">次へ →</button></div>
+<p class="practice-note">大文字・小文字、句読点、アポストロフィの違いは問いません。答えや英文を先に見ると初回は不正解になります。記録はページを閉じるまでです。</p>
 <noscript>この機能はJavaScriptを有効にしてお使いください。</noscript>
-</div>
 </div>
 <div class="reading">
 <article><section><h2>初心者は2回聞いてから書く</h2><p>最初は文全体の意味をつかみ、2回目は空欄の前後に集中。分からなければ0.75倍で確認し、最後に標準速度に戻しましょう。</p></section>
@@ -63,4 +85,5 @@
 </div>
 </main>
 <footer>LexSophia 編集部　<a href="/privacy/">プライバシー</a>　<a href="/about/">運営情報</a><p>TOEIC対策用の独自教材です。試験実施団体の公式サービスではありません。</p></footer>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body></html>
