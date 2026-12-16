@@ -1059,3 +1059,6 @@
   .rhythm figure p { text-align:left; }
   .lab-hero-sub { max-width:23em; text-wrap:balance; word-break:normal; }
 }
+
+.short-links { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 26px; margin-top:28px; }
+.short-links a { color:var(--wise-forest); font-weight:700; font-size:14px; padding:12px 0; text-underline-offset:4px; }
