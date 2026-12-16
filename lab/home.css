@@ -16,7 +16,8 @@
   --wise-muted: #636960;
   --wise-surface: #f2f5f0;
   --wise-line: #dfe5dc;
-  --lab-font: 'Geist', 'M PLUS 1p', -apple-system, BlinkMacSystemFont, sans-serif;
+  --lab-font: 'Geist', 'IBM Plex Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --lab-font-head: 'Geist', 'M PLUS 1p', -apple-system, BlinkMacSystemFont, sans-serif;
   --exam-accent: #163300;
   --exam-ink: #163300;
   --exam-tint: #e8f7dd;
@@ -33,7 +34,7 @@
 .lab-page h1,
 .lab-page h2,
 .lab-page h3 {
-  font-family: var(--lab-font);
+  font-family: var(--lab-font-head);
   color: var(--wise-forest);
 }
 .lab-page button,
@@ -977,7 +978,6 @@
 .lab-hero-sub { max-width: 32em; text-wrap: pretty; }
 .study { font-variant-numeric: tabular-nums; }
 .study small { display:inline-flex; gap:10px; align-items:center; font-size:13px; letter-spacing:.05em; }
-.study small::before { content:""; width:10px; height:10px; border-radius:50%; background:currentColor; }
 .study h2 { font-weight:900; line-height:1.17; letter-spacing:-.045em; font-size:clamp(34px,4vw,56px); }
 .study p { line-height:1.8; }
 .memory .narrative, .rhythm .narrative { grid-column:1/-1; text-align:center; }
