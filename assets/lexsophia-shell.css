@@ -1015,24 +1015,24 @@ main.container {
     font-size: 12.5px;
   }
   .lx-hero-yoom {
-    padding: 32px 18px 44px;
+    padding: 46px 18px 56px;
   }
   .lx-hero-title {
     font-size: clamp(26px, 6.8vw, 34px);
     line-height: 1.32;
   }
   .lx-hero-arena {
-    margin-top: 28px;
+    margin-top: 38px;
     min-height: 0;
   }
   .lx-command-label {
-    margin: 0 0 14px 4px;
+    margin: 0 0 18px 4px;
     font-size: 13.5px;
   }
   .lx-command-box {
-    padding: 24px 20px 20px;
+    padding: 26px 20px 24px;
     min-height: 0;
-    gap: 18px;
+    gap: 20px;
     border-radius: 24px;
   }
   .lx-command-preview {
