@@ -1,0 +1,54 @@
+.panel { max-width: 780px; margin: 32px auto; }
+.panel > * + *, .panel form > * + * { margin-top: 16px; }
+.panel .row, .reading aside a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.panel .row > * { flex: 1; min-width: 0; }
+.panel .row span { text-align: right; font-size: 14px; }
+.panel label { display: block; font-size: 14px; font-weight: 700; }
+.panel :is(input, select, progress, .go) { display: block; width: 100%; min-width: 0; }
+.panel :is(input, select) {
+  padding: 12px 16px;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink-primary);
+}
+.panel .btn { min-height: 48px; font-family: inherit; padding-inline: 12px; text-align: center; }
+.panel button:disabled { opacity: .5; cursor: default; }
+.options { display: flex; gap: 8px; }
+.options button { flex: 1; }
+.options button[aria-pressed=true] { background: var(--ink-primary); color: white; }
+.panel progress { height: 9px; accent-color: var(--ink-violet); }
+.english { font-size: 21px; font-weight: 600; overflow-wrap: anywhere; }
+.practice-note { font-size: 14px; color: var(--ink-muted); }
+#verdict { display: block; overflow-wrap: anywhere; }
+#message:empty, #verdict:empty { display: none; }
+.reading { display: grid; grid-template-columns: 1.6fr 1fr; gap: 36px; align-items: start; }
+.reading section + section { margin-top: 36px; }
+.reading aside { padding: 24px; background: var(--surface-subtle); border-radius: var(--radius-card); }
+.reading aside h2 { font-size: 20px; }
+.reading aside a { padding: 14px 0; font-weight: 600; }
+.reading aside a + a { border-top: 1px solid var(--line); }
+@media (max-width: 800px) {
+  .reading { grid-template-columns: 1fr; gap: 20px; }
+  .panel { padding: 20px 16px; margin: 22px auto; }
+  .panel .row button { padding-inline: 4px; font-size: 14px; }
+  .hero h1 { font-size: clamp(21px, 5.6vw, 32px); }
+}
+@media (min-width: 801px) {
+  .hero.has-mascot { padding-right: 160px; }
+}
+@media (max-width: 800px) {
+  .hero.has-mascot { padding: 20px; }
+  .hero .hero-mascot { top: 12px; right: 16px; height: 52px; }
+  .hero .lead { font-size: 15px; margin: 12px 0 0; }
+}
+@media (max-width: 360px) {
+  .hero .eyebrow { font-size: 10px; letter-spacing: .06em; }
+}
