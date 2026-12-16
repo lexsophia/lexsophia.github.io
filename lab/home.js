@@ -208,13 +208,19 @@
     });
   });
 
-  if (!('IntersectionObserver' in window)) return;
+  // Observe blocks separately so mobile charts start when they reach the viewport.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('seen');
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.25 });
-  document.querySelectorAll('.study figure').forEach(chart => observer.observe(chart));
+  }, { threshold: 0 });
+  const blocks = [
+    '.study .narrative', '.study .finding', '.study figure', '.review-steps li',
+    '.sim-copy', '.sim-card', '.archive-header', '.dossier'
+  ];
+  document.querySelectorAll(blocks.join(',')).forEach(block => observer.observe(block));
 })();
