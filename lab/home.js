@@ -179,3 +179,42 @@
     });
   });
 })();
+
+// Study comparisons work independently of scroll effects.
+(() => {
+  document.querySelectorAll('.study .choices button').forEach(button => {
+    button.addEventListener('click', () => {
+      const chart = button.closest('figure');
+      chart.querySelectorAll('button').forEach(item => {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      if (button.dataset.scores) {
+        const scores = button.dataset.scores.split(',');
+        const difference = scores[1] - scores[0];
+        chart.querySelector('.delta span').textContent = button.textContent + 'は、' +
+          (difference > 0 ? '書き出す' : '読み直す') + '方が';
+        chart.querySelector('.delta b').textContent = Math.abs(difference);
+        scores.forEach((score, index) => {
+          chart.querySelectorAll('.measure strong')[index].textContent = score + '%';
+          chart.querySelectorAll('.track i')[index].style.width = score + '%';
+        });
+      } else {
+        button.dataset.days.split(',').forEach((days, index) => {
+          const span = chart.querySelectorAll('.schedule span')[index];
+          span.style.flexGrow = days;
+          span.textContent = index === 0 ? '翌日' : '＋' + days + '日';
+        });
+      }
+    });
+  });
+
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('seen');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.study figure').forEach(chart => observer.observe(chart));
+})();
