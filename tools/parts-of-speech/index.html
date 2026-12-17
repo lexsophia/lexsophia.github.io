@@ -38,7 +38,7 @@
 <script defer src="/tools/student-bank.js"></script>
 <script defer src="/tools/student.js"></script>
 </head>
-<body data-exam="all" data-tool="parts-of-speech">
+<body data-exam="eiken" data-tool="parts-of-speech">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -61,21 +61,24 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 英語の品詞判別トレーニング</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · PARTS OF SPEECH</p>
     <h1>英語の品詞判別トレーニング</h1>
-    <p>英文で下線を引いた単語の働きを4択で判別します。学校文法の8品詞から各1問、全24例文からランダムに出題します。</p>
-  </div>
-  <section class="ut-app" id="student" aria-label="英語の品詞判別トレーニング">
+    <p class="lead">英文で下線を引いた単語の働きを4択で判別します。学校文法の8品詞から各1問、全24例文からランダムに出題します。</p>
+    <img class="hero-mascot" src="/img/owl-amber.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="英語の品詞判別トレーニング">
+    <div class="ut-app" id="student">
     <div id="setup"><strong>名詞・動詞・形容詞・副詞などを文の中で見分けよう。</strong>
     <button id="begin" class="primary" disabled>8問を始める →</button>
     <small>時間制限なし。終了後に間違えた問題だけ復習できます。結果はこの画面でのみ表示します。</small>
   </div>
   <div id="quiz" tabindex="-1" hidden></div>
     <noscript>計算・演習にはJavaScriptを有効にしてください。</noscript>
+  </div>
   </section>
   <section class="section">
-    <h2>英語の8品詞と見分け方</h2><table id="types"><thead><tr><th scope="col">品詞</th><th scope="col">文中での働き</th><th scope="col">例</th></tr></thead><tbody>
+    <h2>英語の8品詞と見分け方</h2><table class="seo-table" id="types"><thead><tr><th scope="col">品詞</th><th scope="col">文中での働き</th><th scope="col">例</th></tr></thead><tbody>
 <tr><td>名詞</td><td>人・物・事柄を指す</td><td>book</td></tr>
 <tr><td>代名詞</td><td>名詞句の代わりになる</td><td>they</td></tr>
 <tr><td>動詞</td><td>動作・状態を表す</td><td>sleep</td></tr>
@@ -85,17 +88,31 @@
 <tr><td>接続詞</td><td>語や節をつなぐ</td><td>because</td></tr>
 <tr><td>間投詞</td><td>気持ちや反応を表す</td><td>wow</td></tr></tbody></table><h2>同じ単語でも品詞が変わる例</h2><p>She is a fast runner. の fast は名詞 runner を修飾する形容詞。She runs fast. では動詞 runs を修飾する副詞です。語尾だけで判断せず、どの語を説明しているかを確認しましょう。</p>
   </section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/common-test-time/">共通テスト英語の時間配分 <span aria-hidden="true">→</span></a>
-<a href="/tools/common-test-score/">共通テスト英語の配点計算機 <span aria-hidden="true">→</span></a>
-<a href="/tools/irregular-verbs/">不規則動詞一覧・確認テスト <span aria-hidden="true">→</span></a>
-<a href="/tools/word-order/">英文並べ替え問題 <span aria-hidden="true">→</span></a>
-<a href="/english-grammar-test/">英文法力診断 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/common-test-time/">共通テスト英語の時間配分</a></li>
+          <li><a href="/tools/common-test-score/">共通テスト英語の配点計算機</a></li>
+          <li><a href="/tools/irregular-verbs/">不規則動詞一覧・確認テスト</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/word-order/">英文並べ替え問題</a></li>
+          <li><a href="/english-grammar-test/">英文法力診断</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

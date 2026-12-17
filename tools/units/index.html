@@ -36,7 +36,7 @@
 <script defer src="/tools/everyday-core.js"></script>
 <script defer src="/tools/everyday.js"></script>
 </head>
-<body data-exam="all" data-tool="units">
+<body data-exam="toeic" data-tool="units">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -59,21 +59,24 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 英語の単位変換</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · UNITS</p>
     <h1>英語の単位変換</h1>
-    <p>フィートとセンチ、インチとセンチ、ポンドとキロなどを相互変換。身長はフィートとインチを組み合わせた表記も確認できます。</p>
-  </div>
-  <section class="ut-app" aria-label="英語の単位変換">
+    <p class="lead">フィートとセンチ、インチとセンチ、ポンドとキロなどを相互変換。身長はフィートとインチを組み合わせた表記も確認できます。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="英語の単位変換">
+    <div class="ut-app">
     <div class="grid"><label>単位の組み合わせ<select id="unit"><option value="ft">フィート・cm</option><option value="in">インチ・cm</option><option value="yd">ヤード・cm</option><option value="mi">マイル・km</option><option value="lb">ポンド・kg</option><option value="oz">オンス・g</option><option value="gal">米ガロン・L</option><option value="F">華氏・摂氏</option></select></label><label><span id="direction">ft → cm</span><input id="value" type="text" inputmode="decimal" maxlength="48" value="6" autocomplete="off"></label></div>
     <small>「向きを逆にする」で変換元と変換先を入れ替えます。結果は最大10桁の有効数字で表示します。</small>
     <div class="actions"><button type="button" class="primary" id="swap">向きを逆にする</button><button type="button" id="clear">クリア</button><button type="button" id="sample">入力例に戻す</button></div>
     <div class="result" id="results" aria-live="polite" aria-atomic="true"><noscript>変換にはJavaScriptを有効にしてください。</noscript></div>
     <p role="status" id="status"></p>
+  </div>
   </section>
   <section class="section">
     <h2>身長・体重・気温の早見表</h2>
-    <table><thead><tr><th scope="col">英語表記</th><th scope="col">日本での目安</th></tr></thead><tbody>
+    <table class="seo-table"><thead><tr><th scope="col">英語表記</th><th scope="col">日本での目安</th></tr></thead><tbody>
 <tr><td>5 ft 7 in</td><td>170.18 cm</td></tr>
 <tr><td>6 ft</td><td>182.88 cm</td></tr>
 <tr><td>1 inch</td><td>2.54 cm</td></tr>
@@ -81,16 +84,30 @@
 <tr><td>68 °F</td><td>20 °C</td></tr></tbody></table>
   </section>
   <section class="section"><h2>5.7フィートと5フィート7インチは同じ？</h2><p>1フィートは12インチ。5.7フィートは5フィート8.4インチです。5フィート7インチなら、インチを選び 5 × 12 ＋ 7 ＝ 67 を入力してください。オンスは重さ、ガロンは米液量ガロンで計算します。</p></section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/read-aloud/">英文読み上げ <span aria-hidden="true">→</span></a>
-<a href="/tools/numbers/">数字の英語変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/large-numbers/">million・billion換算 <span aria-hidden="true">→</span></a>
-<a href="/tools/phone/">電話番号の国際表記変換 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/read-aloud/">英文読み上げ</a></li>
+          <li><a href="/tools/numbers/">数字の英語変換</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/large-numbers/">million・billion換算</a></li>
+          <li><a href="/tools/phone/">電話番号の国際表記変換</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

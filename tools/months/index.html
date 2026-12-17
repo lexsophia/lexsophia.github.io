@@ -36,7 +36,7 @@
 <script defer src="/tools/everyday-core.js"></script>
 <script defer src="/tools/everyday.js"></script>
 </head>
-<body data-exam="all" data-tool="months">
+<body data-exam="toeic" data-tool="months">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -59,21 +59,24 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 英語の月・曜日一覧</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · MONTHS</p>
     <h1>英語の月・曜日一覧</h1>
-    <p>月と曜日のスペル、カレンダーで使う略称を早見表にまとめました。聞きたい月や曜日を選ぶと、前置詞を使った例文も表示します。</p>
-  </div>
-  <section class="ut-app" aria-label="英語の月・曜日一覧">
+    <p class="lead">月と曜日のスペル、カレンダーで使う略称を早見表にまとめました。聞きたい月や曜日を選ぶと、前置詞を使った例文も表示します。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="英語の月・曜日一覧">
+    <div class="ut-app">
     <label>月・曜日を選択<select id="value"><option value="January" data-abbr="Jan." data-example="The course starts in January.">1月　January</option><option value="February" data-abbr="Feb." data-example="We go skiing in February.">2月　February</option><option value="March" data-abbr="Mar." data-example="School ends in March.">3月　March</option><option value="April" data-abbr="Apr." data-example="Flowers bloom in April.">4月　April</option><option value="May" data-abbr="May" data-example="We travel in May.">5月　May</option><option value="June" data-abbr="Jun." data-example="The festival takes place in June.">6月　June</option><option value="July" data-abbr="Jul." data-example="Our vacation starts in July.">7月　July</option><option value="August" data-abbr="Aug." data-example="We visit family in August.">8月　August</option><option value="September" data-abbr="Sep." data-example="Classes resume in September.">9月　September</option><option value="October" data-abbr="Oct." data-example="The leaves change color in October.">10月　October</option><option value="November" data-abbr="Nov." data-example="It gets colder in November.">11月　November</option><option value="December" data-abbr="Dec." data-example="The year ends in December.">12月　December</option><option value="Monday" data-abbr="Mon." data-example="I start work on Monday.">月曜日　Monday</option><option value="Tuesday" data-abbr="Tue." data-example="We meet on Tuesday.">火曜日　Tuesday</option><option value="Wednesday" data-abbr="Wed." data-example="The shop closes early on Wednesday.">水曜日　Wednesday</option><option value="Thursday" data-abbr="Thu." data-example="I have a lesson on Thursday.">木曜日　Thursday</option><option value="Friday" data-abbr="Fri." data-example="The concert is on Friday.">金曜日　Friday</option><option value="Saturday" data-abbr="Sat." data-example="We play tennis on Saturday.">土曜日　Saturday</option><option value="Sunday" data-abbr="Sun." data-example="I rest on Sunday.">日曜日　Sunday</option></select></label>
     <small>表の英語名からも選択できます。</small>
     <div class="actions"><button type="button" class="primary" id="speak" hidden>▶ 発音を聞く</button></div>
     <div class="result" id="results" aria-live="polite" aria-atomic="true"><noscript>変換にはJavaScriptを有効にしてください。</noscript></div>
     <p role="status" id="status"></p>
+  </div>
   </section>
   <section class="section">
 
-    <h2>1月から12月までの英語表記と略称</h2><table><thead><tr><th scope="col">日本語</th><th scope="col">英語</th><th scope="col">略称</th></tr></thead><tbody>
+    <h2>1月から12月までの英語表記と略称</h2><table class="seo-table"><thead><tr><th scope="col">日本語</th><th scope="col">英語</th><th scope="col">略称</th></tr></thead><tbody>
 <tr><td>1月</td><td><button type="button" data-month="January">January</button></td><td>Jan.</td></tr>
 <tr><td>2月</td><td><button type="button" data-month="February">February</button></td><td>Feb.</td></tr>
 <tr><td>3月</td><td><button type="button" data-month="March">March</button></td><td>Mar.</td></tr>
@@ -85,7 +88,7 @@
 <tr><td>9月</td><td><button type="button" data-month="September">September</button></td><td>Sep.</td></tr>
 <tr><td>10月</td><td><button type="button" data-month="October">October</button></td><td>Oct.</td></tr>
 <tr><td>11月</td><td><button type="button" data-month="November">November</button></td><td>Nov.</td></tr>
-<tr><td>12月</td><td><button type="button" data-month="December">December</button></td><td>Dec.</td></tr></tbody></table><h2>月曜日から日曜日までの英語表記と略称</h2><table><thead><tr><th scope="col">日本語</th><th scope="col">英語</th><th scope="col">略称</th></tr></thead><tbody>
+<tr><td>12月</td><td><button type="button" data-month="December">December</button></td><td>Dec.</td></tr></tbody></table><h2>月曜日から日曜日までの英語表記と略称</h2><table class="seo-table"><thead><tr><th scope="col">日本語</th><th scope="col">英語</th><th scope="col">略称</th></tr></thead><tbody>
 <tr><td>月曜日</td><td><button type="button" data-month="Monday">Monday</button></td><td>Mon.</td></tr>
 <tr><td>火曜日</td><td><button type="button" data-month="Tuesday">Tuesday</button></td><td>Tue.</td></tr>
 <tr><td>水曜日</td><td><button type="button" data-month="Wednesday">Wednesday</button></td><td>Wed.</td></tr>
@@ -95,16 +98,30 @@
 <tr><td>日曜日</td><td><button type="button" data-month="Sunday">Sunday</button></td><td>Sun.</td></tr></tbody></table>
   </section>
   <section class="section"><h2>略称にピリオドは必要？</h2><p>米国式の一例として Jan. や Mon. を掲載しています。予定表では Jan、Mon のように点を省く場合もあります。September は Sept. も一般的。May はそのまま、June と July も省略せず書くことがあります。月と曜日の頭文字は文の途中でも大文字です。</p></section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/read-aloud/">英文読み上げ <span aria-hidden="true">→</span></a>
-<a href="/tools/date/">日付の英語変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/ordinal/">英語の序数変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/numbers/">数字の英語変換 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/read-aloud/">英文読み上げ</a></li>
+          <li><a href="/tools/date/">日付の英語変換</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/ordinal/">英語の序数変換</a></li>
+          <li><a href="/tools/numbers/">数字の英語変換</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

@@ -37,7 +37,7 @@
 <script defer src="/tools/student-core.js"></script>
 <script defer src="/tools/student.js"></script>
 </head>
-<body data-exam="all" data-tool="common-test-time">
+<body data-exam="eiken" data-tool="common-test-time">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -60,13 +60,15 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 共通テスト英語の時間配分</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · COMMON TEST TIME</p>
     <h1>共通テスト英語の時間配分</h1>
-    <p>リーディング80分を大問ごとにどう使う？ 8大問を想定し、見直し時間と各問の終了時刻を計算します。配分はLexSophiaの練習例です。</p>
-  </div>
-  <section class="ut-app" id="student" aria-label="共通テスト英語の時間配分">
-    <div class="grid"><label>開始時刻<input type="time" id="start" value="15:20"></label><label>練習パターン<select id="preset"><option value="0">標準</option><option value="1">後半重視</option><option value="2">前半重視</option><option value="custom">自分で調整</option></select></label></div><div class="result" role="status" id="summary">解答 75分 ＋ 見直し 5分　終了 16:40</div><small>各大問の分数を直接変更できます。通過時刻はその大問を終える目安です。</small><table id="plan"><thead><tr><th scope="col">大問</th><th scope="col">分数</th><th scope="col">通過時刻</th><th scope="col">残り</th></tr></thead><tbody>
+    <p class="lead">リーディング80分を大問ごとにどう使う？ 8大問を想定し、見直し時間と各問の終了時刻を計算します。配分はLexSophiaの練習例です。</p>
+    <img class="hero-mascot" src="/img/owl-amber.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="共通テスト英語の時間配分">
+    <div class="ut-app" id="student">
+    <div class="grid"><label>開始時刻<input type="time" id="start" value="15:20"></label><label>練習パターン<select id="preset"><option value="0">標準</option><option value="1">後半重視</option><option value="2">前半重視</option><option value="custom">自分で調整</option></select></label></div><div class="result" role="status" id="summary">解答 75分 ＋ 見直し 5分　終了 16:40</div><small>各大問の分数を直接変更できます。通過時刻はその大問を終える目安です。</small><table class="seo-table" id="plan"><thead><tr><th scope="col">大問</th><th scope="col">分数</th><th scope="col">通過時刻</th><th scope="col">残り</th></tr></thead><tbody>
 <tr><td>第1問</td><td><input type="number" aria-label="第1問の分数" data-min min="1" max="80" value="5" inputmode="numeric"></td><td><span id="end0">15:25</span></td><td><span id="left0">75分</span></td></tr>
 <tr><td>第2問</td><td><input type="number" aria-label="第2問の分数" data-min min="1" max="80" value="6" inputmode="numeric"></td><td><span id="end1">15:31</span></td><td><span id="left1">69分</span></td></tr>
 <tr><td>第3問</td><td><input type="number" aria-label="第3問の分数" data-min min="1" max="80" value="7" inputmode="numeric"></td><td><span id="end2">15:38</span></td><td><span id="left2">62分</span></td></tr>
@@ -76,23 +78,38 @@
 <tr><td>第7問</td><td><input type="number" aria-label="第7問の分数" data-min min="1" max="80" value="13" inputmode="numeric"></td><td><span id="end6">16:21</span></td><td><span id="left6">19分</span></td></tr>
 <tr><td>第8問</td><td><input type="number" aria-label="第8問の分数" data-min min="1" max="80" value="14" inputmode="numeric"></td><td><span id="end7">16:35</span></td><td><span id="left7">5分</span></td></tr></tbody></table>
     <noscript>計算・演習にはJavaScriptを有効にしてください。</noscript>
+  </div>
   </section>
   <section class="section">
     <h2>80分の使い方と見直しの目安</h2><p>標準例では第1〜4問に26分、第5〜8問に49分、見直しに5分。15時20分開始なら第4問の終了目安は15時46分です。後半に時間が足りない場合は「後半重視」を選び、模試で正答数と残り時間を比較しましょう。</p>
 <h2>リーディングとリスニングの試験時間</h2><p>令和9年度（2027年1月）の通常時間割はリーディング15:20〜16:40、リスニング17:20〜18:20。リスニングの解答時間は30分で、試験枠には機器の作動確認や音量調節なども含まれます。</p>
 <p>大問数や各問の分数は本番の出題を保証しません。模試・過去問での練習用です。試験中はスマートフォンを使用しないでください。</p><p>出典　<a href="https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/index.html#yoko">大学入試センター「令和9年度大学入学共通テスト実施要項」</a>（試験期日・時間割、別表の外国語）。受験時は最新の案内と受験票を確認してください。</p>
   </section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/common-test-score/">共通テスト英語の配点計算機 <span aria-hidden="true">→</span></a>
-<a href="/tools/irregular-verbs/">不規則動詞一覧・確認テスト <span aria-hidden="true">→</span></a>
-<a href="/tools/word-order/">英文並べ替え問題 <span aria-hidden="true">→</span></a>
-<a href="/tools/parts-of-speech/">英語の品詞判別トレーニング <span aria-hidden="true">→</span></a>
-<a href="/english-reading-speed/">長文読解速度テスト <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/common-test-score/">共通テスト英語の配点計算機</a></li>
+          <li><a href="/tools/irregular-verbs/">不規則動詞一覧・確認テスト</a></li>
+          <li><a href="/tools/word-order/">英文並べ替え問題</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/parts-of-speech/">英語の品詞判別トレーニング</a></li>
+          <li><a href="/english-reading-speed/">長文読解速度テスト</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

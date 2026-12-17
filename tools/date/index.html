@@ -36,7 +36,7 @@
 <script defer src="/tools/everyday-core.js"></script>
 <script defer src="/tools/everyday.js"></script>
 </head>
-<body data-exam="all" data-tool="date">
+<body data-exam="toeic" data-tool="date">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -59,36 +59,53 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 日付の英語変換</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · DATE</p>
     <h1>日付の英語変換</h1>
-    <p>日付を選ぶだけで、曜日を含む米国式と英国式の表記、日を表す序数を確認できます。初期表示は端末の今日の日付です。</p>
-  </div>
-  <section class="ut-app" aria-label="日付の英語変換">
+    <p class="lead">日付を選ぶだけで、曜日を含む米国式と英国式の表記、日を表す序数を確認できます。初期表示は端末の今日の日付です。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="日付の英語変換">
+    <div class="ut-app">
     <label>日付<input id="value" type="date" min="0001-01-01" max="9999-12-31"></label>
     <small>日付を変えると曜日も自動で変わります。</small>
     <div class="actions"><button type="button" class="primary" id="speak" hidden>▶ 発音を聞く</button></div>
     <div class="result" id="results" aria-live="polite" aria-atomic="true"><noscript>変換にはJavaScriptを有効にしてください。</noscript></div>
     <p role="status" id="status"></p>
+  </div>
   </section>
   <section class="section">
     <h2>2026年7月4日を英語で書くと？</h2>
-    <table><thead><tr><th scope="col">形式</th><th scope="col">英語表記</th></tr></thead><tbody>
+    <table class="seo-table"><thead><tr><th scope="col">形式</th><th scope="col">英語表記</th></tr></thead><tbody>
 <tr><td>米国式</td><td>Saturday, July 4, 2026</td></tr>
 <tr><td>英国式</td><td>Saturday, 4 July 2026</td></tr>
 <tr><td>米国式の読み方の例</td><td>July fourth, twenty twenty-six</td></tr></tbody></table>
   </section>
   <section class="section"><h2>03/04 は3月4日？ 4月3日？</h2><p>米国で一般的な月・日順では3月4日、英国で一般的な日・月順では4月3日です。海外とのメールでは March 4 のように月を英語で書くと混同を防げます。日付の前には on、月だけなら in を使います。</p></section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/read-aloud/">英文読み上げ <span aria-hidden="true">→</span></a>
-<a href="/tools/months/">英語の月・曜日一覧 <span aria-hidden="true">→</span></a>
-<a href="/tools/ordinal/">英語の序数変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/numbers/">数字の英語変換 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/read-aloud/">英文読み上げ</a></li>
+          <li><a href="/tools/months/">英語の月・曜日一覧</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/ordinal/">英語の序数変換</a></li>
+          <li><a href="/tools/numbers/">数字の英語変換</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

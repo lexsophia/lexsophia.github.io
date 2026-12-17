@@ -36,7 +36,7 @@
 <script defer src="/tools/everyday-core.js"></script>
 <script defer src="/tools/everyday.js"></script>
 </head>
-<body data-exam="all" data-tool="ordinal">
+<body data-exam="toeic" data-tool="ordinal">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -59,21 +59,24 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 英語の序数変換</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · ORDINAL</p>
     <h1>英語の序数変換</h1>
-    <p>順位や日付の数字を入力して、英語の序数とスペルを確認。11th・12th・13thの例外にも対応します。</p>
-  </div>
-  <section class="ut-app" aria-label="英語の序数変換">
+    <p class="lead">順位や日付の数字を入力して、英語の序数とスペルを確認。11th・12th・13thの例外にも対応します。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="英語の序数変換">
+    <div class="ut-app">
     <label>何番目？<input id="value" type="text" inputmode="numeric" maxlength="48" value="21" autocomplete="off"></label>
     <small>1〜999,999,999の整数を入力してください。</small>
     <div class="actions"><button type="button" class="primary" id="speak" hidden>▶ 発音を聞く</button><button type="button" id="clear">クリア</button><button type="button" id="sample">入力例に戻す</button></div>
     <div class="result" id="results" aria-live="polite" aria-atomic="true"><noscript>変換にはJavaScriptを有効にしてください。</noscript></div>
     <p role="status" id="status"></p>
+  </div>
   </section>
   <section class="section">
     <h2>1日〜31日の序数早見表</h2>
-    <table><thead><tr><th scope="col">数字</th><th scope="col">序数</th><th scope="col">つづり</th></tr></thead><tbody>
+    <table class="seo-table"><thead><tr><th scope="col">数字</th><th scope="col">序数</th><th scope="col">つづり</th></tr></thead><tbody>
 <tr><td>1</td><td>1st</td><td>first</td></tr>
 <tr><td>2</td><td>2nd</td><td>second</td></tr>
 <tr><td>3</td><td>3rd</td><td>third</td></tr>
@@ -107,16 +110,30 @@
 <tr><td>31</td><td>31st</td><td>thirty-first</td></tr></tbody></table>
   </section>
   <section class="section"><h2>111は111st？ 111th？</h2><p>下2桁が11・12・13のときは必ず th なので、111th が正解です。それ以外は末尾が1なら st、2なら nd、3なら rd、残りは th。つづりでは twenty → twentieth、twenty-one → twenty-first のように最後の語だけが変わります。</p></section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/read-aloud/">英文読み上げ <span aria-hidden="true">→</span></a>
-<a href="/tools/numbers/">数字の英語変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/date/">日付の英語変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/months/">英語の月・曜日一覧 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/read-aloud/">英文読み上げ</a></li>
+          <li><a href="/tools/numbers/">数字の英語変換</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/date/">日付の英語変換</a></li>
+          <li><a href="/tools/months/">英語の月・曜日一覧</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

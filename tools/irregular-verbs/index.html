@@ -37,7 +37,7 @@
 <script defer src="/tools/student-core.js"></script>
 <script defer src="/tools/student.js"></script>
 </head>
-<body data-exam="all" data-tool="irregular-verbs">
+<body data-exam="eiken" data-tool="irregular-verbs">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -60,21 +60,24 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 不規則動詞一覧・確認テスト</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · IRREGULAR VERBS</p>
     <h1>不規則動詞一覧・確認テスト</h1>
-    <p>原形・過去形・過去分詞を日本語の意味と一緒に検索。70語からランダムに10問を出題します。</p>
-  </div>
-  <section class="ut-app" id="student" aria-label="不規則動詞一覧・確認テスト">
+    <p class="lead">原形・過去形・過去分詞を日本語の意味と一緒に検索。70語からランダムに10問を出題します。</p>
+    <img class="hero-mascot" src="/img/owl-amber.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="不規則動詞一覧・確認テスト">
+    <div class="ut-app" id="student">
     <div id="setup"><label>練習する形<select id="form"><option value="0">過去形と過去分詞を5問ずつ</option><option value="1">過去形</option><option value="2">過去分詞</option></select></label><a href="#list">一覧を先に見る ↓</a>
     <button id="begin" class="primary" disabled>10問を始める →</button>
     <small>時間制限なし。終了後に間違えた問題だけ復習できます。結果はこの画面でのみ表示します。</small>
   </div>
   <div id="quiz" tabindex="-1" hidden></div>
     <noscript>計算・演習にはJavaScriptを有効にしてください。</noscript>
+  </div>
   </section>
   <section class="section">
-    <h2 id="list">不規則動詞の変化表（70語）</h2><label>英語・日本語で絞り込む<input type="search" id="search" placeholder="例：go、went、行く"></label><p role="status" id="matches">70件</p><table id="verbs"><thead><tr><th scope="col">原形</th><th scope="col">過去形</th><th scope="col">過去分詞</th><th scope="col">意味</th></tr></thead><tbody>
+    <h2 id="list">不規則動詞の変化表（70語）</h2><label>英語・日本語で絞り込む<input type="search" id="search" placeholder="例：go、went、行く"></label><p role="status" id="matches">70件</p><table class="seo-table" id="verbs"><thead><tr><th scope="col">原形</th><th scope="col">過去形</th><th scope="col">過去分詞</th><th scope="col">意味</th></tr></thead><tbody>
 <tr><td>be</td><td>was/were</td><td>been</td><td>〜である</td></tr>
 <tr><td>become</td><td>became</td><td>become</td><td>〜になる</td></tr>
 <tr><td>begin</td><td>began</td><td>begun</td><td>始める</td></tr>
@@ -146,17 +149,31 @@
 <tr><td>win</td><td>won</td><td>won</td><td>勝つ</td></tr>
 <tr><td>write</td><td>wrote</td><td>written</td><td>書く</td></tr></tbody></table><h2>変化の型で覚える</h2><p>cut のように同じ形が続く型、buy → bought → bought のように後ろの2つが同じ型、come → came → come のように原形に戻る型、go → went → gone のようにすべて異なる型があります。</p><p>be の過去形は主語に応じて was または were。read はつづりが同じでも原形は /riːd/、過去形・過去分詞は /red/ です。一覧では代表的な形と意味を掲載しています。</p>
   </section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/common-test-time/">共通テスト英語の時間配分 <span aria-hidden="true">→</span></a>
-<a href="/tools/common-test-score/">共通テスト英語の配点計算機 <span aria-hidden="true">→</span></a>
-<a href="/tools/word-order/">英文並べ替え問題 <span aria-hidden="true">→</span></a>
-<a href="/tools/parts-of-speech/">英語の品詞判別トレーニング <span aria-hidden="true">→</span></a>
-<a href="/vocab/">英単語力診断 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/common-test-time/">共通テスト英語の時間配分</a></li>
+          <li><a href="/tools/common-test-score/">共通テスト英語の配点計算機</a></li>
+          <li><a href="/tools/word-order/">英文並べ替え問題</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/parts-of-speech/">英語の品詞判別トレーニング</a></li>
+          <li><a href="/vocab/">英単語力診断</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

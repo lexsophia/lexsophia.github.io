@@ -36,7 +36,7 @@
 <script defer src="/tools/everyday-core.js"></script>
 <script defer src="/tools/everyday.js"></script>
 </head>
-<body data-exam="all" data-tool="large-numbers">
+<body data-exam="toeic" data-tool="large-numbers">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -59,37 +59,54 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / million・billion換算</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · LARGE NUMBERS</p>
     <h1>million・billion換算</h1>
-    <p>1 millionは100万、1 billionは10億。単位と数値を選ぶと、万・億・兆と英語の単位を相互に換算できます。</p>
-  </div>
-  <section class="ut-app" aria-label="million・billion換算">
+    <p class="lead">1 millionは100万、1 billionは10億。単位と数値を選ぶと、万・億・兆と英語の単位を相互に換算できます。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="million・billion換算">
+    <div class="ut-app">
     <div class="grid"><label>数値<input id="value" type="text" inputmode="decimal" maxlength="48" value="1.5" autocomplete="off"></label><label>元の単位<select id="scale"><option value="6">million</option><option value="9">billion</option><option value="12">trillion</option><option value="3">thousand</option><option value="0">単位なし</option><option value="4">万</option><option value="8">億</option><option value="12">兆</option></select></label></div>
     <small>換算後の整数部は18桁まで。通貨の種類は変わりません。</small>
     <div class="actions"><button type="button" id="clear">クリア</button><button type="button" id="sample">入力例に戻す</button></div>
     <div class="result" id="results" aria-live="polite" aria-atomic="true"><noscript>変換にはJavaScriptを有効にしてください。</noscript></div>
     <p role="status" id="status"></p>
+  </div>
   </section>
   <section class="section">
     <h2>日本円での読み替え早見表</h2>
-    <table><thead><tr><th scope="col">英語</th><th scope="col">日本円</th></tr></thead><tbody>
+    <table class="seo-table"><thead><tr><th scope="col">英語</th><th scope="col">日本円</th></tr></thead><tbody>
 <tr><td>1 million yen</td><td>100万円</td></tr>
 <tr><td>100 million yen</td><td>1億円</td></tr>
 <tr><td>1 billion yen</td><td>10億円</td></tr>
 <tr><td>1 trillion yen</td><td>1兆円</td></tr></tbody></table>
   </section>
   <section class="section"><h2>1 million dollars は日本円でいくら？</h2><p>1 million dollars は100万米ドルです。円換算には為替レートが必要です。仮に1ドル150円なら、100万 × 150 ＝ 1億5,000万円。これは計算例で、現在の為替レートではありません。</p></section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/read-aloud/">英文読み上げ <span aria-hidden="true">→</span></a>
-<a href="/tools/numbers/">数字の英語変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/units/">英語の単位変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/ordinal/">英語の序数変換 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/read-aloud/">英文読み上げ</a></li>
+          <li><a href="/tools/numbers/">数字の英語変換</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/units/">英語の単位変換</a></li>
+          <li><a href="/tools/ordinal/">英語の序数変換</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

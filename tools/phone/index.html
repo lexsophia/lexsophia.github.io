@@ -36,7 +36,7 @@
 <script defer src="/tools/everyday-core.js"></script>
 <script defer src="/tools/everyday.js"></script>
 </head>
-<body data-exam="all" data-tool="phone">
+<body data-exam="toeic" data-tool="phone">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -59,36 +59,53 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 電話番号の国際表記変換</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · PHONE</p>
     <h1>電話番号の国際表記変換</h1>
-    <p>日本の電話番号から、+81を付ける場合と国番号が別欄の場合の入力例を表示します。+81から国内表記への逆変換もできます。</p>
-  </div>
-  <section class="ut-app" aria-label="電話番号の国際表記変換">
+    <p class="lead">日本の電話番号から、+81を付ける場合と国番号が別欄の場合の入力例を表示します。+81から国内表記への逆変換もできます。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="電話番号の国際表記変換">
+    <div class="ut-app">
     <label>固定電話・携帯・050番号<input id="value" type="text" inputmode="tel" maxlength="48" value="090-0000-0000" autocomplete="off"></label>
     <small>入力例はダミーです。番号の変換はブラウザ内で行い、入力履歴は保存しません。</small>
     <div class="actions"><button type="button" id="clear">クリア</button><button type="button" id="sample">入力例に戻す</button></div>
     <div class="result" id="results" aria-live="polite" aria-atomic="true"><noscript>変換にはJavaScriptを有効にしてください。</noscript></div>
     <p role="status" id="status"></p>
+  </div>
   </section>
   <section class="section">
     <h2>090・03の先頭の0はどうする？</h2>
-    <table><thead><tr><th scope="col">国内の例</th><th scope="col">国際表記</th><th scope="col">+81選択済み</th></tr></thead><tbody>
+    <table class="seo-table"><thead><tr><th scope="col">国内の例</th><th scope="col">国際表記</th><th scope="col">+81選択済み</th></tr></thead><tbody>
 <tr><td>090-1234-XXXX</td><td>+81901234XXXX</td><td>901234XXXX</td></tr>
 <tr><td>03-1234-XXXX</td><td>+8131234XXXX</td><td>31234XXXX</td></tr></tbody></table>
   </section>
   <section class="section"><h2>国番号を2回入力しないために</h2><p>日本の国番号は81です。国内用の先頭の0を1つだけ取り除きます。Japan (+81) が別欄で選ばれていれば、通常は残りの数字だけを入れます。国内形式を指定するフォームでは案内を優先してください。番号の実在や着信可否は確認できません。0120・0800・0570・内線は対象外です。</p></section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/address/">住所の英語変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/romaji/">名前のローマ字変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/date/">日付の英語変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/units/">英語の単位変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/large-numbers/">million・billion換算 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/address/">住所の英語変換</a></li>
+          <li><a href="/tools/romaji/">名前のローマ字変換</a></li>
+          <li><a href="/tools/date/">日付の英語変換</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/units/">英語の単位変換</a></li>
+          <li><a href="/tools/large-numbers/">million・billion換算</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

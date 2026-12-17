@@ -36,7 +36,7 @@
 <script defer src="/tools/everyday-core.js"></script>
 <script defer src="/tools/everyday.js"></script>
 </head>
-<body data-exam="all" data-tool="readability">
+<body data-exam="toeic" data-tool="readability">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -59,34 +59,51 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 英文難易度判定</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · READABILITY</p>
     <h1>英文難易度判定</h1>
-    <p>英文を貼り付けると、文字数と文の長さから米国の学年に対応する読みやすさの目安を表示します。</p>
-  </div>
-  <section class="ut-app" aria-label="英文難易度判定">
+    <p class="lead">英文を貼り付けると、文字数と文の長さから米国の学年に対応する読みやすさの目安を表示します。</p>
+    <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="英文難易度判定">
+    <div class="ut-app">
     <label>英文（初期表示は例文）<textarea id="value" lang="en" rows="5" maxlength="30000" spellcheck="false">On Saturday we took a small boat across the lake. The water was clear and we could see fish near the shore. My sister brought a map and showed us a quiet place to eat lunch. We walked home before the sun went down.</textarea></label>
     <small>30語から判定。100語以上を推奨します。最大30,000文字。判定はブラウザ内で行います。</small>
     <div class="actions"><button type="button" id="clear">クリア</button><button type="button" id="sample">入力例に戻す</button></div>
     <div class="result" id="results" aria-live="polite" aria-atomic="true"><noscript>変換にはJavaScriptを有効にしてください。</noscript></div>
     <p role="status" id="status"></p>
+  </div>
   </section>
   <section class="section">
     <h2>英文のレベルをどう計算する？</h2>
     <p>Coleman–Liau 指数 ＝ 0.0588 × L − 0.296 × S − 15.8。Lは100語あたりの英字数、Sは100語あたりの文数です。例えば100語で英字450文字、5文なら約9.2です。</p><p>英字の連続を1語とし、語の中のアポストロフィやハイフンはつなげます。文はピリオド・疑問符・感嘆符で区切るため、略語や箇条書きで誤差が出ます。数字だけの語は数えません。</p>
   </section>
   <section class="section"><h2>判定の使い方と限界</h2><p>指数は文章の表面的な特徴を測ります。専門用語の難しさや読み手の語彙力は測れません。同じジャンルの教材選びに使い、TOEIC・英検・CEFRの推定には使わないでください。参考文献は Coleman &amp; Liau（1975）A computer readability formula designed for machine scoring です。</p></section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/english-reading-speed/">英語長文読解速度テスト <span aria-hidden="true">→</span></a>
-<a href="/tools/speech-time/">スピーチ時間計算 <span aria-hidden="true">→</span></a>
-<a href="/tools/numbers/">数字の英語変換 <span aria-hidden="true">→</span></a>
-<a href="/tools/months/">英語の月・曜日一覧 <span aria-hidden="true">→</span></a>
-<a href="/tools/phone/">電話番号の国際表記変換 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/english-reading-speed/">英語長文読解速度テスト</a></li>
+          <li><a href="/tools/speech-time/">スピーチ時間計算</a></li>
+          <li><a href="/tools/numbers/">数字の英語変換</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/months/">英語の月・曜日一覧</a></li>
+          <li><a href="/tools/phone/">電話番号の国際表記変換</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>

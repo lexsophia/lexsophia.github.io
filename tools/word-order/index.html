@@ -38,7 +38,7 @@
 <script defer src="/tools/student-bank.js"></script>
 <script defer src="/tools/student.js"></script>
 </head>
-<body data-exam="all" data-tool="word-order">
+<body data-exam="eiken" data-tool="word-order">
 <a class="skip" href="#main">本文へ</a>
 <header>
   <a class="brand" href="/">Lex<span>Sophia</span></a>
@@ -61,33 +61,50 @@
 
 <main id="main" class="daily">
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 英文並べ替え問題</p>
-  <div class="intro">
+  <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · WORD ORDER</p>
     <h1>英文並べ替え問題</h1>
-    <p>日本語に合うように英語の語句をタップして並べます。先頭が大文字の語句から始め、時を表す副詞句は文末に。最後の句読点は自動で補います。</p>
-  </div>
-  <section class="ut-app" id="student" aria-label="英文並べ替え問題">
+    <p class="lead">日本語に合うように英語の語句をタップして並べます。先頭が大文字の語句から始め、時を表す副詞句は文末に。最後の句読点は自動で補います。</p>
+    <img class="hero-mascot" src="/img/owl-amber.png" alt="" width="229" height="320" decoding="async">
+  </section>
+  <section class="section" aria-label="英文並べ替え問題">
+    <div class="ut-app" id="student">
     <div id="setup"><label>難易度<select id="level"><option value="0">基礎｜疑問文・比較・進行形など</option><option value="10">応用｜関係代名詞・仮定法など</option></select></label>
     <button id="begin" class="primary" disabled>10問を始める →</button>
     <small>時間制限なし。終了後に間違えた問題だけ復習できます。結果はこの画面でのみ表示します。</small>
   </div>
   <div id="quiz" tabindex="-1" hidden></div>
     <noscript>計算・演習にはJavaScriptを有効にしてください。</noscript>
+  </div>
   </section>
   <section class="section">
     <h2>並べ替えの解き方</h2><p>まず主語と動詞を探します。疑問文なら疑問詞と助動詞を先に決め、その後ろに主語を置きます。to と動詞の原形、前置詞と名詞など、一緒に使われる語をまとめるのがコツです。</p><h2>例題　彼はどこで働いていますか？</h2><p lang="en">work / he / Where / does</p><details><summary>答えと解説</summary><p>Where does he work?　Where に続く一般動詞の疑問文です。主語が he なので does を使い、動詞は原形にします。</p></details><p>基礎と応用で各10問。各問は指定した語句と語順ルールに合わせた模範解答で採点します。</p>
   </section>
-  <section class="section"><h2>関連する無料ツール</h2>
-    <div class="related"><a href="/tools/common-test-time/">共通テスト英語の時間配分 <span aria-hidden="true">→</span></a>
-<a href="/tools/common-test-score/">共通テスト英語の配点計算機 <span aria-hidden="true">→</span></a>
-<a href="/tools/irregular-verbs/">不規則動詞一覧・確認テスト <span aria-hidden="true">→</span></a>
-<a href="/tools/parts-of-speech/">英語の品詞判別トレーニング <span aria-hidden="true">→</span></a>
-<a href="/english-grammar-test/">英文法力診断 <span aria-hidden="true">→</span></a></div>
-  </section>
+  <nav class="seo-cluster" aria-label="関連する無料ツール">
+    <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
+    <div class="seo-cluster__groups">
+      <div class="seo-cluster__group">
+        <h3>関連ツール・演習</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/common-test-time/">共通テスト英語の時間配分</a></li>
+          <li><a href="/tools/common-test-score/">共通テスト英語の配点計算機</a></li>
+          <li><a href="/tools/irregular-verbs/">不規則動詞一覧・確認テスト</a></li>
+        </ul>
+      </div>
+      <div class="seo-cluster__group">
+        <h3>さらにチェック</h3>
+        <ul class="seo-cluster__links">
+          <li><a href="/tools/parts-of-speech/">英語の品詞判別トレーニング</a></li>
+          <li><a href="/english-grammar-test/">英文法力診断</a></li>
+          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </main>
 <footer>
-  <p>制作・運営　LexSophia編集部</p>
-  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">ホーム</a> ｜ <a href="/privacy/">プライバシー</a>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月17日</p>
+  <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>
