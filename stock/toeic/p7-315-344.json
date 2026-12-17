@@ -1,0 +1,969 @@
+{
+ "meta": {
+  "part": 7,
+  "idRange": "p7-315..p7-344",
+  "questionCount": 30,
+  "created": "2026-12-17",
+  "note": "TOEIC Part 7 stock; not for production until development leader approval"
+ },
+ "passages": {
+  "p7_pottery_kiln": {
+   "part": 7,
+   "type": "notice",
+   "header": "Clayfield Studio — Kiln Firing Schedule",
+   "body": "Beginning in February, Clayfield Studio will fire its large kiln twice a month instead of once. Firings will take place on the first and third Fridays, and members must place finished pieces on the green shelves by 5:00 P.M. on the Thursday before each firing. Pieces left on the worktables will not be loaded.\n\nThe firing fee remains $6 per piece for members and $9 for non-members. Because the kiln now runs more often, glazed pieces will usually be ready for pickup within ten days. Please label every piece with your name and the date; unlabeled pieces will be held for only two weeks before being donated."
+  },
+  "p7_standing_desk": {
+   "part": 7,
+   "type": "memo",
+   "header": "Memorandum — Standing Desk Trial Program",
+   "body": "To: All Department Managers\nFrom: Facilities Office\nSubject: Standing desk trial\n\nThe Facilities Office has purchased twelve height-adjustable desks for a three-month trial beginning March 3. Each department may nominate up to two employees who would like to test a desk and report on its comfort and effect on their work.\n\nNominations are due by February 21. If more than twelve employees apply, desks will be assigned by lottery, with priority given to employees who have a note from a doctor recommending a change in posture. At the end of the trial, participants will complete a short survey, and the results will help decide whether to order desks for all offices."
+  },
+  "p7_market_stall": {
+   "part": 7,
+   "type": "announcement",
+   "header": "Riverside Farmers Market — Stall Applications Open",
+   "body": "Applications are now open for weekend stalls at the Riverside Farmers Market for the spring season, which runs from April 5 to June 28. Stalls measure three meters by three meters, and the fee is $35 per day, payable in advance for the full season.\n\nPriority will be given to growers selling produce from within 80 kilometers of the city. Baked goods and preserves are also welcome, but vendors must show a valid food-handling certificate at the time of application. Prepared hot food cannot be sold this season because the market's electrical system is being upgraded.\n\nApplications close on March 1. Successful applicants will be notified by e-mail on March 8."
+  },
+  "p7_rain_barrel": {
+   "part": 7,
+   "type": "notice",
+   "header": "City of Brookhaven — Rain Barrel Rebate Program",
+   "body": "Homeowners in Brookhaven can receive a $40 rebate when they install a rain barrel that collects water from a roof gutter. To qualify, the barrel must hold at least 150 liters and include a screen that keeps out mosquitoes.\n\nAfter installation, submit the purchase receipt and a photograph of the installed barrel through the city's website. Applications must be received within 60 days of purchase. Only one rebate is available per household, and barrels bought before January 1 of this year are not eligible.\n\nThe program will continue until the annual budget is used up. Last year, funds ran out in September, so residents are encouraged to apply early."
+  },
+  "p7_choir_audition": {
+   "part": 7,
+   "type": "announcement",
+   "header": "Harbor City Community Choir — Spring Auditions",
+   "body": "The Harbor City Community Choir is looking for new singers for its spring concert season. Auditions will be held on January 18 and 19 at the Westside Arts Center. Singers should prepare one song of their choice and will also be asked to sing a short scale with the piano.\n\nNo previous choir experience is required, but members must be able to attend rehearsals on Tuesday evenings from February through May. The choir especially needs tenors and basses, although all voice parts are welcome to audition.\n\nTo reserve an audition time, e-mail the choir office by January 12. Walk-ins will be accepted only if time remains at the end of each day."
+  },
+  "p7_storage_unit": {
+   "part": 7,
+   "type": "email",
+   "header": "From: Northgate Storage\nTo: Mr. Daniel Reyes\nSubject: Changes to gate hours",
+   "body": "Dear Mr. Reyes,\n\nThank you for renting a storage unit at Northgate Storage. Starting April 1, our entrance gate will be open from 6:00 A.M. to 10:00 P.M. daily, instead of twenty-four hours. This change follows several requests from nearby residents about noise late at night.\n\nYour personal gate code will remain the same. If you need access outside the new hours for a moving truck, please contact our office at least two business days in advance, and we will arrange for a staff member to open the gate. There is no charge for this service twice a year; additional requests cost $25 each.\n\nWe appreciate your understanding.\n\nNorthgate Storage"
+  },
+  "p7_trail_closure": {
+   "part": 7,
+   "type": "notice",
+   "header": "Pine Ridge Trail — Temporary Closure",
+   "body": "The Pine Ridge Trail will be closed between the Miller Road entrance and the summit from May 6 to May 24 while crews replace two wooden bridges damaged by winter storms. During the closure, hikers may use the Lakeside Path, which connects to the summit from the parking area on Route 9, although this route is about two kilometers longer.\n\nThe visitor center at Miller Road will remain open, and ranger-led walks will continue on the lower section of the trail below the first bridge. Please do not enter the closed section, as heavy equipment will be operating there.\n\nThe trail is expected to reopen on May 25, weather permitting."
+  },
+  "p7_dog_park": {
+   "part": 7,
+   "type": "notice",
+   "header": "Maplewood Dog Park — New Rules from June 1",
+   "body": "To keep Maplewood Dog Park safe and clean, the following rules will take effect on June 1. All dogs must wear a collar with a current city license tag. Owners must carry waste bags and clean up after their dogs immediately; free bags will no longer be provided at the gate.\n\nDogs that show aggressive behavior must leave the park for the day. Puppies under four months old are not permitted, as they have not yet received all their vaccinations. The small-dog area is reserved for dogs weighing under 12 kilograms.\n\nPark staff will check license tags during the first two weeks of June. Owners without a tag will be asked to register their dogs at the community center."
+  },
+  "p7_blood_drive": {
+   "part": 7,
+   "type": "announcement",
+   "header": "Community Blood Drive at Central Library",
+   "body": "The Central Library will host a community blood drive on Saturday, October 11, from 10:00 A.M. to 4:00 P.M. in the second-floor meeting room. Donors must be at least 17 years old, weigh at least 50 kilograms, and bring a photo ID.\n\nAppointments are recommended and can be made through the library website, but walk-in donors will be accepted if space allows. The whole process, including a brief health screening and refreshments afterward, takes about one hour.\n\nDonors who gave blood at the library's April drive must wait until October 4 before donating again, so they are eligible for this event. Parking in the library garage will be free for donors on the day."
+  },
+  "p7_book_repair": {
+   "part": 7,
+   "type": "notice",
+   "header": "Westbrook Library — Book Repair Service",
+   "body": "Westbrook Library now offers a repair service for residents' damaged books. Staff can reattach loose pages, repair torn covers, and replace broken spines for a fee of $8 per book. Books with water damage or mold cannot be accepted, as they may harm other materials in the workshop.\n\nBring your book to the information desk on the first floor. Most repairs are completed within two weeks, and staff will telephone you when your book is ready. Please collect repaired books within one month; after that, they will be donated to the library's used-book sale.\n\nThe service is available from Monday to Saturday. No appointment is needed, but each resident may submit at most three books at a time."
+  }
+ },
+ "passageTranslations": {
+  "p7_pottery_kiln": {
+   "sections": [
+    {
+     "header": "Clayfield Studio — 窯焼成スケジュール",
+     "body": "2月から、Clayfield Studio は大きな窯を月1回ではなく月2回焼成します。焼成は第1・第3金曜日に行われ、会員は各焼成日の前日の木曜日午後5時までに、完成した作品を緑色の棚に置く必要があります。作業台に置かれた作品は窯に入れられません。\n\n焼成料金は引き続き会員1点6ドル、非会員9ドルです。窯の運転回数が増えるため、釉薬をかけた作品は通常10日以内に受け取れるようになります。すべての作品に氏名と日付を記入してください。無記名の作品は2週間だけ保管され、その後寄付されます。"
+    }
+   ]
+  },
+  "p7_standing_desk": {
+   "sections": [
+    {
+     "header": "覚書 — スタンディングデスク試用プログラム",
+     "body": "宛先: 各部門マネージャー\n差出人: 施設管理室\n件名: スタンディングデスクの試用\n\n施設管理室は、3月3日から3か月間の試用に向けて高さ調整可能なデスクを12台購入しました。各部門は、デスクを試して快適さや仕事への影響を報告したい従業員を最大2名推薦できます。\n\n推薦の締切は2月21日です。応募者が12名を超えた場合は抽選で割り当て、姿勢の変更を勧める医師のメモがある従業員を優先します。試用終了時、参加者は短いアンケートに回答し、その結果は全オフィスへの導入を決める参考にされます。"
+    }
+   ]
+  },
+  "p7_market_stall": {
+   "sections": [
+    {
+     "header": "Riverside Farmers Market — 出店申込受付中",
+     "body": "4月5日から6月28日までの春シーズンに向け、Riverside Farmers Market の週末ブースの申込を受け付けています。ブースは3メートル四方で、料金は1日35ドル、シーズン分を前払いしていただきます。\n\n市から80キロ以内で生産された農産物を販売する生産者を優先します。焼き菓子や保存食も歓迎しますが、販売者は申込時に有効な食品取扱資格証を提示する必要があります。市場の電気設備を改修中のため、今シーズンは調理済みの温かい食品は販売できません。\n\n申込は3月1日に締め切ります。選ばれた申込者には3月8日にメールで通知します。"
+    }
+   ]
+  },
+  "p7_rain_barrel": {
+   "sections": [
+    {
+     "header": "Brookhaven市 — 雨水タンク補助金プログラム",
+     "body": "Brookhaven の住宅所有者は、屋根の雨どいから水を集める雨水タンクを設置すると40ドルの補助金を受けられます。対象となるには、タンクの容量が少なくとも150リットルで、蚊の侵入を防ぐ網が付いている必要があります。\n\n設置後、市のウェブサイトから購入レシートと設置したタンクの写真を提出してください。申込は購入後60日以内に受け付ける必要があります。補助金は1世帯につき1回のみで、今年1月1日より前に購入したタンクは対象外です。\n\nこのプログラムは年間予算がなくなるまで続きます。昨年は9月に予算が尽きたため、早めの申込をおすすめします。"
+    }
+   ]
+  },
+  "p7_choir_audition": {
+   "sections": [
+    {
+     "header": "Harbor City Community Choir — 春のオーディション",
+     "body": "Harbor City Community Choir は春のコンサートシーズンに向けて新しい歌い手を募集しています。オーディションは1月18日と19日に Westside Arts Center で行われます。希望者は好きな曲を1曲用意し、ピアノに合わせて短い音階も歌っていただきます。\n\n合唱経験は不要ですが、2月から5月まで火曜日の夜のリハーサルに参加できることが条件です。特にテノールとバスを必要としていますが、すべての声部がオーディションを受けられます。\n\nオーディション時間を予約するには、1月12日までに合唱団事務所へメールしてください。当日参加は、各日の最後に時間が残っている場合のみ受け付けます。"
+    }
+   ]
+  },
+  "p7_storage_unit": {
+   "sections": [
+    {
+     "header": "差出人: Northgate Storage\n宛先: Daniel Reyes 様\n件名: ゲート時間の変更について",
+     "body": "Reyes 様\n\nNorthgate Storage の貸し倉庫をご利用いただきありがとうございます。4月1日より、入口ゲートは24時間ではなく、毎日午前6時から午後10時まで開きます。この変更は、深夜の騒音に関する近隣住民からの複数の要望を受けたものです。\n\n個人用ゲートコードは変わりません。引っ越しトラックのために新しい時間外にアクセスが必要な場合は、少なくとも2営業日前までに事務所へご連絡ください。スタッフがゲートを開ける手配をいたします。このサービスは年2回まで無料で、それ以降は1回25ドルかかります。\n\nご理解いただきありがとうございます。\n\nNorthgate Storage"
+    }
+   ]
+  },
+  "p7_trail_closure": {
+   "sections": [
+    {
+     "header": "Pine Ridge Trail — 一時閉鎖のお知らせ",
+     "body": "Pine Ridge Trail は、冬の嵐で損傷した木製の橋2つを作業員が交換するため、5月6日から5月24日まで Miller Road 入口から山頂の間が閉鎖されます。閉鎖期間中、ハイカーは Route 9 の駐車場から山頂へつながる Lakeside Path を利用できますが、このルートは約2キロ長くなります。\n\nMiller Road のビジターセンターは開いたままで、レンジャーガイドの散策は最初の橋より下の区間で続けられます。重機が稼働しているため、閉鎖区間には入らないでください。\n\n天候が許せば、トレイルは5月25日に再開する予定です。"
+    }
+   ]
+  },
+  "p7_dog_park": {
+   "sections": [
+    {
+     "header": "Maplewood Dog Park — 6月1日からの新ルール",
+     "body": "Maplewood Dog Park を安全で清潔に保つため、6月1日から次のルールが適用されます。すべての犬は、有効な市の登録タグが付いた首輪を着けなければなりません。飼い主は排泄物袋を持参し、すぐに片付けてください。ゲートでの無料袋の提供は終了します。\n\n攻撃的な行動を示す犬は、その日は公園を離れなければなりません。生後4か月未満の子犬は、すべての予防接種を受けていないため入場できません。小型犬エリアは体重12キロ未満の犬専用です。\n\n公園スタッフは6月の最初の2週間、登録タグを確認します。タグがない飼い主は、コミュニティセンターで犬を登録するよう求められます。"
+    }
+   ]
+  },
+  "p7_blood_drive": {
+   "sections": [
+    {
+     "header": "Central Library での地域献血",
+     "body": "Central Library は10月11日土曜日午前10時から午後4時まで、2階の会議室で地域献血を開催します。献血者は17歳以上、体重50キロ以上で、写真付き身分証を持参する必要があります。\n\n予約が推奨され、図書館のウェブサイトから申し込めますが、空きがあれば予約なしでも受け付けます。簡単な健康確認と終了後の軽食を含め、全体で約1時間かかります。\n\n4月の献血に参加した人は10月4日まで待つ必要があるため、今回のイベントに参加できます。当日、献血者は図書館の駐車場を無料で利用できます。"
+    }
+   ]
+  },
+  "p7_book_repair": {
+   "sections": [
+    {
+     "header": "Westbrook Library — 本の修理サービス",
+     "body": "Westbrook Library は、住民の傷んだ本の修理サービスを開始しました。スタッフは、緩んだページの再接着、破れた表紙の修理、壊れた背表紙の交換を1冊8ドルで行えます。水濡れやカビのある本は、作業場の他の資料に害を与える可能性があるため受け付けられません。\n\n本を1階のインフォメーションデスクへお持ちください。ほとんどの修理は2週間以内に完了し、準備ができたらスタッフが電話します。修理した本は1か月以内に受け取ってください。それを過ぎると、図書館の古本販売に寄付されます。\n\nサービスは月曜日から土曜日まで利用できます。予約は不要ですが、1人につき一度に最大3冊まで提出できます。"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "p7-315",
+   "part": 7,
+   "passageId": "p7_pottery_kiln",
+   "text": "Why was the Clayfield Studio notice issued?",
+   "choices": [
+    "To announce a change in the kiln schedule",
+    "To advertise pottery classes for beginners",
+    "To explain how to mix glazes",
+    "To introduce a new studio manager"
+   ],
+   "answer": 0,
+   "skill": "reading",
+   "focus": "purpose",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-316",
+   "part": 7,
+   "passageId": "p7_pottery_kiln",
+   "text": "By when must members place pieces on the green shelves?",
+   "choices": [
+    "By Friday morning",
+    "Within ten days after firing",
+    "By 5:00 P.M. on the Thursday before a firing",
+    "Two weeks before a firing"
+   ],
+   "answer": 2,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-317",
+   "part": 7,
+   "passageId": "p7_pottery_kiln",
+   "text": "What can be inferred about unlabeled pieces?",
+   "choices": [
+    "They are fired free of charge.",
+    "They may be given away if not claimed.",
+    "They are returned to the worktables.",
+    "They are ready sooner than labeled pieces."
+   ],
+   "answer": 1,
+   "skill": "reading",
+   "focus": "inference",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-318",
+   "part": 7,
+   "passageId": "p7_standing_desk",
+   "text": "How many desks were purchased for the trial?",
+   "choices": [
+    "Two",
+    "Three",
+    "Twenty-one",
+    "Twelve"
+   ],
+   "answer": 3,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-319",
+   "part": 7,
+   "passageId": "p7_standing_desk",
+   "text": "Who will receive priority if too many employees apply?",
+   "choices": [
+    "Employees who applied first",
+    "Department managers",
+    "Employees with a doctor's note",
+    "Employees in the Facilities Office"
+   ],
+   "answer": 2,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-320",
+   "part": 7,
+   "passageId": "p7_standing_desk",
+   "text": "Why will participants complete a survey?",
+   "choices": [
+    "To help decide on a wider purchase",
+    "To request a permanent desk",
+    "To report broken equipment",
+    "To choose the next trial dates"
+   ],
+   "answer": 0,
+   "skill": "reading",
+   "focus": "purpose",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-321",
+   "part": 7,
+   "passageId": "p7_market_stall",
+   "text": "What must vendors of baked goods show when applying?",
+   "choices": [
+    "A map of their farm",
+    "A business license from another city",
+    "A sample menu",
+    "A food-handling certificate"
+   ],
+   "answer": 3,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-322",
+   "part": 7,
+   "passageId": "p7_market_stall",
+   "text": "Why cannot prepared hot food be sold this season?",
+   "choices": [
+    "The market has too few stalls.",
+    "The electrical system is being upgraded.",
+    "Hot food is unpopular with visitors.",
+    "Vendors refused to pay the fee."
+   ],
+   "answer": 1,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-323",
+   "part": 7,
+   "passageId": "p7_market_stall",
+   "text": "What is true about the stall fee?",
+   "choices": [
+    "It is paid on each market day.",
+    "It covers the whole spring season in advance.",
+    "It is lower for baked-goods vendors.",
+    "It includes electrical service."
+   ],
+   "answer": 1,
+   "skill": "reading",
+   "focus": "inference",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-324",
+   "part": 7,
+   "passageId": "p7_rain_barrel",
+   "text": "What must a qualifying rain barrel include?",
+   "choices": [
+    "A pump",
+    "A second smaller barrel",
+    "A water filter",
+    "A screen against mosquitoes"
+   ],
+   "answer": 3,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-325",
+   "part": 7,
+   "passageId": "p7_rain_barrel",
+   "text": "Which purchase would NOT be eligible for a rebate?",
+   "choices": [
+    "A barrel bought last December",
+    "A 200-liter barrel bought in March",
+    "A barrel installed by the homeowner",
+    "A barrel with a mosquito screen"
+   ],
+   "answer": 0,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-326",
+   "part": 7,
+   "passageId": "p7_rain_barrel",
+   "text": "Why are residents encouraged to apply early?",
+   "choices": [
+    "The rebate amount will decrease.",
+    "Installation takes several months.",
+    "The budget may run out.",
+    "Photographs are reviewed only in September."
+   ],
+   "answer": 2,
+   "skill": "reading",
+   "focus": "inference",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-327",
+   "part": 7,
+   "passageId": "p7_choir_audition",
+   "text": "What should singers prepare for the audition?",
+   "choices": [
+    "Two songs in different languages",
+    "A written essay about music",
+    "A piano piece",
+    "One song of their choice"
+   ],
+   "answer": 3,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-328",
+   "part": 7,
+   "passageId": "p7_choir_audition",
+   "text": "Which singers are especially needed?",
+   "choices": [
+    "Sopranos and altos",
+    "Tenors and basses",
+    "Soloists",
+    "Singers with choir experience"
+   ],
+   "answer": 1,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-329",
+   "part": 7,
+   "passageId": "p7_choir_audition",
+   "text": "What can be inferred about walk-in auditions?",
+   "choices": [
+    "They are guaranteed a time slot.",
+    "They must pay an extra fee.",
+    "They may not be heard if the day is full.",
+    "They audition on a different day."
+   ],
+   "answer": 2,
+   "skill": "reading",
+   "focus": "inference",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-330",
+   "part": 7,
+   "passageId": "p7_storage_unit",
+   "text": "Why are the gate hours being changed?",
+   "choices": [
+    "Nearby residents complained about noise.",
+    "The gate is being repaired.",
+    "Too few customers visit at night.",
+    "A new code system is being installed."
+   ],
+   "answer": 0,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-331",
+   "part": 7,
+   "passageId": "p7_storage_unit",
+   "text": "What should Mr. Reyes do if he needs access at midnight?",
+   "choices": [
+    "Contact the office at least two business days ahead",
+    "Use a new gate code",
+    "Pay $25 at the gate",
+    "Wait until 6:00 A.M. in all cases"
+   ],
+   "answer": 0,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-332",
+   "part": 7,
+   "passageId": "p7_storage_unit",
+   "text": "What is true about the after-hours service?",
+   "choices": [
+    "It costs $25 from the first request.",
+    "It is available only for moving trucks.",
+    "It requires a new contract.",
+    "It is free the first two times each year."
+   ],
+   "answer": 3,
+   "skill": "reading",
+   "focus": "inference",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-333",
+   "part": 7,
+   "passageId": "p7_trail_closure",
+   "text": "Why will part of the trail be closed?",
+   "choices": [
+    "To build a visitor center",
+    "To replace damaged bridges",
+    "To protect nesting birds",
+    "To pave the parking area"
+   ],
+   "answer": 1,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-334",
+   "part": 7,
+   "passageId": "p7_trail_closure",
+   "text": "What is stated about the Lakeside Path?",
+   "choices": [
+    "It is closed during the work.",
+    "It is shorter than the main trail.",
+    "It reaches the summit but is longer.",
+    "It starts at the visitor center."
+   ],
+   "answer": 2,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-335",
+   "part": 7,
+   "passageId": "p7_trail_closure",
+   "text": "What will still be available during the closure?",
+   "choices": [
+    "Boat rentals at the lake",
+    "Access to the closed section on weekends",
+    "Ranger-led walks on the lower trail",
+    "Guided climbs to the summit via Miller Road"
+   ],
+   "answer": 2,
+   "skill": "reading",
+   "focus": "inference",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-336",
+   "part": 7,
+   "passageId": "p7_dog_park",
+   "text": "What will no longer be provided at the gate?",
+   "choices": [
+    "Free waste bags",
+    "License tags",
+    "Collars",
+    "Drinking water"
+   ],
+   "answer": 0,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-337",
+   "part": 7,
+   "passageId": "p7_dog_park",
+   "text": "Why are puppies under four months not permitted?",
+   "choices": [
+    "They are too small for the small-dog area.",
+    "They disturb older dogs.",
+    "They cannot wear collars.",
+    "They have not had all their vaccinations."
+   ],
+   "answer": 3,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-338",
+   "part": 7,
+   "passageId": "p7_dog_park",
+   "text": "What will happen in the first two weeks of June?",
+   "choices": [
+    "The park will be closed for cleaning.",
+    "Staff will check license tags.",
+    "Registration will be free.",
+    "The small-dog area will be enlarged."
+   ],
+   "answer": 1,
+   "skill": "reading",
+   "focus": "inference",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-339",
+   "part": 7,
+   "passageId": "p7_blood_drive",
+   "text": "What must donors bring?",
+   "choices": [
+    "A library card",
+    "A photo ID",
+    "A medical report",
+    "A donation fee"
+   ],
+   "answer": 1,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-340",
+   "part": 7,
+   "passageId": "p7_blood_drive",
+   "text": "How long does the whole process take?",
+   "choices": [
+    "About thirty minutes",
+    "About two hours",
+    "About one hour",
+    "All day"
+   ],
+   "answer": 2,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-341",
+   "part": 7,
+   "passageId": "p7_blood_drive",
+   "text": "What can be inferred about April donors?",
+   "choices": [
+    "They cannot donate in October.",
+    "They must make an appointment.",
+    "They receive free parking all year.",
+    "They are eligible for the October drive."
+   ],
+   "answer": 3,
+   "skill": "reading",
+   "focus": "inference",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-342",
+   "part": 7,
+   "passageId": "p7_book_repair",
+   "text": "Which books cannot be accepted for repair?",
+   "choices": [
+    "Books with water damage or mold",
+    "Books with torn covers",
+    "Books with loose pages",
+    "Books with broken spines"
+   ],
+   "answer": 0,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "easy"
+  },
+  {
+   "id": "p7-343",
+   "part": 7,
+   "passageId": "p7_book_repair",
+   "text": "What happens if a repaired book is not collected within one month?",
+   "choices": [
+    "It is returned by mail.",
+    "It is repaired again free.",
+    "An extra fee is charged.",
+    "It is donated to the used-book sale."
+   ],
+   "answer": 3,
+   "skill": "reading",
+   "focus": "detail",
+   "difficulty": "medium"
+  },
+  {
+   "id": "p7-344",
+   "part": 7,
+   "passageId": "p7_book_repair",
+   "text": "What is true about the repair service?",
+   "choices": [
+    "It requires an appointment.",
+    "It accepts up to three books per resident at a time.",
+    "It is free for library members.",
+    "It is available on Sundays."
+   ],
+   "answer": 1,
+   "skill": "reading",
+   "focus": "inference",
+   "difficulty": "medium"
+  }
+ ],
+ "translations": {
+  "p7-315": {
+   "text": "このお知らせの主な目的は何ですか。",
+   "choices": [
+    "窯のスケジュール変更を知らせること",
+    "初心者向け陶芸教室を宣伝すること",
+    "釉薬の混ぜ方を説明すること",
+    "新しいスタジオマネージャーを紹介すること"
+   ],
+   "explanation": "冒頭で焼成が月1回から月2回に変わると述べているため、スケジュール変更の告知が目的。教室の宣伝、釉薬の作り方、新マネージャーの紹介はいずれも書かれていない。"
+  },
+  "p7-316": {
+   "text": "会員はいつまでに作品を緑色の棚に置く必要がありますか。",
+   "choices": [
+    "金曜日の朝まで",
+    "焼成後10日以内",
+    "焼成日前日の木曜日午後5時まで",
+    "焼成の2週間前まで"
+   ],
+   "explanation": "本文に「焼成日前日の木曜日午後5時まで」と明記されている。10日は受け取りまでの目安、2週間は無記名作品の保管期間で、締切ではない。"
+  },
+  "p7-317": {
+   "text": "無記名の作品について何が推測できますか。",
+   "choices": [
+    "無料で焼成される",
+    "引き取りがなければ寄付されることがある",
+    "作業台に戻される",
+    "記名した作品より早く仕上がる"
+   ],
+   "explanation": "無記名の作品は2週間保管された後に寄付されるとあるため、引き取りがなければ手放されることが分かる。無料、作業台への返却、早い仕上がりは書かれていない。"
+  },
+  "p7-318": {
+   "text": "試用のために購入されたデスクは何台ですか。",
+   "choices": [
+    "2台",
+    "3台",
+    "21台",
+    "12台"
+   ],
+   "explanation": "本文に12台購入したとある。2は各部門の推薦上限、3は試用期間の月数、21は2月の締切日で、いずれも台数ではない。"
+  },
+  "p7-319": {
+   "text": "応募者が多すぎる場合、誰が優先されますか。",
+   "choices": [
+    "最初に応募した従業員",
+    "部門マネージャー",
+    "医師のメモがある従業員",
+    "施設管理室の従業員"
+   ],
+   "explanation": "抽選の際に、姿勢変更を勧める医師のメモがある従業員を優先すると明記されている。マネージャー、先着順、施設管理室の優先は書かれていない。"
+  },
+  "p7-320": {
+   "text": "参加者はなぜアンケートに回答するのですか。",
+   "choices": [
+    "より広い導入を決める参考にするため",
+    "常設デスクを希望するため",
+    "壊れた設備を報告するため",
+    "次の試用日を選ぶため"
+   ],
+   "explanation": "アンケート結果は全オフィスへの注文を決める参考になるとある。常設希望、故障報告、日程選択が目的とは書かれていない。"
+  },
+  "p7-321": {
+   "text": "焼き菓子の販売者は申込時に何を提示する必要がありますか。",
+   "choices": [
+    "農場の地図",
+    "他市の営業許可証",
+    "メニューの見本",
+    "食品取扱資格証"
+   ],
+   "explanation": "焼き菓子や保存食の販売者は有効な食品取扱資格証の提示が必要と明記されている。地図、メニュー見本、他市の許可証は求められていない。"
+  },
+  "p7-322": {
+   "text": "今シーズン、調理済みの温かい食品が販売できないのはなぜですか。",
+   "choices": [
+    "ブースが少なすぎるため",
+    "電気設備を改修中のため",
+    "来場者に人気がないため",
+    "販売者が料金の支払いを拒んだため"
+   ],
+   "explanation": "理由として市場の電気設備の改修が挙げられている。ブース数、人気、料金拒否は理由として書かれていない。"
+  },
+  "p7-323": {
+   "text": "ブース料金について正しいのはどれですか。",
+   "choices": [
+    "市場開催日ごとに支払う",
+    "春シーズン分を前払いする",
+    "焼き菓子販売者は安い",
+    "電気サービスを含む"
+   ],
+   "explanation": "料金は1日35ドルでシーズン分を前払いするとあるため、シーズン分前払いが正しい。日ごとの支払い、割引、電気サービス込みとは書かれていない。"
+  },
+  "p7-324": {
+   "text": "対象となる雨水タンクには何が付いている必要がありますか。",
+   "choices": [
+    "ポンプ",
+    "2つ目の小さいタンク",
+    "浄水フィルター",
+    "蚊を防ぐ網"
+   ],
+   "explanation": "容量150リットル以上に加え、蚊を防ぐ網が必要と明記されている。ポンプ、フィルター、2つ目のタンクは条件にない。"
+  },
+  "p7-325": {
+   "text": "補助金の対象にならない購入はどれですか。",
+   "choices": [
+    "昨年の12月に買ったタンク",
+    "3月に買った200リットルのタンク",
+    "住宅所有者が自分で設置したタンク",
+    "蚊よけ網付きのタンク"
+   ],
+   "explanation": "今年1月1日より前に買ったタンクは対象外のため、昨年の12月購入は対象にならない。他は条件を満たしうる。"
+  },
+  "p7-326": {
+   "text": "住民に早めの申込が勧められているのはなぜですか。",
+   "choices": [
+    "補助金額が下がるため",
+    "設置に数か月かかるため",
+    "予算がなくなる可能性があるため",
+    "写真は9月にしか審査されないため"
+   ],
+   "explanation": "昨年は9月に予算が尽きたとあるため、予算切れの可能性がある。金額の減少、設置期間、審査時期は理由として書かれていない。"
+  },
+  "p7-327": {
+   "text": "歌い手はオーディションに何を用意すべきですか。",
+   "choices": [
+    "異なる言語の2曲",
+    "音楽についての作文",
+    "ピアノ曲",
+    "好きな曲を1曲"
+   ],
+   "explanation": "好きな曲を1曲用意するよう案内されている。2曲、ピアノ曲、作文は求められていない。"
+  },
+  "p7-328": {
+   "text": "特に必要とされているのはどの歌い手ですか。",
+   "choices": [
+    "ソプラノとアルト",
+    "テノールとバス",
+    "ソリスト",
+    "合唱経験のある歌い手"
+   ],
+   "explanation": "特にテノールとバスが必要と明記されている。ソプラノ・アルト、ソリスト、経験者が特に必要とは書かれていない。"
+  },
+  "p7-329": {
+   "text": "当日参加のオーディションについて何が推測できますか。",
+   "choices": [
+    "必ず時間が確保される",
+    "追加料金が必要である",
+    "その日が満員なら聞いてもらえないことがある",
+    "別の日に行われる"
+   ],
+   "explanation": "当日参加は時間が残っている場合のみとあるため、満員なら受けられない可能性がある。時間の保証、追加料金、別日程は書かれていない。"
+  },
+  "p7-330": {
+   "text": "ゲート時間が変更されるのはなぜですか。",
+   "choices": [
+    "近隣住民が騒音について要望したため",
+    "ゲートを修理するため",
+    "夜間に来る客が少なすぎるため",
+    "新しいコードシステムを設置するため"
+   ],
+   "explanation": "深夜の騒音に関する近隣住民の要望を受けたと明記されている。修理、客の少なさ、コードシステムは理由ではない。"
+  },
+  "p7-331": {
+   "text": "真夜中にアクセスが必要な場合、Reyes 様はどうすべきですか。",
+   "choices": [
+    "少なくとも2営業日前までに事務所へ連絡する",
+    "新しいゲートコードを使う",
+    "ゲートで25ドル払う",
+    "いかなる場合も午前6時まで待つ"
+   ],
+   "explanation": "時間外アクセスは2営業日前までに連絡すればスタッフが対応するとある。コードは変わらず、25ドルは年3回目以降の料金で、常に待つ必要はない。"
+  },
+  "p7-332": {
+   "text": "時間外サービスについて正しいのはどれですか。",
+   "choices": [
+    "初回から25ドルかかる",
+    "引っ越しトラック専用である",
+    "新しい契約が必要である",
+    "毎年最初の2回は無料である"
+   ],
+   "explanation": "年2回まで無料、それ以降は25ドルと明記されている。トラックは例であり専用とは限らず、新契約や初回有料は書かれていない。"
+  },
+  "p7-333": {
+   "text": "トレイルの一部が閉鎖されるのはなぜですか。",
+   "choices": [
+    "ビジターセンターを建てるため",
+    "損傷した橋を交換するため",
+    "営巣中の鳥を守るため",
+    "駐車場を舗装するため"
+   ],
+   "explanation": "冬の嵐で損傷した木製の橋2つを交換するためと明記されている。センター建設、鳥の保護、舗装は理由ではない。"
+  },
+  "p7-334": {
+   "text": "Lakeside Path について何と述べられていますか。",
+   "choices": [
+    "工事中は閉鎖される",
+    "本道より短い",
+    "山頂に着くが距離が長い",
+    "ビジターセンターから始まる"
+   ],
+   "explanation": "Lakeside Path は山頂へつながるが約2キロ長いとある。閉鎖、本道より短い、センター発はいずれも誤り。"
+  },
+  "p7-335": {
+   "text": "閉鎖期間中も利用できるのはどれですか。",
+   "choices": [
+    "湖でのボートレンタル",
+    "週末の閉鎖区間への立入",
+    "下部区間でのレンジャーガイド散策",
+    "Miller Road 経由の山頂ガイド登山"
+   ],
+   "explanation": "レンジャーガイドの散策は最初の橋より下で続くとある。閉鎖区間立入、ボート、Miller Road 経由の登山は案内されていない。"
+  },
+  "p7-336": {
+   "text": "ゲートで提供されなくなるのは何ですか。",
+   "choices": [
+    "無料の排泄物袋",
+    "登録タグ",
+    "首輪",
+    "飲み水"
+   ],
+   "explanation": "無料の排泄物袋の提供が終了すると明記されている。タグ、首輪、飲み水の提供終了は書かれていない。"
+  },
+  "p7-337": {
+   "text": "生後4か月未満の子犬が入場できないのはなぜですか。",
+   "choices": [
+    "小型犬エリアには小さすぎるため",
+    "年上の犬を邪魔するため",
+    "首輪を着けられないため",
+    "すべての予防接種を受けていないため"
+   ],
+   "explanation": "理由として予防接種が完了していないことが挙げられている。大きさ、首輪、他の犬への影響は理由ではない。"
+  },
+  "p7-338": {
+   "text": "6月の最初の2週間に何が行われますか。",
+   "choices": [
+    "清掃のため公園が閉鎖される",
+    "スタッフが登録タグを確認する",
+    "登録が無料になる",
+    "小型犬エリアが拡張される"
+   ],
+   "explanation": "スタッフが登録タグを確認すると明記されている。閉鎖、無料登録、エリア拡張は書かれていない。"
+  },
+  "p7-339": {
+   "text": "献血者は何を持参する必要がありますか。",
+   "choices": [
+    "図書館カード",
+    "写真付き身分証",
+    "医療報告書",
+    "寄付金"
+   ],
+   "explanation": "写真付き身分証の持参が必要と明記されている。図書館カード、医療報告書、寄付金は求められていない。"
+  },
+  "p7-340": {
+   "text": "全体のプロセスにはどのくらい時間がかかりますか。",
+   "choices": [
+    "約30分",
+    "約2時間",
+    "約1時間",
+    "一日中"
+   ],
+   "explanation": "健康確認と軽食を含め約1時間と明記されている。30分、2時間、一日中ではない。"
+  },
+  "p7-341": {
+   "text": "4月の献血者について何が推測できますか。",
+   "choices": [
+    "10月には献血できない",
+    "必ず予約しなければならない",
+    "年間を通じて駐車場が無料である",
+    "10月の献血に参加できる"
+   ],
+   "explanation": "4月の献血者は10月4日まで待てばよく、10月11日のイベントに参加できると明記されている。参加不可、予約必須、年間無料駐車は誤り。"
+  },
+  "p7-342": {
+   "text": "修理を受け付けられないのはどの本ですか。",
+   "choices": [
+    "水濡れやカビのある本",
+    "表紙が破れた本",
+    "ページが緩んだ本",
+    "背表紙が壊れた本"
+   ],
+   "explanation": "水濡れやカビのある本は受け付けられないと明記されている。緩んだページ、破れた表紙、壊れた背表紙は修理対象である。"
+  },
+  "p7-343": {
+   "text": "修理した本を1か月以内に受け取らないとどうなりますか。",
+   "choices": [
+    "郵送で返却される",
+    "無料で再修理される",
+    "追加料金がかかる",
+    "古本販売に寄付される"
+   ],
+   "explanation": "1か月を過ぎると古本販売に寄付されるとある。郵送返却、追加料金、無料再修理は書かれていない。"
+  },
+  "p7-344": {
+   "text": "修理サービスについて正しいのはどれですか。",
+   "choices": [
+    "予約が必要である",
+    "1人につき一度に最大3冊まで受け付ける",
+    "図書館会員は無料である",
+    "日曜日も利用できる"
+   ],
+   "explanation": "一度に最大3冊までと明記されている。予約は不要、料金は1冊8ドル、利用日は月曜から土曜で日曜は含まれない。"
+  }
+ },
+ "explanations": {
+  "p7-315": "冒頭で焼成が月1回から月2回に変わると述べているため、スケジュール変更の告知が目的。教室の宣伝、釉薬の作り方、新マネージャーの紹介はいずれも書かれていない。",
+  "p7-316": "本文に「焼成日前日の木曜日午後5時まで」と明記されている。10日は受け取りまでの目安、2週間は無記名作品の保管期間で、締切ではない。",
+  "p7-317": "無記名の作品は2週間保管された後に寄付されるとあるため、引き取りがなければ手放されることが分かる。無料、作業台への返却、早い仕上がりは書かれていない。",
+  "p7-318": "本文に12台購入したとある。2は各部門の推薦上限、3は試用期間の月数、21は2月の締切日で、いずれも台数ではない。",
+  "p7-319": "抽選の際に、姿勢変更を勧める医師のメモがある従業員を優先すると明記されている。マネージャー、先着順、施設管理室の優先は書かれていない。",
+  "p7-320": "アンケート結果は全オフィスへの注文を決める参考になるとある。常設希望、故障報告、日程選択が目的とは書かれていない。",
+  "p7-321": "焼き菓子や保存食の販売者は有効な食品取扱資格証の提示が必要と明記されている。地図、メニュー見本、他市の許可証は求められていない。",
+  "p7-322": "理由として市場の電気設備の改修が挙げられている。ブース数、人気、料金拒否は理由として書かれていない。",
+  "p7-323": "料金は1日35ドルでシーズン分を前払いするとあるため、シーズン分前払いが正しい。日ごとの支払い、割引、電気サービス込みとは書かれていない。",
+  "p7-324": "容量150リットル以上に加え、蚊を防ぐ網が必要と明記されている。ポンプ、フィルター、2つ目のタンクは条件にない。",
+  "p7-325": "今年1月1日より前に買ったタンクは対象外のため、昨年の12月購入は対象にならない。他は条件を満たしうる。",
+  "p7-326": "昨年は9月に予算が尽きたとあるため、予算切れの可能性がある。金額の減少、設置期間、審査時期は理由として書かれていない。",
+  "p7-327": "好きな曲を1曲用意するよう案内されている。2曲、ピアノ曲、作文は求められていない。",
+  "p7-328": "特にテノールとバスが必要と明記されている。ソプラノ・アルト、ソリスト、経験者が特に必要とは書かれていない。",
+  "p7-329": "当日参加は時間が残っている場合のみとあるため、満員なら受けられない可能性がある。時間の保証、追加料金、別日程は書かれていない。",
+  "p7-330": "深夜の騒音に関する近隣住民の要望を受けたと明記されている。修理、客の少なさ、コードシステムは理由ではない。",
+  "p7-331": "時間外アクセスは2営業日前までに連絡すればスタッフが対応するとある。コードは変わらず、25ドルは年3回目以降の料金で、常に待つ必要はない。",
+  "p7-332": "年2回まで無料、それ以降は25ドルと明記されている。トラックは例であり専用とは限らず、新契約や初回有料は書かれていない。",
+  "p7-333": "冬の嵐で損傷した木製の橋2つを交換するためと明記されている。センター建設、鳥の保護、舗装は理由ではない。",
+  "p7-334": "Lakeside Path は山頂へつながるが約2キロ長いとある。閉鎖、本道より短い、センター発はいずれも誤り。",
+  "p7-335": "レンジャーガイドの散策は最初の橋より下で続くとある。閉鎖区間立入、ボート、Miller Road 経由の登山は案内されていない。",
+  "p7-336": "無料の排泄物袋の提供が終了すると明記されている。タグ、首輪、飲み水の提供終了は書かれていない。",
+  "p7-337": "理由として予防接種が完了していないことが挙げられている。大きさ、首輪、他の犬への影響は理由ではない。",
+  "p7-338": "スタッフが登録タグを確認すると明記されている。閉鎖、無料登録、エリア拡張は書かれていない。",
+  "p7-339": "写真付き身分証の持参が必要と明記されている。図書館カード、医療報告書、寄付金は求められていない。",
+  "p7-340": "健康確認と軽食を含め約1時間と明記されている。30分、2時間、一日中ではない。",
+  "p7-341": "4月の献血者は10月4日まで待てばよく、10月11日のイベントに参加できると明記されている。参加不可、予約必須、年間無料駐車は誤り。",
+  "p7-342": "水濡れやカビのある本は受け付けられないと明記されている。緩んだページ、破れた表紙、壊れた背表紙は修理対象である。",
+  "p7-343": "1か月を過ぎると古本販売に寄付されるとある。郵送返却、追加料金、無料再修理は書かれていない。",
+  "p7-344": "一度に最大3冊までと明記されている。予約は不要、料金は1冊8ドル、利用日は月曜から土曜で日曜は含まれない。"
+ }
+}
