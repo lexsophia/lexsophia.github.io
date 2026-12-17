@@ -1,0 +1,52 @@
+// Each slash separates a movable phrase. Punctuation is supplied by the interface.
+const studentBank = {
+  order: [
+    ['私は毎朝バスに乗ります。','I/take/the bus/every morning','主語＋動詞＋目的語の後ろに、時を表す語を置きます。'],
+    ['彼女は上手に泳げます。','She/can/swim/very well','助動詞 can の後ろは動詞の原形です。'],
+    ['あなたは何時に起きますか？','What time/do/you/get up','疑問詞の後は do ＋主語＋動詞の原形です。'],
+    ['私は彼の名前を知りません。','I/do not/know/his name','一般動詞の否定文は do not の後に動詞を置きます。'],
+    ['机の上に本が一冊あります。','There/is/a book/on the desk','There is ＋単数名詞＋場所で存在を表します。'],
+    ['この川はあの川より長い。','This river/is/longer/than that one','比較級 longer の後ろに than と比較対象を置きます。'],
+    ['彼は医者になりたい。','He/wants/to/be/a doctor','want to be で「〜になりたい」。主語が He なので wants です。'],
+    ['窓を開けてくれませんか？','Could/you/open/the window','Could you の後ろに動詞の原形を置くと丁寧な依頼になります。'],
+    ['私は昨日このペンを買いました。','I/bought/this pen/yesterday','bought は buy の過去形。買った物を直後に置きます。'],
+    ['彼らは今、昼食を作っています。','They/are/making/lunch/now','現在進行形は be 動詞＋動詞の ing 形です。'],
+    ['彼女がどこに住んでいるか知っていますか？','Do you/know/where/she/lives','間接疑問の中は where ＋主語＋動詞の順です。'],
+    ['これは父が作った椅子です。','This/is/the chair/that/my father/made','先行詞 the chair を後ろの関係代名詞節で説明します。'],
+    ['彼女は私に待つように頼みました。','She/asked/me/to/wait','ask ＋人＋to 不定詞で、人に何かを頼む形です。'],
+    ['私は一度も京都を訪れたことがありません。','I/have/never/visited/Kyoto','経験の現在完了では have と過去分詞の間に never を置きます。'],
+    ['この橋は1990年に建設されました。','This bridge/was/built/in 1990','受け身は be 動詞＋過去分詞です。'],
+    ['私はあなたに会えるのを楽しみにしています。','I/look/forward/to/seeing you','look forward to の to は前置詞なので、後ろは動名詞です。'],
+    ['彼は忙しすぎて電話できなかった。','He/was/too/busy/to call','too ＋形容詞＋to 不定詞で「〜すぎて…できない」。'],
+    ['もっと時間があったら、旅行するのに。','If I/had/more time,/I would/travel','現在の事実に反する仮定は if 節に過去形、主節に would を使います。'],
+    ['この本は読む価値があります。','This book/is/worth/reading','be worth ＋動名詞で「〜する価値がある」。'],
+    ['彼が来るかどうかは分かりません。','I/do not/know/whether/he will/come','whether の後は平叙文の語順で「〜かどうか」を表します。']
+  ],
+  parts: [
+    ['I drink [water] after lunch.','名詞','drink の目的語で、飲むものを指します。'],
+    ['Please [water] the plants.','動詞','命令文で「水をやる」という動作を表します。'],
+    ['We took a [short] break.','形容詞','名詞 break の長さを説明します。'],
+    ['He spoke [slowly].','副詞','動詞 spoke を修飾し、話し方を示します。'],
+    ['The keys are [under] the sofa.','前置詞','名詞句 the sofa を伴って位置を示します。'],
+    ['I stayed home [because] it rained.','接続詞','理由を表す節 it rained を導きます。'],
+    ['Sam called [me] yesterday.','代名詞','called の目的語として話し手を指す目的格です。'],
+    ['[Wow], this is beautiful!','間投詞','驚きの気持ちを独立して表します。'],
+    ['Her [answer] surprised us.','名詞','Her answer 全体が文の主語です。'],
+    ['Can you [answer] the phone?','動詞','助動詞 can と組み合わせて動作を表します。'],
+    ['This soup smells [good].','形容詞','においを通じて主語のスープの状態を説明します。'],
+    ['It was [very] cold.','副詞','形容詞 cold の程度を強めます。'],
+    ['We left [before] dinner.','前置詞','後ろに名詞 dinner が続きます。'],
+    ['We left [before] dinner began.','接続詞','学校文法では主語と動詞のある節を導く before は接続詞です。'],
+    ['That umbrella is [mine].','代名詞','my umbrella の代わりをする所有代名詞です。'],
+    ['[Oh], I forgot my ticket!','間投詞','気づいたときの声を表します。'],
+    ['We went for a [run].','名詞','冠詞 a の後で「ひと走り」を表します。'],
+    ['They [run] a small cafe.','動詞','主語 They に続き「経営する」を表します。'],
+    ['She is a [fast] runner.','形容詞','名詞 runner を修飾します。'],
+    ['She runs [fast].','副詞','動詞 runs を修飾します。語尾が ly でなくても副詞になります。'],
+    ['We walked [through] the park.','前置詞','the park を伴い、通過する場所を表します。'],
+    ['I was tired, [but] I kept walking.','接続詞','対照的な内容の二つの節をつなぎます。'],
+    ['[They] arrived early.','代名詞','主語として複数の人などを指す語です。'],
+    ['[Oops], I dropped my pen.','間投詞','失敗に気づいたときの声です。']
+  ]
+};
+if (typeof module !== 'undefined') module.exports = studentBank;

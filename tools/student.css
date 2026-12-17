@@ -1,0 +1,27 @@
+#student { scroll-margin-top:135px; }
+#student :is(#setup,#quiz):not([hidden]) { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+#student h2 { margin:0; font-size:clamp(19px,3vw,24px); line-height:1.55; }
+#student progress { width:100%; accent-color:var(--ut-accent); }
+#student mark { background:#daebff; color:var(--ut-ink); padding:2px 5px; border-radius:5px; text-decoration:underline; }
+#student #sentence { padding:16px; border:1px dashed var(--ut-accent); border-radius:14px; color:var(--ut-ink); font-size:18px; font-weight:bold; }
+#student #choices button { font-size:16px; flex:auto; }
+#student #choices .picked { opacity:1; background:var(--ut-tint); border-color:var(--ut-accent); }
+#student #feedback:not(:empty) { background:var(--tint-mint-bg); padding:15px; border-radius:14px; }
+#student #feedback p { margin:6px 0 0; }
+#student #feedback:empty { display:none; }
+#student #feedback.warning:not(:empty), #student .warning { color:#9b3012; background:#fff2e8; }
+#student [data-min] { width:4.4em; padding:8px; margin:0; }
+#student table { font-variant-numeric:tabular-nums; }
+#student td { padding-block:5px; }
+#student .actions button { flex-grow:1; }
+.daily #search { display:block; width:100%; margin:10px 0; padding:14px; border:1px solid #bbc8d6; border-radius:14px; font-size:16px; }
+#verbs { table-layout:fixed; }
+#quiz:focus { outline:none; }
+@media(max-width:480px) {
+  #student [data-min] { width:3em; padding:5px; appearance:textfield; }
+  #student [data-min]::-webkit-inner-spin-button { appearance:none; }
+  #student .grid { gap:8px; }
+  #student .pair label { font-size:13px; }
+  #student table { font-size:13px; }
+  #verbs :is(td,th) { padding-inline:2px; }
+}

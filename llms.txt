@@ -31,7 +31,7 @@
 - [TOEIC塗り絵シミュレーター｜最後20問マークは何点？](https://mylexsophia.com/toeic-nurie-simulator/): 解き終わった問題数・正答率・塗り絵問数・L予想点から、4択二項分布の的中確率と予想スコア範囲を即計算
 - [TOEIC Part 5 裏技チャレンジ｜黒塗り問題文で何問解ける？](https://mylexsophia.com/toeic-no-read-quiz/): 問題文を黒塗りで隠した状態から選択肢と空欄前後1〜2語だけで解く3秒即決裏技体験クイズ（全6問）
 - [TOEIC Part 5 語尾チート｜意味を知らずに3秒で品詞判定](https://mylexsophia.com/toeic-part5-suffix-hack/): 単語の意味を知らなくても語尾（-tion/-ive/-ly/-ize等）だけで品詞を即決する10問タイムアタック＆頻出語尾チートシート
-- [無料英語ツール一覧（全45種）](https://mylexsophia.com/tools/)
+- [無料英語ツール一覧（全50種）](https://mylexsophia.com/tools/)
 - [英文読み上げツール](https://mylexsophia.com/tools/read-aloud/): 英文を貼り付けて、英語の発音やリズムを耳で確認。音読練習やスピーチの予行に、声と速さを選んで再生できます。
 - [英語スピーチ時間計算機](https://mylexsophia.com/tools/speech-time/): 英語の3分スピーチは、毎分100〜150語なら300〜450語が目安。制限時間と話す速さから目標語数を計算し、英文から発表時間を見積もります。
 - [日本語住所の英語変換](https://mylexsophia.com/tools/address/): 郵便番号または日本語の住所から町名と市区町村を検索。番地や建物名を整えて、海外通販や英文書類に使える英語表記を作れます。
@@ -370,6 +370,13 @@
 - [電話番号の国際表記変換](https://mylexsophia.com/tools/phone/)
 - [英語の単位変換](https://mylexsophia.com/tools/units/)
 - [million・billion換算](https://mylexsophia.com/tools/large-numbers/)
+
+## 学生・受験生向けの英語対策
+- [共通テスト英語の時間配分](https://mylexsophia.com/tools/common-test-time/)
+- [共通テスト英語の配点計算機](https://mylexsophia.com/tools/common-test-score/)
+- [不規則動詞一覧・確認テスト](https://mylexsophia.com/tools/irregular-verbs/)
+- [英文並べ替え問題](https://mylexsophia.com/tools/word-order/)
+- [英語の品詞判別トレーニング](https://mylexsophia.com/tools/parts-of-speech/)
 
 ## サイトマップ
 - [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)
