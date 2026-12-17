@@ -25,6 +25,7 @@
     .map(line => ({unit,parts:line.split('|')}));
   function home() {
     app.innerHTML = menu;
+    if (location.hash === '#junior' || document.readyState === 'complete') app.scrollIntoView();
     button('30問の診断を始める',()=>run(units.flatMap((_,i)=>items(i,false)),true));
     app.insertAdjacentHTML('beforeend','<h3>単元を選んで練習（各3問）</h3>');
     units.forEach(([name],i)=>button(name,()=>run(items(i,true))));
@@ -38,14 +39,17 @@
       show(`<small>${diagnosis?'習熟度診断':units[unit][0]}　${index+1} / ${deck.length} 問</small>
         <progress aria-label="問題番号" value="${index+1}" max="${deck.length}"></progress>
         <h2 lang="en">${prompt}</h2>`);
-      shuffle([right,b,c]).forEach(word=>button(word,()=>{
-        const ok = word===right;
-        if (!ok) missed.push(deck[index]);
-        app.querySelectorAll('button').forEach(el=>el.disabled=true);
-        app.insertAdjacentHTML('beforeend',`<p role="status"><strong>${ok?'正解！':'正解は '+right}</strong><br>${tip}</p>`);
-        button(index+1===deck.length?'結果を見る':'次の問題へ',()=>++index===deck.length?result():question());
-        app.lastChild.focus();
-      }));
+      for (const word of shuffle([right,b,c])) {
+        button(word,()=>{
+          const ok = word===right;
+          if (!ok) missed.push(deck[index]);
+          app.querySelectorAll('[data-choice]').forEach(el=>el.disabled=true);
+          app.insertAdjacentHTML('beforeend',`<p role="status"><strong>${ok?'正解！':'正解は '+right}</strong><br>${tip}</p>`);
+          button(index+1===deck.length?'結果を見る':'次の問題へ',()=>++index===deck.length?result():question());
+          app.lastChild.focus();
+        });
+        app.lastChild.dataset.choice = '';
+      }
       button(back?'元の結果に戻る':'中断して最初に戻る',back||home);
     }
     function result() {

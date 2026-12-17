@@ -33,7 +33,7 @@
 <meta property="og:image" content="https://mylexsophia.com/tools/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mylexsophia.com/#organization", "name": "LexSophia", "url": "https://mylexsophia.com/", "logo": {"@type": "ImageObject", "url": "https://mylexsophia.com/icon-512.png", "width": 512, "height": 512}}, {"@type": "WebSite", "@id": "https://mylexsophia.com/#website", "url": "https://mylexsophia.com/", "name": "LexSophia", "inLanguage": "ja", "publisher": {"@id": "https://mylexsophia.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://mylexsophia.com/"}, {"@type": "ListItem", "position": 2, "name": "無料ツール一覧", "item": "https://mylexsophia.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "英文難易度判定", "item": "https://mylexsophia.com/tools/readability/"}]}, {"@type": "WebApplication", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "name": "英文難易度判定", "url": "https://mylexsophia.com/tools/readability/", "description": "英文を貼り付けると、文字数と文の長さから米国の学年に対応する読みやすさの目安を表示します。", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
-<script defer src="/tools/everyday-core.js"></script>
+<script defer src="/tools/everyday-core.js?v=2"></script>
 <script defer src="/tools/everyday.js"></script>
 <link rel="stylesheet" href="/tools/guides.css">
 </head>
@@ -79,7 +79,7 @@
     <h2>英文のレベルをどう計算する？</h2>
     <p>Coleman–Liau 指数 ＝ 0.0588 × L − 0.296 × S − 15.8。Lは100語あたりの英字数、Sは100語あたりの文数です。例えば100語で英字450文字、5文なら約9.2です。</p><p>英字の連続を1語とし、語の中のアポストロフィやハイフンはつなげます。文はピリオド・疑問符・感嘆符で区切るため、略語や箇条書きで誤差が出ます。数字だけの語は数えません。</p>
   </section>
-  <section class="section"><h2>判定の使い方と限界</h2><p>指数は文章の表面的な特徴を測ります。専門用語の難しさや読み手の語彙力は測れません。同じジャンルの教材選びに使い、TOEIC・英検・CEFRの推定には使わないでください。参考文献は Coleman &amp; Liau（1975）A computer readability formula designed for machine scoring です。</p></section>
+  <section class="section"><h2>判定の使い方と限界</h2><p>U.S. などの略語は一語として扱います。略語と文末の区別は推定のため、文数にずれが出る場合があります。</p><p>指数は文章の表面的な特徴を測ります。専門用語の難しさや読み手の語彙力は測れません。同じジャンルの教材選びに使い、TOEIC・英検・CEFRの推定には使わないでください。参考文献は Coleman &amp; Liau（1975）A computer readability formula designed for machine scoring です。</p></section>
   <section class="section guide-example">
     <h2>英文難易度とCEFRの違い｜同じ内容の英文を比較</h2>
     <h3>短い文</h3>

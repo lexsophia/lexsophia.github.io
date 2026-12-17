@@ -48,3 +48,15 @@ test('readability counts words and sentences and rejects non-English examples', 
   const passage = ('word words '.repeat(10)+'. ').repeat(5);
   assert.deepEqual(core.readability(passage),{words:100,sentences:5,grade:9.2});
 });
+
+test('Japanese 060 mobile numbers keep their full subscriber number', () => {
+  assert.deepEqual(core.phone('060-1234-5678'),['+816012345678','6012345678','06012345678']);
+  assert.deepEqual(core.phone('+81 60 1234 5678'),core.phone('06012345678'));
+  assert.equal(core.phone('0601234567'),null);
+});
+test('Readability handles initials, decimals and common titles', () => {
+  const result = core.readability('I live in the U.S. and I work in Tokyo.');
+  assert.equal(result.words,10);
+  assert.equal(result.sentences,1);
+  assert.equal(core.readability('Dr. Brown lives in the U.S. She walks 1.5 miles.').sentences,2);
+});
