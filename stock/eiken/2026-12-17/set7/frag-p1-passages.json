@@ -1,0 +1,98 @@
+[
+ {
+  "id": "EL-P1-67",
+  "set": 7,
+  "part": "Part 2",
+  "partLabel": "パッセージ",
+  "turns": [
+   {
+    "speaker": "W",
+    "text": "Coral reefs support a remarkable variety of marine life, but rising sea temperatures and pollution have damaged many of them. One restoration method involves collecting coral eggs and sperm during the brief spawning season, fertilizing them in tanks, and then releasing the resulting larvae onto damaged reefs. Because millions of larvae can be produced at once, this approach may restore larger areas than transplanting individual coral fragments, which is slow and labor-intensive. Early trials in Australia and the Philippines have shown promising survival rates. Nevertheless, scientists caution that restoration cannot succeed unless the underlying causes of reef decline are also addressed.",
+    "audio": "/eiken/audio/el-p1-67-t1.mp3"
+   }
+  ],
+  "question": "What is one advantage of the larval method described in the passage?",
+  "options": [
+   "It can restore larger areas than transplanting fragments.",
+   "It does not require collecting coral eggs.",
+   "It removes pollution from the sea.",
+   "It works even if sea temperatures keep rising."
+  ],
+  "answer": 0,
+  "jaScript": "サンゴ礁は驚くほど多様な海洋生物を支えていますが、海水温の上昇と汚染により、多くのサンゴ礁が損傷を受けています。ある再生手法では、短い産卵期にサンゴの卵と精子を集め、水槽の中で受精させ、生まれた幼生を損傷した礁に放ちます。一度に何百万もの幼生を生み出せるため、この方法は、時間と労力がかかるサンゴの断片の移植よりも広い範囲を再生できる可能性があります。オーストラリアとフィリピンでの初期の試みでは、有望な生存率が示されています。それでも科学者たちは、礁の衰退の根本原因にも対処しなければ、再生は成功しないと警告しています。",
+  "explanation": "一度に大量の幼生を生み出せるため、断片の移植より広い範囲を再生できると述べられているため、1番が正解です。",
+  "questionAudio": "/eiken/audio/el-p1-67-q.mp3"
+ },
+ {
+  "id": "EL-P1-68",
+  "set": 7,
+  "part": "Part 2",
+  "partLabel": "パッセージ",
+  "turns": [
+   {
+    "speaker": "M",
+    "text": "Until the nineteenth century, towns in Britain kept their own local time, based on the position of the sun. This caused few problems when travel was slow, but the expansion of railways made differing times dangerously confusing. A train timetable was meaningless if every station used a different clock. Railway companies therefore adopted Greenwich Mean Time across their networks, and in 1880 it became Britain's legal standard time. Similar pressures led other countries to divide their territories into time zones. What began as a practical solution for railway safety eventually reshaped how the whole world organizes schedules, communication, and daily life.",
+    "audio": "/eiken/audio/el-p1-68-t1.mp3"
+   }
+  ],
+  "question": "Why did railway companies adopt a single standard time?",
+  "options": [
+   "To make train journeys faster.",
+   "Because different local times made timetables confusing and unsafe.",
+   "To match the time used in other countries.",
+   "Because the sun's position had changed."
+  ],
+  "answer": 1,
+  "jaScript": "19世紀まで、イギリスの町々は太陽の位置に基づくそれぞれの地方時を使っていました。移動が遅かった時代には問題はほとんどありませんでしたが、鉄道の拡大により、時刻の違いが危険なほど混乱を招くようになりました。駅ごとに時計が違えば、列車の時刻表は意味を持ちません。そのため鉄道会社は路線全体でグリニッジ標準時を採用し、1880年にはそれがイギリスの法的な標準時となりました。同様の圧力により、他の国々も領土を時間帯に分けるようになりました。鉄道の安全のための実用的な解決策として始まったものが、やがて世界全体のスケジュールや通信、日常生活の組み立て方を変えていったのです。",
+  "explanation": "駅ごとに時刻が違うと時刻表が混乱し危険だったため、統一した標準時を採用したと述べられているため、2番が正解です。",
+  "questionAudio": "/eiken/audio/el-p1-68-q.mp3"
+ },
+ {
+  "id": "EL-P1-69",
+  "set": 7,
+  "part": "Part 2",
+  "partLabel": "パッセージ",
+  "turns": [
+   {
+    "speaker": "W",
+    "text": "Farmers have traditionally left fields bare between harvest and the next planting, but bare soil is vulnerable to erosion and loses nutrients when it rains. Cover crops such as clover and rye offer an alternative. Grown not for sale but to protect the ground, their roots hold the soil together while their leaves suppress weeds. When they are eventually plowed back into the earth, they add organic matter that feeds soil microbes and improves water retention. Studies show that fields using cover crops often need less fertilizer. The main drawback is cost: seeds and extra labor must be paid for without producing a crop to sell.",
+    "audio": "/eiken/audio/el-p1-69-t1.mp3"
+   }
+  ],
+  "question": "What is one benefit of cover crops mentioned in the passage?",
+  "options": [
+   "They can be sold at a high price.",
+   "They eliminate the need for any labor.",
+   "They improve the soil and may reduce fertilizer use.",
+   "They allow farmers to skip planting main crops."
+  ],
+  "answer": 2,
+  "jaScript": "農家は伝統的に、収穫から次の作付けまでの間、畑を裸のままにしてきましたが、裸の土は侵食を受けやすく、雨が降ると栄養分が失われます。クローバーやライ麦などのカバークロップは、その代替策となります。販売のためではなく地面を守るために育てられ、その根は土をまとめ、葉は雑草を抑えます。最終的に土にすき込まれると、有機物が加わり、土壌微生物の餌となって保水性が向上します。研究では、カバークロップを使う畑は肥料の必要量が少なくなることが多いと示されています。主な欠点は費用です。売れる作物を生まないまま、種子と追加の労働に費用がかかります。",
+  "explanation": "有機物を加えて土を改善し、肥料の必要量も減らせる場合があると述べられているため、3番が正解です。",
+  "questionAudio": "/eiken/audio/el-p1-69-q.mp3"
+ },
+ {
+  "id": "EL-P1-70",
+  "set": 7,
+  "part": "Part 2",
+  "partLabel": "パッセージ",
+  "turns": [
+   {
+    "speaker": "M",
+    "text": "In many cities, songbirds have begun singing at a higher pitch than their counterparts in quieter rural areas. Researchers believe this shift is an adaptation to traffic noise, which is concentrated at low frequencies and can mask the lower notes of a bird's song. By raising the pitch, urban birds make their calls easier for potential mates and rivals to detect. However, the adjustment may carry costs. Higher-pitched songs can sound less attractive to females, and producing them may require more energy. Some species instead sing earlier in the morning, before traffic builds up, suggesting that birds use several strategies to be heard in noisy environments.",
+    "audio": "/eiken/audio/el-p1-70-t1.mp3"
+   }
+  ],
+  "question": "What possible disadvantage of singing at a higher pitch is mentioned?",
+  "options": [
+   "It attracts more predators to the nest.",
+   "It prevents birds from hearing traffic noise.",
+   "It makes songs impossible to learn.",
+   "It may be less attractive to females and cost more energy."
+  ],
+  "answer": 3,
+  "jaScript": "多くの都市では、鳴き鳥が静かな農村部の同種よりも高い音程でさえずり始めています。研究者は、この変化は交通騒音への適応だと考えています。交通騒音は低周波に集中し、鳥の歌の低い音をかき消してしまうからです。音程を上げることで、都市の鳥は、つがい候補やライバルに自分の声を届きやすくします。しかし、この調整には代償があるかもしれません。高い音程の歌はメスにとって魅力が低く聞こえる可能性があり、出すのにより多くのエネルギーが必要になる場合もあります。代わりに交通量が増える前の早朝にさえずる種もおり、鳥が騒がしい環境で声を届けるために複数の戦略を使っていることが示唆されます。",
+  "explanation": "高い音程の歌はメスへの魅力が下がり、より多くのエネルギーを要する可能性があると本文にあるため、4番が正解です。",
+  "questionAudio": "/eiken/audio/el-p1-70-q.mp3"
+ }
+]

@@ -1,0 +1,382 @@
+[
+ {
+  "file": "el-g2-61-t1.mp3",
+  "voice": "W",
+  "text": "My bowl is ready for glazing, but I'm not sure which color to choose. I wanted red, yet the sample tile looks brown after firing."
+ },
+ {
+  "file": "el-g2-61-t2.mp3",
+  "voice": "M",
+  "text": "The red glaze often changes color in the kiln. Blue stays bright and is safe for food. Green is beautiful, but it is only for decoration."
+ },
+ {
+  "file": "el-g2-61-t3.mp3",
+  "voice": "W",
+  "text": "I plan to use this bowl for soup every day, so I need a color that is safe for food."
+ },
+ {
+  "file": "el-g2-61-t4.mp3",
+  "voice": "M",
+  "text": "Then put the blue glaze on both the inside and the outside, and leave the bowl on shelf B for tomorrow's firing."
+ },
+ {
+  "file": "el-g2-61-q.mp3",
+  "voice": "M",
+  "text": "Question. What will the woman do with her bowl?"
+ },
+ {
+  "file": "el-g2-62-t1.mp3",
+  "voice": "M",
+  "text": "I'll be visiting my parents this weekend, so I can't water my tomato plants. Could you water them on Sunday morning?"
+ },
+ {
+  "file": "el-g2-62-t2.mp3",
+  "voice": "W",
+  "text": "I can do that, if you water my beans on Tuesday. I have to work late that day."
+ },
+ {
+  "file": "el-g2-62-t3.mp3",
+  "voice": "M",
+  "text": "Sure. I'll water your beans on Tuesday evening, and I'll leave the key to the hose box under the bench."
+ },
+ {
+  "file": "el-g2-62-t4.mp3",
+  "voice": "W",
+  "text": "Great. Then I'll take care of your tomatoes on Sunday morning, so don't worry about them."
+ },
+ {
+  "file": "el-g2-62-q.mp3",
+  "voice": "M",
+  "text": "Question. What will the woman do on Sunday morning?"
+ },
+ {
+  "file": "el-g2-63-t1.mp3",
+  "voice": "W",
+  "text": "I usually help feed the penguins at the aquarium on Saturday, but I have an exam that morning, so I can't come."
+ },
+ {
+  "file": "el-g2-63-t2.mp3",
+  "voice": "M",
+  "text": "Another volunteer wants to swap shifts. Could you take her Sunday afternoon shift instead?"
+ },
+ {
+  "file": "el-g2-63-t3.mp3",
+  "voice": "W",
+  "text": "Sunday works for me, but I've never fed the seals before. That is the Sunday job, isn't it?"
+ },
+ {
+  "file": "el-g2-63-t4.mp3",
+  "voice": "M",
+  "text": "Yes, but I'll train you for the first thirty minutes on Sunday. After that, you can help with the seal feeding."
+ },
+ {
+  "file": "el-g2-63-q.mp3",
+  "voice": "M",
+  "text": "Question. What will the woman do on Sunday afternoon?"
+ },
+ {
+  "file": "el-g2-64-t1.mp3",
+  "voice": "M",
+  "text": "My phone screen is cracked, and the battery runs out by noon. How much would it cost to fix both?"
+ },
+ {
+  "file": "el-g2-64-t2.mp3",
+  "voice": "W",
+  "text": "A new screen is eighteen thousand yen, and a new battery is six thousand. The crack is small and the touch panel still works."
+ },
+ {
+  "file": "el-g2-64-t3.mp3",
+  "voice": "M",
+  "text": "I plan to buy a new phone next spring, so I don't want to spend too much on this one."
+ },
+ {
+  "file": "el-g2-64-t4.mp3",
+  "voice": "W",
+  "text": "Then we will replace only the battery today. The screen can wait until you get your new phone."
+ },
+ {
+  "file": "el-g2-64-q.mp3",
+  "voice": "M",
+  "text": "Question. What will the shop repair today?"
+ },
+ {
+  "file": "el-g2-65-t1.mp3",
+  "voice": "W",
+  "text": "I signed up for the miso-making workshop this Saturday. What do I need to bring?"
+ },
+ {
+  "file": "el-g2-65-t2.mp3",
+  "voice": "M",
+  "text": "Bring an apron and a container. The soybeans and salt are provided, but your miso will need a container of about two liters."
+ },
+ {
+  "file": "el-g2-65-t3.mp3",
+  "voice": "W",
+  "text": "I only have a small five-hundred-milliliter jar at home. That is too small, isn't it?"
+ },
+ {
+  "file": "el-g2-65-t4.mp3",
+  "voice": "M",
+  "text": "Yes, the miso needs room as it ferments. Please get a two-liter container at the shop near the station before Saturday."
+ },
+ {
+  "file": "el-g2-65-q.mp3",
+  "voice": "M",
+  "text": "Question. What does the woman need to get before the workshop?"
+ },
+ {
+  "file": "el-g2-66-t1.mp3",
+  "voice": "M",
+  "text": "Now that my exams are finished, I could sell my old textbooks online. I might get about three thousand yen for them."
+ },
+ {
+  "file": "el-g2-66-t2.mp3",
+  "voice": "W",
+  "text": "Actually, Aya, a first-year student in our club, asked about those books. The bookstore has sold out of them."
+ },
+ {
+  "file": "el-g2-66-t3.mp3",
+  "voice": "M",
+  "text": "She lent me her notes when I was sick last month. I'd rather give the textbooks to her than sell them."
+ },
+ {
+  "file": "el-g2-66-t4.mp3",
+  "voice": "W",
+  "text": "That's a good idea. Bring them to the club room on Friday, and I'll pass them to her."
+ },
+ {
+  "file": "el-g2-66-q.mp3",
+  "voice": "M",
+  "text": "Question. What will the man do with his textbooks?"
+ },
+ {
+  "file": "el-g2-67-t1.mp3",
+  "voice": "M",
+  "text": "On summer evenings, fireflies flash their lights to communicate with each other. The light is produced inside their bodies by a chemical reaction. A substance called luciferin combines with oxygen, and this reaction releases energy as light instead of heat. Because almost no energy is wasted as heat, firefly light is extremely efficient. Each species has its own flashing pattern, so males and females of the same species can find each other in the dark. However, bright street lights can confuse fireflies and make it harder for them to find partners. Protecting dark places near rivers helps them survive."
+ },
+ {
+  "file": "el-g2-67-q.mp3",
+  "voice": "M",
+  "text": "Question. Why is firefly light described as extremely efficient?"
+ },
+ {
+  "file": "el-g2-68-t1.mp3",
+  "voice": "W",
+  "text": "Before 1840, sending a letter in Britain was expensive, and the person who received the letter usually had to pay. The price depended on the distance and the number of pages, which made the system complicated. In 1840, Britain issued the world's first postage stamp, known as the Penny Black. For one penny, a letter could be sent anywhere in the country, and the sender paid in advance by buying the stamp. This simple idea made sending letters much easier and more popular. Within a few years, the number of letters sent in Britain had doubled. Soon, other countries copied the system, and postage stamps spread around the world."
+ },
+ {
+  "file": "el-g2-68-q.mp3",
+  "voice": "M",
+  "text": "Question. What changed when the Penny Black was introduced?"
+ },
+ {
+  "file": "el-g2-69-t1.mp3",
+  "voice": "M",
+  "text": "Popcorn is made from a special kind of corn with a hard outer shell. Inside each kernel, there is a small amount of water and soft starch. When the kernel is heated, the water slowly turns into steam. Because the hard shell does not let the steam escape, the pressure inside keeps growing. At about 180 degrees, the shell suddenly breaks open. The starch inside expands quickly and cools in the air, becoming the white, fluffy part that we eat. Kernels that do not pop usually have a crack in the shell, so the steam escapes before enough pressure builds up."
+ },
+ {
+  "file": "el-g2-69-q.mp3",
+  "voice": "M",
+  "text": "Question. Why do some popcorn kernels fail to pop?"
+ },
+ {
+  "file": "el-g2-70-t1.mp3",
+  "voice": "W",
+  "text": "High in the Arctic, on a Norwegian island covered with snow, there is a vault built deep inside a mountain. It stores seeds from crops grown all over the world, including rice, wheat, and beans. The seeds are kept in cold, dry rooms so that they can survive for many years. If a war, disease, or natural disaster destroys crops in some country, seeds from the vault can be used to grow them again. The vault is like a backup copy for the world's food supply. Countries send seeds there to protect the future of farming. More than a million seed samples are now stored inside its frozen chambers."
+ },
+ {
+  "file": "el-g2-70-q.mp3",
+  "voice": "M",
+  "text": "Question. What is the main purpose of the vault?"
+ },
+ {
+  "file": "el-p1-61-t1.mp3",
+  "voice": "M",
+  "text": "I've finished transcribing the interviews with local fishermen, and I'd like to upload them to the university archive so other researchers can use them."
+ },
+ {
+  "file": "el-p1-61-t2.mp3",
+  "voice": "W",
+  "text": "Check the consent forms first. The participants agreed to research use, but only two of them gave permission for public release."
+ },
+ {
+  "file": "el-p1-61-t3.mp3",
+  "voice": "M",
+  "text": "Could we anonymize the names and locations in the other interviews and publish those as well?"
+ },
+ {
+  "file": "el-p1-61-t4.mp3",
+  "voice": "W",
+  "text": "Even without names, their voices and stories could identify them. Keep those files restricted, and publish only the two interviews with public-release permission."
+ },
+ {
+  "file": "el-p1-61-q.mp3",
+  "voice": "M",
+  "text": "Question. What will they publish in the university archive?"
+ },
+ {
+  "file": "el-p1-62-t1.mp3",
+  "voice": "W",
+  "text": "The feedback from new employees is clear. They value the mentor meetings, but the first week is overloaded with paperwork training."
+ },
+ {
+  "file": "el-p1-62-t2.mp3",
+  "voice": "M",
+  "text": "The survey also shows they want product training earlier, while their questions from customers are still fresh."
+ },
+ {
+  "file": "el-p1-62-t3.mp3",
+  "voice": "W",
+  "text": "If we shift the paperwork sessions to the second week, mentors could spend the first week on practical support instead."
+ },
+ {
+  "file": "el-p1-62-t4.mp3",
+  "voice": "M",
+  "text": "Agreed. I'll revise the schedule so that product training and mentor meetings come first, and the paperwork training starts on Monday of the second week."
+ },
+ {
+  "file": "el-p1-62-q.mp3",
+  "voice": "M",
+  "text": "Question. What change will the man make to the training schedule?"
+ },
+ {
+  "file": "el-p1-63-t1.mp3",
+  "voice": "M",
+  "text": "The temporary bike lane has increased cycling by thirty percent, but buses are being delayed on one street during the morning rush."
+ },
+ {
+  "file": "el-p1-63-t2.mp3",
+  "voice": "W",
+  "text": "Our data suggests the delays are mainly caused by delivery trucks stopping in the lane at eight o'clock, not by cyclists themselves."
+ },
+ {
+  "file": "el-p1-63-t3.mp3",
+  "voice": "M",
+  "text": "We could create a loading bay on the side street before deciding whether to make the lane permanent."
+ },
+ {
+  "file": "el-p1-63-t4.mp3",
+  "voice": "W",
+  "text": "Yes. Let's extend the trial for three more months with the loading bay in place, and then measure bus times and cycling levels again."
+ },
+ {
+  "file": "el-p1-63-q.mp3",
+  "voice": "M",
+  "text": "Question. What will the city do next?"
+ },
+ {
+  "file": "el-p1-64-t1.mp3",
+  "voice": "W",
+  "text": "For the exhibition, I'd like to display the borrowed two-hundred-year-old textile for the full three months. It will be the highlight of the show."
+ },
+ {
+  "file": "el-p1-64-t2.mp3",
+  "voice": "M",
+  "text": "I'm afraid the fabric has already faded considerably. Even under low light, it should not be exposed for more than four weeks."
+ },
+ {
+  "file": "el-p1-64-t3.mp3",
+  "voice": "W",
+  "text": "Visitors will expect to see the highlight whenever they come. Is there a way to satisfy both concerns?"
+ },
+ {
+  "file": "el-p1-64-t4.mp3",
+  "voice": "M",
+  "text": "Display the original during the first month, then replace it with the detailed replica. We can explain on the label that the change protects the original."
+ },
+ {
+  "file": "el-p1-64-q.mp3",
+  "voice": "M",
+  "text": "Question. How will the museum display the textile?"
+ },
+ {
+  "file": "el-p1-65-t1.mp3",
+  "voice": "W",
+  "text": "Before we raise the subscription price by twenty percent next month, look at the interview results from small shops."
+ },
+ {
+  "file": "el-p1-65-t2.mp3",
+  "voice": "M",
+  "text": "They seem to value the service, but several said they would cancel if the price rose before the invoicing feature is available."
+ },
+ {
+  "file": "el-p1-65-t3.mp3",
+  "voice": "W",
+  "text": "That feature will not launch until the autumn. Raising prices now could cost us our most loyal users."
+ },
+ {
+  "file": "el-p1-65-t4.mp3",
+  "voice": "M",
+  "text": "Then I'll postpone the increase until the invoicing feature launches, and in the meantime we'll test an annual discount for long-term users."
+ },
+ {
+  "file": "el-p1-65-q.mp3",
+  "voice": "M",
+  "text": "Question. What does the man decide to do?"
+ },
+ {
+  "file": "el-p1-66-t1.mp3",
+  "voice": "W",
+  "text": "Mrs. Tanaka lives alone and finds video calls difficult, and her daughter works during the day. She still needs her blood pressure checked twice a week after discharge."
+ },
+ {
+  "file": "el-p1-66-t2.mp3",
+  "voice": "M",
+  "text": "The visiting nurse can come on Mondays, but Thursdays are not covered by the current schedule."
+ },
+ {
+  "file": "el-p1-66-t3.mp3",
+  "voice": "W",
+  "text": "Could her daughter check the readings in the evening instead?"
+ },
+ {
+  "file": "el-p1-66-t4.mp3",
+  "voice": "M",
+  "text": "She returns home too late. I'll arrange a brief phone check-in on Thursdays and ask Mrs. Tanaka to read out the results from her home monitor."
+ },
+ {
+  "file": "el-p1-66-q.mp3",
+  "voice": "M",
+  "text": "Question. How will the Thursday check be done?"
+ },
+ {
+  "file": "el-p1-67-t1.mp3",
+  "voice": "W",
+  "text": "Coral reefs support a remarkable variety of marine life, but rising sea temperatures and pollution have damaged many of them. One restoration method involves collecting coral eggs and sperm during the brief spawning season, fertilizing them in tanks, and then releasing the resulting larvae onto damaged reefs. Because millions of larvae can be produced at once, this approach may restore larger areas than transplanting individual coral fragments, which is slow and labor-intensive. Early trials in Australia and the Philippines have shown promising survival rates. Nevertheless, scientists caution that restoration cannot succeed unless the underlying causes of reef decline are also addressed."
+ },
+ {
+  "file": "el-p1-67-q.mp3",
+  "voice": "M",
+  "text": "Question. What is one advantage of the larval method described in the passage?"
+ },
+ {
+  "file": "el-p1-68-t1.mp3",
+  "voice": "M",
+  "text": "Until the nineteenth century, towns in Britain kept their own local time, based on the position of the sun. This caused few problems when travel was slow, but the expansion of railways made differing times dangerously confusing. A train timetable was meaningless if every station used a different clock. Railway companies therefore adopted Greenwich Mean Time across their networks, and in 1880 it became Britain's legal standard time. Similar pressures led other countries to divide their territories into time zones. What began as a practical solution for railway safety eventually reshaped how the whole world organizes schedules, communication, and daily life."
+ },
+ {
+  "file": "el-p1-68-q.mp3",
+  "voice": "M",
+  "text": "Question. Why did railway companies adopt a single standard time?"
+ },
+ {
+  "file": "el-p1-69-t1.mp3",
+  "voice": "W",
+  "text": "Farmers have traditionally left fields bare between harvest and the next planting, but bare soil is vulnerable to erosion and loses nutrients when it rains. Cover crops such as clover and rye offer an alternative. Grown not for sale but to protect the ground, their roots hold the soil together while their leaves suppress weeds. When they are eventually plowed back into the earth, they add organic matter that feeds soil microbes and improves water retention. Studies show that fields using cover crops often need less fertilizer. The main drawback is cost: seeds and extra labor must be paid for without producing a crop to sell."
+ },
+ {
+  "file": "el-p1-69-q.mp3",
+  "voice": "M",
+  "text": "Question. What is one benefit of cover crops mentioned in the passage?"
+ },
+ {
+  "file": "el-p1-70-t1.mp3",
+  "voice": "M",
+  "text": "In many cities, songbirds have begun singing at a higher pitch than their counterparts in quieter rural areas. Researchers believe this shift is an adaptation to traffic noise, which is concentrated at low frequencies and can mask the lower notes of a bird's song. By raising the pitch, urban birds make their calls easier for potential mates and rivals to detect. However, the adjustment may carry costs. Higher-pitched songs can sound less attractive to females, and producing them may require more energy. Some species instead sing earlier in the morning, before traffic builds up, suggesting that birds use several strategies to be heard in noisy environments."
+ },
+ {
+  "file": "el-p1-70-q.mp3",
+  "voice": "M",
+  "text": "Question. What possible disadvantage of singing at a higher pitch is mentioned?"
+ }
+]

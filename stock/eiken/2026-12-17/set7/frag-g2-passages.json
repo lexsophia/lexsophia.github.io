@@ -1,0 +1,98 @@
+[
+ {
+  "id": "EL-G2-67",
+  "set": 7,
+  "part": "Part 2",
+  "partLabel": "パッセージ",
+  "turns": [
+   {
+    "speaker": "M",
+    "text": "On summer evenings, fireflies flash their lights to communicate with each other. The light is produced inside their bodies by a chemical reaction. A substance called luciferin combines with oxygen, and this reaction releases energy as light instead of heat. Because almost no energy is wasted as heat, firefly light is extremely efficient. Each species has its own flashing pattern, so males and females of the same species can find each other in the dark. However, bright street lights can confuse fireflies and make it harder for them to find partners. Protecting dark places near rivers helps them survive.",
+    "audio": "/eiken/audio/el-g2-67-t1.mp3"
+   }
+  ],
+  "question": "Why is firefly light described as extremely efficient?",
+  "options": [
+   "It uses sunlight stored during the day.",
+   "It stays on all night without stopping.",
+   "Almost no energy is wasted as heat.",
+   "It is brighter than street lights."
+  ],
+  "answer": 2,
+  "jaScript": "夏の夕方、ホタルは互いに意思を伝え合うために光を点滅させます。その光は、体の中で起こる化学反応によって生み出されます。ルシフェリンと呼ばれる物質が酸素と結びつき、この反応は熱ではなく光としてエネルギーを放出します。熱として無駄になるエネルギーがほとんどないため、ホタルの光は非常に効率的です。種ごとに独自の点滅パターンがあるので、同じ種の雄と雌は暗闇の中で互いを見つけることができます。しかし、明るい街灯はホタルを混乱させ、相手を見つけにくくすることがあります。川の近くの暗い場所を守ることが、ホタルの生存を助けます。",
+  "explanation": "熱として無駄になるエネルギーがほとんどないと述べられているため、3番が正解です。",
+  "questionAudio": "/eiken/audio/el-g2-67-q.mp3"
+ },
+ {
+  "id": "EL-G2-68",
+  "set": 7,
+  "part": "Part 2",
+  "partLabel": "パッセージ",
+  "turns": [
+   {
+    "speaker": "W",
+    "text": "Before 1840, sending a letter in Britain was expensive, and the person who received the letter usually had to pay. The price depended on the distance and the number of pages, which made the system complicated. In 1840, Britain issued the world's first postage stamp, known as the Penny Black. For one penny, a letter could be sent anywhere in the country, and the sender paid in advance by buying the stamp. This simple idea made sending letters much easier and more popular. Within a few years, the number of letters sent in Britain had doubled. Soon, other countries copied the system, and postage stamps spread around the world.",
+    "audio": "/eiken/audio/el-g2-68-t1.mp3"
+   }
+  ],
+  "question": "What changed when the Penny Black was introduced?",
+  "options": [
+   "The receiver began paying for letters.",
+   "The price started to depend on distance.",
+   "Letters could only be sent within London.",
+   "The sender paid in advance by buying a stamp."
+  ],
+  "answer": 3,
+  "jaScript": "1840年以前、イギリスで手紙を送るのは高額で、通常は手紙を受け取る人が料金を払わなければなりませんでした。料金は距離とページ数によって決まり、制度は複雑でした。1840年、イギリスは世界初の郵便切手であるペニー・ブラックを発行しました。1ペニーで国内のどこへでも手紙を送ることができ、送る人が切手を買うことで前払いしました。この単純な仕組みにより、手紙を送ることはずっと簡単で身近になりました。数年のうちに、イギリスで送られる手紙の数は倍増しました。やがて他の国々もこの制度を取り入れ、郵便切手は世界中に広がりました。",
+  "explanation": "切手を買うことで送る人が前払いするようになったと述べられているため、4番が正解です。",
+  "questionAudio": "/eiken/audio/el-g2-68-q.mp3"
+ },
+ {
+  "id": "EL-G2-69",
+  "set": 7,
+  "part": "Part 2",
+  "partLabel": "パッセージ",
+  "turns": [
+   {
+    "speaker": "M",
+    "text": "Popcorn is made from a special kind of corn with a hard outer shell. Inside each kernel, there is a small amount of water and soft starch. When the kernel is heated, the water slowly turns into steam. Because the hard shell does not let the steam escape, the pressure inside keeps growing. At about 180 degrees, the shell suddenly breaks open. The starch inside expands quickly and cools in the air, becoming the white, fluffy part that we eat. Kernels that do not pop usually have a crack in the shell, so the steam escapes before enough pressure builds up.",
+    "audio": "/eiken/audio/el-g2-69-t1.mp3"
+   }
+  ],
+  "question": "Why do some popcorn kernels fail to pop?",
+  "options": [
+   "Steam escapes through a crack before enough pressure builds up.",
+   "They contain too much water inside the shell.",
+   "The starch inside them is too hard to expand.",
+   "They are heated at too high a temperature."
+  ],
+  "answer": 0,
+  "jaScript": "ポップコーンは、硬い外側の殻を持つ特別な種類のトウモロコシから作られます。各粒の中には、少量の水と柔らかいデンプンがあります。粒が熱せられると、水はゆっくりと蒸気に変わります。硬い殻は蒸気を逃がさないため、中の圧力は高まり続けます。約180度になると、殻は突然破裂します。中のデンプンは急速に膨らみ、空気中で冷えて、私たちが食べる白くふわふわした部分になります。はじけない粒は通常、殻にひびが入っているため、十分な圧力がたまる前に蒸気が逃げてしまうのです。",
+  "explanation": "殻にひびがあると、十分な圧力がたまる前に蒸気が逃げてしまうと本文にあるため、1番が正解です。",
+  "questionAudio": "/eiken/audio/el-g2-69-q.mp3"
+ },
+ {
+  "id": "EL-G2-70",
+  "set": 7,
+  "part": "Part 2",
+  "partLabel": "パッセージ",
+  "turns": [
+   {
+    "speaker": "W",
+    "text": "High in the Arctic, on a Norwegian island covered with snow, there is a vault built deep inside a mountain. It stores seeds from crops grown all over the world, including rice, wheat, and beans. The seeds are kept in cold, dry rooms so that they can survive for many years. If a war, disease, or natural disaster destroys crops in some country, seeds from the vault can be used to grow them again. The vault is like a backup copy for the world's food supply. Countries send seeds there to protect the future of farming. More than a million seed samples are now stored inside its frozen chambers.",
+    "audio": "/eiken/audio/el-g2-70-t1.mp3"
+   }
+  ],
+  "question": "What is the main purpose of the vault?",
+  "options": [
+   "To sell seeds to farmers in Norway.",
+   "To preserve seeds so crops can be restored after disasters.",
+   "To study how plants grow in snow.",
+   "To provide food for people in the Arctic."
+  ],
+  "answer": 1,
+  "jaScript": "北極圏の、雪に覆われたノルウェーの島には、山の奥深くに造られた保管庫があります。そこには、米や小麦、豆など、世界中で栽培される作物の種子が保存されています。種子は冷たく乾燥した部屋に保管され、何年も生き続けることができます。戦争や病気、自然災害によってある国の作物が失われた場合、保管庫の種子を使って再び育てることができます。この保管庫は、世界の食料供給のバックアップのようなものです。各国は農業の未来を守るために種子を送っています。現在、100万を超える異なる種子のサンプルが、凍った保管室の中に安全に保存されています。",
+  "explanation": "災害などで作物が失われたときに再び育てられるよう種子を保存するためと述べられているため、2番が正解です。",
+  "questionAudio": "/eiken/audio/el-g2-70-q.mp3"
+ }
+]

@@ -1,0 +1,236 @@
+[
+  {
+    "id": "EL-G2-51",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "Excuse me. I'd like to borrow a video camera for my class project this weekend.",
+        "audio": "/eiken/audio/el-g2-51-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "I'm sorry, but all of our cameras are being used until Wednesday. Another class is making short films.",
+        "audio": "/eiken/audio/el-g2-51-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Oh, that's a problem. My group needs to film on Thursday afternoon. Can I reserve one for then?",
+        "audio": "/eiken/audio/el-g2-51-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Yes. I'll put your name down for Thursday. Please come to this desk at lunchtime to pick it up.",
+        "audio": "/eiken/audio/el-g2-51-t4.mp3"
+      }
+    ],
+    "question": "What will the woman do on Thursday?",
+    "options": [
+      "Return a camera she borrowed.",
+      "Make a short film in class.",
+      "Pick up a reserved camera at lunchtime.",
+      "Use a camera this weekend."
+    ],
+    "answer": 2,
+    "jaScript": "女：すみません。今週末、授業のプロジェクトのためにビデオカメラを借りたいのですが。\n男：申し訳ありませんが、カメラはすべて水曜日まで使用中です。別のクラスが短編映画を作っているのです。\n女：それは困りました。私のグループは木曜日の午後に撮影する必要があります。その時に予約できますか？\n男：はい。木曜日にあなたの名前を入れておきます。昼休みにこのカウンターへ受け取りに来てください。",
+    "explanation": "カメラは水曜日まで貸出中のため、女性は木曜日の昼休みに予約したカメラを受け取ることになっているため、3番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-51-q.mp3"
+  },
+  {
+    "id": "EL-G2-52",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "Hello. I ordered a birthday cake for Saturday morning, but I'd like to change the pick-up time.",
+        "audio": "/eiken/audio/el-g2-52-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Of course. What time would you prefer instead?",
+        "audio": "/eiken/audio/el-g2-52-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "The party will start at three in the afternoon, and our refrigerator is too small for a big cake. Could I pick it up at two?",
+        "audio": "/eiken/audio/el-g2-52-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Certainly. We'll have it ready at two o'clock on Saturday. Just give your name at the counter.",
+        "audio": "/eiken/audio/el-g2-52-t4.mp3"
+      }
+    ],
+    "question": "Why does the man want to pick up the cake later?",
+    "options": [
+      "His refrigerator is too small to store it.",
+      "The bakery opens late on Saturday.",
+      "The party was moved to Sunday.",
+      "He has to work in the morning."
+    ],
+    "answer": 0,
+    "jaScript": "男：こんにちは。土曜日の朝に受け取る誕生日ケーキを注文したのですが、受け取り時間を変更したいのです。\n女：もちろんです。代わりに何時がよろしいですか？\n男：パーティーは午後3時に始まりますが、うちの冷蔵庫は大きなケーキを入れるには小さすぎるんです。2時に受け取れますか？\n女：かしこまりました。土曜日の2時に用意しておきます。カウンターでお名前をおっしゃってください。",
+    "explanation": "冷蔵庫が小さく大きなケーキを保管できないため、男性は受け取りを午後に遅らせたいため、1番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-52-q.mp3"
+  },
+  {
+    "id": "EL-G2-53",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "Ken, are we still studying together at the library on Sunday morning?",
+        "audio": "/eiken/audio/el-g2-53-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "I checked the library website. It will be closed on Sunday for repairs to the air conditioning.",
+        "audio": "/eiken/audio/el-g2-53-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Then how about the community center near the station? It has quiet study rooms, and we don't need to book one.",
+        "audio": "/eiken/audio/el-g2-53-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Good idea. Let's meet there at ten. I'll bring the practice tests, and you bring your notes.",
+        "audio": "/eiken/audio/el-g2-53-t4.mp3"
+      }
+    ],
+    "question": "Where will the two students study on Sunday?",
+    "options": [
+      "At the school library.",
+      "Near the station entrance.",
+      "At Ken's house.",
+      "At the community center."
+    ],
+    "answer": 3,
+    "jaScript": "女：ケン、日曜日の午前中に図書館で一緒に勉強する予定はそのまま？\n男：図書館のウェブサイトを確認したよ。日曜日はエアコンの修理で休館だって。\n女：じゃあ、駅の近くの公民館はどう？静かな学習室があって、予約もいらないよ。\n男：いいね。10時にそこで会おう。僕が練習問題を持っていくから、君はノートを持ってきて。",
+    "explanation": "図書館が日曜日に休館するため、二人は駅近くの公民館で勉強することに決めたため、4番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-53-q.mp3"
+  },
+  {
+    "id": "EL-G2-54",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "Good afternoon. I dropped my glasses yesterday, and one lens is badly scratched.",
+        "audio": "/eiken/audio/el-g2-54-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Let me check. The frame is fine, so we only need to replace the scratched lens.",
+        "audio": "/eiken/audio/el-g2-54-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "How long will that take? I need them for driving.",
+        "audio": "/eiken/audio/el-g2-54-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "The new lens will be ready on Friday. Until then, please wear your old pair, especially when you drive.",
+        "audio": "/eiken/audio/el-g2-54-t4.mp3"
+      }
+    ],
+    "question": "What does the woman tell the man to do until Friday?",
+    "options": [
+      "Stop driving completely.",
+      "Wear his old glasses.",
+      "Buy a new frame.",
+      "Leave his glasses at the shop."
+    ],
+    "answer": 1,
+    "jaScript": "男：こんにちは。昨日眼鏡を落としてしまって、片方のレンズにひどい傷がついたんです。\n女：確認しますね。フレームは大丈夫なので、傷ついたレンズだけ交換すればよいです。\n男：どのくらいかかりますか？運転に必要なんです。\n女：新しいレンズは金曜日にできます。それまでは、特に運転するときは古い眼鏡をかけてください。",
+    "explanation": "新しいレンズが金曜日にできるまで、古い眼鏡をかけるよう言われているため、2番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-54-q.mp3"
+  },
+  {
+    "id": "EL-G2-55",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "Are you joining the beach clean-up this Saturday? Volunteers meet at the station at eight.",
+        "audio": "/eiken/audio/el-g2-55-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Yes, I signed up yesterday. The notice said bags would be provided. Should I bring anything else?",
+        "audio": "/eiken/audio/el-g2-55-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Please bring your own gloves. The group has only a few pairs, and they may run out.",
+        "audio": "/eiken/audio/el-g2-55-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "All right. I'll bring gloves and a water bottle. If it rains, I'll check the group's website before leaving.",
+        "audio": "/eiken/audio/el-g2-55-t4.mp3"
+      }
+    ],
+    "question": "What does the woman ask the man to bring?",
+    "options": [
+      "Plastic bags for trash.",
+      "A sign-up form.",
+      "His own gloves.",
+      "A raincoat."
+    ],
+    "answer": 2,
+    "jaScript": "女：今週土曜日の海岸清掃に参加しますか？ボランティアは8時に駅に集合します。\n男：はい、昨日申し込みました。お知らせには袋は用意されるとありました。他に何か持っていくべきですか？\n女：自分の手袋を持ってきてください。団体には数組しかなく、足りなくなるかもしれません。\n男：分かりました。手袋と水筒を持っていきます。雨が降ったら、出かける前に団体のウェブサイトを確認します。",
+    "explanation": "団体の手袋が少ないため、女性は男性に自分の手袋を持ってくるよう頼んでいるため、3番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-55-q.mp3"
+  },
+  {
+    "id": "EL-G2-56",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "Hello. I'd like to join the Saturday morning yoga class at this gym.",
+        "audio": "/eiken/audio/el-g2-56-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "I'm sorry, but that class is already full. We have a waiting list of five people.",
+        "audio": "/eiken/audio/el-g2-56-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "I see. Is there another class on Saturday? I want to exercise before work.",
+        "audio": "/eiken/audio/el-g2-56-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "There's a stretching class at nine. It still has places, so I can sign you up for that one today.",
+        "audio": "/eiken/audio/el-g2-56-t4.mp3"
+      }
+    ],
+    "question": "What will the man do?",
+    "options": [
+      "Sign up for the stretching class.",
+      "Join the waiting list for yoga.",
+      "Work at the gym on Saturday.",
+      "Take a class on Sunday morning."
+    ],
+    "answer": 0,
+    "jaScript": "男：こんにちは。このジムの土曜日の朝のヨガクラスに参加したいのですが。\n女：申し訳ありませんが、そのクラスはすでに満員です。5人のキャンセル待ちがいます。\n男：そうですか。土曜日に別のクラスはありますか？仕事の前に運動したいんです。\n女：9時からストレッチクラスがあります。まだ空きがあるので、今日そちらに申し込めますよ。",
+    "explanation": "ヨガクラスが満員で、男性は空きのある9時のストレッチクラスに申し込む流れになっているため、1番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-56-q.mp3"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "EL-P1-57",
+    "set": 6,
+    "part": "Part 2",
+    "partLabel": "パッセージ",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "Cities are often several degrees warmer than the countryside around them, a phenomenon known as the urban heat island effect. Concrete and asphalt absorb heat during the day and release it slowly at night, while tall buildings block cooling winds. To reduce this effect, some cities are planting more trees, which provide shade and cool the air as water evaporates from their leaves. Others require new buildings to have light-colored or plant-covered roofs that reflect sunlight instead of absorbing it. Such measures can lower temperatures and reduce the energy needed for air conditioning.",
+        "audio": "/eiken/audio/el-p1-57-t1.mp3"
+      }
+    ],
+    "question": "How do trees help cool cities, according to the passage?",
+    "options": [
+      "They provide shade and release water vapor.",
+      "They block heat from concrete roads.",
+      "They absorb noise from tall buildings.",
+      "They reflect sunlight like light roofs."
+    ],
+    "answer": 0,
+    "jaScript": "都市は周囲の田舎より数度暖かいことが多く、この現象はヒートアイランド現象として知られています。コンクリートやアスファルトは日中に熱を吸収し、夜にゆっくり放出します。一方、高層ビルは涼しい風を遮ります。この影響を減らすため、一部の都市では木を増やしています。木は日陰を作り、葉から水が蒸発する際に空気を冷やします。他の都市では、新しい建物に、太陽光を吸収せず反射する明るい色の屋根や植物で覆われた屋根を義務づけています。こうした対策は気温を下げ、冷房に必要なエネルギーを減らすことができます。",
+    "explanation": "木は日陰を作り、葉からの蒸発で空気を冷やすと述べられているため、1番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-57-q.mp3"
+  },
+  {
+    "id": "EL-P1-58",
+    "set": 6,
+    "part": "Part 2",
+    "partLabel": "パッセージ",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "Antibiotics have saved millions of lives, but their effectiveness is threatened by antibiotic resistance. When antibiotics are used too often, or when patients stop taking them before finishing the prescribed course, some bacteria survive and multiply. These resistant bacteria can then spread to other people, making infections harder and more expensive to treat. Doctors now emphasize that antibiotics do not work against viruses such as the common cold, so they should not be prescribed for viral illnesses. Using these medicines only when truly necessary helps preserve their power for future patients.",
+        "audio": "/eiken/audio/el-p1-58-t1.mp3"
+      }
+    ],
+    "question": "What contributes to antibiotic resistance?",
+    "options": [
+      "Finishing the prescribed course.",
+      "Washing hands in hospitals.",
+      "Taking antibiotics for viral illnesses.",
+      "Developing new types of antibiotics."
+    ],
+    "answer": 2,
+    "jaScript": "抗生物質は何百万もの命を救ってきましたが、その効果は薬剤耐性によって脅かされています。抗生物質が頻繁に使われすぎたり、患者が処方された期間を終える前に服用をやめたりすると、一部の細菌が生き残って増殖します。こうした耐性菌は他の人へ広がり、感染症の治療をより難しく高額にします。医師は今、抗生物質は風邪のようなウイルスには効かないため、ウイルス性の病気に処方すべきではないと強調しています。本当に必要なときだけこれらの薬を使うことが、将来の患者のためにその力を保つのに役立ちます。",
+    "explanation": "ウイルス性の病気への処方など不必要な使用が耐性菌を生むと述べられているため、3番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-58-q.mp3"
+  },
+  {
+    "id": "EL-P1-59",
+    "set": 6,
+    "part": "Part 2",
+    "partLabel": "パッセージ",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "Deep beneath the ocean, where no sunlight can reach, strange communities of animals thrive around hydrothermal vents. These vents release water heated by magma below the sea floor, rich in chemicals such as hydrogen sulfide. Instead of depending on sunlight for energy, bacteria around the vents convert these chemicals into food through a process called chemosynthesis. Tube worms, crabs, and shrimp feed on these bacteria or on each other. The discovery of such ecosystems in the late 1970s changed scientists' understanding of where life can exist, suggesting it might also survive in dark oceans on other planets.",
+        "audio": "/eiken/audio/el-p1-59-t1.mp3"
+      }
+    ],
+    "question": "How do bacteria near hydrothermal vents produce food?",
+    "options": [
+      "By using sunlight that reaches the sea floor.",
+      "By eating tube worms and shrimp.",
+      "By absorbing heat from magma directly.",
+      "By converting chemicals from the vents."
+    ],
+    "answer": 3,
+    "jaScript": "太陽光が届かない海の深い底では、熱水噴出孔の周りに奇妙な動物の群集が繁栄しています。これらの噴出孔は、海底の下のマグマで熱せられ、硫化水素などの化学物質を豊富に含む水を放出します。噴出孔の周りの細菌は、エネルギー源として太陽光に頼るのではなく、化学合成と呼ばれる過程でこれらの化学物質を食物に変換します。チューブワームやカニ、エビはこれらの細菌や互いを食べます。1970年代後半のこうした生態系の発見は、生命が存在できる場所についての科学者の理解を変え、他の惑星の暗い海でも生き延びられる可能性を示唆しました。",
+    "explanation": "細菌は噴出孔の化学物質を化学合成で食物に変換すると述べられているため、4番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-59-q.mp3"
+  },
+  {
+    "id": "EL-P1-60",
+    "set": 6,
+    "part": "Part 2",
+    "partLabel": "パッセージ",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "Governments increasingly use small design choices, known as nudges, to influence people's behavior without restricting their freedom. One powerful nudge is the default option: what happens if a person makes no active choice. For example, when employees are automatically enrolled in a retirement savings plan unless they opt out, far more people save than when they must sign up themselves. Similarly, countries where citizens are presumed to consent to organ donation unless they refuse tend to have higher donation rates. Critics, however, argue that such designs must be transparent so people understand how they are being influenced.",
+        "audio": "/eiken/audio/el-p1-60-t1.mp3"
+      }
+    ],
+    "question": "What is one example of a nudge mentioned in the passage?",
+    "options": [
+      "Banning unhealthy food in schools.",
+      "Automatically enrolling employees in a savings plan.",
+      "Forcing citizens to donate organs.",
+      "Charging people who do not save money."
+    ],
+    "answer": 1,
+    "jaScript": "政府は、人々の自由を制限することなく行動に影響を与えるため、「ナッジ」として知られる小さな設計上の工夫をますます利用しています。強力なナッジの一つがデフォルトの選択肢、つまり人が積極的に選ばなかった場合にどうなるかです。例えば、従業員が辞退しない限り自動的に退職貯蓄プランに加入する場合、自分で申し込まなければならない場合よりはるかに多くの人が貯蓄します。同様に、拒否しない限り市民が臓器提供に同意したとみなされる国では、提供率が高い傾向があります。ただし批判者は、人々がどのように影響を受けているか理解できるよう、こうした設計は透明でなければならないと主張しています。",
+    "explanation": "従業員を自動的に貯蓄プランに加入させることがナッジの例として挙げられているため、2番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-60-q.mp3"
+  }
+]

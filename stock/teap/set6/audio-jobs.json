@@ -1,0 +1,727 @@
+[
+ {
+  "file": "s6-l-1a-01-t1.mp3",
+  "voice": "W",
+  "text": "Excuse me, I was supposed to pick up a package here tomorrow, but I have to go out of town. Can I change the pickup day?"
+ },
+ {
+  "file": "s6-l-1a-01-t2.mp3",
+  "voice": "M",
+  "text": "Of course. We can keep the package here for up to seven days. Which day would you like to come instead?"
+ },
+ {
+  "file": "s6-l-1a-01-t3.mp3",
+  "voice": "W",
+  "text": "I was thinking of Friday, but I have classes until late that day. Is Saturday morning all right?"
+ },
+ {
+  "file": "s6-l-1a-01-t4.mp3",
+  "voice": "M",
+  "text": "Saturday is fine. Please bring the pickup number we sent to your phone, and some ID."
+ },
+ {
+  "file": "s6-l-1a-01-t5.mp3",
+  "voice": "W",
+  "text": "I have the number saved. Do I need to pay anything extra for the change?"
+ },
+ {
+  "file": "s6-l-1a-01-t6.mp3",
+  "voice": "M",
+  "text": "No, there is no extra charge. We will keep your package until Saturday morning."
+ },
+ {
+  "file": "s6-l-1a-01-q.mp3",
+  "voice": "M",
+  "text": "Question. When will the woman pick up her package?"
+ },
+ {
+  "file": "s6-l-1a-02-t1.mp3",
+  "voice": "M",
+  "text": "Hello, I come to this museum quite often. Could you tell me about the annual pass?"
+ },
+ {
+  "file": "s6-l-1a-02-t2.mp3",
+  "voice": "W",
+  "text": "Certainly. The regular annual pass is 6,000 yen, but students can buy it for 4,000 yen with a student card."
+ },
+ {
+  "file": "s6-l-1a-02-t3.mp3",
+  "voice": "M",
+  "text": "That's good. A single ticket is 1,200 yen, so if I come four times, the pass is already cheaper."
+ },
+ {
+  "file": "s6-l-1a-02-t4.mp3",
+  "voice": "W",
+  "text": "Exactly. The pass also lets you enter special exhibitions, which normally cost extra."
+ },
+ {
+  "file": "s6-l-1a-02-t5.mp3",
+  "voice": "M",
+  "text": "Then I'll buy the student pass. Here is my student card."
+ },
+ {
+  "file": "s6-l-1a-02-t6.mp3",
+  "voice": "W",
+  "text": "Thank you. Your pass is valid for one year from today, and you can use it from your next visit."
+ },
+ {
+  "file": "s6-l-1a-02-q.mp3",
+  "voice": "M",
+  "text": "Question. How much will the man pay for the annual pass?"
+ },
+ {
+  "file": "s6-l-1a-03-t1.mp3",
+  "voice": "W",
+  "text": "Hi, I'm going skiing this weekend for the first time. I'd like to rent skis and boots."
+ },
+ {
+  "file": "s6-l-1a-03-t2.mp3",
+  "voice": "M",
+  "text": "Welcome. For beginners, we recommend the standard set, which is 3,500 yen a day. The premium set is 5,000 yen, but it is mainly for advanced skiers."
+ },
+ {
+  "file": "s6-l-1a-03-t3.mp3",
+  "voice": "W",
+  "text": "I'll take the standard set, then. Do you also rent ski wear?"
+ },
+ {
+  "file": "s6-l-1a-03-t4.mp3",
+  "voice": "M",
+  "text": "Yes, wear is 2,000 yen a day. But this weekend, if you rent for two days, the wear is half price."
+ },
+ {
+  "file": "s6-l-1a-03-t5.mp3",
+  "voice": "W",
+  "text": "I'm only going for one day on Saturday, so I'll just rent the wear at the normal price."
+ },
+ {
+  "file": "s6-l-1a-03-t6.mp3",
+  "voice": "M",
+  "text": "Understood. The standard set and wear for Saturday. Please pick them up after eight in the morning."
+ },
+ {
+  "file": "s6-l-1a-03-q.mp3",
+  "voice": "M",
+  "text": "Question. Which set will the woman rent?"
+ },
+ {
+  "file": "s6-l-1a-04-t1.mp3",
+  "voice": "M",
+  "text": "Hello, I'd like to have our piano tuned. It hasn't been tuned for three years."
+ },
+ {
+  "file": "s6-l-1a-04-t2.mp3",
+  "voice": "W",
+  "text": "Thank you for calling. A regular tuning takes about two hours and costs 12,000 yen. When would be convenient for you?"
+ },
+ {
+  "file": "s6-l-1a-04-t3.mp3",
+  "voice": "M",
+  "text": "Could you come this Sunday morning? My sister has a recital the following week."
+ },
+ {
+  "file": "s6-l-1a-04-t4.mp3",
+  "voice": "W",
+  "text": "I'm afraid Sunday is fully booked. We have an opening on Saturday afternoon, or next Monday morning."
+ },
+ {
+  "file": "s6-l-1a-04-t5.mp3",
+  "voice": "M",
+  "text": "Monday is too close to the recital, so Saturday afternoon is better. What time?"
+ },
+ {
+  "file": "s6-l-1a-04-t6.mp3",
+  "voice": "W",
+  "text": "Our tuner will arrive at two o'clock on Saturday. Please make sure the room is quiet during the tuning."
+ },
+ {
+  "file": "s6-l-1a-04-q.mp3",
+  "voice": "M",
+  "text": "Question. When will the piano be tuned?"
+ },
+ {
+  "file": "s6-l-1a-05-t1.mp3",
+  "voice": "W",
+  "text": "Excuse me, I dropped my phone and cracked the screen. Can you repair it today?"
+ },
+ {
+  "file": "s6-l-1a-05-t2.mp3",
+  "voice": "M",
+  "text": "Let me check the model. Yes, we have the part in stock. The repair takes about forty minutes and costs 9,800 yen."
+ },
+ {
+  "file": "s6-l-1a-05-t3.mp3",
+  "voice": "W",
+  "text": "Forty minutes is fine. Will my photos and data stay on the phone?"
+ },
+ {
+  "file": "s6-l-1a-05-t4.mp3",
+  "voice": "M",
+  "text": "In most cases, yes. But to be safe, we recommend making a backup before the repair, if you can."
+ },
+ {
+  "file": "s6-l-1a-05-t5.mp3",
+  "voice": "W",
+  "text": "I backed up my phone last night, so that's fine. Please go ahead."
+ },
+ {
+  "file": "s6-l-1a-05-t6.mp3",
+  "voice": "M",
+  "text": "Thank you. Please come back in forty minutes. We'll also put on a new protective film for free."
+ },
+ {
+  "file": "s6-l-1a-05-q.mp3",
+  "voice": "M",
+  "text": "Question. What did the woman do last night?"
+ },
+ {
+  "file": "s6-l-1a-06-t1.mp3",
+  "voice": "M",
+  "text": "Hello, I've never done yoga before, but I'd like to try a trial lesson."
+ },
+ {
+  "file": "s6-l-1a-06-t2.mp3",
+  "voice": "W",
+  "text": "Welcome. Trial lessons are held on Wednesday evenings and Sunday mornings. The trial fee is 1,000 yen."
+ },
+ {
+  "file": "s6-l-1a-06-t3.mp3",
+  "voice": "M",
+  "text": "I work part-time on Wednesday evenings, so Sunday morning would be better. What should I bring?"
+ },
+ {
+  "file": "s6-l-1a-06-t4.mp3",
+  "voice": "W",
+  "text": "Just comfortable clothes and a towel. We lend yoga mats for free during the trial."
+ },
+ {
+  "file": "s6-l-1a-06-t5.mp3",
+  "voice": "M",
+  "text": "That's helpful. If I decide to join after the trial, how much is the monthly fee?"
+ },
+ {
+  "file": "s6-l-1a-06-t6.mp3",
+  "voice": "W",
+  "text": "It's 7,000 yen a month for unlimited lessons. But please decide after you try it on Sunday."
+ },
+ {
+  "file": "s6-l-1a-06-q.mp3",
+  "voice": "M",
+  "text": "Question. Why does the man choose the Sunday morning lesson?"
+ },
+ {
+  "file": "s6-l-1a-07-t1.mp3",
+  "voice": "W",
+  "text": "Hi, I'd like to print some photos from my trip. I have about fifty photos on my phone."
+ },
+ {
+  "file": "s6-l-1a-07-t2.mp3",
+  "voice": "M",
+  "text": "Of course. Standard prints are 40 yen each. If you print fifty or more, the price drops to 30 yen each."
+ },
+ {
+  "file": "s6-l-1a-07-t3.mp3",
+  "voice": "W",
+  "text": "Then printing all fifty would be 1,500 yen. How long will it take?"
+ },
+ {
+  "file": "s6-l-1a-07-t4.mp3",
+  "voice": "M",
+  "text": "For fifty prints, about one hour. You can also order a photo book, but that takes five days."
+ },
+ {
+  "file": "s6-l-1a-07-t5.mp3",
+  "voice": "W",
+  "text": "I need them for a party tonight, so I'll just take the prints today. I'll think about the photo book later."
+ },
+ {
+  "file": "s6-l-1a-07-t6.mp3",
+  "voice": "M",
+  "text": "Understood. Please choose the photos on that machine, and they'll be ready in one hour."
+ },
+ {
+  "file": "s6-l-1a-07-q.mp3",
+  "voice": "M",
+  "text": "Question. How much will the woman pay for the prints?"
+ },
+ {
+  "file": "s6-l-1a-08-t1.mp3",
+  "voice": "M",
+  "text": "Hello, I ride my bicycle to the station every day. I'd like a monthly contract for this bicycle parking area."
+ },
+ {
+  "file": "s6-l-1a-08-t2.mp3",
+  "voice": "W",
+  "text": "Certainly. A monthly contract is 2,000 yen. If you pay for six months at once, it's 10,000 yen, so you save 2,000 yen."
+ },
+ {
+  "file": "s6-l-1a-08-t3.mp3",
+  "voice": "M",
+  "text": "That's a good deal, but I'm moving to another city in three months for an exchange program."
+ },
+ {
+  "file": "s6-l-1a-08-t4.mp3",
+  "voice": "W",
+  "text": "Then the monthly contract is better for you, because we cannot refund the six-month plan."
+ },
+ {
+  "file": "s6-l-1a-08-t5.mp3",
+  "voice": "M",
+  "text": "I'll take the monthly contract for now. What do I need to sign up?"
+ },
+ {
+  "file": "s6-l-1a-08-t6.mp3",
+  "voice": "W",
+  "text": "Please fill in this form and show me your ID. Your sticker will be ready today."
+ },
+ {
+  "file": "s6-l-1a-08-q.mp3",
+  "voice": "M",
+  "text": "Question. Why does the man choose the monthly contract?"
+ },
+ {
+  "file": "s6-l-1a-09-t1.mp3",
+  "voice": "W",
+  "text": "Hi, I'd like to join the university choir. I heard there is an audition."
+ },
+ {
+  "file": "s6-l-1a-09-t2.mp3",
+  "voice": "M",
+  "text": "Yes, auditions are next Tuesday and Thursday. You need to sing one song of your choice, without accompaniment."
+ },
+ {
+  "file": "s6-l-1a-09-t3.mp3",
+  "voice": "W",
+  "text": "I have a class on Tuesday evening. Can I come on Thursday instead?"
+ },
+ {
+  "file": "s6-l-1a-09-t4.mp3",
+  "voice": "M",
+  "text": "Thursday is fine. Please sign up on this sheet and choose a time between five and seven."
+ },
+ {
+  "file": "s6-l-1a-09-t5.mp3",
+  "voice": "W",
+  "text": "I'll take six o'clock. Should I bring anything with me?"
+ },
+ {
+  "file": "s6-l-1a-09-t6.mp3",
+  "voice": "M",
+  "text": "Just your student card. We practice every Monday and Thursday, so please check your schedule before the audition."
+ },
+ {
+  "file": "s6-l-1a-09-q.mp3",
+  "voice": "M",
+  "text": "Question. What must the woman do at the audition?"
+ },
+ {
+  "file": "s6-l-1a-10-t1.mp3",
+  "voice": "M",
+  "text": "Hello, I'd like to book a harvesting experience at your farm this weekend. What can we pick now?"
+ },
+ {
+  "file": "s6-l-1a-10-t2.mp3",
+  "voice": "W",
+  "text": "Thank you for calling. Strawberries are finished, but tomatoes and cucumbers are ready now. The experience is 1,800 yen per person."
+ },
+ {
+  "file": "s6-l-1a-10-t3.mp3",
+  "voice": "M",
+  "text": "My little sister loves tomatoes, so that's perfect. There will be three of us, including my mother."
+ },
+ {
+  "file": "s6-l-1a-10-t4.mp3",
+  "voice": "W",
+  "text": "Children under ten are half price. How old is your sister?"
+ },
+ {
+  "file": "s6-l-1a-10-t5.mp3",
+  "voice": "M",
+  "text": "She is eight, so she is half price. Can we come on Sunday at ten?"
+ },
+ {
+  "file": "s6-l-1a-10-t6.mp3",
+  "voice": "W",
+  "text": "Sunday at ten is available. Please wear clothes that can get dirty, and bring a bag for the vegetables."
+ },
+ {
+  "file": "s6-l-1a-10-q.mp3",
+  "voice": "M",
+  "text": "Question. What will the family pick at the farm?"
+ },
+ {
+  "file": "s6-l-1b-11-t1.mp3",
+  "voice": "M",
+  "text": "When an earthquake happens, two kinds of waves travel through the ground. The first wave, called the P-wave, moves quickly but causes only small shaking. The second wave, the S-wave, moves more slowly but brings the strong shaking that damages buildings. Earthquake early warning systems use this difference in speed. Sensors near the center of the earthquake detect the fast P-wave and immediately send an alert by radio, which travels far faster than either wave. This gives people farther away a few seconds, or sometimes tens of seconds, to prepare before the strong shaking arrives. The warning cannot stop the earthquake, but even a few seconds can be enough to stop a train or move away from falling objects."
+ },
+ {
+  "file": "s6-l-1b-11-q.mp3",
+  "voice": "M",
+  "text": "Question. How does the early warning system give people time to prepare?"
+ },
+ {
+  "file": "s6-l-1b-12-t1.mp3",
+  "voice": "W",
+  "text": "Origami, the art of folding paper, developed in Japan over several centuries. Paper was once expensive, so early origami was used mainly for ceremonies and gifts among wealthy families, rather than as a children's game. By the Edo period, cheaper paper allowed ordinary people to enjoy folding, and instruction books showing how to make cranes, boats, and flowers were published. In the twentieth century, a Japanese artist named Akira Yoshizawa created a system of symbols, such as arrows and dotted lines, to show folding steps. Thanks to this system, people anywhere in the world could follow origami instructions without reading Japanese, and origami spread internationally. Today, origami ideas are even used in engineering, for example to fold solar panels on satellites."
+ },
+ {
+  "file": "s6-l-1b-12-q.mp3",
+  "voice": "M",
+  "text": "Question. Why did origami spread around the world in the twentieth century?"
+ },
+ {
+  "file": "s6-l-1b-13-t1.mp3",
+  "voice": "W",
+  "text": "Welcome to Introduction to Psychology. In this course, we will ask how the mind works and why people behave the way they do. In the first half of the term, we will study memory, learning, and perception, with simple experiments you can try in class. In the second half, we will look at personality and social psychology, including why people follow groups. Your grade will be based on a midterm report, a final exam, and participation in two online surveys. Please note that the surveys are anonymous, and your answers will never affect your grade. The textbook is available online for free, so you do not need to buy a paper copy unless you prefer one."
+ },
+ {
+  "file": "s6-l-1b-13-q.mp3",
+  "voice": "M",
+  "text": "Question. What does the teacher say about the online surveys?"
+ },
+ {
+  "file": "s6-l-1b-14-t1.mp3",
+  "voice": "M",
+  "text": "Announcement. The university astronomy club will hold a star-watching event on the roof of the science building on Friday, November 14th, from seven to nine in the evening. Club members will set up telescopes so that visitors can see Saturn and its rings, as well as the craters of the moon. Admission is free, and no reservation is needed. However, if the sky is cloudy, the event will be cancelled, and a notice will be posted on the club's social media page by five o'clock. Please wear warm clothes, because the roof is windy at night. Hot drinks will be sold near the entrance for 200 yen."
+ },
+ {
+  "file": "s6-l-1b-14-q.mp3",
+  "voice": "M",
+  "text": "Question. What will happen if the sky is cloudy on the day of the event?"
+ },
+ {
+  "file": "s6-l-1b-15-t1.mp3",
+  "voice": "W",
+  "text": "How is honey made? A worker bee flies from flower to flower, collecting a sweet liquid called nectar with its long tongue. The nectar is stored in a special stomach, where enzymes begin to break down its sugars. Back at the hive, the bee passes the nectar to other bees, mouth to mouth, and each time more water is removed. Finally, the bees place the thick liquid into honeycomb cells and fan it with their wings to dry it further. When the water content falls below about twenty percent, the honey is ready, and the bees seal the cell with wax. A single bee produces only about one twelfth of a teaspoon of honey in its whole life, so every spoonful represents the work of many bees."
+ },
+ {
+  "file": "s6-l-1b-15-q.mp3",
+  "voice": "M",
+  "text": "Question. Why do bees fan the honey with their wings?"
+ },
+ {
+  "file": "s6-l-1b-16-t1.mp3",
+  "voice": "M",
+  "text": "Before printing, every book had to be copied by hand, so books were rare and extremely expensive. In China, printers carved whole pages into wooden blocks and pressed them onto paper, a method used for centuries. In the fifteenth century, Johannes Gutenberg in Germany developed a system using movable metal letters that could be rearranged to print different pages. This made it possible to print hundreds of copies quickly and cheaply. As books became affordable, ideas spread faster across Europe, and literacy gradually increased. Interestingly, Gutenberg himself did not become rich from his invention; he lost money in a legal dispute. But his printing press changed the way knowledge was shared, in a way that some historians compare to the arrival of the internet."
+ },
+ {
+  "file": "s6-l-1b-16-q.mp3",
+  "voice": "M",
+  "text": "Question. What was new about Gutenberg's printing system?"
+ },
+ {
+  "file": "s6-l-1b-17-t1.mp3",
+  "voice": "W",
+  "text": "Fermented foods, such as miso, yogurt, kimchi, and natto, have been eaten for centuries, long before people understood why they were useful. Fermentation happens when helpful bacteria or yeast break down sugars in food, producing acids that prevent harmful bacteria from growing. This is why fermented foods keep longer without refrigeration. Recent research suggests that these helpful bacteria may also support the health of our intestines, where a huge community of bacteria lives. However, scientists warn that the effects differ from person to person, and fermented foods are not medicine. Eating a variety of foods, including fermented ones, is probably more important than relying on any single product."
+ },
+ {
+  "file": "s6-l-1b-17-q.mp3",
+  "voice": "M",
+  "text": "Question. Why do fermented foods keep longer without refrigeration?"
+ },
+ {
+  "file": "s6-l-1b-18-t1.mp3",
+  "voice": "M",
+  "text": "Announcement. The university choir will give its annual concert on Sunday, December 7th, at three in the afternoon in the main hall. This year, sixty members will perform songs from Japan, Germany, and Brazil, including a piece written by a student in the music department. Tickets are 800 yen for students and 1,200 yen for the general public, and they can be bought at the student center or at the door. Please note that the doors will open thirty minutes before the concert, and latecomers will be asked to wait until the first song ends. Photography during the performance is not allowed, but the choir will post an official video online the following week."
+ },
+ {
+  "file": "s6-l-1b-18-q.mp3",
+  "voice": "M",
+  "text": "Question. What will happen to people who arrive after the concert starts?"
+ },
+ {
+  "file": "s6-l-1b-19-t1.mp3",
+  "voice": "W",
+  "text": "Welcome to the study of Japanese dialects. Many students think dialects are simply incorrect versions of standard Japanese, but linguists see them differently. Each dialect has its own grammar, sounds, and history, and it preserves words that have disappeared from the standard language. In this course, we will listen to recordings from different regions and compare how the same meaning is expressed. For your final project, you will interview a speaker of a dialect, perhaps a grandparent or a person from your hometown, and analyze one feature of their speech. Please remember to ask for permission before recording anyone. There is no midterm exam; the project and weekly short quizzes will decide your grade."
+ },
+ {
+  "file": "s6-l-1b-19-q.mp3",
+  "voice": "M",
+  "text": "Question. What must students do before recording a dialect speaker?"
+ },
+ {
+  "file": "s6-l-1b-20-t1.mp3",
+  "voice": "M",
+  "text": "Announcement. To help students and visitors enjoy the cherry blossoms on campus, the university has prepared a free cherry blossom map. The map shows the best viewing spots, including the old trees near the main gate and the quiet path behind the library, as well as the expected flowering dates for each area. Maps are available at the information desk in the main building and at the library entrance from today until the end of April. An online version with photographs can also be downloaded from the university website. Please remember that picnics are allowed on the central lawn, but please take all your trash home with you, and do not climb the trees or break branches."
+ },
+ {
+  "file": "s6-l-1b-20-q.mp3",
+  "voice": "M",
+  "text": "Question. Where can people get the cherry blossom map?"
+ },
+ {
+  "file": "s6-l-1c-21-t1.mp3",
+  "voice": "W",
+  "text": "Let me explain how this year's club budget was divided among four groups of clubs. Sports clubs received the largest share, 1,800,000 yen. Culture clubs came next with 1,400,000 yen. Music clubs received 900,000 yen, and volunteer clubs received the smallest amount, 600,000 yen."
+ },
+ {
+  "file": "s6-l-1c-22-t1.mp3",
+  "voice": "M",
+  "text": "Here are the average monthly temperatures in our city for the first half of this year. January was the coldest month, at 5 degrees. February rose slightly to 6 degrees, and March reached 10 degrees. April was 15 degrees, May climbed to 20 degrees, and June was the warmest of these months, at 24 degrees."
+ },
+ {
+  "file": "s6-l-1c-23-t1.mp3",
+  "voice": "W",
+  "text": "We asked students about their favorite lunch at the cafeteria. Rice bowls were the most popular, chosen by 340 students. Sandwiches came second with 260 students. Pasta was chosen by 210 students, and salads were the least popular choice, with 150 students."
+ },
+ {
+  "file": "s6-l-1c-24-t1.mp3",
+  "voice": "M",
+  "text": "Let me report the number of books borrowed from the university library each month this spring. In March, students borrowed 4,800 books. April jumped to 6,200 as the new term began. May was even busier, with 6,900 books. In June, borrowing fell to 5,700, and in July it rose again to 7,400 as students prepared their final reports."
+ },
+ {
+  "file": "s6-l-1c-25-t1.mp3",
+  "voice": "W",
+  "text": "Here is the age breakdown of participants at last month's community event. People in their twenties made up the largest group, at 35 percent. Those in their thirties accounted for 28 percent. Participants in their forties were 22 percent, and people aged fifty and over made up the remaining 15 percent."
+ },
+ {
+  "file": "s6-l-2a-set1-t1.mp3",
+  "voice": "W",
+  "text": "Excuse me, I'd like to apply for the exchange program in Canada next year. What do I need to prepare?"
+ },
+ {
+  "file": "s6-l-2a-set1-t2.mp3",
+  "voice": "M",
+  "text": "You need an application form, a transcript of your grades, and an English test score. The deadline is the end of October."
+ },
+ {
+  "file": "s6-l-2a-set1-t3.mp3",
+  "voice": "W",
+  "text": "I took an English test last spring. Can I use that score, or do I need a new one?"
+ },
+ {
+  "file": "s6-l-2a-set1-t4.mp3",
+  "voice": "M",
+  "text": "Scores are valid for two years, so last spring's score is fine. But your grade average must be above 3.0."
+ },
+ {
+  "file": "s6-l-2a-set1-t5.mp3",
+  "voice": "W",
+  "text": "My average is 3.2, so that should be all right. Is there an interview as well?"
+ },
+ {
+  "file": "s6-l-2a-set1-t6.mp3",
+  "voice": "M",
+  "text": "Yes, applicants who pass the document screening will have an interview in November, partly in English."
+ },
+ {
+  "file": "s6-l-2a-set1-t7.mp3",
+  "voice": "W",
+  "text": "I see. If I'm accepted, when would I leave for Canada?"
+ },
+ {
+  "file": "s6-l-2a-set1-t8.mp3",
+  "voice": "M",
+  "text": "The program starts in September next year and lasts for one academic year. Scholarships are available for about half of the students."
+ },
+ {
+  "file": "s6-l-2a-set1-t9.mp3",
+  "voice": "W",
+  "text": "That would help a lot. How can I apply for the scholarship?"
+ },
+ {
+  "file": "s6-l-2a-set1-t10.mp3",
+  "voice": "M",
+  "text": "You apply for it together with the exchange application, using the same form. Please submit everything by the end of October."
+ },
+ {
+  "file": "s6-l-2a-set2-t1.mp3",
+  "voice": "M",
+  "text": "Our neighborhood festival is in August. The town office asked our university to send volunteers again this year."
+ },
+ {
+  "file": "s6-l-2a-set2-t2.mp3",
+  "voice": "W",
+  "text": "Last year we sent twenty students, but the food stalls were short of helpers in the evening. We should recruit thirty this time."
+ },
+ {
+  "file": "s6-l-2a-set2-t3.mp3",
+  "voice": "M",
+  "text": "Thirty sounds good. What jobs will the volunteers do?"
+ },
+ {
+  "file": "s6-l-2a-set2-t4.mp3",
+  "voice": "W",
+  "text": "Mainly helping at food stalls, guiding visitors, and cleaning up after the fireworks. The cleanup is the hardest part, because it finishes after ten."
+ },
+ {
+  "file": "s6-l-2a-set2-t5.mp3",
+  "voice": "M",
+  "text": "Then let's ask senior students to take the cleanup shift, since first-year students may have to catch early trains home."
+ },
+ {
+  "file": "s6-l-2a-set2-t6.mp3",
+  "voice": "W",
+  "text": "Good idea. The town office will provide lunch and a festival T-shirt for every volunteer."
+ },
+ {
+  "file": "s6-l-2a-set2-t7.mp3",
+  "voice": "M",
+  "text": "That will help us recruit. When should we start taking applications?"
+ },
+ {
+  "file": "s6-l-2a-set2-t8.mp3",
+  "voice": "W",
+  "text": "From next Monday, through the student center. We need to send the final list to the town office by the end of July."
+ },
+ {
+  "file": "s6-l-2a-set2-t9.mp3",
+  "voice": "M",
+  "text": "I'll make a poster this weekend. Should we hold a meeting before the festival?"
+ },
+ {
+  "file": "s6-l-2a-set2-t10.mp3",
+  "voice": "W",
+  "text": "Yes, let's hold a short briefing in the first week of August so everyone knows their shift and meeting place."
+ },
+ {
+  "file": "s6-l-2a-set3-t1.mp3",
+  "voice": "M",
+  "text": "Professor Sato, thank you for seeing me. I'm interested in the summer internship in your laboratory."
+ },
+ {
+  "file": "s6-l-2a-set3-t2.mp3",
+  "voice": "W",
+  "text": "I'm glad to hear that. The internship runs for four weeks in August, and interns help with our water quality survey."
+ },
+ {
+  "file": "s6-l-2a-set3-t3.mp3",
+  "voice": "M",
+  "text": "I took your environmental science class last term and enjoyed the fieldwork. Do I need any special skills?"
+ },
+ {
+  "file": "s6-l-2a-set3-t4.mp3",
+  "voice": "W",
+  "text": "Basic data analysis with a spreadsheet is enough. We will teach you how to use the measuring equipment in the first week."
+ },
+ {
+  "file": "s6-l-2a-set3-t5.mp3",
+  "voice": "M",
+  "text": "I can use spreadsheets. How many interns will you accept?"
+ },
+ {
+  "file": "s6-l-2a-set3-t6.mp3",
+  "voice": "W",
+  "text": "Only three students, because the laboratory is small. Selection is based on a short essay and an interview."
+ },
+ {
+  "file": "s6-l-2a-set3-t7.mp3",
+  "voice": "M",
+  "text": "When is the essay due?"
+ },
+ {
+  "file": "s6-l-2a-set3-t8.mp3",
+  "voice": "W",
+  "text": "Please submit it by June 20th. In the essay, explain what you want to learn, not just what you have studied."
+ },
+ {
+  "file": "s6-l-2a-set3-t9.mp3",
+  "voice": "M",
+  "text": "I understand. Is the internship paid?"
+ },
+ {
+  "file": "s6-l-2a-set3-t10.mp3",
+  "voice": "W",
+  "text": "There is no salary, but we cover your travel costs to the survey sites and provide lunch on fieldwork days."
+ },
+ {
+  "file": "s6-l-2b-set1-t1.mp3",
+  "voice": "M",
+  "text": "Today in geology, we will read the story written in rocks. High in the mountains of many countries, scientists have found fossils of seashells and fish. How did creatures of the sea come to rest on top of mountains, far from any ocean?"
+ },
+ {
+  "file": "s6-l-2b-set1-t2.mp3",
+  "voice": "M",
+  "text": "The answer begins with an ancient sea. Hundreds of millions of years ago, areas that are now dry land lay under shallow water. When sea creatures died, their shells and bones sank to the sea floor and were slowly buried by sand and mud. Over immense periods of time, the pressure of the layers above turned this sediment into rock, preserving the remains inside as fossils."
+ },
+ {
+  "file": "s6-l-2b-set1-t3.mp3",
+  "voice": "M",
+  "text": "Later, powerful forces inside the Earth pushed these rock layers upward. The slow collision of huge plates of rock can lift an old sea floor thousands of meters, forming mountain ranges. This is why fossils of marine animals are found in the Himalayas, the highest mountains on Earth."
+ },
+ {
+  "file": "s6-l-2b-set1-t4.mp3",
+  "voice": "M",
+  "text": "Fossils also tell us about ancient climates. If a rock layer contains fossils of coral, which grows only in warm, shallow water, we can conclude that the area was once a warm sea, even if it is cold today. By comparing fossil layers in different places, geologists can draw maps of seas and continents that no longer exist."
+ },
+ {
+  "file": "s6-l-2b-set1-t5.mp3",
+  "voice": "M",
+  "text": "Next week, we will visit the university museum to examine real fossils, including a shell found in mountains near this city. Please bring your notebooks, and think about what each fossil can tell us about the place where it was found."
+ },
+ {
+  "file": "s6-l-2b-set2-t1.mp3",
+  "voice": "W",
+  "text": "In today's economics class, we will look at two simple ideas that explain many prices around us: supply and demand. Demand means how much of a product people want to buy at a given price. Supply means how much producers are willing to sell at that price."
+ },
+ {
+  "file": "s6-l-2b-set2-t2.mp3",
+  "voice": "W",
+  "text": "In general, when the price of a product rises, demand falls, because some buyers decide the product is no longer worth the money. Please look at the chart, which shows a survey of how many cups of coffee students at a campus cafe would buy each day at different prices. At 100 yen a cup, demand was 800 cups a day. At 150 yen, it fell to 620 cups. At 200 yen, students would buy 450 cups, and at 250 yen, only 300 cups."
+ },
+ {
+  "file": "s6-l-2b-set2-t3.mp3",
+  "voice": "W",
+  "text": "Supply usually moves in the opposite direction. When prices are high, producers are eager to sell more, because each sale brings more profit. When prices are low, some producers may stop selling altogether. The market price tends to settle where supply and demand meet, so that the amount people want to buy equals the amount producers want to sell."
+ },
+ {
+  "file": "s6-l-2b-set2-t4.mp3",
+  "voice": "W",
+  "text": "However, real markets are not always so simple. If a famous athlete suddenly starts drinking a certain juice, demand may jump even though the price has not changed. Weather, fashion, and news can all shift demand or supply. Economists therefore use supply and demand as a starting point, and then examine what else is influencing the market."
+ },
+ {
+  "file": "s6-l-2b-set2-t5.mp3",
+  "voice": "W",
+  "text": "For next week, please observe one product in a shop near your home and note its price. Think about whether supply, demand, or something else best explains that price, and be ready to discuss your example in class."
+ },
+ {
+  "file": "s6-l-2b-set3-t1.mp3",
+  "voice": "M",
+  "text": "Today, we will follow the development of map making, from drawings on clay to the satellite maps on your phones. The oldest known maps were made in ancient Mesopotamia, where people carved the shapes of rivers and fields into clay tablets. These maps were not meant for travelers; they were records of who owned which land."
+ },
+ {
+  "file": "s6-l-2b-set3-t2.mp3",
+  "voice": "M",
+  "text": "As people began to sail far from home, maps of coastlines became essential. Sailors recorded the shapes of harbors and the directions of winds, and gradually, maps of the Mediterranean Sea became surprisingly accurate. Yet the interior of continents remained mostly blank, and map makers sometimes filled empty spaces with pictures of strange animals."
+ },
+ {
+  "file": "s6-l-2b-set3-t3.mp3",
+  "voice": "M",
+  "text": "A major change came with the invention of printing. Printed maps could be copied exactly and shared widely, so errors were noticed and corrected by many users. At the same time, explorers returning from voyages brought new information about the Americas and the Pacific, and maps of the world slowly took their modern shape."
+ },
+ {
+  "file": "s6-l-2b-set3-t4.mp3",
+  "voice": "M",
+  "text": "In the twentieth century, airplanes and then satellites allowed people to photograph the Earth from above. For the first time, map makers could see entire continents at once, and coastlines could be drawn with great precision. Today, digital maps update in real time, showing traffic and even the position of the person holding the phone."
+ },
+ {
+  "file": "s6-l-2b-set3-t5.mp3",
+  "voice": "M",
+  "text": "Nevertheless, every map involves choices. A flat map of a round Earth must distort something, whether shape, size, or distance. Next week, we will compare different world maps and discuss why the same country can look so different from one map to another."
+ },
+ {
+  "file": "s6-l-2b-set4-t1.mp3",
+  "voice": "W",
+  "text": "Today in physics, we will examine a familiar but beautiful phenomenon: the rainbow. A rainbow appears when sunlight passes through raindrops in the air, usually just after rain, while the sun is low in the sky behind the observer."
+ },
+ {
+  "file": "s6-l-2b-set4-t2.mp3",
+  "voice": "W",
+  "text": "Inside each raindrop, something interesting happens. As light enters the drop, it bends, a process called refraction. The light then reflects off the inside back of the drop, and bends again as it leaves. Because each color of light bends by a slightly different amount, white sunlight is separated into the colors of the spectrum, from red on the outside to violet on the inside."
+ },
+ {
+  "file": "s6-l-2b-set4-t3.mp3",
+  "voice": "W",
+  "text": "This explains why you can never reach the end of a rainbow. The rainbow is not an object in a particular place; it is light entering your eyes at a certain angle. As you move, different raindrops send light to your eyes, so the rainbow seems to move with you. Two people standing side by side actually see slightly different rainbows."
+ },
+ {
+  "file": "s6-l-2b-set4-t4.mp3",
+  "voice": "W",
+  "text": "Rainbows are not equally common in every season. Please look at the chart, which shows how many times our campus weather station recorded a rainbow in each month from April to August. In April, there were only 2 rainbows. May had 4, and June, with its frequent afternoon showers, had the most, at 7. July recorded 5 rainbows, and August recorded 3."
+ },
+ {
+  "file": "s6-l-2b-set4-t5.mp3",
+  "voice": "W",
+  "text": "Next time, we will use a glass prism in the laboratory to separate sunlight into colors ourselves. If the weather is fine, we may also spray water into the air outside and try to create a small rainbow of our own."
+ }
+]

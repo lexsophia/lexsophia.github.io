@@ -1,0 +1,236 @@
+[
+  {
+    "id": "EL-P1-51",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "The supplier just informed us that the shipment of circuit boards will be delayed by two weeks.",
+        "audio": "/eiken/audio/el-p1-51-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "That would force us to postpone the product launch. Do we have an alternative source?",
+        "audio": "/eiken/audio/el-p1-51-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "A domestic supplier can deliver a smaller quantity within five days, although the unit cost is about fifteen percent higher.",
+        "audio": "/eiken/audio/el-p1-51-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Let's order enough from them to cover the launch, and negotiate a discount on the delayed shipment.",
+        "audio": "/eiken/audio/el-p1-51-t4.mp3"
+      }
+    ],
+    "question": "What does the woman decide to do?",
+    "options": [
+      "Postpone the product launch by two weeks.",
+      "Cancel the order with the first supplier.",
+      "Raise the price of the new product.",
+      "Buy a smaller quantity from a domestic supplier."
+    ],
+    "answer": 3,
+    "jaScript": "男：仕入先から、回路基板の出荷が2週間遅れると連絡がありました。\n女：それでは製品の発売を延期せざるを得ません。代わりの調達先はありますか？\n男：国内の仕入先が5日以内に少量を納品できますが、単価は約15パーセント高くなります。\n女：発売分をまかなえる量をそちらに注文して、遅れた出荷分については値引き交渉をしましょう。",
+    "explanation": "発売を延期しないよう、国内仕入先から発売分を調達することに決めているため、4番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-51-q.mp3"
+  },
+  {
+    "id": "EL-P1-52",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "Professor, another research group has booked the electron microscope for the whole of next week.",
+        "audio": "/eiken/audio/el-p1-52-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Our samples will deteriorate if we wait that long. Have you asked whether they could share the equipment?",
+        "audio": "/eiken/audio/el-p1-52-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "They need it in the mornings, but they offered us the afternoons on Tuesday and Thursday.",
+        "audio": "/eiken/audio/el-p1-52-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "That should be sufficient. Reserve those afternoons, and prepare the samples on Monday so we can start immediately.",
+        "audio": "/eiken/audio/el-p1-52-t4.mp3"
+      }
+    ],
+    "question": "What arrangement does the woman describe?",
+    "options": [
+      "Waiting until the following week.",
+      "Using the microscope on two afternoons.",
+      "Buying new samples for the experiment.",
+      "Sharing samples with another group."
+    ],
+    "answer": 1,
+    "jaScript": "女：先生、別の研究グループが来週いっぱい電子顕微鏡を予約しています。\n男：それほど待つと試料が劣化してしまいます。装置を共有できないか聞きましたか？\n女：彼らは午前中に必要だそうですが、火曜日と木曜日の午後なら使わせてくれるそうです。\n男：それで十分でしょう。その午後を予約して、すぐに始められるよう月曜日に試料を準備してください。",
+    "explanation": "火曜日と木曜日の午後に顕微鏡を使える取り決めが述べられているため、2番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-52-q.mp3"
+  },
+  {
+    "id": "EL-P1-53",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "I'm calling about renewing my apartment lease. The notice says the rent will increase by eight percent.",
+        "audio": "/eiken/audio/el-p1-53-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "That's because property taxes and maintenance costs have risen. However, we can offer a smaller increase for a two-year contract.",
+        "audio": "/eiken/audio/el-p1-53-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "How much smaller? I was planning to move next year, but a stable rent might change my mind.",
+        "audio": "/eiken/audio/el-p1-53-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "For two years, the increase would be only three percent, and the rent would stay fixed for the whole period.",
+        "audio": "/eiken/audio/el-p1-53-t4.mp3"
+      }
+    ],
+    "question": "Why might the man sign a two-year contract?",
+    "options": [
+      "The rent increase would be smaller and fixed.",
+      "The landlord will pay his property taxes.",
+      "He wants to move to a larger apartment.",
+      "Maintenance will be free for two years."
+    ],
+    "answer": 0,
+    "jaScript": "男：アパートの賃貸契約の更新について電話しています。通知では家賃が8パーセント上がるそうです。\n女：固定資産税と維持費が上がったためです。ただし、2年契約であれば値上げ幅を小さくできます。\n男：どのくらい小さくなりますか？来年引っ越すつもりでしたが、家賃が安定するなら考えが変わるかもしれません。\n女：2年契約なら値上げは3パーセントだけで、期間中ずっと家賃は固定されます。",
+    "explanation": "2年契約では値上げ幅が小さく期間中固定されるため、男性が契約を検討しているため、1番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-53-q.mp3"
+  },
+  {
+    "id": "EL-P1-54",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "Your conference presentation is scheduled for fifteen minutes, but your slides look like a forty-minute talk.",
+        "audio": "/eiken/audio/el-p1-54-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "I included all the background research. Which parts should I cut?",
+        "audio": "/eiken/audio/el-p1-54-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Keep the method and the main results. Move the detailed tables to a poster, where interested people can examine them.",
+        "audio": "/eiken/audio/el-p1-54-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "That makes sense. I'll shorten the talk and prepare a poster for the afternoon session.",
+        "audio": "/eiken/audio/el-p1-54-t4.mp3"
+      }
+    ],
+    "question": "What does the woman suggest the man do?",
+    "options": [
+      "Cancel his conference presentation.",
+      "Ask for a forty-minute slot.",
+      "Put detailed tables on a poster.",
+      "Remove the main results from his talk."
+    ],
+    "answer": 2,
+    "jaScript": "女：学会発表は15分の予定ですが、あなたのスライドは40分の講演のようですね。\n男：背景研究をすべて入れてしまいました。どの部分を削るべきでしょうか？\n女：方法と主な結果を残してください。詳しい表はポスターに移せば、関心のある人がじっくり見ることができます。\n男：なるほど。講演を短くして、午後のセッション用にポスターを用意します。",
+    "explanation": "詳しい表をポスターに移すよう提案されているため、3番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-54-q.mp3"
+  },
+  {
+    "id": "EL-P1-55",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "I'd like to take a data-analysis course at the university this autumn. It meets on Friday evenings.",
+        "audio": "/eiken/audio/el-p1-55-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "That could benefit the whole department. What support are you requesting from the company?",
+        "audio": "/eiken/audio/el-p1-55-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "The fee is quite high. I was hoping the company might cover part of it.",
+        "audio": "/eiken/audio/el-p1-55-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "We can pay half the fee, provided you give a presentation on what you learn to your colleagues afterward.",
+        "audio": "/eiken/audio/el-p1-55-t4.mp3"
+      }
+    ],
+    "question": "On what condition will the company pay half the fee?",
+    "options": [
+      "The man works on Friday evenings.",
+      "The man pays the university in advance.",
+      "The man teaches the course next year.",
+      "The man shares what he learns with colleagues."
+    ],
+    "answer": 3,
+    "jaScript": "男：この秋、大学でデータ分析の講座を受けたいのです。金曜日の夜に開講されます。\n女：それは部署全体の役に立つかもしれません。会社にどんな支援を求めていますか？\n男：受講料がかなり高いのです。会社に一部を負担してもらえないかと思っていました。\n女：学んだことを後で同僚に発表してくれるなら、受講料の半分を払えます。",
+    "explanation": "学んだことを同僚に発表することが、会社が受講料の半分を払う条件のため、4番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-55-q.mp3"
+  },
+  {
+    "id": "EL-P1-56",
+    "set": 6,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "I bought these headphones here last month, but the sound in the left ear stopped working.",
+        "audio": "/eiken/audio/el-p1-56-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "I'm sorry about that. Do you have the receipt? The warranty covers repairs for one year.",
+        "audio": "/eiken/audio/el-p1-56-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Here it is. I'd rather not wait weeks for a repair, though, since I use them every day.",
+        "audio": "/eiken/audio/el-p1-56-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "In that case, we can exchange them for a new pair of the same model right away.",
+        "audio": "/eiken/audio/el-p1-56-t4.mp3"
+      }
+    ],
+    "question": "What will the woman receive?",
+    "options": [
+      "A refund in cash.",
+      "A new pair of the same headphones.",
+      "A repaired pair in a few weeks.",
+      "A different model at a discount."
+    ],
+    "answer": 1,
+    "jaScript": "女：先月ここでこのヘッドホンを買ったのですが、左耳の音が出なくなりました。\n男：申し訳ありません。レシートはお持ちですか？保証で1年間修理が受けられます。\n女：こちらです。ただ、毎日使っているので、修理に何週間も待ちたくないんです。\n男：それでしたら、すぐに同じモデルの新しいものと交換できます。",
+    "explanation": "修理を待たずに同じモデルの新品と交換できるため、2番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-56-q.mp3"
+  }
+]

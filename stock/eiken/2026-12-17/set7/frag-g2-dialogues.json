@@ -1,0 +1,236 @@
+[
+  {
+    "id": "EL-G2-61",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "My bowl is ready for glazing, but I'm not sure which color to choose. I wanted red, yet the sample tile looks brown after firing.",
+        "audio": "/eiken/audio/el-g2-61-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "The red glaze often changes color in the kiln. Blue stays bright and is safe for food. Green is beautiful, but it is only for decoration.",
+        "audio": "/eiken/audio/el-g2-61-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "I plan to use this bowl for soup every day, so I need a color that is safe for food.",
+        "audio": "/eiken/audio/el-g2-61-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Then put the blue glaze on both the inside and the outside, and leave the bowl on shelf B for tomorrow's firing.",
+        "audio": "/eiken/audio/el-g2-61-t4.mp3"
+      }
+    ],
+    "question": "What will the woman do with her bowl?",
+    "options": [
+      "Put blue glaze on it.",
+      "Use red glaze on it.",
+      "Make a new bowl instead.",
+      "Use it only for decoration."
+    ],
+    "answer": 0,
+    "jaScript": "女：私の器は釉薬をかける準備ができましたが、どの色にするか迷っています。赤がよかったのですが、見本のタイルは焼くと茶色になっています。\n男：赤い釉薬は窯の中でよく色が変わります。青は鮮やかなままで、食品にも安全です。緑はきれいですが、装飾用だけです。\n女：この器は毎日スープに使うつもりなので、食品に安全な色が必要です。\n男：では、内側にも外側にも青い釉薬をかけて、明日の焼成のために棚Bに置いてください。",
+    "explanation": "食品に安全で色も変わりにくい青い釉薬をかけることになったため、1番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-61-q.mp3"
+  },
+  {
+    "id": "EL-G2-62",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "I'll be visiting my parents this weekend, so I can't water my tomato plants. Could you water them on Sunday morning?",
+        "audio": "/eiken/audio/el-g2-62-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "I can do that, if you water my beans on Tuesday. I have to work late that day.",
+        "audio": "/eiken/audio/el-g2-62-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Sure. I'll water your beans on Tuesday evening, and I'll leave the key to the hose box under the bench.",
+        "audio": "/eiken/audio/el-g2-62-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Great. Then I'll take care of your tomatoes on Sunday morning, so don't worry about them.",
+        "audio": "/eiken/audio/el-g2-62-t4.mp3"
+      }
+    ],
+    "question": "What will the woman do on Sunday morning?",
+    "options": [
+      "Water her own beans.",
+      "Water the man's tomato plants.",
+      "Visit her parents.",
+      "Buy a new hose."
+    ],
+    "answer": 1,
+    "jaScript": "男：今週末は両親のところへ行くので、トマトの苗に水をやれません。日曜日の朝に水をやってもらえますか？\n女：火曜日に私の豆に水をやってくれるならできます。その日は遅くまで仕事なのです。\n男：もちろん。火曜日の夕方にあなたの豆に水をやり、ホース置き場の鍵はベンチの下に置いておきます。\n女：よかった。では日曜日の朝にあなたのトマトの世話をしますので、心配しないでください。",
+    "explanation": "女性が日曜日の朝に男性のトマトに水をやる約束をしたため、2番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-62-q.mp3"
+  },
+  {
+    "id": "EL-G2-63",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "I usually help feed the penguins at the aquarium on Saturday, but I have an exam that morning, so I can't come.",
+        "audio": "/eiken/audio/el-g2-63-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Another volunteer wants to swap shifts. Could you take her Sunday afternoon shift instead?",
+        "audio": "/eiken/audio/el-g2-63-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Sunday works for me, but I've never fed the seals before. That is the Sunday job, isn't it?",
+        "audio": "/eiken/audio/el-g2-63-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Yes, but I'll train you for the first thirty minutes on Sunday. After that, you can help with the seal feeding.",
+        "audio": "/eiken/audio/el-g2-63-t4.mp3"
+      }
+    ],
+    "question": "What will the woman do on Sunday afternoon?",
+    "options": [
+      "Take an exam at the aquarium.",
+      "Feed the penguins alone.",
+      "Help feed the seals after some training.",
+      "Train a new volunteer."
+    ],
+    "answer": 2,
+    "jaScript": "女：普段は土曜日に水族館でペンギンの餌やりの手伝いをしていますが、その日の朝は試験があるので来られません。\n男：別のボランティアがシフトの交換を希望しています。代わりに彼女の日曜日の午後のシフトに入れますか？\n女：日曜日なら大丈夫ですが、アザラシに餌をやったことはありません。日曜日の仕事はそれですよね？\n男：はい。でも日曜日の最初の30分間、私が教えます。その後、アザラシの餌やりを手伝ってください。",
+    "explanation": "女性は日曜日に30分間の指導を受けた後、アザラシの餌やりを手伝うことになったため、3番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-63-q.mp3"
+  },
+  {
+    "id": "EL-G2-64",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "My phone screen is cracked, and the battery runs out by noon. How much would it cost to fix both?",
+        "audio": "/eiken/audio/el-g2-64-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "A new screen is eighteen thousand yen, and a new battery is six thousand. The crack is small and the touch panel still works.",
+        "audio": "/eiken/audio/el-g2-64-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "I plan to buy a new phone next spring, so I don't want to spend too much on this one.",
+        "audio": "/eiken/audio/el-g2-64-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Then we will replace only the battery today. The screen can wait until you get your new phone.",
+        "audio": "/eiken/audio/el-g2-64-t4.mp3"
+      }
+    ],
+    "question": "What will the shop repair today?",
+    "options": [
+      "Both the screen and the battery.",
+      "Only the screen.",
+      "The touch panel.",
+      "Only the battery."
+    ],
+    "answer": 3,
+    "jaScript": "男：私のスマートフォンは画面が割れていて、バッテリーは昼までに切れてしまいます。両方直すといくらかかりますか？\n女：新しい画面は1万8千円、新しいバッテリーは6千円です。ひびは小さく、タッチパネルはまだ使えます。\n男：来年の春に新しいスマートフォンを買うつもりなので、この機種にはあまりお金をかけたくありません。\n女：では今日はバッテリーだけを交換しましょう。画面は新しいスマートフォンを買うまで待てます。",
+    "explanation": "来春買い替える予定のため、今日はバッテリーだけを交換することになったため、4番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-64-q.mp3"
+  },
+  {
+    "id": "EL-G2-65",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "I signed up for the miso-making workshop this Saturday. What do I need to bring?",
+        "audio": "/eiken/audio/el-g2-65-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Bring an apron and a container. The soybeans and salt are provided, but your miso will need a container of about two liters.",
+        "audio": "/eiken/audio/el-g2-65-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "I only have a small five-hundred-milliliter jar at home. That is too small, isn't it?",
+        "audio": "/eiken/audio/el-g2-65-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Yes, the miso needs room as it ferments. Please get a two-liter container at the shop near the station before Saturday.",
+        "audio": "/eiken/audio/el-g2-65-t4.mp3"
+      }
+    ],
+    "question": "What does the woman need to get before the workshop?",
+    "options": [
+      "A two-liter container.",
+      "Some soybeans and salt.",
+      "A new apron.",
+      "A small glass jar."
+    ],
+    "answer": 0,
+    "jaScript": "女：今週の土曜日の味噌作り教室に申し込みました。何を持っていけばよいですか？\n男：エプロンと容器を持ってきてください。大豆と塩は用意されていますが、味噌には約2リットルの容器が必要です。\n女：家には500ミリリットルの小さい瓶しかありません。それでは小さすぎますよね？\n男：はい、味噌は発酵する間、余裕が必要です。土曜日までに駅の近くの店で2リットルの容器を買ってください。",
+    "explanation": "発酵に余裕が必要なため、女性は2リットルの容器を用意しなければならないため、1番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-65-q.mp3"
+  },
+  {
+    "id": "EL-G2-66",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "Now that my exams are finished, I could sell my old textbooks online. I might get about three thousand yen for them.",
+        "audio": "/eiken/audio/el-g2-66-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Actually, Aya, a first-year student in our club, asked about those books. The bookstore has sold out of them.",
+        "audio": "/eiken/audio/el-g2-66-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "She lent me her notes when I was sick last month. I'd rather give the textbooks to her than sell them.",
+        "audio": "/eiken/audio/el-g2-66-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "That's a good idea. Bring them to the club room on Friday, and I'll pass them to her.",
+        "audio": "/eiken/audio/el-g2-66-t4.mp3"
+      }
+    ],
+    "question": "What will the man do with his textbooks?",
+    "options": [
+      "Sell them online.",
+      "Give them to a younger student.",
+      "Return them to the bookstore.",
+      "Keep them for next year."
+    ],
+    "answer": 1,
+    "jaScript": "男：試験が終わったので、古い教科書をオンラインで売ることができます。3千円くらいになるかもしれません。\n女：実は、部活の1年生のアヤがその本について聞いていました。書店では売り切れているそうです。\n男：彼女は先月、私が病気のときにノートを貸してくれました。売るより彼女にあげたいです。\n女：いい考えですね。金曜日に部室に持ってきてください。私が彼女に渡します。",
+    "explanation": "男性は教科書を売らずに、ノートを貸してくれた後輩にあげることにしたため、2番が正解です。",
+    "questionAudio": "/eiken/audio/el-g2-66-q.mp3"
+  }
+]

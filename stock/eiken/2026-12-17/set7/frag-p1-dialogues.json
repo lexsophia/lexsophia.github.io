@@ -1,0 +1,236 @@
+[
+  {
+    "id": "EL-P1-61",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "I've finished transcribing the interviews with local fishermen, and I'd like to upload them to the university archive so other researchers can use them.",
+        "audio": "/eiken/audio/el-p1-61-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Check the consent forms first. The participants agreed to research use, but only two of them gave permission for public release.",
+        "audio": "/eiken/audio/el-p1-61-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Could we anonymize the names and locations in the other interviews and publish those as well?",
+        "audio": "/eiken/audio/el-p1-61-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Even without names, their voices and stories could identify them. Keep those files restricted, and publish only the two interviews with public-release permission.",
+        "audio": "/eiken/audio/el-p1-61-t4.mp3"
+      }
+    ],
+    "question": "What will they publish in the university archive?",
+    "options": [
+      "All of the interviews with names removed.",
+      "Only the transcripts, without any audio.",
+      "Only the two interviews with public-release permission.",
+      "None of the interviews at all."
+    ],
+    "answer": 2,
+    "jaScript": "男：地元の漁師へのインタビューの書き起こしが終わりました。他の研究者も使えるよう、大学のアーカイブにアップロードしたいです。\n女：まず同意書を確認してください。参加者は研究利用には同意しましたが、公開を許可したのはそのうち2人だけです。\n男：他のインタビューは名前と場所を匿名化して公開することはできますか？\n女：名前がなくても、声や話の内容から本人を特定できてしまいます。それらのファイルは制限付きのままにし、公開許可のある2件のインタビューだけを公開してください。",
+    "explanation": "公開許可があるのは2件だけであり、それらだけを公開することになったため、3番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-61-q.mp3"
+  },
+  {
+    "id": "EL-P1-62",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "The feedback from new employees is clear. They value the mentor meetings, but the first week is overloaded with paperwork training.",
+        "audio": "/eiken/audio/el-p1-62-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "The survey also shows they want product training earlier, while their questions from customers are still fresh.",
+        "audio": "/eiken/audio/el-p1-62-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "If we shift the paperwork sessions to the second week, mentors could spend the first week on practical support instead.",
+        "audio": "/eiken/audio/el-p1-62-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Agreed. I'll revise the schedule so that product training and mentor meetings come first, and the paperwork training starts on Monday of the second week.",
+        "audio": "/eiken/audio/el-p1-62-t4.mp3"
+      }
+    ],
+    "question": "What change will the man make to the training schedule?",
+    "options": [
+      "Cancel the mentor meetings.",
+      "Add more paperwork training to the first week.",
+      "Move product training to the second week.",
+      "Move paperwork training to the second week."
+    ],
+    "answer": 3,
+    "jaScript": "女：新入社員からのフィードバックは明確です。メンターとの面談は評価されていますが、最初の週は事務手続きの研修で詰まりすぎています。\n男：調査では、顧客からの質問がまだ新しいうちに、製品研修を早めに受けたいという希望も示されています。\n女：事務手続きの研修を2週目に移せば、メンターは最初の週を実務的なサポートに使えます。\n男：賛成です。製品研修とメンター面談を先にし、事務手続きの研修は2週目の月曜日から始まるよう、スケジュールを改訂します。",
+    "explanation": "事務手続きの研修を2週目に移すようスケジュールを改訂することになったため、4番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-62-q.mp3"
+  },
+  {
+    "id": "EL-P1-63",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "M",
+        "text": "The temporary bike lane has increased cycling by thirty percent, but buses are being delayed on one street during the morning rush.",
+        "audio": "/eiken/audio/el-p1-63-t1.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Our data suggests the delays are mainly caused by delivery trucks stopping in the lane at eight o'clock, not by cyclists themselves.",
+        "audio": "/eiken/audio/el-p1-63-t2.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "We could create a loading bay on the side street before deciding whether to make the lane permanent.",
+        "audio": "/eiken/audio/el-p1-63-t3.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Yes. Let's extend the trial for three more months with the loading bay in place, and then measure bus times and cycling levels again.",
+        "audio": "/eiken/audio/el-p1-63-t4.mp3"
+      }
+    ],
+    "question": "What will the city do next?",
+    "options": [
+      "Extend the trial and add a loading bay.",
+      "Remove the bike lane immediately.",
+      "Ban delivery trucks from the city center.",
+      "Make the bike lane permanent right away."
+    ],
+    "answer": 0,
+    "jaScript": "男：仮設の自転車レーンにより自転車の利用は30パーセント増えましたが、朝のラッシュ時に1つの通りでバスが遅れています。\n女：私たちのデータでは、遅れの主な原因は自転車利用者そのものではなく、8時にレーンに停車する配送トラックだと示されています。\n男：レーンを恒久化するか決める前に、脇道に荷さばきスペースを作ることができます。\n女：はい。荷さばきスペースを設置したうえで試験期間をあと3か月延長し、その後バスの所要時間と自転車利用量を再び測定しましょう。",
+    "explanation": "荷さばきスペースを設置して試験期間を3か月延長し、再測定することになったため、1番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-63-q.mp3"
+  },
+  {
+    "id": "EL-P1-64",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "For the exhibition, I'd like to display the borrowed two-hundred-year-old textile for the full three months. It will be the highlight of the show.",
+        "audio": "/eiken/audio/el-p1-64-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "I'm afraid the fabric has already faded considerably. Even under low light, it should not be exposed for more than four weeks.",
+        "audio": "/eiken/audio/el-p1-64-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Visitors will expect to see the highlight whenever they come. Is there a way to satisfy both concerns?",
+        "audio": "/eiken/audio/el-p1-64-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Display the original during the first month, then replace it with the detailed replica. We can explain on the label that the change protects the original.",
+        "audio": "/eiken/audio/el-p1-64-t4.mp3"
+      }
+    ],
+    "question": "How will the museum display the textile?",
+    "options": [
+      "The original will be shown for all three months.",
+      "The original will be shown first, then replaced by a replica.",
+      "Only the replica will be shown.",
+      "The textile will be displayed under strong light."
+    ],
+    "answer": 1,
+    "jaScript": "女：展覧会では、借用した200年前の織物を3か月間ずっと展示したいです。展示の目玉になるでしょう。\n男：残念ながら、生地はすでにかなり色あせています。弱い光の下でも、4週間以上さらすべきではありません。\n女：来館者はいつ来ても目玉を見られると期待するでしょう。両方の懸念に応える方法はありますか？\n男：最初の1か月は実物を展示し、その後は精巧な複製品に置き換えましょう。原品を守るための交換であることを説明ラベルに書けます。",
+    "explanation": "最初の1か月は実物を展示し、その後は複製品に置き換えることになったため、2番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-64-q.mp3"
+  },
+  {
+    "id": "EL-P1-65",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "Before we raise the subscription price by twenty percent next month, look at the interview results from small shops.",
+        "audio": "/eiken/audio/el-p1-65-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "They seem to value the service, but several said they would cancel if the price rose before the invoicing feature is available.",
+        "audio": "/eiken/audio/el-p1-65-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "That feature will not launch until the autumn. Raising prices now could cost us our most loyal users.",
+        "audio": "/eiken/audio/el-p1-65-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "Then I'll postpone the increase until the invoicing feature launches, and in the meantime we'll test an annual discount for long-term users.",
+        "audio": "/eiken/audio/el-p1-65-t4.mp3"
+      }
+    ],
+    "question": "What does the man decide to do?",
+    "options": [
+      "Raise the price by twenty percent next month.",
+      "Cancel the invoicing feature.",
+      "Postpone the price increase until the new feature launches.",
+      "Offer the service free to small shops."
+    ],
+    "answer": 2,
+    "jaScript": "女：来月に購読料を20パーセント値上げする前に、小規模店舗へのインタビュー結果を見てください。\n男：サービス自体は評価しているようですが、請求書機能が使える前に値上げされれば解約すると答えた店舗が複数ありました。\n女：その機能は秋まで公開されません。今値上げすれば、最も忠実な利用者を失う可能性があります。\n男：では、請求書機能が公開されるまで値上げを延期し、その間に長期利用者向けの年間割引を試します。",
+    "explanation": "請求書機能が公開されるまで値上げを延期することに決めたため、3番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-65-q.mp3"
+  },
+  {
+    "id": "EL-P1-66",
+    "set": 7,
+    "part": "Part 1",
+    "partLabel": "会話",
+    "turns": [
+      {
+        "speaker": "W",
+        "text": "Mrs. Tanaka lives alone and finds video calls difficult, and her daughter works during the day. She still needs her blood pressure checked twice a week after discharge.",
+        "audio": "/eiken/audio/el-p1-66-t1.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "The visiting nurse can come on Mondays, but Thursdays are not covered by the current schedule.",
+        "audio": "/eiken/audio/el-p1-66-t2.mp3"
+      },
+      {
+        "speaker": "W",
+        "text": "Could her daughter check the readings in the evening instead?",
+        "audio": "/eiken/audio/el-p1-66-t3.mp3"
+      },
+      {
+        "speaker": "M",
+        "text": "She returns home too late. I'll arrange a brief phone check-in on Thursdays and ask Mrs. Tanaka to read out the results from her home monitor.",
+        "audio": "/eiken/audio/el-p1-66-t4.mp3"
+      }
+    ],
+    "question": "How will the Thursday check be done?",
+    "options": [
+      "By a visiting nurse at her home.",
+      "By video call with her daughter.",
+      "At the hospital outpatient clinic.",
+      "By phone, using readings from her home monitor."
+    ],
+    "answer": 3,
+    "jaScript": "女：田中さんは一人暮らしでビデオ通話が難しく、娘さんは日中仕事をしています。それでも退院後は週に2回、血圧の確認が必要です。\n男：訪問看護師は月曜日に来られますが、現在のスケジュールでは木曜日がカバーされていません。\n女：代わりに娘さんが夕方に数値を確認することはできますか？\n男：帰宅が遅すぎます。木曜日には短い電話確認を設定し、田中さんに家庭用血圧計の結果を読み上げてもらいます。",
+    "explanation": "木曜日は電話で家庭用血圧計の結果を読み上げてもらうことになったため、4番が正解です。",
+    "questionAudio": "/eiken/audio/el-p1-66-q.mp3"
+  }
+]

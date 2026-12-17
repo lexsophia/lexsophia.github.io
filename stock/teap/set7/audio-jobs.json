@@ -1,0 +1,727 @@
+[
+ {
+  "file": "s7-l-1a-01-t1.mp3",
+  "voice": "W",
+  "text": "Hello, the heel of my shoe came off on my way here. Can you repair it today?"
+ },
+ {
+  "file": "s7-l-1a-01-t2.mp3",
+  "voice": "M",
+  "text": "Let me see. The heel can be glued back, but the sole is also worn thin. Replacing the whole sole would take three days and cost 4,500 yen."
+ },
+ {
+  "file": "s7-l-1a-01-t3.mp3",
+  "voice": "W",
+  "text": "I need these shoes for a presentation tomorrow, so three days is too long."
+ },
+ {
+  "file": "s7-l-1a-01-t4.mp3",
+  "voice": "M",
+  "text": "Then we can just fix the heel today for 1,200 yen. It will be ready in one hour, but the sole will still be thin."
+ },
+ {
+  "file": "s7-l-1a-01-t5.mp3",
+  "voice": "W",
+  "text": "That works. I'll have the sole replaced next week when I have more time."
+ },
+ {
+  "file": "s7-l-1a-01-t6.mp3",
+  "voice": "M",
+  "text": "Certainly. Please come back at four o'clock to pick them up."
+ },
+ {
+  "file": "s7-l-1a-01-q.mp3",
+  "voice": "M",
+  "text": "Question. What will the woman have done today?"
+ },
+ {
+  "file": "s7-l-1a-02-t1.mp3",
+  "voice": "M",
+  "text": "Hello, I'd like to travel around Kyushu by train next month. Is there a pass I can use for several days?"
+ },
+ {
+  "file": "s7-l-1a-02-t2.mp3",
+  "voice": "W",
+  "text": "Yes. We have a three-day pass for 12,000 yen and a five-day pass for 16,000 yen. Both cover most local and express trains."
+ },
+ {
+  "file": "s7-l-1a-02-t3.mp3",
+  "voice": "M",
+  "text": "My trip is four days, but on the last day I'll just stay in the city and walk around."
+ },
+ {
+  "file": "s7-l-1a-02-t4.mp3",
+  "voice": "W",
+  "text": "Then the three-day pass should be enough, and you can use it on your first three days of travel."
+ },
+ {
+  "file": "s7-l-1a-02-t5.mp3",
+  "voice": "M",
+  "text": "That saves money. Can I also reserve seats with the pass?"
+ },
+ {
+  "file": "s7-l-1a-02-t6.mp3",
+  "voice": "W",
+  "text": "Yes, you can reserve up to six seats for free at any station ticket office."
+ },
+ {
+  "file": "s7-l-1a-02-q.mp3",
+  "voice": "M",
+  "text": "Question. Why does the man choose the three-day pass?"
+ },
+ {
+  "file": "s7-l-1a-03-t1.mp3",
+  "voice": "W",
+  "text": "Excuse me, I'm thinking of joining this gym. What membership plans do you have?"
+ },
+ {
+  "file": "s7-l-1a-03-t2.mp3",
+  "voice": "M",
+  "text": "We have a full plan for 8,000 yen a month, which you can use any time. There is also a weekday daytime plan for 5,500 yen, but it cannot be used after six in the evening or on weekends."
+ },
+ {
+  "file": "s7-l-1a-03-t3.mp3",
+  "voice": "W",
+  "text": "My classes finish at three, so I could come in the afternoon on weekdays. But I also want to swim on Sunday mornings."
+ },
+ {
+  "file": "s7-l-1a-03-t4.mp3",
+  "voice": "M",
+  "text": "In that case, the daytime plan would not cover Sundays. The full plan would be better for you."
+ },
+ {
+  "file": "s7-l-1a-03-t5.mp3",
+  "voice": "W",
+  "text": "You're right. I'll take the full plan, then. Is there an entrance fee?"
+ },
+ {
+  "file": "s7-l-1a-03-t6.mp3",
+  "voice": "M",
+  "text": "Normally it is 5,000 yen, but this month it is free for students. Please show me your student card."
+ },
+ {
+  "file": "s7-l-1a-03-q.mp3",
+  "voice": "M",
+  "text": "Question. Why does the woman choose the full plan?"
+ },
+ {
+  "file": "s7-l-1a-04-t1.mp3",
+  "voice": "M",
+  "text": "Hello, I'd like to book a free trial lesson. I'm available on Saturday afternoon."
+ },
+ {
+  "file": "s7-l-1a-04-t2.mp3",
+  "voice": "W",
+  "text": "Thank you. On Saturday we have group lessons at two and at four. There is also a private lesson at five, but the trial for private lessons costs 1,000 yen."
+ },
+ {
+  "file": "s7-l-1a-04-t3.mp3",
+  "voice": "M",
+  "text": "I'd rather try a group lesson for free. Which level is the two o'clock class?"
+ },
+ {
+  "file": "s7-l-1a-04-t4.mp3",
+  "voice": "W",
+  "text": "The two o'clock class is for beginners, and the four o'clock class is for intermediate students."
+ },
+ {
+  "file": "s7-l-1a-04-t5.mp3",
+  "voice": "M",
+  "text": "I studied abroad for a year, so the intermediate class at four sounds right for me."
+ },
+ {
+  "file": "s7-l-1a-04-t6.mp3",
+  "voice": "W",
+  "text": "Then I'll book you for the four o'clock group lesson on Saturday. Please arrive ten minutes early."
+ },
+ {
+  "file": "s7-l-1a-04-q.mp3",
+  "voice": "M",
+  "text": "Question. Which trial lesson will the man take?"
+ },
+ {
+  "file": "s7-l-1a-05-t1.mp3",
+  "voice": "W",
+  "text": "Hello, I'm supposed to have a washing machine delivered this Friday morning, but I have to go to university then. Can I change the time?"
+ },
+ {
+  "file": "s7-l-1a-05-t2.mp3",
+  "voice": "M",
+  "text": "Of course. On Friday we also have a slot between two and four in the afternoon. Would that work?"
+ },
+ {
+  "file": "s7-l-1a-05-t3.mp3",
+  "voice": "W",
+  "text": "My class ends at three thirty, so I might not be home by two. Is there anything later?"
+ },
+ {
+  "file": "s7-l-1a-05-t4.mp3",
+  "voice": "M",
+  "text": "On Saturday morning we can deliver between nine and eleven. That is the next available slot."
+ },
+ {
+  "file": "s7-l-1a-05-t5.mp3",
+  "voice": "W",
+  "text": "Saturday morning is fine. I'll be at home all morning."
+ },
+ {
+  "file": "s7-l-1a-05-t6.mp3",
+  "voice": "M",
+  "text": "Then I'll change your delivery to Saturday between nine and eleven. We will call you thirty minutes before we arrive."
+ },
+ {
+  "file": "s7-l-1a-05-q.mp3",
+  "voice": "M",
+  "text": "Question. When will the washing machine be delivered?"
+ },
+ {
+  "file": "s7-l-1a-06-t1.mp3",
+  "voice": "M",
+  "text": "Excuse me, I bought two tickets for tonight's play, but my friend is sick. Can I get a refund for one ticket?"
+ },
+ {
+  "file": "s7-l-1a-06-t2.mp3",
+  "voice": "W",
+  "text": "I'm sorry, we cannot refund tickets on the day of the performance. But you can exchange a ticket for another date for a fee of 500 yen."
+ },
+ {
+  "file": "s7-l-1a-06-t3.mp3",
+  "voice": "M",
+  "text": "Another date? The play runs until Sunday, right? Could I move both tickets to Sunday?"
+ },
+ {
+  "file": "s7-l-1a-06-t4.mp3",
+  "voice": "W",
+  "text": "Sunday is almost sold out, but there are two seats together in the back row."
+ },
+ {
+  "file": "s7-l-1a-06-t5.mp3",
+  "voice": "M",
+  "text": "The back row is fine if my friend can come. Let's move both tickets to Sunday."
+ },
+ {
+  "file": "s7-l-1a-06-t6.mp3",
+  "voice": "W",
+  "text": "Certainly. The exchange fee is 500 yen per ticket, so 1,000 yen in total."
+ },
+ {
+  "file": "s7-l-1a-06-q.mp3",
+  "voice": "M",
+  "text": "Question. What does the man decide to do?"
+ },
+ {
+  "file": "s7-l-1a-07-t1.mp3",
+  "voice": "W",
+  "text": "Hello, I'd like to stay at your farm guesthouse for two nights in August. Do you have a room for two people?"
+ },
+ {
+  "file": "s7-l-1a-07-t2.mp3",
+  "voice": "M",
+  "text": "Thank you. We have a room with a shared bathroom for 6,000 yen per person per night, including dinner and breakfast. A room with a private bathroom is 8,000 yen."
+ },
+ {
+  "file": "s7-l-1a-07-t3.mp3",
+  "voice": "W",
+  "text": "We are students, so the cheaper room is fine. Can we also try picking vegetables in the morning?"
+ },
+ {
+  "file": "s7-l-1a-07-t4.mp3",
+  "voice": "M",
+  "text": "Yes, guests can join the morning harvest for free. We start at six, before breakfast. Please bring clothes you don't mind getting dirty."
+ },
+ {
+  "file": "s7-l-1a-07-t5.mp3",
+  "voice": "W",
+  "text": "Six is early, but it sounds fun. We'll join on the second morning."
+ },
+ {
+  "file": "s7-l-1a-07-t6.mp3",
+  "voice": "M",
+  "text": "Great. Then I'll reserve the shared-bathroom room for two nights. Dinner is at six thirty, so please arrive by six."
+ },
+ {
+  "file": "s7-l-1a-07-q.mp3",
+  "voice": "M",
+  "text": "Question. Which room will the woman stay in?"
+ },
+ {
+  "file": "s7-l-1a-08-t1.mp3",
+  "voice": "M",
+  "text": "Hello, I'm looking for a bicycle for commuting to university. It's about five kilometers each way."
+ },
+ {
+  "file": "s7-l-1a-08-t2.mp3",
+  "voice": "W",
+  "text": "For that distance, a city bike with gears would be comfortable. This model is 38,000 yen. We also have an electric model for 95,000 yen."
+ },
+ {
+  "file": "s7-l-1a-08-t3.mp3",
+  "voice": "M",
+  "text": "The electric one is over my budget. But there is a steep hill near my apartment. Will the city bike be all right?"
+ },
+ {
+  "file": "s7-l-1a-08-t4.mp3",
+  "voice": "W",
+  "text": "It has seven gears, so the hill should be manageable. Many students use this model on that hill."
+ },
+ {
+  "file": "s7-l-1a-08-t5.mp3",
+  "voice": "M",
+  "text": "Then I'll take the city bike. Can I pick it up today?"
+ },
+ {
+  "file": "s7-l-1a-08-t6.mp3",
+  "voice": "W",
+  "text": "We need to adjust it and register it for theft prevention, so it will be ready tomorrow afternoon."
+ },
+ {
+  "file": "s7-l-1a-08-q.mp3",
+  "voice": "M",
+  "text": "Question. Why does the man not buy the electric bicycle?"
+ },
+ {
+  "file": "s7-l-1a-09-t1.mp3",
+  "voice": "W",
+  "text": "Hello, I'd like to try horse riding for the first time. Do you have a lesson for beginners?"
+ },
+ {
+  "file": "s7-l-1a-09-t2.mp3",
+  "voice": "M",
+  "text": "Yes, we have a thirty-minute trial lesson for 4,000 yen and a sixty-minute lesson for 7,000 yen. Both include a helmet and boots."
+ },
+ {
+  "file": "s7-l-1a-09-t3.mp3",
+  "voice": "W",
+  "text": "I'm a little nervous, so thirty minutes sounds safer for the first time."
+ },
+ {
+  "file": "s7-l-1a-09-t4.mp3",
+  "voice": "M",
+  "text": "That's a good choice. The thirty-minute lessons are at ten in the morning and two in the afternoon on weekends."
+ },
+ {
+  "file": "s7-l-1a-09-t5.mp3",
+  "voice": "W",
+  "text": "Two in the afternoon on Sunday, please. What should I wear?"
+ },
+ {
+  "file": "s7-l-1a-09-t6.mp3",
+  "voice": "M",
+  "text": "Please wear long pants. We will lend you everything else. Please arrive twenty minutes early to meet your horse."
+ },
+ {
+  "file": "s7-l-1a-09-q.mp3",
+  "voice": "M",
+  "text": "Question. Why does the woman choose the thirty-minute lesson?"
+ },
+ {
+  "file": "s7-l-1a-10-t1.mp3",
+  "voice": "M",
+  "text": "Hello, one of the strings on my violin broke. Could you replace it?"
+ },
+ {
+  "file": "s7-l-1a-10-t2.mp3",
+  "voice": "W",
+  "text": "Of course. A single string costs 1,800 yen, including the work. But the other strings look quite old. Replacing all four would be 6,000 yen."
+ },
+ {
+  "file": "s7-l-1a-10-t3.mp3",
+  "voice": "M",
+  "text": "I have a concert next month. Would new strings sound different at first?"
+ },
+ {
+  "file": "s7-l-1a-10-t4.mp3",
+  "voice": "W",
+  "text": "Yes, new strings need about a week to settle, and their pitch changes easily during that time. If you replace all four now, they will be stable well before the concert."
+ },
+ {
+  "file": "s7-l-1a-10-t5.mp3",
+  "voice": "M",
+  "text": "Then replacing all four now makes sense. Please do that."
+ },
+ {
+  "file": "s7-l-1a-10-t6.mp3",
+  "voice": "W",
+  "text": "Certainly. It will take about thirty minutes. You can wait in the shop."
+ },
+ {
+  "file": "s7-l-1a-10-q.mp3",
+  "voice": "M",
+  "text": "Question. What will the woman do to the man's violin?"
+ },
+ {
+  "file": "s7-l-1b-11-t1.mp3",
+  "voice": "M",
+  "text": "Ocean currents are like huge rivers flowing through the sea. The main cause of surface currents is the wind. Winds that blow steadily in the same direction push the surface water along, and the rotation of the Earth bends these currents to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. Warm currents carry heat from the equator toward the poles, while cold currents bring cold water back. This movement helps keep the Earth's climate mild. For example, a warm current flows past Japan and brings warm, moist air that affects the country's weather and fishing grounds. Deep below the surface, there are also slow currents driven by differences in water temperature and saltiness, and a complete journey around the world can take a thousand years."
+ },
+ {
+  "file": "s7-l-1b-11-q.mp3",
+  "voice": "M",
+  "text": "Question. What is the main cause of surface ocean currents?"
+ },
+ {
+  "file": "s7-l-1b-12-t1.mp3",
+  "voice": "W",
+  "text": "Welcome to Introduction to Archaeology. In this course, we will learn how archaeologists reconstruct the lives of people in the past from objects they left behind, such as pottery, tools, and buildings. In the first half of the term, we will study methods of excavation and dating. In the second half, we will look at case studies from Japan and other countries. There will be one field trip to a museum in November, and attendance is required. Your grade will be based on a midterm report, a final exam, and short weekly comments. No previous knowledge of history is necessary, but please bring a notebook to the first class, because we will practice recording observations from the very beginning."
+ },
+ {
+  "file": "s7-l-1b-12-q.mp3",
+  "voice": "M",
+  "text": "Question. What is required in this course in November?"
+ },
+ {
+  "file": "s7-l-1b-13-t1.mp3",
+  "voice": "W",
+  "text": "Announcement. The university botanical garden will hold a special exhibition of alpine plants from May 10th to May 25th in the glasshouse. Alpine plants grow high in the mountains, where the wind is strong and the growing season is short, so many of them are small and grow close to the ground. About eighty kinds of plants will be displayed, including some that rarely flower in lowland gardens. Admission to the exhibition is 300 yen for students, and a guided tour will be held every Sunday at eleven. Please note that the glasshouse will close at four thirty during the exhibition, thirty minutes earlier than usual, because the plants need careful temperature control in the evening."
+ },
+ {
+  "file": "s7-l-1b-13-q.mp3",
+  "voice": "M",
+  "text": "Question. Why will the glasshouse close earlier during the exhibition?"
+ },
+ {
+  "file": "s7-l-1b-14-t1.mp3",
+  "voice": "M",
+  "text": "Before modern postal systems, sending a letter was expensive and uncertain. In many countries, the person who received the letter had to pay, and the price depended on the distance and the number of pages. Because of this, people often refused to accept letters. A major change came in Britain in 1840, when the first postage stamp was introduced. Now the sender paid a fixed low price in advance, and the stamp proved that payment had been made. This simple idea spread around the world within a few decades. Railways and steamships then made delivery much faster, and by the early twentieth century, a letter could cross an ocean in about a week."
+ },
+ {
+  "file": "s7-l-1b-14-q.mp3",
+  "voice": "M",
+  "text": "Question. How did the postage stamp change the postal system?"
+ },
+ {
+  "file": "s7-l-1b-15-t1.mp3",
+  "voice": "W",
+  "text": "Listening to music activates many parts of the brain at the same time. Areas that process sound work together with areas involved in memory and emotion, which is why a song can suddenly bring back a vivid memory from years ago. Interestingly, when people listen to a familiar piece, their brains predict what note will come next. If the music surprises them, the brain reacts strongly, and this surprise is part of the pleasure of music. Some studies also suggest that learning to play an instrument in childhood can improve attention and language skills, although researchers warn that the effect is modest and should not be exaggerated. Music, in short, is both an art and a kind of exercise for the brain."
+ },
+ {
+  "file": "s7-l-1b-15-q.mp3",
+  "voice": "M",
+  "text": "Question. According to the lecture, why can a song bring back an old memory?"
+ },
+ {
+  "file": "s7-l-1b-16-t1.mp3",
+  "voice": "M",
+  "text": "Announcement. The city weather office is looking for volunteers to help observe rainfall and temperature in local neighborhoods. Volunteers will receive a simple rain gauge and will record the amount of rain once a day, in the morning. The records will be sent through a smartphone app and will help the office make more detailed flood warnings. No special knowledge is necessary, and training will be provided online in June. We are especially looking for volunteers in the northern part of the city, where there are few observation points. If you are interested, please apply on the city website by May 31st. Volunteers who continue for one year will receive a certificate from the mayor."
+ },
+ {
+  "file": "s7-l-1b-16-q.mp3",
+  "voice": "M",
+  "text": "Question. What will volunteers be asked to do?"
+ },
+ {
+  "file": "s7-l-1b-17-t1.mp3",
+  "voice": "W",
+  "text": "Welcome to Introduction to Design. This course is not only for students who want to become designers. We will learn how design affects everyday life, from the shape of a chair to the layout of a smartphone screen. Each week, we will look at one theme, such as color, typography, or usability, and discuss real examples. There is no final exam. Instead, you will create a small design project of your own, such as a poster or a package, and present it in the last class. Drawing skill is not required; what matters is how clearly you can explain your ideas. Materials for the project will be provided in the studio, so you do not need to buy anything in advance."
+ },
+ {
+  "file": "s7-l-1b-17-q.mp3",
+  "voice": "M",
+  "text": "Question. What matters most in the design project?"
+ },
+ {
+  "file": "s7-l-1b-18-t1.mp3",
+  "voice": "M",
+  "text": "Announcement. A bamboo craft workshop will be held at the community center on Sunday, June 15th, from ten in the morning to three in the afternoon. A local craftsman will teach participants how to weave a small basket from thin strips of bamboo. The fee is 2,000 yen, including materials and lunch. The workshop is open to anyone aged twelve and over, but children under sixteen must be accompanied by an adult. Places are limited to fifteen people, so please register at the community center office by June 8th. Please wear clothes with long sleeves, because the edges of the bamboo strips can be sharp. Finished baskets can be taken home on the day."
+ },
+ {
+  "file": "s7-l-1b-18-q.mp3",
+  "voice": "M",
+  "text": "Question. What condition applies to participants under sixteen?"
+ },
+ {
+  "file": "s7-l-1b-19-t1.mp3",
+  "voice": "W",
+  "text": "Life on a space station is very different from life on Earth. Because there is almost no gravity, astronauts float, and even sleeping requires a special bag attached to the wall so that they do not drift around. Water does not pour into a glass, so drinks are kept in sealed bags with straws. One of the biggest challenges is exercise. Without gravity, muscles and bones become weak quickly, so astronauts must exercise for about two hours every day using special machines. They also see a sunrise about every ninety minutes, because the station circles the Earth sixteen times a day. For this reason, windows are covered during sleep time to keep a regular daily rhythm."
+ },
+ {
+  "file": "s7-l-1b-19-q.mp3",
+  "voice": "M",
+  "text": "Question. Why must astronauts exercise every day?"
+ },
+ {
+  "file": "s7-l-1b-20-t1.mp3",
+  "voice": "M",
+  "text": "Announcement. The university farm will open its direct sales shop every Saturday from April to November, from nine in the morning until one in the afternoon. Vegetables, eggs, and flowers grown by students will be sold at reasonable prices. This year, the shop will also sell jam made from fruit grown on the farm. Please bring your own shopping bag, because plastic bags will not be provided. The shop is located next to the main gate of the farm, and parking is limited, so visitors are asked to come by bus or bicycle if possible. On rainy days, the shop will open inside the greenhouse instead of outdoors, so please check the farm's website before you come."
+ },
+ {
+  "file": "s7-l-1b-20-q.mp3",
+  "voice": "M",
+  "text": "Question. What should visitors bring to the farm shop?"
+ },
+ {
+  "file": "s7-l-1c-21-t1.mp3",
+  "voice": "W",
+  "text": "Let me share the number of customers at our cafe by time of day last Saturday. In the morning, from eight to eleven, we had 120 customers. The lunch hours, from eleven to two, were the busiest, with 260 customers. In the afternoon, from two to five, the number fell to 150. In the evening, from five to eight, we had 90 customers."
+ },
+ {
+  "file": "s7-l-1c-22-t1.mp3",
+  "voice": "M",
+  "text": "Here is how the number of members in our club has changed over the past five years. In 2021, we had 35 members. The number rose to 48 in 2022, then fell slightly to 42 in 2023. In 2024, it increased again to 57, and this year, 2025, we reached 70 members, our largest number ever."
+ },
+ {
+  "file": "s7-l-1c-23-t1.mp3",
+  "voice": "W",
+  "text": "We asked five hundred students about their favorite form of exercise. Running was the most popular, chosen by 32 percent of students. Walking came second at 26 percent. Swimming was chosen by 18 percent, and cycling by 14 percent. The remaining 10 percent chose other activities."
+ },
+ {
+  "file": "s7-l-1c-24-t1.mp3",
+  "voice": "M",
+  "text": "Let me report the number of visitors to our cinema last week. Monday was quiet, with 420 visitors. Tuesday increased slightly to 480. Wednesday was our discount day, so visitors jumped to 750. Thursday fell back to 510. Friday rose to 680 as the weekend approached."
+ },
+ {
+  "file": "s7-l-1c-25-t1.mp3",
+  "voice": "W",
+  "text": "The library surveyed students about the main purpose of their visits. The largest group, 44 percent, said they come to study for classes. Twenty-three percent come to borrow books. Students who use the library for group work made up 19 percent, and the remaining 14 percent come to read newspapers and magazines."
+ },
+ {
+  "file": "s7-l-2a-set1-t1.mp3",
+  "voice": "W",
+  "text": "We finally graduate in March. We should take a trip together before we start working in April."
+ },
+ {
+  "file": "s7-l-2a-set1-t2.mp3",
+  "voice": "M",
+  "text": "I'd love to. I was thinking of going abroad, maybe to Taiwan or Korea, for about five days."
+ },
+ {
+  "file": "s7-l-2a-set1-t3.mp3",
+  "voice": "W",
+  "text": "That sounds great, but my budget is only about 60,000 yen. Korea might be cheaper than Taiwan for flights."
+ },
+ {
+  "file": "s7-l-2a-set1-t4.mp3",
+  "voice": "M",
+  "text": "Let me check... Flights to Seoul in early March are around 25,000 yen. If we stay in a guesthouse, five days should fit your budget."
+ },
+ {
+  "file": "s7-l-2a-set1-t5.mp3",
+  "voice": "W",
+  "text": "Perfect. I want to visit historical places, and you wanted to try lots of local food, right?"
+ },
+ {
+  "file": "s7-l-2a-set1-t6.mp3",
+  "voice": "M",
+  "text": "Yes. We can do both. Let's spend two days sightseeing in Seoul and one day on a food tour."
+ },
+ {
+  "file": "s7-l-2a-set1-t7.mp3",
+  "voice": "W",
+  "text": "What about the other days? We could take a train to another city for a day trip."
+ },
+ {
+  "file": "s7-l-2a-set1-t8.mp3",
+  "voice": "M",
+  "text": "Good idea, but let's keep the last day free for shopping and packing. Traveling on the last day is stressful."
+ },
+ {
+  "file": "s7-l-2a-set1-t9.mp3",
+  "voice": "W",
+  "text": "Agreed. Then I'll book the guesthouse tonight. Can you reserve the flights?"
+ },
+ {
+  "file": "s7-l-2a-set1-t10.mp3",
+  "voice": "M",
+  "text": "Sure. I'll book them before the prices go up. Let's meet on Saturday to plan the details."
+ },
+ {
+  "file": "s7-l-2a-set2-t1.mp3",
+  "voice": "M",
+  "text": "Excuse me, manager. Could I talk to you about my shifts next month? My university exams are in the last week of January."
+ },
+ {
+  "file": "s7-l-2a-set2-t2.mp3",
+  "voice": "W",
+  "text": "Of course. You usually work on Tuesdays and Fridays, right? Which days are a problem?"
+ },
+ {
+  "file": "s7-l-2a-set2-t3.mp3",
+  "voice": "M",
+  "text": "I have exams on Tuesday and Thursday that week, so I'd like to take the whole week off if possible."
+ },
+ {
+  "file": "s7-l-2a-set2-t4.mp3",
+  "voice": "W",
+  "text": "A whole week is difficult because we are short of staff in winter. Could you work on Friday evening after your exams are finished?"
+ },
+ {
+  "file": "s7-l-2a-set2-t5.mp3",
+  "voice": "M",
+  "text": "Friday evening is fine. My last exam is on Thursday, so I can work on Friday as usual."
+ },
+ {
+  "file": "s7-l-2a-set2-t6.mp3",
+  "voice": "W",
+  "text": "Then let's do this: you take Tuesday off, and another student, Aya, will cover your shift. You work on Friday."
+ },
+ {
+  "file": "s7-l-2a-set2-t7.mp3",
+  "voice": "M",
+  "text": "Thank you. To make up for it, I can work an extra shift in the first week of February, when my exams are over."
+ },
+ {
+  "file": "s7-l-2a-set2-t8.mp3",
+  "voice": "W",
+  "text": "That would help a lot. We need someone on Sunday morning that week. Can you do that?"
+ },
+ {
+  "file": "s7-l-2a-set2-t9.mp3",
+  "voice": "M",
+  "text": "Sunday morning is fine. I'll write it in the shift notebook."
+ },
+ {
+  "file": "s7-l-2a-set2-t10.mp3",
+  "voice": "W",
+  "text": "Great. Good luck with your exams. Let me know your results when they come out."
+ },
+ {
+  "file": "s7-l-2a-set3-t1.mp3",
+  "voice": "W",
+  "text": "We need to plan the welcome event for new members in April. Last year we held a barbecue, and about thirty new students came."
+ },
+ {
+  "file": "s7-l-2a-set3-t2.mp3",
+  "voice": "M",
+  "text": "The barbecue was popular, but it rained a little and cooking for thirty people was hard work. How about a picnic in the park this year?"
+ },
+ {
+  "file": "s7-l-2a-set3-t3.mp3",
+  "voice": "W",
+  "text": "A picnic is easier because we can buy sandwiches and drinks. But if it rains, we need a backup plan."
+ },
+ {
+  "file": "s7-l-2a-set3-t4.mp3",
+  "voice": "M",
+  "text": "We can book a classroom as a backup. If it rains, we hold a quiz party indoors instead."
+ },
+ {
+  "file": "s7-l-2a-set3-t5.mp3",
+  "voice": "W",
+  "text": "Good. What about the budget? The club can spend 20,000 yen on the event."
+ },
+ {
+  "file": "s7-l-2a-set3-t6.mp3",
+  "voice": "M",
+  "text": "If forty people come, that's 500 yen per person. Sandwiches and drinks should fit within that."
+ },
+ {
+  "file": "s7-l-2a-set3-t7.mp3",
+  "voice": "W",
+  "text": "We should also introduce the club activities. Last year, new students said they wanted to hear more about our regular meetings."
+ },
+ {
+  "file": "s7-l-2a-set3-t8.mp3",
+  "voice": "M",
+  "text": "Then let's have three senior members give short talks, five minutes each, before lunch."
+ },
+ {
+  "file": "s7-l-2a-set3-t9.mp3",
+  "voice": "W",
+  "text": "I'll make a poster and post it on social media this week. Can you book the classroom?"
+ },
+ {
+  "file": "s7-l-2a-set3-t10.mp3",
+  "voice": "M",
+  "text": "Sure. I'll book it for Saturday afternoon, April 12th, just in case of rain."
+ },
+ {
+  "file": "s7-l-2b-set1-t1.mp3",
+  "voice": "W",
+  "text": "Today, we will look at one of the most mysterious sounds in the ocean: the songs of humpback whales. Male humpback whales sing long, complex songs, especially during the breeding season. A single song can last for twenty minutes and is repeated for hours."
+ },
+ {
+  "file": "s7-l-2b-set1-t2.mp3",
+  "voice": "W",
+  "text": "What makes these songs remarkable is that they change over time. All the males in one area sing roughly the same song, but each year the song is slightly different, as if the whales were following a fashion. Scientists believe the songs are learned, not inherited, because whales that move to a new area gradually adopt the local song."
+ },
+ {
+  "file": "s7-l-2b-set1-t3.mp3",
+  "voice": "W",
+  "text": "Now, please look at the chart. It shows how many different song types researchers recorded near one island over five years. In 2020, they recorded 6 types. The number rose to 9 in 2021 and reached 14 in 2022, when several new groups of whales arrived. In 2023, it fell to 11, and in 2024 it rose again to 13."
+ },
+ {
+  "file": "s7-l-2b-set1-t4.mp3",
+  "voice": "W",
+  "text": "Why do whales sing? The most widely accepted explanation is that songs help males attract females and show their strength to other males. However, some researchers have found that females and young whales also produce sounds, though not full songs. This suggests that whale sounds may have several purposes, including keeping contact within a group."
+ },
+ {
+  "file": "s7-l-2b-set1-t5.mp3",
+  "voice": "W",
+  "text": "Unfortunately, human noise from ships can disturb whale songs. In busy shipping areas, whales sing more loudly or stop singing, which may affect their communication. Next week, we will discuss how scientists are working with shipping companies to make the ocean quieter for whales."
+ },
+ {
+  "file": "s7-l-2b-set2-t1.mp3",
+  "voice": "M",
+  "text": "Today, we will look at the origins of the Olympic Games, which began not in the modern world, but in ancient Greece. The first recorded Games were held in 776 BC at Olympia, a religious sanctuary. At that time, there was only one event: a short foot race of about 190 meters."
+ },
+ {
+  "file": "s7-l-2b-set2-t2.mp3",
+  "voice": "M",
+  "text": "The Games were held every four years in honor of Zeus, the king of the Greek gods. During the Games, Greek city-states that were often at war with each other agreed to a truce, so that athletes and spectators could travel safely. This truce is one reason the modern Games are associated with peace."
+ },
+ {
+  "file": "s7-l-2b-set2-t3.mp3",
+  "voice": "M",
+  "text": "Over the centuries, more events were added, including wrestling, boxing, chariot racing, and the pentathlon, a combination of five sports. However, participation was limited. Only free Greek-speaking men were allowed to compete, and women were not allowed even to watch some events. The athletes competed naked, which was considered a sign of honor and equality among competitors."
+ },
+ {
+  "file": "s7-l-2b-set2-t4.mp3",
+  "voice": "M",
+  "text": "The ancient Games continued for nearly twelve centuries, until they were ended in AD 393 by a Roman emperor who saw them as a pagan festival. The site of Olympia was gradually buried under earth and forgotten. It was only in the nineteenth century that archaeologists uncovered the stadium and temples, inspiring the revival of the Games in Athens in 1896."
+ },
+ {
+  "file": "s7-l-2b-set2-t5.mp3",
+  "voice": "M",
+  "text": "Next week, we will compare the ancient Games with the modern Olympics and discuss how the meaning of sport has changed. Please read the chapter on Greek religion before the class, because understanding the religious background is essential to understanding the Games."
+ },
+ {
+  "file": "s7-l-2b-set3-t1.mp3",
+  "voice": "W",
+  "text": "Today, we will examine water, a substance so common that we often forget how unusual it is. The water you drink today has been recycled by nature for billions of years. In the water cycle, water evaporates from oceans, lakes, and land, forms clouds, and falls back as rain or snow."
+ },
+ {
+  "file": "s7-l-2b-set3-t2.mp3",
+  "voice": "W",
+  "text": "When rain falls on land, some of it flows into rivers, and some soaks into the ground, where it is stored as groundwater. Groundwater moves very slowly through layers of rock and sand. This slow movement naturally filters out many particles, which is why water from deep wells is often cleaner than river water."
+ },
+ {
+  "file": "s7-l-2b-set3-t3.mp3",
+  "voice": "W",
+  "text": "However, natural filtering is not enough for a modern city. At a water purification plant, river water first passes through screens that remove large objects such as branches. Then, chemicals are added that make tiny particles stick together and sink to the bottom. Finally, the water is filtered through sand and disinfected, usually with chlorine, to kill harmful bacteria."
+ },
+ {
+  "file": "s7-l-2b-set3-t4.mp3",
+  "voice": "W",
+  "text": "One surprising fact is that purification does not remove everything. Some dissolved substances, such as certain salts, remain in the water, and this is actually desirable, because completely pure water tastes flat and can even damage pipes by dissolving metals from them. The goal is not perfect purity, but safety."
+ },
+ {
+  "file": "s7-l-2b-set3-t5.mp3",
+  "voice": "W",
+  "text": "Next week, we will visit the city's purification plant. Please bring your student card and wear shoes suitable for walking. Before the visit, think about one question: if water is recycled endlessly by nature, why do some regions still suffer from water shortages?"
+ },
+ {
+  "file": "s7-l-2b-set4-t1.mp3",
+  "voice": "M",
+  "text": "Today, we will explore sign languages, the languages used by many deaf people around the world. A common misunderstanding is that sign language is simply a system of gestures, or that there is one universal sign language. In fact, there are more than three hundred sign languages, each with its own grammar."
+ },
+ {
+  "file": "s7-l-2b-set4-t2.mp3",
+  "voice": "M",
+  "text": "Sign languages developed naturally within deaf communities, just as spoken languages developed within hearing communities. Because they arose independently in different places, the sign language used in Japan is quite different from that used in the United States, even though both countries share some signs through contact and borrowing."
+ },
+ {
+  "file": "s7-l-2b-set4-t3.mp3",
+  "voice": "M",
+  "text": "Now, please look at the chart, which shows the estimated number of sign language users in four countries, in thousands. The United States has the largest number, about 500 thousand users. Brazil follows with 300 thousand, and the United Kingdom has 150 thousand. Japan has about 90 thousand users of Japanese Sign Language."
+ },
+ {
+  "file": "s7-l-2b-set4-t4.mp3",
+  "voice": "M",
+  "text": "Like spoken languages, sign languages have dialects. Signs for the same word can differ between regions, and young signers often create new signs for technology, such as smartphones and social media. Researchers also study how the brain processes sign language, and they have found that it uses the same language areas as spoken language, showing that the brain cares about language structure, not about sound itself."
+ },
+ {
+  "file": "s7-l-2b-set4-t5.mp3",
+  "voice": "M",
+  "text": "In recent years, sign languages have gained legal recognition in many countries, and deaf children are increasingly educated in sign language as well as written language. Next week, we will watch a short documentary and discuss what hearing people can learn from deaf culture."
+ }
+]
