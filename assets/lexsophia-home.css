@@ -5150,6 +5150,7 @@
 .learning-bento {
   margin-top: 20px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .learning-bento__featured {
@@ -5304,7 +5305,7 @@
 }
 @media (max-width: 860px) {
   .learning-bento__featured {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .learning-bento__pills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5312,7 +5313,11 @@
 }
 @media (max-width: 560px) {
   .learning-bento__pills {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lb-pill__copy small {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
