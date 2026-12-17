@@ -47,8 +47,8 @@ const Everyday = (() => {
 
   function phone(raw) {
     const n = normalize(raw).replace(/[\s()‐‑–ー-]/g,'').replace(/^\+81/, '0');
-    if (!/^0(?:[5789]0\d{8}|[1-9]\d{8})$/.test(n) ||
-        (/^0[5789]0/.test(n) && n.length !== 11) || /^0(?:120|570|800)/.test(n)) return null;
+    if (!/^0(?:[56789]0\d{8}|[1-9]\d{8})$/.test(n) ||
+        (/^0[56789]0/.test(n) && n.length !== 11) || /^0(?:120|570|800)/.test(n)) return null;
     return ['+81' + n.slice(1), n.slice(1), n];
   }
 
@@ -72,10 +72,17 @@ const Everyday = (() => {
   }
 
   function readability(text) {
-    const words = text.match(/[a-z]+(?:['’-][a-z]+)*/gi) || [];
+    // Keep initials together. Retain a final period before a likely new sentence.
+    const normalized = text.replace(/\b(?:[A-Za-z]\.){2,}/g, (abbr, offset) => {
+      const next = text.slice(offset + abbr.length);
+      const boundary = /^\s+(?:I|We|He|She|It|They|The|This|That|My|You)\b/.test(next);
+      return abbr.replace(/\./g,'') + (boundary ? '.' : '');
+    }).replace(/\b(Mr|Mrs|Ms|Dr|Prof)\.(?=\s+[A-Z])/g,'$1')
+      .replace(/(\d)\.(?=\d)/g,'$1');
+    const words = normalized.match(/[a-z]+(?:['’-][a-z]+)*/gi) || [];
     if (!words.length || /[ぁ-ヿ一-鿿]/u.test(text)) return null;
     const letters = words.join('').replace(/[^a-z]/gi,'').length;
-    const sentences = text.split(/[.!?]+/).filter(s => /[a-z]/i.test(s)).length;
+    const sentences = normalized.split(/[.!?]+/).filter(s => /[a-z]/i.test(s)).length;
     const grade = 5.88 * letters / words.length - 29.6 * sentences / words.length - 15.8;
     return {words:words.length, sentences, grade:Math.round(grade*10)/10};
   }
