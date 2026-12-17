@@ -1,0 +1,10 @@
+#junior{scroll-margin-top:145px;outline-offset:3px}
+#junior button{display:block;width:100%;padding:13px 14px;margin:9px 0;min-height:48px;border-radius:14px;border:1px solid #ddd9ef;background:#f6f4ff;color:#482397;font:inherit;font-weight:700;cursor:pointer}
+#junior button:first-of-type:not(:disabled):not(h2~button),#junior button:enabled:hover,#junior button:disabled~p+button{background:#5526ac;color:white}
+#junior button:disabled{opacity:.6;cursor:default}
+#junior progress{display:block;width:100%;accent-color:#5526ac;margin:12px 0}
+#junior h2{line-height:1.5}
+#junior small{font-weight:700}
+#main .section li{margin:10px 0}
+#main .section details{padding:12px;background:#f6f4ff;border-radius:12px}
+#main .section summary{cursor:pointer;color:#492197;font-weight:bold}
