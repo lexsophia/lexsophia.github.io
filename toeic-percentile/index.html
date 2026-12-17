@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/seo-assets/style.css?v=5">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
 <link rel="stylesheet" href="/admissions/style.css?v=2">
-<link rel="stylesheet" href="/toeic-percentile/rank.css?v=2">
+<link rel="stylesheet" href="/toeic-percentile/rank.css?v=3">
 <meta property="og:title" content="TOEICは上位何％？600・700・800・900点の順位を診断">
 <meta property="og:description" content="TOEIC L&amp;Rの点数を入力すると、2026年10月25日午後の国内公開テスト15,183人と比較できます。初期表示は800点の例です。">
 <meta property="og:url" content="https://mylexsophia.com/toeic-percentile/">
@@ -83,13 +83,27 @@
       <p id="feedback" role="status"></p>
       <div id="report" hidden>
         <div class="rank-card" aria-live="polite">
-          <span id="summary"></span>
-          <strong id="rank"></strong>
-          <p id="delta"></p>
-          <p id="ten"></p>
-          <p id="goal"></p>
-          <a id="rank-hours" href="/toeic-study-hours/">目標までの勉強時間を計算 →</a>
-          <small>2026年10月25日 午後実施分 · 同点を含む</small>
+          <div class="tp-res-top">
+            <span id="summary"></span>
+            <span class="tp-res-meta">2026年10月25日 午後実施分 · 同点を含む</span>
+          </div>
+          <div class="tp-metrics">
+            <div class="tp-metric tp-metric--accent">
+              <span class="tp-metric__k">公開テストでの順位</span>
+              <strong id="rank"></strong>
+              <p class="tp-metric__s" id="delta"></p>
+            </div>
+            <div class="tp-metric">
+              <span class="tp-metric__k">次のステップ・上位10%目安</span>
+              <p class="tp-metric__v" id="goal"></p>
+              <p class="tp-metric__s" id="ten"></p>
+            </div>
+          </div>
+          <div class="tp-bar-wrap" aria-hidden="true">
+            <div class="tp-bar-track"><div class="tp-bar-fill" id="tp-bar-fill"></div></div>
+            <div class="tp-bar-scale"><span>10点</span><span>平均 607.6点</span><span id="tp-bar-cur">現在</span><span>990点</span></div>
+          </div>
+          <a class="tp-next-link" id="rank-hours" href="/toeic-study-hours/">目標までの勉強時間を計算 →</a>
         </div>
         <div class="tp-actions">
           <a class="btn" id="practice" href="/practice/">練習問題へ</a>
@@ -181,7 +195,7 @@
   <p class="lx-hub-footer__copy">© 2026 LexSophia</p>
 </footer>
 
-<script defer src="/toeic-percentile/rank.js?v=4"></script>
+<script defer src="/toeic-percentile/rank.js?v=5"></script>
 <script defer src="/assets/lexsophia-shell.js?v=14"></script>
 </body>
 </html>

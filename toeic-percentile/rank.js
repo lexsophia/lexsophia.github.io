@@ -61,6 +61,10 @@ function update() {
   const rank = "上位 約" + range + "％";
   document.querySelector("#summary").textContent = "TOEIC L&R  " + score + "点";
   document.querySelector("#rank").textContent = rank;
+  const barFill = document.querySelector("#tp-bar-fill");
+  const barCur = document.querySelector("#tp-bar-cur");
+  if (barFill) barFill.style.width = Math.max(2, Math.min(100, Math.round(((score - 10) / 980) * 100))) + "%";
+  if (barCur) barCur.textContent = score + "点 現在";
   document.querySelector("#delta").textContent =
     "平均607.6点との差 " +
     (difference > 0 ? "＋" : "−") +
