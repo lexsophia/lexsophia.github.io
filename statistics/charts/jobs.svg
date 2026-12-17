@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="ja" viewBox="0 0 640 702" width="640" height="702" role="img" aria-labelledby="title desc">
+  <title id="title">TOEIC L&amp;R 職種別の平均点（2025年度・国内公開テストの社会人・10職種抜粋）</title>
+  <desc id="desc">海外 717点、教育 711点、法務 698点、財務 694点、企画 669点、事務 646点、ＳＥ 636点、営業 627点、技術 599点、製造 561点</desc>
+  <rect width="640" height="702" fill="#f5f6fc" rx="20"/>
+  <g font-family="Arial, sans-serif" fill="#20283b">
+    <text x="24" y="40" font-weight="bold" font-size="26">TOEIC L&amp;R 職種別の平均点</text>
+    <text x="24" y="74" font-size="21" fill="#495571">2025年度・国内公開テストの社会人・10職種抜粋</text>
+    <text x="24" y="118" font-size="22">海外</text>
+    <rect x="164" y="96" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="96" width="224.52" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="118" font-weight="bold" font-size="23">717点</text>
+    <text x="24" y="172" font-size="22">教育</text>
+    <rect x="164" y="150" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="150" width="222.64" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="172" font-weight="bold" font-size="23">711点</text>
+    <text x="24" y="226" font-size="22">法務</text>
+    <rect x="164" y="204" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="204" width="218.57" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="226" font-weight="bold" font-size="23">698点</text>
+    <text x="24" y="280" font-size="22">財務</text>
+    <rect x="164" y="258" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="258" width="217.31" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="280" font-weight="bold" font-size="23">694点</text>
+    <text x="24" y="334" font-size="22">企画</text>
+    <rect x="164" y="312" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="312" width="209.48" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="334" font-weight="bold" font-size="23">669点</text>
+    <text x="24" y="388" font-size="22">事務</text>
+    <rect x="164" y="366" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="366" width="202.28" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="388" font-weight="bold" font-size="23">646点</text>
+    <text x="24" y="442" font-size="22">ＳＥ</text>
+    <rect x="164" y="420" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="420" width="199.15" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="442" font-weight="bold" font-size="23">636点</text>
+    <text x="24" y="496" font-size="22">営業</text>
+    <rect x="164" y="474" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="474" width="196.33" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="496" font-weight="bold" font-size="23">627点</text>
+    <text x="24" y="550" font-size="22">技術</text>
+    <rect x="164" y="528" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="528" width="187.57" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="550" font-weight="bold" font-size="23">599点</text>
+    <text x="24" y="604" font-size="22">製造</text>
+    <rect x="164" y="582" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="582" width="175.67" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="604" font-weight="bold" font-size="23">561点</text>
+    <text x="24" y="658" font-size="17">出典：IIBC「TOEIC Program DATA &amp; ANALYSIS 2026」 p.5</text>
+    <text x="24" y="685" font-size="17">作図：LexSophia　｜　横軸 0〜990点</text>
+  </g>
+</svg>
