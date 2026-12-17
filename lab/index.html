@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=IBM+Plex+Sans+JP:wght@400;500;700&family=M+PLUS+1p:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;700&family=M+PLUS+1p:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=30">
 <link rel="stylesheet" href="/lab/home.css?v=40">
 <meta property="og:title" content="LexSophia Lab｜忙しい人のための科学的勉強法">
@@ -80,7 +80,7 @@
   <div class="evidence" id="science">
     <section class="study memory">
       <div class="narrative">
-        <small>研究 01　 /　忘却曲線</small>
+        <small>STUDY 01 / 忘却曲線</small>
         <h2>忘れても、<wbr>ゼロには戻らない。</h2>
         <p>忘れても、最初の学習は残っています。覚え直す手間は、初回より小さくなります。</p>
       </div>
@@ -91,18 +91,32 @@
         <details class="method"><summary>実験方法と出典</summary><p>エビングハウスが自ら行った実験の7時点を、2015年の論文の表3から再描画しました。1人の記録で、学習者全体の平均ではありません。</p><cite>Replication and Analysis of Ebbinghaus’ Forgetting Curve</cite><a class="paper" href="https://doi.org/10.1371/journal.pone.0120644.t003">Murre &amp; Dros（2015）表3 ↗</a></details>
       </div>
       <figure>
-        <figcaption>忘却曲線 <span>再学習の節約率</span></figcaption>
-        <svg class="curve" viewBox="0 0 400 236" role="img" aria-label="節約率は20分後58.2%、1時間後44.2%、9時間後35.8%、1日後33.7%、2日後27.8%、6日後25.4%、31日後21.1%">
+        <figcaption><span class="fig-title"><b class="fig-id">Fig. 1</b>忘却曲線</span><span>再学習の節約率</span></figcaption>
+        <div class="fig-meta"><span class="fig-sample">n = 1 · 自己実験（7時点）</span></div>
+        <svg class="curve" viewBox="-22 0 428 240" role="img" aria-label="節約率は20分後58.2%、1時間後44.2%、9時間後35.8%、1日後33.7%、2日後27.8%、6日後25.4%、31日後21.1%">
           <defs><linearGradient id="savings" x2="0" y2="1"><stop stop-color="#9fe870"/><stop offset="1" stop-color="#9fe870" stop-opacity=".04"/></linearGradient></defs>
-          <path d="M28 24H370M28 84H370M28 144H370M28 204H370" stroke="#cedacc" stroke-dasharray="3 4"/>
+          <path d="M28 24H370M28 84H370M28 144H370" stroke="#cedacc" stroke-dasharray="3 4"/>
+          <path d="M28 24V204H370" fill="none" stroke="#9eb09b" stroke-width="1.2"/>
+          <path d="M28 204v5M77 204v5M174 204v5M220 204v5M251 204v5M299 204v5M370 204v5" stroke="#9eb09b" stroke-width="1.2"/>
+          <g text-anchor="end" fill="#636960" font-size="10.5" font-family="IBM Plex Mono, monospace" font-weight="600">
+            <text x="20" y="28">60%</text><text x="20" y="88">40%</text><text x="20" y="148">20%</text><text x="20" y="208">0%</text>
+          </g>
           <path fill="url(#savings)" d="M28 29.4L77 71.4 174 97 220 103 251 121 299 128 370 141V204H28Z"/>
-          <path class="trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="3" d="M28 29.4L77 71.4 174 97 220 103 251 121 299 128 370 141"/>
+          <path class="trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M28 29.4L77 71.4 174 97 220 103 251 121 299 128 370 141"/>
           <g fill="currentColor"><circle cx="28" cy="29.4" r="4"/><circle cx="77" cy="71.4" r="4"/><circle cx="174" cy="97" r="4"/><circle cx="251" cy="121" r="4"/><circle cx="299" cy="128" r="4"/><circle cx="370" cy="141" r="4"/></g>
           <path d="M220 103V204" stroke="currentColor" stroke-dasharray="4"/>
-          <circle cx="220" cy="103" r="10" fill="#9fe870" stroke="currentColor" stroke-width="3"/>
+          <circle cx="220" cy="103" r="9" fill="#9fe870" stroke="currentColor" stroke-width="3"/>
           <g text-anchor="middle" fill="currentColor">
-            <text x="28" y="16">58.2%</text><text x="220" y="79" font-size="28" font-weight="900">33.7%</text><text x="370" y="128">21.1%</text>
-            <text x="28" y="226">20分</text><text x="77" y="226">1時間</text><text x="220" y="226">1日</text><text x="370" y="226">31日</text>
+            <text x="28" y="16" font-size="12.5">58.2%</text>
+            <text x="77" y="59" font-size="12" fill="#4b5c44">44.2%</text>
+            <text x="220" y="79" font-size="24" font-weight="900">33.7%</text>
+            <text x="370" y="128" font-size="12.5">21.1%</text>
+            <text x="28" y="226" font-size="12">20分</text>
+            <text x="77" y="226" font-size="12">1時間</text>
+            <text x="174" y="226" font-size="11" fill="#636960">9h</text>
+            <text x="220" y="226" font-size="12" font-weight="800">1日</text>
+            <text x="299" y="226" font-size="11" fill="#636960">6日</text>
+            <text x="370" y="226" font-size="12">31日</text>
           </g>
         </svg>
         <p>横軸は経過時間（対数目盛）、縦軸は再学習で省けた手間の割合（正答率とは別）。</p>
@@ -112,14 +126,15 @@
 
     <section class="study recall">
       <div class="narrative">
-        <small>研究 02　 /　想起練習</small>
+        <small>STUDY 02 / 想起練習</small>
         <h2>読んだあとに、<br>思い出す。</h2>
         <p>大学生120人が英文を読み、読み直す方法と見ずに書き出す方法を比較。1週間後は「思い出す練習」が上回りました。</p>
         <p>解き直すときも、解説の前に「なぜこの答えか」を思い出してみてください。</p>
         <details class="method"><summary>実験方法と出典</summary><p>実験1では、18〜24歳の大学生がTOEFL対策教材の英文2本を読みました。各自が両方の方法を試し、各文章を30の要点に分けて採点しました。テスト時点ごとに40人ずつの別グループです。</p><cite>Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention</cite><a class="paper" href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">Roediger &amp; Karpicke（2006）実験1 ↗</a></details>
       </div>
       <figure>
-        <figcaption>文章の要点を思い出せた割合</figcaption>
+        <figcaption><span class="fig-title"><b class="fig-id">Fig. 2</b>文章の要点を思い出せた割合</span></figcaption>
+        <div class="fig-meta"><span class="fig-sample">n = 120 · 大学生（各時点 40人）</span></div>
         <div class="choices" role="group" aria-label="テストまでの時間">
           <button aria-pressed="false" data-scores="81,75">5分後</button>
           <button aria-pressed="false" data-scores="54,68">2日後</button>
@@ -137,7 +152,7 @@
 
     <section class="study rhythm" id="reviews">
       <div class="narrative">
-        <small>LexSophia TOEIC　 /　復習のしくみ</small>
+        <small>MODEL / 復習のしくみ</small>
         <h2>何を復習するか、<br>もう迷わない。</h2>
         <p>昼休みに5問（解答3分＋解説2分）。つまずいた問題は、翌日の復習に自動で並びます。</p>
         <a class="wise-btn-primary" href="/lab/forgetting-curve/">次の復習日を計算する →</a>
@@ -164,21 +179,23 @@
 
     <section class="study insight">
       <div class="narrative">
-        <small>研究 03　 /　自己評価</small>
+        <small>STUDY 03 / 自己評価</small>
         <h2>自信と正答率、<br>どれくらい近い？</h2>
         <p>4グループとも「1週間後に残るのは約半分」と予想。実際に約8割を保ったのは、正解後もテストを続けた2グループでした。</p>
         <p>学習カルテでPartごとの正答率を見直すと、感覚とのズレが見えます。</p>
         <details class="method"><summary>実験方法と出典</summary><p>スワヒリ語と英語の単語対40組を使用。予測は本人が答えた語数の平均を40で割った値です。4条件のうち、想起を続けた2条件の成績は論文本文の概数です。</p><cite>The Critical Importance of Retrieval for Learning</cite><a class="paper" href="https://doi.org/10.1126/science.1152408">Karpicke &amp; Roediger（2008）図2 ↗</a></details>
       </div>
       <figure>
-        <figcaption>1週間後の単語テスト <span>4条件の比較</span></figcaption>
+        <figcaption><span class="fig-title"><b class="fig-id">Fig. 3</b>1週間後の単語テスト</span><span>4条件の比較</span></figcaption>
+        <div class="fig-meta"><span class="fig-sample">4条件 · 単語対 40組</span></div>
         <div class="legend">○ 予測　 ● 実際の成績（0〜100%）</div>
+        <div class="range-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
         <div class="result">正解後もテストを継続</div>
-        <div class="range" style="--guess:52%;--real:80%"><span>約80%</span></div>
-        <div class="range" style="--guess:51%;--real:80%"><span>約80%</span></div>
+        <div class="range" style="--guess:52%;--real:80%"><i class="gap"></i><span>約80%</span></div>
+        <div class="range" style="--guess:51%;--real:80%"><i class="gap"></i><span>約80%</span></div>
         <div class="result">正解した単語をテストから除外</div>
-        <div class="range" style="--guess:55%;--real:36%"><span>36%</span></div>
-        <div class="range" style="--guess:50.75%;--real:33%"><span>33%</span></div>
+        <div class="range" style="--guess:55%;--real:36%"><i class="gap"></i><span>36%</span></div>
+        <div class="range" style="--guess:50.75%;--real:33%"><i class="gap"></i><span>33%</span></div>
         <p>上段は正解後も復習あり、下段はなし。予測は上から52%・51%・55%・50.75%。</p>
         <div class="source"><i>Science</i> Karpicke &amp; Roediger, 2008 · Fig. 2</div>
       </figure>
@@ -186,18 +203,44 @@
 
     <section class="study night">
       <div class="narrative">
-        <small>研究 04　 /　睡眠と記憶</small>
+        <small>STUDY 04 / 睡眠と記憶</small>
         <h2>学びと学びの<br>あいだに、眠る。</h2>
         <p>外国語16組を学んだ12時間後。あいだに眠った群は、起きていた群より平均約2.5語多く思い出しました。</p>
         <p>遅い夜は1問だけでも、休んでも大丈夫。疲れに合わせて量を選べます。</p>
         <details class="method"><summary>実験方法と出典</summary><p>フランスの成人40人を2群に分け、スワヒリ語とフランス語の単語対を朝または夜に学び、12時間後に再テストしました。睡眠時間ごとの適切な問題数を調べた実験ではありません。</p><cite>Relearn Faster and Retain Longer: Along With Practice, Sleep Makes Perfect</cite><a class="paper" href="https://doi.org/10.1177/0956797616659930">Mazza ほか（2016）↗</a></details>
       </div>
       <figure>
-        <figcaption>12時間後に思い出せた単語数 <span>全16語</span></figcaption>
-        <div class="measure">睡眠を挟んだ群<strong>約10語</strong></div>
-        <div class="words" style="--fill:62.5%" aria-hidden="true"></div>
-        <div class="measure">起きていた群<strong>約7.5語</strong></div>
-        <div class="words" style="--fill:46.875%" aria-hidden="true"></div>
+        <figcaption><span class="fig-title"><b class="fig-id">Fig. 4</b>12時間後に思い出せた単語数</span><span>全16語</span></figcaption>
+        <div class="fig-meta"><span class="fig-sample">n = 40 · 成人2群比較</span></div>
+        <div class="night-table-wrap">
+          <table class="night-table">
+            <thead>
+              <tr>
+                <th scope="col">条件（12時間後テスト）</th>
+                <th scope="col" class="num">想起語数</th>
+                <th scope="col" class="bar-col">全16語中の割合</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-best">
+                <td><strong>睡眠を挟んだ群</strong><span>夜に学習 → 翌朝テスト</span></td>
+                <td class="num"><strong>約10語</strong><small>/ 16語</small></td>
+                <td class="bar-col"><div class="nt-bar"><i style="width:62.5%"></i></div></td>
+              </tr>
+              <tr>
+                <td><strong>起きていた群</strong><span>朝に学習 → 夜テスト</span></td>
+                <td class="num"><strong>約7.5語</strong><small>/ 16語</small></td>
+                <td class="bar-col"><div class="nt-bar"><i style="width:46.875%"></i></div></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>群間の差（睡眠あり − なし）</td>
+                <td class="num" colspan="2"><strong>+約2.5語</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
         <p>平均値は<a href="https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html">学会解説</a>の概数。時間帯も異なるため、睡眠だけで成績は予測できません。</p>
         <div class="source"><i>Psychological Science</i> Mazza et al., 2016</div>
       </figure>
