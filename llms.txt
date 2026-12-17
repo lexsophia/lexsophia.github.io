@@ -386,3 +386,10 @@
 
 ## サイトマップ
 - [Sitemap (XML)](https://mylexsophia.com/sitemap.xml)
+
+## 英語資格の統計・教育機関向け資料
+- [日本の英語力統計](https://mylexsophia.com/statistics/)
+- [TOEICの職種別・年齢別平均点](https://mylexsophia.com/statistics/toeic-groups/)
+- [TOEIC受験者数と英検志願者数の推移](https://mylexsophia.com/statistics/exam-trends/)
+- [学校・塾向け無料英語教材](https://mylexsophia.com/educators/)
+- [英語の無料プリント](https://mylexsophia.com/educators/worksheets/)

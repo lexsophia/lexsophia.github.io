@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="ja" viewBox="0 0 640 540" width="640" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">TOEIC L&amp;R 年齢別の平均点（2025年・世界の公開テストとIPテストの回答者）</title>
+  <desc id="desc">20歳以下 531点、21〜25歳 628点、26〜30歳 673点、31〜35歳 663点、36〜40歳 633点、41〜45歳 618点、46歳以上 624点</desc>
+  <rect width="640" height="540" fill="#f5f6fc" rx="20"/>
+  <g font-family="Arial, sans-serif" fill="#20283b">
+    <text x="24" y="40" font-weight="bold" font-size="26">TOEIC L&amp;R 年齢別の平均点</text>
+    <text x="24" y="74" font-size="21" fill="#495571">2025年・世界の公開テストとIPテストの回答者</text>
+    <text x="24" y="118" font-size="22">20歳以下</text>
+    <rect x="164" y="96" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="96" width="166.27" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="118" font-weight="bold" font-size="23">531点</text>
+    <text x="24" y="172" font-size="22">21〜25歳</text>
+    <rect x="164" y="150" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="150" width="196.65" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="172" font-weight="bold" font-size="23">628点</text>
+    <text x="24" y="226" font-size="22">26〜30歳</text>
+    <rect x="164" y="204" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="204" width="210.74" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="226" font-weight="bold" font-size="23">673点</text>
+    <text x="24" y="280" font-size="22">31〜35歳</text>
+    <rect x="164" y="258" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="258" width="207.61" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="280" font-weight="bold" font-size="23">663点</text>
+    <text x="24" y="334" font-size="22">36〜40歳</text>
+    <rect x="164" y="312" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="312" width="198.21" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="334" font-weight="bold" font-size="23">633点</text>
+    <text x="24" y="388" font-size="22">41〜45歳</text>
+    <rect x="164" y="366" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="366" width="193.52" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="388" font-weight="bold" font-size="23">618点</text>
+    <text x="24" y="442" font-size="22">46歳以上</text>
+    <rect x="164" y="420" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="420" width="195.39" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="442" font-weight="bold" font-size="23">624点</text>
+    <text x="24" y="496" font-size="17">出典：ETS「2025 Report on Test Takers Worldwide」 表2</text>
+    <text x="24" y="523" font-size="17">作図：LexSophia　｜　横軸 0〜990点</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="ja" viewBox="0 0 640 324" width="640" height="324" role="img" aria-labelledby="title desc">
+  <title id="title">TOEIC L&amp;R IPテスト受験者数（日本国内・2023〜2025年度）</title>
+  <desc id="desc">2023年度 1,017,037人、2024年度 1,041,495人、2025年度 1,056,506人</desc>
+  <rect width="640" height="324" fill="#f5f6fc" rx="20"/>
+  <g font-family="Arial, sans-serif" fill="#20283b">
+    <text x="24" y="40" font-weight="bold" font-size="26">TOEIC L&amp;R IPテスト受験者数</text>
+    <text x="24" y="74" font-size="21" fill="#495571">日本国内・2023〜2025年度</text>
+    <text x="24" y="118" font-size="22">2023年度</text>
+    <rect x="164" y="96" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="96" width="262.73" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="118" font-weight="bold" font-size="23">1,017,037人</text>
+    <text x="24" y="172" font-size="22">2024年度</text>
+    <rect x="164" y="150" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="150" width="269.05" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="172" font-weight="bold" font-size="23">1,041,495人</text>
+    <text x="24" y="226" font-size="22">2025年度</text>
+    <rect x="164" y="204" width="310" height="26" rx="6" fill="#e3e6ef"/>
+    <rect x="164" y="204" width="272.93" height="26" rx="6" fill="#5c3dc4"/>
+    <text x="615" text-anchor="end" y="226" font-weight="bold" font-size="23">1,056,506人</text>
+    <text x="24" y="280" font-size="17">出典：IIBC「TOEIC Program DATA &amp; ANALYSIS 2026」 p.6</text>
+    <text x="24" y="307" font-size="17">作図：LexSophia　｜　横軸 0〜1,200,000人</text>
+  </g>
+</svg>
