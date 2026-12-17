@@ -47,6 +47,25 @@
       $('diff').textContent = !count ? '原稿を入れると、読み終わるまでの時間を表示します。' :
         '目標 '+target+'語 · '+(gap < 0 ? -gap+'語ほど減らすと収まります。' : gap ? 'あと約'+gap+'語入ります。' : 'ちょうど制限時間です。');
     }
+    const paragraphs = [];
+    document.querySelectorAll('details[data-duration]').forEach(section => {
+      section.querySelectorAll('p[lang="en"]').forEach(p => paragraphs.push(p.textContent));
+      const text = [...paragraphs, $('speech-ending').textContent].join('\n\n');
+      const button = section.querySelector('button');
+      button.hidden = false;
+      button.onclick = () => {
+        const script = $('script');
+        if (script.value.trim() && script.value !== text &&
+            !window.confirm('入力中の原稿を例文に置き換えますか？')) return;
+        script.value = text;
+        $('minutes').value = section.dataset.duration;
+        $('rate').value = '100';
+        calculate();
+        $('minutes').focus({preventScroll:true});
+        $('minutes').scrollIntoView({block:'center'});
+        status('例文を入力し、速度を毎分100語に設定しました。');
+      };
+    });
     document.querySelector('main').addEventListener('input',calculate);
     calculate();
   }

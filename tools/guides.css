@@ -1,0 +1,17 @@
+.guide-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.guide-links a,.guide-step a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:14px;background:#f1edff;color:#5327b1;font-size:14px;font-weight:700;text-decoration:none;line-height:1.5}
+.guide-links a:hover,.guide-step a:hover{background:#e4dcff;text-decoration:underline}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:20px 0}
+.guide-step{background:#fff;border:1px solid #e1e4eb;border-radius:22px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 6px 18px #27335408}
+.guide-step small{font-weight:800;letter-spacing:.12em;color:#6033c2}
+.guide-step h2{font-size:19px;line-height:1.45;margin:12px 0 6px}
+.guide-step p{font-size:15px;line-height:1.8;color:#495568;margin:0 0 20px}
+.guide-step a{margin-top:auto}
+.guide-example{overflow-wrap:anywhere}
+.guide-example summary{cursor:pointer;padding:12px 0;color:#50269b;font-weight:700}
+.guide-example details+details{border-top:1px solid #e5e7eb}
+.guide-numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:5px 12px;padding:0;list-style:none;font-size:15px}
+.guide-numbers b{display:inline-block;min-width:2.4em;color:#50269b}
+.guide-links[hidden]{display:none}
+.guide-links strong{flex-basis:100%;font-size:14px;color:#475569}
+.guide-example [data-duration] button{border:0;border-radius:14px;min-height:44px;cursor:pointer;padding:10px 14px;margin-bottom:14px;font:inherit;font-weight:700;background:#50269b;color:white}
