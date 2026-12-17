@@ -35,6 +35,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mylexsophia.com/#organization", "name": "LexSophia", "url": "https://mylexsophia.com/", "logo": {"@type": "ImageObject", "url": "https://mylexsophia.com/icon-512.png", "width": 512, "height": 512}}, {"@type": "WebSite", "@id": "https://mylexsophia.com/#website", "url": "https://mylexsophia.com/", "name": "LexSophia", "inLanguage": "ja", "publisher": {"@id": "https://mylexsophia.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://mylexsophia.com/"}, {"@type": "ListItem", "position": 2, "name": "無料ツール一覧", "item": "https://mylexsophia.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "英文難易度判定", "item": "https://mylexsophia.com/tools/readability/"}]}, {"@type": "WebApplication", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "name": "英文難易度判定", "url": "https://mylexsophia.com/tools/readability/", "description": "英文を貼り付けると、文字数と文の長さから米国の学年に対応する読みやすさの目安を表示します。", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
 <script defer src="/tools/everyday-core.js"></script>
 <script defer src="/tools/everyday.js"></script>
+<link rel="stylesheet" href="/tools/guides.css">
 </head>
 <body data-exam="toeic" data-tool="readability">
 <a class="skip" href="#main">本文へ</a>
@@ -79,6 +80,18 @@
     <p>Coleman–Liau 指数 ＝ 0.0588 × L − 0.296 × S − 15.8。Lは100語あたりの英字数、Sは100語あたりの文数です。例えば100語で英字450文字、5文なら約9.2です。</p><p>英字の連続を1語とし、語の中のアポストロフィやハイフンはつなげます。文はピリオド・疑問符・感嘆符で区切るため、略語や箇条書きで誤差が出ます。数字だけの語は数えません。</p>
   </section>
   <section class="section"><h2>判定の使い方と限界</h2><p>指数は文章の表面的な特徴を測ります。専門用語の難しさや読み手の語彙力は測れません。同じジャンルの教材選びに使い、TOEIC・英検・CEFRの推定には使わないでください。参考文献は Coleman &amp; Liau（1975）A computer readability formula designed for machine scoring です。</p></section>
+  <section class="section guide-example">
+    <h2>英文難易度とCEFRの違い｜同じ内容の英文を比較</h2>
+    <h3>短い文</h3>
+    <p>It rained. We stayed home.（雨が降った。私たちは家にいた。）一文ずつ主語と動詞が見つかります。</p>
+    <h3>理由をつないだ文</h3>
+    <p>We stayed home because it rained.（雨が降ったので家にいた。）because の前後で結果と理由を区別します。</p>
+    <h3>抽象度の高い文</h3>
+    <p>Persistent rainfall prompted us to abandon our plans to go out.（雨が降り続いたため、外出の予定を取りやめた。）名詞や動詞に多くの意味が含まれます。</p>
+    <h3>CEFRのA1〜C2に換算できる？</h3>
+    <p>CEFRは言語を使って何ができるかを記述する枠組みです。文長や音節数だけではCEFRのレベルは決まりません。短い例文では数値がぶれやすいため、判定には複数の文を使い、読み終えた後で要点を説明できるか試しましょう。</p>
+
+  </section>
   <nav class="seo-cluster" aria-label="関連する無料ツール">
     <p class="seo-cluster__title">あわせて使える無料英語ツール</p>
     <div class="seo-cluster__groups">
@@ -95,7 +108,7 @@
         <ul class="seo-cluster__links">
           <li><a href="/tools/months/">英語の月・曜日一覧</a></li>
           <li><a href="/tools/phone/">電話番号の国際表記変換</a></li>
-          <li><a href="/tools/">無料英語ツール一覧（全43種）</a></li>
+          <li><a href="/tools/">無料英語ツール一覧</a></li>
         </ul>
       </div>
     </div>

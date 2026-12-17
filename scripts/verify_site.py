@@ -2,6 +2,7 @@
 """Lightweight regression & integrity verifier for LexSophia static site."""
 from pathlib import Path
 from page_dates import modification_dates
+from sync_tool_counts import sync as check_tool_counts
 from collections import Counter
 from urllib.parse import urljoin, urlsplit
 import html
@@ -247,6 +248,7 @@ def verify_seo() -> None:
 
 
 def main() -> int:
+    check_tool_counts(check=True)
     verify_sitemap()
     verify_invariants()
     verify_seo()
