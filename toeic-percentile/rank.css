@@ -38,16 +38,16 @@
 }
 
 #score:focus {
-  outline: 2px solid var(--pop-blue);
+  outline: 2px solid #5f22d9;
   outline-offset: 1px;
-  border-color: var(--pop-blue);
+  border-color: #5f22d9;
 }
 
 #feedback {
   margin: 10px 0 0;
   font-size: 13px;
   font-weight: 700;
-  color: var(--ink-blue);
+  color: #5f22d9;
   overflow-wrap: anywhere;
 }
 
@@ -79,12 +79,12 @@
   align-items: center;
   padding: 5px 12px;
   border-radius: 9999px;
-  background: #eef5ff;
-  border: 1px solid #c6ddf8;
+  background: #f5f3ff;
+  border: 1px solid rgba(95, 34, 217, 0.2);
   font-family: var(--font-num, 'Geist', 'Noto Sans JP', sans-serif);
   font-size: 12.5px;
   font-weight: 700;
-  color: #004b9e;
+  color: #5f22d9;
 }
 
 .tp-res-meta {
@@ -122,8 +122,8 @@
 }
 
 .tp-metric--accent {
-  background: #eef5ff;
-  border-color: #c6ddf8;
+  background: #f5f3ff;
+  border-color: rgba(95, 34, 217, 0.18);
 }
 
 .tp-metric__k {
@@ -133,7 +133,7 @@
 }
 
 .tp-metric--accent .tp-metric__k {
-  color: #004b9e;
+  color: #5f22d9;
 }
 
 #rank {
@@ -144,7 +144,7 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
-  color: #004b9e;
+  color: #24292f;
 }
 
 .tp-metric__v {
@@ -180,7 +180,7 @@
   height: 100%;
   width: 80%;
   border-radius: 9999px;
-  background: #0168d6;
+  background: #24292f;
   transition: width 0.25s ease;
 }
 
@@ -215,9 +215,9 @@
 }
 
 .tp-next-link:hover {
-  background: #eef5ff;
-  border-color: #c6ddf8;
-  color: #004b9e;
+  background: #f5f3ff;
+  border-color: rgba(95, 34, 217, 0.25);
+  color: #5f22d9;
 }
 
 .tp-actions {
