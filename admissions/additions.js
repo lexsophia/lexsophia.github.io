@@ -1,5 +1,47 @@
 const hosei = regionalPrograms.find((p) => p.name.startsWith("法政"));
 const additional = [
+  ...[
+    ["都市環境学部 地理環境学科・都市基盤環境学科・建築学科・環境応用化学科", "前期・後期"],
+    ["システムデザイン学部 情報科学科・航空宇宙システム工学科・インダストリアルアート学科", "前期・後期"],
+    ["健康福祉学部 全学科", "前期"],
+  ].map(([faculty, schedule]) => ({
+    name: "東京都立大学 " + faculty,
+    group: "国公立",
+    method: "得点換算",
+    route: "一般選抜 " + schedule + "・外部英語検定試験／共テ併用方式",
+    from: "2024-04-01",
+    acceptsFail: true,
+    rules: {
+      cse: [
+        [1400, "提出下限に到達（換算点は別）", ["3級", "準2級"]],
+        [1550, "提出下限に到達（換算点は別）", ["準2級プラス"]],
+        [1728, "提出下限に到達（換算点は別）", ["2級"]],
+        [1980, "提出下限に到達（換算点は別）", ["準1級"]],
+        [2304, "提出下限に到達（換算点は別）", ["1級"]],
+      ],
+      teap: "4技能のみ。最低スコアなし",
+      ielts: "Academicのみ。最低スコアなし、OSR不可",
+    },
+    note: "英検は級の合否不問。4技能のCEFR算出対象に限る。自宅受験版は不可。共通テスト外国語と外部試験の換算得点の高い方を採用。",
+    source: "https://www.tmu.ac.jp/entrance/faculty/36235.html",
+  })),
+  {
+    name: "岡山大学 一般選抜",
+    group: "国公立",
+    region: "中国",
+    method: "得点換算",
+    route: "前期日程・共通テスト外国語のみなし満点",
+    from: "2025-04-01",
+    acceptsFail: true,
+    grades: ["1級"],
+    rules: {
+      cse: [[2600, "共テ英語満点換算"]],
+      teap: [[375, "共テ英語満点換算"]],
+      ielts: [[7, "共テ英語満点換算"]],
+    },
+    note: "要項31頁以降。英検は従来型またはS-Interviewの1級、4技能必須、合否不問。TEAPは4技能、IELTSはAcademic。共通テスト外国語の受験が必要。",
+    source: "https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/ippan2027.pdf",
+  },
   {
     name: "芝浦工業大学 工学部・システム理工学部・デザイン工学部・建築学部",
     group: "理工系大学",
