@@ -91,7 +91,7 @@
       "about": { "@id": "https://mylexsophia.com/#app" },
       "mainEntity": { "@id": "https://mylexsophia.com/#app" },
       "inLanguage": "ja",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-18",
       "description": "TOEICのスコア予測・無料診断ならLexSophia。登録不要、クイック20問・約7〜10分、総合40問でListening・Readingの予想スコアと弱点を確認。"
     },
     {
@@ -152,7 +152,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=32">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=32">
+<link rel="stylesheet" href="/assets/lexsophia-home.css?v=33">
 <link rel="preload" href="/assets/toeic-insights.js?v=1" as="script">
 <link rel="preload" href="/assets/home-bank.js?v=2a2ce8d07b7f" as="script">
 </head>
@@ -207,7 +207,7 @@
               <strong>4試験比較・換算表</strong>
               <small>TOEIC・英検・IELTS・TEAPを一括比較</small>
             </a>
-            <a class="brand-dd__all" href="/tools/">全20種のツール一覧を見る →</a>
+            <a class="brand-dd__all" href="/tools/">全61種のツール一覧を見る →</a>
           </div>
         </div>
         <a href="#practice">Part別演習</a>
@@ -573,11 +573,16 @@
           <h2 id="featured-tools-title">目的別・人気ツール＆診断</h2>
         </div>
         <a class="yoom-head-pill" href="/tools/">
-          <span>全20種のツール一覧</span>
+          <span>全61種のツール一覧</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
 
+      <nav class="exam-milestones" aria-label="TOEIC受験前後の便利ツール">
+        <a href="/toeic-time-management/"><small>模試を解く前に</small>75分の時間配分を決める</a>
+        <a href="/toeic-result-date/#sec-schedule"><small>受験が終わったら</small>結果発表の目安を調べる</a>
+        <a href="/toeic-certificate/#deadline"><small>就活・出願の前に</small>認定証の発行日と締切を比べる</a>
+      </nav>
       <!-- Top Row: 2 Signature Yoom Bento Showcase Cards (SS Tier) -->
       <div class="ss-tools-grid">
         <!-- SS 1: University Admissions Reverse Search (Yoom Sky-Prism Flow Bento) -->
@@ -1161,7 +1166,7 @@
             <li><a href="/eiken/cse-calculator/">英検 CSEスコア計算・合格判定シミュレーター</a></li>
             <li><a href="/ielts/band-calculator/">IELTS Bandスコア計算・素点換算シミュレーター</a></li>
             <li><a href="/teap/score-calculator/">TEAP スコア判定・大学別ラインチェッカー</a></li>
-            <li><a href="/tools/">無料英語スコア計算機・診断ツール一覧（全20種）</a></li>
+            <li><a href="/tools/">無料英語スコア計算機・診断ツール一覧（全61種）</a></li>
             <li><a href="/books/">TOEICおすすめ参考書・問題集19選</a></li>
             <li><a href="/toeic-shukatsu/">就活のTOEICスコア目安・履歴書の書き方</a></li>
             <li><a href="/toeic-ip-test/">TOEIC IPテスト（オンライン）の特徴と対策</a></li>
@@ -1570,6 +1575,7 @@
     <div class="section reveal">
       <h2>時間配分</h2>
       <div class="bars" id="r-timing"></div>
+      <a class="result-pace-link" href="/toeic-time-management/">次の模試で使うPart別の時間表を作る →</a>
     </div>
 
     <div class="res-actions reveal">
@@ -3049,6 +3055,6 @@ const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxiEHd4hZIC8G
   }
 })();
 </script>
-<script src="/assets/lexsophia-shell.js?v=14" defer></script>
+<script src="/assets/lexsophia-shell.js?v=15" defer></script>
 </body>
 </html>
