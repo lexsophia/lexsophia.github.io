@@ -7,7 +7,7 @@ test('Six junior units have separate diagnostic and practice questions', () => {
   const prompts = new Set();
   for (const [name,tip,items] of units) {
     assert.ok(name && tip);
-    assert.equal(items.length,8);
+    assert.equal(items.length,30);
     for (const item of items) {
       const fields = item.split('|');
       assert.equal(fields.length,5);
@@ -17,5 +17,5 @@ test('Six junior units have separate diagnostic and practice questions', () => {
       prompts.add(fields[0]);
     }
   }
-  assert.equal(prompts.size,48);
+  assert.equal(prompts.size,180);
 });

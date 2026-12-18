@@ -4,6 +4,7 @@
   const reading = mode === 'reading';
   const listening = mode === 'listening';
   const bank = englishChecks[mode];
+  const draft = DiagnosticKit.checkpoint(mode);
   const startScreen = box.innerHTML;
   let passage, questions, started, elapsed, answers, timer;
   const $ = selector => box.querySelector(selector);
@@ -48,6 +49,7 @@
   }
 
   function ask() {
+    const saved = draft.save({answers, elapsed, passageIndex:reading ? bank.indexOf(passage) : 0});
     const i = answers.length;
     const item = questions[i];
     const choices = [...item.choices];
@@ -61,6 +63,7 @@
       ${listening ? '<button id="play" class="btn">▶ 音声を再生</button><audio></audio><p role="status"></p>' : ''}
       <div class="ec-options">${choices.map((s,j) => `<button ${listening ? 'disabled' : ''}><b>${'ABC'[j]}</b>${s}</button>`).join('')}</div>
       ${listening ? '<button class="ec-skip">聞き取れなかった</button>' : ''}`);
+    if (!saved) box.insertAdjacentHTML('beforeend','<p>この端末では途中保存できません。</p>');
     const submit = choice => {
       answers.push(choice);
       if (answers.length === questions.length) result();
@@ -91,6 +94,7 @@
   }
 
   function result() {
+    draft.clear();
     const correct = questions.filter((q,i) => answers[i] === q.answer);
     const score = correct.length + ' / ' + questions.length;
     const skills = [...new Set(questions.map(q => q.skill))];
@@ -135,8 +139,12 @@
       <button class="btn" id="retry">${reading ? '別の英文を選ぶ' : 'もう一度診断する'}</button>
       <button class="btn alt" id="copy">結果をコピー</button><p role="status"></p>
       <h3>答えと解説</h3>${reading ? '<details><summary>英文を読み返す</summary>'+paragraphs()+'</details>' : ''}${review}`);
+    const slot = document.createElement('div');
+    $('#copy').before(slot);
+    DiagnosticKit.card(slot,document.querySelector('h1').textContent,reading ? wpm+' WPM' : score,
+      reading ? '内容理解 '+score+' 問正解' : '正解数 / 全問題数');
     $('#copy').onclick = async () => {
-      const status = $('[role=status]');
+      const status = $('#copy + [role=status]');
       const text = document.querySelector('h1').textContent + '｜' + (reading ? wpm+' WPM・内容理解 ' : '') + score + ' 問正解｜LexSophia ' + document.querySelector('link[rel=canonical]').href;
       try {
         await navigator.clipboard.writeText(text);
@@ -154,6 +162,36 @@
     if (reading) bank.forEach(item => $('select').add(new Option(item.title+'（'+words(item)+'語）')));
     $('#begin').disabled = false;
     $('#begin').onclick = start;
+    const saved = draft.load();
+    const list = reading ? bank[saved?.passageIndex]?.questions : bank;
+    const resume = Array.isArray(list) && Array.isArray(saved?.answers) &&
+      saved.answers.length < list.length &&
+      (!reading || (Number.isInteger(saved.passageIndex) && Number.isFinite(saved.elapsed) && saved.elapsed>=1000)) &&
+      saved.answers.every((answer,i)=>(listening && answer===null) || list[i].choices.includes(answer));
+    box.insertAdjacentHTML('beforeend','<p>回答中はこのブラウザに自動保存します。'+(reading?'読解の計測中は保存されません。':'')+'</p>');
+    if (resume) {
+      $('#begin').textContent = '続きから再開（'+saved.answers.length+'問回答済み）';
+      if (reading) {
+        $('select').selectedIndex = saved.passageIndex;
+        $('select').disabled = true;
+      }
+      $('#begin').onclick = () => {
+        answers = saved.answers;
+        questions = list;
+        if (reading) {
+          elapsed = saved.elapsed;
+          passage = bank[saved.passageIndex];
+        }
+        ask();
+      };
+      box.insertAdjacentHTML('beforeend','<button class="btn alt" id="discard">途中の記録を削除</button>');
+      $('#discard').onclick = () => {
+        if (!confirm('途中の回答を削除しますか？')) return;
+        draft.clear();
+        show(startScreen);
+        init();
+      };
+    }
   }
   init();
 })();

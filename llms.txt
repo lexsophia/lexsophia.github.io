@@ -31,7 +31,7 @@
 - [TOEIC塗り絵シミュレーター｜最後20問マークは何点？](https://mylexsophia.com/toeic-nurie-simulator/): 解き終わった問題数・正答率・塗り絵問数・L予想点から、4択二項分布の的中確率と予想スコア範囲を即計算
 - [TOEIC Part 5 裏技チャレンジ｜黒塗り問題文で何問解ける？](https://mylexsophia.com/toeic-no-read-quiz/): 問題文を黒塗りで隠した状態から選択肢と空欄前後1〜2語だけで解く3秒即決裏技体験クイズ（全6問）
 - [TOEIC Part 5 語尾チート｜意味を知らずに3秒で品詞判定](https://mylexsophia.com/toeic-part5-suffix-hack/): 単語の意味を知らなくても語尾（-tion/-ive/-ly/-ize等）だけで品詞を即決する10問タイムアタック＆頻出語尾チートシート
-- [無料英語ツール一覧（全51種）](https://mylexsophia.com/tools/)
+- [無料英語ツール一覧（全61種）](https://mylexsophia.com/tools/)
 - [英語力診断まとめ](https://mylexsophia.com/tools/english-tests/)
 - [英語変換ツール集](https://mylexsophia.com/tools/converters/)
 - [英文法の無料問題集](https://mylexsophia.com/tools/grammar-practice/)
@@ -404,3 +404,21 @@
 - [中学英語のやり直しに何時間かかる？](https://mylexsophia.com/junior/hours/)
 - [中学英語と高校英語の違いは？](https://mylexsophia.com/junior/high-school/)
 - [中学英語は英検何級レベル？](https://mylexsophia.com/junior/eiken/)
+
+## 実用英語と中学英文法の単元別ガイド
+- [英語の単語数・文字数カウンター](https://mylexsophia.com/tools/word-count/)
+- [英語の大文字・小文字変換](https://mylexsophia.com/tools/letter-case/)
+- [英語の筆記体変換](https://mylexsophia.com/tools/cursive/)
+- [分数・小数の英語変換](https://mylexsophia.com/tools/fractions/)
+- [時刻を英語に変換](https://mylexsophia.com/tools/time/)
+- [英語メール件名ジェネレーター](https://mylexsophia.com/tools/email-subject/)
+- [英語メールの宛名作成](https://mylexsophia.com/tools/salutation/)
+- [靴のUSサイズ換算](https://mylexsophia.com/tools/shoe-size/)
+- [英語の略語辞典](https://mylexsophia.com/tools/abbreviations/)
+- [英単語テスト作成](https://mylexsophia.com/tools/quiz-maker/)
+- [be動詞と一般動詞の違い](https://mylexsophia.com/junior/verbs/)
+- [英語の疑問文と否定文](https://mylexsophia.com/junior/questions/)
+- [英語の時制と進行形](https://mylexsophia.com/junior/tenses/)
+- [不定詞の3用法と比較級](https://mylexsophia.com/junior/infinitives/)
+- [現在完了と受け身の見分け方](https://mylexsophia.com/junior/present-perfect/)
+- [関係代名詞と間接疑問文](https://mylexsophia.com/junior/relative-pronouns/)

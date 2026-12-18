@@ -87,6 +87,7 @@
 
   function setMode(mode) {
     selectedMode = mode === 'challenge' ? 'challenge' : 'adaptive';
+    $('autosave').hidden = selectedMode !== 'adaptive';
     modeTabs.forEach((t) => {
       const active = t.dataset.mode === selectedMode;
       t.classList.toggle('is-active', active);
@@ -122,8 +123,31 @@
   }
   $('top').onclick = () => { $('notice').hidden=true; window.scrollTo(0,0); };
   $('due').onclick = () => startQuiz('review',true);
-  function startQuiz(kind = selectedMode, fromQueue = false) {
+  const draft = DiagnosticKit.checkpoint('vocab-' + VocabEngine.version);
+  let session;
+  function loadDraft() {
+    const saved = draft.load();
+    if (typeof saved?.seed !== 'string' || !saved.seed || saved.seed.length>40 ||
+        !Array.isArray(saved.turns) || !saved.turns.length || saved.turns.length>=VocabEngine.length ||
+        !saved.turns.every(t=>Array.isArray(t) && t.length===2 &&
+          [null,0,1,2,3].includes(t[0]) && Number.isSafeInteger(t[1]) && t[1]>=0)) return null;
+    return saved;
+  }
+  function updateResume() {
+    const saved = loadDraft();
+    $('resume').hidden = !saved;
+    $('resume').textContent = saved ? '続きから再開（'+saved.turns.length+'問回答済み）' : '';
+  }
+  $('resume').onclick = () => startQuiz('adaptive',false,true);
+  updateResume();
+  function startQuiz(kind = selectedMode, fromQueue = false, resume = false) {
     if (!quizStage.hidden) return;
+    if (kind === 'adaptive') {
+      const saved = loadDraft();
+      if (saved && !resume && !confirm('途中の記録を削除して最初から始めますか？')) return;
+      if (!resume) draft.clear();
+      session = resume && saved ? saved : {seed:String(Math.random()),turns:[]};
+    }
     queued = fromQueue;
     firstAnswer = false;
     $('notice').hidden = true;
@@ -139,11 +163,18 @@
       game = VocabEngine.practice({ids:items.map(r=>r.id)});
       if (!game.length) { game = null; renderHistory(); return; }
     }
-    else game = VocabEngine.create({mode, seed:kind === 'challenge' ? seed : undefined});
+    else if (kind === 'adaptive') {
+      // Reconstruct the adaptive difficulty and option order using the original seed.
+      game = VocabEngine.create({mode,seed:session.seed});
+      for (const [choice,ms] of session.turns) {
+        game.answer(game.next().turn,choice,ms);
+        if (choice !== null) firstAnswer = true;
+      }
+    } else game = VocabEngine.create({mode,seed});
     opponent = kind === 'challenge' && invitation?.seed === seed ? invitation.opponent : null;
     if (kind === 'review') track('review', {mode:queued ? 'review' : lastResult.mode});
     else {
-      track('start', {mode});
+      if (!resume) track('start', {mode});
       if (kind === 'challenge') track('challenge_start', {mode});
     }
     resultStage.hidden = true;
@@ -175,10 +206,12 @@
     currentQ = game = null;
     quizStage.hidden = true;
     startForm.inert = false;
+    updateResume();
     $('due').disabled = $('day-start').disabled = false;
   }
   function finish(timeout = false) {
     const res = game.result();
+    if (mode === 'adaptive') draft.clear();
     stop();
     if (mode === 'review') {
       const saved = records.record(res);
@@ -254,6 +287,10 @@
     }
     const elapsed = Math.max(0, Math.round(performance.now() - questionStartedAt));
     const finished = game.answer(currentQ.turn, choiceIdx, elapsed);
+    if (mode === 'adaptive' && !finished) {
+      session.turns.push([choiceIdx,elapsed]);
+      if (!draft.save(session)) $('autosave').querySelector('p').textContent='この端末では途中保存できません。';
+    }
     if (!game.length && [10,20].includes(currentQ.turn)) track('progress',{mode,milestone:currentQ.turn});
     if (finished) {
       elProgress.style.width = '100%';
