@@ -1,4 +1,4 @@
-/* TOEIC Reading Part 7 stock 2026-12-18: p7-285 - p7-338 (54 questions, 16 sets) */
+/* TOEIC Reading Part 7 stock 2026-12-18: p7-345 - p7-398 (54 questions, 16 sets) */
 const STOCK_P7_PASSAGES = {
   "p7_elevator_r2": {
     "part": 7,
@@ -128,7 +128,7 @@ const STOCK_P7_PASSAGES = {
 
 const STOCK_P7_QUESTION_BANK = [
   {
-    "id": "p7-285",
+    "id": "p7-345",
     "part": 7,
     "passageId": "p7_elevator_r2",
     "focus": "purpose",
@@ -144,7 +144,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-286",
+    "id": "p7-346",
     "part": 7,
     "passageId": "p7_elevator_r2",
     "focus": "detail",
@@ -160,7 +160,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-287",
+    "id": "p7-347",
     "part": 7,
     "passageId": "p7_elevator_r2",
     "focus": "negative",
@@ -176,7 +176,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-288",
+    "id": "p7-348",
     "part": 7,
     "passageId": "p7_photo_course_r2",
     "focus": "detail",
@@ -192,7 +192,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-289",
+    "id": "p7-349",
     "part": 7,
     "passageId": "p7_photo_course_r2",
     "focus": "detail",
@@ -208,7 +208,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-290",
+    "id": "p7-350",
     "part": 7,
     "passageId": "p7_photo_course_r2",
     "focus": "inference",
@@ -224,7 +224,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-291",
+    "id": "p7-351",
     "part": 7,
     "passageId": "p7_delivery_delay_r2",
     "focus": "purpose",
@@ -240,7 +240,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-292",
+    "id": "p7-352",
     "part": 7,
     "passageId": "p7_delivery_delay_r2",
     "focus": "detail",
@@ -256,7 +256,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-293",
+    "id": "p7-353",
     "part": 7,
     "passageId": "p7_delivery_delay_r2",
     "focus": "inference",
@@ -272,7 +272,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-294",
+    "id": "p7-354",
     "part": 7,
     "passageId": "p7_farm_market_r2",
     "focus": "detail",
@@ -288,7 +288,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-295",
+    "id": "p7-355",
     "part": 7,
     "passageId": "p7_farm_market_r2",
     "focus": "detail",
@@ -304,7 +304,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-296",
+    "id": "p7-356",
     "part": 7,
     "passageId": "p7_farm_market_r2",
     "focus": "inference",
@@ -320,7 +320,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-297",
+    "id": "p7-357",
     "part": 7,
     "passageId": "p7_gym_r2",
     "focus": "detail",
@@ -336,7 +336,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-298",
+    "id": "p7-358",
     "part": 7,
     "passageId": "p7_gym_r2",
     "focus": "negative",
@@ -352,7 +352,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-299",
+    "id": "p7-359",
     "part": 7,
     "passageId": "p7_gym_r2",
     "focus": "detail",
@@ -368,7 +368,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-300",
+    "id": "p7-360",
     "part": 7,
     "passageId": "p7_warehouse_job_r2",
     "focus": "detail",
@@ -384,7 +384,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-301",
+    "id": "p7-361",
     "part": 7,
     "passageId": "p7_warehouse_job_r2",
     "focus": "negative",
@@ -400,7 +400,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-302",
+    "id": "p7-362",
     "part": 7,
     "passageId": "p7_warehouse_job_r2",
     "focus": "detail",
@@ -416,7 +416,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-303",
+    "id": "p7-363",
     "part": 7,
     "passageId": "p7_ebook_r2",
     "focus": "purpose",
@@ -432,7 +432,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-304",
+    "id": "p7-364",
     "part": 7,
     "passageId": "p7_ebook_r2",
     "focus": "detail",
@@ -448,7 +448,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-305",
+    "id": "p7-365",
     "part": 7,
     "passageId": "p7_ebook_r2",
     "focus": "inference",
@@ -464,7 +464,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-306",
+    "id": "p7-366",
     "part": 7,
     "passageId": "p7_bicycle_r2",
     "focus": "detail",
@@ -480,7 +480,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-307",
+    "id": "p7-367",
     "part": 7,
     "passageId": "p7_bicycle_r2",
     "focus": "detail",
@@ -496,7 +496,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-308",
+    "id": "p7-368",
     "part": 7,
     "passageId": "p7_bicycle_r2",
     "focus": "negative",
@@ -512,7 +512,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-309",
+    "id": "p7-369",
     "part": 7,
     "passageId": "p7_password_r2",
     "focus": "purpose",
@@ -528,7 +528,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-310",
+    "id": "p7-370",
     "part": 7,
     "passageId": "p7_password_r2",
     "focus": "detail",
@@ -544,7 +544,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-311",
+    "id": "p7-371",
     "part": 7,
     "passageId": "p7_password_r2",
     "focus": "negative",
@@ -560,7 +560,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-312",
+    "id": "p7-372",
     "part": 7,
     "passageId": "p7_pethotel_r2",
     "focus": "detail",
@@ -576,7 +576,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-313",
+    "id": "p7-373",
     "part": 7,
     "passageId": "p7_pethotel_r2",
     "focus": "detail",
@@ -592,7 +592,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-314",
+    "id": "p7-374",
     "part": 7,
     "passageId": "p7_pethotel_r2",
     "focus": "detail",
@@ -608,7 +608,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-315",
+    "id": "p7-375",
     "part": 7,
     "passageId": "p7_busroute_r2",
     "focus": "detail",
@@ -624,7 +624,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-316",
+    "id": "p7-376",
     "part": 7,
     "passageId": "p7_busroute_r2",
     "focus": "detail",
@@ -640,7 +640,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-317",
+    "id": "p7-377",
     "part": 7,
     "passageId": "p7_busroute_r2",
     "focus": "inference",
@@ -656,7 +656,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-318",
+    "id": "p7-378",
     "part": 7,
     "passageId": "p7_meetingroom_r2",
     "focus": "detail",
@@ -672,7 +672,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-319",
+    "id": "p7-379",
     "part": 7,
     "passageId": "p7_meetingroom_r2",
     "focus": "negative",
@@ -688,7 +688,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-320",
+    "id": "p7-380",
     "part": 7,
     "passageId": "p7_meetingroom_r2",
     "focus": "detail",
@@ -704,7 +704,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-321",
+    "id": "p7-381",
     "part": 7,
     "passageId": "p7_apartment_r2",
     "focus": "purpose",
@@ -720,7 +720,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-322",
+    "id": "p7-382",
     "part": 7,
     "passageId": "p7_apartment_r2",
     "focus": "detail",
@@ -736,7 +736,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-323",
+    "id": "p7-383",
     "part": 7,
     "passageId": "p7_apartment_r2",
     "focus": "inference",
@@ -752,7 +752,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-324",
+    "id": "p7-384",
     "part": 7,
     "passageId": "p7_restaurant_r2",
     "focus": "detail",
@@ -768,7 +768,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-325",
+    "id": "p7-385",
     "part": 7,
     "passageId": "p7_restaurant_r2",
     "focus": "inference",
@@ -784,7 +784,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-326",
+    "id": "p7-386",
     "part": 7,
     "passageId": "p7_restaurant_r2",
     "focus": "detail",
@@ -800,7 +800,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-327",
+    "id": "p7-387",
     "part": 7,
     "passageId": "p7_restaurant_r2",
     "focus": "purpose",
@@ -816,7 +816,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-328",
+    "id": "p7-388",
     "part": 7,
     "passageId": "p7_restaurant_r2",
     "focus": "negative",
@@ -832,7 +832,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-329",
+    "id": "p7-389",
     "part": 7,
     "passageId": "p7_tour_r2",
     "focus": "detail",
@@ -848,7 +848,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-330",
+    "id": "p7-390",
     "part": 7,
     "passageId": "p7_tour_r2",
     "focus": "inference",
@@ -864,7 +864,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-331",
+    "id": "p7-391",
     "part": 7,
     "passageId": "p7_tour_r2",
     "focus": "detail",
@@ -880,7 +880,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-332",
+    "id": "p7-392",
     "part": 7,
     "passageId": "p7_tour_r2",
     "focus": "purpose",
@@ -896,7 +896,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-333",
+    "id": "p7-393",
     "part": 7,
     "passageId": "p7_tour_r2",
     "focus": "inference",
@@ -912,7 +912,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 3
   },
   {
-    "id": "p7-334",
+    "id": "p7-394",
     "part": 7,
     "passageId": "p7_seminar_r2",
     "focus": "detail",
@@ -928,7 +928,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-335",
+    "id": "p7-395",
     "part": 7,
     "passageId": "p7_seminar_r2",
     "focus": "detail",
@@ -944,7 +944,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 2
   },
   {
-    "id": "p7-336",
+    "id": "p7-396",
     "part": 7,
     "passageId": "p7_seminar_r2",
     "focus": "detail",
@@ -960,7 +960,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 1
   },
   {
-    "id": "p7-337",
+    "id": "p7-397",
     "part": 7,
     "passageId": "p7_seminar_r2",
     "focus": "detail",
@@ -976,7 +976,7 @@ const STOCK_P7_QUESTION_BANK = [
     "answer": 0
   },
   {
-    "id": "p7-338",
+    "id": "p7-398",
     "part": 7,
     "passageId": "p7_seminar_r2",
     "focus": "inference",
@@ -994,7 +994,7 @@ const STOCK_P7_QUESTION_BANK = [
 ];
 
 const STOCK_P7_QUESTION_TRANSLATIONS = {
-  "p7-285": {
+  "p7-345": {
     "text": "この通知の目的は何ですか。",
     "choices": [
       "一時的なエレベーターの停止と代替手段を発表すること",
@@ -1004,7 +1004,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-286": {
+  "p7-346": {
     "text": "大きな荷物のために貨物用エレベーターはいつ使えますか。",
     "choices": [
       "昼休みの間だけ",
@@ -1014,7 +1014,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-287": {
+  "p7-347": {
     "text": "通知に述べられていないのはどれですか。",
     "choices": [
       "エレベーターCは運行を続ける",
@@ -1024,7 +1024,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-288": {
+  "p7-348": {
     "text": "通常料金を払う場合と比べて、3月20日までに申し込むといくら節約できますか。",
     "choices": [
       "20ドル",
@@ -1034,7 +1034,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-289": {
+  "p7-349": {
     "text": "修了証を受け取るために受講者は何をしなければなりませんか。",
     "choices": [
       "少なくとも5回のレッスンに出席し、最終プロジェクトを提出すること",
@@ -1044,7 +1044,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-290": {
+  "p7-350": {
     "text": "この講座について何が推測できますか。",
     "choices": [
       "プロの写真家向けである",
@@ -1054,7 +1054,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-291": {
+  "p7-351": {
     "text": "なぜこのメールがDoyleさんに送られましたか。",
     "choices": [
       "椅子100脚すべてが納品されたことを確認するため",
@@ -1064,7 +1064,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-292": {
+  "p7-352": {
     "text": "納品遅延の原因は何でしたか。",
     "choices": [
       "配送トラックの問題",
@@ -1074,7 +1074,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-293": {
+  "p7-353": {
     "text": "メールから何が推測できますか。",
     "choices": [
       "Doyleさんは配送料を払う必要がない",
@@ -1084,7 +1084,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-294": {
+  "p7-354": {
     "text": "店長によると、何が店の成長に貢献しましたか。",
     "choices": [
       "スーパーマーケットより低い価格",
@@ -1094,7 +1094,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-295": {
+  "p7-355": {
     "text": "店に供給する農家の数は何人増えましたか。",
     "choices": [
       "10人",
@@ -1104,7 +1104,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-296": {
+  "p7-356": {
     "text": "店の日曜日の朝について何が推測できますか。",
     "choices": [
       "店は日曜日に閉まっている",
@@ -1114,7 +1114,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-297": {
+  "p7-357": {
     "text": "大人が月額払いではなく年間会員を選ぶと、1年でいくら節約できますか。",
     "choices": [
       "90ドル",
@@ -1124,7 +1124,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-298": {
+  "p7-358": {
     "text": "次のうち体育館のルールでないのはどれですか。",
     "choices": [
       "利用者はタオルを持参しなければならない",
@@ -1134,7 +1134,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-299": {
+  "p7-359": {
     "text": "ゲストパスについて何と述べられていますか。",
     "choices": [
       "ゲストは無料で利用できる",
@@ -1144,7 +1144,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-300": {
+  "p7-360": {
     "text": "倉庫スタッフは何をしますか。",
     "choices": [
       "顧客へ配送トラックを運転すること",
@@ -1154,7 +1154,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-301": {
+  "p7-361": {
     "text": "応募者に求められていないのは何ですか。",
     "choices": [
       "すでにフォークリフト免許を持っていること",
@@ -1164,7 +1164,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-302": {
+  "p7-362": {
     "text": "健康保険はいつから始まりますか。",
     "choices": [
       "勤務初日から",
@@ -1174,7 +1174,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-303": {
+  "p7-363": {
     "text": "このお知らせの目的は何ですか。",
     "choices": [
       "図書館の開館時間の変更を発表すること",
@@ -1184,7 +1184,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-304": {
+  "p7-364": {
     "text": "図書カード所持者は一度に何冊の電子書籍を借りられますか。",
     "choices": [
       "1冊",
@@ -1194,7 +1194,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-305": {
+  "p7-365": {
     "text": "電子書籍の延滞料金について何が推測できますか。",
     "choices": [
       "借りた人は請求されない",
@@ -1204,7 +1204,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-306": {
+  "p7-366": {
     "text": "会員は、2回のフル点検を別々に払う場合と比べて、いくら節約できますか。",
     "choices": [
       "15ドル",
@@ -1214,7 +1214,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-307": {
+  "p7-367": {
     "text": "会員向けの優先サービスとはどういう意味ですか。",
     "choices": [
       "会員が店で待っている間に修理される",
@@ -1224,7 +1224,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-308": {
+  "p7-368": {
     "text": "年間メンテナンスプランに含まれていないのは何ですか。",
     "choices": [
       "2回のフル点検",
@@ -1234,7 +1234,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-309": {
+  "p7-369": {
     "text": "このメモの主な目的は何ですか。",
     "choices": [
       "新しいコンピューターシステムを発表すること",
@@ -1244,7 +1244,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-310": {
+  "p7-370": {
     "text": "従業員はいつまでにパスワードを変更しなければなりませんか。",
     "choices": [
       "1月15日",
@@ -1254,7 +1254,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-311": {
+  "p7-371": {
     "text": "新しいパスワードについて述べられていないのは何ですか。",
     "choices": [
       "少なくとも12文字の長さでなければならない",
@@ -1264,7 +1264,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-312": {
+  "p7-372": {
     "text": "犬の1泊の宿泊はいくらですか。",
     "choices": [
       "20ドル",
@@ -1274,7 +1274,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-313": {
+  "p7-373": {
     "text": "ペットホテルのすべての宿泊に含まれているのは何ですか。",
     "choices": [
       "グルーミングサービス",
@@ -1284,7 +1284,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-314": {
+  "p7-374": {
     "text": "同じ家族の犬2匹が一緒に泊まる場合、1泊あたりいくらかかりますか。",
     "choices": [
       "63ドル",
@@ -1294,7 +1294,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-315": {
+  "p7-375": {
     "text": "12番路線はいつ運行を開始しましたか。",
     "choices": [
       "3月1日",
@@ -1304,7 +1304,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-316": {
+  "p7-376": {
     "text": "週末、バスはどのくらいの頻度で運行しますか。",
     "choices": [
       "15分ごと",
@@ -1314,7 +1314,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-317": {
+  "p7-377": {
     "text": "地元の人々は新しいバス路線にどのように反応していますか。",
     "choices": [
       "歓迎している",
@@ -1324,7 +1324,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-318": {
+  "p7-378": {
     "text": "Bennettさんの会議は何時に始まりますか。",
     "choices": [
       "午後1時45分",
@@ -1334,7 +1334,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-319": {
+  "p7-379": {
     "text": "会議室Bに含まれると述べられていないのは何ですか。",
     "choices": [
       "プロジェクター",
@@ -1344,7 +1344,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-320": {
+  "p7-380": {
     "text": "ケータリングを希望する場合、Bennettさんはいつまでに注文しなければなりませんか。",
     "choices": [
       "5月8日",
@@ -1354,7 +1354,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-321": {
+  "p7-381": {
     "text": "この通知の目的は何ですか。",
     "choices": [
       "住民にロビーの改修工事を知らせること",
@@ -1364,7 +1364,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-322": {
+  "p7-382": {
     "text": "平日、騒音の出る作業はどの時間帯に行われますか。",
     "choices": [
       "午前8時から正午までだけ",
@@ -1374,7 +1374,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-323": {
+  "p7-383": {
     "text": "改修期間中の週末、住民は何を期待できますか。",
     "choices": [
       "正面入口が閉鎖される",
@@ -1384,7 +1384,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-324": {
+  "p7-384": {
     "text": "Kimさんのパーティーの総額はいくらになりますか。",
     "choices": [
       "1,440ドル",
@@ -1394,7 +1394,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-325": {
+  "p7-385": {
     "text": "Kimさんのグループの個室について何が推測できますか。",
     "choices": [
       "無料で提供される",
@@ -1404,7 +1404,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-326": {
+  "p7-386": {
     "text": "宴会プランの最小グループ人数は何人ですか。",
     "choices": [
       "10人",
@@ -1414,7 +1414,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-327": {
+  "p7-387": {
     "text": "なぜKimさんはレストランにメールを書きましたか。",
     "choices": [
       "以前の予約をキャンセルするため",
@@ -1424,7 +1424,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-328": {
+  "p7-388": {
     "text": "宴会プランの情報に述べられていないのは何ですか。",
     "choices": [
       "スタンダードプランの価格",
@@ -1434,7 +1434,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-329": {
+  "p7-389": {
     "text": "ツアー参加者はどこに集合するよう求められていますか。",
     "choices": [
       "中央駅の東口",
@@ -1444,7 +1444,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-330": {
+  "p7-390": {
     "text": "Fordさんが5月14日に2席ともキャンセルした場合、キャンセル料の合計はいくらになりますか。",
     "choices": [
       "料金はかからない",
@@ -1454,7 +1454,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-331": {
+  "p7-391": {
     "text": "参加者はツアーに何を持ってくるよう求められていますか。",
     "choices": [
       "お弁当",
@@ -1464,7 +1464,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-332": {
+  "p7-392": {
     "text": "なぜFordさんはBlue Trail Travelにメールを書きましたか。",
     "choices": [
       "予約をキャンセルするため",
@@ -1474,7 +1474,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-333": {
+  "p7-393": {
     "text": "なぜFordさんは夫が肉を食べないと述べていますか。",
     "choices": [
       "夫は昼食を完全に抜きたいため",
@@ -1484,7 +1484,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-334": {
+  "p7-394": {
     "text": "なぜセミナーの日程が変更されましたか。",
     "choices": [
       "当初の日程では会場が利用できないため",
@@ -1494,7 +1494,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-335": {
+  "p7-395": {
     "text": "Mooreさんの従業員の総額が240ドルではなく200ドルなのはなぜですか。",
     "choices": [
       "彼らには昼食が含まれていないため",
@@ -1504,7 +1504,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-336": {
+  "p7-396": {
     "text": "Mooreさんの登録後、セミナーの空席はいくつ残っていますか。",
     "choices": [
       "0席",
@@ -1514,7 +1514,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-337": {
+  "p7-397": {
     "text": "6月17日が従業員の都合に合わない場合、Mooreさんは何をすべきですか。",
     "choices": [
       "全額返金のために5月23日までにBrightpath Trainingに連絡する",
@@ -1524,7 +1524,7 @@ const STOCK_P7_QUESTION_TRANSLATIONS = {
     ],
     "explanation": ""
   },
-  "p7-338": {
+  "p7-398": {
     "text": "セミナー会場について何が推測できますか。",
     "choices": [
       "車椅子利用者は到達できない",
@@ -1684,58 +1684,58 @@ const STOCK_P7_PASSAGE_TRANSLATIONS = {
 };
 
 const STOCK_P7_QUESTION_EXPLANATIONS = {
-  "p7-285": "Elevators A and B will be out of service と停止を告知し、Elevator C・階段・貨物用エレベーターという代替手段を示す通知です。",
-  "p7-286": "freight elevator ... may be used from 7:00 to 8:30 A.M. and from 5:30 to 7:00 P.M. と早朝と夕方の時間帯が明記されています。",
-  "p7-287": "Elevator C will remain in operation とあるため、すべてのエレベーターが終日閉まるという記述はありません。",
-  "p7-288": "通常料金 $180 − 早期申込 $144 = $36 の節約です。",
-  "p7-289": "attend at least five lessons and submit a final photo project will receive a certificate と条件が明記されています。",
-  "p7-290": "designed for beginners, so no previous editing experience is needed とあるため、経験のない人も参加できます。",
-  "p7-291": "納品遅延を謝罪し、40脚は3月18日・残り60脚は3月25日という変更後の日程を伝えるメールです。",
-  "p7-292": "because of a shortage of metal components at our factory と原因が明記されています。",
-  "p7-293": "we will waive the delivery charge for the entire order とあるため、配送料は請求されません。",
-  "p7-294": "credited the growth to an expanded product range ... and to weekend cooking demonstrations と理由が明記されています。",
-  "p7-295": "from 35 to 48 とあるため、48 − 35 = 13人の増加です。28は売上増加率です。",
-  "p7-296": "Sunday mornings have become especially busy とあるため、特に混雑する時間帯だと分かります。",
-  "p7-297": "月額 $45 × 12か月 = $540、年間 $450 なので、$540 − $450 = $90 の節約です。",
-  "p7-298": "タオル持参・12歳未満は大人同伴・器具を拭くことは明記されていますが、器具の事前予約は述べられていません。",
-  "p7-299": "Members may bring up to two guests per month と上限が明記されています。",
-  "p7-300": "picking, packing, and labeling orders と業務内容が明記されています。",
-  "p7-301": "A forklift license is preferred but not required とあるため、免許の保有は必須ではありません。",
-  "p7-302": "Health insurance is provided after three months of employment と明記されています。",
-  "p7-303": "announce the launch of its new e-book lending service と、新サービスの開始を知らせるお知らせです。",
-  "p7-304": "borrow up to five e-books at a time と明記されています。14は貸出日数です。",
-  "p7-305": "returned automatically, so there are no overdue fees とあるため、延滞料金はかかりません。",
-  "p7-306": "フル点検は通常 $75 × 2回 = $150、プランは $120 なので、$150 − $120 = $30 の節約です。",
-  "p7-307": "priority service, with most repairs completed within 48 hours と明記されています。",
-  "p7-308": "the cost of replacement parts themselves is not included と明記されています。割引は含まれますが部品代そのものは別です。",
-  "p7-309": "件名が Password Change Required by January 15 で、本文も期限までの変更を求めているため、目的はパスワード変更の指示です。",
-  "p7-310": "must change their passwords ... by Friday, January 15 と明記されています。",
-  "p7-311": "12文字以上、直近3つの再利用不可、ポータルの Account Settings での変更は書かれていますが、記号を含める条件には触れていません。",
-  "p7-312": "Overnight stays cost $35 per night for dogs と明記されています。$25 は猫の料金です。",
-  "p7-313": "Every stay includes two walks a day for dogs と書かれています。グルーミングは追加 $20 です。",
-  "p7-314": "1匹目は $35、2匹目は20パーセント割引で $35 × 0.8 = $28、合計 $63 です。",
-  "p7-315": "began operating on April 1 と明記されています。",
-  "p7-316": "every thirty minutes on weekends と書かれています。15分ごとは平日です。",
-  "p7-317": "Local residents welcomed the new route とあり、住民や学生の肯定的な声も紹介されています。",
-  "p7-318": "会議は from 2:00 P.M. to 4:00 P.M. です。1:45 P.M. は入室可能時刻です。",
-  "p7-319": "プロジェクター、ホワイトボード、無料Wi-Fiは書かれていますが、ビデオ会議用機器には触れていません。",
-  "p7-320": "please place your catering order by May 7 と明記されています。",
-  "p7-321": "ロビーの改修工事の期間・騒音時間帯・入口の変更を知らせる通知です。",
-  "p7-322": "between 9:00 A.M. and 12:00 P.M. and between 1:00 P.M. and 4:00 P.M. と明記されています。",
-  "p7-323": "No work will be done on weekends とあるため、週末は工事が行われません。",
-  "p7-324": "文書間照合問題。デラックス $36＋ドリンク $12＝1人 $48 で、40人分は $48 × 40 = $1,920 です。ケーキは注文しないため含めません。",
-  "p7-325": "文書間照合問題。30人以上のグループは個室が無料で、Kimさんのグループは40人のため無料になります。",
-  "p7-326": "for groups of twenty or more と明記されています。30人は個室無料の条件です。",
-  "p7-327": "40人の会社パーティーの総額、ケーキの持ち込み、マイクの有無を尋ねるメールです。",
-  "p7-328": "プラン情報には価格、ソフトドリンク、予約時期が書かれていますが、マイクの有無には触れていません（Kimさんが尋ねています）。",
-  "p7-329": "meet at the east entrance of Central Station by 8:15 A.M. と明記されています。博物館はFordさんの希望です。",
-  "p7-330": "文書間照合問題。5月11日を過ぎたキャンセルは50パーセントで、1人 $75 × 0.5 = $37.50、2人分で $75 です。",
-  "p7-331": "Please bring comfortable walking shoes and a water bottle と明記されています。昼食は料金に含まれます。",
-  "p7-332": "ベジタリアンの昼食と、博物館での合流が可能かを尋ねるメールです。",
-  "p7-333": "文書間照合問題。ツアー料金に昼食が含まれるため、肉を食べない夫のためにベジタリアンの昼食を依頼しています。",
-  "p7-334": "the venue is unavailable on the original date と、会場が使えないことが理由として書かれています。",
-  "p7-335": "文書間照合問題。5月20日までの登録は早割 $100 で、Mooreさんは5月15日に登録したため $100 × 2 = $200 です。",
-  "p7-336": "文書間照合問題。定員30席のうち28席が埋まったとあるため、残りは2席です。",
-  "p7-337": "please contact us by May 23 for a full refund と明記されています。",
-  "p7-338": "the Harbor Conference Center is fully wheelchair accessible と確認されているため、車椅子利用者を受け入れられます。"
+  "p7-345": "Elevators A and B will be out of service と停止を告知し、Elevator C・階段・貨物用エレベーターという代替手段を示す通知です。",
+  "p7-346": "freight elevator ... may be used from 7:00 to 8:30 A.M. and from 5:30 to 7:00 P.M. と早朝と夕方の時間帯が明記されています。",
+  "p7-347": "Elevator C will remain in operation とあるため、すべてのエレベーターが終日閉まるという記述はありません。",
+  "p7-348": "通常料金 $180 − 早期申込 $144 = $36 の節約です。",
+  "p7-349": "attend at least five lessons and submit a final photo project will receive a certificate と条件が明記されています。",
+  "p7-350": "designed for beginners, so no previous editing experience is needed とあるため、経験のない人も参加できます。",
+  "p7-351": "納品遅延を謝罪し、40脚は3月18日・残り60脚は3月25日という変更後の日程を伝えるメールです。",
+  "p7-352": "because of a shortage of metal components at our factory と原因が明記されています。",
+  "p7-353": "we will waive the delivery charge for the entire order とあるため、配送料は請求されません。",
+  "p7-354": "credited the growth to an expanded product range ... and to weekend cooking demonstrations と理由が明記されています。",
+  "p7-355": "from 35 to 48 とあるため、48 − 35 = 13人の増加です。28は売上増加率です。",
+  "p7-356": "Sunday mornings have become especially busy とあるため、特に混雑する時間帯だと分かります。",
+  "p7-357": "月額 $45 × 12か月 = $540、年間 $450 なので、$540 − $450 = $90 の節約です。",
+  "p7-358": "タオル持参・12歳未満は大人同伴・器具を拭くことは明記されていますが、器具の事前予約は述べられていません。",
+  "p7-359": "Members may bring up to two guests per month と上限が明記されています。",
+  "p7-360": "picking, packing, and labeling orders と業務内容が明記されています。",
+  "p7-361": "A forklift license is preferred but not required とあるため、免許の保有は必須ではありません。",
+  "p7-362": "Health insurance is provided after three months of employment と明記されています。",
+  "p7-363": "announce the launch of its new e-book lending service と、新サービスの開始を知らせるお知らせです。",
+  "p7-364": "borrow up to five e-books at a time と明記されています。14は貸出日数です。",
+  "p7-365": "returned automatically, so there are no overdue fees とあるため、延滞料金はかかりません。",
+  "p7-366": "フル点検は通常 $75 × 2回 = $150、プランは $120 なので、$150 − $120 = $30 の節約です。",
+  "p7-367": "priority service, with most repairs completed within 48 hours と明記されています。",
+  "p7-368": "the cost of replacement parts themselves is not included と明記されています。割引は含まれますが部品代そのものは別です。",
+  "p7-369": "件名が Password Change Required by January 15 で、本文も期限までの変更を求めているため、目的はパスワード変更の指示です。",
+  "p7-370": "must change their passwords ... by Friday, January 15 と明記されています。",
+  "p7-371": "12文字以上、直近3つの再利用不可、ポータルの Account Settings での変更は書かれていますが、記号を含める条件には触れていません。",
+  "p7-372": "Overnight stays cost $35 per night for dogs と明記されています。$25 は猫の料金です。",
+  "p7-373": "Every stay includes two walks a day for dogs と書かれています。グルーミングは追加 $20 です。",
+  "p7-374": "1匹目は $35、2匹目は20パーセント割引で $35 × 0.8 = $28、合計 $63 です。",
+  "p7-375": "began operating on April 1 と明記されています。",
+  "p7-376": "every thirty minutes on weekends と書かれています。15分ごとは平日です。",
+  "p7-377": "Local residents welcomed the new route とあり、住民や学生の肯定的な声も紹介されています。",
+  "p7-378": "会議は from 2:00 P.M. to 4:00 P.M. です。1:45 P.M. は入室可能時刻です。",
+  "p7-379": "プロジェクター、ホワイトボード、無料Wi-Fiは書かれていますが、ビデオ会議用機器には触れていません。",
+  "p7-380": "please place your catering order by May 7 と明記されています。",
+  "p7-381": "ロビーの改修工事の期間・騒音時間帯・入口の変更を知らせる通知です。",
+  "p7-382": "between 9:00 A.M. and 12:00 P.M. and between 1:00 P.M. and 4:00 P.M. と明記されています。",
+  "p7-383": "No work will be done on weekends とあるため、週末は工事が行われません。",
+  "p7-384": "文書間照合問題。デラックス $36＋ドリンク $12＝1人 $48 で、40人分は $48 × 40 = $1,920 です。ケーキは注文しないため含めません。",
+  "p7-385": "文書間照合問題。30人以上のグループは個室が無料で、Kimさんのグループは40人のため無料になります。",
+  "p7-386": "for groups of twenty or more と明記されています。30人は個室無料の条件です。",
+  "p7-387": "40人の会社パーティーの総額、ケーキの持ち込み、マイクの有無を尋ねるメールです。",
+  "p7-388": "プラン情報には価格、ソフトドリンク、予約時期が書かれていますが、マイクの有無には触れていません（Kimさんが尋ねています）。",
+  "p7-389": "meet at the east entrance of Central Station by 8:15 A.M. と明記されています。博物館はFordさんの希望です。",
+  "p7-390": "文書間照合問題。5月11日を過ぎたキャンセルは50パーセントで、1人 $75 × 0.5 = $37.50、2人分で $75 です。",
+  "p7-391": "Please bring comfortable walking shoes and a water bottle と明記されています。昼食は料金に含まれます。",
+  "p7-392": "ベジタリアンの昼食と、博物館での合流が可能かを尋ねるメールです。",
+  "p7-393": "文書間照合問題。ツアー料金に昼食が含まれるため、肉を食べない夫のためにベジタリアンの昼食を依頼しています。",
+  "p7-394": "the venue is unavailable on the original date と、会場が使えないことが理由として書かれています。",
+  "p7-395": "文書間照合問題。5月20日までの登録は早割 $100 で、Mooreさんは5月15日に登録したため $100 × 2 = $200 です。",
+  "p7-396": "文書間照合問題。定員30席のうち28席が埋まったとあるため、残りは2席です。",
+  "p7-397": "please contact us by May 23 for a full refund と明記されています。",
+  "p7-398": "the Harbor Conference Center is fully wheelchair accessible と確認されているため、車椅子利用者を受け入れられます。"
 };

@@ -5,7 +5,7 @@ LexSophia 用 TOEIC Reading Part 5 ストック。**未公開**（push・repo �
 
 ## 内訳
 
-- Part 5：30問（p5-251 〜 p5-280）
+- Part 5：30問（p5-281 〜 p5-310）
 - 採番根拠：本番データ（publish-work-2026-12-09/prod-data.js）で p5-250 まで使用済みを確認し、その続きから採番。衝突なし。
 - 正解分布（A/B/C/D）：8 / 8 / 7 / 7
 - 全問に和訳（問題文＋選択肢4つ）と解説付き。
@@ -21,3 +21,6 @@ LexSophia 用 TOEIC Reading Part 5 ストック。**未公開**（push・repo �
 ## マージ手順（公開時）
 
 `frag-p5.js` の `STOCK_P5_QUESTIONS` 全要素を本番 `assets/lexsophia-data.js` の `QUESTION_BANK` 末尾に追加し、`STOCK_P5_TRANSLATIONS` / `STOCK_P5_EXPLANATIONS` をキー単位で統合する（STOCK_ 接頭辞は外す）。
+
+## ID振り直し（2026-12-18）
+既存stock（p5-251-280.json）とID衝突したため、p5-251〜280 → p5-281〜310 に振り直し済み。上の採番根拠は作成時点の記録。
