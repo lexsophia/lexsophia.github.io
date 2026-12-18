@@ -1,0 +1,379 @@
+{
+ "explanations": {
+  "p6-139": "広い会議室・研修エリアがある→社外会場を借りずにワークショップを開ける、という結果の流れなので As a result が正解。",
+  "p6-140": "移転案内の直後なので、連絡先が変わらないという実務的な補足が自然につながる。他は会社の歴史や一般的な話題で流れが切れる。",
+  "p6-141": "located ___ near Central Station で動詞 located を修飾する副詞 conveniently が正解。",
+  "p6-142": "駐車スペースを従業員に「割り当てる」は allocate。先着順という文脈にも合う。",
+  "p6-143": "points earned through our program（プログラムで獲得したポイント）。points を後ろから修飾する過去分詞 earned が正解。",
+  "p6-144": "ポイント有効期限の延長という良い変更の後に、無料宿泊に必要なポイント増加という逆方向の変更が続くので対比の However が正解。",
+  "p6-145": "ポイントレート変更の話の直後なので、旧レートで使える期限を示す文が自然につながる。次段落の残高確認の案内とも競合しない。",
+  "p6-146": "continued loyalty（変わらぬご愛顧）は定番表現。ロイヤルティプログラムの文脈にも合う。",
+  "p6-147": "経験不要、しかしオリエンテーション参加は必須、という対比なので but が正解。unless は後ろに条件節が来る形で合わない。",
+  "p6-148": "オリエンテーション必須と述べた直後なので、その開催日時を示す文が自然につながる。",
+  "p6-149": "交通費が「支給・払い戻しされる」は reimburse。up to $10 per day という上限表現とも合う。",
+  "p6-150": "successful applicants（選考に通った応募者）。名詞 applicants を修飾する形容詞 successful が正解。",
+  "p6-151": "except on weekends and public holidays（週末と祝日を除く）が自然。despite / because of は後ろの形と意味が合わない。",
+  "p6-152": "同日発送の案内の直後なので、追跡番号の通知という発送に関する補足が最も自然につながる。",
+  "p6-153": "a flat fee will be applied at checkout（定額料金が会計時に適用される）が自然なコロケーション。",
+  "p6-154": "within the estimated period（予定された期間内に）。名詞 period を修飾する過去分詞の形容詞用法 estimated が正解。"
+ },
+ "meta": {
+  "count": 16,
+  "created": "2026-12-18",
+  "ids": "p6-139..p6-154",
+  "note": "TOEIC Part 6 stock batch2 (4 passages x 4 questions); not for production without leader instruction",
+  "part": 6
+ },
+ "passageTranslations": {
+  "p6_hotel_loyalty": {
+   "sections": [
+    {
+     "body": "会員様\n\n5月1日から、当社のロイヤルティプログラムで[143]ポイントの有効期限が1年から2年に延長されます。この変更は、現在アカウントにあるポイントにも適用されます。\n\n[144]、市内ホテルでの無料宿泊に必要なポイント数はわずかに増加します。これまで10,000ポイントだったスタンダードルームは、今後11,000ポイントが必要になります。\n\n[145]\n\n残高の確認やポイントの利用は、当社ウェブサイトでアカウントにサインインするだけです。変わらぬ[146]に感謝し、またお迎えできることを楽しみにしています。",
+     "header": "差出人: Azure Bay Hotels\n宛先: ロイヤルティ会員\n件名: リワードプログラムの変更について"
+    }
+   ]
+  },
+  "p6_office_relocation": {
+   "sections": [
+    {
+     "body": "本社は4月6日にHarbor Business Towerへ移転いたします。新オフィスには広い会議室と専用の研修エリアがあります。[139]、社外の会場を借りることなく、社内でクライアント向けワークショップを開催できるようになります。\n\n[140]\n\nビルは中央駅の近くに[141]位置し、東口から徒歩3分です。地下駐車場のスペースは先着順で従業員に[142]ため、車で通勤する方は早めの申請をおすすめします。\n\n住所録を更新し、3月末までにクライアントへ変更をお知らせください。",
+     "header": "Northgate Consulting — オフィス移転のお知らせ"
+    }
+   ]
+  },
+  "p6_shipping_policy": {
+   "sections": [
+    {
+     "body": "お客様へ\n\n第2配送センターを開設し、ほとんどの注文を2営業日以内にお届けできるようになりました。午後2時までの注文は、週末と祝日[151]、当日発送されます。\n\n[152]\n\n50ドルを超える注文では通常配送が引き続き無料です。それ以下の注文では、会計時に4.95ドルの定額料金が[153]。早く必要なお客様は、追加料金で速達配送を選べます。\n\nご利用ありがとうございます。[154]期間内に注文が届かない場合は、注文番号を添えてサポートチームにご連絡ください。",
+     "header": "差出人: Trailhead Outdoor Supply\n宛先: オンラインのお客様\n件名: オンライン注文の配送が速くなります"
+    }
+   ]
+  },
+  "p6_volunteer_recruit": {
+   "sections": [
+    {
+     "body": "Greenfield Community Centerでは、土曜日の子ども向けプログラムを手伝ってくれるボランティアを募集しています。ボランティアは読書活動の補助、ゲームの見守り、簡単なおやつの準備を行います。指導経験は不要です[147]、新規ボランティアは全員1時間のオリエンテーションに参加する必要があります。\n\n[148]\n\nシフトは午前9時から午後1時までで、月に2回の土曜日から参加できます。無料の昼食が提供され、交通費は1日10ドルまで[149]。\n\n興味のある方は、3月20日までに当センターのウェブサイトで申込フォームを記入してください。[150]応募者には1週間以内に連絡いたします。",
+     "header": "Greenfield Community Center — 週末ボランティア募集"
+    }
+   ]
+  }
+ },
+ "passages": {
+  "p6_hotel_loyalty": {
+   "body": "Dear Member,\n\nFrom May 1, points [143] through our loyalty program will remain valid for two years instead of one. This change applies to all points currently in your account as well.\n\n[144], the number of points required for a free night at our city hotels will increase slightly. A standard room that previously required 10,000 points will now require 11,000 points.\n\n[145]\n\nTo check your balance or redeem your points, simply sign in to your account on our Web site. We appreciate your continued [146] and look forward to welcoming you again soon.",
+   "header": "From: Azure Bay Hotels\nTo: Loyalty Members\nSubject: Changes to our rewards program",
+   "part": 6,
+   "type": "email"
+  },
+  "p6_office_relocation": {
+   "body": "We are pleased to announce that our head office will move to the Harbor Business Tower on April 6. The new office offers larger meeting rooms and a dedicated training area. [139], we will be able to hold client workshops on site instead of renting external venues.\n\n[140]\n\nThe building is located [141] near Central Station, just a three-minute walk from the east exit. Parking spaces in the basement garage will be [142] to employees on a first-come, first-served basis, so those who drive are encouraged to apply early.\n\nPlease update your address books and inform your clients of the change before the end of March.",
+   "header": "Northgate Consulting — Office Relocation Notice",
+   "part": 6,
+   "type": "announcement"
+  },
+  "p6_shipping_policy": {
+   "body": "Dear Customer,\n\nWe have recently opened a second distribution center, allowing us to deliver most orders within two business days. Orders placed before 2:00 P.M. will now be shipped the same day, [151] weekends and public holidays.\n\n[152]\n\nStandard shipping remains free for orders over $50. For smaller orders, a flat fee of $4.95 will be [153] at checkout. Customers who need their items sooner may choose express delivery for an additional charge.\n\nThank you for shopping with us. If your order has not arrived within the [154] period, please contact our support team with your order number.",
+   "header": "From: Trailhead Outdoor Supply\nTo: Online Customers\nSubject: Faster delivery for online orders",
+   "part": 6,
+   "type": "email"
+  },
+  "p6_volunteer_recruit": {
+   "body": "The Greenfield Community Center is looking for volunteers to help with its Saturday children's program. Volunteers assist with reading activities, supervise games, and prepare simple snacks. No teaching experience is required, [147] all new volunteers must attend a one-hour orientation session.\n\n[148]\n\nShifts run from 9:00 A.M. to 1:00 P.M., and volunteers may sign up for as few as two Saturdays a month. A free lunch is provided, and travel expenses will be [149] up to $10 per day.\n\nIf you are interested, please complete the application form on our Web site by March 20. We will contact [150] applicants within one week.",
+   "header": "Greenfield Community Center — Weekend Volunteers Wanted",
+   "part": 6,
+   "type": "announcement"
+  }
+ },
+ "questions": [
+  {
+   "answer": 0,
+   "blank": 139,
+   "choices": [
+    "As a result",
+    "In contrast",
+    "For example",
+    "Meanwhile"
+   ],
+   "difficulty": "medium",
+   "focus": "connector",
+   "id": "p6-139",
+   "part": 6,
+   "passageId": "p6_office_relocation",
+   "skill": "reading",
+   "text": "Choose the best answer for blank (139)."
+  },
+  {
+   "answer": 1,
+   "blank": 140,
+   "choices": [
+    "The company was founded in 1998 by two university friends.",
+    "During the move, our telephone numbers and e-mail addresses will remain unchanged.",
+    "Many employees enjoy jogging along the river during their lunch break.",
+    "The Harbor Business Tower was designed by a well-known architect."
+   ],
+   "difficulty": "hard",
+   "focus": "sentence insertion",
+   "id": "p6-140",
+   "part": 6,
+   "passageId": "p6_office_relocation",
+   "skill": "reading",
+   "text": "Choose the best sentence for blank (140)."
+  },
+  {
+   "answer": 2,
+   "blank": 141,
+   "choices": [
+    "convenient",
+    "convenience",
+    "conveniently",
+    "conveniencing"
+   ],
+   "difficulty": "easy",
+   "focus": "word form",
+   "id": "p6-141",
+   "part": 6,
+   "passageId": "p6_office_relocation",
+   "skill": "grammar",
+   "text": "Choose the best answer for blank (141)."
+  },
+  {
+   "answer": 3,
+   "blank": 142,
+   "choices": [
+    "reserved",
+    "charged",
+    "shared",
+    "allocated"
+   ],
+   "difficulty": "medium",
+   "focus": "vocabulary",
+   "id": "p6-142",
+   "part": 6,
+   "passageId": "p6_office_relocation",
+   "skill": "vocabulary",
+   "text": "Choose the best answer for blank (142)."
+  },
+  {
+   "answer": 1,
+   "blank": 143,
+   "choices": [
+    "earn",
+    "earned",
+    "earning",
+    "earns"
+   ],
+   "difficulty": "medium",
+   "focus": "participle",
+   "id": "p6-143",
+   "part": 6,
+   "passageId": "p6_hotel_loyalty",
+   "skill": "grammar",
+   "text": "Choose the best answer for blank (143)."
+  },
+  {
+   "answer": 2,
+   "blank": 144,
+   "choices": [
+    "Therefore",
+    "In addition",
+    "However",
+    "For instance"
+   ],
+   "difficulty": "medium",
+   "focus": "connector",
+   "id": "p6-144",
+   "part": 6,
+   "passageId": "p6_hotel_loyalty",
+   "skill": "reading",
+   "text": "Choose the best answer for blank (144)."
+  },
+  {
+   "answer": 3,
+   "blank": 145,
+   "choices": [
+    "Our beach resorts are popular with families during the summer.",
+    "The hotel industry has grown steadily over the past decade.",
+    "Breakfast is served in the main restaurant from 6:30 A.M.",
+    "Members who book before April 30 can still redeem points at the current rates."
+   ],
+   "difficulty": "hard",
+   "focus": "sentence insertion",
+   "id": "p6-145",
+   "part": 6,
+   "passageId": "p6_hotel_loyalty",
+   "skill": "reading",
+   "text": "Choose the best sentence for blank (145)."
+  },
+  {
+   "answer": 0,
+   "blank": 146,
+   "choices": [
+    "loyalty",
+    "luggage",
+    "reservation",
+    "departure"
+   ],
+   "difficulty": "easy",
+   "focus": "vocabulary",
+   "id": "p6-146",
+   "part": 6,
+   "passageId": "p6_hotel_loyalty",
+   "skill": "vocabulary",
+   "text": "Choose the best answer for blank (146)."
+  },
+  {
+   "answer": 2,
+   "blank": 147,
+   "choices": [
+    "so that",
+    "because",
+    "but",
+    "unless"
+   ],
+   "difficulty": "medium",
+   "focus": "connector",
+   "id": "p6-147",
+   "part": 6,
+   "passageId": "p6_volunteer_recruit",
+   "skill": "reading",
+   "text": "Choose the best answer for blank (147)."
+  },
+  {
+   "answer": 3,
+   "blank": 148,
+   "choices": [
+    "The community center also rents its hall for private events.",
+    "Last year, the center celebrated its thirtieth anniversary.",
+    "Children in the program range in age from six to twelve.",
+    "The orientation session will be held on the evening of March 25."
+   ],
+   "difficulty": "hard",
+   "focus": "sentence insertion",
+   "id": "p6-148",
+   "part": 6,
+   "passageId": "p6_volunteer_recruit",
+   "skill": "reading",
+   "text": "Choose the best sentence for blank (148)."
+  },
+  {
+   "answer": 0,
+   "blank": 149,
+   "choices": [
+    "reimbursed",
+    "delivered",
+    "requested",
+    "compared"
+   ],
+   "difficulty": "medium",
+   "focus": "vocabulary",
+   "id": "p6-149",
+   "part": 6,
+   "passageId": "p6_volunteer_recruit",
+   "skill": "vocabulary",
+   "text": "Choose the best answer for blank (149)."
+  },
+  {
+   "answer": 1,
+   "blank": 150,
+   "choices": [
+    "success",
+    "successful",
+    "succeed",
+    "successfully"
+   ],
+   "difficulty": "medium",
+   "focus": "word form",
+   "id": "p6-150",
+   "part": 6,
+   "passageId": "p6_volunteer_recruit",
+   "skill": "grammar",
+   "text": "Choose the best answer for blank (150)."
+  },
+  {
+   "answer": 3,
+   "blank": 151,
+   "choices": [
+    "despite",
+    "because of",
+    "in addition to",
+    "except on"
+   ],
+   "difficulty": "hard",
+   "focus": "connector",
+   "id": "p6-151",
+   "part": 6,
+   "passageId": "p6_shipping_policy",
+   "skill": "reading",
+   "text": "Choose the best answer for blank (151)."
+  },
+  {
+   "answer": 0,
+   "blank": 152,
+   "choices": [
+    "You will receive a tracking number by e-mail as soon as your order leaves our warehouse.",
+    "Our stores are open seven days a week, including most holidays.",
+    "Hiking boots should be tried on in the afternoon when feet are slightly larger.",
+    "The company sponsors several local trail-running events each year."
+   ],
+   "difficulty": "hard",
+   "focus": "sentence insertion",
+   "id": "p6-152",
+   "part": 6,
+   "passageId": "p6_shipping_policy",
+   "skill": "reading",
+   "text": "Choose the best sentence for blank (152)."
+  },
+  {
+   "answer": 1,
+   "blank": 153,
+   "choices": [
+    "attended",
+    "applied",
+    "arranged",
+    "approved"
+   ],
+   "difficulty": "medium",
+   "focus": "vocabulary",
+   "id": "p6-153",
+   "part": 6,
+   "passageId": "p6_shipping_policy",
+   "skill": "vocabulary",
+   "text": "Choose the best answer for blank (153)."
+  },
+  {
+   "answer": 2,
+   "blank": 154,
+   "choices": [
+    "estimate",
+    "estimating",
+    "estimated",
+    "estimation"
+   ],
+   "difficulty": "medium",
+   "focus": "word form",
+   "id": "p6-154",
+   "part": 6,
+   "passageId": "p6_shipping_policy",
+   "skill": "grammar",
+   "text": "Choose the best answer for blank (154)."
+  }
+ ],
+ "translations": {
+  "p6-139": "その結果",
+  "p6-140": "移転の間も、電話番号とメールアドレスは変わりません。",
+  "p6-141": "便利に（conveniently）",
+  "p6-142": "割り当てられる",
+  "p6-143": "獲得された（points earned＝獲得したポイント）",
+  "p6-144": "しかしながら",
+  "p6-145": "4月30日までに予約する会員は、現在のレートでポイントを利用できます。",
+  "p6-146": "忠誠・ご愛顧",
+  "p6-147": "しかし（but）",
+  "p6-148": "オリエンテーションは3月25日の夕方に開催されます。",
+  "p6-149": "払い戻される・支給される",
+  "p6-150": "選考に通った（successful applicants）",
+  "p6-151": "〜を除いて（except on weekends）",
+  "p6-152": "注文が倉庫を出発次第、追跡番号をメールでお送りします。",
+  "p6-153": "適用される・加算される",
+  "p6-154": "推定された（estimated period＝予定された期間）"
+ }
+}
