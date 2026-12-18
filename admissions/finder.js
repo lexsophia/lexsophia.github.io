@@ -183,12 +183,19 @@ function render() {
       !p.name.includes(form.keyword.value.trim())
     )
       continue;
+    const result = assess(p, exam, total, scores, {
+      grade: form.grade.value, passResult: form.pass.value, taken: form.taken.value,
+    });
+    const filter = form.attainment.value;
+    if ((filter === "met" && result.rank !== 0) ||
+        (filter === "near" && !(result.near || result.upgrade)) ||
+        (filter === "check" && result.rank !== 2)) continue;
     rows.push({
       p,
       id,
       method,
       from: startDate(p, exam),
-      ...assess(p, exam, total, scores, {grade:form.grade.value,passResult:form.pass.value,taken:form.taken.value}),
+      ...result,
     });
   }
   rows.sort((a, b) => a.rank - b.rank || tierScore(b.p.name) - tierScore(a.p.name));
@@ -273,6 +280,10 @@ if (!guide && ["teap","cse","ielts"].includes(transfer?.exam) && Number.isFinite
     document.querySelector("#skills").open=true;
   }
   document.querySelector("#transfer-note").hidden=false;
+}
+if (guide === "public") {
+  form.group.value = "国公立";
+  document.querySelector(".adm-more").open = true;
 }
 if (examples.has(guide)) {
   form.exam.value = "cse";
