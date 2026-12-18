@@ -17,11 +17,14 @@ const StudyDashboard = (() => {
         <button data-view="activity">学習履歴</button>
       </nav>
       <div id="overview">
+        ${StudyReports.layout()}
         <div id="weekly" class="study-card"></div>
+        <section class="study-card" id="study-goal"></section>
         <div id="calendar" class="study-card"></div>
       </div>
       <div id="analysis" hidden>
         <section id="trend" class="study-card"></section>
+        <section id="study-best" class="study-card"></section>
       </div>`;
   }
 
@@ -133,23 +136,18 @@ const StudyDashboard = (() => {
         ${others.length ? '<details class="study-options"><summary>ほかの学習を選ぶ（'+others.length+'件）</summary>'+
           others.map(o=>'<a href="'+esc(o.href)+'"><b>'+esc(o.exam)+'</b> '+esc(o.label)+' →</a>').join('')+'</details>' : ''}`;
     }
-    function renderWeek() {
-      const week = Array.from({length:7},(_,i)=>offset(today,i-6));
+    function renderWeek(report) {
+      const week = Array.from({length:7},(_,i)=>offset(report.end,i-6));
       const times = week.map(day=>timeByDay.get(day)||0);
       const max = Math.max(1,...times);
-      const count = week.filter(day=>byDay.has(day)).length;
-      const sessions = week.reduce((n,day)=>n+(byDay.get(day)||[]).filter(r=>r.exam!=='time').length,0);
-      find('#weekly').innerHTML = `<div class="study-line"><h2>直近7日間</h2>
+      find('#weekly').innerHTML = `<div class="study-line"><h2>学習時間</h2>
         <span class="study-pill">${records.streak ? '全体で'+records.streak+'日連続' : '今日からスタート'}</span></div>
-        <div class="study-metrics"><div>学習日数<strong>${count} 日</strong></div>
-          <div>診断・演習<strong>${sessions} 回</strong></div>
-          <div>全教材の時間<strong>${duration(records.weekSeconds)}</strong></div></div>
-        <div class="study-line"><h3>学習時間</h3><small>全教材合計・分</small></div>
-        ${records.weekSeconds ? `<div class="study-bars">${week.map((day,i)=>`<button data-day="${day}" aria-label="${day} 全教材 ${duration(times[i])}">
+        <p class="study-note">${report.start} 〜 ${report.end}　全教材合計・分</p>
+        ${report.seconds ? `<div class="study-bars">${week.map((day,i)=>`<button data-day="${day}" aria-label="${day} 全教材 ${duration(times[i])}">
           <span>${times[i] && times[i]<60 ? '&lt;1' : Math.floor(times[i]/60)}</span>
           <i style="height:${times[i]?Math.max(4,72*times[i]/max):2}px"></i>
-          ${i===6?'今日':Number(day.slice(5,7))+'/'+Number(day.slice(8))}</button>`).join('')}</div>` :
-          '<p class="study-note">直近7日間の時間記録はありません。参考書や通勤中の学習も記録すると、曜日ごとのグラフが表示されます。</p>'}
+          ${day===today?'今日':Number(day.slice(5,7))+'/'+Number(day.slice(8))}</button>`).join('')}</div>` :
+          '<p class="study-note">この期間の時間記録はありません。参考書や通勤中の学習も記録すると、曜日ごとのグラフが表示されます。</p>'}
         <div class="study-line"><small>自動計測と手動記録の合計</small><a href="/#log-panel">時間を記録 →</a></div>`;
       find('#weekly').onclick = event => {
         const button = event.target.closest('[data-day]');
@@ -206,8 +204,7 @@ const StudyDashboard = (() => {
       };
     }
 
-    function renderTrend() {
-      const groups = seriesFor(context,ui.exam,StudyRecords.dayOf,today);
+    function renderTrend(groups) {
       const section = find('#trend');
       section.innerHTML = '<h2>成績の推移</h2>';
       if (!groups.length) {
@@ -215,25 +212,34 @@ const StudyDashboard = (() => {
         return;
       }
       section.innerHTML += '<select aria-label="比較する成績">'+groups.map(g=>'<option>'+esc(g.label)+'</option>').join('')+
-        '</select><div id="plot"></div>';
+        '</select><select id="plot-period" aria-label="成績の集計期間"><option value="0">全期間</option><option value="7">7日間</option><option value="30">30日間</option><option value="90">90日間</option></select><div id="plot"></div>';
       const select = section.querySelector('select');
       if (groups.some(g=>g.label===ui.series)) select.value = ui.series;
+      const period = find('#plot-period');
+      period.value = String(ui.period||0);
+      period.onchange = plot;
       function plot() {
         const {label,max,unit,points} = groups[select.selectedIndex];
         ui.series = label;
-        const latest = points.at(-1);
-        const shown = points.slice(-12);
+        ui.period = Number(period.value);
+        const start = ui.period ? offset(today,1-ui.period) : '';
+        const shown = points.filter(p=>p.day>=start);
+        if (!shown.length) {
+          find('#plot').textContent='この期間に成績はありません。期間を広げてみましょう。';
+          return;
+        }
+        const latest = shown.at(-1);
         const delta = shown.length>1 ? latest.value-shown.at(-2).value : null;
         const coords = shown.map((p,i)=>[shown.length===1?150:10+i*280/(shown.length-1),110-100*p.value/max]);
         find('#plot').innerHTML = `<div class="study-line"><strong>${latest.value}${unit==='％'?'％':' / '+max+unit}</strong>
-          <small>${delta==null?'初回の記録':'前回比 '+(delta>0?'+':'')+delta+(unit==='％'?'pt':unit)}</small></div>
+          <small>${delta==null?'期間内に1件':'前回比 '+(delta>0?'+':'')+delta+(unit==='％'?'pt':unit)}</small></div>
           <svg viewBox="0 0 300 120" aria-hidden="true">
             <path d="M0 10H300 M0 60H300 M0 110H300" stroke="#d6e2ea" fill="none"/>
             <polyline fill="none" stroke="#097e74" stroke-width="3" stroke-linejoin="round" points="${coords.join(' ')}"/>
             ${coords.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#097e74" stroke="white" stroke-width="1.5"/>`).join('')}
           </svg>
           <div class="study-line"><small>${shown.length>1?shown[0].day:''}</small><small>${latest.day}</small></div>
-          <p class="study-note">${delta===null?'次の記録から折れ線で比較できます。':'直近'+shown.length+'件を実施順に表示しています。'}
+          <p class="study-note">${delta===null?'次の記録から折れ線で比較できます。':shown.length+'件を実施順に表示しています。'}
           ${unit==='％'?'問題の難易度や出題範囲は回により異なります。':''}</p>
           <details><summary>各回の成績を見る</summary>
           ${shown.reverse().map(p=>'<div class="study-line"><span>'+p.day+'</span><b>'+p.value+unit+'</b></div>').join('')}</details>`;
@@ -251,9 +257,10 @@ const StudyDashboard = (() => {
         byDay.get(row.day).push(row);
       }
       renderActions();
-      renderWeek();
       renderCalendar();
-      renderTrend();
+      const groups = seriesFor(context,ui.exam,StudyRecords.dayOf,today);
+      renderTrend(groups);
+      StudyReports.render(context,byDay,groups,today,names[ui.exam],renderWeek);
       const controls = find('#time-filter');
       controls.hidden = ui.exam!=='all';
       controls.querySelector('input').checked = ui.timeOnly;
