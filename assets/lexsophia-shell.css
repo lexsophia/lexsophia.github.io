@@ -2316,21 +2316,21 @@ a.lx-aio-card:hover {
 /* Floating Feedback Button (matched with TOEIC .fb-fab) */
 .lx-fb-fab {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  right: 14px;
+  bottom: 14px;
   z-index: 80;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 16px;
+  gap: 6px;
+  padding: 7px 13px;
   border: 0;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--lx-ink);
   font-family: var(--lx-font);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(24, 24, 27, 0.12), var(--lx-ring-subtle);
@@ -3668,13 +3668,13 @@ footer.lx-shared-footer p.lx-shared-footer__copy {
 }
 .lx-top-btn {
   position: fixed;
-  right: 18px;
-  bottom: 84px;
+  right: 14px;
+  bottom: 58px;
   z-index: 45;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 13px;
+  padding: 6px 11px;
   border: 0;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.88);
@@ -3682,7 +3682,7 @@ footer.lx-shared-footer p.lx-shared-footer__copy {
   -webkit-backdrop-filter: blur(10px);
   color: var(--lx-ink);
   font-family: var(--lx-font);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   box-shadow: 0 6px 18px rgba(24, 24, 27, 0.1), var(--lx-ring-subtle);
   cursor: pointer;

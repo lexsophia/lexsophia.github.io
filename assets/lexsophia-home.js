@@ -4625,10 +4625,13 @@ function renderDiagnosticQuestion() {
     prevBtn.hidden = !allowPrev;
     prevBtn.disabled = !allowPrev || state.index <= 0;
   }
-  $('btn-audio-skip').hidden = !isListening || !developerSkipEnabled();
-  $('btn-audio-skip').innerHTML = isSet
-    ? `この${set.length}問をスキップ <span>開発用</span>`
-    : 'この問題をスキップ <span>開発用</span>';
+  const skipBtn = ensureDeveloperSkipButton();
+  if (skipBtn) {
+    skipBtn.hidden = !isListening || !developerSkipEnabled();
+    skipBtn.innerHTML = isSet
+      ? `この${set.length}問をスキップ <span>開発用</span>`
+      : 'この問題をスキップ <span>開発用</span>';
+  }
   $('audio-warning').hidden = true;
   if (isListening) {
     const played = isSet ? listeningSetPlayed(set) : state.playedAudioItems.has(q.id);
@@ -4784,6 +4787,7 @@ function nextQuestion() {
 
     const current = set[set.length - 1];
     state.index += set.length;
+    state.selected = null;
     if (state.index < state.questions.length) {
       const upcoming = state.questions[state.index];
       if (state.assessmentMode === 'combined' && questionSection(current) === 'listening' && questionSection(upcoming) === 'reading') {
@@ -4811,6 +4815,7 @@ function nextQuestion() {
   if (state.index + 1 < state.questions.length) {
     const current = state.questions[state.index];
     state.index++;
+    state.selected = null;
     const upcoming = state.questions[state.index];
     if (state.assessmentMode === 'combined' && questionSection(current) === 'listening' && questionSection(upcoming) === 'reading') {
       stopSpeech();
@@ -6422,7 +6427,7 @@ function renderQuestion() {
   renderDiagnosticQuestion();
   if (state.mode !== 'part-practice') return;
   if (state.questions[state.index].part >= 6) renderReadingPracticeGroup();
-  $('btn-audio-skip').hidden = true;
+  if ($('btn-audio-skip')) $('btn-audio-skip').hidden = true;
   $('part-tag').innerHTML += ' <small>· 練習</small>';
   $('btn-next').textContent = listeningPracticeChecked ? '答え合わせに戻る' : '答え合わせ';
   $('audio-title').textContent = '音声を聞く・聞き直す';
@@ -6586,7 +6591,24 @@ if ($('btn-audio-restart')) {
     speakCurrentAudio();
   });
 }
-$('btn-audio-skip').addEventListener('click', skipCurrentQuestionForDevelopment);
+function ensureDeveloperSkipButton() {
+  if (!developerSkipEnabled()) return null;
+  let btn = $('btn-audio-skip');
+  if (btn) return btn;
+  const panel = $('audio-panel');
+  const warning = $('audio-warning');
+  if (!panel) return null;
+  btn = document.createElement('button');
+  btn.className = 'audio-skip';
+  btn.id = 'btn-audio-skip';
+  btn.type = 'button';
+  btn.hidden = true;
+  btn.innerHTML = 'この問題をスキップ <span>開発用</span>';
+  btn.addEventListener('click', skipCurrentQuestionForDevelopment);
+  panel.insertBefore(btn, warning || null);
+  return btn;
+}
+ensureDeveloperSkipButton();
 $('btn-start-reading-section').addEventListener('click', () => {
   saveActiveSession('test');
   showScreen('test');

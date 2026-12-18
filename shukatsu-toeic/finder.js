@@ -63,7 +63,7 @@
     return {
       kicker: 'TOEIC ' + score + '点',
       headline: '公式情報と練習目標を分けて確認',
-      desc: '編集部の練習例は全業界共通で600点から730点を目指す設定です。到達表示は採用可能性を示しません。'
+      desc: '編集部の練習例は業界・職種別の練習目標（550〜800点台）を設定しています。到達表示は採用可能性を示しません。'
     };
   }
 
@@ -234,7 +234,8 @@
     e.preventDefault();
     render();
     if (elResultsTop) {
-      elResultsTop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const y = Math.max(0, elResultsTop.getBoundingClientRect().top + window.scrollY - 20);
+      window.scrollTo({ top: y, behavior: 'smooth' });
     }
   });
 

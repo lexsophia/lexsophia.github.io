@@ -162,6 +162,7 @@
   background: linear-gradient(135deg, #242a35 0%, #171b24 100%);
   color: #ffffff;
   margin-bottom: 20px;
+  scroll-margin-top: 24px;
   box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.35);
 }
 

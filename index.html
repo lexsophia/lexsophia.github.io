@@ -152,7 +152,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=32">
-<link rel="stylesheet" href="/assets/min/lexsophia-home.css?v=f9c3d1bf3950">
+<link rel="stylesheet" href="/assets/min/lexsophia-home.css?v=5295f7ada1ea">
 <link rel="preload" href="/assets/toeic-insights.js?v=1" as="script">
 <link rel="preload" href="/assets/home-bank.js?v=2b866e884415" as="script">
 </head>
@@ -969,7 +969,7 @@
           <button type="button" class="lb-pill" id="btn-book-guide">
             <span class="lb-pill__copy">
               <strong>教材ガイド・学習記事</strong>
-              <small>目的別おすすめ教材10冊</small>
+              <small>診断連動のおすすめ教材10冊</small>
             </span>
             <span class="lb-pill__arrow" aria-hidden="true">›</span>
           </button>
@@ -1146,20 +1146,12 @@
           </ul>
         </div>
         <div class="home-seo-lib__col">
-          <h3>大学入試・診断ツール・参考書</h3>
+          <h3>他試験・対策ガイド・参考書</h3>
           <ul class="home-seo-lib__list">
-            <li><a href="/admissions/">大学入試 英語資格 逆引き検索（英検・TEAP・TOEIC・IELTS）</a></li>
-            <li><a href="/toeic-score-calculator/">TOEIC素点・正解数スコア換算シミュレーター</a></li>
-            <li><a href="/toeic-percentile/">TOEIC上位何％？公式スコア分布診断</a></li>
-            <li><a href="/toeic-study-hours/">TOEIC 勉強時間シミュレーター</a></li>
-            <li><a href="/score-gap/">CEFRと大学別基準までの不足点を診断</a></li>
-            <li><a href="/toeic-eiken-ielts/">TOEIC・英検・IELTS・CEFR比較換算表</a></li>
+            <li><a href="/admissions/">大学入試 英語資格 逆引き検索（英検・TEAP・IELTS）</a></li>
+            <li><a href="/admissions/grad-toeic/">大学院入試のTOEIC逆引き検索</a></li>
             <li><a href="/english-type/">英語力タイプ診断（12問・全8タイプ）</a></li>
-            <li><a href="/study-planner/">TOEIC 学習プランナー（試験日逆算）</a></li>
-            <li><a href="/trap-museum/">英語試験ひっかけトラップ図鑑</a></li>
-            <li><a href="/toeic-pace-trainer/">TOEIC 1問20秒ペースメーカー</a></li>
             <li><a href="/toeic-part7-timer/">TOEIC Part 7 時間配分チェッカー</a></li>
-            <li><a href="/toeic-mock-tracker/">TOEIC 模試スコア記録・弱点判定</a></li>
             <li><a href="/teap/speaking/">TEAP 模擬面接（Speaking 4パート演習）</a></li>
             <li><a href="/eiken/writing/">英検 ライティング・要約 添削演習</a></li>
             <li><a href="/exam-selector/">どの英語資格を受ける？3問で試験選び診断</a></li>
@@ -1184,7 +1176,6 @@
       <p class="disclaimer">TOEIC®はETSの登録商標です。本サービスはETSによる承認・公認を受けたものではなく、IIBCとの提携・公式承認関係もありません。<br><span class="disclaimer-en">TOEIC® is a registered trademark of ETS. This product is not endorsed or approved by ETS.</span></p>
       <div class="home-foot-links">
         <a href="/dashboard/">マイ学習ダッシュボード</a>
-        <a href="/toeic-eiken-ielts/">4試験スコア換算</a>
         <a href="/privacy/">プライバシーポリシー</a>
         <a href="/privacy/#terms">利用規約・免責事項</a>
         <button type="button" id="btn-foot-auth">アカウント・データ同期</button>
@@ -1428,7 +1419,6 @@
           <button type="button" class="speed-chip" data-audio-rate="1.5">1.5×</button>
         </div>
       </div>
-      <button class="audio-skip" id="btn-audio-skip" type="button" hidden>この問題をスキップ <span>開発用</span></button>
       <p class="audio-warning" id="audio-warning" hidden></p>
     </div>
 
@@ -2679,7 +2669,7 @@ Object.assign(LISTENING_BOOK_MAP, {
 <script defer src="/assets/study-records.js?v=1"></script>
 <script defer src="/assets/tool-flow.js?v=2"></script>
 <script defer src="/assets/toeic-insights.js?v=1"></script>
-<script defer src="/assets/min/lexsophia-home.js?v=704112d6ac70"></script>
+<script defer src="/assets/min/lexsophia-home.js?v=2226a7204ca4"></script>
 <script defer src="/study-planner/home.js?v=4"></script>
 <script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
@@ -2699,13 +2689,13 @@ Object.assign(LISTENING_BOOK_MAP, {
 <!-- ============================================================ -->
 <style>
   .fb-fab {
-    position: fixed; right: 28px; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 90;
-    display: inline-flex; align-items: center; gap: 8px;
-    min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-pill, 9999px);
-    background: rgba(255, 255, 255, 0.9);
+    position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 90;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 36px; padding: 6px 13px; border: 0; border-radius: var(--radius-pill, 9999px);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    color: var(--ink-primary, #24292f); font-size: 13px; font-weight: 700;
+    color: var(--ink-primary, #24292f); font-size: 12px; font-weight: 700;
     box-shadow: 0 8px 20px rgba(24, 24, 27, 0.08), 0 0 1px rgba(24, 24, 27, 0.24);
     transition: transform 0.2s var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1)), background-color 0.2s ease, box-shadow 0.2s ease;
   }

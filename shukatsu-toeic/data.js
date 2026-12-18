@@ -10,6 +10,47 @@ const practiceTasks = {
   "小売・インフラ・公務員": "利用案内を読み、窓口で手続きを説明する"
 };
 
+const practiceGoals = {
+  "mitsubishi-corp": [730, 860],
+  "mitsui-bussan": [730, 860],
+  "itochu": [730, 860],
+  "sumitomo-corp": [730, 860],
+  "marubeni": [730, 860],
+  "sojitz-toyota-tsusho": [700, 800],
+  "mbb-strategy": [800, 900],
+  "big4-consul": [730, 860],
+  "accenture": [700, 800],
+  "gaishi-it": [800, 900],
+  "gaishi-fmcg": [730, 860],
+  "gaishi-ib": [800, 900],
+  "softbank": [650, 750],
+  "sony-group": [700, 800],
+  "mercari": [700, 800],
+  "ntt-data": [600, 730],
+  "fujitsu-nec": [600, 730],
+  "toyota": [650, 750],
+  "honda": [650, 750],
+  "nissan": [650, 750],
+  "panasonic": [600, 730],
+  "hitachi": [600, 730],
+  "mitsubishi-electric": [600, 730],
+  "keyence-murata": [650, 750],
+  "takeda": [700, 800],
+  "shiseido": [700, 800],
+  "kao-ajinomoto": [600, 730],
+  "chemical-major": [600, 730],
+  "ana-ca": [700, 800],
+  "jal-ca": [700, 800],
+  "jtb-his": [600, 730],
+  "shipping-big3": [700, 800],
+  "mufg-smbc-mizuho": [650, 750],
+  "tokio-marine": [730, 860],
+  "nomura-daiwa": [730, 860],
+  "fast-retailing": [700, 800],
+  "jr-infra": [550, 650],
+  "mofa-specialist": [800, 900]
+};
+
 const hiringSources = {
   'national-civil-servant': {
     purpose: '加点制度', requirementType: '公式・加点制度',
@@ -68,11 +109,14 @@ window.LEXSOPHIA_SHUKATSU_COMPANIES = [
   ["jr-infra", "JR東海・JR東日本・大手インフラ（電力・ガス）", "小売・インフラ・公務員", "電力・ガス", ["インフラ", "鉄道", "安定"]],
   ["national-civil-servant", "国家公務員 総合職（英語試験スコア加算）", "小売・インフラ・公務員", "総合職（大卒程度・春）", ["公務員", "国家総合職", "加点"]],
   ["mofa-specialist", "外務省専門職員・国際機関系キャリア", "小売・インフラ・公務員", "職種未指定", ["公務員", "外務省", "語学"]]
-].map(([id, company, industry, role, tags]) => ({
-  id, company, industry, role, tags, reviewed: '2026-12-14',
-  purpose: '学習例', requirementType: '編集部の練習例',
-  context: '新卒向け練習・年度指定なし', source: null,
-  summary: '練習例：' + practiceTasks[industry] + '。企業の公式条件は未確認です。',
-  minScore: 600, targetScore: 730,
-  ...hiringSources[id]
-}));
+].map(([id, company, industry, role, tags]) => {
+  const [minScore, targetScore] = practiceGoals[id] || [600, 730];
+  return {
+    id, company, industry, role, tags, reviewed: '2026-12-14',
+    purpose: '学習例', requirementType: '編集部の練習例',
+    context: '新卒向け練習・年度指定なし', source: null,
+    summary: '練習例：' + practiceTasks[industry] + '。企業の公式条件は未確認です。',
+    minScore, targetScore,
+    ...hiringSources[id]
+  };
+});
