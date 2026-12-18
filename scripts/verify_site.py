@@ -135,7 +135,10 @@ def verify_invariants() -> None:
 
     # 4. Dashboard unified shortest review + IELTS listening practice
     dash = read("dashboard/index.html")
-    check("TODAY\\'S SHORTEST REVIEW" in dash, "dashboard/index.html missing shortest review section")
+    dashboard_js = read("dashboard/dashboard.js")
+    check('/dashboard/dashboard.js' in dash and 'StudyDashboard.bind(' in dash
+          and 'quickReviewItems' in dash and 'nextActions(context)' in dashboard_js
+          and 'id="next-study"' in dashboard_js, "dashboard missing unified resume and review section")
     check("/?mode=quick-review" in dash, "dashboard/index.html missing TOEIC quick-review link")
 
     ielts_l = read("ielts/listening-practice/index.html")

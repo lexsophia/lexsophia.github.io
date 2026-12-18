@@ -1,4 +1,4 @@
-/* Generated from lexsophia-home.js 3c5a7a28d971 via esbuild 0.25.12 */
+/* Generated from lexsophia-home.js 480dcd21c739 via esbuild 0.25.12 */
 applyHomeBookRecommendations();
 function listeningGraphicFor(q) {
   if (!q) return null;
@@ -7415,6 +7415,7 @@ function handleInitialDeepLink() {
   }
   if (mode === 'dictation' && typeof startDictationGym === 'function') { startDictationGym(); return true; }
   if (mode === 'sprint') { startPart5Sprint(); return true; }
+  if (mode === 'resume' && getValidSavedSession()) { resumeSavedSession(); return true; }
   if (mode === 'quick-review') { startQuickReview(); return true; }
   if (mode === 'weak') { startWeakPractice(); return true; }
   if (mode === 'quick') { startDiagnosticDirect(startQuickCombinedDiagnostic); return true; }

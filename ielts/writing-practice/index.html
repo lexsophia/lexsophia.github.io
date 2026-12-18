@@ -375,7 +375,7 @@
     doneMsg.textContent = '学習記録に保存しました（' + n + '語 · セルフチェック ' + checks + '/4）';
   });
 
-  loadTask('task1');
+  loadTask(new URLSearchParams(location.search).get('task') === 'IELTS-W-T2' ? 'task2' : 'task1');
 })();
 </script>
 </body>
