@@ -615,7 +615,11 @@
     const qPart = params.get('part');
     const qSet = params.get('set');
     const qSort = params.get('sort') === 'frequent' ? 'frequent' : 'recent';
-    if (qMode === 'weak' && window.LexSophiaProgress) {
+    if (qMode === 'resume') {
+      const draft = listDrafts()[0]?.[1];
+      if (draft) startSession(draft.grade, draft.mode, draft.partFilter, draft.ids.map(id => byId.get(id)));
+      else renderLauncher();
+    } else if (qMode === 'weak' && window.LexSophiaProgress) {
       state.weakSort = qSort;
       const orderedIds = window.LexSophiaProgress.getWeakIds('eiken', 'reading', qSort);
       const all = bank.pre1.questions.concat(bank['2'].questions);

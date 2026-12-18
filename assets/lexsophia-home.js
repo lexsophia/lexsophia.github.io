@@ -7414,6 +7414,7 @@ function handleInitialDeepLink() {
   }
   if (mode === 'dictation' && typeof startDictationGym === 'function') { startDictationGym(); return true; }
   if (mode === 'sprint') { startPart5Sprint(); return true; }
+  if (mode === 'resume' && getValidSavedSession()) { resumeSavedSession(); return true; }
   if (mode === 'quick-review') { startQuickReview(); return true; }
   if (mode === 'weak') { startWeakPractice(); return true; }
   if (mode === 'quick') { startDiagnosticDirect(startQuickCombinedDiagnostic); return true; }

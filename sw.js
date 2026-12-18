@@ -12,7 +12,7 @@ const CORE_ASSETS = [
   '/study-planner/home.js?v=4',
   '/assets/tool-flow.js?v=2',
   '/assets/toeic-insights.js?v=1',
-  '/assets/min/lexsophia-home.js?v=2226a7204ca4',
+  '/assets/min/lexsophia-home.js?v=21ca989bb251',
   '/assets/lexsophia-shell.css?v=32',
   '/assets/lexsophia-shell.js?v=15',
   '/favicon.svg',
