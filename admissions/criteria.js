@@ -55,6 +55,8 @@ function assess(p, exam, total, scores, {grade,passResult,taken=""}) {
   if (from && taken && taken < from)
     return { rank: 3, text: "受験日が対象期間より前です" };
   if (exam === "cse") {
+    if (p.requiresPass && passResult !== "合格")
+      return {rank: passResult ? 3 : 2, text: "受験級の合格とCSE基準の両方が必要です"};
     if (p.convertCse)
       return {
         rank: 0,

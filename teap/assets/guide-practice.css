@@ -1,0 +1,23 @@
+.tg-box, .tg-nav {
+  background: #f3f6fd;
+  border-radius: 18px;
+  padding: clamp(14px, 3vw, 22px);
+  margin: 18px 0;
+  color: #202945;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 100px;
+}
+.tg-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px; }
+.tg-nav a, .tg-box a { color: #17489f; text-decoration: underline; text-underline-offset: 3px; }
+.tg-box label { display: block; margin-bottom: 10px; font-size: 15px; }
+.tg-box :is(input[type=number],select,button) {
+  padding: 10px; border: 1px solid #b5c1d9; border-radius: 10px; background: white;
+  color: inherit; min-height: 44px; box-sizing: border-box; font: inherit; font-size: 16px;
+}
+.tg-box :is(input[type=number],select) { width: 100%; min-width: 0; display: block; margin-top: 5px; }
+.tg-box [type=checkbox] { flex: none; width: 20px; height: 20px; accent-color: #17489f; margin: 4px 0 0; }
+.tg-box[data-review] label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; min-height: 38px; }
+.tg-box output { display: block; font-weight: 700; margin: 12px 0; color: #17489f; }
+.tg-box button { cursor: pointer; }
+.tg-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(215px,100%), 1fr)); }

@@ -52,3 +52,18 @@ test('standard plan matches single and multiple document checkpoints', () => {
     assert.equal(remainingPace(plan,...pair),null);
   }
 });
+
+test('the public release calendar agrees with the deadline tool for every listed winter exam', () => {
+  const html = fs.readFileSync(require.resolve('../toeic-result-date/index.html'),'utf8');
+  const calendar = html.match(/<table class="rd-calendar"[^>]*>([\s\S]*?)<\/table>/)[1];
+  const rows = [...calendar.matchAll(/<tr><th scope="row">(.*?)<\/tr>/g)].map(([,row]) =>
+    [...row.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)].map(([,iso,text]) => {
+      const [,month,day] = iso.split('-');
+      assert.equal(text, Number(month)+'月'+Number(day)+'日');
+      return iso;
+    }));
+  assert.deepEqual(rows, dates.exams.filter(d=>d>='2026-12-01' && d<'2027-04-01').map(exam => {
+    const {online,pdf,paper} = dates.calculate(exam);
+    return [exam,online,pdf,paper];
+  }));
+});
