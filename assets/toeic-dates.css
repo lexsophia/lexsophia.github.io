@@ -1,0 +1,9 @@
+#rd-check { padding:clamp(14px,3vw,24px); border-radius:20px; background:#f2f5fc; color:#202c47; margin:16px 0 }
+#rd-check [hidden] { display:none }
+.rd-fields, #rd-results { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr)) }
+.rd-fields label { min-width:0; font-size:14px; font-weight:700 }
+.rd-fields :is(select,input) { box-sizing:border-box; display:block; margin-top:5px; width:100%; min-width:0; min-height:46px; padding:8px; font:inherit; font-size:16px; background:white; color:inherit; border:1px solid #acbada; border-radius:12px }
+#rd-results div { background:white; border-radius:14px; padding:14px; font-size:14px; line-height:1.65 }
+#rd-results strong { display:block; margin:6px 0; font-size:16px; color:#4338a0 }
+#rd-basis { font-size:14px; margin:12px 0 }
+#deadline, #sec-schedule { scroll-margin-top:135px }

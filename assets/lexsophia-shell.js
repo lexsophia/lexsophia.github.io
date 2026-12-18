@@ -742,7 +742,7 @@
       { href: '/toeic-percentile/', label: 'TOEIC 上位何％診断' },
       { href: '/toeic-study-hours/', label: '勉強時間シミュレーター' },
       { href: '/score-gap/', label: 'CEFR・大学基準 不足点診断' },
-      { href: '/tools/', label: '無料ツール・診断一覧（全20種）' }
+      { href: '/tools/', label: '無料ツール・診断一覧（全61種）' }
     ].forEach(function (tool) {
       const a = document.createElement('a');
       a.className = 'lx-drawer__link';

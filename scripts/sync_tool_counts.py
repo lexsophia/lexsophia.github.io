@@ -28,7 +28,11 @@ def sync(check=False):
     html = re.sub(r'<section [^>]*data-group[^>]*>.*?</section>', section_count, html, flags=re.S)
     llms = ROOT / 'llms.txt'
     links = re.sub(r'無料英語ツール一覧（全\d+種）', f'無料英語ツール一覧（全{len(cards)}種）', llms.read_text())
-    for path, updated in [(index, html), (llms, links)]:
+    home = ROOT / 'index.html'
+    shell = ROOT / 'assets/lexsophia-shell.js'
+    def tool_labels(path):
+        return re.sub(r'全\d+種(?=のツール一覧|）)', f'全{len(cards)}種', path.read_text())
+    for path, updated in [(index, html), (llms, links), (home, tool_labels(home)), (shell, tool_labels(shell))]:
         if updated != path.read_text():
             if check:
                 raise SystemExit('Outdated counts. Run python scripts/sync_tool_counts.py')
