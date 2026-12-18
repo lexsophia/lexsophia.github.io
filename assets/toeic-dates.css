@@ -7,3 +7,16 @@
 #rd-results strong { display:block; margin:6px 0; font-size:16px; color:#4338a0 }
 #rd-basis { font-size:14px; margin:12px 0 }
 #deadline, #sec-schedule { scroll-margin-top:135px }
+
+/* Keep all four dates visible together on narrow screens. */
+#sec-schedule .rd-calendar {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(12px, 3.5vw, 16px);
+  font-variant-numeric: tabular-nums;
+}
+.rd-calendar :is(th, td) { padding: 12px 1px; text-align: center; border-bottom: 1px solid #dce2ee }
+.rd-calendar thead { background: #f2f5fc; color: #202c47 }
+.rd-calendar tbody th { color: #4338a0 }
