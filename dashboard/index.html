@@ -34,7 +34,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/"},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"},"dateModified":"2026-12-15"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"マイ学習ダッシュボード"}]},{"@type":"WebApplication","name":"マイ学習ダッシュボード（4試験横断・自己分析）","description":"TOEIC・TEAP・英検・IELTSの履歴、英単語力診断、学習時間、連続学習日数、今日の最短復習（要復習ストック）を1画面で横断管理できるLexSophiaマイ学習ダッシュボード。登録不要・JSON書き出し対応。","url":"https://mylexsophia.com/dashboard/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","image":"https://mylexsophia.com/dashboard/ogp.jpg","publisher":{"@id":"https://mylexsophia.com/#organization"}}]}</script>
-<link rel="stylesheet" href="/dashboard/dashboard.css">
+<link rel="stylesheet" href="/dashboard/dashboard.css?v=2">
 </head>
 <body data-exam="all" class="lx-hub-body my-study">
 
@@ -85,7 +85,8 @@
 <script src="/vocab/records.js?v=2"></script>
 <script src="/assets/study-records.js?v=1"></script>
 <script src="/assets/lexsophia-progress.js"></script>
-<script src="/dashboard/dashboard.js"></script>
+<script src="/dashboard/reports.js?v=1"></script>
+<script src="/dashboard/dashboard.js?v=2"></script>
 <script src="/assets/lexsophia-shell.js?v=14" defer></script>
 <script>
 (function () {
@@ -373,7 +374,8 @@
 
       '<details class="study-export"><summary>学習データの管理</summary>',
       '  <div class="lx-res-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">',
-      '    <div><h2 style="margin:0 0 4px">記録をファイルに書き出す</h2><p style="margin:0;font-size:13px;color:#424a53">TOEIC診断履歴、共通の演習履歴・苦手リスト・作文下書き、英単語の成績と日別学習時間をJSONで保存します。TOEICのブックマークは対象外です。このファイルは閲覧用です。</p></div>',
+      '<div class="data-actions"><h2>日別の集計を保存</h2><p id="storage-range"></p><p class="study-note">日付と診断・演習回数を保存します。「すべて」では全教材の記録時間（秒）も含みます。</p><button id="save-summary" class="report-action"></button></div>',
+      '    <div><h2 style="margin:0 0 4px">全教材の記録を書き出す</h2><p style="margin:0;font-size:13px;color:#424a53">TOEIC診断履歴、共通の演習履歴・苦手リスト・作文下書き、英単語の成績と日別学習時間をJSONで保存します。TOEICのブックマークは対象外です。下書き本文などを含む閲覧用ファイルです。公開やSNS共有はお控えください。</p></div>',
       '    <button type="button" class="lx-tool-pill" id="btn-dash-export">JSONを書き出す</button>',
       '  </div>',
       '</details>'
@@ -428,7 +430,7 @@
 
   window.addEventListener('pageshow', e => { if (e.persisted) renderDashboard(); });
   window.addEventListener('storage', e => {
-    if (!e.key || e.key.startsWith('lexsophia_eiken_reading_v1/') || ['lexsophia.session.v1', StudyLog.key, VocabRecords.key, 'lexsophia_progress_v1', 'lexsophia.history.v1',
+    if (!e.key || e.key.startsWith('lexsophia_eiken_reading_v1/') || [StudyPlanner.key, 'lexsophia.goal.v1', 'lexsophia.examDate.v1', 'lexsophia.session.v1', StudyLog.key, VocabRecords.key, 'lexsophia_progress_v1', 'lexsophia.history.v1',
         'lexsophia.weak.v1', 'lexsophia.streak.v1'].includes(e.key)) renderDashboard();
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderDashboard);
