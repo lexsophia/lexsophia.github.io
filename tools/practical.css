@@ -1,0 +1,20 @@
+@font-face{font-family:Dancing;src:url('/tools/cursive/DancingScript.ttf') format('truetype');font-display:swap}
+#practical{display:grid;gap:16px;scroll-margin-top:140px}
+#practical>*{min-width:0}
+#practical label{display:grid;gap:8px;font-size:15px;font-weight:bold}
+#practical :is(input,select,textarea){width:100%;box-sizing:border-box;min-width:0;border:1px solid #b9c5d6;background:white;color:#192033;padding:12px;border-radius:13px;font-family:inherit;font-size:16px;min-height:46px}
+#practical textarea{resize:vertical;font:16px/1.65 sans-serif}
+#practical output{display:block;background:#f0edff;color:#412492;padding:18px;border-radius:16px;font-size:clamp(18px,3vw,23px);font-weight:bold;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+#practical output.hand{font:52px/1.5 Dancing,cursive}
+#practical button{border:none;background:#552ab8;color:white;font:inherit;font-weight:bold;padding:12px 16px;border-radius:14px;cursor:pointer;min-height:46px}
+#practical button:disabled{opacity:.5;cursor:default}
+#practical [role=status]:empty{display:none}
+#practical .pair{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+#practical li{padding:10px 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
+#practical li strong{display:block;color:#512fa1}
+#practical #exercise{white-space:pre-wrap;overflow-wrap:anywhere}
+@media print {
+ body:has(#exercise) :is(header,nav,footer,.hero,.crumb,.lx-exam-bar,button,label,.skip),main:has(#exercise) .section:not(#practical),#exercise details,#practical:has(#exercise)>:not(#exercise){display:none!important}
+ #exercise li{break-inside:avoid}
+ #practical:has(#exercise){display:block;box-shadow:none;padding:0;border:0}
+}
