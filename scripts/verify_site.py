@@ -34,6 +34,39 @@ def normalized_text(value: str) -> str:
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
 
 
+def check_markup(page: str, rel: str, breadcrumbs: list) -> None:
+    body = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', '', page, flags=re.I | re.S)
+    headings = re.findall(r'<h([1-6])\b[^>]*>(.*?)</h([1-6])>', body, re.I | re.S)
+    check(sum(level == '1' for level, _, _ in headings) == 1, f"Expected one H1 in {rel}")
+    for level, label, closing in headings:
+        check(level == closing and normalized_text(label), f"Empty or mismatched h{level} in {rel}")
+
+    crumb = re.search(r'<(nav|p|div)\b[^>]*class="(?:crumb|breadcrumb)"[^>]*>(.*?)</\1>', body, re.S)
+    if crumb:
+        links = re.findall(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', crumb[2], re.S)
+        visible = [(urlsplit(href).path, normalized_text(label)) for href, label in links]
+        check(len(breadcrumbs) == 1, f"Expected one BreadcrumbList in {rel}")
+        for items in breadcrumbs:
+            parents = [(urlsplit(b.get('item', '')).path, normalized_text(b.get('name', '')))
+                       for b in items[:-1]]
+            check(visible == parents, f"Breadcrumb parents differ from JSON-LD in {rel}")
+
+    og = dict(re.findall(r'<meta property="og:(image[^"]*)" content="([^"]+)"', page))
+    image = urlsplit(og.get('image', ''))
+    if image.hostname == 'mylexsophia.com':
+        path = ROOT / image.path.lstrip('/')
+        check(path.is_file(), f"Missing OG image in {rel}")
+        if path.is_file() and 'image:type' in og:
+            with path.open('rb') as stream:
+                header = stream.read(12)
+            signatures = {'image/jpeg': b'\xff\xd8\xff', 'image/png': b'\x89PNG',
+                          'image/webp': b'RIFF'}
+            mime = og['image:type']
+            check(mime in signatures and header.startswith(signatures[mime])
+                  and (mime != 'image/webp' or header[8:] == b'WEBP'), f"Wrong OG image type in {rel}")
+
+
+
 def check_faq(page: str, schema: dict, rel: str) -> None:
     # Compare each question together with its answer, excluding embedded data.
     body = re.sub(r"<(script|style|head)\b[^>]*>.*?</\1>", "", page, flags=re.S | re.I)
@@ -163,6 +196,7 @@ def verify_seo() -> None:
             t_src = ROOT / src.lstrip("/")
             check(t_src.exists(), f"Broken local asset src in {rel}: {src}")
 
+        breadcrumbs = []
         ld_types = set()
         graph_ids = set()
         for ld in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', s, re.S | re.I):
@@ -176,6 +210,8 @@ def verify_seo() -> None:
                                 check(o["@id"] not in graph_ids, f"Duplicate {t} in {rel}")
                                 graph_ids.add(o["@id"])
                             ld_types.add(t)
+                            if t == "BreadcrumbList":
+                                breadcrumbs.append(o.get("itemListElement", []))
                             if t == "FAQPage":
                                 check_faq(s, o, rel)
                         elif isinstance(t, list):
@@ -194,6 +230,7 @@ def verify_seo() -> None:
             continue
 
         # Canonical & essential OG / Twitter tags
+        check_markup(s, rel, breadcrumbs)
         expected_canon = "https://mylexsophia.com" + url_path
         mc = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\'](.*?)["\']', s, re.I)
         check(bool(mc) and mc.group(1).strip() == expected_canon, f"Canonical missing or mismatch in {rel}")

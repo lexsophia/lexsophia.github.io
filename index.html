@@ -36,7 +36,7 @@
 <meta property="og:description" content="TOEICのスコア予測・無料診断ならLexSophia。登録不要、クイック20問・約7〜10分、総合40問でListening・Readingの予想スコアと弱点を確認。日本語解説と苦手問題の復習で次の学習へ。公式スコアを保証するものではありません。">
 <meta property="og:url" content="https://mylexsophia.com/">
 <meta property="og:image" content="https://mylexsophia.com/ogp.jpg">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LexSophia — Listening and Reading。自分の現在地から、次の学習へ。">
@@ -152,9 +152,9 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=32">
-<link rel="stylesheet" href="/assets/lexsophia-home.css?v=33">
+<link rel="stylesheet" href="/assets/min/lexsophia-home.css?v=f9c3d1bf3950">
 <link rel="preload" href="/assets/toeic-insights.js?v=1" as="script">
-<link rel="preload" href="/assets/home-bank.js?v=2a2ce8d07b7f" as="script">
+<link rel="preload" href="/assets/home-bank.js?v=2b866e884415" as="script">
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -1294,7 +1294,7 @@
 <section id="lp-feedback" class="screen" aria-labelledby="lp-feedback-title"><div class="wrap lp-wrap">
 <div class="mascot-page-head">
   <div class="mascot-page-head__copy">
-    <p class="qual-kicker">PART PRACTICE</p><h2 class="mascot-page-title" id="lp-feedback-title" tabindex="-1">答え合わせ</h1>
+    <p class="qual-kicker">PART PRACTICE</p><h2 class="mascot-page-title" id="lp-feedback-title" tabindex="-1">答え合わせ</h2>
     <p class="qual-note">診断と共通の問題を使用しています。英文・和訳・解説で復習しましょう。</p>
   </div>
   <img loading="lazy" class="mascot-page-head__img" id="lp-feedback-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
@@ -1303,7 +1303,7 @@
 <section id="lp-results" class="screen" aria-labelledby="lp-results-title"><div class="wrap lp-wrap">
 <div class="mascot-page-head">
   <div class="mascot-page-head__copy">
-    <p class="qual-kicker">PRACTICE COMPLETE</p><h2 class="mascot-page-title" id="lp-results-title" tabindex="-1">おつかれさまでした！</h1><p id="lp-score" class="lp-summary"></p><p class="qual-note">練習の正答率です。TOEICの予想スコアには換算しません。</p>
+    <p class="qual-kicker">PRACTICE COMPLETE</p><h2 class="mascot-page-title" id="lp-results-title" tabindex="-1">おつかれさまでした！</h2><p id="lp-score" class="lp-summary"></p><p class="qual-note">練習の正答率です。TOEICの予想スコアには換算しません。</p>
   </div>
   <img loading="lazy" class="mascot-page-head__img" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
 </div>
@@ -1313,7 +1313,7 @@
 <div class="mascot-page-head">
   <div class="mascot-page-head__copy">
     <p class="qual-kicker">PART 5 TIME ATTACK</p>
-    <h2 class="mascot-page-title" id="sprint-res-title" tabindex="-1">タイムアタック結果</h1>
+    <h2 class="mascot-page-title" id="sprint-res-title" tabindex="-1">タイムアタック結果</h2>
     <p class="qual-note" id="sprint-res-note">1問20秒のスピード特訓結果です。</p>
   </div>
   <img loading="lazy" class="mascot-page-head__img" id="sprint-res-owl" src="img/owl-amber.png" alt="" width="284" height="320" decoding="async">
@@ -1349,7 +1349,7 @@
     <div class="mascot-page-head">
       <div class="mascot-page-head__copy">
         <p class="qual-kicker">CLOZE DICTATION GYM</p>
-        <h2 class="mascot-page-title" id="dict-title" tabindex="-1">穴埋めディクテーション</h1>
+        <h2 class="mascot-page-title" id="dict-title" tabindex="-1">穴埋めディクテーション</h2>
         <p class="qual-note">音声を聞いて、空欄に入る2〜3語をタップまたは入力してください。</p>
       </div>
       <img loading="lazy" class="mascot-page-head__img" id="dict-owl" src="img/owl-blue.png" alt="" width="229" height="320" decoding="async">
@@ -1794,7 +1794,7 @@
           <div class="rec-body">
             <p class="rec-label">あなた専用のおすすめ</p>
             <p class="rec-cat" id="rec-cat"></p>
-            <h3 class="rec-title" id="rec-title"></h3>
+            <h3 class="rec-title" id="rec-title">おすすめの教材</h3>
             <p class="rec-desc" id="rec-desc"></p>
           </div>
         </div>
@@ -1858,7 +1858,7 @@
     <article>
       <header class="article-head">
         <p class="article-kicker" id="article-kicker"></p>
-        <h2 id="article-title"></h2>
+        <h2 id="article-title">学習記事</h2>
         <p class="article-summary" id="article-summary"></p>
         <p class="article-meta" id="article-meta"></p>
       </header>
@@ -2380,9 +2380,9 @@
   </form>
 </dialog>
 <script src="/assets/lexsophia-progress.js" defer></script>
-<script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-<script src="/assets/home-bank.js?v=2a2ce8d07b7f" onerror="const b=document.getElementById('hero-launch-btn'); b.disabled=false; b.querySelector('span').textContent='再読み込み'; b.setAttribute('aria-label','問題データを再読み込み'); b.onclick=()=>location.reload()"></script>
+<script defer src="/assets/home-bank.js?v=2b866e884415" onerror="const b=document.getElementById('hero-launch-btn'); b.disabled=false; b.querySelector('span').textContent='再読み込み'; b.setAttribute('aria-label','問題データを再読み込み'); b.onclick=()=>location.reload()"></script>
 <script>
+function applyHomeBookRecommendations() {
 // Apply the result-page recommendations after the shared catalog loads.
 Object.assign(BOOK_CATALOG, {
   "zeroGrammar": {
@@ -2671,15 +2671,17 @@ Object.assign(LISTENING_BOOK_MAP, {
   advanced:     { photo:'kabeTraining14', response:'alcPart21', conversation:'deruMockListening700', talk:'kabeMockListening' },
   elite:        { photo:'official13', response:'official13', conversation:'shikoMock', talk:'official13' }
 });
+}
 </script>
-<script src="/study-planner/model.js?v=2"></script>
-<script src="/study-planner/log.js?v=2"></script>
-<script src="/vocab/records.js?v=2"></script>
-<script src="/assets/study-records.js?v=1"></script>
-<script src="/assets/tool-flow.js?v=2"></script>
-<script src="/assets/toeic-insights.js?v=1"></script>
-<script src="/assets/lexsophia-home.js?v=15"></script>
-<script src="/study-planner/home.js?v=4"></script>
+<script defer src="/study-planner/model.js?v=2"></script>
+<script defer src="/study-planner/log.js?v=2"></script>
+<script defer src="/vocab/records.js?v=2"></script>
+<script defer src="/assets/study-records.js?v=1"></script>
+<script defer src="/assets/tool-flow.js?v=2"></script>
+<script defer src="/assets/toeic-insights.js?v=1"></script>
+<script defer src="/assets/min/lexsophia-home.js?v=704112d6ac70"></script>
+<script defer src="/study-planner/home.js?v=4"></script>
+<script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
   window.addEventListener('pageshow', () => {
     if (typeof VocabRecords === 'undefined') return;

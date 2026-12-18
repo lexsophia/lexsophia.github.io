@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-eiken-ielts/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-ip-test/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -664,7 +664,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/ielts/band-score/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -815,7 +815,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/toeic-mock-test/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1033,7 +1033,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/eiken/pre2-plus/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1162,7 +1162,7 @@
     <loc>https://mylexsophia.com/score-gap/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
-  <url><loc>https://mylexsophia.com/admissions/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://mylexsophia.com/admissions/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://mylexsophia.com/shukatsu-toeic/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://mylexsophia.com/shukatsu-toeic/shosha/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://mylexsophia.com/shukatsu-toeic/gaishi/</loc><lastmod>2026-12-15</lastmod></url>
@@ -1189,7 +1189,7 @@
   <url><loc>https://mylexsophia.com/admissions/eiken-cse/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mylexsophia.com/admissions/waseda/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://mylexsophia.com/admissions/sokeijochi/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mylexsophia.com/admissions/kankandoritsu/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://mylexsophia.com/admissions/kankandoritsu/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://mylexsophia.com/admissions/nittokomasen/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mylexsophia.com/admissions/validity/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mylexsophia.com/admissions/cse-1980/</loc><lastmod>2026-12-13</lastmod></url>
@@ -1257,7 +1257,7 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/admissions/eiken-pre2-plus/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://mylexsophia.com/admissions/cse-2400/</loc>
@@ -1613,6 +1613,34 @@
   </url>
   <url>
     <loc>https://mylexsophia.com/junior/relative-pronouns/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/toefl-score-converter/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/toeic-ip-mock/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/doshisha/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/kansai/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/kwansei/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/national-public/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://mylexsophia.com/admissions/ritsumeikan/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

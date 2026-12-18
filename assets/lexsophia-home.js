@@ -1,3 +1,4 @@
+applyHomeBookRecommendations();
 function listeningGraphicFor(q) {
   if (!q) return null;
   let graphicId = LISTENING_GRAPHIC_QUESTION_IDS[q.id];
@@ -3588,10 +3589,10 @@ async function printWeakStudySheet() {
     if (statusEl) statusEl.textContent = 'ポップアップがブロックされました。ブラウザ設定で許可してください。';
     return;
   }
-  if (needsListening(items)) {
+  if (needsDetails(items)) {
     w.document.body.textContent = '復習シートを準備しています…';
     try {
-      await loadListeningDetails();
+      await loadDetails(items);
     } catch {
       w.close();
       if (statusEl) statusEl.textContent = '通信環境を確認し、もう一度お試しください。';
@@ -3938,11 +3939,17 @@ function startWeakPractice(options = {}) {
 
 /* ---------- Test flow ---------- */
 
-// Reading and the daily quiz are immediately available. Load Listening before
+// Part 5 and the daily quiz are immediately available. Load other details before
 // starting any clock, including resumed sessions and mixed review sets.
 let listeningLoad;
 let listeningReady = false;
 function installListeningDetails(data) {
+  // Validate before mutating the bank shared by sessions, drills and review.
+  for (const q of LISTENING_BANK) {
+    const prompt = data.prompts?.[q.id];
+    if (typeof prompt?.text !== 'string' || !Array.isArray(prompt.choices) ||
+        prompt.choices.length !== q.choiceCount) throw new Error('Invalid prompt ' + q.id);
+  }
   const maps = { LISTENING_AUDIO, HQ_LISTENING_AUDIO, LISTENING_TRANSLATIONS, LISTENING_EXPLANATIONS };
   for (const key of Object.keys(maps)) {
     if (!data[key] || typeof data[key] !== 'object') throw new Error('Invalid ' + key);
@@ -3950,6 +3957,10 @@ function installListeningDetails(data) {
   for (const key of Object.keys(maps)) Object.assign(maps[key], data[key]);
   for (const id of data.QUESTION_TRANSLATIONS) QUESTION_TRANSLATIONS[id] = LISTENING_TRANSLATIONS[id];
   for (const id of data.QUESTION_EXPLANATIONS) QUESTION_EXPLANATIONS[id] = LISTENING_EXPLANATIONS[id];
+  for (const q of LISTENING_BANK) {
+    Object.assign(q, data.prompts[q.id]);
+    delete q.choiceCount;
+  }
   listeningReady = true;
 }
 function loadListeningDetails() {
@@ -3967,7 +3978,41 @@ function loadListeningDetails() {
 function needsListening(questions) {
   return !listeningReady && questions.some(q => q.part <= 4);
 }
-function prepareListening(start) {
+let readingLoad;
+let readingReady = false;
+function installReadingDetails(data) {
+  const maps = { PASSAGE_TRANSLATIONS, QUESTION_TRANSLATIONS, QUESTION_EXPLANATIONS };
+  for (const key of Object.keys(maps)) {
+    if (!data[key] || typeof data[key] !== 'object') throw new Error('Invalid ' + key);
+  }
+  for (const key of Object.keys(maps)) Object.assign(maps[key], data[key]);
+  readingReady = true;
+}
+function loadReadingDetails() {
+  if (!readingLoad) {
+    readingLoad = fetch(readingDataURL, {cache:'force-cache'})
+      .then(response => {
+        if (!response.ok) throw new Error('Reading HTTP ' + response.status);
+        return response.json();
+      })
+      .then(installReadingDetails)
+      .catch(error => { readingLoad = null; throw error; });
+  }
+  return readingLoad;
+}
+function needsReading(questions) {
+  return !readingReady && questions.some(q=>q.part >= 6);
+}
+function needsDetails(questions) {
+  return needsListening(questions) || needsReading(questions);
+}
+function loadDetails(questions) {
+  const pending = [];
+  if (needsListening(questions)) pending.push(loadListeningDetails());
+  if (needsReading(questions)) pending.push(loadReadingDetails());
+  return Promise.all(pending);
+}
+function prepareDetails(questions, start) {
   const dialog = $('listening-load');
   if (dialog.open) return;
   dialog.showModal();
@@ -3975,8 +4020,8 @@ function prepareListening(start) {
   const retry = dialog.querySelector('button[type=button]');
   function attempt() {
     retry.hidden = true;
-    status.textContent = 'Listeningのデータを読み込んでいます…';
-    loadListeningDetails().then(() => {
+    status.textContent = '問題データを読み込んでいます…';
+    loadDetails(questions).then(() => {
       if (!dialog.open || retry.onclick !== attempt) return;
       dialog.close();
       start();
@@ -3991,7 +4036,7 @@ function prepareListening(start) {
 }
 
 function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
-  if (needsListening(questions)) return prepareListening(() => beginTest(questions, mode, assessmentMode, options));
+  if (needsDetails(questions)) return prepareDetails(questions, () => beginTest(questions, mode, assessmentMode, options));
   if (typeof clearSprintTimer === 'function') clearSprintTimer();
   if ($('sprint-bar-wrap')) $('sprint-bar-wrap').hidden = (mode !== 'sprint');
   state.gradedPracticeSets=new Set();
@@ -6894,7 +6939,7 @@ function getValidSavedSession() {
       questions.length !== s.questionIds.length || s.responses.length!==questions.length ||
       s.responses.some((r,i)=>!r || !Number.isFinite(r.seconds) || r.seconds<0 ||
         (r.partialSeconds!=null && (!Number.isFinite(r.partialSeconds) || r.partialSeconds<0)) ||
-        (r.choice!=null && (!Number.isInteger(r.choice) || r.choice<0 || r.choice>=questions[i].choices.length)))) {
+        (r.choice!=null && (!Number.isInteger(r.choice) || r.choice<0 || r.choice>=(questions[i].choices?.length ?? questions[i].choiceCount))))) {
     clearActiveSession();
     return null;
   }
@@ -6941,7 +6986,7 @@ function resumeSavedSession() {
     refreshResumeBanner();
     return;
   }
-  if (needsListening(saved.questions)) return prepareListening(resumeSavedSession);
+  if (needsDetails(saved.questions)) return prepareDetails(saved.questions, resumeSavedSession);
   stopSpeech();
   state.questions = saved.questions;
   state.mode = 'diagnostic';
