@@ -155,6 +155,9 @@
 <link rel="stylesheet" href="/assets/min/lexsophia-home.css?v=5295f7ada1ea">
 <link rel="preload" href="/assets/toeic-insights.js?v=1" as="script">
 <link rel="preload" href="/assets/home-bank.js?v=2b866e884415" as="script">
+<style>
+  #sa-empty-state:not([hidden]) + #history-trend-card {display:none}
+</style>
 </head>
 <body data-exam="toeic">
 <a class="skip" href="#main-app">本文へスキップ</a>
@@ -2021,6 +2024,27 @@
     <h2 class="sub-title" id="history-title">自己分析・学習カルテ</h2>
     <p class="sub-lede">診断の結果から、次に練習するパートや前回からの変化を確認できます。</p>
 
+    <div class="sa-empty-card" id="sa-empty-state">
+      <img src="img/owl-blue.png" alt="" width="229" height="320" loading="lazy">
+      <h2>まずはクイック診断を受ける</h2>
+      <p>20問のクイック診断で、正答率と次に練習するパートがわかります。</p>
+      <button type="button" class="btn" id="btn-sa-start-diag">クイック診断を始める →</button>
+    </div>
+
+    <div class="trend-card" id="history-trend-card">
+      <div class="dash-card-head">
+        <h2>スコア推移グラフ</h2>
+        <div class="trend-tabs" role="tablist" aria-label="グラフ表示切替">
+          <button type="button" class="trend-tab is-active" id="trend-tab-total" data-trend-scale="total" role="tab" aria-selected="true">総合 990</button>
+          <button type="button" class="trend-tab" id="trend-tab-lr" data-trend-scale="lr" role="tab" aria-selected="false">L / R 495</button>
+        </div>
+      </div>
+      <label>診断形式 <select id="trend-format"></select></label>
+      <p id="trend-growth" aria-live="polite"></p>
+      <div class="trend-svg-box" id="trend-svg-box"></div>
+      <div class="trend-legend" id="trend-legend"></div>
+    </div>
+
     <section id="week-report" aria-labelledby="week-label">
       <h3 id="week-label">TOEIC 週間レポート</h3>
       <div id="heat-panel">
@@ -2043,13 +2067,6 @@
 
     <!-- Self-Analysis Dashboard -->
     <div class="sa-section" id="self-analysis-wrap">
-      <div class="sa-empty-card" id="sa-empty-state">
-        <img src="img/owl-blue.png" alt="" width="229" height="320" loading="lazy">
-        <h2>まずはクイック診断を受ける</h2>
-        <p>20問のクイック診断で、正答率と次に練習するパートがわかります。</p>
-        <button type="button" class="btn" id="btn-sa-start-diag">クイック診断を始める →</button>
-      </div>
-
       <div id="sa-content" hidden>
         <section class="sa-rx-box" id="sa-rx-box" aria-labelledby="sa-rx-kicker">
           <div>
@@ -2062,20 +2079,6 @@
           </div>
           <button type="button" class="btn sa-rx-btn" id="btn-sa-rx"></button>
         </section>
-
-        <div class="trend-card" id="history-trend-card">
-          <div class="dash-card-head">
-            <h2>スコア推移グラフ</h2>
-            <div class="trend-tabs" role="tablist" aria-label="グラフ表示切替">
-              <button type="button" class="trend-tab is-active" id="trend-tab-total" data-trend-scale="total" role="tab" aria-selected="true">総合 990</button>
-              <button type="button" class="trend-tab" id="trend-tab-lr" data-trend-scale="lr" role="tab" aria-selected="false">L / R 495</button>
-            </div>
-          </div>
-          <label>診断形式 <select id="trend-format"></select></label>
-          <p id="trend-growth" aria-live="polite"></p>
-          <div class="trend-svg-box" id="trend-svg-box"></div>
-          <div class="trend-legend" id="trend-legend"></div>
-        </div>
 
         <!-- Scope Switch: Recent 7 (Exponentially Weighted) vs All-Time -->
         <div class="sa-scope-bar" id="sa-scope-bar">

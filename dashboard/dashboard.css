@@ -98,8 +98,10 @@ body.my-study {background:#f3f6f9;color:#18283c}
 .study-wrap .report-action:hover {background:#115e63}
 #study-goal progress {display:block;accent-color:#078476;width:100%;height:16px;margin:8px 0}
 #study-goal .study-line strong {font-size:16px}
-#analysis {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
-#trend select {width:100%;margin:12px 0 0}
+#study-lead {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;align-items:start;margin-bottom:18px}
+#study-lead > * {min-width:0}
+#trend select {width:auto;max-width:100%;margin:10px 6px 0 0}
+#plot svg {max-height:220px}
 #plot {margin-top:16px}
 #study-best .study-metrics {gap:6px;margin-bottom:8px}
 .best-line {border-bottom:1px solid #e3e9f1;font-size:14px;padding:10px 0}
@@ -114,7 +116,6 @@ body.my-study {background:#f3f6f9;color:#18283c}
 .study-export .lx-res-card {padding:18px}
 .study-export #btn-dash-export {padding:10px 16px;border:1px solid #b5c7ce;font-size:14px;border-radius:14px}
 @media(max-width:780px) {
-  #analysis {grid-template-columns:minmax(0,1fr)}
   .study-wrap #growth h2 {font-size:17px}
   #growth select {padding:7px;max-width:50%}
   .report-figures {font-size:12px}
