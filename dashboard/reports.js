@@ -140,29 +140,34 @@ const StudyReports = (() => {
   function paint(canvas,{title,period,metrics}) {
     const c = canvas.getContext('2d');
     const bg = c.createLinearGradient(0,0,1080,900);
-    bg.addColorStop(0,'#10223b');
-    bg.addColorStop(1,'#145861');
+    bg.addColorStop(0,'#24292f');
+    bg.addColorStop(1,'#181c22');
     c.fillStyle=bg;
+    c.fillRect(0,0,1080,900);
+    const glow = c.createRadialGradient(960,40,0,960,40,560);
+    glow.addColorStop(0,'rgba(124,58,237,0.28)');
+    glow.addColorStop(1,'rgba(124,58,237,0)');
+    c.fillStyle=glow;
     c.fillRect(0,0,1080,900);
     const text = (s,x,y,size,color='#fff',weight=700,width=940)=>{
       c.font=weight+' '+size+'px "Noto Sans JP", sans-serif';
       c.fillStyle=color;
       c.fillText(s,x,y,width);
     };
-    text('LexSophia',72,114,50,'#9af1d9');
-    text('WEEKLY REPORT',705,110,30,'#c8ebeb');
+    text('LexSophia',72,114,50,'#ddd6fe');
+    text('WEEKLY REPORT',705,110,30,'#c4b5fd');
     text(title,72,264,68);
-    text(period,74,333,36,'#c8ebeb',500);
+    text(period,74,333,36,'#d0d7de',500);
     const width = 936/metrics.length;
     metrics.forEach(([name,value],i)=>{
       const x=72+i*width;
-      c.fillStyle='#ffffff15';
+      c.fillStyle='rgba(255,255,255,0.08)';
       c.fillRect(x,420,width-14,244);
-      text(name,x+26,490,30,'#ddf9f0',500,width-58);
-      text(value,x+26,600,68,'#9af1d9',700,width-60);
+      text(name,x+26,490,30,'#f5f3ff',500,width-58);
+      text(value,x+26,600,68,'#ffffff',700,width-60);
     });
-    text('mylexsophia.com',72,812,36);
-    text('7 DAYS',829,812,34,'#9af1d9');
+    text('mylexsophia.com',72,812,36,'#d0d7de');
+    text('7 DAYS',829,812,34,'#ddd6fe');
   }
 
   function preview({root,report,name,all}) {
