@@ -2651,13 +2651,11 @@ function renderTrendChart(history) {
     return label+' '+latest.score+'点'+(points.length>1 && (format.value || modes.size===1)?'（表示中の初回比 '+(delta>0?'+':'')+delta+'点）':'');
   }
   if (effectiveScale==='total' && combinedPts.length) {
-    const goal=getTargetScore();
-    const gap=goal-combinedPts.at(-1).score;
-    growth.textContent=change('総合',combinedPts)+(goal ? gap>0?' · 目標まであと'+gap+'点':' · 目標達成':'');
+    growth.textContent=modes.size>1 && !format.value ? '複数の診断形式を含みます。' : '';
   } else if (effectiveScale==='lr') {
     growth.textContent=[change('L',listenPts.slice(-10)),change('R',readPts.slice(-10))].filter(Boolean).join(' ／ ');
   }
-  if (!format.value && modes.size>1 && growth.textContent) growth.textContent+='　※複数の診断形式を含みます。';
+  if (effectiveScale==='lr' && !format.value && modes.size>1 && growth.textContent) growth.textContent+='　※複数の診断形式を含みます。';
 
   if ($('trend-tab-total')) {
     $('trend-tab-total').classList.toggle('is-active', effectiveScale === 'total');
@@ -2678,47 +2676,12 @@ function renderTrendChart(history) {
       legend.innerHTML = '';
       return;
     }
-    const target = getTargetScore();
-    const yMin = 10, yMax = 990;
-    const xAt = (idx, len) => len === 1 ? padL + plotW / 2 : padL + (idx / (len - 1)) * plotW;
-    const yAt = val => padT + plotH - clamp((val - yMin) / (yMax - yMin), 0, 1) * plotH;
-
-    const gridTicks = [300, 500, 700, 990];
-    const gridSvg = gridTicks.map(v => {
-      const y = yAt(v).toFixed(1);
-      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#eaeef2" stroke-width="1"/>` +
-             `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#636c76" font-size="10.5" font-weight="600">${v}</text>`;
-    }).join('');
-
-    const targetSvg = target
-      ? (() => {
-          const ty = yAt(target).toFixed(1);
-          return `<line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="#7d3bff" stroke-width="1.5" stroke-dasharray="5 4"/>` +
-                 `<text x="${W - padR}" y="${Math.max(12, Number(ty) - 5)}" text-anchor="end" fill="#5f22d9" font-size="10.5" font-weight="700">目標 ${target}</text>`;
-        })()
-      : '';
-
-    const coords = combinedPts.map((p, i) => ({ x: xAt(i, combinedPts.length), y: yAt(p.score), score: p.score, date: formatShortChartDate(p.takenAt) }));
-    const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-    const area = coords.length > 1
-      ? `<polygon points="${coords[0].x.toFixed(1)},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}" fill="url(#trendGradBlue)"/>`
-      : '';
-    const line = coords.length > 1
-      ? `<polyline points="${poly}" fill="none" stroke="#0176f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
-      : '';
-    const dots = coords.map(c =>
-      `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#0176f0" stroke="#ffffff" stroke-width="2"/>` +
-      `<text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 9).toFixed(1)}" text-anchor="middle" fill="#24292f" font-size="11" font-weight="700">${c.score}</text>` +
-      `<text x="${c.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#636c76" font-size="10.5" font-weight="600">${escapeHtml(c.date)}</text>`
-    ).join('');
-
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="総合スコア推移グラフ">` +
-      `<defs><linearGradient id="trendGradBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0176f0" stop-opacity="0.22"/><stop offset="100%" stop-color="#0176f0" stop-opacity="0.0"/></linearGradient></defs>` +
-      gridSvg + targetSvg + area + line + dots + `</svg>`;
-
-    legend.innerHTML = `<span><i class="trend-dot" style="background:#0176f0"></i>総合スコア</span>` +
-      (target ? `<span><i class="trend-dash"></i>目標 ${target}点</span>` : '') +
-      (combinedPts.length === 1 ? `<span>※次回診断で折れ線がつながります</span>` : '');
+    const points = combinedPts.map(record => ({
+      record, day:localDateKey(record.takenAt || record.date || record.createdAt || null),
+      value:Number(record.score)
+    }));
+    ScoreChart.draw(box,points,990,'点',ScoreChart.target());
+    legend.textContent = '点をタップして各回の結果を確認できます。';
     return;
   }
 

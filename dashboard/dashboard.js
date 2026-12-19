@@ -79,19 +79,19 @@ const StudyDashboard = (() => {
   // Keep different scales and self-assessment results out of the same line.
   function seriesFor({toeicHist, sessions, records}, exam, dayOf, today) {
     const groups = new Map();
-    function add(key, label, max, value, date, unit='点') {
+    function add(key, label, max, value, date, unit='点', record) {
       if (exam !== 'all' && key !== exam) return;
       const day = dayOf(date);
       if (!day || day>today || !Number.isFinite(value) || value<0 || value>max) return;
       if (!groups.has(label)) groups.set(label,{label,max,unit,points:[]});
-      groups.get(label).points.push({day,value,ts:new Date(date).getTime()});
+      groups.get(label).points.push({day,value,record,ts:new Date(date).getTime()});
     }
     for (const h of [...toeicHist].reverse()) {
       const day = h.takenAt || h.date || h.createdAt;
       const section = h.mode==='reading'||(!h.mode && h.reading!=null) ? 'Reading' :
         h.mode==='listening' ? 'Listening' : '総合';
       const max = section==='総合' ? 990 : 495;
-      if (!h.maxScore || h.maxScore===max) add('toeic','TOEIC '+section,max,h.score??h.reading,day);
+      if (!h.maxScore || h.maxScore===max) add('toeic','TOEIC '+section,max,h.score??h.reading,day,'点',h);
       if (section==='総合') {
         add('toeic','TOEIC Reading',495,h.readingScore,day);
         add('toeic','TOEIC Listening',495,h.listeningScore,day);
@@ -101,7 +101,7 @@ const StudyDashboard = (() => {
       if (!['reading','listening'].includes(s.skill) || !Object.hasOwn(names,s.exam) ||
           !(s.total>0) || !Number.isFinite(s.correct) || (s.answered!=null && s.answered<s.total)) continue;
       const skill = s.skill==='reading'?'Reading':'Listening';
-      add(s.exam,names[s.exam]+' '+skill+' 正答率',100,Math.round(s.correct/s.total*100),s.createdAt,'％');
+      add(s.exam,names[s.exam]+' '+skill+' 正答率',100,Math.round(s.correct/s.total*100),s.createdAt,'％',s);
     }
     for (const r of records.diagnoses) add('vocab',r.mode==='challenge'?'英単語 対戦':'英単語 診断',100,r.score,r.day);
     for (const r of records.daily) add('vocab','英単語 60秒',10,r.correct,r.day,'問');
@@ -219,7 +219,7 @@ const StudyDashboard = (() => {
       section.innerHTML += '<div id="plot"></div><select aria-label="比較する成績">'+groups.map(g=>'<option>'+esc(g.label)+'</option>').join('')+
         '</select><select id="plot-period" aria-label="成績の集計期間"><option value="0">全期間</option><option value="7">7日間</option><option value="30">30日間</option><option value="90">90日間</option></select>';
       const select = section.querySelector('select');
-      const preferred = groups.find(g=>g.label===ui.series) || groups.find(g=>g.points.length>1);
+      const preferred = groups.find(g=>g.label===ui.series) || groups.find(g=>g.label==="TOEIC 総合") || groups.find(g=>g.points.length>1);
       if (preferred) select.value = preferred.label;
       const period = find('#plot-period');
       period.value = String(ui.period||0);
@@ -236,19 +236,13 @@ const StudyDashboard = (() => {
         }
         const latest = shown.at(-1);
         const delta = shown.length>1 ? latest.value-shown.at(-2).value : null;
-        const coords = shown.map((p,i)=>[shown.length===1?150:10+i*280/(shown.length-1),110-100*p.value/max]);
-        find('#plot').innerHTML = `<div class="study-line"><strong>${latest.value}${unit==='％'?'％':' / '+max+unit}</strong>
-          <small>${delta==null?'期間内に1件':'前回比 '+(delta>0?'+':'')+delta+(unit==='％'?'pt':unit)}</small></div>
-          <svg viewBox="0 0 300 120" aria-hidden="true">
-            <path d="M0 10H300 M0 60H300 M0 110H300" stroke="#d6e2ea" fill="none"/>
-            <polyline fill="none" stroke="#097e74" stroke-width="3" stroke-linejoin="round" points="${coords.join(' ')}"/>
-            ${coords.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#097e74" stroke="white" stroke-width="1.5"/>`).join('')}
-          </svg>
-          <div class="study-line"><small>${shown.length>1?shown[0].day:''}</small><small>${latest.day}</small></div>
+        find('#plot').innerHTML = `<div class="score-series"></div>
+          <small>${delta==null?'期間内に1件':'前回比 '+(delta>0?'+':'')+delta+(unit==='％'?'pt':unit)}</small>
           <p class="study-note">${delta===null?'次の記録から折れ線で比較できます。':shown.length+'件を実施順に表示しています。'}
           ${unit==='％'?'問題の難易度や出題範囲は回により異なります。':''}</p>
           <details><summary>各回の成績を見る</summary>
-          ${shown.reverse().map(p=>'<div class="study-line"><span>'+p.day+'</span><b>'+p.value+unit+'</b></div>').join('')}</details>`;
+          ${shown.slice().reverse().map(p=>'<div class="study-line"><span>'+p.day+'</span><b>'+p.value+unit+'</b></div>').join('')}</details>`;
+        ScoreChart.draw(find('.score-series'), shown, max, unit, max===990 ? ScoreChart.target() : null);
       }
       select.onchange = plot;
       plot();
