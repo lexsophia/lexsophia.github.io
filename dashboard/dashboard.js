@@ -10,12 +10,15 @@ const StudyDashboard = (() => {
   }
 
   function layout() {
-    return `<div id="next-study"></div>
-      <nav class="study-tabs" aria-label="マイ学習の表示">
+    return `<nav class="study-tabs" aria-label="マイ学習の表示">
         <button data-view="overview">概要</button>
         <button data-view="analysis">分析</button>
         <button data-view="activity">学習履歴</button>
       </nav>
+      <div id="study-lead">
+        <section id="trend" class="study-card"></section>
+        <div id="next-study"></div>
+      </div>
       <div id="overview">
         ${StudyReports.layout()}
         <div id="weekly" class="study-card"></div>
@@ -23,7 +26,6 @@ const StudyDashboard = (() => {
         <div id="calendar" class="study-card"></div>
       </div>
       <div id="analysis" hidden>
-        <section id="trend" class="study-card"></section>
         <section id="study-best" class="study-card"></section>
       </div>`;
   }
@@ -123,6 +125,9 @@ const StudyDashboard = (() => {
         btn.setAttribute('aria-pressed',String(active));
         find('#'+btn.dataset.view).hidden = !active;
       }
+      find('#study-lead').hidden = tab==='activity';
+      find('#trend').hidden = tab==='overview' && !find('#plot');
+      find('#next-study').hidden = tab==='analysis';
       find('#materials').hidden = tab!=='analysis';
     }
     for (const btn of tabs) btn.onclick = () => switchView(btn.dataset.view);
@@ -211,10 +216,11 @@ const StudyDashboard = (() => {
         section.innerHTML += '<p class="study-note">診断やReading・Listeningを完了すると、ここに結果が残ります。2回目から推移を比較できます。</p>';
         return;
       }
-      section.innerHTML += '<select aria-label="比較する成績">'+groups.map(g=>'<option>'+esc(g.label)+'</option>').join('')+
-        '</select><select id="plot-period" aria-label="成績の集計期間"><option value="0">全期間</option><option value="7">7日間</option><option value="30">30日間</option><option value="90">90日間</option></select><div id="plot"></div>';
+      section.innerHTML += '<div id="plot"></div><select aria-label="比較する成績">'+groups.map(g=>'<option>'+esc(g.label)+'</option>').join('')+
+        '</select><select id="plot-period" aria-label="成績の集計期間"><option value="0">全期間</option><option value="7">7日間</option><option value="30">30日間</option><option value="90">90日間</option></select>';
       const select = section.querySelector('select');
-      if (groups.some(g=>g.label===ui.series)) select.value = ui.series;
+      const preferred = groups.find(g=>g.label===ui.series) || groups.find(g=>g.points.length>1);
+      if (preferred) select.value = preferred.label;
       const period = find('#plot-period');
       period.value = String(ui.period||0);
       period.onchange = plot;
