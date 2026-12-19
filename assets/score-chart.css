@@ -1,0 +1,21 @@
+.sc-summary {font-size:14px;font-weight:700;color:#065cbb;display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:8px}
+.sc-summary span {color:#6f31d4}
+.sc-summary span:before {content:"";display:inline-block;width:21px;border-top:2px dashed #8741ff;vertical-align:middle;margin-right:5px}
+.sc-scroll {overflow-x:auto;min-width:0;scrollbar-width:thin;scrollbar-color:#bacde6 transparent}
+.sc-frame {position:relative;height:224px}
+.sc-frame svg {display:block}
+.sc-frame text {font:600 12px system-ui;fill:#58687d}
+.sc-frame button,.study-wrap .sc-frame button {position:absolute;transform:translate(-50%,-50%);width:46px;height:44px;padding:0;border:none;background:none;cursor:pointer;color:#192c42}
+.sc-frame button:after {content:"";display:block;width:12px;height:12px;background:#0576ef;border:2px solid white;border-radius:50%;margin:auto}
+.sc-frame button[aria-pressed=true]:after,.sc-frame button:hover:after {box-shadow:0 0 0 4px #0076ff30}
+.sc-frame button b,.sc-frame button span {position:absolute;left:50%;transform:translateX(-50%);top:-6px;font:bold 14px system-ui;text-shadow:0 0 4px white,0 0 4px white}
+.sc-frame button span {top:-23px;color:#ac6a00;font-size:17px}
+.sc-detail {display:block;background:#f1f6fc;border-radius:12px;padding:10px;color:#304762;font-size:13px;line-height:1.65;margin-top:6px}
+#history-trend-card,#trend,#plot,#sa-content,.sa-section {min-width:0}
+#plot .sc-frame svg {margin:0}
+@media(prefers-reduced-motion:no-preference){
+ .sc-frame polyline {stroke-dasharray:1;animation:score-trace .55s ease-out}
+ @keyframes score-trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+.trend-svg-box .sc-frame svg {height:220px}
+.sc-frame button b {white-space:nowrap;overflow-wrap:normal;line-height:17px}
