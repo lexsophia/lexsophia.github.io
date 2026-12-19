@@ -35,7 +35,7 @@
 <meta name="twitter:title" content="TOEIC 模試スコア記録・弱点パート判定ツール | LexSophia">
 <meta name="twitter:description" content="公式問題集のPart 1–7正解数からスコア換算と弱点パートを自動判定。">
 <meta name="twitter:image" content="https://mylexsophia.com/ogp.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","alternateName":"レクソフィア","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512},"description":"TOEIC形式の独自問題による無料スコア予測診断・弱点分析・パート別演習を提供する英語学習プラットフォーム。"},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","alternateName":"レクソフィア","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"TOEIC 模試スコア記録・弱点判定","item":"https://mylexsophia.com/toeic-mock-tracker/"}]},{"@type":"WebApplication","name":"TOEIC 模試スコア記録・弱点分析トラッカー","url":"https://mylexsophia.com/toeic-mock-tracker/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"},"dateModified":"2026-12-15"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","alternateName":"レクソフィア","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512},"description":"TOEIC形式の独自問題による無料スコア予測診断・弱点分析・パート別演習を提供する英語学習プラットフォーム。"},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","alternateName":"レクソフィア","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"TOEIC 模試スコア記録・弱点判定","item":"https://mylexsophia.com/toeic-mock-tracker/"}]},{"@type":"WebApplication","name":"TOEIC 模試スコア記録・弱点分析トラッカー","url":"https://mylexsophia.com/toeic-mock-tracker/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"},"dateModified":"2026-12-19"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"模試の記録はどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"お使いのブラウザ（localStorage）に自動保存されます。会員登録は不要で、外部サーバーに送信されないため安心して記録できます。"}},{"@type":"Question","name":"ブラウザのデータを消すと記録も消えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。localStorageを削除したり別端末で開いたりすると引き継がれません。定期的にJSON書き出しでバックアップを取っておくのがおすすめです。"}},{"@type":"Question","name":"公式問題集以外の模試結果も記録できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。市販模試やLexSophiaの演習結果など、L/Rのスコアや正答数が分かれば自由に記録して推移を確認できます。"}},{"@type":"Question","name":"記録から弱点パートはどう判断しますか？","acceptedAnswer":{"@type":"Answer","text":"過去回ごとの正答率やL/Rのバランスを比べることで、優先的に補強すべきパートや時間配分の改善点が見えやすくなります。"}}]}]}</script>
 <style>
 .mt-card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 8px 30px rgba(15,23,42,.06);margin:20px 0}
 .mt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -191,6 +191,13 @@
       <a href="/toeic-lr-balance/">TOEIC L/Rの理想配点バランス｜目標スコア別のL/R目安一覧</a>
     </div>
   </section>
+<section class="section faq-section">
+  <h2>よくある質問</h2>
+  <details><summary>模試の記録はどこに保存されますか？</summary><p>お使いのブラウザ（localStorage）に自動保存されます。会員登録は不要で、外部サーバーに送信されないため安心して記録できます。</p></details>
+  <details><summary>ブラウザのデータを消すと記録も消えますか？</summary><p>はい。localStorageを削除したり別端末で開いたりすると引き継がれません。定期的にJSON書き出しでバックアップを取っておくのがおすすめです。</p></details>
+  <details><summary>公式問題集以外の模試結果も記録できますか？</summary><p>はい。市販模試やLexSophiaの演習結果など、L/Rのスコアや正答数が分かれば自由に記録して推移を確認できます。</p></details>
+  <details><summary>記録から弱点パートはどう判断しますか？</summary><p>過去回ごとの正答率やL/Rのバランスを比べることで、優先的に補強すべきパートや時間配分の改善点が見えやすくなります。</p></details>
+</section>
 <nav class="seo-cluster" aria-label="TOEIC対策コンテンツ一覧">
   <p class="seo-cluster__title">LexSophia TOEIC対策ライブラリ</p>
   <div class="seo-cluster__groups">
@@ -201,7 +208,7 @@
 </nav>
 </main>
 <footer>
-  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月15日</p>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月19日</p>
   <p>TOEIC®はETSの登録商標です。本ページはLexSophiaが独自に制作した非公式の学習コンテンツであり、ETSおよびIIBCによる承認・公認を受けたものではありません。</p>
   <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約・免責事項</a>
 </footer>
