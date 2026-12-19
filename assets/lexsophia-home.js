@@ -3319,7 +3319,7 @@ function exportSelfAnalysisCardPng() {
   // Header
   const now = new Date();
   const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
-  ctx.fillStyle = '#0176f0';
+  ctx.fillStyle = '#5f22d9';
   ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
   ctx.fillText('LexSophia  ·  TOEIC 自己分析カルテ', 76, 86);
   ctx.fillStyle = '#64748b';
@@ -3332,9 +3332,9 @@ function exportSelfAnalysisCardPng() {
   const latest = history[0];
   const scale = latest.maxScore || 495;
   rRect(76, 114, 480, 110, 20);
-  ctx.fillStyle = '#f4f7fb';
+  ctx.fillStyle = '#f5f3ff';
   ctx.fill();
-  ctx.fillStyle = '#64748b';
+  ctx.fillStyle = '#636c76';
   ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
   ctx.fillText('最新予想スコア', 102, 148);
   ctx.fillStyle = '#0f172a';
@@ -3345,7 +3345,7 @@ function exportSelfAnalysisCardPng() {
   ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
   ctx.fillText(`/ ${scale}`, 110 + scoreW, 200);
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#0176f0';
+  ctx.fillStyle = '#5f22d9';
   ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
   ctx.fillText(`目標 ${sa.benchScore}点（基準 ${sa.benchPct}%）`, 532, 178);
   ctx.textAlign = 'left';
@@ -3383,16 +3383,16 @@ function exportSelfAnalysisCardPng() {
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.closePath();
-  ctx.fillStyle = 'rgba(1, 118, 240, 0.20)';
+  ctx.fillStyle = 'rgba(95, 34, 217, 0.18)';
   ctx.fill();
-  ctx.strokeStyle = '#0176f0';
+  ctx.strokeStyle = '#5f22d9';
   ctx.lineWidth = 3;
   ctx.stroke();
   axes.forEach((a, i) => {
     const [x, y] = ptAt(i, clamp(a.pct / 100, 0.08, 1.0));
     ctx.beginPath();
     ctx.arc(x, y, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#0176f0';
+    ctx.fillStyle = '#5f22d9';
     ctx.fill();
     const [lx, ly] = ptAt(i, 1.3);
     ctx.fillStyle = '#1e293b';
@@ -3422,16 +3422,16 @@ function exportSelfAnalysisCardPng() {
     ctx.fill();
     if (a.pct != null) {
       rRect(rx, y + 28, Math.max(10, (rw * a.pct) / 100), 10, 5);
-      ctx.fillStyle = a.pct >= sa.benchPct ? '#00a87e' : '#0176f0';
+      ctx.fillStyle = a.pct >= sa.benchPct ? '#24292f' : '#5f22d9';
       ctx.fill();
     }
   });
 
   // Summary box on right bottom
   rRect(rx, 450, rw, 104, 18);
-  ctx.fillStyle = '#eef6ff';
+  ctx.fillStyle = '#f5f3ff';
   ctx.fill();
-  ctx.fillStyle = '#0176f0';
+  ctx.fillStyle = '#5f22d9';
   ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
   ctx.fillText('次の最優先アクション', rx + 20, 480);
   ctx.fillStyle = '#0f172a';
@@ -7211,7 +7211,7 @@ function renderRadarBox(boxId, axes, caption) {
   const dataPts = valid.map((item, i) => ptAt(i, clamp(item.pct / 100, 0.08, 1.0)));
   const polyStr = dataPts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
   const dots = dataPts.map(([x, y]) =>
-    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#0176f0" stroke="#ffffff" stroke-width="1.8"/>`
+    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#5f22d9" stroke="#ffffff" stroke-width="1.8"/>`
   ).join('');
 
   const labels = valid.map((item, i) => {
@@ -7224,7 +7224,7 @@ function renderRadarBox(boxId, axes, caption) {
   box.innerHTML =
     `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(caption)}">` +
     rings + spokes +
-    `<polygon points="${polyStr}" fill="rgba(1, 118, 240, 0.18)" stroke="#0176f0" stroke-width="2.4" stroke-linejoin="round"/>` +
+    `<polygon points="${polyStr}" fill="rgba(95, 34, 217, 0.18)" stroke="#5f22d9" stroke-width="2.4" stroke-linejoin="round"/>` +
     dots + labels +
     `</svg>` +
     `<p class="radar-caption">${escapeHtml(caption)}</p>`;
