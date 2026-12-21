@@ -52,6 +52,12 @@ else {
     get('basis').textContent = !r ? '受験日を選んでください。' : r.listed ?
       'PDFと紙はIIBC公表の予定日です。スコア表示は17日後を基にした目安です。' :
       'この日は収録日程外です。実施の有無は未確認で、すべて標準日数による試算です。';
+    const cert = document.getElementById('cert-check');
+    if (cert) {
+      cert.hidden = !r;
+      if (r) cert.textContent = (r.listed?'予定':'概算')+' ｜ PDF '+r.pdf.replaceAll('-','/')+' ・ 紙の発送 '+r.paper.replaceAll('-','/')+
+        (r.pdfDays===null?'。締切を入力して比較できます。':'。PDFは'+ToeicDates.message(r.pdfDays,false));
+    }
     if (!r) return;
     get('out-online').textContent = date(r.online)+'頃';
     get('out-digital').textContent = date(r.pdf)+(r.listed?'':'頃');
@@ -60,7 +66,18 @@ else {
     get('paper-gap').textContent = ToeicDates.message(r.paperDays,true);
   }
   const today = new Date(Date.now()+9*3600000).toISOString().slice(0,10);
-  if (today <= ToeicDates.exams.at(-1)) exam.value = ToeicDates.exams.filter(d=>d<=today).pop() || '';
+  const upcoming = document.getElementById('next-result');
+  if (upcoming) {
+    const next = ToeicDates.exams.find(d=>ToeicDates.calculate(d).online>=today);
+    if (next) {
+      const online = ToeicDates.calculate(next).online;
+      const days = (Date.parse(online)-Date.parse(today))/86400000;
+      upcoming.textContent = next.replaceAll('-','/')+' 受験分の発表目安は '+online.replaceAll('-','/')+' 頃（'+(days?'あと'+days+'日':'本日')+'）。試験日から17日後の概算です。';
+      exam.value=next;
+      upcoming.hidden=false;
+    }
+  }
+  if (!exam.value && today <= ToeicDates.exams.at(-1)) exam.value = ToeicDates.exams.filter(d=>d<=today).pop() || '';
   list.onchange = () => { exam.value = list.value; render(); if (!list.value) exam.focus(); };
   exam.oninput = due.oninput = render;
   render();

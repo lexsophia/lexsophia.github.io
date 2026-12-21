@@ -51,10 +51,10 @@
     const [hour, minute] = start.value.split(':').map(Number);
     let time = hour * 60 + minute;
     const row = plans[goal.selectedIndex];
-    const lines = ['Part 5 開始', 'Part 6 開始', 'Part 7 開始', 'マーク確認', '終了'].map((label, i) => {
+    const lines = ['Part 5 開始', 'Part 5 終了 → 6', 'Part 6 終了 → 7', 'Part 7 終了 → 確認', '終了'].map((label, i) => {
       if (i) time += i === 4 ? 2 : parseInt(row.cells[i].textContent, 10);
       const stamp = [Math.floor(time / 60) % 24, time % 60].map(n => String(n).padStart(2, '0')).join(':');
-      return label + '　' + stamp;
+      return label + '　' + (time>=1440?'翌日 ':'') + stamp;
     });
     output.replaceChildren(...lines.map(line => {
       const span = document.createElement('span');
