@@ -32,6 +32,27 @@ function above(score) {
     0,
   );
 }
+function band(score) {
+  const index = distribution.findIndex(([min]) => score >= min);
+  const [min, size] = distribution[index];
+  const high = above(min);
+  const low = high - size;
+  const range =
+    score === min || !size
+      ? percent(high)
+      : percent(low) + "〜" + percent(high);
+  return {index,range};
+}
+const quick = document.getElementById('quick-rank');
+if (quick) {
+  const field = document.getElementById('level-input');
+  const refresh = () => {
+    quick.textContent = field.validity.valid ? field.value+'点は上位約'+band(field.valueAsNumber).range+'％' :
+      '10〜990点を5点刻みで入力してください。';
+  };
+  field.addEventListener('input',refresh);
+  if (field.value) refresh();
+} else {
 const input = document.querySelector("#score");
 const panel = document.querySelector("#report");
 const message = document.querySelector("#feedback");
@@ -47,14 +68,7 @@ function update() {
     return;
   }
   const score = input.valueAsNumber;
-  const index = distribution.findIndex(([min]) => score >= min);
-  const [min, size] = distribution[index];
-  const high = above(min);
-  const low = high - size;
-  const range =
-    score === min || !size
-      ? percent(high)
-      : percent(low) + "〜" + percent(high);
+  const {index,range} = band(score);
   const difference = score - 607.6;
   const target = draft?.current===score && ToolFlow.score(draft.goal) && draft.goal>score
     ? draft.goal : Math.max(300,distribution[index - 1]?.[0] || 990);
@@ -131,3 +145,5 @@ if (Number.isInteger(qScore) && qScore >= 10 && qScore <= 990 && qScore % 5 === 
   input.value = String(qScore);
 }
 update();
+
+}

@@ -35,7 +35,7 @@
 <meta name="twitter:title" content="日付を英語に変換｜アメリカ式・イギリス式の書き方と曜日">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mylexsophia.com/#organization","name":"LexSophia","url":"https://mylexsophia.com/","logo":{"@type":"ImageObject","url":"https://mylexsophia.com/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://mylexsophia.com/#website","url":"https://mylexsophia.com/","name":"LexSophia","inLanguage":"ja","publisher":{"@id":"https://mylexsophia.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://mylexsophia.com/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://mylexsophia.com/tools/"},{"@type":"ListItem","position":3,"name":"日付の英語変換","item":"https://mylexsophia.com/tools/date/"}]},{"@type":"WebApplication","applicationCategory":"EducationalApplication","operatingSystem":"Any","name":"日付の英語変換","url":"https://mylexsophia.com/tools/date/","description":"日付を選ぶだけで、曜日を含む米国式と英国式の表記、日を表す序数を確認できます。初期表示は端末の今日の日付です。","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"アメリカ式とイギリス式の英語日付の違いは何ですか？","acceptedAnswer":{"@type":"Answer","text":"アメリカ式は「月・日・年（April 5, 2026）」、イギリス式は「日・月・年（5 April 2026）」の順で並べるのが基本です。"}},{"@type":"Question","name":"ビジネスメールや契約書で一番誤解のない日付表記は？","acceptedAnswer":{"@type":"Answer","text":"月名をスペルアウトした形式（例：5 April 2026 / April 5, 2026）または国際規格の YYYY-MM-DD（2026-04-05）が最も安全です。"}},{"@type":"Question","name":"日付のカンマ（,）はどこに入れますか？","acceptedAnswer":{"@type":"Answer","text":"アメリカ式では「日」と「年」の間にカンマを入れます（例：April 5, 2026）。イギリス式（5 April 2026）では通常カンマを省きます。"}}]}]}</script>
 <script defer src="/tools/everyday-core.js"></script>
-<script defer src="/tools/everyday.js"></script>
+<script defer src="/tools/everyday.js?v=2"></script>
 <link rel="stylesheet" href="/tools/guides.css">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -43,6 +43,7 @@
 <meta property="og:image:alt" content="日付を英語で書くには？｜米国式・英国式を見比べる">
 <meta name="twitter:image" content="https://mylexsophia.com/img/og-dec/date.jpg">
 <meta name="twitter:image:alt" content="日付を英語で書くには？｜米国式・英国式を見比べる">
+<link rel="stylesheet" href="/assets/quick-answer.css">
 </head>
 <body data-exam="toeic" data-tool="date">
 <a class="skip" href="#main">本文へ</a>
@@ -69,12 +70,13 @@
   <p class="crumb"><a href="/">ホーム</a> / <a href="/tools/">無料ツール一覧</a> / 日付の英語変換</p>
   <section class="hero has-mascot">
     <p class="eyebrow">LEXSOPHIA · DATE</p>
-    <h1>日付の英語変換</h1>
+    <h1>日付を英語に変換｜アメリカ式・イギリス式</h1>
     <p class="lead">日付を選ぶだけで、曜日を含む米国式と英国式の表記、日を表す序数を確認できます。初期表示は端末の今日の日付です。</p>
     <img class="hero-mascot" src="/img/owl-blue.png" alt="" width="229" height="320" decoding="async">
   </section>
   <section class="section" aria-label="日付の英語変換">
     <div class="ut-app">
+    <div class="qa-days" data-quick="dates"><button type="button">昨日</button><button type="button">今日</button><button type="button">明日</button></div>
     <label>日付<input id="value" type="date" min="0001-01-01" max="9999-12-31"></label>
     <small>日付を変えると曜日も自動で変わります。</small>
     <div class="actions"><button type="button" class="primary" id="speak" hidden>▶ 発音を聞く</button></div>
@@ -137,9 +139,10 @@
 </section>
 </main>
 <footer>
-  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月19日</p>
+  <p>制作・運営：LexSophia編集部 ｜ 更新日：2026年12月21日</p>
   <a href="/tools/">無料ツール一覧</a> ｜ <a href="/">LexSophia ホームへ</a> ｜ <a href="/privacy/">プライバシーポリシー</a> ｜ <a href="/privacy/#terms">利用規約</a>
 </footer>
 <script src="/assets/lexsophia-shell.js?v=15" defer></script>
+<script defer src="/assets/quick-answer.js"></script>
 </body>
 </html>

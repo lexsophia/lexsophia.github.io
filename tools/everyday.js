@@ -21,7 +21,7 @@
       }
       case 'date': {
         const dates = core.date(raw);
-        return dates ? [['アメリカ式',dates[0]],['イギリス式',dates[1]],['日の序数',dates[2]]] : '有効な日付を選択してください。';
+        return dates ? [['アメリカ式',dates[0]],['イギリス式',dates[1]],['日の序数',dates[2]],['米国式・曜日なし',dates[0].split(', ').slice(1).join(', ')],['英国式・曜日なし',dates[1].replace(/^[A-Za-z]+,? +/,'')]] : '有効な日付を選択してください。';
       }
       case 'months': {
         const option = input.selectedOptions[0];
