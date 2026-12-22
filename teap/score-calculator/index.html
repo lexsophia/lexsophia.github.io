@@ -450,14 +450,18 @@
       cefrTxt = 'C1（英検1級相当）';
       eqTxt = 'TOEIC 945+ / IELTS 7.0+';
       nextTxt = '最上位の CEFR C1 基準（375点）を突破しています！';
+    } else if(total >= 334){
+      badge.textContent = 'CEFR B2上位';
+      badge.className = 'tc-badge is-high';
+      cefrTxt = 'B2上位（英検準1級上位）';
+      eqTxt = 'TOEIC 860〜940 / IELTS 6.5〜7.0';
+      nextTxt = 'CEFR C1（375点・英検1級相当）まで あと +' + (375 - total) + '点';
     } else if(total >= 309){
       badge.textContent = 'CEFR B2 相当';
       badge.className = 'tc-badge is-high';
       cefrTxt = 'B2（英検準1級相当）';
-      eqTxt = 'TOEIC 785〜930 / IELTS 5.5〜6.5';
-      nextTxt = total < 334
-        ? '次の学習目標（334点）まで あと +' + (334 - total) + '点'
-        : 'CEFR C1（375点・英検1級相当）まで あと +' + (375 - total) + '点';
+      eqTxt = 'TOEIC 785〜850 / IELTS 5.5〜6.5';
+      nextTxt = '次の学習目標（334点）まで あと +' + (334 - total) + '点';
     } else if(total >= 260){
       badge.textContent = 'CEFR B1上位';
       badge.className = 'tc-badge is-mid';
