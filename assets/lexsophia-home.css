@@ -5543,3 +5543,177 @@
   .exam-milestones { grid-template-columns:1fr; gap:8px; margin:12px 0 18px }
   .exam-milestones a { padding:11px 15px; gap:2px 8px }
 }
+
+/* ---------- Mobile audit polish: 320px header, #test back button, 44px tap targets ---------- */
+#home .wordmark,
+#home .brand-auth,
+#home .brand-cta,
+#home .lx-nav-burger,
+#home .lx-exam-pill,
+.lx-top-btn,
+.yoom-head-pill,
+.seo-entry-links a,
+.growth-tab,
+.vocab-band-btn,
+.vocab-audio-mini,
+.test-home,
+.flag-btn,
+.speed-chip,
+.audio-restart-btn,
+.res-cloud-banner .btn,
+.inline-drill-btn,
+.goal-chip,
+.act-exit,
+.sub-back,
+#history-trend-card .lx-seg-pill,
+.sa-scope-btn,
+#btn-sa-export-card,
+#btn-sa-print-weak,
+.sa-focus-item--btn {
+  min-height: 44px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#home .wordmark,
+#home .brand-auth,
+#home .brand-cta,
+#home .lx-exam-pill,
+.lx-top-btn,
+.vocab-band-btn,
+.vocab-audio-mini,
+.test-home,
+.flag-btn,
+.speed-chip,
+.audio-restart-btn,
+.goal-chip,
+.sub-back,
+#history-trend-card .lx-seg-pill,
+.sa-scope-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#home .wordmark { flex-shrink: 0; white-space: nowrap; }
+#home .brand-nav { min-width: 0; flex: 0 1 auto; }
+#home .brand-cta { flex-shrink: 0; padding-top: 0; padding-bottom: 0; }
+#home .brand-auth { padding-top: 0; padding-bottom: 0; }
+.lx-top-btn { min-width: 44px; padding: 0 14px; }
+.speed-chip { min-width: 44px; padding: 0 12px; }
+.audio-restart-btn { padding: 0 14px; }
+.growth-tab { padding: 0 14px; }
+.vocab-band-btn { padding: 0 14px; }
+.vocab-audio-mini { padding: 0 14px; }
+.goal-chip { padding: 0 14px; }
+.sa-scope-btn { padding: 0 12px; }
+.flag-btn { padding: 0 16px; }
+.sub-back { padding: 0 16px; }
+.act-exit { padding: 0 22px; }
+.inline-drill-btn { padding: 0 14px; }
+.seo-entry-links a { padding: 0 18px; }
+.res-cloud-banner .btn { padding: 0 18px; }
+#history-trend-card .lx-seg-pill { padding: 0 14px; }
+#btn-sa-export-card, #btn-sa-print-weak { min-height: 44px; padding: 10px 18px; }
+.sa-focus-item--btn { min-height: 44px; }
+
+/* Instant press feedback & capability-gated hover (emil-design-eng / mobile-native) */
+.test-home,
+.flag-btn,
+.sub-back,
+.act-exit,
+.goal-chip,
+.sa-scope-btn,
+.growth-tab,
+.vocab-band-btn,
+.vocab-audio-mini,
+.speed-chip,
+.audio-restart-btn,
+.inline-drill-btn,
+#home .brand-auth,
+#home .brand-cta,
+#home .lx-nav-burger {
+  transition: background-color 140ms var(--ease-ui), color 140ms var(--ease-ui), transform 140ms var(--ease-ui), box-shadow 140ms var(--ease-ui);
+}
+.test-home:active,
+.flag-btn:active,
+.sub-back:active,
+.act-exit:active,
+.goal-chip:active,
+.sa-scope-btn:active,
+.growth-tab:active,
+.vocab-band-btn:active,
+.vocab-audio-mini:active,
+.speed-chip:active,
+.audio-restart-btn:active,
+.inline-drill-btn:active,
+#home .brand-auth:active,
+#home .brand-cta:active,
+#home .lx-nav-burger:active {
+  transform: scale(0.97);
+}
+@media (hover: none), (pointer: coarse) {
+  .test-home:hover,
+  .flag-btn:hover,
+  .sub-back:hover,
+  .act-exit:hover,
+  .goal-chip:hover,
+  .yoom-head-pill:hover,
+  .seo-entry-links a:hover,
+  #home .brand-auth:hover,
+  #home .brand-cta:hover,
+  #home .lx-nav-burger:hover,
+  .lx-top-btn:hover {
+    transform: none;
+  }
+}
+
+/* #test header: keep "← ホーム" on one line across narrow phones & double-digit counters */
+.test-home {
+  padding: 0 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.test-meta .count,
+.test-meta .timer {
+  white-space: nowrap;
+}
+@media (max-width: 519px) {
+  .test-head { padding: 14px 14px; }
+  .test-meta {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .test-meta .count { justify-self: center; text-align: center; }
+}
+
+/* #home header: contain 44px burger cleanly inside frosted pill down to 320px */
+@media (max-width: 980px) {
+  #home .brandbar .lx-nav-burger {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }
+}
+@media (max-width: 480px) {
+  #home .brandbar {
+    width: calc(100% - 24px);
+    min-height: 58px;
+    padding: 7px 8px 7px 14px;
+    gap: 8px;
+  }
+  #home .brand-nav { gap: 6px; }
+  #home .brand-auth { padding: 0 11px; max-width: 96px; }
+  #home .brand-cta { padding: 0 12px; }
+}
+@media (max-width: 380px) {
+  /* Hero primary CTA sits right below in the first view; drop duplicate header CTA so
+     LexSophia, ログイン, and 44px menu button keep generous breathing room at 320px. */
+  #home .brand-cta { display: none; }
+  #home .brand-auth { padding: 0 13px; max-width: 108px; font-size: 12px; }
+  #home .brandbar { padding: 6px 8px 6px 14px; gap: 8px; }
+}
+@media (max-width: 520px) {
+  #history-trend-card .lx-seg-pill { min-height: 44px; padding: 0 12px; }
+}

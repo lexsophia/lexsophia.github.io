@@ -8,7 +8,7 @@ const CORE_ASSETS = [
   '/assets/home-bank.js?v=2b866e884415',
   '/assets/lexsophia-progress.js',
   '/assets/lexsophia-toeic-raw.js?v=2',
-  '/assets/min/lexsophia-home.css?v=9940a43cac4d',
+  '/assets/min/lexsophia-home.css?v=a63a265eaf07',
   '/study-planner/model.js?v=2',
   '/study-planner/log.js?v=2',
   '/study-planner/home.js?v=4',
