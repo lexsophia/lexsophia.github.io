@@ -142,8 +142,9 @@
   function update() {
     const lr = Number(lRange.value);
     const rr = Number(rRange.value);
-    lVal.value = lr;
-    rVal.value = rr;
+    // Rewriting an in-progress number such as "2." moves the caret in Chromium.
+    if (lVal.valueAsNumber !== lr) lVal.value = lr;
+    if (rVal.valueAsNumber !== rr) rVal.value = rr;
     const est = rawModel.estimateFromRaw(lr, rr);
     const ls = est.lScore;
     const rs = est.rScore;
