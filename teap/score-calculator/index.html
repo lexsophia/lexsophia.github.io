@@ -465,12 +465,18 @@
       cefrTxt = 'B1（英検2級合格圏）';
       eqTxt = 'TOEIC 550〜650 / IELTS 4.5〜5.0';
       nextTxt = '次の学習目標（260点）まで あと +' + (260 - total) + '点';
-    } else {
+    } else if(total >= 135){
       badge.textContent = 'CEFR A2 相当（まずは225点目標）';
       badge.className = 'tc-badge is-base';
       cefrTxt = 'A2（英検準2級〜2級基礎）';
       eqTxt = 'TOEIC 〜550 / IELTS 〜4.5';
       nextTxt = 'B1の下限（225点・CEFR B1）まで あと +' + (225 - total) + '点';
+    } else {
+      badge.textContent = 'CEFR A2未満';
+      badge.className = 'tc-badge is-base';
+      cefrTxt = 'A2未満';
+      eqTxt = '—';
+      nextTxt = 'A2の下限（135点）まで あと +' + (135 - total) + '点';
     }
 
     document.getElementById('res-cefr').textContent = cefrTxt;
