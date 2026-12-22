@@ -486,16 +486,17 @@
     var rng = document.getElementById('rng-' + k);
     var num = document.getElementById('in-' + k);
     rng.addEventListener('input', function () { num.value = rng.value; update(); });
-    num.addEventListener('blur', function () { num.value = rng.value; update(); });
+    var beforeEdit;
+    num.addEventListener('focus', function () { beforeEdit = rng.value; });
     num.addEventListener('input', function () {
-      // Keep the last accepted count while the user replaces an entry.
-      if (num.value === '') return;
-      if (!num.validity.valid || !Number.isInteger(num.valueAsNumber)) {
-        num.value = rng.value;
-        return;
-      }
-      rng.value = num.value;
+      var valid = num.validity.valid && Number.isInteger(num.valueAsNumber);
+      // Leave the draft intact until blur so digits after a decimal stay fractional.
+      rng.value = valid ? num.value : (beforeEdit ?? rng.value);
       update();
+    });
+    num.addEventListener('blur', function () {
+      num.value = rng.value;
+      beforeEdit = undefined;
     });
   });
 

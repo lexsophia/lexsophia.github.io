@@ -139,12 +139,12 @@
   const rawModel = window.LexSophiaToeicRaw;
   if (!lRange || !rRange || !rawModel) return;
 
-  function update() {
+  function update(editing) {
     const lr = Number(lRange.value);
     const rr = Number(rRange.value);
     // Rewriting an in-progress number such as "2." moves the caret in Chromium.
-    if (lVal.valueAsNumber !== lr) lVal.value = lr;
-    if (rVal.valueAsNumber !== rr) rVal.value = rr;
+    if (editing !== lVal && lVal.valueAsNumber !== lr) lVal.value = lr;
+    if (editing !== rVal && rVal.valueAsNumber !== rr) rVal.value = rr;
     const est = rawModel.estimateFromRaw(lr, rr);
     const ls = est.lScore;
     const rs = est.rScore;
@@ -198,16 +198,18 @@
     row.cells[3].textContent = rRaw + '問';
   });
   for (const [field, slider] of [[lVal, lRange], [rVal, rRange]]) {
+    let beforeEdit;
+    field.addEventListener('focus', () => { beforeEdit = slider.value; });
     field.addEventListener('input', () => {
-      if (field.value === '') return;
-      if (!field.validity.valid || !Number.isInteger(field.valueAsNumber)) {
-        field.value = slider.value;
-        return;
-      }
-      slider.value = field.value;
-      update();
+      const valid = field.validity.valid && Number.isInteger(field.valueAsNumber);
+      // A rejected edit must not turn a prefix such as "2" in "2.99" into a score.
+      slider.value = valid ? field.value : (beforeEdit ?? slider.value);
+      update(field);
     });
-    field.addEventListener('blur', () => { field.value = slider.value; });
+    field.addEventListener('blur', () => {
+      field.value = slider.value;
+      beforeEdit = undefined;
+    });
   }
   document.getElementById('calc-goal').addEventListener('change',update);
   lRange.addEventListener('input', update);
