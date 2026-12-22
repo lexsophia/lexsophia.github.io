@@ -4223,13 +4223,32 @@ function installListeningDetails(data) {
   }
   listeningReady = true;
 }
-function loadListeningDetails() {
+const DETAILS_HEADER_TIMEOUT_MS = 12000;
+function fetchJsonWithTimeout(url) {
+  const canAbort = typeof AbortController === 'function';
+  const ctrl = canAbort ? new AbortController() : null;
+  let timedOut = false;
+  const timer = canAbort ? setTimeout(() => { timedOut = true; ctrl.abort(); }, DETAILS_HEADER_TIMEOUT_MS) : null;
+  return fetch(url, { cache: 'force-cache', ...(ctrl ? { signal: ctrl.signal } : {}) })
+    .then(response => {
+      if (timer) clearTimeout(timer);
+      if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + url);
+      return response.json();
+    })
+    .catch(error => {
+      if (timer) clearTimeout(timer);
+      if (timedOut) {
+        const err = new Error('Timeout ' + url);
+        err.code = 'TIMEOUT';
+        throw err;
+      }
+      throw error;
+    });
+}
+function loadListeningDetails(force = false) {
+  if (force) listeningLoad = null;
   if (!listeningLoad) {
-    listeningLoad = fetch(listeningDataURL, { cache: 'force-cache' })
-      .then(response => {
-        if (!response.ok) throw new Error('Listening HTTP ' + response.status);
-        return response.json();
-      })
+    listeningLoad = fetchJsonWithTimeout(listeningDataURL)
       .then(installListeningDetails)
       .catch(error => { listeningLoad = null; throw error; });
   }
@@ -4248,55 +4267,97 @@ function installReadingDetails(data) {
   for (const key of Object.keys(maps)) Object.assign(maps[key], data[key]);
   readingReady = true;
 }
-function loadReadingDetails() {
+function loadReadingDetails(force = false) {
+  if (force) readingLoad = null;
   if (!readingLoad) {
-    readingLoad = fetch(readingDataURL, {cache:'force-cache'})
-      .then(response => {
-        if (!response.ok) throw new Error('Reading HTTP ' + response.status);
-        return response.json();
-      })
+    readingLoad = fetchJsonWithTimeout(readingDataURL)
       .then(installReadingDetails)
       .catch(error => { readingLoad = null; throw error; });
   }
   return readingLoad;
 }
 function needsReading(questions) {
-  return !readingReady && questions.some(q=>q.part >= 6);
+  return !readingReady && questions.some(q => q.part >= 6);
 }
 function needsDetails(questions) {
   return needsListening(questions) || needsReading(questions);
 }
-function loadDetails(questions) {
+function loadDetails(questions, force = false, options = {}) {
   const pending = [];
-  if (needsListening(questions)) pending.push(loadListeningDetails());
-  if (needsReading(questions)) pending.push(loadReadingDetails());
+  if (needsListening(questions)) pending.push(loadListeningDetails(force));
+  if (options.requireReading !== false && needsReading(questions)) pending.push(loadReadingDetails(force));
   return Promise.all(pending);
 }
-function prepareDetails(questions, start) {
+function warmDiagnosticDetails(questions) {
+  if (listeningReady && readingReady) return;
+  const needL = !questions || needsListening(questions);
+  const needR = !questions || needsReading(questions);
+  if (needL && !listeningReady) loadListeningDetails().catch(() => {});
+  if (needR && !readingReady) loadReadingDetails().catch(() => {});
+}
+function prepareDetails(questions, start, options = {}) {
   const dialog = $('listening-load');
+  if (!dialog) {
+    loadDetails(questions, false, options).then(start).catch(() => {});
+    return;
+  }
   if (dialog.open) return;
   dialog.showModal();
   const status = dialog.querySelector('p');
   const retry = dialog.querySelector('button[type=button]');
-  function attempt() {
+  let slowTimer = null;
+  let retryTimer = null;
+  let currentAttempt = 0;
+  const clearTimers = () => {
+    clearTimeout(slowTimer);
+    clearTimeout(retryTimer);
+    slowTimer = null;
+    retryTimer = null;
+  };
+  const baseLabel = options.label || '問題データを読み込んでいます…';
+  function attempt(forceRetry = false) {
+    const token = ++currentAttempt;
+    clearTimers();
     retry.hidden = true;
-    status.textContent = '問題データを読み込んでいます…';
-    loadDetails(questions).then(() => {
-      if (!dialog.open || retry.onclick !== attempt) return;
+    status.textContent = baseLabel;
+    slowTimer = setTimeout(() => {
+      if (dialog.open && token === currentAttempt) {
+        status.textContent = options.slowLabel || '音声・設問データを読み込んでいます…（通信環境により数秒かかります）';
+      }
+    }, 4000);
+    retryTimer = setTimeout(() => {
+      if (dialog.open && token === currentAttempt) retry.hidden = false;
+    }, 10000);
+    loadDetails(questions, forceRetry, options).then(() => {
+      clearTimers();
+      if (!dialog.open || token !== currentAttempt) return;
       dialog.close();
       start();
-    }, () => {
-      status.textContent = '読み込めませんでした。通信環境を確認してください。';
+    }, err => {
+      clearTimers();
+      if (!dialog.open || token !== currentAttempt) return;
+      status.textContent = (err && err.code === 'TIMEOUT')
+        ? '読み込みに時間がかかっています。通信環境を確認して再試行してください。'
+        : '読み込めませんでした。通信環境を確認してください。';
       retry.hidden = false;
     });
   }
-  retry.onclick = attempt;
-  dialog.onclose = () => { if (!dialog.open) retry.onclick = null; };
-  attempt();
+  retry.onclick = () => attempt(true);
+  dialog.onclose = () => {
+    currentAttempt++;
+    clearTimers();
+    retry.onclick = null;
+  };
+  attempt(false);
 }
 
 function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
-  if (needsDetails(questions)) return prepareDetails(questions, () => beginTest(questions, mode, assessmentMode, options));
+  // Start reading-details.json in the background (only needed on Review/Print, not Q1).
+  if (needsReading(questions)) loadReadingDetails().catch(() => {});
+  // Block entering #test only when Listening prompts/audio URLs are not ready yet.
+  if (needsListening(questions)) {
+    return prepareDetails(questions, () => beginTest(questions, mode, assessmentMode, options), { requireReading: false });
+  }
   if (typeof clearSprintTimer === 'function') clearSprintTimer();
   if ($('sprint-bar-wrap')) $('sprint-bar-wrap').hidden = (mode !== 'sprint');
   state.gradedPracticeSets=new Set();
@@ -6166,6 +6227,12 @@ function configureDiagnosticRetry(button) {
 function openReview() {
   state.reviewItems = buildReviewItems();
   if (!state.reviewItems.length) return;
+  if (needsDetails(state.reviewItems)) {
+    return prepareDetails(state.reviewItems, openReview, {
+      label: '解説・和訳データを読み込んでいます…',
+      slowLabel: '解説・和訳データを読み込んでいます…（通信環境により数秒かかります）'
+    });
+  }
   state.reviewIndex = 0;
   renderReviewItem();
   showScreen('review');
@@ -7134,12 +7201,33 @@ if ($('btn-audio-weak-part')) {
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
-    // Warm the offline cache for installed apps, without delaying normal visits.
     const warmListening = () => loadListeningDetails().catch(() => {});
     window.addEventListener('appinstalled', warmListening);
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) warmListening();
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+      warmListening();
+    } else {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const slowOrSave = conn && (conn.saveData || /(^|-)2g$/.test(String(conn.effectiveType || '')));
+      if (!slowOrSave) {
+        const schedule = typeof requestIdleCallback === 'function'
+          ? fn => requestIdleCallback(fn, { timeout: 2500 })
+          : fn => setTimeout(fn, 1500);
+        schedule(() => {
+          const home = $('home');
+          if (home && home.classList.contains('is-active')) warmDiagnosticDetails();
+        });
+      }
+    }
   });
 }
+// Warm diagnostic payloads as soon as the user signals intent on hero/mode buttons.
+['#hero-launch-btn', '.hero-chip[data-hero-mode]', '#btn-mode-quick', '#btn-mode-listening', '#btn-mode-combined'].forEach(sel => {
+  document.querySelectorAll(sel).forEach(el => {
+    ['pointerenter', 'touchstart', 'focus'].forEach(ev => {
+      el.addEventListener(ev, () => warmDiagnosticDetails(), { once: true, passive: true });
+    });
+  });
+});
 
 /* ---------- 1. Active Diagnostic Session Auto-Save & Resume ---------- */
 

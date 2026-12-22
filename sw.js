@@ -1,5 +1,5 @@
 /* LexSophia PWA Service Worker — Network-First with Accurate Offline Fallbacks */
-const CACHE_NAME = 'lexsophia-shell-v50';
+const CACHE_NAME = 'lexsophia-shell-v51';
 const CORE_ASSETS = [
   '/',
   '/assets/score-chart.css?v=1',
@@ -8,13 +8,13 @@ const CORE_ASSETS = [
   '/assets/home-bank.js?v=2b866e884415',
   '/assets/lexsophia-progress.js',
   '/assets/lexsophia-toeic-raw.js?v=2',
-  '/assets/min/lexsophia-home.css?v=a63a265eaf07',
+  '/assets/min/lexsophia-home.css?v=55bd39677953',
   '/study-planner/model.js?v=2',
   '/study-planner/log.js?v=2',
   '/study-planner/home.js?v=4',
   '/assets/tool-flow.js?v=2',
   '/assets/toeic-insights.js?v=1',
-  '/assets/min/lexsophia-home.js?v=dcf896a52d10',
+  '/assets/min/lexsophia-home.js?v=f91d77d8eb6d',
   '/assets/lexsophia-shell.css?v=32',
   '/assets/lexsophia-shell.js?v=15',
   '/favicon.svg',
@@ -120,6 +120,24 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   const isNavigation = req.mode === 'navigate' || req.destination === 'document';
+  const isVersionedAsset = url.pathname.startsWith('/assets/') && /^\?v=[a-f0-9]{8,}$/.test(url.search);
+
+  // Content-hashed /assets/*?v=<hash> files are immutable: serve cache-first so
+  // repeat visits stay instant even after GitHub Pages' 10-minute max-age expires.
+  if (isVersionedAsset) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(cache =>
+        cache.match(req).then(cached => {
+          if (cached) return cached;
+          return fetch(req).then(res => {
+            if (shouldCacheResponse(req, url, res)) cache.put(req, res.clone()).catch(() => {});
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
 
   event.respondWith(
     fetch(req)

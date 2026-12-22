@@ -152,7 +152,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=32">
-<link rel="stylesheet" href="/assets/min/lexsophia-home.css?v=a63a265eaf07">
+<link rel="stylesheet" href="/assets/min/lexsophia-home.css?v=55bd39677953">
 <link rel="preload" href="/assets/toeic-insights.js?v=1" as="script">
 <link rel="preload" href="/assets/home-bank.js?v=2b866e884415" as="script">
 <style>
@@ -337,9 +337,21 @@
   let selectedMode = 'quick';
   let ready = false;
   let pending = false;
+  let readyTimer = null;
   function start() { document.getElementById(MODES[selectedMode].target).click(); }
+  function showReloadFallback() {
+    clearTimeout(readyTimer);
+    readyTimer = null;
+    pending = false;
+    launchBtn.disabled = false;
+    launchBtn.querySelector('span').textContent = '再読み込み';
+    launchBtn.setAttribute('aria-label', '問題データを再読み込み');
+    launchBtn.onclick = () => location.reload();
+  }
   document.addEventListener('lex-diagnostics-ready', () => {
     ready = true;
+    clearTimeout(readyTimer);
+    readyTimer = null;
     if (pending) {
       launchBtn.disabled = false;
       launchBtn.querySelector('span').textContent = '診断を始める';
@@ -370,6 +382,7 @@
       pending = true;
       launchBtn.disabled = true;
       launchBtn.querySelector('span').textContent = '問題を準備中…';
+      if (!readyTimer) readyTimer = setTimeout(showReloadFallback, 12000);
     }
   });
   const practiceDd = document.getElementById('hero-practice-dd');
@@ -2691,7 +2704,7 @@ Object.assign(LISTENING_BOOK_MAP, {
 <script defer src="/assets/tool-flow.js?v=2"></script>
 <script defer src="/assets/toeic-insights.js?v=1"></script>
 <script defer src="/assets/score-chart.js?v=1"></script>
-<script defer src="/assets/min/lexsophia-home.js?v=dcf896a52d10"></script>
+<script defer src="/assets/min/lexsophia-home.js?v=f91d77d8eb6d" onerror="const b=document.getElementById('hero-launch-btn'); if(b){b.disabled=false; const s=b.querySelector('span'); if(s) s.textContent='再読み込み'; b.setAttribute('aria-label','問題データを再読み込み'); b.onclick=()=>location.reload();}"></script>
 <script defer src="/study-planner/home.js?v=4"></script>
 <script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>

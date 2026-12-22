@@ -5717,3 +5717,33 @@
 @media (max-width: 520px) {
   #history-trend-card .lx-seg-pill { min-height: 44px; padding: 0 12px; }
 }
+
+/* #listening-load dialog spacing & soft backdrop */
+#listening-load {
+  padding: 24px 22px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-popup);
+  text-align: center;
+}
+#listening-load::backdrop {
+  background: rgba(36, 41, 47, 0.36);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+#listening-load p {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+#listening-load form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#listening-load form .btn {
+  min-height: 44px;
+}
