@@ -7,7 +7,8 @@
   const link = el('teap-find');
   function update() {
     const scores = fields.map(input => input.valueAsNumber);
-    const valid = fields.every(field => field.checkValidity());
+    // Native step validation can accept values just below an integer cutoff.
+    const valid = scores.every(Number.isInteger) && fields.every(field => field.checkValidity());
     el('teap-results').hidden = !valid;
     if (!valid) {
       el('teap-total').textContent = '4技能それぞれに20〜100の整数を入力してください。';
