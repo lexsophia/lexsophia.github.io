@@ -199,7 +199,11 @@
   });
   for (const [field, slider] of [[lVal, lRange], [rVal, rRange]]) {
     field.addEventListener('input', () => {
-      if (field.value === '' || !field.validity.valid) return;
+      if (field.value === '') return;
+      if (!field.validity.valid || !Number.isInteger(field.valueAsNumber)) {
+        field.value = slider.value;
+        return;
+      }
       slider.value = field.value;
       update();
     });
