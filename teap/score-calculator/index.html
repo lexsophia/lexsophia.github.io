@@ -511,18 +511,17 @@
     grid.innerHTML = teapRequirements.map(function(t){
       var required = t.minimum.teap;
       var detail = t.route + (t.each ? '・各技能' + t.each + '点以上' : '');
-      var diff = total - required;
-      var skillOk = !t.each || minS >= t.each;
-      var cls = 'is-need', st = 'あと +' + Math.abs(diff) + '点';
-      if(diff >= 0 && skillOk){
-        cls = 'is-ok';
-        st = 'スコア基準到達';
-      } else if(diff >= 0 && !skillOk){
-        cls = 'is-close';
-        st = '技能基準まであと' + (t.each - minS) + '点';
-      } else if(diff >= -20){
-        cls = 'is-close';
-        st = 'あと +' + Math.abs(diff) + '点（射程圏）';
+      // Points gained to reach each skill minimum also count toward the total.
+      var skillGap = t.each ? [R,L,W,S].reduce(function(sum, score){
+        return sum + Math.max(0, t.each - score);
+      }, 0) : 0;
+      var needed = Math.max(required - total, skillGap);
+      var cls = needed === 0 ? 'is-ok' : needed <= 20 ? 'is-close' : 'is-need';
+      var st = 'スコア基準到達';
+      if(skillGap > 0 && needed === skillGap){
+        st = '技能基準まであと' + needed + '点';
+      } else if(needed > 0){
+        st = 'あと +' + needed + '点' + (needed <= 20 ? '（射程圏）' : '');
       }
       return '<div class="tc-univ-card ' + cls + '">'
         + '<div class="tc-univ-card__top"><span class="tc-univ-card__name">' + t.name + '（' + required + '点〜）</span><span class="tc-univ-card__st">' + st + '</span></div>'
