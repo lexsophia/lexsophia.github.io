@@ -2598,33 +2598,125 @@ function formatShortChartDate(iso) {
   return `${d.getMonth() + 1}/${d.getDate()}`;
 }
 
+function buildSmoothCurvePath(pts, minY, maxY) {
+  if (!pts || pts.length < 2) return '';
+  if (pts.length === 2) {
+    return `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} L ${pts[1].x.toFixed(1)},${pts[1].y.toFixed(1)}`;
+  }
+  const n = pts.length;
+  const dx = new Array(n - 1);
+  const m = new Array(n - 1);
+  for (let i = 0; i < n - 1; i++) {
+    dx[i] = pts[i + 1].x - pts[i].x;
+    m[i] = dx[i] ? (pts[i + 1].y - pts[i].y) / dx[i] : 0;
+  }
+  const t = new Array(n);
+  t[0] = m[0];
+  t[n - 1] = m[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    t[i] = (m[i - 1] * m[i] <= 0) ? 0 : (m[i - 1] + m[i]) / 2;
+  }
+  for (let i = 0; i < n - 1; i++) {
+    if (Math.abs(m[i]) < 1e-6) {
+      t[i] = 0;
+      t[i + 1] = 0;
+    } else {
+      const a = t[i] / m[i];
+      const b = t[i + 1] / m[i];
+      const h = Math.hypot(a, b);
+      if (h > 3) {
+        const s = 3 / h;
+        t[i] = s * a * m[i];
+        t[i + 1] = s * b * m[i];
+      }
+    }
+  }
+  let d = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = dx[i] / 3;
+    const c1y = clamp(pts[i].y + t[i] * h, minY, maxY);
+    const c2y = clamp(pts[i + 1].y - t[i + 1] * h, minY, maxY);
+    d += ` C ${(pts[i].x + h).toFixed(1)},${c1y.toFixed(1)} ${(pts[i + 1].x - h).toFixed(1)},${c2y.toFixed(1)} ${pts[i + 1].x.toFixed(1)},${pts[i + 1].y.toFixed(1)}`;
+  }
+  return d;
+}
+
+function resolveTagYs(items, minGap, minY, maxY) {
+  const sorted = items.map((it, idx) => ({ idx, y: clamp(it.y, minY, maxY) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i].y - sorted[i - 1].y < minGap) sorted[i].y = sorted[i - 1].y + minGap;
+  }
+  if (sorted.length && sorted.at(-1).y > maxY) {
+    sorted.at(-1).y = maxY;
+    for (let i = sorted.length - 2; i >= 0; i--) {
+      if (sorted[i + 1].y - sorted[i].y < minGap) sorted[i].y = sorted[i + 1].y - minGap;
+    }
+  }
+  const out = new Array(items.length);
+  for (const s of sorted) out[s.idx] = clamp(s.y, minY, maxY);
+  return out;
+}
+
 function renderTrendChart(history) {
   const box = $('trend-svg-box');
   const legend = $('trend-legend');
+  const boxLr = $('trend-svg-box-lr');
+  const legendLr = $('trend-legend-lr');
   if (!box || !legend) return;
 
-  const format=$('trend-format');
-  const selected=format.value;
-  const key=h=>[h.mode,!!h.quick,h.total,h.maxScore].join('/');
-  const modes=new Map();
-  for (const h of history) {
-    if (h && !modes.has(key(h))) modes.set(key(h),assessmentModeLabel(h.mode,h.quick)+' · '+h.total+'問');
+  const allHistory = Array.isArray(history) ? history : [];
+  const format = $('trend-format');
+  const filterBar = $('trend-filter-bar');
+  const pillsWrap = $('trend-format-pills');
+  const selected = format.value;
+  const isCombined = h => h && (h.mode === 'combined' || h.maxScore === 990);
+  const key = h => isCombined(h) ? 'combined/990' : [h.mode, !!h.quick, h.total, h.maxScore].join('/');
+  const labelFor = h => isCombined(h) ? '総合' : (assessmentModeLabel(h.mode, h.quick) + ' · ' + h.total + '問');
+  const modes = new Map();
+  for (const h of allHistory) {
+    if (h && !modes.has(key(h))) modes.set(key(h), labelFor(h));
   }
-  format.replaceChildren(new Option('すべて',''));
-  for (const [id,label] of modes) format.add(new Option(label,id));
-  if (modes.has(selected)) format.value=selected;
-  if (format.value) history=history.filter(h=>key(h)===format.value);
-  format.onchange=()=>{ trendScaleSelected=null; renderTrendChart(getHistory()); };
+  format.replaceChildren(new Option('すべて', ''));
+  for (const [id, label] of modes) format.add(new Option(label, id));
+  if (modes.has(selected)) format.value = selected;
+  const activeFormat = format.value;
+  const filtered = activeFormat ? allHistory.filter(h => key(h) === activeFormat) : allHistory;
+  format.onchange = () => { renderTrendChart(getHistory()); };
 
-  const combinedPts = [...(history || [])]
+  // Home-style segmented pill switcher (replaces native OS <select> popup)
+  if (pillsWrap) {
+    pillsWrap.replaceChildren();
+    if (modes.size <= 1) {
+      if (filterBar) filterBar.hidden = true;
+    } else {
+      if (filterBar) filterBar.hidden = false;
+      const options = [['', 'すべて'], ...modes.entries()];
+      options.forEach(([val, label]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lx-seg-pill' + (val === activeFormat ? ' is-active' : '');
+        btn.dataset.val = val;
+        btn.setAttribute('aria-pressed', String(val === activeFormat));
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          if (format.value === val) return;
+          format.value = val;
+          renderTrendChart(getHistory());
+        });
+        pillsWrap.appendChild(btn);
+      });
+    }
+  }
+
+  const combinedPts = [...filtered]
     .filter(i => i && (i.maxScore === 990 || i.mode === 'combined') && Number.isFinite(Number(i.score)))
     .reverse()
     .slice(-10);
 
-  const lrSource = [...(history || [])].reverse().slice(-10);
+  const lrSource = [...filtered].reverse().slice(-10);
   const listenPts = [];
   const readPts = [];
-  lrSource.forEach((item,index) => {
+  lrSource.forEach((item, index) => {
     if (!item) return;
     if (item.mode === 'listening' && Number.isFinite(Number(item.score))) {
       listenPts.push({ index, takenAt: item.takenAt, score: Number(item.score) });
@@ -2638,94 +2730,299 @@ function renderTrendChart(history) {
     }
   });
 
-  const effectiveScale = trendScaleSelected
-    || (combinedPts.length > 0 ? 'total' : ((listenPts.length > 0 || readPts.length > 0) ? 'lr' : 'total'));
-
-  const growth=$('trend-growth');
-  growth.textContent='';
-  function change(label,points) {
-    const latest=points.at(-1);
-    if (!latest) return '';
-    const first=points[0];
-    const delta=latest.score-first.score;
-    return label+' '+latest.score+'点'+(points.length>1 && (format.value || modes.size===1)?'（表示中の初回比 '+(delta>0?'+':'')+delta+'点）':'');
-  }
-  if (effectiveScale==='total' && combinedPts.length) {
-    growth.textContent=modes.size>1 && !format.value ? '複数の診断形式を含みます。' : '';
-  } else if (effectiveScale==='lr') {
-    growth.textContent=[change('L',listenPts.slice(-10)),change('R',readPts.slice(-10))].filter(Boolean).join(' ／ ');
-  }
-  if (effectiveScale==='lr' && !format.value && modes.size>1 && growth.textContent) growth.textContent+='　※複数の診断形式を含みます。';
-
-  if ($('trend-tab-total')) {
-    $('trend-tab-total').classList.toggle('is-active', effectiveScale === 'total');
-    $('trend-tab-total').setAttribute('aria-selected', String(effectiveScale === 'total'));
-  }
-  if ($('trend-tab-lr')) {
-    $('trend-tab-lr').classList.toggle('is-active', effectiveScale === 'lr');
-    $('trend-tab-lr').setAttribute('aria-selected', String(effectiveScale === 'lr'));
-  }
-
-  const W = 480, H = 192, padL = 38, padR = 18, padT = 22, padB = 28;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-
-  if (effectiveScale === 'total') {
-    if (combinedPts.length === 0) {
-      box.innerHTML = `<div class="trend-empty">総合診断（クイック20問または総合40問）を受けると、ここに990点満点のスコア推移グラフが表示されます。</div>`;
-      legend.innerHTML = '';
-      return;
-    }
-    const points = combinedPts.map(record => ({
-      record, day:localDateKey(record.takenAt || record.date || record.createdAt || null),
-      value:Number(record.score)
-    }));
-    ScoreChart.draw(box,points,990,'点',ScoreChart.target());
-    legend.textContent = '点をタップして各回の結果を確認できます。';
-    return;
-  }
-
-  // L / R (495 scale)
-  const lSlice = listenPts.slice(-10);
-  const rSlice = readPts.slice(-10);
-  if (lSlice.length === 0 && rSlice.length === 0) {
-    box.innerHTML = `<div class="trend-empty">診断を受けると、Listening・Reading（各495点満点）の推移グラフが表示されます。</div>`;
-    legend.innerHTML = '';
-    return;
-  }
-  const yMin = 5, yMax = 495;
-  const yAt = val => padT + plotH - clamp((val - yMin) / (yMax - yMin), 0, 1) * plotH;
-  const gridSvg = [150, 250, 350, 495].map(v => {
-    const y = yAt(v).toFixed(1);
-    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#eaeef2" stroke-width="1"/>` +
-           `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#636c76" font-size="10.5" font-weight="600">${v}</text>`;
-  }).join('');
-
-  const drawSeries = (pts, color, labelOffset) => {
-    if (!pts.length) return '';
-    const xAt = (idx, len) => len === 1 ? padL + plotW / 2 : padL + (idx / (len - 1)) * plotW;
-    const cs = pts.map((p, i) => ({ x: xAt(p.index, lrSource.length), y: yAt(p.score), score: p.score, date: formatShortChartDate(p.takenAt) }));
-    const poly = cs.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-    const line = cs.length > 1 ? `<polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>` : '';
-    const labelColor = color === '#00a87e' ? '#007a5a' : '#0058b8';
-    const dots = cs.map(c =>
-      `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="${color}" stroke="#ffffff" stroke-width="2"/>` +
-      `<text x="${c.x.toFixed(1)}" y="${clamp(c.y + labelOffset, 12, padT + plotH - 4).toFixed(1)}" text-anchor="middle" fill="${labelColor}" font-size="10.5" font-weight="700">${c.score}</text>`
-    ).join('');
-    return line + dots;
+  const deltaInlineHtml = (pts, allowDelta) => {
+    if (!allowDelta || pts.length < 2) return '';
+    const diff = pts.at(-1).score - pts[0].score;
+    const cls = diff > 0 ? ' is-up' : (diff < 0 ? ' is-down' : '');
+    const arrow = diff > 0 ? '↑' : (diff < 0 ? '↓' : '±');
+    return `<span class="tc-inline-delta${cls}">${arrow} ${diff > 0 ? '+' : ''}${diff}</span>`;
   };
 
-  const baseForDates = lrSource;
-  const dateLabels = baseForDates.map((p, i) => {
-    const x = baseForDates.length === 1 ? padL + plotW / 2 : padL + (i / (baseForDates.length - 1)) * plotW;
-    return `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#636c76" font-size="10.5" font-weight="600">${escapeHtml(formatShortChartDate(p.takenAt))}</text>`;
-  }).join('');
+  const endPillSvg = (x, y, text, w, fill, stroke, textFill, dashed) =>
+    `<g transform="translate(${x.toFixed(1)},${(y - 11).toFixed(1)})">` +
+      `<rect width="${w}" height="22" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="1.25"${dashed ? ' stroke-dasharray="3 2.5"' : ''}/>` +
+      `<text x="${(w / 2).toFixed(1)}" y="14.5" text-anchor="middle" fill="${textFill}" font-size="10.5" font-weight="700" style="font-variant-numeric:tabular-nums">${escapeHtml(text)}</text>` +
+    `</g>`;
 
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Listening・Reading推移グラフ">` +
-    gridSvg + drawSeries(lSlice, '#0176f0', -9) + drawSeries(rSlice, '#00a87e', 15) + dateLabels + `</svg>`;
-  legend.innerHTML =
-    (lSlice.length ? `<span><i class="trend-dot" style="background:#0176f0"></i>Listening (${lSlice[lSlice.length - 1].score}/495)</span>` : '') +
-    (rSlice.length ? `<span><i class="trend-dot" style="background:#00a87e"></i>Reading (${rSlice[rSlice.length - 1].score}/495)</span>` : '');
+  // Top panel: Total (990 scale) — Editorial Smooth Spline (Light Card)
+  const growthTotal = $('trend-growth-total');
+  if (growthTotal) {
+    growthTotal.textContent = (combinedPts.length && modes.size > 1 && !activeFormat)
+      ? '複数形式'
+      : '';
+  }
+  if (combinedPts.length === 0) {
+    box.innerHTML = `<div class="trend-empty">総合診断（クイック20問または総合40問）を受けると、ここに990点満点のスコア推移グラフが表示されます。</div>`;
+    legend.innerHTML = '';
+  } else {
+    const points = combinedPts.map(record => ({
+      record,
+      day: localDateKey(record.takenAt || record.date || record.createdAt || null),
+      value: Number(record.score)
+    }));
+    const goal = ScoreChart.target();
+    const high = points.reduce((a, b) => a.value >= b.value ? a : b);
+    const last = points.at(-1);
+    const gap = goal != null ? goal - last.value : null;
+    const allowTotalDelta = !!(activeFormat || modes.size === 1);
+    const totalDiff = (allowTotalDelta && points.length > 1) ? last.value - points[0].value : null;
+    const totalDeltaHtml = totalDiff != null
+      ? `<span class="tc-inline-delta${totalDiff > 0 ? ' is-up' : (totalDiff < 0 ? ' is-down' : '')}">${totalDiff > 0 ? '↑ +' : (totalDiff < 0 ? '↓ ' : '± ')}${totalDiff}</span>`
+      : '';
+
+    box.innerHTML =
+      `<div class="tc-hero-row">` +
+        `<div class="tc-hero-stats">` +
+          `<div class="tc-stat tc-stat--count">` +
+            `<span class="tc-stat__v">${points.length}</span>` +
+            `<span class="tc-stat__k">回数</span>` +
+          `</div>` +
+          `<div class="tc-stat tc-stat--main">` +
+            `<span class="tc-stat__v">${last.value}</span>` +
+            `<span class="tc-stat__k">最新スコア${totalDeltaHtml}</span>` +
+          `</div>` +
+          `<div class="tc-stat tc-stat--sub">` +
+            `<span class="tc-stat__v">${high.value}</span>` +
+            `<span class="tc-stat__k">自己ベスト</span>` +
+          `</div>` +
+        `</div>` +
+        (goal != null
+          ? `<div class="tc-goal-note${gap <= 0 ? ' is-done' : ''}">${gap > 0 ? `目標 ${goal} まであと <b>${gap}</b>` : `目標 ${goal} 達成`}</div>`
+          : '') +
+      `</div>` +
+      `<div class="sc-scroll tc-scroll"><div class="tc-frame"></div></div>` +
+      `<div class="tc-detail" aria-live="polite"></div>`;
+
+    const frame = box.querySelector('.tc-frame');
+    const scroll = frame.parentElement;
+    const detail = box.querySelector('.tc-detail');
+    let lastTotalW = 0;
+
+    const renderDetail = i => {
+      const p = points[i];
+      const r = p.record || {};
+      const chips = [];
+      if (Number.isInteger(r.correct) && Number.isInteger(r.total) && r.total > 0) {
+        chips.push(`<span class="tc-chip">正答 ${r.correct}/${r.total} (${Math.round(100 * r.correct / r.total)}%)</span>`);
+      }
+      if (Number.isFinite(r.listeningScore)) chips.push(`<span class="tc-chip is-l">L ${r.listeningScore}</span>`);
+      if (Number.isFinite(r.readingScore)) chips.push(`<span class="tc-chip is-r">R ${r.readingScore}</span>`);
+      detail.innerHTML =
+        `<div class="tc-detail__main">` +
+          `<span class="tc-detail__date">${escapeHtml(p.day || '日付不明')}</span>` +
+          `<strong class="tc-detail__score">${p.value}<small>点</small></strong>` +
+          (p === high && points.length > 1 ? `<span class="tc-best-badge">BEST</span>` : '') +
+        `</div>` +
+        (chips.length ? `<div class="tc-detail__chips">${chips.join('')}</div>` : '');
+      frame.querySelectorAll('.tc-pt').forEach((el, idx) => el.setAttribute('aria-pressed', String(idx === i)));
+      const guide = frame.querySelector('.tc-guide');
+      const x = frame.querySelectorAll('.tc-pt')[i]?.dataset.x;
+      if (guide && x) { guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('opacity', '0.55'); }
+    };
+
+    const paintTotal = () => {
+      const countT = Math.max(1, points.length);
+      const padL = 34, padR = 88, padT = 22, padB = 30, H = 208;
+      const W = Math.max(460, scroll.clientWidth || 0, padL + padR + 40 + Math.max(0, countT - 1) * 58);
+      if (W === lastTotalW) return;
+      lastTotalW = W;
+      const plotLeft = padL + 16, plotRight = W - padR - 8, plotW = plotRight - plotLeft, plotH = H - padT - padB;
+      const baseY = padT + plotH;
+      const yAt = v => padT + plotH - clamp(v / 990, 0, 1) * plotH;
+      const xAt = i => countT === 1 ? (plotLeft + plotRight) / 2 : plotLeft + (i / (countT - 1)) * plotW;
+      const prevIdx = Number(frame.querySelector('.tc-pt[aria-pressed="true"]')?.dataset.index);
+      const activeIdx = Number.isInteger(prevIdx) && prevIdx >= 0 && prevIdx < points.length ? prevIdx : points.length - 1;
+      const coords = points.map((p, i) => ({ x: xAt(i), y: yAt(p.value) }));
+      const curveD = buildSmoothCurvePath(coords, padT, baseY);
+      const areaD = coords.length > 1
+        ? `${curveD} L ${coords.at(-1).x.toFixed(1)},${baseY.toFixed(1)} L ${coords[0].x.toFixed(1)},${baseY.toFixed(1)} Z`
+        : '';
+      const ticks = [0, 300, 600, 990];
+
+      const rawTags = [{ key: 'last', y: coords.at(-1).y, text: `総合 ${last.value}`, fill: '#f6f3ff', stroke: '#5f22d9', textFill: '#4c1d95', dashed: false }];
+      if (goal != null) rawTags.push({ key: 'goal', y: yAt(goal), text: `目標 ${goal}`, fill: '#ffffff', stroke: '#94a3b8', textFill: '#64748b', dashed: true });
+      const tagYs = resolveTagYs(rawTags, 26, padT + 2, baseY - 2);
+      const tagX = plotRight + 14;
+      const endTagsSvg = rawTags.map((tg, idx) => endPillSvg(tagX, tagYs[idx], tg.text, 68, tg.fill, tg.stroke, tg.textFill, tg.dashed)).join('');
+
+      frame.style.width = `${W}px`;
+      frame.innerHTML =
+        `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">` +
+          `<defs><linearGradient id="tc-grad-total" x1="0" y1="0" x2="0" y2="1">` +
+            `<stop offset="0%" stop-color="#5f22d9" stop-opacity="0.16"/>` +
+            `<stop offset="85%" stop-color="#5f22d9" stop-opacity="0.02"/>` +
+            `<stop offset="100%" stop-color="#5f22d9" stop-opacity="0"/>` +
+          `</linearGradient></defs>` +
+          ticks.map(t => `<line x1="${padL}" y1="${yAt(t).toFixed(1)}" x2="${plotRight}" y2="${yAt(t).toFixed(1)}" stroke="${t === 0 ? '#e5e7eb' : '#f1f5f9'}" stroke-width="1"/>` +
+            `<text x="${padL - 8}" y="${(yAt(t) + 3.5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="600" style="font-variant-numeric:tabular-nums">${t}</text>`).join('') +
+          (goal != null ? `<line x1="${padL}" y1="${yAt(goal).toFixed(1)}" x2="${plotRight + 6}" y2="${yAt(goal).toFixed(1)}" stroke="#cbd5e1" stroke-width="1.25" stroke-dasharray="3 4"/>` : '') +
+          `<line class="tc-guide" x1="${coords[activeIdx].x.toFixed(1)}" y1="${padT - 6}" x2="${coords[activeIdx].x.toFixed(1)}" y2="${baseY}" stroke="#5f22d9" stroke-width="1" stroke-dasharray="2 3" opacity="0.55"/>` +
+          (areaD ? `<path d="${areaD}" fill="url(#tc-grad-total)"/>` : '') +
+          (curveD ? `<path d="${curveD}" fill="none" stroke="#5f22d9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : '') +
+          points.map((p, i) => `<text x="${coords[i].x.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#6e7781" font-size="11" font-weight="600" style="font-variant-numeric:tabular-nums">${p.day ? `${Number(p.day.slice(5, 7))}/${Number(p.day.slice(-2))}` : '—'}</text>`).join('') +
+          endTagsSvg +
+        `</svg>` +
+        points.map((p, i) => {
+          const x = coords[i].x.toFixed(1);
+          const y = coords[i].y.toFixed(1);
+          const isHigh = p === high && points.length > 1;
+          return `<button type="button" class="tc-pt${isHigh ? ' is-best' : ''}" data-index="${i}" data-x="${x}" aria-pressed="${i === activeIdx}" aria-label="${escapeHtml((p.day || '') + ' ' + p.value + '点')}" style="left:${x}px;top:${y}px"></button>`;
+        }).join('');
+      frame.querySelectorAll('.tc-pt').forEach(btn => {
+        btn.addEventListener('click', () => renderDetail(Number(btn.dataset.index)));
+      });
+      renderDetail(activeIdx);
+      scroll.scrollLeft = scroll.scrollWidth;
+    };
+    paintTotal();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        if (!frame.isConnected) ro.disconnect();
+        else paintTotal();
+      });
+      ro.observe(scroll);
+    }
+    legend.innerHTML = `<span class="tc-legend-hint">点をタップすると各回の詳細を表示します</span>`;
+  }
+
+  // Bottom panel: L / R (495 scale) — Smooth Dual Splines + End Pills + Tap Detail
+  if (!boxLr || !legendLr) return;
+  const growth = $('trend-growth');
+  const lSlice = listenPts.slice(-10);
+  const rSlice = readPts.slice(-10);
+  const allowLrDelta = !!(activeFormat || modes.size === 1);
+  if (growth) {
+    growth.innerHTML = (!activeFormat && modes.size > 1 && !combinedPts.length && (lSlice.length || rSlice.length))
+      ? `<span class="trend-panel__note">複数形式</span>`
+      : '';
+  }
+
+  if (lSlice.length === 0 && rSlice.length === 0) {
+    boxLr.innerHTML = `<div class="trend-empty">診断を受けると、Listening・Reading（各495点満点）の推移グラフが表示されます。</div>`;
+    legendLr.innerHTML = '';
+    return;
+  }
+
+  const lLatest = lSlice.at(-1);
+  const rLatest = rSlice.at(-1);
+  boxLr.innerHTML =
+    `<div class="tc-hero-row tc-hero-row--lr">` +
+      `<div class="tc-hero-stats">` +
+        (lLatest ? `<div class="tc-stat tc-stat--lr"><span class="tc-stat__v">${lLatest.score}</span><span class="tc-stat__k"><i class="trend-dot" style="background:#0176f0"></i>LISTENING${deltaInlineHtml(lSlice, allowLrDelta)}</span></div>` : '') +
+        (rLatest ? `<div class="tc-stat tc-stat--lr"><span class="tc-stat__v">${rLatest.score}</span><span class="tc-stat__k"><i class="trend-dot" style="background:#00a87e"></i>READING${deltaInlineHtml(rSlice, allowLrDelta)}</span></div>` : '') +
+      `</div>` +
+    `</div>` +
+    `<div class="sc-scroll tc-scroll"><div class="tc-frame tc-frame--lr"></div></div>` +
+    `<div class="tc-detail tc-detail--lr" aria-live="polite"></div>`;
+
+  const lrFrame = boxLr.querySelector('.tc-frame--lr');
+  const lrScroll = lrFrame.parentElement;
+  const lrDetail = boxLr.querySelector('.tc-detail--lr');
+  const lByIdx = new Map(lSlice.map(p => [p.index, p.score]));
+  const rByIdx = new Map(rSlice.map(p => [p.index, p.score]));
+  const lrIndices = lrSource.map((_, idx) => idx).filter(idx => lByIdx.has(idx) || rByIdx.has(idx));
+  const defaultLrIdx = lrIndices.at(-1) ?? 0;
+
+  const renderLrDetail = idx => {
+    const rec = lrSource[idx];
+    const day = rec ? localDateKey(rec.takenAt || rec.date || rec.createdAt || null) : '';
+    const lv = lByIdx.get(idx);
+    const rv = rByIdx.get(idx);
+    const chips = [];
+    if (lv != null) chips.push(`<span class="tc-chip is-l">L ${lv}</span>`);
+    if (rv != null) chips.push(`<span class="tc-chip is-r">R ${rv}</span>`);
+    lrDetail.innerHTML =
+      `<div class="tc-detail__main">` +
+        `<span class="tc-detail__date">${escapeHtml(day || '日付不明')}</span>` +
+      `</div>` +
+      `<div class="tc-detail__chips">${chips.join('')}</div>`;
+    lrFrame.querySelectorAll('.tc-pt-lr').forEach(el => {
+      el.setAttribute('aria-pressed', String(Number(el.dataset.index) === idx));
+    });
+    const guide = lrFrame.querySelector('.tc-guide-lr');
+    const x = lrFrame.querySelector(`.tc-pt-lr[data-index="${idx}"]`)?.dataset.x;
+    if (guide && x) { guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('opacity', '0.45'); }
+  };
+
+  let lastLrW = 0;
+  const paintLr = () => {
+    const count = Math.max(1, lrSource.length);
+    const padL = 34, padR = 76, padT = 20, padB = 30, H = 196;
+    const W = Math.max(460, lrScroll.clientWidth || 0, padL + padR + 40 + Math.max(0, count - 1) * 58);
+    if (W === lastLrW) return;
+    lastLrW = W;
+    const plotLeft = padL + 16, plotRight = W - padR - 8, plotW = plotRight - plotLeft, plotH = H - padT - padB;
+    const baseY = padT + plotH;
+    const yAt = val => padT + plotH - clamp(val / 495, 0, 1) * plotH;
+    const xAt = idx => count === 1 ? (plotLeft + plotRight) / 2 : plotLeft + (idx / (count - 1)) * plotW;
+
+    const prevLrIdx = Number(lrFrame.querySelector('.tc-pt-lr[aria-pressed="true"]')?.dataset.index);
+    const activeLrIdx = (Number.isInteger(prevLrIdx) && (lByIdx.has(prevLrIdx) || rByIdx.has(prevLrIdx))) ? prevLrIdx : defaultLrIdx;
+
+    const gridSvg = [0, 150, 300, 495].map(v => {
+      const y = yAt(v).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${plotRight}" y2="${y}" stroke="${v === 0 ? '#e5e7eb' : '#f1f5f9'}" stroke-width="1"/>` +
+             `<text x="${padL - 8}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="600" style="font-variant-numeric:tabular-nums">${v}</text>`;
+    }).join('');
+
+    const lCoords = lSlice.map(p => ({ x: xAt(p.index), y: yAt(p.score), idx: p.index, score: p.score }));
+    const rCoords = rSlice.map(p => ({ x: xAt(p.index), y: yAt(p.score), idx: p.index, score: p.score }));
+    const lCurve = buildSmoothCurvePath(lCoords, padT, baseY);
+    const rCurve = buildSmoothCurvePath(rCoords, padT, baseY);
+    const lArea = lCoords.length > 1 ? `${lCurve} L ${lCoords.at(-1).x.toFixed(1)},${baseY.toFixed(1)} L ${lCoords[0].x.toFixed(1)},${baseY.toFixed(1)} Z` : '';
+    const rArea = rCoords.length > 1 ? `${rCurve} L ${rCoords.at(-1).x.toFixed(1)},${baseY.toFixed(1)} L ${rCoords[0].x.toFixed(1)},${baseY.toFixed(1)} Z` : '';
+
+    const rawTags = [];
+    if (lCoords.length) rawTags.push({ y: lCoords.at(-1).y, text: `L ${lCoords.at(-1).score}`, fill: '#eff6ff', stroke: '#0176f0', textFill: '#0058b8', dashed: false });
+    if (rCoords.length) rawTags.push({ y: rCoords.at(-1).y, text: `R ${rCoords.at(-1).score}`, fill: '#ecfdf5', stroke: '#00a87e', textFill: '#007a5a', dashed: false });
+    const tagYs = resolveTagYs(rawTags, 26, padT + 2, baseY - 2);
+    const tagX = plotRight + 14;
+    const endTagsSvg = rawTags.map((tg, idx) => endPillSvg(tagX, tagYs[idx], tg.text, 56, tg.fill, tg.stroke, tg.textFill, tg.dashed)).join('');
+
+    const dateLabels = lrSource.map((p, i) =>
+      `<text x="${xAt(i).toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#6e7781" font-size="11" font-weight="600" style="font-variant-numeric:tabular-nums">${escapeHtml(formatShortChartDate(p.takenAt))}</text>`
+    ).join('');
+
+    const lrDotBtns = [];
+    lCoords.forEach(c => lrDotBtns.push(
+      `<button type="button" class="tc-pt-lr is-l" data-index="${c.idx}" data-x="${c.x.toFixed(1)}" aria-pressed="${c.idx === activeLrIdx}" aria-label="${escapeHtml(formatShortChartDate(lrSource[c.idx].takenAt) + ' Listening ' + c.score + '点')}" style="left:${c.x.toFixed(1)}px;top:${c.y.toFixed(1)}px"></button>`
+    ));
+    rCoords.forEach(c => lrDotBtns.push(
+      `<button type="button" class="tc-pt-lr is-r" data-index="${c.idx}" data-x="${c.x.toFixed(1)}" aria-pressed="${c.idx === activeLrIdx}" aria-label="${escapeHtml(formatShortChartDate(lrSource[c.idx].takenAt) + ' Reading ' + c.score + '点')}" style="left:${c.x.toFixed(1)}px;top:${c.y.toFixed(1)}px"></button>`
+    ));
+
+    lrFrame.style.width = `${W}px`;
+    lrFrame.innerHTML =
+      `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Listening・Reading推移グラフ">` +
+        `<defs>` +
+          `<linearGradient id="tc-grad-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0176f0" stop-opacity="0.12"/><stop offset="100%" stop-color="#0176f0" stop-opacity="0"/></linearGradient>` +
+          `<linearGradient id="tc-grad-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00a87e" stop-opacity="0.12"/><stop offset="100%" stop-color="#00a87e" stop-opacity="0"/></linearGradient>` +
+        `</defs>` +
+        gridSvg +
+        `<line class="tc-guide-lr" x1="${xAt(activeLrIdx).toFixed(1)}" y1="${padT - 6}" x2="${xAt(activeLrIdx).toFixed(1)}" y2="${baseY}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3" opacity="0.45"/>` +
+        (lArea ? `<path d="${lArea}" fill="url(#tc-grad-l)"/>` : '') +
+        (rArea ? `<path d="${rArea}" fill="url(#tc-grad-r)"/>` : '') +
+        (lCurve ? `<path d="${lCurve}" fill="none" stroke="#0176f0" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>` : '') +
+        (rCurve ? `<path d="${rCurve}" fill="none" stroke="#00a87e" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>` : '') +
+        dateLabels +
+        endTagsSvg +
+      `</svg>` +
+      lrDotBtns.join('');
+    lrFrame.querySelectorAll('.tc-pt-lr').forEach(btn => {
+      btn.addEventListener('click', () => renderLrDetail(Number(btn.dataset.index)));
+    });
+    renderLrDetail(activeLrIdx);
+    lrScroll.scrollLeft = lrScroll.scrollWidth;
+  };
+  paintLr();
+  if (typeof ResizeObserver !== 'undefined') {
+    const roLr = new ResizeObserver(() => {
+      if (!lrFrame.isConnected) roLr.disconnect();
+      else paintLr();
+    });
+    roLr.observe(lrScroll);
+  }
+  legendLr.innerHTML = `<span class="tc-legend-hint">点をタップすると各回の L / R を表示します</span>`;
 }
 
 function targetBenchmarkPct(targetScore) {
@@ -3926,13 +4223,32 @@ function installListeningDetails(data) {
   }
   listeningReady = true;
 }
-function loadListeningDetails() {
+const DETAILS_HEADER_TIMEOUT_MS = 12000;
+function fetchJsonWithTimeout(url) {
+  const canAbort = typeof AbortController === 'function';
+  const ctrl = canAbort ? new AbortController() : null;
+  let timedOut = false;
+  const timer = canAbort ? setTimeout(() => { timedOut = true; ctrl.abort(); }, DETAILS_HEADER_TIMEOUT_MS) : null;
+  return fetch(url, { cache: 'force-cache', ...(ctrl ? { signal: ctrl.signal } : {}) })
+    .then(response => {
+      if (timer) clearTimeout(timer);
+      if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + url);
+      return response.json();
+    })
+    .catch(error => {
+      if (timer) clearTimeout(timer);
+      if (timedOut) {
+        const err = new Error('Timeout ' + url);
+        err.code = 'TIMEOUT';
+        throw err;
+      }
+      throw error;
+    });
+}
+function loadListeningDetails(force = false) {
+  if (force) listeningLoad = null;
   if (!listeningLoad) {
-    listeningLoad = fetch(listeningDataURL, { cache: 'force-cache' })
-      .then(response => {
-        if (!response.ok) throw new Error('Listening HTTP ' + response.status);
-        return response.json();
-      })
+    listeningLoad = fetchJsonWithTimeout(listeningDataURL)
       .then(installListeningDetails)
       .catch(error => { listeningLoad = null; throw error; });
   }
@@ -3951,55 +4267,97 @@ function installReadingDetails(data) {
   for (const key of Object.keys(maps)) Object.assign(maps[key], data[key]);
   readingReady = true;
 }
-function loadReadingDetails() {
+function loadReadingDetails(force = false) {
+  if (force) readingLoad = null;
   if (!readingLoad) {
-    readingLoad = fetch(readingDataURL, {cache:'force-cache'})
-      .then(response => {
-        if (!response.ok) throw new Error('Reading HTTP ' + response.status);
-        return response.json();
-      })
+    readingLoad = fetchJsonWithTimeout(readingDataURL)
       .then(installReadingDetails)
       .catch(error => { readingLoad = null; throw error; });
   }
   return readingLoad;
 }
 function needsReading(questions) {
-  return !readingReady && questions.some(q=>q.part >= 6);
+  return !readingReady && questions.some(q => q.part >= 6);
 }
 function needsDetails(questions) {
   return needsListening(questions) || needsReading(questions);
 }
-function loadDetails(questions) {
+function loadDetails(questions, force = false, options = {}) {
   const pending = [];
-  if (needsListening(questions)) pending.push(loadListeningDetails());
-  if (needsReading(questions)) pending.push(loadReadingDetails());
+  if (needsListening(questions)) pending.push(loadListeningDetails(force));
+  if (options.requireReading !== false && needsReading(questions)) pending.push(loadReadingDetails(force));
   return Promise.all(pending);
 }
-function prepareDetails(questions, start) {
+function warmDiagnosticDetails(questions) {
+  if (listeningReady && readingReady) return;
+  const needL = !questions || needsListening(questions);
+  const needR = !questions || needsReading(questions);
+  if (needL && !listeningReady) loadListeningDetails().catch(() => {});
+  if (needR && !readingReady) loadReadingDetails().catch(() => {});
+}
+function prepareDetails(questions, start, options = {}) {
   const dialog = $('listening-load');
+  if (!dialog) {
+    loadDetails(questions, false, options).then(start).catch(() => {});
+    return;
+  }
   if (dialog.open) return;
   dialog.showModal();
   const status = dialog.querySelector('p');
   const retry = dialog.querySelector('button[type=button]');
-  function attempt() {
+  let slowTimer = null;
+  let retryTimer = null;
+  let currentAttempt = 0;
+  const clearTimers = () => {
+    clearTimeout(slowTimer);
+    clearTimeout(retryTimer);
+    slowTimer = null;
+    retryTimer = null;
+  };
+  const baseLabel = options.label || '問題データを読み込んでいます…';
+  function attempt(forceRetry = false) {
+    const token = ++currentAttempt;
+    clearTimers();
     retry.hidden = true;
-    status.textContent = '問題データを読み込んでいます…';
-    loadDetails(questions).then(() => {
-      if (!dialog.open || retry.onclick !== attempt) return;
+    status.textContent = baseLabel;
+    slowTimer = setTimeout(() => {
+      if (dialog.open && token === currentAttempt) {
+        status.textContent = options.slowLabel || '音声・設問データを読み込んでいます…（通信環境により数秒かかります）';
+      }
+    }, 4000);
+    retryTimer = setTimeout(() => {
+      if (dialog.open && token === currentAttempt) retry.hidden = false;
+    }, 10000);
+    loadDetails(questions, forceRetry, options).then(() => {
+      clearTimers();
+      if (!dialog.open || token !== currentAttempt) return;
       dialog.close();
       start();
-    }, () => {
-      status.textContent = '読み込めませんでした。通信環境を確認してください。';
+    }, err => {
+      clearTimers();
+      if (!dialog.open || token !== currentAttempt) return;
+      status.textContent = (err && err.code === 'TIMEOUT')
+        ? '読み込みに時間がかかっています。通信環境を確認して再試行してください。'
+        : '読み込めませんでした。通信環境を確認してください。';
       retry.hidden = false;
     });
   }
-  retry.onclick = attempt;
-  dialog.onclose = () => { if (!dialog.open) retry.onclick = null; };
-  attempt();
+  retry.onclick = () => attempt(true);
+  dialog.onclose = () => {
+    currentAttempt++;
+    clearTimers();
+    retry.onclick = null;
+  };
+  attempt(false);
 }
 
 function beginTest(questions, mode, assessmentMode = 'reading', options = {}) {
-  if (needsDetails(questions)) return prepareDetails(questions, () => beginTest(questions, mode, assessmentMode, options));
+  // Start reading-details.json in the background (only needed on Review/Print, not Q1).
+  if (needsReading(questions)) loadReadingDetails().catch(() => {});
+  // Block entering #test only when Listening prompts/audio URLs are not ready yet.
+  if (needsListening(questions)) {
+    return prepareDetails(questions, () => beginTest(questions, mode, assessmentMode, options), { requireReading: false });
+  }
   if (typeof clearSprintTimer === 'function') clearSprintTimer();
   if ($('sprint-bar-wrap')) $('sprint-bar-wrap').hidden = (mode !== 'sprint');
   state.gradedPracticeSets=new Set();
@@ -5869,6 +6227,12 @@ function configureDiagnosticRetry(button) {
 function openReview() {
   state.reviewItems = buildReviewItems();
   if (!state.reviewItems.length) return;
+  if (needsDetails(state.reviewItems)) {
+    return prepareDetails(state.reviewItems, openReview, {
+      label: '解説・和訳データを読み込んでいます…',
+      slowLabel: '解説・和訳データを読み込んでいます…（通信環境により数秒かかります）'
+    });
+  }
   state.reviewIndex = 0;
   renderReviewItem();
   showScreen('review');
@@ -6837,12 +7201,33 @@ if ($('btn-audio-weak-part')) {
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
-    // Warm the offline cache for installed apps, without delaying normal visits.
     const warmListening = () => loadListeningDetails().catch(() => {});
     window.addEventListener('appinstalled', warmListening);
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) warmListening();
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+      warmListening();
+    } else {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const slowOrSave = conn && (conn.saveData || /(^|-)2g$/.test(String(conn.effectiveType || '')));
+      if (!slowOrSave) {
+        const schedule = typeof requestIdleCallback === 'function'
+          ? fn => requestIdleCallback(fn, { timeout: 2500 })
+          : fn => setTimeout(fn, 1500);
+        schedule(() => {
+          const home = $('home');
+          if (home && home.classList.contains('is-active')) warmDiagnosticDetails();
+        });
+      }
+    }
   });
 }
+// Warm diagnostic payloads as soon as the user signals intent on hero/mode buttons.
+['#hero-launch-btn', '.hero-chip[data-hero-mode]', '#btn-mode-quick', '#btn-mode-listening', '#btn-mode-combined'].forEach(sel => {
+  document.querySelectorAll(sel).forEach(el => {
+    ['pointerenter', 'touchstart', 'focus'].forEach(ev => {
+      el.addEventListener(ev, () => warmDiagnosticDetails(), { once: true, passive: true });
+    });
+  });
+});
 
 /* ---------- 1. Active Diagnostic Session Auto-Save & Resume ---------- */
 
