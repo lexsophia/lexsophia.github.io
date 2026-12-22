@@ -28,18 +28,20 @@
   display: block;
   width: 100%;
   max-width: 260px;
-  height: 44px;
+  min-height: 44px;
   margin: 6px 0 0;
-  padding: 0 34px 0 12px;
+  padding: 10px 34px 10px 12px;
   font-family: var(--font-num, 'Geist', 'Noto Sans JP', sans-serif);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
   white-space: nowrap;
   color: #1e293b;
   background-color: #ffffff;
   border: 1px solid #d0d7de;
   border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .score-tool input:focus,
@@ -57,6 +59,7 @@
   border: 1px solid #e7e0ff;
   color: #3b178a;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   line-height: 1.7;
 }
 
@@ -84,10 +87,22 @@
 
 .score-tool summary {
   cursor: pointer;
-  padding: 10px 0;
-  line-height: 1.6;
+  min-height: 44px;
+  display: list-item;
+  padding: 12px 0;
+  line-height: 1.5;
   font-weight: 700;
   color: #1e293b;
+}
+
+@media (max-width: 640px) {
+  .score-tool input,
+  .score-tool select {
+    max-width: 100%;
+  }
+  .score-tool .score-summary {
+    padding: 14px 16px;
+  }
 }
 
 .score-tool li {
