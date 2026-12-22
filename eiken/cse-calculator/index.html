@@ -414,7 +414,7 @@
     var cses = {};
 
     keys.forEach(function (k) {
-      var v = Math.max(0, Math.min(maxMap[k], Math.trunc(document.getElementById('in-' + k).valueAsNumber) || 0));
+      var v = document.getElementById('rng-' + k).valueAsNumber;
       vals[k] = v;
       cses[k] = estCse(v, maxMap[k], cfg.cseMax);
       var pct = Math.round((v / maxMap[k]) * 100);
@@ -487,7 +487,12 @@
     var num = document.getElementById('in-' + k);
     rng.addEventListener('input', function () { num.value = rng.value; update(); });
     num.addEventListener('blur', function () { num.value = rng.value; update(); });
-    num.addEventListener('input', function () { rng.value = Math.trunc(num.valueAsNumber || 0); update(); });
+    num.addEventListener('input', function () {
+      // Keep the last accepted count while the user replaces an entry.
+      if (num.value === '') return;
+      rng.value = Math.trunc(num.valueAsNumber);
+      update();
+    });
   });
 
   document.querySelectorAll('.cse-tab').forEach(function (b) {
