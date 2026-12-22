@@ -2669,10 +2669,12 @@ function renderTrendChart(history) {
   const filterBar = $('trend-filter-bar');
   const pillsWrap = $('trend-format-pills');
   const selected = format.value;
-  const key = h => [h.mode, !!h.quick, h.total, h.maxScore].join('/');
+  const isCombined = h => h && (h.mode === 'combined' || h.maxScore === 990);
+  const key = h => isCombined(h) ? 'combined/990' : [h.mode, !!h.quick, h.total, h.maxScore].join('/');
+  const labelFor = h => isCombined(h) ? '総合' : (assessmentModeLabel(h.mode, h.quick) + ' · ' + h.total + '問');
   const modes = new Map();
   for (const h of allHistory) {
-    if (h && !modes.has(key(h))) modes.set(key(h), assessmentModeLabel(h.mode, h.quick) + ' · ' + h.total + '問');
+    if (h && !modes.has(key(h))) modes.set(key(h), labelFor(h));
   }
   format.replaceChildren(new Option('すべて', ''));
   for (const [id, label] of modes) format.add(new Option(label, id));
