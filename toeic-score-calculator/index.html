@@ -12,6 +12,9 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="TOEICスコア換算｜正解数から L・R の目安を計算">
 <meta name="twitter:image:alt" content="TOEICスコア換算｜正解数から L・R の目安を計算">
+<style>
+  #conversion .seo-table :is(th,td) { min-width:0; padding:10px 4px; text-align:center }
+</style>
 </head><body data-exam="toeic"><a class="skip" href="#main">本文へ</a><header><a class="brand" href="/">Lex<span>Sophia</span></a><nav aria-label="メイン"><a href="/toeic-free-test/">無料診断</a><a href="/practice/">問題集一覧</a><a href="/toeic-listening/">リスニング</a><a href="/toeic-vocab/">頻出単語</a><a href="/toeic-score-calculator/">スコア換算</a><a href="/articles/">勉強法・記事</a></nav></header>
 <div class="lx-exam-bar lx-exam-bar--subpage" data-lx-exam-bar>
   <nav class="lx-exam-pills" aria-label="試験を切り替え">
@@ -56,6 +59,7 @@
 </section>
 <section class="section">
   <h2>目標スコア別・正解数の配分例（200問中）</h2>
+  <p><a href="#conversion">正解数からListening・Readingの換算点を調べる ↓</a></p>
   <details>
     <summary>目標スコア別（500〜950点）の正解数配分表を開く</summary>
     <p>Listeningの正解数がReadingより約8問多い場合に、推定スコアが目標に届く組み合わせを示します。</p>
@@ -74,6 +78,37 @@
       </tbody>
     </table></div>
   </details>
+</section>
+<section class="section" id="conversion">
+  <h2 id="conversion-title">TOEIC正解数別スコア換算表（5問刻み）</h2>
+  <p>各100問中の正解数を左列で探し、ListeningとReadingの点数をそれぞれ読み取ってください。1問単位で調べる場合は<a href="#calculator">シミュレーター</a>を使えます。</p>
+  <p class="small">本番は統計的等化（Equating）により換算点が変わります。表の数値はLexSophiaの非公式な推定値です。</p>
+  <table class="seo-table" style="table-layout:fixed" aria-labelledby="conversion-title">
+    <thead><tr><th scope="col" style="width:26%">正解数</th><th scope="col">Listening</th><th scope="col">Reading</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">100問</th><td>495点</td><td>495点</td></tr>
+      <tr><th scope="row">95問</th><td>490点</td><td>475点</td></tr>
+      <tr><th scope="row">90問</th><td>465点</td><td>445点</td></tr>
+      <tr><th scope="row">85問</th><td>440点</td><td>420点</td></tr>
+      <tr><th scope="row">80問</th><td>415点</td><td>390点</td></tr>
+      <tr><th scope="row">75問</th><td>385点</td><td>360点</td></tr>
+      <tr><th scope="row">70問</th><td>355点</td><td>330点</td></tr>
+      <tr><th scope="row">65問</th><td>325点</td><td>300点</td></tr>
+      <tr><th scope="row">60問</th><td>290点</td><td>265点</td></tr>
+      <tr><th scope="row">55問</th><td>260点</td><td>235点</td></tr>
+      <tr><th scope="row">50問</th><td>225点</td><td>200点</td></tr>
+      <tr><th scope="row">45問</th><td>195点</td><td>170点</td></tr>
+      <tr><th scope="row">40問</th><td>160点</td><td>135点</td></tr>
+      <tr><th scope="row">35問</th><td>130点</td><td>105点</td></tr>
+      <tr><th scope="row">30問</th><td>95点</td><td>75点</td></tr>
+      <tr><th scope="row">25問</th><td>70点</td><td>50点</td></tr>
+      <tr><th scope="row">20問</th><td>40点</td><td>25点</td></tr>
+      <tr><th scope="row">15問</th><td>25点</td><td>20点</td></tr>
+      <tr><th scope="row">10問</th><td>15点</td><td>10点</td></tr>
+      <tr><th scope="row">5問</th><td>10点</td><td>5点</td></tr>
+      <tr><th scope="row">0問</th><td>5点</td><td>5点</td></tr>
+    </tbody>
+  </table>
 </section>
 <section class="section">
   <h2>よくある質問</h2>
@@ -104,11 +139,12 @@
   const rawModel = window.LexSophiaToeicRaw;
   if (!lRange || !rRange || !rawModel) return;
 
-  function update() {
+  function update(editing) {
     const lr = Number(lRange.value);
     const rr = Number(rRange.value);
-    lVal.value = lr;
-    rVal.value = rr;
+    // Rewriting an in-progress number such as "2." moves the caret in Chromium.
+    if (editing !== lVal && lVal.valueAsNumber !== lr) lVal.value = lr;
+    if (editing !== rVal && rVal.valueAsNumber !== rr) rVal.value = rr;
     const est = rawModel.estimateFromRaw(lr, rr);
     const ls = est.lScore;
     const rs = est.rScore;
@@ -162,12 +198,18 @@
     row.cells[3].textContent = rRaw + '問';
   });
   for (const [field, slider] of [[lVal, lRange], [rVal, rRange]]) {
+    let beforeEdit;
+    field.addEventListener('focus', () => { beforeEdit = slider.value; });
     field.addEventListener('input', () => {
-      if (field.value === '' || !field.validity.valid) return;
-      slider.value = field.value;
-      update();
+      const valid = field.validity.valid && Number.isInteger(field.valueAsNumber);
+      // A rejected edit must not turn a prefix such as "2" in "2.99" into a score.
+      slider.value = valid ? field.value : (beforeEdit ?? slider.value);
+      update(field);
     });
-    field.addEventListener('blur', () => { field.value = slider.value; });
+    field.addEventListener('blur', () => {
+      field.value = slider.value;
+      beforeEdit = undefined;
+    });
   }
   document.getElementById('calc-goal').addEventListener('change',update);
   lRange.addEventListener('input', update);

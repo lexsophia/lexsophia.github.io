@@ -373,14 +373,19 @@
     var r = document.getElementById(rId);
     var n = document.getElementById(nId);
     r.addEventListener('input', function(){ n.value = r.value; clearPresetActive(); render(); });
+    // Use the same valid skill scores as the TEAP target calculator.
+    r.min = n.min = '20';
+    var beforeEdit;
+    n.addEventListener('focus', function(){ beforeEdit = r.value; });
     n.addEventListener('input', function(){
-      var v = parseInt(n.value, 10);
-      if(isNaN(v)) return;
-      if(v < 0) v = 0;
-      if(v > 100) v = 100;
-      r.value = v;
+      var valid = n.validity.valid && Number.isInteger(n.valueAsNumber);
+      r.value = valid ? n.value : (beforeEdit ?? r.value);
       clearPresetActive();
       render();
+    });
+    n.addEventListener('blur', function(){
+      n.value = r.value;
+      beforeEdit = undefined;
     });
   }
   bindPair('in-r','num-r');
@@ -445,14 +450,18 @@
       cefrTxt = 'C1（英検1級相当）';
       eqTxt = 'TOEIC 945+ / IELTS 7.0+';
       nextTxt = '最上位の CEFR C1 基準（375点）を突破しています！';
+    } else if(total >= 334){
+      badge.textContent = 'CEFR B2上位';
+      badge.className = 'tc-badge is-high';
+      cefrTxt = 'B2上位（英検準1級上位）';
+      eqTxt = 'TOEIC 860〜940 / IELTS 6.5〜7.0';
+      nextTxt = 'CEFR C1（375点・英検1級相当）まで あと +' + (375 - total) + '点';
     } else if(total >= 309){
       badge.textContent = 'CEFR B2 相当';
       badge.className = 'tc-badge is-high';
       cefrTxt = 'B2（英検準1級相当）';
-      eqTxt = 'TOEIC 785〜930 / IELTS 5.5〜6.5';
-      nextTxt = total < 334
-        ? '次の学習目標（334点）まで あと +' + (334 - total) + '点'
-        : 'CEFR C1（375点・英検1級相当）まで あと +' + (375 - total) + '点';
+      eqTxt = 'TOEIC 785〜850 / IELTS 5.5〜6.5';
+      nextTxt = '次の学習目標（334点）まで あと +' + (334 - total) + '点';
     } else if(total >= 260){
       badge.textContent = 'CEFR B1上位';
       badge.className = 'tc-badge is-mid';
@@ -465,12 +474,18 @@
       cefrTxt = 'B1（英検2級合格圏）';
       eqTxt = 'TOEIC 550〜650 / IELTS 4.5〜5.0';
       nextTxt = '次の学習目標（260点）まで あと +' + (260 - total) + '点';
-    } else {
+    } else if(total >= 135){
       badge.textContent = 'CEFR A2 相当（まずは225点目標）';
       badge.className = 'tc-badge is-base';
       cefrTxt = 'A2（英検準2級〜2級基礎）';
       eqTxt = 'TOEIC 〜550 / IELTS 〜4.5';
       nextTxt = 'B1の下限（225点・CEFR B1）まで あと +' + (225 - total) + '点';
+    } else {
+      badge.textContent = 'CEFR A2未満';
+      badge.className = 'tc-badge is-base';
+      cefrTxt = 'A2未満';
+      eqTxt = '—';
+      nextTxt = 'A2の下限（135点）まで あと +' + (135 - total) + '点';
     }
 
     document.getElementById('res-cefr').textContent = cefrTxt;
@@ -500,18 +515,17 @@
     grid.innerHTML = teapRequirements.map(function(t){
       var required = t.minimum.teap;
       var detail = t.route + (t.each ? '・各技能' + t.each + '点以上' : '');
-      var diff = total - required;
-      var skillOk = !t.each || minS >= t.each;
-      var cls = 'is-need', st = 'あと +' + Math.abs(diff) + '点';
-      if(diff >= 0 && skillOk){
-        cls = 'is-ok';
-        st = 'スコア基準到達';
-      } else if(diff >= 0 && !skillOk){
-        cls = 'is-close';
-        st = '技能基準まであと' + (t.each - minS) + '点';
-      } else if(diff >= -20){
-        cls = 'is-close';
-        st = 'あと +' + Math.abs(diff) + '点（射程圏）';
+      // Points gained to reach each skill minimum also count toward the total.
+      var skillGap = t.each ? [R,L,W,S].reduce(function(sum, score){
+        return sum + Math.max(0, t.each - score);
+      }, 0) : 0;
+      var needed = Math.max(required - total, skillGap);
+      var cls = needed === 0 ? 'is-ok' : needed <= 20 ? 'is-close' : 'is-need';
+      var st = 'スコア基準到達';
+      if(skillGap > 0 && needed === skillGap){
+        st = '技能基準まであと' + needed + '点';
+      } else if(needed > 0){
+        st = 'あと +' + needed + '点' + (needed <= 20 ? '（射程圏）' : '');
       }
       return '<div class="tc-univ-card ' + cls + '">'
         + '<div class="tc-univ-card__top"><span class="tc-univ-card__name">' + t.name + '（' + required + '点〜）</span><span class="tc-univ-card__st">' + st + '</span></div>'
