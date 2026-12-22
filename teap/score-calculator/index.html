@@ -373,14 +373,19 @@
     var r = document.getElementById(rId);
     var n = document.getElementById(nId);
     r.addEventListener('input', function(){ n.value = r.value; clearPresetActive(); render(); });
+    // Use the same valid skill scores as the TEAP target calculator.
+    r.min = n.min = '20';
+    var beforeEdit;
+    n.addEventListener('focus', function(){ beforeEdit = r.value; });
     n.addEventListener('input', function(){
-      var v = parseInt(n.value, 10);
-      if(isNaN(v)) return;
-      if(v < 0) v = 0;
-      if(v > 100) v = 100;
-      r.value = v;
+      var valid = n.validity.valid && Number.isInteger(n.valueAsNumber);
+      r.value = valid ? n.value : (beforeEdit ?? r.value);
       clearPresetActive();
       render();
+    });
+    n.addEventListener('blur', function(){
+      n.value = r.value;
+      beforeEdit = undefined;
     });
   }
   bindPair('in-r','num-r');
