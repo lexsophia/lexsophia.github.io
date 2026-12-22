@@ -152,7 +152,7 @@
 <link rel="preload" as="image" href="img/lexsophia-owls-hero-sm.png" imagesrcset="img/lexsophia-owls-hero-sm.png 840w, img/lexsophia-owls-hero.png 1080w" imagesizes="(max-width: 680px) 340px, 520px" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lexsophia-shell.css?v=32">
-<link rel="stylesheet" href="/assets/min/lexsophia-home.css?v=2b8d0933a890">
+<link rel="stylesheet" href="/assets/min/lexsophia-home.css?v=9940a43cac4d">
 <link rel="preload" href="/assets/toeic-insights.js?v=1" as="script">
 <link rel="preload" href="/assets/home-bank.js?v=2b866e884415" as="script">
 <style>
@@ -2033,17 +2033,34 @@
     </div>
 
     <div class="trend-card" id="history-trend-card">
-      <div class="dash-card-head">
-        <h2>スコア推移グラフ</h2>
-        <div class="trend-tabs" role="tablist" aria-label="グラフ表示切替">
-          <button type="button" class="trend-tab is-active" id="trend-tab-total" data-trend-scale="total" role="tab" aria-selected="true">総合 990</button>
-          <button type="button" class="trend-tab" id="trend-tab-lr" data-trend-scale="lr" role="tab" aria-selected="false">L / R 495</button>
+      <div class="trend-card-top">
+        <div class="dash-card-head">
+          <h2>スコア推移グラフ</h2>
+          <span class="trend-cap">直近10回</span>
+        </div>
+        <div class="trend-filter-bar" id="trend-filter-bar">
+          <select id="trend-format" hidden aria-hidden="true"></select>
+          <div class="lx-seg-pills trend-format-pills" id="trend-format-pills" role="group" aria-label="診断形式を選択"></div>
         </div>
       </div>
-      <label>診断形式 <select id="trend-format"></select></label>
-      <p id="trend-growth" aria-live="polite"></p>
-      <div class="trend-svg-box" id="trend-svg-box"></div>
-      <div class="trend-legend" id="trend-legend"></div>
+      <div class="trend-stack">
+        <div class="trend-panel" id="trend-panel-total">
+          <div class="trend-panel__head">
+            <h3 class="trend-panel__title">総合スコア <small>/ 990</small></h3>
+            <p id="trend-growth-total" class="trend-panel__note" aria-live="polite"></p>
+          </div>
+          <div class="trend-svg-box" id="trend-svg-box"></div>
+          <div class="trend-legend" id="trend-legend"></div>
+        </div>
+        <div class="trend-panel" id="trend-panel-lr">
+          <div class="trend-panel__head">
+            <h3 class="trend-panel__title">Listening / Reading <small>/ 495</small></h3>
+            <p id="trend-growth" class="trend-panel__chips" aria-live="polite"></p>
+          </div>
+          <div class="trend-svg-box" id="trend-svg-box-lr"></div>
+          <div class="trend-legend" id="trend-legend-lr"></div>
+        </div>
+      </div>
     </div>
 
     <section id="week-report" aria-labelledby="week-label">
@@ -2674,7 +2691,7 @@ Object.assign(LISTENING_BOOK_MAP, {
 <script defer src="/assets/tool-flow.js?v=2"></script>
 <script defer src="/assets/toeic-insights.js?v=1"></script>
 <script defer src="/assets/score-chart.js?v=1"></script>
-<script defer src="/assets/min/lexsophia-home.js?v=ab5004631d46"></script>
+<script defer src="/assets/min/lexsophia-home.js?v=ee12c8424d14"></script>
 <script defer src="/study-planner/home.js?v=4"></script>
 <script id="supabase-cdn-js" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
