@@ -1,0 +1,1027 @@
+{
+ "meta": {
+  "part": 6,
+  "ids": "p6-187..p6-218",
+  "count": 32,
+  "created": "2026-12-22",
+  "note": "TOEIC Part 6 stock (8 passages x 4 questions); not for production without leader instruction"
+ },
+ "passages": {
+  "p6_ferry_schedule": {
+   "part": 6,
+   "type": "notice",
+   "header": "Notice to Ferry Passengers\nSubject: Change to the Morning Departure Time",
+   "body": "Dear Passengers,\n\nStarting April 6, the morning ferry from Larkspur Island will depart fifteen minutes earlier than it does now. To avoid missing the boat, please [187] at the terminal at least twenty minutes before departure.\n\n[188]\n\nTickets purchased before March 31 will remain [189] for the new schedule, so there is no need to exchange them. Passengers who need assistance with luggage should contact our staff [190] advance by calling 555-0142.\n\nThank you for your understanding.\nHarborline Ferry Service"
+  },
+  "p6_software_trial": {
+   "part": 6,
+   "type": "email",
+   "header": "From: BrightDesk Software\nTo: Ms. Tanaka\nSubject: Your free trial ends soon",
+   "body": "Dear Ms. Tanaka,\n\nYour free trial of BrightDesk Planner will end on May 12. During the trial, you created twelve projects and invited four team members, which suggests the software has been [191] for your team.\n\n[192]\n\nIf you choose a paid plan before May 12, you will receive a 20 percent discount on the first year. Your projects and files will be kept for thirty days after the trial ends, even if you decide not to [193] to a paid plan right away.\n\nTo compare plans, visit our Web site or reply to this e-mail. A member of our support team will be happy to answer any questions you may have about [194] plan is right for your team.\n\nBest regards,\nThe BrightDesk Team"
+  },
+  "p6_charity_run": {
+   "part": 6,
+   "type": "announcement",
+   "header": "Riverside Charity Run\nRegistration Now Open",
+   "body": "Registration for the annual Riverside Charity Run is now open. This year's event will be held on September 20, and all proceeds will go [195] the construction of a new community library.\n\n[196]\n\nParticipants may choose either a five-kilometer or a ten-kilometer course. Both courses start and finish at Riverside Park, where water and first-aid stations will be [197] along the route.\n\nEarly registration costs $25 and includes a T-shirt. After August 31, the fee will increase to $35, so runners are encouraged to sign up [198] to save money.\n\nWe look forward to seeing you at the starting line!"
+  },
+  "p6_appliance_warranty": {
+   "part": 6,
+   "type": "letter",
+   "header": "From: Northfield Appliances\nTo: Mr. Alvarez\nSubject: Register your new washing machine",
+   "body": "Dear Mr. Alvarez,\n\nThank you for purchasing a Northfield washing machine. To activate your three-year warranty, please register your product within thirty days of [199].\n\n[200]\n\nRegistration takes only a few minutes on our Web site. You will need the model number and serial number, both of which are printed on a label inside the door. Once registration is complete, you will receive a confirmation e-mail [201] your warranty number.\n\nIf your machine needs repair during the warranty period, labor and parts will be provided at no [202] to you.\n\nSincerely,\nNorthfield Appliances"
+  },
+  "p6_book_club": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Maple Street Book Club\nTo: Club Members\nSubject: October meeting moved to the library",
+   "body": "Dear Members,\n\nOur October meeting will be held at the public library instead of the community center, [203] is being repainted that week.\n\n[204]\n\nWe will discuss the novel we selected in September. If you have not finished reading it, do not worry; the discussion will focus mainly on the first half of the book. Members are welcome to bring a friend, but please let us know in advance so that we can prepare enough [205].\n\nThe meeting begins at 7 p.m. on October 14. We hope to see as many of you as [206] there.\n\nWarm regards,\nElena Brooks, Club Coordinator"
+  },
+  "p6_warehouse_safety": {
+   "part": 6,
+   "type": "memo",
+   "header": "To: All Warehouse Staff\nFrom: Operations Manager\nSubject: Required safety training",
+   "body": "All warehouse staff are required to attend a safety training session next month. The training will cover the proper use of lifting equipment and the procedures to follow [207] an emergency.\n\n[208]\n\nSessions will be offered on November 5, 12, and 19, each lasting about two hours. Please sign up for the session that best fits your schedule. Staff who completed the training last year do not need to attend again, [209] their certification has expired.\n\nAttendance will be recorded, and certificates will be issued to everyone who [210] the session.\n\nThank you for helping us keep the workplace safe."
+  },
+  "p6_flower_delivery": {
+   "part": 6,
+   "type": "email",
+   "header": "From: Petal & Stem Florist\nTo: Ms. Nguyen\nSubject: Your flower subscription",
+   "body": "Dear Ms. Nguyen,\n\nThank you for subscribing to our monthly flower delivery service. Your first arrangement will arrive on Friday, June 5, between 9 a.m. and noon. Each month, our florists select seasonal flowers and arrange them [211] to the preferences you indicated.\n\n[212]\n\nIf you will be away on a delivery day, you may pause your subscription or have the flowers sent to a different address. Please notify us at least three days [213] so that we can adjust the schedule.\n\nWe hope each delivery brightens your home. If an arrangement ever arrives in poor condition, contact us within 24 hours and we will send a [214] at no cost.\n\nWith appreciation,\nPetal & Stem Florist"
+  },
+  "p6_language_course": {
+   "part": 6,
+   "type": "announcement",
+   "header": "Hillcrest Language School\nSpring Course Enrollment",
+   "body": "Enrollment for spring language courses at Hillcrest Language School begins on February 1. Classes are available in Spanish, French, and German, at levels [215] from beginner to advanced.\n\n[216]\n\nEach course meets twice a week for ten weeks. Textbooks are included in the course fee, but students are expected to bring their own notebooks. Anyone who registers before February 15 will receive a discount, [217] the course has not already filled.\n\nTo enroll, complete the form on our Web site or visit the school office. If you are unsure which level is right for you, take our free online placement test, which takes about twenty minutes to [218]."
+  }
+ },
+ "passageTranslations": {
+  "p6_ferry_schedule": {
+   "sections": [
+    {
+     "header": "フェリー利用者の皆さまへのお知らせ\n件名: 朝の出発時刻の変更について",
+     "body": "乗客の皆さま\n\n4月6日から、Larkspur Island発の朝のフェリーは現在より15分早く出発します。乗り遅れないよう、出発の少なくとも20分前までにターミナルに[187]ください。\n\n[188]\n\n3月31日までに購入されたチケットは新しい時刻表でも[189]ですので、交換の必要はありません。荷物の手伝いが必要な乗客は、555-0142へ電話して[190]スタッフへご連絡ください。\n\nご理解ありがとうございます。\nHarborline Ferry Service"
+    }
+   ]
+  },
+  "p6_software_trial": {
+   "sections": [
+    {
+     "header": "差出人: BrightDesk Software\n宛先: Tanaka 様\n件名: 無料トライアルがまもなく終了します",
+     "body": "Tanaka 様\n\nBrightDesk Planner の無料トライアルは5月12日に終了します。トライアル期間中に12件のプロジェクトを作成し、4人のチームメンバーを招待されたことから、このソフトがチームにとって[191]ことがうかがえます。\n\n[192]\n\n5月12日までに有料プランを選ぶと、初年度20パーセントの割引を受けられます。有料プランへすぐに[193]しない場合でも、プロジェクトとファイルはトライアル終了後30日間保持されます。\n\nプランの比較は当社ウェブサイトをご覧いただくか、このメールへご返信ください。サポートチームが、どのプランがチームに合っているかについての[194]質問にも喜んでお答えします。\n\nよろしくお願いいたします。\nThe BrightDesk Team"
+    }
+   ]
+  },
+  "p6_charity_run": {
+   "sections": [
+    {
+     "header": "Riverside チャリティーラン\n参加申込受付中",
+     "body": "毎年恒例の Riverside チャリティーランの参加申込が始まりました。今年のイベントは9月20日に開催され、収益はすべて新しい地域図書館の建設に[195]ます。\n\n[196]\n\n参加者は5キロまたは10キロのコースを選べます。どちらのコースも Riverside Park を発着し、コース沿いには給水所と救護所が[197]ます。\n\n早期申込は25ドルでTシャツが含まれます。8月31日以降は料金が35ドルに上がるため、節約のために[198]申し込むことが推奨されます。\n\nスタートラインでお会いできるのを楽しみにしています！"
+    }
+   ]
+  },
+  "p6_appliance_warranty": {
+   "sections": [
+    {
+     "header": "差出人: Northfield Appliances\n宛先: Alvarez 様\n件名: 新しい洗濯機の登録について",
+     "body": "Alvarez 様\n\nNorthfield の洗濯機をご購入いただきありがとうございます。3年保証を有効にするため、[199]から30日以内に製品を登録してください。\n\n[200]\n\n登録は当社ウェブサイトで数分で完了します。型番と製造番号が必要で、どちらもドア内側のラベルに印刷されています。登録が完了すると、保証番号を[201]確認メールが届きます。\n\n保証期間中に修理が必要な場合、工賃と部品はお客様に[202]なしで提供されます。\n\nよろしくお願いいたします。\nNorthfield Appliances"
+    }
+   ]
+  },
+  "p6_book_club": {
+   "sections": [
+    {
+     "header": "差出人: Maple Street Book Club\n宛先: クラブメンバー\n件名: 10月の会合は図書館へ変更",
+     "body": "メンバーの皆さま\n\n10月の会合は、その週に塗装工事が行われる[203]ではなく、公共図書館で開催されます。\n\n[204]\n\n9月に選んだ小説について話し合います。読み終えていなくても心配いりません。議論は主に本の前半に焦点を当てます。友人を連れてきても構いませんが、十分な[205]を用意できるよう事前にお知らせください。\n\n会合は10月14日午後7時に始まります。[206]多くの方にお会いできることを願っています。\n\nよろしくお願いいたします。\nElena Brooks（クラブ担当）"
+    }
+   ]
+  },
+  "p6_warehouse_safety": {
+   "sections": [
+    {
+     "header": "宛先: 倉庫スタッフ全員\n差出人: 業務マネージャー\n件名: 必須の安全研修について",
+     "body": "倉庫スタッフ全員が、来月安全研修に参加する必要があります。研修では、荷役機器の正しい使い方と、緊急時に[207]手順を取り上げます。\n\n[208]\n\n研修は11月5日、12日、19日に実施され、各回約2時間です。ご自身の予定に最も合う回に申し込んでください。昨年研修を修了したスタッフは、資格が失効している[209]、再度参加する必要はありません。\n\n出席は記録され、研修を[210]全員に修了証が発行されます。\n\n職場の安全維持にご協力ありがとうございます。"
+    }
+   ]
+  },
+  "p6_flower_delivery": {
+   "sections": [
+    {
+     "header": "差出人: Petal & Stem Florist\n宛先: Nguyen 様\n件名: お花の定期便について",
+     "body": "Nguyen 様\n\n月1回のお花配達サービスにご登録いただきありがとうございます。最初のアレンジメントは6月5日金曜日の午前9時から正午の間に届きます。毎月、私たちのフローリストが季節の花を選び、お客様が示された好みに[211]アレンジします。\n\n[212]\n\n配達日に不在の場合は、定期便を一時停止したり、別の住所へ送ったりできます。スケジュールを調整できるよう、少なくとも3日[213]にお知らせください。\n\n各配達がお宅を明るくすることを願っています。アレンジメントが悪い状態で届いた場合は、24時間以内にご連絡いただければ、無料で[214]をお送りします。\n\n感謝を込めて\nPetal & Stem Florist"
+    }
+   ]
+  },
+  "p6_language_course": {
+   "sections": [
+    {
+     "header": "Hillcrest 語学学校\n春期コース申込案内",
+     "body": "Hillcrest 語学学校の春期語学コースの申込は2月1日に始まります。クラスはスペイン語、フランス語、ドイツ語で、初級から上級まで[215]レベルがあります。\n\n[216]\n\n各コースは週2回、10週間にわたって行われます。教科書は受講料に含まれますが、ノートは各自でご用意ください。2月15日前に申し込んだ方は、コースがすでに満員になっていない[217]、割引を受けられます。\n\n申し込むには、ウェブサイトのフォームに記入するか、学校の事務所へお越しください。どのレベルが合っているか分からない場合は、約20分で[218]無料のオンライン判定テストを受けてください。"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "p6-187",
+   "part": 6,
+   "passageId": "p6_ferry_schedule",
+   "blank": 187,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (187).",
+   "choices": [
+    "arrives",
+    "arriving",
+    "arrive",
+    "arrived"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-188",
+   "part": 6,
+   "passageId": "p6_ferry_schedule",
+   "blank": 188,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (188).",
+   "choices": [
+    "The evening ferry, however, will continue to operate on its current schedule.",
+    "Ferry tickets can also be purchased at the island gift shop.",
+    "Our ferries were first introduced more than thirty years ago.",
+    "Passengers are asked not to bring bicycles on board."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-189",
+   "part": 6,
+   "passageId": "p6_ferry_schedule",
+   "blank": 189,
+   "focus": "word form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (189).",
+   "choices": [
+    "validly",
+    "validity",
+    "validate",
+    "valid"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-190",
+   "part": 6,
+   "passageId": "p6_ferry_schedule",
+   "blank": 190,
+   "focus": "preposition",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (190).",
+   "choices": [
+    "on",
+    "in",
+    "at",
+    "by"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-191",
+   "part": 6,
+   "passageId": "p6_software_trial",
+   "blank": 191,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (191).",
+   "choices": [
+    "useless",
+    "useful",
+    "used",
+    "usual"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-192",
+   "part": 6,
+   "passageId": "p6_software_trial",
+   "blank": 192,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (192).",
+   "choices": [
+    "Our company was founded in a small office ten years ago.",
+    "Please remember to update your password regularly for security.",
+    "The software is also available in several other languages.",
+    "We hope you have enjoyed exploring its scheduling and reporting features."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-193",
+   "part": 6,
+   "passageId": "p6_software_trial",
+   "blank": 193,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (193).",
+   "choices": [
+    "subscribe",
+    "describe",
+    "prescribe",
+    "inscribe"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-194",
+   "part": 6,
+   "passageId": "p6_software_trial",
+   "blank": 194,
+   "focus": "grammar",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (194).",
+   "choices": [
+    "what",
+    "whose",
+    "which",
+    "whom"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-195",
+   "part": 6,
+   "passageId": "p6_charity_run",
+   "blank": 195,
+   "focus": "preposition",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (195).",
+   "choices": [
+    "against",
+    "beside",
+    "among",
+    "toward"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-196",
+   "part": 6,
+   "passageId": "p6_charity_run",
+   "blank": 196,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (196).",
+   "choices": [
+    "The park is closed to cars on weekday mornings.",
+    "Last year's run attracted more than eight hundred participants.",
+    "Running shoes should be replaced every few hundred kilometers.",
+    "A new bridge is being built across the river."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-197",
+   "part": 6,
+   "passageId": "p6_charity_run",
+   "blank": 197,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (197).",
+   "choices": [
+    "locating",
+    "location",
+    "located",
+    "locate"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-198",
+   "part": 6,
+   "passageId": "p6_charity_run",
+   "blank": 198,
+   "focus": "adverb",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (198).",
+   "choices": [
+    "earlier",
+    "early",
+    "earliest",
+    "earliness"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-199",
+   "part": 6,
+   "passageId": "p6_appliance_warranty",
+   "blank": 199,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (199).",
+   "choices": [
+    "purchase",
+    "purchaser",
+    "purchased",
+    "purchasing"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-200",
+   "part": 6,
+   "passageId": "p6_appliance_warranty",
+   "blank": 200,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (200).",
+   "choices": [
+    "Our washing machines are available in three colors.",
+    "Please keep the original box in case you move.",
+    "Registering also allows us to notify you quickly about safety updates.",
+    "The company store is open on Sundays."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-201",
+   "part": 6,
+   "passageId": "p6_appliance_warranty",
+   "blank": 201,
+   "focus": "participle",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (201).",
+   "choices": [
+    "contain",
+    "containing",
+    "contains",
+    "contained"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-202",
+   "part": 6,
+   "passageId": "p6_appliance_warranty",
+   "blank": 202,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (202).",
+   "choices": [
+    "chance",
+    "change",
+    "choice",
+    "charge"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-203",
+   "part": 6,
+   "passageId": "p6_book_club",
+   "blank": 203,
+   "focus": "relative pronoun",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (203).",
+   "choices": [
+    "who",
+    "which",
+    "whose",
+    "whom"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-204",
+   "part": 6,
+   "passageId": "p6_book_club",
+   "blank": 204,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (204).",
+   "choices": [
+    "The library has kindly reserved its reading room for us that evening.",
+    "Our club was founded by two neighbors in 2015.",
+    "Please return borrowed books to the front desk.",
+    "The community center offers yoga classes on Fridays."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-205",
+   "part": 6,
+   "passageId": "p6_book_club",
+   "blank": 205,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (205).",
+   "choices": [
+    "sheets",
+    "sights",
+    "sites",
+    "seats"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-206",
+   "part": 6,
+   "passageId": "p6_book_club",
+   "blank": 206,
+   "focus": "grammar",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (206).",
+   "choices": [
+    "possibly",
+    "possibility",
+    "possible",
+    "possibilities"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-207",
+   "part": 6,
+   "passageId": "p6_warehouse_safety",
+   "blank": 207,
+   "focus": "preposition",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (207).",
+   "choices": [
+    "in spite of",
+    "in front of",
+    "in case of",
+    "in charge of"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-208",
+   "part": 6,
+   "passageId": "p6_warehouse_safety",
+   "blank": 208,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (208).",
+   "choices": [
+    "The warehouse was expanded two years ago to store more goods.",
+    "Please park bicycles in the rack near the entrance.",
+    "The cafeteria menu changes every week.",
+    "New employees must complete the training before operating any machinery."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-209",
+   "part": 6,
+   "passageId": "p6_warehouse_safety",
+   "blank": 209,
+   "focus": "conjunction",
+   "skill": "grammar",
+   "difficulty": "hard",
+   "text": "Choose the best answer for blank (209).",
+   "choices": [
+    "because",
+    "unless",
+    "although",
+    "whereas"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-210",
+   "part": 6,
+   "passageId": "p6_warehouse_safety",
+   "blank": 210,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (210).",
+   "choices": [
+    "completes",
+    "complete",
+    "completing",
+    "completion"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-211",
+   "part": 6,
+   "passageId": "p6_flower_delivery",
+   "blank": 211,
+   "focus": "preposition",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (211).",
+   "choices": [
+    "owing",
+    "due",
+    "thanks",
+    "according"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-212",
+   "part": 6,
+   "passageId": "p6_flower_delivery",
+   "blank": 212,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (212).",
+   "choices": [
+    "Our shop also sells vases and greeting cards.",
+    "Flowers have been given as gifts for centuries.",
+    "A care card with instructions for keeping the flowers fresh is included in every box.",
+    "The shop will be closed during the last week of August."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p6-213",
+   "part": 6,
+   "passageId": "p6_flower_delivery",
+   "blank": 213,
+   "focus": "adverb",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (213).",
+   "choices": [
+    "ahead",
+    "ahead of",
+    "forward",
+    "beforehand of"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-214",
+   "part": 6,
+   "passageId": "p6_flower_delivery",
+   "blank": 214,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (214).",
+   "choices": [
+    "replace",
+    "replacement",
+    "replaced",
+    "replacing"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-215",
+   "part": 6,
+   "passageId": "p6_language_course",
+   "blank": 215,
+   "focus": "participle",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (215).",
+   "choices": [
+    "ranging",
+    "range",
+    "ranges",
+    "ranged"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p6-216",
+   "part": 6,
+   "passageId": "p6_language_course",
+   "blank": 216,
+   "focus": "sentence insertion",
+   "skill": "reading",
+   "difficulty": "medium",
+   "text": "Choose the best answer for blank (216).",
+   "choices": [
+    "The school building was renovated last summer.",
+    "Evening classes are offered for students who work during the day.",
+    "Please do not bring food into the classrooms.",
+    "Our teachers come from several different countries."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p6-217",
+   "part": 6,
+   "passageId": "p6_language_course",
+   "blank": 217,
+   "focus": "conjunction",
+   "skill": "grammar",
+   "difficulty": "hard",
+   "text": "Choose the best answer for blank (217).",
+   "choices": [
+    "despite",
+    "instead",
+    "otherwise",
+    "provided"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6-218",
+   "part": 6,
+   "passageId": "p6_language_course",
+   "blank": 218,
+   "focus": "verb form",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Choose the best answer for blank (218).",
+   "choices": [
+    "completes",
+    "completing",
+    "complete",
+    "completed"
+   ],
+   "answer": 2
+  }
+ ],
+ "translations": {
+  "p6-187": {
+   "text": "空欄(187)に最も適した語句を選んでください。",
+   "choices": [
+    "到着する（三単現）",
+    "到着している",
+    "到着する（原形）",
+    "到着した"
+   ],
+   "explanation": "please の後ろには動詞の原形が来るため arrive が正解。arrives は三単現、arriving は現在分詞、arrived は過去形で、いずれも please の直後には置けない。"
+  },
+  "p6-188": {
+   "text": "空欄(188)に最も適した語句を選んでください。",
+   "choices": [
+    "ただし、夕方のフェリーは現在の時刻表どおり運航を続けます。",
+    "フェリーのチケットは島の土産物店でも購入できます。",
+    "当社のフェリーは30年以上前に初めて導入されました。",
+    "乗客は自転車を持ち込まないようお願いします。"
+   ],
+   "explanation": "前段落は朝のフェリーの時刻変更、後段落はチケットの扱いを述べており、夕方の便は変更なしという対比の文が文脈に最も合う。土産物店・歴史・自転車の文は時刻変更の話題とつながらない。"
+  },
+  "p6-189": {
+   "text": "空欄(189)に最も適した語句を選んでください。",
+   "choices": [
+    "有効に",
+    "有効性",
+    "有効にする",
+    "有効な"
+   ],
+   "explanation": "remain の後ろには補語となる形容詞 valid が来るため正解。validly は副詞、validity は名詞、validate は動詞で、remain の補語にはならない。"
+  },
+  "p6-190": {
+   "text": "空欄(190)に最も適した語句を選んでください。",
+   "choices": [
+    "〜の上に",
+    "〜の中に（in advanceで「事前に」）",
+    "〜に",
+    "〜までに"
+   ],
+   "explanation": "「事前に」は in advance という決まった表現のため in が正解。on advance、at advance、by advance という言い方はない。"
+  },
+  "p6-191": {
+   "text": "空欄(191)に最も適した語句を選んでください。",
+   "choices": [
+    "役に立たない",
+    "役に立つ",
+    "中古の",
+    "いつもの"
+   ],
+   "explanation": "プロジェクトを作成しメンバーを招待したという文脈から「役に立っている」が自然で useful が正解。useless は意味が逆、used は「中古の」、usual は「いつもの」で文意に合わない。"
+  },
+  "p6-192": {
+   "text": "空欄(192)に最も適した語句を選んでください。",
+   "choices": [
+    "当社は10年前に小さなオフィスで設立されました。",
+    "セキュリティのため、パスワードを定期的に更新してください。",
+    "このソフトは他のいくつかの言語でも利用できます。",
+    "スケジュール管理やレポート機能をお試しいただけたなら幸いです。"
+   ],
+   "explanation": "前段落はトライアルの利用状況、後段落は有料プランの案内であり、機能を試せたかへの言及が橋渡しとして最も自然。設立経緯・パスワード・対応言語の文は前後の流れに合わない。"
+  },
+  "p6-193": {
+   "text": "空欄(193)に最も適した語句を選んでください。",
+   "choices": [
+    "加入する",
+    "説明する",
+    "処方する",
+    "刻む"
+   ],
+   "explanation": "有料プランに「加入する」は subscribe to が正しい表現。describe は「説明する」、prescribe は「処方する」、inscribe は「刻む」で、plan とは結びつかない。"
+  },
+  "p6-194": {
+   "text": "空欄(194)に最も適した語句を選んでください。",
+   "choices": [
+    "何",
+    "誰の",
+    "どちら・どの",
+    "誰を"
+   ],
+   "explanation": "「どのプランが合っているか」は選択を問う which plan が正解。what は単独では plan を修飾できず、whose は所有、whom は目的格でここでは使えない。"
+  },
+  "p6-195": {
+   "text": "空欄(195)に最も適した語句を選んでください。",
+   "choices": [
+    "〜に反して",
+    "〜のそばに",
+    "〜の間に",
+    "〜に向けて"
+   ],
+   "explanation": "proceeds go toward 〜 で「収益が〜に充てられる」という意味になり toward が正解。against は「反して」、beside は「そばに」、among は「〜の間に」で文意に合わない。"
+  },
+  "p6-196": {
+   "text": "空欄(196)に最も適した語句を選んでください。",
+   "choices": [
+    "その公園は平日の朝、車両通行止めです。",
+    "昨年の大会には800人を超える参加者が集まりました。",
+    "ランニングシューズは数百キロごとに交換すべきです。",
+    "川に新しい橋が建設されています。"
+   ],
+   "explanation": "開催案内の後に昨年の参加者数を紹介する文が、イベントの規模を伝える流れとして自然。通行止め・シューズ交換・橋の建設は申込案内と関係がない。"
+  },
+  "p6-197": {
+   "text": "空欄(197)に最も適した語句を選んでください。",
+   "choices": [
+    "設置している",
+    "場所",
+    "設置されている",
+    "設置する"
+   ],
+   "explanation": "will be の後ろには受動態の過去分詞 located が来て「設置される」という意味になる。locating は現在分詞、location は名詞、locate は原形で、be の後ろに置けない。"
+  },
+  "p6-198": {
+   "text": "空欄(198)に最も適した語句を選んでください。",
+   "choices": [
+    "より早く",
+    "早く",
+    "最も早く",
+    "早さ"
+   ],
+   "explanation": "料金が上がる前に、という比較の文脈では比較級 earlier が自然。early は原級で比較の含みが弱く、earliest は最上級、earliness は名詞で動詞を修飾できない。"
+  },
+  "p6-199": {
+   "text": "空欄(199)に最も適した語句を選んでください。",
+   "choices": [
+    "購入",
+    "購入者",
+    "購入した",
+    "購入している"
+   ],
+   "explanation": "within thirty days of purchase で「購入から30日以内」という定型表現になり purchase が正解。purchaser は「購入者」、purchased・purchasing は動詞形で of の後ろの名詞として不自然。"
+  },
+  "p6-200": {
+   "text": "空欄(200)に最も適した語句を選んでください。",
+   "choices": [
+    "当社の洗濯機は3色から選べます。",
+    "引っ越しに備えて元の箱を保管してください。",
+    "登録していただくと、安全に関するお知らせも迅速にお伝えできます。",
+    "直営店は日曜日も営業しています。"
+   ],
+   "explanation": "登録を促す段落の後で、登録の利点をさらに述べる文が流れに合う。色の種類・箱の保管・店舗営業時間は登録手続きの案内とつながらない。"
+  },
+  "p6-201": {
+   "text": "空欄(201)に最も適した語句を選んでください。",
+   "choices": [
+    "含む（原形）",
+    "含んでいる",
+    "含む（三単現）",
+    "含まれた"
+   ],
+   "explanation": "a confirmation e-mail containing your warranty number と現在分詞が名詞を後ろから修飾する形が正解。contain・contains は動詞のまま名詞の後ろに置けず、contained は「含まれた」という受け身の意味になる。"
+  },
+  "p6-202": {
+   "text": "空欄(202)に最も適した語句を選んでください。",
+   "choices": [
+    "機会",
+    "変化・お釣り",
+    "選択",
+    "料金"
+   ],
+   "explanation": "at no charge to you で「無料で」という決まった表現になり charge が正解。chance は「機会」、change は「変化」、choice は「選択」で文意に合わない。"
+  },
+  "p6-203": {
+   "text": "空欄(203)に最も適した語句を選んでください。",
+   "choices": [
+    "誰（人）",
+    "どちら・それ（物）",
+    "誰の",
+    "誰を"
+   ],
+   "explanation": "先行詞は the community center という物・場所で、主格の関係代名詞 which が正解。who・whom は人、whose は所有を表すため使えない。"
+  },
+  "p6-204": {
+   "text": "空欄(204)に最も適した語句を選んでください。",
+   "choices": [
+    "図書館はその晩、私たちのために閲覧室を予約してくださいました。",
+    "当クラブは2015年に近所の2人によって設立されました。",
+    "借りた本はフロントデスクへ返却してください。",
+    "コミュニティセンターでは金曜日にヨガ教室を開いています。"
+   ],
+   "explanation": "会場変更の連絡の後に、図書館の閲覧室を確保したという文が続くのが自然。クラブの設立年・本の返却・ヨガ教室は会合案内の流れに合わない。"
+  },
+  "p6-205": {
+   "text": "空欄(205)に最も適した語句を選んでください。",
+   "choices": [
+    "シーツ・用紙",
+    "景色",
+    "場所・サイト",
+    "座席"
+   ],
+   "explanation": "友人を連れてくる場合に用意するものは「座席」seats が正解。sheets は「用紙」、sights は「景色」、sites は「場所」で、prepare enough 〜 の文脈に合わない。"
+  },
+  "p6-206": {
+   "text": "空欄(206)に最も適した語句を選んでください。",
+   "choices": [
+    "おそらく",
+    "可能性",
+    "可能な",
+    "可能性（複数）"
+   ],
+   "explanation": "as many of you as possible で「できるだけ多くの方」という定型表現になり possible が正解。possibly は副詞、possibility・possibilities は名詞でこの形には入らない。"
+  },
+  "p6-207": {
+   "text": "空欄(207)に最も適した語句を選んでください。",
+   "choices": [
+    "〜にもかかわらず",
+    "〜の前に",
+    "〜の場合に",
+    "〜を担当して"
+   ],
+   "explanation": "緊急時の手順なので in case of an emergency（緊急の場合に）が正解。in spite of は「にもかかわらず」、in front of は「前に」、in charge of は「担当して」で文意に合わない。"
+  },
+  "p6-208": {
+   "text": "空欄(208)に最も適した語句を選んでください。",
+   "choices": [
+    "倉庫はより多くの商品を保管するため2年前に拡張されました。",
+    "自転車は入口近くのラックに停めてください。",
+    "食堂のメニューは毎週変わります。",
+    "新入社員は機械を操作する前に研修を修了しなければなりません。"
+   ],
+   "explanation": "研修の必須性を述べた段落の後で、新入社員への要件を補足する文が最も合う。倉庫拡張・駐輪・食堂メニューは安全研修の話題と関係がない。"
+  },
+  "p6-209": {
+   "text": "空欄(209)に最も適した語句を選んでください。",
+   "choices": [
+    "〜だから",
+    "〜でない限り",
+    "〜だけれども",
+    "〜である一方"
+   ],
+   "explanation": "「資格が失効している場合を除き、再参加不要」という条件を表す unless が正解。because は理由、although・whereas は対比を表し、文意が逆になる。"
+  },
+  "p6-210": {
+   "text": "空欄(210)に最も適した語句を選んでください。",
+   "choices": [
+    "修了する（三単現）",
+    "修了する（原形）",
+    "修了している",
+    "修了（名詞）"
+   ],
+   "explanation": "先行詞 everyone は単数扱いのため、関係代名詞節の動詞は三単現 completes が正解。complete は原形、completing は分詞、completion は名詞で述語にならない。"
+  },
+  "p6-211": {
+   "text": "空欄(211)に最も適した語句を選んでください。",
+   "choices": [
+    "〜のおかげで（owing to）",
+    "〜のため（due to）",
+    "〜のおかげで（thanks to）",
+    "〜に従って（according to）"
+   ],
+   "explanation": "according to the preferences で「好みに合わせて」という意味になり according が正解。owing to・due to・thanks to はいずれも理由を表し、好みへの適合を表さない。"
+  },
+  "p6-212": {
+   "text": "空欄(212)に最も適した語句を選んでください。",
+   "choices": [
+    "当店では花瓶やグリーティングカードも販売しています。",
+    "花は数世紀にわたり贈り物として贈られてきました。",
+    "花を新鮮に保つ方法を書いたケアカードが毎回箱に入っています。",
+    "当店は8月の最終週に休業します。"
+   ],
+   "explanation": "配達内容の説明の後で、同梱されるケアカードを紹介する文が流れに合う。花瓶の販売・花の歴史・休業案内は配達サービスの説明とつながらない。"
+  },
+  "p6-213": {
+   "text": "空欄(213)に最も適した語句を選んでください。",
+   "choices": [
+    "前もって",
+    "〜より先に",
+    "前方へ",
+    "（誤った形）"
+   ],
+   "explanation": "at least three days ahead で「少なくとも3日前もって」という表現になり ahead が正解。ahead of は後ろに名詞が必要、forward は方向を表し、beforehand of は存在しない形。"
+  },
+  "p6-214": {
+   "text": "空欄(214)に最も適した語句を選んでください。",
+   "choices": [
+    "交換する",
+    "代替品",
+    "交換された",
+    "交換している"
+   ],
+   "explanation": "send a replacement で「代替品を送る」という意味になり名詞 replacement が正解。replace は動詞、replaced・replacing は分詞で、a の後ろの名詞にならない。"
+  },
+  "p6-215": {
+   "text": "空欄(215)に最も適した語句を選んでください。",
+   "choices": [
+    "及んでいる",
+    "範囲（名詞・原形）",
+    "範囲に及ぶ（三単現）",
+    "及んだ"
+   ],
+   "explanation": "at levels ranging from beginner to advanced と現在分詞が levels を修飾する形が正解。range・ranges は動詞のまま名詞の後ろに置けず、ranged は過去分詞でこの慣用表現にならない。"
+  },
+  "p6-216": {
+   "text": "空欄(216)に最も適した語句を選んでください。",
+   "choices": [
+    "校舎は昨夏改装されました。",
+    "日中働く学生のために夜間クラスも用意されています。",
+    "教室に食べ物を持ち込まないでください。",
+    "当校の教師はさまざまな国出身です。"
+   ],
+   "explanation": "開講言語・レベルの紹介の後で、夜間クラスという受講形態の情報を加える文が自然。校舎改装・飲食禁止・教師の出身国は申込案内の流れに合わない。"
+  },
+  "p6-217": {
+   "text": "空欄(217)に最も適した語句を選んでください。",
+   "choices": [
+    "〜にもかかわらず",
+    "代わりに",
+    "さもなければ",
+    "〜という条件で"
+   ],
+   "explanation": "provided (that) 〜 で「〜という条件で」という意味になり、満員でないことが割引の条件である文意に合う。despite は前置詞、instead は副詞、otherwise は「さもなければ」で節をつなげない。"
+  },
+  "p6-218": {
+   "text": "空欄(218)に最も適した語句を選んでください。",
+   "choices": [
+    "完了する（三単現）",
+    "完了している",
+    "完了する（原形）",
+    "完了した"
+   ],
+   "explanation": "takes about twenty minutes to complete と不定詞 to の後ろには原形 complete が来る。completes は三単現、completing は分詞、completed は過去形で to の後ろに置けない。"
+  }
+ },
+ "explanations": {
+  "p6-187": "please の後ろには動詞の原形が来るため arrive が正解。arrives は三単現、arriving は現在分詞、arrived は過去形で、いずれも please の直後には置けない。",
+  "p6-188": "前段落は朝のフェリーの時刻変更、後段落はチケットの扱いを述べており、夕方の便は変更なしという対比の文が文脈に最も合う。土産物店・歴史・自転車の文は時刻変更の話題とつながらない。",
+  "p6-189": "remain の後ろには補語となる形容詞 valid が来るため正解。validly は副詞、validity は名詞、validate は動詞で、remain の補語にはならない。",
+  "p6-190": "「事前に」は in advance という決まった表現のため in が正解。on advance、at advance、by advance という言い方はない。",
+  "p6-191": "プロジェクトを作成しメンバーを招待したという文脈から「役に立っている」が自然で useful が正解。useless は意味が逆、used は「中古の」、usual は「いつもの」で文意に合わない。",
+  "p6-192": "前段落はトライアルの利用状況、後段落は有料プランの案内であり、機能を試せたかへの言及が橋渡しとして最も自然。設立経緯・パスワード・対応言語の文は前後の流れに合わない。",
+  "p6-193": "有料プランに「加入する」は subscribe to が正しい表現。describe は「説明する」、prescribe は「処方する」、inscribe は「刻む」で、plan とは結びつかない。",
+  "p6-194": "「どのプランが合っているか」は選択を問う which plan が正解。what は単独では plan を修飾できず、whose は所有、whom は目的格でここでは使えない。",
+  "p6-195": "proceeds go toward 〜 で「収益が〜に充てられる」という意味になり toward が正解。against は「反して」、beside は「そばに」、among は「〜の間に」で文意に合わない。",
+  "p6-196": "開催案内の後に昨年の参加者数を紹介する文が、イベントの規模を伝える流れとして自然。通行止め・シューズ交換・橋の建設は申込案内と関係がない。",
+  "p6-197": "will be の後ろには受動態の過去分詞 located が来て「設置される」という意味になる。locating は現在分詞、location は名詞、locate は原形で、be の後ろに置けない。",
+  "p6-198": "料金が上がる前に、という比較の文脈では比較級 earlier が自然。early は原級で比較の含みが弱く、earliest は最上級、earliness は名詞で動詞を修飾できない。",
+  "p6-199": "within thirty days of purchase で「購入から30日以内」という定型表現になり purchase が正解。purchaser は「購入者」、purchased・purchasing は動詞形で of の後ろの名詞として不自然。",
+  "p6-200": "登録を促す段落の後で、登録の利点をさらに述べる文が流れに合う。色の種類・箱の保管・店舗営業時間は登録手続きの案内とつながらない。",
+  "p6-201": "a confirmation e-mail containing your warranty number と現在分詞が名詞を後ろから修飾する形が正解。contain・contains は動詞のまま名詞の後ろに置けず、contained は「含まれた」という受け身の意味になる。",
+  "p6-202": "at no charge to you で「無料で」という決まった表現になり charge が正解。chance は「機会」、change は「変化」、choice は「選択」で文意に合わない。",
+  "p6-203": "先行詞は the community center という物・場所で、主格の関係代名詞 which が正解。who・whom は人、whose は所有を表すため使えない。",
+  "p6-204": "会場変更の連絡の後に、図書館の閲覧室を確保したという文が続くのが自然。クラブの設立年・本の返却・ヨガ教室は会合案内の流れに合わない。",
+  "p6-205": "友人を連れてくる場合に用意するものは「座席」seats が正解。sheets は「用紙」、sights は「景色」、sites は「場所」で、prepare enough 〜 の文脈に合わない。",
+  "p6-206": "as many of you as possible で「できるだけ多くの方」という定型表現になり possible が正解。possibly は副詞、possibility・possibilities は名詞でこの形には入らない。",
+  "p6-207": "緊急時の手順なので in case of an emergency（緊急の場合に）が正解。in spite of は「にもかかわらず」、in front of は「前に」、in charge of は「担当して」で文意に合わない。",
+  "p6-208": "研修の必須性を述べた段落の後で、新入社員への要件を補足する文が最も合う。倉庫拡張・駐輪・食堂メニューは安全研修の話題と関係がない。",
+  "p6-209": "「資格が失効している場合を除き、再参加不要」という条件を表す unless が正解。because は理由、although・whereas は対比を表し、文意が逆になる。",
+  "p6-210": "先行詞 everyone は単数扱いのため、関係代名詞節の動詞は三単現 completes が正解。complete は原形、completing は分詞、completion は名詞で述語にならない。",
+  "p6-211": "according to the preferences で「好みに合わせて」という意味になり according が正解。owing to・due to・thanks to はいずれも理由を表し、好みへの適合を表さない。",
+  "p6-212": "配達内容の説明の後で、同梱されるケアカードを紹介する文が流れに合う。花瓶の販売・花の歴史・休業案内は配達サービスの説明とつながらない。",
+  "p6-213": "at least three days ahead で「少なくとも3日前もって」という表現になり ahead が正解。ahead of は後ろに名詞が必要、forward は方向を表し、beforehand of は存在しない形。",
+  "p6-214": "send a replacement で「代替品を送る」という意味になり名詞 replacement が正解。replace は動詞、replaced・replacing は分詞で、a の後ろの名詞にならない。",
+  "p6-215": "at levels ranging from beginner to advanced と現在分詞が levels を修飾する形が正解。range・ranges は動詞のまま名詞の後ろに置けず、ranged は過去分詞でこの慣用表現にならない。",
+  "p6-216": "開講言語・レベルの紹介の後で、夜間クラスという受講形態の情報を加える文が自然。校舎改装・飲食禁止・教師の出身国は申込案内の流れに合わない。",
+  "p6-217": "provided (that) 〜 で「〜という条件で」という意味になり、満員でないことが割引の条件である文意に合う。despite は前置詞、instead は副詞、otherwise は「さもなければ」で節をつなげない。",
+  "p6-218": "takes about twenty minutes to complete と不定詞 to の後ろには原形 complete が来る。completes は三単現、completing は分詞、completed は過去形で to の後ろに置けない。"
+ }
+}

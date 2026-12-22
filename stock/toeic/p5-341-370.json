@@ -1,0 +1,795 @@
+{
+ "meta": {
+  "part": 5,
+  "ids": "p5-341..p5-370",
+  "count": 30,
+  "created": "2026-12-19",
+  "note": "TOEIC Part 5 stock; not for production without leader instruction"
+ },
+ "questions": [
+  {
+   "id": "p5-341",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "The tour guide spoke in a ___ voice so that everyone at the back of the group could hear her.",
+   "choices": [
+    "clear",
+    "clearly",
+    "clarity",
+    "clearing"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-342",
+   "part": 5,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "The library will remain open ___ midnight during the examination period.",
+   "choices": [
+    "at",
+    "until",
+    "since",
+    "from"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-343",
+   "part": 5,
+   "focus": "collocations",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The bakery decided to ___ a new line of whole-grain breads this spring.",
+   "choices": [
+    "inform",
+    "announce to",
+    "introduce",
+    "explain"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-344",
+   "part": 5,
+   "focus": "relative pronouns",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The engineer ___ design won the award will lead the next project.",
+   "choices": [
+    "who",
+    "whom",
+    "which",
+    "whose"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-345",
+   "part": 5,
+   "focus": "comparatives",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "The revised schedule is ___ than the original one because it allows longer breaks.",
+   "choices": [
+    "practical",
+    "more practical",
+    "most practical",
+    "practically"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-346",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "Passengers whose flights were canceled were offered a full ___ of their ticket price.",
+   "choices": [
+    "discount",
+    "receipt",
+    "refund",
+    "deposit"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-347",
+   "part": 5,
+   "focus": "passive voice",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The old bridge ___ last year after engineers found serious cracks in its supports.",
+   "choices": [
+    "closed",
+    "closes",
+    "closing",
+    "was closed"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-348",
+   "part": 5,
+   "focus": "conjunctions",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "___ the restaurant was fully booked, the host found a small table for us near the window.",
+   "choices": [
+    "Although",
+    "Because",
+    "Despite",
+    "Unless"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-349",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Please submit your ___ for travel expenses by the end of the month.",
+   "choices": [
+    "reimburse",
+    "reimbursed",
+    "reimbursement",
+    "reimbursing"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-350",
+   "part": 5,
+   "focus": "adverbs",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "The technician inspected the machine ___ to identify the source of the unusual noise.",
+   "choices": [
+    "thorough",
+    "thoroughness",
+    "more thorough",
+    "thoroughly"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-351",
+   "part": 5,
+   "focus": "infinitives",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The city council voted ___ the community center instead of building a new one.",
+   "choices": [
+    "to renovate",
+    "renovating",
+    "renovated",
+    "renovate"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-352",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "All visitors must sign in at the front desk and wear a ___ while inside the office building.",
+   "choices": [
+    "ticket",
+    "badge",
+    "uniform",
+    "helmet"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-353",
+   "part": 5,
+   "focus": "subject-verb agreement",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Each of the cabins at the lakeside resort ___ a private deck overlooking the water.",
+   "choices": [
+    "have",
+    "to have",
+    "having",
+    "has"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-354",
+   "part": 5,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "The charity walk will take place ___ the river, starting at the central park.",
+   "choices": [
+    "along",
+    "between",
+    "among",
+    "throughout"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-355",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "hard",
+   "text": "The new manager is known for her ___ approach, carefully weighing every option before deciding.",
+   "choices": [
+    "careless",
+    "cautious",
+    "hasty",
+    "random"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-356",
+   "part": 5,
+   "focus": "conditionals",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "If the weather improves tomorrow, the farmers market ___ outdoors as planned.",
+   "choices": [
+    "would be held",
+    "held",
+    "will be held",
+    "holds"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-357",
+   "part": 5,
+   "focus": "gerunds",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The physiotherapist recommended ___ gently every morning to ease the stiffness in her shoulders.",
+   "choices": [
+    "stretching",
+    "stretch",
+    "stretched",
+    "to stretch"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-358",
+   "part": 5,
+   "focus": "collocations",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The hotel's new website allows guests to make reservations ___ advance without paying a fee.",
+   "choices": [
+    "on",
+    "in",
+    "at",
+    "by"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-359",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The annual festival attracts thousands of visitors and ___ significantly to the local economy.",
+   "choices": [
+    "supplies",
+    "donates",
+    "contributes",
+    "provides"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-360",
+   "part": 5,
+   "focus": "pronouns",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "The two departments will share ___ new office space on the fifth floor.",
+   "choices": [
+    "they",
+    "them",
+    "theirs",
+    "their"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-361",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "hard",
+   "text": "After months of negotiation, the two companies finally reached an ___ on the terms of the merger.",
+   "choices": [
+    "argument",
+    "agreement",
+    "appointment",
+    "announcement"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-362",
+   "part": 5,
+   "focus": "tense",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Mr. Park ___ for the company since 2015 and now manages the sales division.",
+   "choices": [
+    "worked",
+    "work",
+    "has worked",
+    "working"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-363",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The museum's new exhibition features photographs ___ the history of the harbor town.",
+   "choices": [
+    "document",
+    "documented by",
+    "documents",
+    "documenting"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-364",
+   "part": 5,
+   "focus": "prepositions",
+   "skill": "grammar",
+   "difficulty": "easy",
+   "text": "Employees are entitled ___ two weeks of paid leave after their first year of service.",
+   "choices": [
+    "to",
+    "with",
+    "for",
+    "of"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-365",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The committee postponed its decision because it needed more ___ about the project's costs.",
+   "choices": [
+    "inform",
+    "informations",
+    "information",
+    "informative"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p5-366",
+   "part": 5,
+   "focus": "transition words",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The train was delayed by heavy snow. ___, many passengers missed their connecting flights.",
+   "choices": [
+    "Nevertheless",
+    "For example",
+    "In contrast",
+    "As a result"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-367",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Thanks to the ___ map provided at the entrance, visitors rarely get lost in the botanical garden.",
+   "choices": [
+    "detailed",
+    "detail",
+    "details",
+    "detailing"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p5-368",
+   "part": 5,
+   "focus": "modals",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "Visitors ___ bring large bags into the gallery, as such items are strictly prohibited.",
+   "choices": [
+    "need not",
+    "must not",
+    "may",
+    "can"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p5-369",
+   "part": 5,
+   "focus": "vocabulary",
+   "skill": "vocabulary",
+   "difficulty": "medium",
+   "text": "The small café ___ its beans from a local roaster and bakes its bread fresh every morning.",
+   "choices": [
+    "exports",
+    "sells",
+    "delivers",
+    "sources"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5-370",
+   "part": 5,
+   "focus": "word forms",
+   "skill": "grammar",
+   "difficulty": "medium",
+   "text": "The board expressed its ___ for the volunteers who organized the charity concert.",
+   "choices": [
+    "appreciative",
+    "appreciatively",
+    "appreciation",
+    "appreciates"
+   ],
+   "answer": 2
+  }
+ ],
+ "translations": {
+  "p5-341": {
+   "text": "ツアーガイドは、グループの後ろの全員に聞こえるよう、＿＿＿＿声で話した。",
+   "choices": [
+    "明確な",
+    "明確に",
+    "明確さ",
+    "片付けている"
+   ],
+   "explanation": "空所は名詞 voice を修飾する形容詞の位置なので clear が正解。clearly は副詞、clarity は名詞、clearing は動名詞・現在分詞で、ここには入らない。"
+  },
+  "p5-342": {
+   "text": "その図書館は、試験期間中は真夜中＿＿＿＿開館している。",
+   "choices": [
+    "〜に（時刻）",
+    "〜まで",
+    "〜以来",
+    "〜から"
+   ],
+   "explanation": "remain open until midnight で「真夜中まで開いている」となり until が正解。at は一点の時刻、since は起点からの継続、from は起点を示すが、ここでは終点が必要。"
+  },
+  "p5-343": {
+   "text": "そのパン店は、この春に全粒粉パンの新シリーズを＿＿＿＿ことに決めた。",
+   "choices": [
+    "知らせる",
+    "〜に知らせる",
+    "発売する・導入する",
+    "説明する"
+   ],
+   "explanation": "introduce a new line は「新シリーズを発売する」という定番の組み合わせ。announce to は目的語の取り方が合わず、inform は人を目的語に取り、explain は商品の発売を表さない。"
+  },
+  "p5-344": {
+   "text": "＿＿＿＿設計が賞を受賞したエンジニアが、次のプロジェクトを率いる。",
+   "choices": [
+    "〜する人（主格）",
+    "〜する人（目的格）",
+    "〜する物",
+    "〜の（所有格）"
+   ],
+   "explanation": "後ろに名詞 design が続き「その人の設計」という所有関係になるため whose が正解。who・whom は直後に動詞が来る形、which は物が先行詞の場合に使う。"
+  },
+  "p5-345": {
+   "text": "改訂されたスケジュールは、休憩が長く取れるため、元のものより＿＿＿＿。",
+   "choices": [
+    "実用的な",
+    "より実用的な",
+    "最も実用的な",
+    "事実上"
+   ],
+   "explanation": "後ろに than があるため比較級 more practical が正解。practical は原級、most practical は最上級、practically は副詞で比較の形にならない。"
+  },
+  "p5-346": {
+   "text": "フライトが欠航した乗客には、チケット代の全額＿＿＿＿が提示された。",
+   "choices": [
+    "割引",
+    "領収書",
+    "払い戻し",
+    "預かり金"
+   ],
+   "explanation": "欠航時にチケット代が返されるのは refund（払い戻し）。receipt は領収書、discount は値引き、deposit は預かり金で、文意に合わない。"
+  },
+  "p5-347": {
+   "text": "その古い橋は、技術者が支柱に深刻なひびを見つけたため、昨年＿＿＿＿。",
+   "choices": [
+    "閉めた",
+    "閉める",
+    "閉めている",
+    "閉鎖された"
+   ],
+   "explanation": "主語 the old bridge は「閉鎖される」側で、last year と過去の出来事なので was closed が正解。closed は他動詞として目的語が必要、closing・closes は時制・態が合わない。"
+  },
+  "p5-348": {
+   "text": "そのレストランは満席だった＿＿＿＿、案内係は窓際の小さなテーブルを用意してくれた。",
+   "choices": [
+    "〜だけれども",
+    "〜なので",
+    "〜にもかかわらず（前置詞）",
+    "〜でなければ"
+   ],
+   "explanation": "後ろに主語＋動詞の節が続くため接続詞 Although が正解。Despite は前置詞で節を取れず、Because は理由、Unless は条件を表し、逆接の文意に合わない。"
+  },
+  "p5-349": {
+   "text": "月末までに、出張費の＿＿＿＿を提出してください。",
+   "choices": [
+    "払い戻す",
+    "払い戻された",
+    "払い戻し請求",
+    "払い戻している"
+   ],
+   "explanation": "your の後ろは名詞の位置なので reimbursement が正解。reimburse は動詞、reimbursed・reimbursing は動詞の活用形で名詞の位置に入らない。"
+  },
+  "p5-350": {
+   "text": "技術者は、異常な音の原因を特定するため、機械を＿＿＿＿点検した。",
+   "choices": [
+    "徹底的な",
+    "徹底さ",
+    "より徹底的な",
+    "徹底的に"
+   ],
+   "explanation": "動詞 inspected を修飾するのは副詞 thoroughly。thorough・more thorough は形容詞、thoroughness は名詞で、動詞を修飾できない。"
+  },
+  "p5-351": {
+   "text": "市議会は、新しい施設を建てるのではなく、コミュニティセンターを＿＿＿＿ことに投票で決めた。",
+   "choices": [
+    "改修すること",
+    "改修している",
+    "改修された",
+    "改修する（原形）"
+   ],
+   "explanation": "vote to do で「〜することに決める」という形になるため to renovate が正解。renovate 単独・renovating・renovated は vote の後ろに直接置けない。"
+  },
+  "p5-352": {
+   "text": "すべての訪問者は、受付で記名し、オフィスビル内では＿＿＿＿を着用しなければならない。",
+   "choices": [
+    "チケット",
+    "バッジ",
+    "制服",
+    "ヘルメット"
+   ],
+   "explanation": "訪問者が身分を示すために着けるのは badge。ticket は入場券、uniform は制服、helmet は安全帽で、受付で記名する流れに合うのはバッジ。"
+  },
+  "p5-353": {
+   "text": "湖畔リゾートの各コテージには、水辺を見渡せる専用デッキが＿＿＿＿。",
+   "choices": [
+    "ある（複数）",
+    "持つこと",
+    "持っている（分詞）",
+    "ある（単数）"
+   ],
+   "explanation": "主語は Each（単数）で、of the cabins は修飾部分なので has が正解。have は複数主語用、having・to have は述語にならない。"
+  },
+  "p5-354": {
+   "text": "チャリティーウォークは、中央公園を出発し、川＿＿＿＿行われる。",
+   "choices": [
+    "〜に沿って",
+    "〜の間に（2つ）",
+    "〜の中で（多数）",
+    "〜の至る所で"
+   ],
+   "explanation": "川に沿って歩くので along the river が正解。between は2つの間、among は多数の中、throughout は全域にわたる意味で合わない。"
+  },
+  "p5-355": {
+   "text": "新しいマネージャーは、決定前にあらゆる選択肢を慎重に検討する＿＿＿＿姿勢で知られている。",
+   "choices": [
+    "不注意な",
+    "慎重な",
+    "性急な",
+    "でたらめな"
+   ],
+   "explanation": "carefully weighing every option（慎重に検討する）と合うのは cautious（慎重な）。careless・hasty・random はいずれも反対の意味になる。"
+  },
+  "p5-356": {
+   "text": "明日天気が回復すれば、農産物市場は予定どおり屋外で＿＿＿＿。",
+   "choices": [
+    "開催されるだろう（誤形）",
+    "開催した",
+    "開催される",
+    "昨日開催する"
+   ],
+   "explanation": "If 節が現在形（improves）の条件文では、帰結は will ＋動詞の原形で、受動態 will be held が正解。would be held は仮定法の形で現在の条件文に合わず、held・holds は時制が合わない。"
+  },
+  "p5-357": {
+   "text": "理学療法士は、肩のこりを和らげるため、毎朝軽く＿＿＿＿ことを勧めた。",
+   "choices": [
+    "ストレッチすること",
+    "伸ばす（原形）",
+    "伸ばされた",
+    "伸ばすこと（不定詞）"
+   ],
+   "explanation": "recommend は目的語に動名詞を取るため stretching が正解。stretch・stretched は形が合わず、recommend to do の形は使わない。"
+  },
+  "p5-358": {
+   "text": "そのホテルの新しいウェブサイトでは、宿泊客が手数料なしで＿＿＿＿予約できる。",
+   "choices": [
+    "〜の上に",
+    "〜に（in advance）",
+    "〜に（場所）",
+    "〜までに"
+   ],
+   "explanation": "in advance は「事前に」という熟語で、make reservations in advance が正解。on・at・by advance という組み合わせはない。"
+  },
+  "p5-359": {
+   "text": "その年次祭りは数千人の訪問者を集め、地元経済に大きく＿＿＿＿。",
+   "choices": [
+    "供給する",
+    "寄付する",
+    "貢献する",
+    "提供する"
+   ],
+   "explanation": "contribute to 〜 で「〜に貢献する」となり文意に合う。donate は寄付する対象を目的語に取り、supply・provide は物を提供する意味で to the economy と合わない。"
+  },
+  "p5-360": {
+   "text": "2つの部門は、5階の＿＿＿＿新しいオフィススペースを共有する。",
+   "choices": [
+    "彼らは",
+    "彼らを",
+    "彼らのもの",
+    "彼らの"
+   ],
+   "explanation": "名詞 office space の前は所有格 their が正解。they は主格、them は目的格、theirs は所有代名詞で名詞の前には置けない。"
+  },
+  "p5-361": {
+   "text": "数か月の交渉の末、2社はついに合併条件について＿＿＿＿に達した。",
+   "choices": [
+    "議論・口論",
+    "合意",
+    "約束・予約",
+    "発表"
+   ],
+   "explanation": "reach an agreement on 〜 で「〜について合意に達する」。argument は議論、appointment は約束、announcement は発表で、reach との組み合わせ・文意に合わない。"
+  },
+  "p5-362": {
+   "text": "パーク氏は2015年以来その会社で＿＿＿＿、現在は営業部門を統括している。",
+   "choices": [
+    "昨日働く",
+    "働く（複数形）",
+    "働いてきた",
+    "働いている（単独）"
+   ],
+   "explanation": "since 2015 と継続を表すため現在完了 has worked が正解。worked は since 2015 の継続を表せず、work は主語と一致せず、working 単独では述語にならない。"
+  },
+  "p5-363": {
+   "text": "その博物館の新しい展示では、港町の歴史を＿＿＿＿写真が紹介されている。",
+   "choices": [
+    "記録する（原形）",
+    "〜によって記録された",
+    "記録する（動詞）",
+    "記録した（現在分詞）"
+   ],
+   "explanation": "photographs を後ろから修飾する分詞 documenting（〜を記録した）が正解。documented by は行為者が必要で目的語を取れず、documents・document は動詞で名詞を修飾できない。"
+  },
+  "p5-364": {
+   "text": "従業員は、勤続1年後に2週間の有給休暇を＿＿＿＿権利がある。",
+   "choices": [
+    "〜への（権利）",
+    "〜と一緒に",
+    "〜のために",
+    "〜の"
+   ],
+   "explanation": "be entitled to 〜 で「〜の権利がある」という定型表現。for・with・of ではこの意味にならない。"
+  },
+  "p5-365": {
+   "text": "委員会は、プロジェクト費用についてのさらなる＿＿＿＿が必要だったため、決定を延期した。",
+   "choices": [
+    "知らせる",
+    "情報（複数形・誤り）",
+    "情報",
+    "有益な"
+   ],
+   "explanation": "more の後ろは名詞で、information は不可算名詞なので複数形にしない。informations は誤形、inform は動詞、informative は形容詞。"
+  },
+  "p5-366": {
+   "text": "列車は大雪で遅れた。＿＿＿＿、多くの乗客が乗り継ぎ便に乗り遅れた。",
+   "choices": [
+    "それにもかかわらず",
+    "例えば",
+    "対照的に",
+    "その結果"
+   ],
+   "explanation": "遅延が原因で乗り遅れたという因果関係なので As a result が正解。Nevertheless は逆接、In contrast は対比、For example は例示で合わない。"
+  },
+  "p5-367": {
+   "text": "入口で配られる＿＿＿＿地図のおかげで、訪問者が植物園で迷うことはめったにない。",
+   "choices": [
+    "詳細な",
+    "詳細",
+    "詳細（複数）",
+    "詳しく述べている"
+   ],
+   "explanation": "名詞 map を修飾する形容詞 detailed が正解。detail・details は名詞、detailing は分詞で目的語が必要となり、ここには入らない。"
+  },
+  "p5-368": {
+   "text": "そのような荷物は厳しく禁止されているため、訪問者は大きなバッグをギャラリーに＿＿＿＿。",
+   "choices": [
+    "持ち込む必要はない",
+    "持ち込んではならない",
+    "持ち込んでもよい",
+    "持ち込むことができる"
+   ],
+   "explanation": "strictly prohibited（厳しく禁止）と合うのは must not（〜してはならない）。need not は「しなくてよい」、may・can は許可・可能を表し、禁止の文意と矛盾する。"
+  },
+  "p5-369": {
+   "text": "その小さなカフェは、地元の焙煎業者から豆を＿＿＿＿、毎朝パンを焼いている。",
+   "choices": [
+    "輸出している",
+    "売っている",
+    "配達している",
+    "仕入れている"
+   ],
+   "explanation": "source 〜 from ... で「〜を…から仕入れる」となり文意に合う。sells・delivers・exports はいずれも豆を出す側の行為で、from a local roaster と方向が合わない。"
+  },
+  "p5-370": {
+   "text": "理事会は、チャリティーコンサートを企画したボランティアへの＿＿＿＿を表した。",
+   "choices": [
+    "感謝している",
+    "感謝して",
+    "感謝の気持ち",
+    "感謝する"
+   ],
+   "explanation": "its の後ろは名詞の位置で、express one's appreciation for 〜 が定型。appreciative は形容詞、appreciatively は副詞、appreciates は動詞で名詞の位置に入らない。"
+  }
+ },
+ "explanations": {
+  "p5-341": "空所は名詞 voice を修飾する形容詞の位置なので clear が正解。clearly は副詞、clarity は名詞、clearing は動名詞・現在分詞で、ここには入らない。",
+  "p5-342": "remain open until midnight で「真夜中まで開いている」となり until が正解。at は一点の時刻、since は起点からの継続、from は起点を示すが、ここでは終点が必要。",
+  "p5-343": "introduce a new line は「新シリーズを発売する」という定番の組み合わせ。announce to は目的語の取り方が合わず、inform は人を目的語に取り、explain は商品の発売を表さない。",
+  "p5-344": "後ろに名詞 design が続き「その人の設計」という所有関係になるため whose が正解。who・whom は直後に動詞が来る形、which は物が先行詞の場合に使う。",
+  "p5-345": "後ろに than があるため比較級 more practical が正解。practical は原級、most practical は最上級、practically は副詞で比較の形にならない。",
+  "p5-346": "欠航時にチケット代が返されるのは refund（払い戻し）。receipt は領収書、discount は値引き、deposit は預かり金で、文意に合わない。",
+  "p5-347": "主語 the old bridge は「閉鎖される」側で、last year と過去の出来事なので was closed が正解。closed は他動詞として目的語が必要、closing・closes は時制・態が合わない。",
+  "p5-348": "後ろに主語＋動詞の節が続くため接続詞 Although が正解。Despite は前置詞で節を取れず、Because は理由、Unless は条件を表し、逆接の文意に合わない。",
+  "p5-349": "your の後ろは名詞の位置なので reimbursement が正解。reimburse は動詞、reimbursed・reimbursing は動詞の活用形で名詞の位置に入らない。",
+  "p5-350": "動詞 inspected を修飾するのは副詞 thoroughly。thorough・more thorough は形容詞、thoroughness は名詞で、動詞を修飾できない。",
+  "p5-351": "vote to do で「〜することに決める」という形になるため to renovate が正解。renovate 単独・renovating・renovated は vote の後ろに直接置けない。",
+  "p5-352": "訪問者が身分を示すために着けるのは badge。ticket は入場券、uniform は制服、helmet は安全帽で、受付で記名する流れに合うのはバッジ。",
+  "p5-353": "主語は Each（単数）で、of the cabins は修飾部分なので has が正解。have は複数主語用、having・to have は述語にならない。",
+  "p5-354": "川に沿って歩くので along the river が正解。between は2つの間、among は多数の中、throughout は全域にわたる意味で合わない。",
+  "p5-355": "carefully weighing every option（慎重に検討する）と合うのは cautious（慎重な）。careless・hasty・random はいずれも反対の意味になる。",
+  "p5-356": "If 節が現在形（improves）の条件文では、帰結は will ＋動詞の原形で、受動態 will be held が正解。would be held は仮定法の形で現在の条件文に合わず、held・holds は時制が合わない。",
+  "p5-357": "recommend は目的語に動名詞を取るため stretching が正解。stretch・stretched は形が合わず、recommend to do の形は使わない。",
+  "p5-358": "in advance は「事前に」という熟語で、make reservations in advance が正解。on・at・by advance という組み合わせはない。",
+  "p5-359": "contribute to 〜 で「〜に貢献する」となり文意に合う。donate は寄付する対象を目的語に取り、supply・provide は物を提供する意味で to the economy と合わない。",
+  "p5-360": "名詞 office space の前は所有格 their が正解。they は主格、them は目的格、theirs は所有代名詞で名詞の前には置けない。",
+  "p5-361": "reach an agreement on 〜 で「〜について合意に達する」。argument は議論、appointment は約束、announcement は発表で、reach との組み合わせ・文意に合わない。",
+  "p5-362": "since 2015 と継続を表すため現在完了 has worked が正解。worked は since 2015 の継続を表せず、work は主語と一致せず、working 単独では述語にならない。",
+  "p5-363": "photographs を後ろから修飾する分詞 documenting（〜を記録した）が正解。documented by は行為者が必要で目的語を取れず、documents・document は動詞で名詞を修飾できない。",
+  "p5-364": "be entitled to 〜 で「〜の権利がある」という定型表現。for・with・of ではこの意味にならない。",
+  "p5-365": "more の後ろは名詞で、information は不可算名詞なので複数形にしない。informations は誤形、inform は動詞、informative は形容詞。",
+  "p5-366": "遅延が原因で乗り遅れたという因果関係なので As a result が正解。Nevertheless は逆接、In contrast は対比、For example は例示で合わない。",
+  "p5-367": "名詞 map を修飾する形容詞 detailed が正解。detail・details は名詞、detailing は分詞で目的語が必要となり、ここには入らない。",
+  "p5-368": "strictly prohibited（厳しく禁止）と合うのは must not（〜してはならない）。need not は「しなくてよい」、may・can は許可・可能を表し、禁止の文意と矛盾する。",
+  "p5-369": "source 〜 from ... で「〜を…から仕入れる」となり文意に合う。sells・delivers・exports はいずれも豆を出す側の行為で、from a local roaster と方向が合わない。",
+  "p5-370": "its の後ろは名詞の位置で、express one's appreciation for 〜 が定型。appreciative は形容詞、appreciatively は副詞、appreciates は動詞で名詞の位置に入らない。"
+ }
+}
