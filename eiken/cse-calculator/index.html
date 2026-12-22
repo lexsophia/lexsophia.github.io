@@ -490,7 +490,11 @@
     num.addEventListener('input', function () {
       // Keep the last accepted count while the user replaces an entry.
       if (num.value === '') return;
-      rng.value = Math.trunc(num.valueAsNumber);
+      if (!num.validity.valid || !Number.isInteger(num.valueAsNumber)) {
+        num.value = rng.value;
+        return;
+      }
+      rng.value = num.value;
       update();
     });
   });
