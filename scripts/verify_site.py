@@ -155,16 +155,36 @@ class PageMarkup(HTMLParser):
         super().__init__()
         self.noindex = False
         self.redirect = False
+        self.links = []
+        self.base = None
 
     def handle_starttag(self, tag, attrs):
-        if tag != "meta":
+        if tag not in ("meta", "a", "area", "base"):
             return
         values = {k: v or "" for k, v in attrs}
+        if tag == "base" and self.base is None:
+            self.base = values.get("href")
+        if tag in ("a", "area") and values.get("href"):
+            self.links.append((self.getpos()[0], values["href"].strip()))
+        if tag != "meta":
+            return
         content = values.get("content", "").lower()
         if values.get("name", "").strip().lower() == "robots":
             self.noindex |= "noindex" in re.split(r"[,\s]+", content)
         if values.get("http-equiv", "").strip().lower() == "refresh":
             self.redirect |= bool(re.search(r";\s*url\s*=", content))
+
+    def missing_slashes(self, source, pages):
+        """Report only links to known directory pages, never files or external URLs."""
+        base = urljoin(SITE + source, self.base or "")
+        for line, href in self.links:
+            if not href or href.startswith(("#", "?")):
+                continue
+            target = urlsplit(urljoin(base, href))
+            if target.scheme not in ("http", "https") or target.hostname != "mylexsophia.com":
+                continue
+            if target.path and not target.path.endswith("/") and target.path + "/" in pages:
+                yield source, line, target.path
 
 
 def check_index_coverage(indexable, sm_locs):
@@ -194,6 +214,7 @@ def verify_seo() -> None:
         pages[url_path] = p
         inlinks[url_path] = 0
 
+    slash_issues = []
     indexable = set()
     titles = {}
     descs = {}
@@ -203,6 +224,7 @@ def verify_seo() -> None:
         markup = PageMarkup()
         markup.feed(s)
         markup.close()
+        slash_issues.extend(markup.missing_slashes(url_path, pages))
         full_url = SITE + url_path
         # Existing policy excludes only explicit noindex. Exercises remain public.
         if not markup.noindex:
@@ -309,6 +331,18 @@ def verify_seo() -> None:
             check(d not in descs, f"Duplicate meta description in {rel} and {descs.get(d)}")
             descs[d] = rel
 
+    # Also check standalone documents such as 404.html without indexing them.
+    for p in sorted(ROOT.rglob("*.html")):
+        if p.name == "index.html" or ".git" in p.parts:
+            continue
+        markup = PageMarkup()
+        markup.feed(p.read_text(encoding="utf-8", errors="ignore"))
+        markup.close()
+        slash_issues.extend(markup.missing_slashes("/" + p.relative_to(ROOT).as_posix(), pages))
+    print(f"Missing trailing slash (report only): {len(slash_issues)} links, "
+          f"{len({path for _, _, path in slash_issues})} distinct paths")
+    for source, line, path in slash_issues:
+        print(f"  {source}:{line} -> {path}")
     check_index_coverage(indexable, sm_locs)
     for loc in sorted(sm_locs):
         check(urlsplit(loc).path in body_targets, f"No contextual inbound link: {loc}")

@@ -33,5 +33,23 @@ class IndexCoverageTests(unittest.TestCase):
             self.assertIn("/old/", errors[1])
 
 
+class SlashTests(unittest.TestCase):
+    def test_all_occurrences_including_queries_and_relative_links(self):
+        page = parse('<a href="../test?q=x">a</a>\n<area href="/test#intro">'
+                     '<a href="https://mylexsophia.com/test">b</a>'
+                     '<a href="//mylexsophia.com/test">c</a>')
+        self.assertEqual(list(page.missing_slashes("/dir/", {"/test/"})),
+                         [("/dir/", 1, "/test")] + [("/dir/", 2, "/test")] * 3)
+
+    def test_base_and_non_page_links(self):
+        page = parse('<base href="/dir/"><a href=test>ok</a>'
+                     '<a href="/dir/test/">slash</a><a href="file.pdf">file</a>'
+                     '<a href="//elsewhere.com/dir/test">external</a>'
+                     '<a href="mailto:test@example.com">mail</a>'
+                     '<script>"<a href=/dir/test>"</script><!-- <a href=/dir/test> -->')
+        self.assertEqual(list(page.missing_slashes("/", {"/dir/test/"})),
+                         [("/", 1, "/dir/test")])
+
+
 if __name__ == "__main__":
     unittest.main()
