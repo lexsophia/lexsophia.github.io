@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Lightweight regression & integrity verifier for LexSophia static site."""
+from html.parser import HTMLParser
 from pathlib import Path
 from page_dates import modification_dates
 from sync_tool_counts import sync as check_tool_counts
@@ -13,6 +14,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://mylexsophia.com"
 ERRORS = []
 
 
@@ -146,6 +148,36 @@ def verify_invariants() -> None:
     check("LexSophiaProgress.recordSession" in ielts_l, "IELTS listening practice missing progress recording")
 
 
+class PageMarkup(HTMLParser):
+    """Read actual tags, ignoring commented markup and strings in scripts."""
+
+    def __init__(self):
+        super().__init__()
+        self.noindex = False
+        self.redirect = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta":
+            return
+        values = {k: v or "" for k, v in attrs}
+        content = values.get("content", "").lower()
+        if values.get("name", "").strip().lower() == "robots":
+            self.noindex |= "noindex" in re.split(r"[,\s]+", content)
+        if values.get("http-equiv", "").strip().lower() == "refresh":
+            self.redirect |= bool(re.search(r";\s*url\s*=", content))
+
+
+def check_index_coverage(indexable, sm_locs):
+    missing = indexable - sm_locs
+    extra = sm_locs - indexable
+    print(f"Index coverage: {len(indexable)} indexable, {len(sm_locs)} sitemap, "
+          f"{len(missing)} missing, {len(extra)} extra")
+    for url in sorted(missing):
+        ERRORS.append(f"Indexable page missing from sitemap.xml: {url}")
+    for url in sorted(extra):
+        ERRORS.append(f"Sitemap URL without indexable index.html: {url}")
+
+
 def verify_seo() -> None:
     htmls = sorted(p for p in ROOT.rglob("index.html") if ".git" not in p.parts)
     sm_tree = ET.parse(ROOT / "sitemap.xml")
@@ -162,15 +194,21 @@ def verify_seo() -> None:
         pages[url_path] = p
         inlinks[url_path] = 0
 
+    indexable = set()
     titles = {}
     descs = {}
     for url_path, p in pages.items():
         rel = p.relative_to(ROOT).as_posix()
         s = p.read_text(encoding="utf-8", errors="ignore")
-        is_noindex = bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', s, re.I))
-        if not is_noindex:
-            full_url = "https://mylexsophia.com" + url_path
-            check(full_url in sm_locs, f"Indexable page missing from sitemap.xml: {url_path}")
+        markup = PageMarkup()
+        markup.feed(s)
+        markup.close()
+        full_url = SITE + url_path
+        # Existing policy excludes only explicit noindex. Exercises remain public.
+        if not markup.noindex:
+            indexable.add(full_url)
+            if markup.redirect:
+                print(f"Review redirect (still counted): {url_path}")
 
             for date in modification_dates(s):
                 check(date.isoformat() == stamps.get(full_url), f"Date mismatch in {rel}: run scripts/update-lastmod.py {url_path}")
@@ -229,7 +267,7 @@ def verify_seo() -> None:
             except Exception as e:
                 ERRORS.append(f"Invalid JSON-LD in {rel}: {e}")
 
-        if is_noindex:
+        if markup.noindex:
             continue
 
         # Canonical & essential OG / Twitter tags
@@ -271,7 +309,8 @@ def verify_seo() -> None:
             check(d not in descs, f"Duplicate meta description in {rel} and {descs.get(d)}")
             descs[d] = rel
 
-    for loc in sm_locs:
+    check_index_coverage(indexable, sm_locs)
+    for loc in sorted(sm_locs):
         check(urlsplit(loc).path in body_targets, f"No contextual inbound link: {loc}")
 
     # llms.txt sync with sitemap.xml
