@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Lightweight regression & integrity verifier for LexSophia static site."""
+from html.parser import HTMLParser
 from pathlib import Path
 from page_dates import modification_dates
 from sync_tool_counts import sync as check_tool_counts
@@ -13,6 +14,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://mylexsophia.com"
 ERRORS = []
 
 
@@ -146,6 +148,56 @@ def verify_invariants() -> None:
     check("LexSophiaProgress.recordSession" in ielts_l, "IELTS listening practice missing progress recording")
 
 
+class PageMarkup(HTMLParser):
+    """Read actual tags, ignoring commented markup and strings in scripts."""
+
+    def __init__(self):
+        super().__init__()
+        self.noindex = False
+        self.redirect = False
+        self.links = []
+        self.base = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in ("meta", "a", "area", "base"):
+            return
+        values = {k: v or "" for k, v in attrs}
+        if tag == "base" and self.base is None:
+            self.base = values.get("href")
+        if tag in ("a", "area") and values.get("href"):
+            self.links.append((self.getpos()[0], values["href"].strip()))
+        if tag != "meta":
+            return
+        content = values.get("content", "").lower()
+        if values.get("name", "").strip().lower() == "robots":
+            self.noindex |= "noindex" in re.split(r"[,\s]+", content)
+        if values.get("http-equiv", "").strip().lower() == "refresh":
+            self.redirect |= bool(re.search(r";\s*url\s*=", content))
+
+    def missing_slashes(self, source, pages):
+        """Report only links to known directory pages, never files or external URLs."""
+        base = urljoin(SITE + source, self.base or "")
+        for line, href in self.links:
+            if not href or href.startswith(("#", "?")):
+                continue
+            target = urlsplit(urljoin(base, href))
+            if target.scheme not in ("http", "https") or target.hostname != "mylexsophia.com":
+                continue
+            if target.path and not target.path.endswith("/") and target.path + "/" in pages:
+                yield source, line, target.path
+
+
+def check_index_coverage(indexable, sm_locs):
+    missing = indexable - sm_locs
+    extra = sm_locs - indexable
+    print(f"Index coverage: {len(indexable)} indexable, {len(sm_locs)} sitemap, "
+          f"{len(missing)} missing, {len(extra)} extra")
+    for url in sorted(missing):
+        ERRORS.append(f"Indexable page missing from sitemap.xml: {url}")
+    for url in sorted(extra):
+        ERRORS.append(f"Sitemap URL without indexable index.html: {url}")
+
+
 def verify_seo() -> None:
     htmls = sorted(p for p in ROOT.rglob("index.html") if ".git" not in p.parts)
     sm_tree = ET.parse(ROOT / "sitemap.xml")
@@ -162,15 +214,23 @@ def verify_seo() -> None:
         pages[url_path] = p
         inlinks[url_path] = 0
 
+    slash_issues = []
+    indexable = set()
     titles = {}
     descs = {}
     for url_path, p in pages.items():
         rel = p.relative_to(ROOT).as_posix()
         s = p.read_text(encoding="utf-8", errors="ignore")
-        is_noindex = bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', s, re.I))
-        if not is_noindex:
-            full_url = "https://mylexsophia.com" + url_path
-            check(full_url in sm_locs, f"Indexable page missing from sitemap.xml: {url_path}")
+        markup = PageMarkup()
+        markup.feed(s)
+        markup.close()
+        slash_issues.extend(markup.missing_slashes(url_path, pages))
+        full_url = SITE + url_path
+        # Existing policy excludes only explicit noindex. Exercises remain public.
+        if not markup.noindex:
+            indexable.add(full_url)
+            if markup.redirect:
+                print(f"Review redirect (still counted): {url_path}")
 
             for date in modification_dates(s):
                 check(date.isoformat() == stamps.get(full_url), f"Date mismatch in {rel}: run scripts/update-lastmod.py {url_path}")
@@ -229,7 +289,7 @@ def verify_seo() -> None:
             except Exception as e:
                 ERRORS.append(f"Invalid JSON-LD in {rel}: {e}")
 
-        if is_noindex:
+        if markup.noindex:
             continue
 
         # Canonical & essential OG / Twitter tags
@@ -271,7 +331,20 @@ def verify_seo() -> None:
             check(d not in descs, f"Duplicate meta description in {rel} and {descs.get(d)}")
             descs[d] = rel
 
-    for loc in sm_locs:
+    # Also check standalone documents such as 404.html without indexing them.
+    for p in sorted(ROOT.rglob("*.html")):
+        if p.name == "index.html" or ".git" in p.parts:
+            continue
+        markup = PageMarkup()
+        markup.feed(p.read_text(encoding="utf-8", errors="ignore"))
+        markup.close()
+        slash_issues.extend(markup.missing_slashes("/" + p.relative_to(ROOT).as_posix(), pages))
+    print(f"Missing trailing slash (report only): {len(slash_issues)} links, "
+          f"{len({path for _, _, path in slash_issues})} distinct paths")
+    for source, line, path in slash_issues:
+        print(f"  {source}:{line} -> {path}")
+    check_index_coverage(indexable, sm_locs)
+    for loc in sorted(sm_locs):
         check(urlsplit(loc).path in body_targets, f"No contextual inbound link: {loc}")
 
     # llms.txt sync with sitemap.xml
