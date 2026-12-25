@@ -258,6 +258,7 @@
 - [英検2級の要約が長くなる人へ｜意味を残して短くする練習](https://mylexsophia.com/eiken/summary-shorten-practice/): 78語の長い答案から具体例・重複表現をタップで削り、45〜55語に収めるリアルタイム練習
 - [英検2級の要約、“for example”の後はどこまで削れる？](https://mylexsophia.com/eiken/summary-trim-practice/): 削ってよい具体例と残すべき結論を原文タップで見分ける英文要約練習
 - [英検 準1級・2級 新形式「英文要約問題」攻略ガイド｜語数目安・減点回避・言い換え手順](https://mylexsophia.com/eiken/summary-writing/)
+- [英検 筆記の時間配分ガイド｜準1級・2級・準2級プラス（2024新形式対応）](https://mylexsophia.com/eiken/time-management/)
 - [英検 準1級・2級 語彙（大問1）攻略ガイド](https://mylexsophia.com/eiken/vocab-guide/)
 - [英検（準1級・2級）とTOEICの違い・選び方](https://mylexsophia.com/eiken/vs-toeic/)
 - [英検2級ライティング（新形式・英文要約＆意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/grade2/)
