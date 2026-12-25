@@ -827,7 +827,1192 @@ const PASSAGES = {
         "body": "Dear Mr. Ellis,\nThank you for your e-mail. A Deluxe Room is available for the dates you requested. The total cost is $368: $300 for the room, $48 for breakfast for two people for two days, and $20 for parking. Your reservation is confirmed. Breakfast can also be added when you check in, if you prefer to decide later."
       }
     ]
-  }
+  },
+ /* Reading stock publish 2026-12-25: +800 questions (8 batches x 100). Existing entries unchanged. */
+ "p6_catering_menu": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Fresh Table Catering\nTo: Ms. Laura Bennett\nSubject: Menu for your company lunch on March 12",
+  "body": "Dear Ms. Bennett,\n\nThank you for choosing Fresh Table Catering for your company lunch. Based on your request for lighter dishes, we have prepared a menu [159] grilled chicken, seasonal salads, and fruit for dessert.\n\n[160]\n\nOur staff will arrive at 11:00 A.M. to set up the buffet, which should give us plenty of time before your guests arrive at noon. Please let us know by March 8 if the number of guests changes, [161] we can adjust the amount of food accordingly.\n\nWe look forward to serving your team. A detailed [162] is attached for your review."
+ },
+ "p6_gym_renovation": {
+  "part": 6,
+  "type": "announcement",
+  "header": "Riverside Fitness Center — Renovation Notice",
+  "body": "The Riverside Fitness Center will renovate its changing rooms from February 2 to February 20. During this period, temporary changing areas will be available on the second floor. [163] the renovation is under way, the sauna will be closed.\n\n[164]\n\nMembers who prefer not to use the temporary facilities may freeze their membership for the month of February at no charge. To do so, please submit a request at the front desk at least three days in [165].\n\nWe apologize for any inconvenience and appreciate your [166] while we improve our facilities."
+ },
+ "p6_library_rooms": {
+  "part": 6,
+  "type": "email",
+  "header": "From: City Library\nTo: Registered Members\nSubject: New study room reservation system",
+  "body": "Dear Members,\n\nFrom January 5, study rooms can be reserved through our Web site instead of at the front desk. [155], members who do not have Internet access may continue to book rooms by telephone.\n\n[156]\n\nEach reservation is limited to two hours, and rooms must be claimed within fifteen minutes of the starting time. If a room is not claimed, it will be released to other members. We ask everyone to keep conversations [157] so that others can concentrate.\n\nThank you for helping us make the library a comfortable place to study. If you have trouble using the new system, please ask a staff member for [158]."
+ },
+ "p6_product_recall": {
+  "part": 6,
+  "type": "email",
+  "header": "From: BrightHome Appliances\nTo: Customers\nSubject: Safety check for Model BH-200 heaters",
+  "body": "Dear Customer,\n\nWe are writing about our Model BH-200 electric heater, sold between October and December. A small number of units have been found to overheat when used for several hours. [167], we ask all owners to stop using the heater until it has been inspected.\n\n[168]\n\nTo arrange a free inspection, please visit our Web site and enter the serial number printed on the back of your heater. A technician will then contact you to schedule a [169] time.\n\nYour safety is our highest priority, and we sincerely apologize for this [170]."
+ },
+ "p7_elevator_r2": {
+  "part": 7,
+  "type": "notice",
+  "header": "Northgate Office Tower — Elevator Maintenance, March 9–13",
+  "body": "Passenger Elevators A and B in Northgate Office Tower will be out of service for a scheduled safety inspection from Monday, March 9 through Friday, March 13, between 9:00 A.M. and 5:00 P.M. each day. Elevator C will remain in operation, but longer waiting times are expected, so tenants are asked to allow extra time, especially during the lunch hour. The east and west stairwells will be open as usual for those who prefer to walk. For large items, the freight elevator at the rear of the building may be used from 7:00 to 8:30 A.M. and from 5:30 to 7:00 P.M.; please book it in advance through the ground-floor reception desk. Normal elevator service will resume on Monday, March 16. We apologize for any inconvenience."
+ },
+ "p7_photo_course_r2": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Lumen Studio — Online Photo Editing Course Starts April 6",
+  "body": "Turn your everyday photos into polished images with Lumen Studio's six-week online photo editing course, beginning on April 6. Live lessons are held on Tuesday evenings from 7:00 to 8:30 P.M., and recordings are posted the next morning for anyone who cannot attend. The course is designed for beginners, so no previous editing experience is needed; participants only need a laptop and will receive a free 30-day trial of the editing software. The regular fee is $180, but those who register by March 20 pay only $144. Students with a valid student ID may register for $120 at any time. Participants who attend at least five lessons and submit a final photo project will receive a certificate of completion."
+ },
+ "p7_delivery_delay_r2": {
+  "part": 7,
+  "type": "email",
+  "header": "From: orders@harborlinesupplies.example\nTo: Ms. Karen Doyle, Brightpath Consulting\nSubject: Revised delivery date for order No. 4817",
+  "body": "Dear Ms. Doyle,\nThank you for your order of 100 office chairs, which was scheduled for delivery on March 18. We sincerely apologize, but because of a shortage of metal components at our factory, we will be unable to deliver the full order on that date. We can deliver 40 chairs on March 18 as planned, and the remaining 60 chairs will arrive on March 25. To make up for the inconvenience, we will waive the delivery charge for the entire order. If this revised schedule causes any difficulty for your office opening, please contact me directly so that we can discuss other options. We appreciate your understanding.\nSincerely,\nTom Weaver, Harborline Supplies"
+ },
+ "p7_farm_market_r2": {
+  "part": 7,
+  "type": "article",
+  "header": "Willow Creek Farm Shop Reports Record Sales",
+  "body": "The Willow Creek Farm Shop, which sells vegetables, fruit, and homemade foods from local producers, reported record sales last year, with revenue rising by 28 percent compared with the previous year. The shop's manager credited the growth to an expanded product range, including fresh bread and preserves, and to weekend cooking demonstrations that have attracted families from neighboring towns. The number of local farmers supplying the shop has also grown, from 35 to 48. 'Customers want to know where their food comes from, and they can meet the producers here,' the manager said. Because Sunday mornings have become especially busy, the shop plans to extend its Sunday opening hours starting next month."
+ },
+ "p7_gym_r2": {
+  "part": 7,
+  "type": "information",
+  "header": "Maplewood Municipal Gymnasium — Membership Fees and Rules",
+  "body": "Membership at the Maplewood Municipal Gymnasium costs $45 per month for adults and $30 per month for students with a valid student ID. An annual adult membership is available for $450. Members may bring up to two guests per month; each guest pass costs $10 and must be purchased at the front desk. To keep the facility clean and safe, all users must wear indoor sports shoes, bring a towel, and wipe down equipment after use. Children under 12 must be accompanied by an adult at all times. Lockers are available free of charge, but members should bring their own padlocks. The gymnasium is open from 6:00 A.M. to 10:00 P.M. every day except national holidays."
+ },
+ "p7_warehouse_job_r2": {
+  "part": 7,
+  "type": "job posting",
+  "header": "SwiftBridge Logistics — Warehouse Associate Wanted",
+  "body": "SwiftBridge Logistics is hiring a full-time warehouse associate for its distribution center. The position involves picking, packing, and labeling orders, as well as checking incoming deliveries. Working hours are Monday through Friday, from 6:00 A.M. to 2:30 P.M., with occasional overtime during busy periods. The starting pay is $19 per hour. A forklift license is preferred but not required, as training will be provided to the successful candidate. Applicants must be able to lift boxes weighing up to 25 kilograms and work as part of a team. Health insurance is provided after three months of employment. To apply, send your résumé to the human resources department by May 2."
+ },
+ "p7_ebook_r2": {
+  "part": 7,
+  "type": "web notice",
+  "header": "Maplewood Public Library — E-book Lending Service Now Available",
+  "body": "Maplewood Public Library is pleased to announce the launch of its new e-book lending service on April 1. Library card holders can now borrow up to five e-books at a time through the library's Web site or mobile app and read them on a smartphone, tablet, or computer. Each e-book can be borrowed for 14 days, after which it is returned automatically, so there are no overdue fees. If no other reader is waiting, a loan can be renewed once for another 14 days. A help desk will be available in the library lobby every Saturday in April for anyone who needs assistance setting up the app. A valid library card number and PIN are required to use the service."
+ },
+ "p7_bicycle_r2": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "PedalCare Bicycle Repair — Annual Maintenance Plan",
+  "body": "Keep your bicycle safe and smooth all year with PedalCare's Annual Maintenance Plan, available for just $120 per year. The plan includes two full tune-ups, which normally cost $75 each, covering brake and gear adjustment, wheel alignment, and a complete safety check. Members also receive free brake adjustments between tune-ups, a 15 percent discount on replacement parts, and priority service, with most repairs completed within 48 hours. Please note that the cost of replacement parts themselves is not included in the plan. Sign up at our shop on River Avenue or through our Web site before the end of this month and receive a free set of bicycle lights."
+ },
+ "p7_password_r2": {
+  "part": 7,
+  "type": "memo",
+  "header": "MEMORANDUM\nTo: All Employees\nFrom: Information Technology Department\nSubject: Password Change Required by January 15",
+  "body": "To protect company data, all employees must change their passwords for the internal computer system by Friday, January 15. Your new password must be at least twelve characters long, and you cannot reuse any of your last three passwords. You can change your password by selecting \"Account Settings\" after logging in to the company portal. If you do not change your password by January 15, your account will be locked, and you will need to contact the help desk to restore access. For assistance, call the help desk at extension 4520 between 8:00 A.M. and 6:00 P.M. on weekdays."
+ },
+ "p7_pethotel_r2": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Happy Paws Pet Hotel — A Comfortable Stay for Your Pet",
+  "body": "Going away? Leave your pet with Happy Paws Pet Hotel, where trained staff care for dogs and cats day and night. Overnight stays cost $35 per night for dogs and $25 per night for cats. When two pets from the same family stay together, the second pet receives a 20 percent discount. Every stay includes two walks a day for dogs, fresh food and water, and access to a webcam so you can check on your pet from your phone. Grooming is available for an additional $20. Pets can be dropped off or picked up between 8:00 A.M. and 6:00 P.M. every day. Please book at least one week in advance during holiday periods."
+ },
+ "p7_busroute_r2": {
+  "part": 7,
+  "type": "article",
+  "header": "New Bus Route Connects Station, Hospital, and University",
+  "body": "A new bus service, Route 12, began operating on April 1, connecting Central Station with the city hospital and Northfield University. Buses run every fifteen minutes on weekdays and every thirty minutes on weekends. The fare is $1.50 for a single ride, and passengers can ride free of charge during the first week of service. Local residents welcomed the new route. \"I used to walk twenty minutes to the hospital, but now the bus stops right outside my apartment,\" said one resident. A university student added that the route would make it easier to reach the station for weekend trips home. The city plans to review passenger numbers after three months and decide whether to add evening services."
+ },
+ "p7_meetingroom_r2": {
+  "part": 7,
+  "type": "email",
+  "header": "From: Harborview Business Center\nTo: Ms. Laura Bennett\nSubject: Confirmation: Meeting Room B on May 9",
+  "body": "Dear Ms. Bennett,\nThank you for your reservation. Meeting Room B is confirmed for your team meeting on Thursday, May 9, from 2:00 P.M. to 4:00 P.M. The room seats up to twelve people and includes a projector, a whiteboard, and free Wi-Fi. You may enter the room from 1:45 P.M. to set up your materials. If you would like coffee and sandwiches served during the meeting, please place your catering order by May 7. To cancel or change your reservation, please contact us at least one day in advance.\nWe look forward to welcoming you."
+ },
+ "p7_apartment_r2": {
+  "part": 7,
+  "type": "notice",
+  "header": "Notice to Residents — Lobby Renovation Work",
+  "body": "Renovation work in the lobby of Greenhill Apartments will take place from June 3 to June 14. During this period, noisy work such as drilling will be carried out on weekdays between 9:00 A.M. and 12:00 P.M. and between 1:00 P.M. and 4:00 P.M. No work will be done on weekends. On June 5 and 6, the main entrance will be closed, so please use the side entrance on Oak Street instead. The elevators will operate as usual throughout the renovation. We apologize for the inconvenience and thank you for your understanding. Questions should be directed to the management office."
+ },
+ "p7_restaurant_r2": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Olive Terrace Restaurant — Banquet Plans",
+    "body": "Celebrate with us at Olive Terrace Restaurant. Our Standard Plan costs $28 per person and our Deluxe Plan costs $36 per person, for groups of twenty or more. Both plans include a three-course meal and soft drinks. A drinks package with wine and beer can be added for $12 per person. For groups of thirty or more, our private dining room is provided free of charge; smaller groups pay a room fee of $100. A celebration cake can be ordered for $40. Please reserve at least two weeks in advance."
+   },
+   {
+    "header": "E-mail from Mr. David Kim to Olive Terrace Restaurant — May 28",
+    "body": "Dear Olive Terrace Restaurant,\nI am planning a company party for forty people on the evening of June 20. We would like the Deluxe Plan with the drinks package. Could you tell me the total cost for our group? Also, one of our employees will bring a homemade cake, so we will not need to order one. Would that be acceptable? Finally, we would like to use a microphone for short speeches. Is one available?\nDavid Kim"
+   }
+  ]
+ },
+ "p7_tour_r2": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Blue Trail Travel — Lakeside Day Tour, May 18",
+    "body": "Join our guided day tour to Lake Serenity on Saturday, May 18. Please meet at the east entrance of Central Station by 8:15 A.M.; the bus departs at 8:30 A.M. and returns to the station at about 6:00 P.M. The tour fee of $75 per person includes bus transportation, a boat ride on the lake, and lunch at a lakeside restaurant. Please bring comfortable walking shoes and a water bottle. Cancellations made by May 11 are free of charge; after that date, a cancellation fee of 50 percent of the tour fee applies."
+   },
+   {
+    "header": "E-mail from Mrs. Anna Ford to Blue Trail Travel — May 6",
+    "body": "Dear Blue Trail Travel,\nI have booked two seats on the Lakeside Day Tour on May 18 for my husband and me. My husband does not eat meat, so could a vegetarian lunch be arranged for him? Also, we live near the city museum, which the bus passes on its way to the lake. Would it be possible for us to join the tour there instead of at the station? If not, we will of course go to the station as instructed.\nAnna Ford"
+   }
+  ]
+ },
+ "p7_seminar_r2": {
+  "part": 7,
+  "type": "triple passage",
+  "sections": [
+   {
+    "header": "Customer Service Skills Seminar — June 10",
+    "body": "Brightpath Training will hold a one-day Customer Service Skills Seminar on Monday, June 10, from 9:00 A.M. to 4:00 P.M. at the Harbor Conference Center. The seminar fee is $120 per person, including lunch and course materials. Participants who register by May 20 receive an early-bird price of $100 per person. The seminar is limited to thirty participants, and seats are filled in the order registrations are received."
+   },
+   {
+    "header": "E-mail from Ms. Rachel Moore to Brightpath Training — May 15",
+    "body": "Dear Brightpath Training,\nI would like to register two employees from our company for the Customer Service Skills Seminar. Could you please send us an invoice for the total fee? Also, one of the employees uses a wheelchair, so please let me know whether the venue is wheelchair accessible.\nRachel Moore"
+   },
+   {
+    "header": "Reply from Brightpath Training — May 16",
+    "body": "Dear Ms. Moore,\nThank you for your registration. Two seats have been reserved for your employees, and an invoice will be sent to you shortly. Because you registered before May 20, the early-bird price applies, so the total fee is $200. We are pleased to confirm that the Harbor Conference Center is fully wheelchair accessible. However, we must inform you that the seminar date has been changed from June 10 to June 17 because the venue is unavailable on the original date. If the new date does not work for your employees, please contact us by May 23 for a full refund. With your registration, twenty-eight of the thirty seats are now filled."
+   }
+  ]
+ },
+ "p6_hotel_loyalty": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Azure Bay Hotels\nTo: Loyalty Members\nSubject: Changes to our rewards program",
+  "body": "Dear Member,\n\nFrom May 1, points [175] through our loyalty program will remain valid for two years instead of one. This change applies to all points currently in your account as well.\n\n[176], the number of points required for a free night at our city hotels will increase slightly. A standard room that previously required 10,000 points will now require 11,000 points.\n\n[177]\n\nTo check your balance or redeem your points, simply sign in to your account on our Web site. We appreciate your continued [178] and look forward to welcoming you again soon."
+ },
+ "p6_office_relocation": {
+  "part": 6,
+  "type": "announcement",
+  "header": "Northgate Consulting — Office Relocation Notice",
+  "body": "We are pleased to announce that our head office will move to the Harbor Business Tower on April 6. The new office offers larger meeting rooms and a dedicated training area. [171], we will be able to hold client workshops on site instead of renting external venues.\n\n[172]\n\nThe building is located [173] near Central Station, just a three-minute walk from the east exit. Parking spaces in the basement garage will be [174] to employees on a first-come, first-served basis, so those who drive are encouraged to apply early.\n\nPlease update your address books and inform your clients of the change before the end of March."
+ },
+ "p6_shipping_policy": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Trailhead Outdoor Supply\nTo: Online Customers\nSubject: Faster delivery for online orders",
+  "body": "Dear Customer,\n\nWe have recently opened a second distribution center, allowing us to deliver most orders within two business days. Orders placed before 2:00 P.M. will now be shipped the same day, [183] weekends and public holidays.\n\n[184]\n\nStandard shipping remains free for orders over $50. For smaller orders, a flat fee of $4.95 will be [185] at checkout. Customers who need their items sooner may choose express delivery for an additional charge.\n\nThank you for shopping with us. If your order has not arrived within the [186] period, please contact our support team with your order number."
+ },
+ "p6_volunteer_recruit": {
+  "part": 6,
+  "type": "announcement",
+  "header": "Greenfield Community Center — Weekend Volunteers Wanted",
+  "body": "The Greenfield Community Center is looking for volunteers to help with its Saturday children's program. Volunteers assist with reading activities, supervise games, and prepare simple snacks. No teaching experience is required, [179] all new volunteers must attend a one-hour orientation session.\n\n[180]\n\nShifts run from 9:00 A.M. to 1:00 P.M., and volunteers may sign up for as few as two Saturdays a month. A free lunch is provided, and travel expenses will be [181] up to $10 per day.\n\nIf you are interested, please complete the application form on our Web site by March 20. We will contact [182] applicants within one week."
+ },
+ "p7_coffee_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Roast & Root — Fresh Coffee Beans Delivered to Your Door",
+  "body": "Start every morning with beans roasted just for you. Roast & Root delivers fresh coffee beans to your door every two or four weeks. Choose a light, medium, or dark roast, and tell us whether you prefer whole beans or ground coffee. We roast your beans the day before shipping so they arrive full of flavor. A single 250-gram bag costs $16 plus $4 for shipping, while our popular two-bag box is $28 with free shipping. You may pause or cancel your subscription at any time before the shipping date, with no fee. New subscribers who sign up this month also receive a free ceramic mug with their first delivery."
+ },
+ "p7_parking_r3": {
+  "part": 7,
+  "type": "notice",
+  "header": "North Pier Parking — Fee Revision Effective May 1",
+  "body": "Please note that parking fees at North Pier Parking will change on May 1. The monthly permit fee will rise from $90 to $105, and the hourly rate will increase from $3.00 to $3.50. The first 30 minutes will remain free of charge, and the weekend flat rate will stay at $12 per day. Current monthly permit holders who renew before April 25 will pay the old rate for May only; the new rate will apply from June. Permits can be renewed at the parking office or through our Web site. If you have questions, please contact the parking office during business hours."
+ },
+ "p7_dentist_r3": {
+  "part": 7,
+  "type": "email",
+  "header": "From: appointments@brightsmile-dental.example\nTo: Ms. Laura Bennett\nSubject: Your appointment on Tuesday, June 10",
+  "body": "Dear Ms. Bennett,\nThank you for choosing BrightSmile Dental Clinic. This e-mail confirms your appointment for a cleaning and checkup on Tuesday, June 10, at 10:30 A.M. Please arrive 15 minutes early to complete a short health form, and bring your insurance card with you. Free parking is available behind the clinic building. If you need to cancel or reschedule, please contact us at least 24 hours before your appointment; otherwise, a $25 fee may be charged. If you have a toothache or other urgent concern before your visit, call us and we will try to see you sooner.\nWe look forward to seeing you.\nBrightSmile Dental Clinic"
+ },
+ "p7_cleanup_r3": {
+  "part": 7,
+  "type": "article",
+  "header": "Volunteers Wanted for Annual Riverside Cleanup",
+  "body": "Residents are invited to join the annual Riverside Cleanup on Saturday, April 12, from 9:00 A.M. to noon. Volunteers will meet at the Riverside Community Center and then work in small groups along the river paths and in nearby parks. Gloves, trash bags, and drinking water will be provided, but participants should wear comfortable shoes and bring a hat. Children are welcome if accompanied by an adult. Last year, 120 volunteers collected more than 80 bags of litter. To help organizers prepare supplies, please register by April 9 through the community center Web site. If it rains heavily, the cleanup will be moved to Saturday, April 19."
+ },
+ "p7_english_r3": {
+  "part": 7,
+  "type": "information",
+  "header": "TalkBridge Online — Lesson Plans and Prices",
+  "body": "Practice speaking English from home with TalkBridge Online. Our one-to-one lessons last 25 minutes and are available every day from 6:00 A.M. to 11:00 P.M., so you can study before work or after dinner. Choose the plan that fits your schedule: the Light Plan offers four lessons a month for $40, the Standard Plan offers eight lessons for $72, and the Premium Plan offers twelve lessons for $96. Every new student can take one free trial lesson before choosing a plan. Premium Plan members may carry over unused lessons to the following month. You may cancel your plan at any time, and no enrollment fee is charged."
+ },
+ "p7_hotel_r3": {
+  "part": 7,
+  "type": "email",
+  "header": "From: reservations@azurebayhotel.example\nTo: Mr. Daniel Carter\nSubject: We look forward to your stay on July 18",
+  "body": "Dear Mr. Carter,\nThank you for reserving a room at the Azure Bay Hotel. We look forward to welcoming you on Friday, July 18. Check-in begins at 3:00 P.M., and our front desk is staffed 24 hours a day, so late arrivals are no problem. Please present a photo ID and the credit card used for your reservation when you check in. Breakfast is included in your rate and is served in the Bayview Restaurant from 7:00 to 10:00 A.M. Parking is available in the hotel garage for $15 per night. Check-out is by 11:00 A.M.; if you would like a late check-out, please ask at the front desk the evening before.\nWarm regards,\nAzure Bay Hotel"
+ },
+ "p7_bookclub_r3": {
+  "part": 7,
+  "type": "notice",
+  "header": "Cedar Grove Public Library — Monthly Reading Group",
+  "body": "Do you enjoy discussing books with other readers? The Cedar Grove Public Library invites you to join its monthly reading group, which meets on the first Thursday of every month from 6:30 to 7:30 P.M. in the second-floor meeting room. For the June 5 meeting, the group will discuss The Glass Orchard, a novel by Elena Marsh. Copies of the book are available to borrow at the front desk; just mention the reading group when you ask. Participation is free, and tea and coffee will be served. Space is limited to 15 people, so please register at the front desk or by phone to reserve your seat. New members are always welcome, even if you have not finished the book."
+ },
+ "p7_moving_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "PinePeak Moving — Free Estimates for Your Next Move",
+  "body": "Planning a move? PinePeak Moving offers free estimates at your home or by video call, so you know the full cost before you decide. Our basic moving service starts at $450 for a studio apartment and $780 for a two-bedroom apartment. A 10 percent surcharge applies to moves on Saturdays and Sundays. If you would like help packing, our trained staff can pack your kitchen, books, and fragile items for an additional fee. Basic insurance for your belongings is included in every move. Once your booking is confirmed, we deliver moving boxes to your home free of charge one week before moving day. Please book at least two weeks in advance, as spring weekends fill up quickly."
+ },
+ "p7_sports_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "PeakPlay Sports — Summer Sale, July 1–7",
+  "body": "Get ready for summer at the PeakPlay Sports Summer Sale, from July 1 through July 7. Running shoes are 30 percent off, swimwear is up to 40 percent off, and selected camping tents are marked down from $200 to $140. Bicycles come with a free helmet during the sale, and our staff will adjust your new bicycle at no extra charge. Store members receive an additional 10 percent off sale prices on Saturday, July 5 only. The store will stay open until 9:00 P.M. throughout the sale week, two hours later than usual. Quantities are limited, so come early for the best selection. The sale is held at our Hillcrest store only and does not apply to online orders."
+ },
+ "p7_salon_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Luna Hair Studio — Book Your Visit",
+  "body": "Luna Hair Studio is open Tuesday through Sunday from 9:00 A.M. to 7:00 P.M. and is closed on Mondays. A haircut costs $45, hair coloring costs $80, and a haircut and coloring together cost $110. First-time customers receive a 10 percent discount on any service. Please make a reservation online or by phone at least two days in advance. If you need to cancel, please contact us at least 24 hours before your appointment; otherwise, a cancellation fee of $20 will be charged. A complimentary drink is served during your visit, and free parking is available behind the studio."
+ },
+ "p7_delivery_r3": {
+  "part": 7,
+  "type": "email",
+  "header": "From: SwiftParcel Delivery Service\nTo: Mr. Daniel Reed\nSubject: We Missed You — Please Arrange Redelivery",
+  "body": "Dear Mr. Reed,\nWe attempted to deliver a package to your home on December 11, but no one was available to receive it. To arrange redelivery, please visit our website and enter your tracking number, SP-48291, and choose one of the following time slots: 9:00 A.M. to 12:00 P.M., 12:00 P.M. to 3:00 P.M., 3:00 P.M. to 6:00 P.M., or 6:00 P.M. to 9:00 P.M. You may also ask us to leave the package with a neighbor or at the building reception desk. We will hold your package at our local office until December 18. If we do not receive a redelivery request by that date, the package will be returned to the sender.\nThank you for using SwiftParcel."
+ },
+ "p7_cooking_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Sunny Kitchen — Italian Cooking Class Every Saturday",
+  "body": "Learn to make fresh pasta and classic Italian sauces at Sunny Kitchen. Our Italian cooking class is held every Saturday from 10:00 A.M. to 1:00 P.M. The fee is $60 per person and includes all ingredients, the use of an apron, and printed recipes to take home. Please bring a container so that you can take home any food you do not finish. Each class is limited to twelve participants, so please register by the Wednesday before the class. A vegetarian menu is available if you let us know when you register. Children aged ten and older may join if they are accompanied by an adult."
+ },
+ "p7_museum_r3": {
+  "part": 7,
+  "type": "article",
+  "header": "Special Exhibition Brings the Ocean to Riverbend Museum",
+  "body": "A special exhibition, \"Life Under the Sea,\" opened at Riverbend Museum on October 5 and will run until January 12. The exhibition features 120 photographs of ocean life taken by photographers from fifteen countries, as well as a large model of a blue whale. Admission is $15 for adults and $8 for students, and admission is free for everyone on the first Sunday of each month. Guided tours are offered on Saturdays at 11:00 A.M. and 2:00 P.M. at no extra charge. Visitors may take photographs in most areas, but photography is not permitted in the room displaying rare deep-sea specimens. The museum expects the exhibition to attract many families during the winter holidays."
+ },
+ "p7_coworking_r3": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Northgate Coworking Space — Membership Plans",
+    "body": "Northgate Coworking Space offers two monthly plans. The Flex Plan costs $150 per month and includes use of a shared desk on any ten days each month; additional days cost $20 per day. The Unlimited Plan costs $240 per month and includes use of a shared desk every day we are open. Meeting rooms cost $20 per hour, but Flex Plan members receive two free meeting-room hours each month and Unlimited Plan members receive five free hours. A personal locker can be rented for $15 per month. We are open from 7:00 A.M. to 10:00 P.M. on weekdays and from 9:00 A.M. to 6:00 P.M. on Saturdays, and we are closed on Sundays. A one-day trial costs $25, and this amount will be deducted from your first monthly fee if you join within one week of your trial."
+   },
+   {
+    "header": "E-mail from Ms. Sofia Lane to Northgate Coworking Space — March 3",
+    "body": "Dear Northgate Coworking Space,\nI am a freelance designer and I am considering joining your space from April. I expect to work there about fifteen days a month, and I will need a meeting room for about four hours a month to meet clients. I would also like to rent a personal locker. Could you tell me which plan would be cheaper for me, and what my total monthly cost would be? I would also like to try the space for one day next week before I decide.\nSofia Lane"
+   }
+  ]
+ },
+ "p7_training_r3": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "New Manager Training Program — March 4 and 5",
+    "body": "Hillcrest Consulting will hold a New Manager Training Program on March 4 and 5, from 9:00 A.M. to 4:00 P.M. each day, at the Westfield Training Center. The fee is $300 per person and includes course materials and lunch on both days. Please register by February 20; the program is limited to twenty participants. Before the program, all participants must complete two hours of online pre-work by March 1. The link for the pre-work will be sent to registered participants on February 24. Participants are asked to bring a notebook and arrive by 8:45 A.M. on March 4 for registration."
+   },
+   {
+    "header": "E-mail from Mr. Kenji Mori to Hillcrest Consulting — February 18",
+    "body": "Dear Hillcrest Consulting,\nI have just registered for the New Manager Training Program on March 4 and 5. I have two questions. First, I do not eat meat, so could a vegetarian lunch be arranged for me on both days? Second, will participants receive a certificate after completing the program? My company asks employees to submit certificates for training courses they attend.\nThank you for your help.\nKenji Mori"
+   }
+  ]
+ },
+ "p7_theatre_r3": {
+  "part": 7,
+  "type": "triple passage",
+  "sections": [
+   {
+    "header": "Riverside Theatre Presents \"The Glass Garden\"",
+    "body": "Riverside Theatre will present the play \"The Glass Garden\" from April 12 to April 14. Performances are at 7:00 P.M. on Friday, April 12, at 2:00 P.M. and 7:00 P.M. on Saturday, April 13, and at 2:00 P.M. on Sunday, April 14. Tickets cost $40 for adults and $25 for students. Groups of ten or more people receive a 10 percent discount. Tickets can be booked through the theatre website or at the box office, which is open from 10:00 A.M. to 6:00 P.M. daily."
+   },
+   {
+    "header": "E-mail from Mrs. Elena Brooks to Riverside Theatre — March 28",
+    "body": "Dear Riverside Theatre,\nI would like to book four tickets for the performance on Saturday, April 13, at 2:00 P.M.: two adult tickets and two student tickets for my daughters. My mother will join us, and she uses a wheelchair, so could we have seats that are easy for her to reach? Please let me know the total cost and whether I can pay by credit card.\nElena Brooks"
+   },
+   {
+    "header": "Reply from Riverside Theatre — March 29",
+    "body": "Dear Mrs. Brooks,\nThank you for your e-mail. Unfortunately, the performance on Saturday, April 13, at 2:00 P.M. is sold out. However, seats are still available for Saturday, April 13, at 7:00 P.M. and for Sunday, April 14, at 2:00 P.M. Wheelchair-accessible seats are available at both of these performances. The total cost for two adult tickets and two student tickets would be $130, and you can pay by credit card through our website. Please note that student tickets require a student ID card to be shown at the door. If you would like us to hold seats for either performance, please reply by April 5.\nRiverside Theatre Box Office"
+   }
+  ]
+ },
+ "p6_employee_training_r3": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Human Resources Department\nTo: Team Leaders\nSubject: Presentation skills workshop on March 14",
+  "body": "Dear Team Leaders,\n\nWe are pleased to offer a one-day workshop [191] effective presentation skills for employees who have recently become team leaders. The session will be led by an outside trainer with more than fifteen years of experience.\n\n[192]\n\nThe workshop will be held on March 14 from 9:30 A.M. to 4:00 P.M. in Training Room 2. Seats are limited to twenty participants. [193], early registration through the human resources page is strongly recommended.\n\nLunch will be provided, and a certificate of [194] will be issued to everyone who attends the full session."
+ },
+ "p6_meeting_room_booking_r3": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Information Technology Department\nTo: All Staff\nSubject: New meeting room booking system",
+  "body": "Dear Staff,\n\nStarting February 3, all meeting rooms must be reserved through the new online booking portal instead of by e-mail. Rooms already booked for February do not need to be reserved again. [187], all new reservations, changes, and cancellations must be made in the portal.\n\n[188]\n\nEach booking is limited to three hours, and rooms that remain empty fifteen minutes after the scheduled start time will be released automatically. If your meeting is canceled, please release the room [189] so that colleagues can use it.\n\nThank you for helping us use our meeting spaces more efficiently. If you encounter any [190] while using the portal, please contact the IT help desk."
+ },
+ "p6_parking_construction_r3": {
+  "part": 6,
+  "type": "announcement",
+  "header": "Head Office — Parking Lot Construction Notice",
+  "body": "Parking Lot B will be closed from April 6 to April 24 while its surface is repaired and new lighting is installed. [199] the construction is under way, employees should park in Lot C, located behind the warehouse.\n\n[200]\n\nVisitor parking in front of the main entrance will remain available, although the number of spaces will be reduced. Please display your parking permit [201] on the dashboard so that security staff can check it easily.\n\nWe apologize for any inconvenience and appreciate your [202] while we make the parking area safer and brighter."
+ },
+ "p6_warranty_extension_r3": {
+  "part": 6,
+  "type": "email",
+  "header": "From: NorthStar Home Appliances\nTo: Customers\nSubject: Free one-year warranty extension",
+  "body": "Dear Customer,\n\nThank you for purchasing a NorthStar appliance. We are pleased to announce that the standard two-year warranty on selected models will be extended by one additional year at no extra [195].\n\nThis offer applies to appliances [196] on or after January 1 of this year. [197]\n\nPlease note that damage caused by normal wear is not covered by the warranty. [198], accidental damage can be covered under a separate protection plan available at the time of registration.\n\nWe appreciate your business and hope this extension gives you greater peace of mind."
+ },
+ "p7_print_shop_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "ClearPrint Studio — Spring Printing Sale",
+  "body": "Promote your business with professionally printed materials from ClearPrint Studio. Until April 30, customers receive 20 percent off all orders over $100, including business cards, flyers, and posters. Standard orders are ready within three business days, and express next-day service is available for an additional $25. Every order includes a free design check by our staff to catch spelling and layout errors before printing. Orders can be picked up at our shop at no charge. Home delivery costs $8, but it is free for orders of $150 or more after the discount. To place an order, visit our Web site or bring your files to the shop on a USB drive."
+ },
+ "p7_roadwork_r3": {
+  "part": 7,
+  "type": "notice",
+  "header": "City Notice — Elm Street Resurfacing, June 8–19",
+  "body": "The city will resurface Elm Street between Pine Avenue and Harbor Road from June 8 to June 19. Work will take place on weekdays from 8:00 A.M. to 6:00 P.M. During these hours, only one lane will be open, and delays of up to fifteen minutes are expected. Drivers who wish to avoid the area may use Pine Avenue as a detour. Bus stops on Elm Street will remain in their usual locations, and sidewalks will stay open for pedestrians. Parking will not be permitted on Elm Street during working hours, and vehicles left there may be towed. Normal traffic flow is expected to resume on June 20."
+ },
+ "p7_clothing_returns_r3": {
+  "part": 7,
+  "type": "information",
+  "header": "Northwind Clothing — Return and Exchange Policy",
+  "body": "Items purchased from Northwind Clothing may be returned within 45 days of purchase with a receipt. Returned items must be unworn, unwashed, and have their original tags attached. Refunds are issued to the original payment method within five to seven business days after we receive the item. Sale items may be exchanged for a different size or color, but they cannot be returned for a refund. For online orders, a return shipping fee of $6 will be deducted from the refund unless the item arrived damaged or defective. Items returned without a receipt can be exchanged for store credit at the current selling price."
+ },
+ "p7_community_garden_r3": {
+  "part": 7,
+  "type": "notice",
+  "header": "Riverside Community Garden — Plot Applications Open",
+  "body": "Applications are now open for garden plots at the Riverside Community Garden for the coming season, which runs from April to October. Each plot measures three meters by four meters and costs $60 for the season. The fee includes water, shared tools, and a storage shed for seeds and gloves. Households may rent up to two plots. First-time gardeners must attend a one-hour orientation session on March 28 before they begin planting. Applications must be submitted by March 15, and plots will be assigned in the order applications are received. Gardeners are asked not to build tall structures that block sunlight from neighboring plots."
+ },
+ "p7_car_rental_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Harbor Drive Rentals — Weekend Car Rental Deals",
+  "body": "Planning a weekend trip? Harbor Drive Rentals offers compact cars for $45 per day and SUVs for $70 per day, with unlimited mileage included in every rental. An additional driver can be added for $10 per day. Renters must be at least 21 years old and present a valid driver's license and a credit card at pickup. Please return the car with a full tank of fuel; otherwise, a refueling charge of $55 will apply. Cars can be picked up from 7:00 A.M. on the first rental day and must be returned by 8:00 P.M. on the last day. Book online at least two days in advance to guarantee your preferred car type."
+ },
+ "p7_office_printer_r3": {
+  "part": 7,
+  "type": "memo",
+  "header": "MEMORANDUM\nTo: Fourth-Floor Employees\nFrom: Facilities Department\nSubject: New Printers Installed on May 12",
+  "body": "The printers on the fourth floor will be replaced with new models on May 12. The old printers will be removed at 6:00 P.M. on May 11, so please finish any large print jobs before that time. With the new printers, you will tap your employee badge on the reader to release your documents, which will keep confidential pages from sitting in the output tray. Two 30-minute training sessions will be held in Room 412 on May 13, at 10:00 A.M. and 2:00 P.M. No registration is required. If you have trouble using the new printers, contact the help desk at extension 3310."
+ },
+ "p7_flower_subscription_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "BloomBox — Fresh Flowers Delivered Every Week",
+  "body": "Bring color into your home or office with BloomBox, a flower delivery subscription. A fresh bouquet is delivered every Thursday for $28 per delivery. If you choose our monthly plan of four deliveries, you pay only $100 in total. A free glass vase is included with your first delivery. You may pause or skip a delivery at any time, as long as you notify us at least three days in advance. Each bouquet is arranged with seasonal flowers, so the colors and varieties change throughout the year. Delivery is available within the city area, and someone does not need to be home, as bouquets are left in a protective box at your door."
+ },
+ "p7_job_fair_r3": {
+  "part": 7,
+  "type": "announcement",
+  "header": "City Career Fair — September 18 at the Convention Center",
+  "body": "Job seekers are invited to the City Career Fair on September 18 from 10:00 A.M. to 4:00 P.M. at the Convention Center. Sixty employers from industries including retail, healthcare, technology, and hospitality will accept applications and answer questions about open positions. Admission is free, but visitors are encouraged to register online in advance to avoid lines at the entrance. Please bring several copies of your résumé. Two free workshops will also be offered: a résumé-writing workshop at 11:00 A.M. and an interview-skills workshop at 1:00 P.M. Parking at the Convention Center costs $5 for the day."
+ },
+ "p7_cleaning_service_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "FreshNest Home Cleaning — A Cleaner Home, Less Effort",
+  "body": "FreshNest Home Cleaning sends trained cleaners to your home for $35 per hour, with a minimum booking of two hours. All cleaning supplies and equipment are included in the price, so you do not need to prepare anything. Customers who book regular cleaning every two weeks receive a 15 percent discount on each visit. We are happy to work in homes with pets; just let us know in advance so we can plan accordingly. You may cancel or reschedule free of charge up to 24 hours before your appointment. Later cancellations are subject to a $40 fee. Book through our Web site and choose a time that suits you."
+ },
+ "p7_recycling_r3": {
+  "part": 7,
+  "type": "notice",
+  "header": "Notice — Recycling Collection Day Changes in July",
+  "body": "Starting July 6, recycling in the North District will be collected on Tuesdays instead of Mondays. Please place your recycling bin at the curb by 7:00 A.M. on Tuesday. Glass bottles and jars should be placed in the separate blue crate, not in the main bin. Cardboard boxes must be flattened before they are put out. If your recycling is not collected, please call the city office within two days so that a truck can be sent again. When Tuesday is a national holiday, collection will take place on the following day instead. Collection days in other districts will not change."
+ },
+ "p7_art_class_r3": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Rainbow Art Studio — Saturday Art Classes for Children",
+  "body": "Rainbow Art Studio offers Saturday art classes for children aged 6 to 12. The next eight-week course begins on October 3, with classes from 10:00 to 11:30 A.M. each Saturday. The course fee is $160 per child, including all art materials. When siblings enroll together, the second child receives a 10 percent discount. Children should bring an apron or wear clothes that can get paint on them. Parents are invited to an exhibition of the children's work during the final class. Places are limited to fifteen children, so early registration is recommended. To register, visit the studio or complete the form on our Web site."
+ },
+ "p7_mobile_plan_r3": {
+  "part": 7,
+  "type": "information",
+  "header": "Nova Mobile — Monthly Plans",
+  "body": "Nova Mobile offers two monthly plans with no long-term contract. The Basic Plan costs $30 per month and includes 10 gigabytes of data and unlimited text messages. The Plus Plan costs $45 per month and includes 30 gigabytes of data, unlimited calls, and unlimited text messages. If you use more data than your plan includes, additional data can be purchased for $10 per 5 gigabytes. Students with a valid student ID receive a 10 percent discount on the Plus Plan. A one-time activation fee of $20 applies to new accounts, but this fee is waived for customers who sign up online. You may change or cancel your plan at any time."
+ },
+ "p7_warranty_r3": {
+  "part": 7,
+  "type": "information",
+  "header": "SoundWave Electronics — Extended Warranty Information",
+  "body": "Customers who purchase a laptop from SoundWave Electronics may add a two-year extended warranty for $79 at the time of purchase. The warranty covers repairs for mechanical and electrical failures that occur during normal use, including parts and labor. It does not cover accidental damage, such as drops or spills, or problems caused by unauthorized repairs. To request a repair, complete the claim form on our Web site and mail the laptop to our service center using the prepaid label we provide. Most repairs are completed within seven to ten business days. If a repair takes longer than fourteen business days, a loaner laptop will be provided free of charge."
+ },
+ "p7_summer_camp_r3": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Sunnybrook Summer Camp — July Sessions",
+    "body": "Sunnybrook Summer Camp welcomes children aged 8 to 14 for two one-week sessions: July 13–17 and July 20–24. The fee is $220 per child per week and includes lunch, snacks, and all activity materials. When siblings attend the same week, the second child receives a $20 discount. A camp bus is available for an additional $30 per child per week. Swimming takes place on Tuesdays and Thursdays, so children should bring a swimsuit and towel on those days. Registration closes on June 26, and places are limited to sixty children per week."
+   },
+   {
+    "header": "E-mail from Mrs. Helen Carter to Sunnybrook Summer Camp — June 10",
+    "body": "Dear Sunnybrook Summer Camp,\nI would like to register my two children for the session from July 20 to 24, and both children will use the camp bus. Could you please tell me the total fee? Also, my son has a peanut allergy. Will it be possible to provide lunches that are safe for him? My daughter is a confident swimmer, but my son is still learning, so I would also like to know whether children are grouped by swimming ability.\nHelen Carter"
+   }
+  ]
+ },
+ "p7_furniture_order_r3": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "BrightDesk Furniture — Office Furniture Proposal",
+    "body": "BrightDesk Furniture offers modern office furniture with a five-year warranty on all desks and chairs. Our standard desk costs $350 and our ergonomic chair costs $180. Delivery and installation are free for orders over $5,000; smaller orders are charged a delivery fee of $150. Orders are delivered within three weeks of the order date. Desks are available in white, gray, and light wood finishes. To place an order, contact our sales team with the quantities and finishes you require."
+   },
+   {
+    "header": "E-mail from Mr. Paul Nguyen to BrightDesk Furniture — August 1",
+    "body": "Dear BrightDesk Furniture,\nThank you for your proposal. We would like to order twelve standard desks in white and twelve ergonomic chairs for our new office. Could you please confirm the total cost, including any delivery charges? We plan to open the office on August 28, so we need the furniture delivered and installed before that date. Please let me know whether this schedule is possible.\nPaul Nguyen"
+   }
+  ]
+ },
+ "p7_office_move_r3": {
+  "part": 7,
+  "type": "triple passage",
+  "sections": [
+   {
+    "header": "Announcement — Head Office Relocation in September",
+    "body": "Our head office will move to the new Riverside Building, two blocks from our current location, in September. The current office will be closed from September 11 to 13 while furniture and equipment are moved, and employees will work from home during those days. The new office will open for business on September 14. The new building offers a larger cafeteria, meeting rooms on every floor, and bicycle parking in the basement. Further details about the move will be shared by the Facilities Department."
+   },
+   {
+    "header": "E-mail from Ms. Sofia Reyes to the Facilities Department — August 20",
+    "body": "Dear Facilities Department,\nThank you for the information about the office move. I have a few questions. First, will my current parking permit still be valid at the new building? Second, when will boxes be provided so that we can pack our personal items? Finally, will the IT Department set up our computers in the new office, or should we move them ourselves?\nSofia Reyes"
+   },
+   {
+    "header": "Reply from the Facilities Department — August 21",
+    "body": "Dear Ms. Reyes,\nThank you for your questions. Your current parking permit will remain valid at the new building until the end of the year, so you do not need to apply for a new one. Packing boxes will be delivered to each department on August 28. Please label each box with your name and your new desk number. The moving company will transport all furniture and computers, and the IT Department will set up the computers before September 14, so you only need to pack your personal items. Please return your current office key to the reception desk by September 10, and pick up your new building badge at the Riverside Building reception on September 14."
+   }
+  ]
+ },
+ "p6_health_check_r4": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Human Resources Department\nTo: All Employees\nSubject: Annual health examination appointments",
+  "body": "Dear Employees,\n\nAnnual health examinations will take place from June 9 to June 13 in the clinic on the second floor. Each appointment lasts about thirty minutes. Please choose a convenient time through the employee portal. Appointment slots fill up quickly. [207], early booking is strongly recommended.\n\n[208]\n\nEvening appointments will also be available on June 12 for employees [209] night shifts. If you need to change your appointment, please contact the clinic at least two days in [210]."
+ },
+ "p6_laptop_loan_r4": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Information Technology Department\nTo: All Staff\nSubject: Laptop loan program",
+  "body": "Dear Staff,\n\nStarting May 12, employees who need a temporary computer while theirs is being repaired can borrow a laptop from the IT support desk. Loans are available for up to fourteen days. [203], if repairs take longer, you may request an extension.\n\n[204]\n\nPlease return the equipment in the same condition in which you received it, and handle the cables [205]. If a laptop is lost, please report it to the IT support desk immediately so that we can protect company [206]."
+ },
+ "p6_museum_exhibition_r4": {
+  "part": 6,
+  "type": "announcement",
+  "header": "City Museum — Special Photography Exhibition",
+  "body": "The City Museum will hold a special photography exhibition featuring coastal landscapes next month. Members may enter free of charge. [211], non-members need to make a reservation for weekend visits.\n\nGuided tours [212] by local photographers will be offered every Saturday at 11:00 A.M. [213]\n\nVisitors are asked not to use flash photography in the exhibition rooms in order to protect the [214]. Tickets can be reserved on the museum Web site."
+ },
+ "p6_recycling_program_r4": {
+  "part": 6,
+  "type": "email",
+  "header": "From: General Affairs Department\nTo: All Staff\nSubject: Expanded office recycling program",
+  "body": "Dear Staff,\n\nStarting July 1, separate bins for paper, plastic, and cans will be placed on every floor. Food waste should not be put in these bins. [215], we will also set up a collection box for used batteries near the main entrance.\n\nThe bins [216] near the elevators will be the easiest to use. Please empty and rinse containers before placing them in the [217] bin.\n\n[218]\n\nWith your cooperation, we aim to reduce landfill waste by twenty percent this year."
+ },
+ "p7_dog_training_r4": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Happy Paws School — Dog Training Classes",
+  "body": "Happy Paws School offers a six-week basic training course for dogs aged four months and older. Classes meet on Saturday mornings from 9:00 to 10:00 A.M. at our indoor training center, starting May 9. The course fee is $180 per dog and includes a training guide and a certificate. Owners who enroll a second dog from the same household receive a 25 percent discount on the second dog's fee. Dogs must be up to date on their vaccinations, and owners should bring a copy of the vaccination record to the first class. Class size is limited to eight dogs so that each owner can receive individual advice. To register, complete the form on our Web site by May 2."
+ },
+ "p7_rooftop_cinema_r4": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Starlight Rooftop Cinema — Summer Film Nights",
+  "body": "Enjoy classic films under the stars at Starlight Rooftop Cinema, located on the roof of the Harborview Building. Screenings are held every Friday and Saturday evening from June 5 to August 29, with gates opening at 7:30 P.M. and films starting at sunset. A standard ticket costs $16, and a premium seat with a blanket and a drink costs $24. Groups of six or more receive $2 off each standard ticket. In case of rain, the screening will be moved to the following Sunday, and tickets will remain valid. Outside food is not permitted, but snacks and drinks are sold at the rooftop stand. Tickets can be purchased online or at the building entrance."
+ },
+ "p7_plumbing_r4": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "QuickFlow Plumbing — Fast, Reliable Repairs",
+  "body": "QuickFlow Plumbing repairs leaking pipes, blocked drains, and broken water heaters. Our standard labor charge is $75 per hour, with a minimum charge of one hour. Replacement parts are charged separately, and we will always tell you the price of parts before installing them. Emergency service is available twenty-four hours a day, including weekends and holidays, for an additional call-out fee of $40. All repairs come with a one-year guarantee on both parts and labor. To book a visit, call us or use the booking form on our Web site. We aim to arrive within two hours for emergency calls inside the city."
+ },
+ "p7_library_rooms_r4": {
+  "part": 7,
+  "type": "notice",
+  "header": "Central Library — Study Room Reservations",
+  "body": "The Central Library offers six study rooms on the third floor for groups of two to eight people. Rooms may be reserved for up to three hours at a time, and each library member may make two reservations per week. Reservations can be made online up to fourteen days in advance. If a group does not arrive within fifteen minutes of the reserved time, the room will be released to other users. Food is not permitted in the study rooms, but drinks in closed bottles are allowed. A whiteboard and markers are provided in each room. Please cancel online if you no longer need your reservation so that others can use the room."
+ },
+ "p7_pharmacy_r4": {
+  "part": 7,
+  "type": "information",
+  "header": "GreenCross Pharmacy — Home Delivery Service",
+  "body": "GreenCross Pharmacy now delivers prescription and over-the-counter medicines to homes within the city. Orders placed before 2:00 P.M. are delivered on the same day between 4:00 and 7:00 P.M.; orders placed after 2:00 P.M. arrive the next day. The delivery fee is $5, but delivery is free for orders of $40 or more. For prescription medicines, please upload a photo of your prescription when ordering, and show the original prescription to the delivery driver. Refrigerated medicines are transported in insulated bags. If you are not at home, the driver will call you and, with your permission, leave the package with a neighbor."
+ },
+ "p7_bike_repair_r4": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "PedalWorks — Bicycle Repair and Tune-Up Packages",
+  "body": "Keep your bicycle running smoothly with PedalWorks. Our basic tune-up costs $45 and includes gear adjustment, brake checks, and chain lubrication. The full tune-up costs $85 and also includes wheel alignment and replacement of brake pads. Repairs are usually completed within two business days, and same-day service is available for an extra $15 if you drop off your bicycle before 10:00 A.M. We also offer free safety checks every Saturday morning; no appointment is needed. Spare parts other than brake pads in the full tune-up are charged separately, and we will contact you before fitting any part that costs more than $30."
+ },
+ "p7_market_stall_r4": {
+  "part": 7,
+  "type": "notice",
+  "header": "Riverside Farmers Market — Stall Applications for Vendors",
+  "body": "The Riverside Farmers Market is held every Sunday from 8:00 A.M. to 1:00 P.M. in Central Square. Local farmers and food producers may apply for a stall measuring three meters by three meters. The stall fee is $30 per Sunday, or $100 for four consecutive Sundays. Vendors must bring their own tables and tents, and electricity is available for an additional $10 per day. Applications for the following month must be submitted by the fifteenth of the current month. Priority is given to vendors selling products grown or made within fifty kilometers of the city. Sellers of prepared food must hold a valid food-handling permit."
+ },
+ "p7_yoga_r4": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Lotus Yoga Studio — Membership Options",
+  "body": "Lotus Yoga Studio offers classes for all levels, from gentle morning sessions to advanced evening practice. A single class costs $18. Our monthly membership costs $90 and includes unlimited classes, as well as one guest pass each month. Members who choose the annual membership pay $900 for twelve months and receive two guest passes each month. Mats and towels are provided free of charge for members, while drop-in visitors may rent a mat for $3. New students can try their first class for free. Please arrive at least ten minutes before class, as late arrivals may not be admitted once practice has begun."
+ },
+ "p7_bookstore_event_r4": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Chapter One Bookstore — Author Talk and Book Signing",
+  "body": "Chapter One Bookstore is pleased to welcome novelist Daniel Brooks for a talk about his new novel, The Glass Harbor, on Friday, October 16, at 7:00 P.M. The event is free, but seating is limited to eighty people, so please reserve a seat through our Web site. Copies of the novel will be sold at the event for $24, and attendees who buy a copy will receive a 10 percent discount on any other book purchased that evening. Mr. Brooks will sign books after the talk. Doors open at 6:30 P.M., and refreshments will be served. The bookstore will remain open until 9:30 P.M. that evening."
+ },
+ "p7_vet_r4": {
+  "part": 7,
+  "type": "information",
+  "header": "Willow Creek Animal Clinic — Vaccination Packages",
+  "body": "Willow Creek Animal Clinic offers vaccination packages for dogs and cats. A single vaccination visit costs $55 and includes a brief health check. Our annual package costs $140 and includes three vaccination visits during the year, as well as a full health examination. Dental cleaning can be added to any visit for $70. Appointments are available Monday to Saturday, and evening appointments are offered on Tuesdays and Thursdays until 8:00 P.M. Please bring your pet's previous vaccination records to the first visit. If you need to cancel, please contact us at least one day in advance so that we can offer the appointment to another pet."
+ },
+ "p7_ferry_r4": {
+  "part": 7,
+  "type": "notice",
+  "header": "Harbor Ferry Service — Schedule Changes from September 1",
+  "body": "From September 1, Harbor Ferry Service will change its weekday schedule between the City Terminal and North Island. Ferries will depart the City Terminal every forty minutes from 6:00 A.M. to 9:20 P.M., instead of every thirty minutes. The last ferry from North Island will depart at 10:00 P.M. Weekend schedules will not change. A one-way adult ticket costs $9, and children under twelve travel for half price. Monthly passes costing $160 provide unlimited travel and can be purchased at both terminals. Passengers with bicycles may bring them on board free of charge, but space is limited to ten bicycles per ferry."
+ },
+ "p7_venue_r4": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "The Linden Hall — Event Space for Rent",
+  "body": "The Linden Hall is available for weddings, company parties, and community events. The hall seats up to 150 guests and includes tables, chairs, and a sound system. Rental costs $120 per hour with a minimum booking of three hours. A refundable deposit of $300 is required to confirm a booking. Renters may bring their own food or use one of our recommended catering companies; our kitchen may be used for warming food but not for cooking. Events must end by 11:00 P.M., and renters are responsible for removing decorations and personal items on the same evening. To check availability, contact our events office."
+ },
+ "p7_expense_r4": {
+  "part": 7,
+  "type": "memo",
+  "header": "MEMORANDUM\nTo: All Employees\nFrom: Finance Department\nSubject: Updated Travel Expense Policy",
+  "body": "From April 1, employees traveling for business may claim up to $60 per day for meals, instead of the previous limit of $50. Receipts are required for any single expense over $25. Hotel costs will be reimbursed up to $150 per night, and employees should book hotels through the company travel portal whenever possible. Taxi fares to and from the airport are covered, but rental cars require approval from a manager before the trip. Expense reports must be submitted within fourteen days after returning from a trip. Reports submitted late may be reimbursed in the following month."
+ },
+ "p7_catering_order_r4": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "FreshTable Catering — Party Menu",
+    "body": "FreshTable Catering prepares food for office parties and private events. Our standard buffet costs $22 per person and includes sandwiches, salads, fruit, and drinks. The premium buffet costs $32 per person and adds hot dishes and desserts. Delivery and setup are free for orders of twenty people or more; smaller orders are charged a delivery fee of $35. We require orders at least three business days in advance. Vegetarian options are included in both buffets at no extra charge. Please tell us about any food allergies when ordering so that we can prepare suitable dishes."
+   },
+   {
+    "header": "E-mail from Ms. Laura Kim to FreshTable Catering — November 3",
+    "body": "Dear FreshTable Catering,\nWe would like to order the standard buffet for twenty-five people for our office party on Friday, November 13. Could you please confirm the total cost, including any delivery charges? The party begins at noon, so we would like the food delivered and set up by 11:30 A.M. Two of our guests are vegetarian, and one guest has a nut allergy.\nLaura Kim"
+   }
+  ]
+ },
+ "p7_hotel_group_r4": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Maple Court Hotel — Group Booking Information",
+    "body": "Maple Court Hotel offers special rates for groups booking ten or more rooms. The group rate is $110 per room per night, compared with the regular rate of $140. Breakfast is included in both rates. Groups booking twenty or more rooms receive one free room for the group organizer. A deposit of 20 percent of the total cost is required to confirm a group booking, with the remaining balance due at check-in. Free cancellation is available up to seven days before arrival. Our hotel provides a free shuttle bus to the convention center every thirty minutes."
+   },
+   {
+    "header": "E-mail from Mr. David Park to Maple Court Hotel — February 5",
+    "body": "Dear Maple Court Hotel,\nOur company will hold a training program near your hotel from March 18 to 20, and we would like to book twenty-four rooms for two nights at the group rate. Could you please tell me the total cost after applying any free-room offer, and the amount of the deposit? Participants will need to reach the convention center by 9:00 A.M. each day.\nDavid Park"
+   }
+  ]
+ },
+ "p7_festival_volunteer_r4": {
+  "part": 7,
+  "type": "triple passage",
+  "sections": [
+   {
+    "header": "Announcement — Volunteers Needed for the Spring Street Festival",
+    "body": "The annual Spring Street Festival will be held on Saturday, April 18, from 10:00 A.M. to 6:00 P.M. We are looking for volunteers to help with setting up booths, guiding visitors, and cleaning up after the event. Volunteers will work in shifts of four hours, either from 8:00 A.M. to noon or from 2:00 to 6:00 P.M. All volunteers will receive a festival T-shirt and a meal voucher. A short training session will be held on April 11 at 10:00 A.M. at the community center. To volunteer, please register through the festival Web site by April 4."
+   },
+   {
+    "header": "E-mail from Ms. Anna Lopez to the Festival Office — March 28",
+    "body": "Dear Festival Office,\nI would like to volunteer at the Spring Street Festival. I am available for the afternoon shift, but I cannot attend the training session on April 11 because I will be traveling. Is it still possible for me to volunteer? Also, I speak Spanish as well as English, so I would be happy to help guide visitors.\nAnna Lopez"
+   },
+   {
+    "header": "Reply from the Festival Office — March 29",
+    "body": "Dear Ms. Lopez,\nThank you for offering to volunteer. You are welcome to join the afternoon shift from 2:00 to 6:00 P.M. Because you cannot attend the training on April 11, please arrive at the information booth at 1:30 P.M. on April 18 for a short briefing before your shift. Your Spanish will be very helpful, so we will assign you to visitor guidance. Please pick up your festival T-shirt at the information booth when you arrive, and your meal voucher will be given to you at the end of your shift."
+   }
+  ]
+ },
+ "p6_cleanup_volunteer_r5": {
+  "part": 6,
+  "type": "announcement",
+  "header": "Riverside Community Association — Neighborhood Cleanup Volunteers Needed",
+  "body": "The Riverside Community Association is looking for volunteers to help clean up the riverbank and nearby parks on Saturday, April 18. The event will run from 9:00 A.M. to noon, and gloves, bags, and drinking water will be provided. [231], volunteers are encouraged to wear comfortable shoes and bring a hat.\n\n[232]\n\nLast year, more than two hundred residents took part and collected over three hundred bags of litter. Families are welcome, but children under twelve must be [233] by an adult. To join, please register on our Web site by April 11 so that we can prepare enough [234] for everyone."
+ },
+ "p6_meeting_room_r5": {
+  "part": 6,
+  "type": "email",
+  "header": "From: General Affairs Department\nTo: All Staff\nSubject: Changes to the meeting room reservation system",
+  "body": "Dear Staff,\n\nStarting next Monday, meeting rooms will be reserved through the new online system instead of by e-mail. The new system shows room availability in real time, so you can check open times before making a request. [227], reservations made under the old system for dates after next Monday will remain valid.\n\n[228]\n\nRooms may be booked for up to two hours at a time. If a meeting is canceled, please release the room [229] so that other teams can use it. A short guide to the new system is [230] on the company intranet."
+ },
+ "p6_product_recall_r5": {
+  "part": 6,
+  "type": "notice",
+  "header": "BrightHome Appliances — Product Recall and Replacement Notice",
+  "body": "Dear Customers,\n\nWe have discovered that some BrightHome electric kettles sold between March and June may overheat during use. To ensure your safety, please stop using the product immediately and unplug it. [223], we will replace every affected kettle with a new model free of charge.\n\n[224]\n\nCustomers who purchased the kettle online will receive a prepaid return label by e-mail. The replacement will be shipped within five business days after we receive your old product. We sincerely apologize for any [225] this may cause and appreciate your [226]."
+ },
+ "p6_training_program_r5": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Human Resources Department\nTo: All Employees\nSubject: New internal training program",
+  "body": "Dear Employees,\n\nWe are pleased to announce a new internal training program starting in February. Courses will cover communication skills, data analysis, and project management. Most courses will be offered online so that employees in every office can join. [219], the leadership workshop will be held in person at the head office.\n\n[220]\n\nEach course will be led by instructors [221] in their fields, and participants will receive a certificate after completing all sessions. Please submit your application by January 20 to secure a [222]."
+ },
+ "p7_hotel_confirmation_r5": {
+  "part": 7,
+  "type": "e-mail",
+  "header": "Azure Bay Hotel — Reservation Confirmation",
+  "body": "Dear Ms. Carter,\nThank you for booking with Azure Bay Hotel. Your reservation for a double room is confirmed for three nights, from Friday, June 12, to Monday, June 15. The room rate is $140 per night, and breakfast for two guests is included in the rate. Check-in begins at 3:00 P.M., and check-out is by 11:00 A.M. Free cancellation is available until 6:00 P.M. on June 10; after that time, a fee equal to one night's rate will be charged. Our hotel offers free parking for guests, and the airport shuttle runs every hour for $12 per person. If you expect to arrive after 9:00 P.M., please let us know in advance so that we can keep your room."
+ },
+ "p7_job_ad_r5": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Northwind Media — Marketing Coordinator Wanted",
+  "body": "Northwind Media is seeking a marketing coordinator to join our growing team. The successful candidate will plan social media campaigns, write promotional materials, and analyze customer data. Applicants should have at least two years of experience in marketing and excellent writing skills. Experience with video editing software is preferred but not required. The position is full-time, Monday to Friday, with the option to work from home two days a week. The starting salary is $52,000 per year, and benefits include health insurance and three weeks of paid vacation. To apply, send your résumé and a cover letter by September 20. Interviews will be held during the first week of October, and the successful candidate will start in November."
+ },
+ "p7_product_review_r5": {
+  "part": 7,
+  "type": "article",
+  "header": "Tech Review Monthly — SoundWave Pro Headphones",
+  "body": "The SoundWave Pro wireless headphones, priced at $129, offer impressive sound quality for their price. In our tests, the battery lasted forty hours on a single charge, longer than most competing models. The noise-canceling feature works well on trains and airplanes, although it cannot completely block sudden loud sounds. The headphones fold flat and come with a hard carrying case, making them convenient for travel. However, at 320 grams, they feel heavy during long listening sessions, and the ear cushions can become warm in summer. The controls on the right ear cup are easy to use, but the accompanying smartphone app occasionally disconnects. Overall, the SoundWave Pro is an excellent choice for frequent travelers who value battery life."
+ },
+ "p7_seminar_r5": {
+  "part": 7,
+  "type": "announcement",
+  "header": "City Business Center — Data Visualization Seminar",
+  "body": "The City Business Center will host a one-day seminar on data visualization on Thursday, May 14, from 9:30 A.M. to 4:30 P.M. Participants will learn how to create clear charts and dashboards and how to present data to non-technical audiences. The seminar fee is $120, which includes lunch and printed materials. Those who register by April 30 will receive an early-bird discount of $30. Members of the City Business Association receive an additional 10 percent discount on the regular fee, but this cannot be combined with the early-bird discount. Participants should bring a laptop computer with spreadsheet software installed. Seats are limited to forty, and registration will close when all seats are filled."
+ },
+ "p7_delivery_apology_r5": {
+  "part": 7,
+  "type": "e-mail",
+  "header": "GreenLeaf Store — Apology for Delayed Delivery",
+  "body": "Dear Mr. Tanaka,\nWe sincerely apologize that your order of gardening tools, scheduled to arrive on April 8, has been delayed due to a problem at our warehouse. Your package left our warehouse this morning and is now expected to arrive on April 11. As an apology, we have refunded the $8 shipping fee to your credit card, and we have included a coupon for 15 percent off your next purchase. The coupon can be used until June 30 and applies to all items in our online store. If the package does not arrive by April 12, please contact our customer service team, and we will send a replacement immediately. Thank you for your patience and for shopping with GreenLeaf Store."
+ },
+ "p7_membership_terms_r5": {
+  "part": 7,
+  "type": "notice",
+  "header": "Sunrise Fitness Club — Changes to Membership Terms",
+  "body": "Dear Members,\nFrom July 1, the monthly membership fee at Sunrise Fitness Club will increase from $45 to $50. This is our first fee increase in five years, and it will allow us to replace aging equipment and extend weekend opening hours. Members who pay annually in advance will not be affected until their next renewal date. In addition, members who wish to cancel their membership must now give notice at least thirty days in advance, instead of the previous fourteen days. Cancellation requests can be submitted through the member portal or at the front desk. Members who joined before January 1 of this year may cancel without the usual cancellation fee if they submit their request by June 15. We appreciate your continued support."
+ },
+ "p7_restaurant_menu_r5": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Olive Garden House — New Summer Menu",
+  "body": "Olive Garden House is pleased to introduce its new summer menu, available from June 1. Our chefs have created light dishes using fresh local vegetables, including chilled tomato soup for $9 and grilled vegetable pasta for $16. The popular seafood risotto remains on the menu at $19. For lunch, guests can choose a set meal including soup, a main dish, and a drink for $15, served from 11:30 A.M. to 2:30 P.M. on weekdays. Vegetarian and gluten-free options are marked with symbols on the menu, and our staff can explain the ingredients of any dish. Guests who order two main dishes in the evening will receive a free dessert to share. Reservations are recommended on weekends."
+ },
+ "p7_library_guide_r5": {
+  "part": 7,
+  "type": "information",
+  "header": "Riverton Public Library — Guide for New Members",
+  "body": "Welcome to Riverton Public Library. Members may borrow up to ten books at a time for a period of three weeks. DVDs and magazines may be borrowed for one week, with a limit of three items. Books can be renewed online twice, provided that no other member has reserved them. If an item is returned late, a fine of fifty cents per day will be charged, up to a maximum of $10 per item. The library is open from 9:00 A.M. to 8:00 P.M. on weekdays and from 10:00 A.M. to 5:00 P.M. on weekends. Free wireless Internet is available throughout the building, and printing costs ten cents per page. Children under twelve must be accompanied by an adult in the computer area."
+ },
+ "p7_transport_change_r5": {
+  "part": 7,
+  "type": "notice",
+  "header": "City Bus Service — Route 12 Schedule Changes",
+  "body": "From Monday, October 6, buses on Route 12 will run every twenty minutes during weekday mornings instead of every fifteen minutes, due to road construction near Central Station. Evening and weekend services will not change. The first bus will still depart from North Terminal at 6:00 A.M., but the last bus will leave thirty minutes earlier, at 10:30 P.M. Passengers traveling to Central Station are advised to allow extra time for their journey. A single ticket costs $2.50, and a monthly pass costs $70. Students with a valid student ID can buy a monthly pass for $50. Construction is expected to finish by the end of November, and the regular schedule will resume in December."
+ },
+ "p7_health_checkup_r5": {
+  "part": 7,
+  "type": "information",
+  "header": "Riverton Clinic — Annual Health Checkup Guide",
+  "body": "Riverton Clinic offers annual health checkups for adults. The basic checkup costs $80 and includes blood tests, a vision test, and a consultation with a doctor. Optional tests, such as a hearing test for $25 and a lung function test for $35, can be added on the day. For accurate blood test results, please do not eat or drink anything except water for eight hours before your appointment. Please bring your health insurance card and a list of any medicines you are taking. Results will be sent by mail within two weeks, and a nurse will call you if any result requires immediate attention. Appointments can be made online or by phone, and weekend appointments fill up quickly."
+ },
+ "p7_software_update_r5": {
+  "part": 7,
+  "type": "notice",
+  "header": "NoteSync — Version 5.0 Update Notice",
+  "body": "We are pleased to announce NoteSync version 5.0, available for download from today. The new version allows users to share notebooks with up to ten people and to search handwritten notes. A new offline mode lets you continue working without an Internet connection; your changes will be synchronized automatically when you reconnect. The update is free for all users. However, the advanced backup feature, which keeps copies of your notes for one year, is available only to Premium members, who pay $6 per month. After installing the update, you will need to restart the application. If you experience any problems, please visit our support page or contact us through the help menu in the app."
+ },
+ "p7_rental_r5": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Maple Court Apartments — Two-Bedroom Apartment for Rent",
+  "body": "A bright two-bedroom apartment is available for rent at Maple Court Apartments from March 1. The monthly rent is $950, which includes water and heating. Electricity and Internet service are paid separately by the tenant and usually cost about $90 per month in total. A refundable security deposit equal to one month's rent is required when signing the lease. The apartment is on the third floor and has a balcony facing a quiet park. Pets are not permitted, but small fish in a tank are allowed. The building has a shared laundry room in the basement, and parking spaces can be rented for an additional $60 per month. The nearest station is a ten-minute walk away. To arrange a viewing, please contact the management office."
+ },
+ "p7_charity_event_r5": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Hope Foundation — Charity Fun Run",
+  "body": "The Hope Foundation will hold its annual Charity Fun Run on Sunday, May 24, in Riverside Park. Participants can choose a five-kilometer or a ten-kilometer course along the river. The entry fee is $25 for adults and $10 for children under sixteen. Teams of four or more adults receive a discount of $5 per person. All proceeds will be used to provide school supplies for children in the local community. Participants will receive a T-shirt and a medal at the finish line. Registration closes on May 17, and participants are encouraged to collect sponsorship from friends and family. In case of heavy rain, the event will be postponed to May 31, and registered participants will be notified by e-mail."
+ },
+ "p7_order_reply_r5": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "E-mail from Mr. David Lee to OfficePlus — March 3",
+    "body": "Dear OfficePlus,\nOur company would like to order twenty ergonomic office chairs for our new branch office. We saw the chairs listed at $180 each on your Web site. Could you please tell us the total cost, including delivery to our office? We need the chairs delivered by March 20, as our new employees start work on March 23. We would also like the chairs assembled before delivery if possible.\nDavid Lee, Operations Manager"
+   },
+   {
+    "header": "E-mail from OfficePlus to Mr. David Lee — March 4",
+    "body": "Dear Mr. Lee,\nThank you for your order inquiry. For orders of fifteen chairs or more, we offer a 10 percent discount, so each chair will cost $162. Delivery is free for orders over $2,000, and assembly is included at no extra charge. If you confirm your order by March 6, we can deliver the assembled chairs on March 18. Payment is due within thirty days after delivery. Please reply to this e-mail to confirm your order, and let us know the delivery address.\nOfficePlus Sales Team"
+   }
+  ]
+ },
+ "p7_event_registration_r5": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Green City Workshop — Urban Gardening Basics",
+    "body": "The Green City Workshop will offer a two-day course, Urban Gardening Basics, on April 11 and 12 from 10:00 A.M. to 3:00 P.M. The course covers soil preparation, seed selection, and watering techniques for small gardens and balconies. The course fee is $95, which includes all materials and a gardening handbook. Members of the Green City Association pay $75. Lunch is not included, but there are several cafés near the workshop venue. Participants should wear clothes that can get dirty and bring gardening gloves if they have them. The course is limited to twenty participants."
+   },
+   {
+    "header": "Registration Confirmation — Ms. Emma Wilson",
+    "body": "Dear Ms. Wilson,\nThank you for registering for Urban Gardening Basics on April 11 and 12. As a member of the Green City Association, your course fee is $75, which we have received. Please arrive at the venue by 9:45 A.M. on April 11 for check-in. Gardening gloves will be available to borrow free of charge if you do not have your own. If you need to cancel, please let us know by April 4 for a full refund. We look forward to seeing you at the workshop.\nGreen City Workshop Office"
+   }
+  ]
+ },
+ "p7_travel_package_r5": {
+  "part": 7,
+  "type": "triple passage",
+  "sections": [
+   {
+    "header": "Sunrise Travel — Kyoto Three-Day Tour Itinerary",
+    "body": "Day 1 (October 16): Depart from Tokyo Station at 9:00 A.M. by bullet train. Arrive in Kyoto at 11:15 A.M. and visit a historic temple in the afternoon.\nDay 2 (October 17): Guided tour of bamboo groves and traditional gardens. Free time in the evening.\nDay 3 (October 18): Visit a local market in the morning. Depart from Kyoto Station at 4:00 P.M. and arrive in Tokyo at 6:15 P.M.\nThe tour price is $650 per person, including train tickets, two nights at the Sakura Hotel, and guided tours. Meals other than breakfast are not included."
+   },
+   {
+    "header": "Sakura Hotel — Guest Information",
+    "body": "Sakura Hotel is located a five-minute walk from Kyoto Station. Breakfast is served from 7:00 to 9:30 A.M. in the first-floor restaurant and is included in tour packages. The hotel has a small public bath on the top floor, open from 4:00 P.M. to midnight. Check-in is from 3:00 P.M., and luggage can be stored at the front desk before check-in. Free wireless Internet is available in all rooms. Please note that the hotel does not have a swimming pool or a fitness center."
+   },
+   {
+    "header": "Customer Review — Ms. Park, October Tour Participant",
+    "body": "I joined the Kyoto tour in October and had a wonderful time. The guide was knowledgeable and friendly, and the bamboo grove tour was the highlight of the trip. The Sakura Hotel was clean and conveniently located near the station, and breakfast offered both Japanese and Western dishes. My only complaint was that the public bath was crowded in the evening, so I recommend going early in the morning instead. The free time on the second evening allowed me to explore local restaurants on my own. I would recommend this tour to anyone visiting Kyoto for the first time."
+   }
+  ]
+ },
+ "p6_farmers_market_r5": {
+  "part": 6,
+  "type": "announcement",
+  "header": "Riverside Community Center — Local Farmers Market",
+  "body": "The Riverside Community Center will host a local farmers market every Saturday from 9:00 A.M. to 1:00 P.M., starting June 7. More than thirty local farms will sell fresh vegetables, fruit, eggs, and homemade bread. [247], some stalls will also offer flowers and handmade jam.\n\n[248]\n\nVisitors are encouraged to bring their own shopping bags to reduce plastic waste. Farmers [249] produce at the market are happy to explain how their food is grown. In case of heavy rain, the market will be moved indoors to the community hall, and updates will be posted on our Web site by 7:00 A.M. on the day of the [250]."
+ },
+ "p6_mentor_program_r5": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Human Resources Department\nTo: All Employees\nSubject: New mentor program for new hires",
+  "body": "Dear Employees,\n\nStarting this April, every new hire will be paired with an experienced mentor for the first six months. Mentors will meet their mentees at least twice a month to answer questions and give advice on daily work. [239], mentors are not expected to evaluate job performance; that responsibility remains with each employee's manager.\n\n[240]\n\nEmployees who have worked at the company for at least three years and are interested in becoming mentors should submit an application form by March 10. Selected mentors will attend a short training session [241] by the Human Resources Department. We believe this program will help new hires feel welcome and learn their jobs more [242]."
+ },
+ "p6_office_relocation_r5": {
+  "part": 6,
+  "type": "email",
+  "header": "From: General Affairs Department\nTo: All Staff\nSubject: Office relocation in September",
+  "body": "Dear Staff,\n\nWe are pleased to announce that our head office will move to the new Riverside Tower on September 16. The new office is a five-minute walk from Central Station and offers larger meeting rooms and a staff cafeteria. [235], parking spaces at the new building are limited, so employees are encouraged to use public transportation.\n\n[236]\n\nDesks and chairs will be provided at the new office, so please pack only personal items and documents [237] for your daily work. Boxes and labels will be distributed to each department next week. If you have questions about the move, please contact the General Affairs Department before August 30 so that we can make the necessary [238]."
+ },
+ "p6_parking_rules_r5": {
+  "part": 6,
+  "type": "notice",
+  "header": "From: Facilities Management\nTo: All Staff\nSubject: Revised parking rules from October 1",
+  "body": "Dear Staff,\n\nFrom October 1, the employee parking lot will be available only to staff members who have registered their vehicles with Facilities Management. Registration is free, but each employee may register only one vehicle. [243], visitors should use the public parking garage across the street, where the company will cover the first two hours of parking fees.\n\nRegistered vehicles must display a parking permit on the dashboard. Vehicles [244] without a permit may be towed at the owner's expense. [245]\n\nBicycle parking will remain free and does not require registration. Please direct any questions about the new rules to the Facilities Management office on the first floor before September 25, when the registration [246] closes."
+ },
+ "p7_flight_booking_r5": {
+  "part": 7,
+  "type": "information",
+  "header": "SkyBridge Airlines — Booking Confirmation",
+  "body": "Dear Ms. Carter,\n\nThank you for booking with SkyBridge Airlines. Your reservation is confirmed as follows.\n\nPassenger: Emily Carter\nFlight: SB 214, departing Riverton at 8:40 A.M. on June 12, arriving in Lakeview at 11:05 A.M.\nSeat: 14A (window)\nFare: $286, including taxes\n\nOnline check-in opens twenty-four hours before departure. Please arrive at the airport at least ninety minutes before your flight. One checked bag of up to twenty-three kilograms is included in your fare. Changes to this reservation can be made up to forty-eight hours before departure for a fee of $40. If you need to cancel, a full refund is available until June 5."
+ },
+ "p7_gym_membership_r5": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "FitLife Gym — Membership Plans",
+  "body": "Start your fitness journey at FitLife Gym, open twenty-four hours a day, seven days a week. Our standard membership costs $45 per month and includes access to all exercise equipment and locker rooms. The premium membership costs $70 per month and also includes unlimited group classes and one personal training session each month. New members who sign up before March 31 pay no joining fee, a saving of $60. All memberships can be paused for up to two months per year at no charge. Bring a friend for free on the first Sunday of every month. To join, visit our front desk or register on our Web site."
+ },
+ "p7_online_course_r5": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "LearnOnline — Data Analysis Course",
+  "body": "LearnOnline is offering a six-week online course in data analysis, starting April 7. The course consists of recorded video lessons that students can watch at any time, plus a live question-and-answer session every Thursday evening. The course fee is $240, which includes all materials and a certificate upon completion. Students who register before March 24 receive a 20 percent early-bird discount. No previous experience with data analysis is required, but basic computer skills are recommended. Graduates of the course may join our alumni network and attend monthly career webinars free of charge. To register, complete the form on our Web site."
+ },
+ "p7_invoice_payment_r5": {
+  "part": 7,
+  "type": "information",
+  "header": "BrightPrint Services — Invoice and Payment Information",
+  "body": "Dear Mr. Thompson,\n\nThank you for your recent order. Please find your invoice details below.\n\nInvoice number: BP-2026-118\nOrder: 500 color brochures\nAmount due: $375\nPayment due date: May 20\n\nPayment can be made by bank transfer or credit card through our Web site. Please include the invoice number with your payment so that we can identify it quickly. A late fee of 2 percent per month will be charged on payments received after the due date. If you have already made this payment, please disregard this notice. For questions about this invoice, contact our billing department at billing@brightprint.example."
+ },
+ "p7_museum_exhibition_r5": {
+  "part": 7,
+  "type": "announcement",
+  "header": "City Art Museum — Special Exhibition: Colors of the Sea",
+  "body": "The City Art Museum will present a special exhibition, Colors of the Sea, from July 4 to September 28. The exhibition features more than eighty paintings of oceans and coastlines by artists from twelve countries. Admission is $12 for adults and $6 for students with a valid student ID. Children under twelve are admitted free when accompanied by an adult. Museum members may enter the exhibition free of charge on weekdays. Guided tours in English are offered every Saturday and Sunday at 2:00 P.M.; no reservation is needed. Photography is permitted in the exhibition galleries, but flash photography is not allowed."
+ },
+ "p7_employee_award_r5": {
+  "part": 7,
+  "type": "notice",
+  "header": "From: Human Resources Department\nTo: All Staff\nSubject: Employee of the Quarter awards",
+  "body": "Dear Staff,\n\nWe are pleased to announce the winners of the Employee of the Quarter awards for the second quarter. Ms. Rachel Kim from the Customer Support team is recognized for reducing average response time by thirty percent. Mr. Daniel Ortiz from the Warehouse team is recognized for introducing a new labeling system that reduced shipping errors. Each winner will receive a certificate and a gift card worth $200. The awards will be presented at the all-staff meeting on July 15. Nominations for the third-quarter awards will open on August 1. Any employee may nominate a colleague by completing the form on the company intranet."
+ },
+ "p7_smartphone_r5": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "NovaPhone X2 — See More, Do More",
+  "body": "Introducing the NovaPhone X2, our thinnest and lightest smartphone ever. The X2 features a bright 6.7-inch display, a camera that takes clear photos even in low light, and a battery that lasts up to thirty hours on a single charge. The phone is water-resistant and charges wirelessly. The NovaPhone X2 is available in black, silver, and blue for $799. Customers who trade in their current phone receive up to $250 in credit toward the purchase. Every X2 comes with a two-year warranty covering parts and labor. Visit any NovaMobile store or order online for free delivery within three business days."
+ },
+ "p7_moving_service_r5": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "SafeMove — Moving Services You Can Trust",
+  "body": "Planning a move? SafeMove provides professional moving services for homes and offices. Our standard package includes a truck, two movers, and protective wrapping for furniture, starting at $95 per hour with a minimum of three hours. Packing services are available for an additional $40 per hour. We provide free boxes for customers who book at least two weeks in advance. All items are insured against damage during the move at no extra cost. Weekend moves should be booked early, as they fill up quickly. Call us or request a free estimate on our Web site; we reply within one business day."
+ },
+ "p7_meeting_minutes_r5": {
+  "part": 7,
+  "type": "memo",
+  "header": "Minutes of the Marketing Team Meeting — May 8",
+  "body": "Attendees: Ms. Lopez (chair), Mr. Chen, Ms. Patel, Mr. Brooks\n\nThe team reviewed the results of the spring advertising campaign. Website visits increased by 18 percent compared with last spring, but sales of the new product line were below the target. Mr. Chen will prepare a report on customer feedback by May 15. Ms. Patel proposed offering a discount to customers who subscribe to the company newsletter, and the team agreed to test this idea in June. Mr. Brooks reported that the design for the summer catalog is nearly complete and will be sent for printing on May 20. The next meeting will be held on May 22 at 10:00 A.M."
+ },
+ "p7_seasonal_event_r5": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Riverside Park — Cherry Blossom Festival",
+  "body": "The annual Cherry Blossom Festival will be held at Riverside Park on Saturday, April 5, and Sunday, April 6, from 10:00 A.M. to 5:00 P.M. Visitors can enjoy food stalls, traditional music performances, and guided walks under the cherry trees. The guided walks depart from the park entrance every hour and last about forty minutes. Admission to the festival is free, but parking at the park costs $8 per car. Because large crowds are expected, visitors are encouraged to use the shuttle bus from Central Station, which runs every fifteen minutes. In case of rain, the festival will be postponed to the following weekend."
+ },
+ "p7_bank_account_r5": {
+  "part": 7,
+  "type": "information",
+  "header": "Harbor Bank — Open a Savings Account Online",
+  "body": "Opening a Harbor Bank savings account takes only ten minutes online. You will need a photo ID and your current address to complete the application. There is no minimum deposit to open an account, and there are no monthly maintenance fees. Savings accounts earn interest of 2.1 percent per year, paid monthly. Customers who deposit at least $1,000 within the first month receive a bonus of $50. You can manage your account through our mobile app, including transferring money and setting up automatic savings. For help with your application, visit any branch or call our support line, available seven days a week."
+ },
+ "p7_pet_hotel_r5": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Cozy Paws Pet Hotel — A Vacation for Your Pet",
+  "body": "Going on a trip? Cozy Paws Pet Hotel offers comfortable boarding for dogs and cats. Dogs stay in private rooms with outdoor play areas and receive three walks a day. The boarding fee is $45 per night for dogs and $30 per night for cats. Owners who book seven nights or more receive a 10 percent discount on the total fee. Please bring your pet's vaccination record and any special food or medicine your pet needs. Our staff will send owners a photo of their pet every day. Check-in is available between 8:00 A.M. and 6:00 P.M. Book early for holiday periods, as rooms fill quickly."
+ },
+ "p7_language_school_r5": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Global Language School — Spanish Courses for Adults",
+  "body": "Global Language School offers Spanish courses for adult learners at all levels. Beginner classes meet on Tuesday and Thursday evenings from 7:00 to 8:30 P.M. Intermediate and advanced classes meet on Monday and Wednesday evenings at the same time. Each course lasts ten weeks and costs $320, including textbooks. Class size is limited to twelve students to ensure plenty of speaking practice. New students can take a free level-check test before enrolling. Students who enroll in two courses at the same time receive a 15 percent discount on the second course. The next term begins on September 8; registration closes on September 1."
+ },
+ "p7_inquiry_reply_r5": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "E-mail from Ms. Sarah Nguyen to BrightPrint Services — April 28",
+    "body": "Dear BrightPrint Services,\n\nI am organizing a community event on May 24 and would like to order 300 color posters. Could you please tell me the total cost and how long printing will take? I would also like to know whether you offer a discount for nonprofit organizations. The posters must be ready by May 21 at the latest.\n\nSarah Nguyen"
+   },
+   {
+    "header": "Reply from BrightPrint Services — April 29",
+    "body": "Dear Ms. Nguyen,\n\nThank you for your inquiry. Printing 300 color posters costs $210, and production takes three business days after we receive your design file. We offer nonprofit organizations a 10 percent discount, so your total would be $189. If you send us the design file by May 15, the posters will be ready well before May 21. You may pick them up at our office or have them delivered for an additional $15.\n\nBest regards,\nBrightPrint Services"
+   }
+  ]
+ },
+ "p7_job_interview_r5": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "Job Posting — Administrative Assistant, Greenfield Consulting",
+    "body": "Greenfield Consulting is seeking an administrative assistant for its downtown office. Responsibilities include scheduling meetings, preparing documents, and answering phone calls. Applicants should have at least two years of office experience and be comfortable using spreadsheet software. The position is full-time, Monday through Friday, and offers health insurance and paid vacation. To apply, send your resume and a cover letter to careers@greenfield.example by June 10."
+   },
+   {
+    "header": "E-mail from Greenfield Consulting to Mr. James Lee — June 14",
+    "body": "Dear Mr. Lee,\n\nThank you for applying for the administrative assistant position. We were impressed by your application and would like to invite you to an interview at our downtown office on June 20 at 10:00 A.M. The interview will last about forty-five minutes. Please bring a copy of your resume and arrive fifteen minutes early to complete a short form at the reception desk. If this time is not convenient, please reply to this e-mail to arrange another time.\n\nHuman Resources Department\nGreenfield Consulting"
+   }
+  ]
+ },
+ "p7_meeting_agenda_r5": {
+  "part": 7,
+  "type": "triple passage",
+  "sections": [
+   {
+    "header": "Invitation — Quarterly Planning Meeting",
+    "body": "All department managers are invited to the Quarterly Planning Meeting on Friday, October 10, from 9:00 A.M. to noon in Conference Room A on the third floor. The meeting will review third-quarter results and set goals for the fourth quarter. Please confirm your attendance by October 6 by replying to this invitation. Lunch will be provided after the meeting in the staff cafeteria."
+   },
+   {
+    "header": "Agenda — Quarterly Planning Meeting, October 10",
+    "body": "9:00–9:30  Review of third-quarter sales results (Ms. Adams)\n9:30–10:15  Budget planning for the fourth quarter (Mr. Brooks)\n10:15–10:30  Break\n10:30–11:15  New product launch schedule (Ms. Chen)\n11:15–12:00  Staffing and training plans (Mr. Davis)"
+   },
+   {
+    "header": "E-mail from Ms. Laura Chen to the Planning Team — October 3",
+    "body": "Dear Team,\n\nI am preparing my presentation on the new product launch schedule for the meeting on October 10. To finish the schedule, I need the final production dates from the factory team. Could someone please send them to me by October 7? Also, I would like to request a projector for my presentation, as I plan to show several charts.\n\nThank you,\nLaura Chen"
+   }
+  ]
+ },
+ "p6_customer_survey_r6": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Customer Relations Department\nTo: All Staff\nSubject: Results of the annual customer satisfaction survey",
+  "body": "Dear Colleagues,\n\nWe have completed this year's customer satisfaction survey, which received responses from more than 4,200 customers. Overall satisfaction rose to 87 percent, up from 81 percent last year. [255], satisfaction with our delivery speed declined slightly, and many customers asked for clearer tracking information.\n\n[256]\n\nCustomers particularly appreciated the friendliness of our support staff, which was rated [257] than any other category. Based on these results, we will invest in a new tracking system and review our delivery schedule. A detailed report will be shared at the staff meeting on March 12, and department heads are asked to prepare a short [258] of their improvement plans."
+ },
+ "p6_product_launch_invitation_r6": {
+  "part": 6,
+  "type": "invitation",
+  "header": "NorthPeak Electronics — Invitation to Our New Product Launch",
+  "body": "Dear Valued Partners,\n\nNorthPeak Electronics is pleased to invite you to the launch event for our new line of energy-efficient home appliances on May 15 at the Grand Hall Hotel. The event will begin at 10:00 A.M. with a presentation by our chief designer, followed by hands-on demonstrations of the new products. [263], guests will have the opportunity to meet our engineering team and ask questions about the technology.\n\n[264]\n\nSeats are limited, so please register by May 5 through the link in this invitation. Registered guests will receive a welcome gift and a catalog [265] detailed product information. We look forward to celebrating this exciting [266] with you and sharing our vision for the future of home appliances."
+ },
+ "p6_remote_work_allowance_r6": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Human Resources Department\nTo: All Employees\nSubject: Revision of the work-from-home allowance",
+  "body": "Dear Employees,\n\nFrom April 1, the monthly work-from-home allowance will increase from $40 to $60 to help cover rising utility and Internet costs. The allowance will be paid automatically to employees who work from home at least eight days per month. [259], employees who work from home fewer than eight days will receive a reduced amount based on the number of days worked.\n\n[260]\n\nReceipts [261] for equipment purchases, such as desk chairs or monitors, should be uploaded to the expense system within thirty days. The company will reimburse up to $200 per year for approved items. If your home address has changed recently, please update your information in the personnel system so that the payment is sent to the correct [262]."
+ },
+ "p6_warehouse_automation_r6": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Operations Department\nTo: All Warehouse Staff\nSubject: Introduction of the new automated sorting system",
+  "body": "Dear Team,\n\nStarting February 2, our distribution center will introduce an automated sorting system to handle the growing number of online orders. The new system can process up to 3,000 packages per hour, twice as many as our current equipment. [251], some manual inspection will still be required for fragile items, so please continue to check those packages by hand.\n\n[252]\n\nEmployees [253] to the night shift will receive additional training during the first week of February. We expect the system to reduce sorting errors and shorten delivery times for our customers. If you have questions about the change, please contact your supervisor before January 28 so that we can make the necessary [254]."
+ },
+ "p7_dental_reminder_r6": {
+  "part": 7,
+  "type": "information",
+  "header": "BrightSmile Dental Clinic — Appointment Reminder",
+  "body": "Dear Ms. Alvarez,\n\nThis is a reminder of your dental appointment at BrightSmile Dental Clinic on Tuesday, March 10, at 10:30 A.M. Your appointment is for a regular checkup and cleaning and will take about forty-five minutes. Please arrive fifteen minutes early to update your medical information form.\n\nIf you need to reschedule, please call us at least twenty-four hours in advance; appointments canceled with less notice may be subject to a $25 fee. Please bring your insurance card with you. We look forward to seeing you."
+ },
+ "p7_coworking_space_r6": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "WorkNest Coworking — Flexible Workspace in the City Center",
+  "body": "WorkNest Coworking offers bright, modern workspace for freelancers and small teams, just a three-minute walk from Central Station. Our open-desk plan costs $150 per month and includes high-speed Internet, free coffee, and access from 7:00 A.M. to 10:00 P.M. every day. Private offices for teams of up to six people are available from $600 per month.\n\nMembers can book meeting rooms through our mobile app; the first ten hours each month are free, and additional hours cost $12 per hour. New members who sign up in April receive their first month at half price. Tours are available every weekday at noon — no reservation needed."
+ },
+ "p7_travel_insurance_r6": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "SafeTrip Insurance — Travel with Peace of Mind",
+  "body": "SafeTrip Insurance protects you against unexpected events while traveling abroad. Our standard plan covers medical expenses up to $100,000, trip cancellation, and lost baggage. The premium plan adds coverage for flight delays of more than six hours and emergency evacuation.\n\nPrices start at just $8 per day for trips of up to thirty days. Travelers under the age of thirty receive a 15 percent discount. You can purchase a policy online in less than ten minutes, even on the day of departure. For claims, simply upload your receipts through our mobile app, and most claims are processed within five business days."
+ },
+ "p7_car_inspection_r6": {
+  "part": 7,
+  "type": "information",
+  "header": "AutoCare Center — Time for Your Vehicle Inspection",
+  "body": "Dear Mr. Novak,\n\nOur records show that your vehicle is due for its annual inspection next month. Inspections at AutoCare Center take about sixty minutes and include checks of the brakes, lights, tires, and emissions system. The inspection fee is $85, and a free car wash is included with every inspection.\n\nWe recommend booking your appointment at least one week in advance, as weekends fill up quickly. If repairs are needed, we will provide a written estimate before starting any work, and no repairs will be made without your approval. To book, visit our Web site or call us during business hours."
+ },
+ "p7_online_banking_r6": {
+  "part": 7,
+  "type": "notice",
+  "header": "Harbor Bank — Scheduled Maintenance for Online Banking",
+  "body": "Dear Customers,\n\nHarbor Bank will perform scheduled maintenance on its online banking system from 11:00 P.M. on Saturday, June 14, to 6:00 A.M. on Sunday, June 15. During this time, online banking and our mobile app will be unavailable. ATM services and card payments in stores will continue to work as usual.\n\nWe recommend completing any urgent transfers before the maintenance begins. Scheduled payments set for June 15 will be processed automatically on the morning of June 16. We apologize for any inconvenience and appreciate your understanding. For urgent assistance during the maintenance, please call our 24-hour support line."
+ },
+ "p7_cooking_class_r6": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Golden Apron Cooking School — Spring Classes Now Open",
+  "body": "Golden Apron Cooking School is now accepting students for its spring cooking classes, starting April 6. Our most popular course, Italian Home Cooking, meets every Tuesday evening for six weeks and costs $180, including all ingredients. A new course on healthy weekday meals meets on Saturday mornings and costs $150.\n\nClasses are limited to ten students so that everyone can practice at their own cooking station. Students who enroll in two courses at the same time receive a 20 percent discount on the second course. Aprons and recipe cards are provided free of charge. To register, complete the form on our Web site by March 30."
+ },
+ "p7_theater_tickets_r6": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Riverview Theater — Tickets Now on Sale for \"The Glass Garden\"",
+  "body": "Tickets are now on sale for The Glass Garden, a new play opening at the Riverview Theater on September 12. Performances will be held every Friday and Saturday evening at 7:30 P.M., with matinee performances on Sundays at 2:00 P.M. The play runs until October 5.\n\nRegular tickets cost $40. Students and seniors receive a 25 percent discount with valid identification. Groups of ten or more receive a 15 percent discount when tickets are purchased together. Tickets can be purchased at the box office or through our Web site. Please note that latecomers will not be admitted until the intermission."
+ },
+ "p7_delivery_locker_r6": {
+  "part": 7,
+  "type": "information",
+  "header": "QuickBox Delivery Lockers — How to Use Our Service",
+  "body": "QuickBox delivery lockers are now available at twelve locations near major train stations. When your package is delivered to a locker, you will receive a text message with a six-digit pickup code. Packages can be picked up at any time, day or night, within three days of delivery.\n\nIf a package is not collected within three days, it will be returned to the sender, and a redelivery fee of $5 will apply. Oversized packages that do not fit in the lockers will be delivered to your home address instead. To select locker delivery, choose \"QuickBox\" at checkout when shopping online."
+ },
+ "p7_scholarship_r6": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Bright Future Foundation — Scholarship Applications Open",
+  "body": "The Bright Future Foundation is accepting applications for its annual scholarships for university students. This year, twenty scholarships of $2,000 each will be awarded to students who demonstrate both academic achievement and community service. Applicants must be enrolled full-time at a university and have completed at least one year of study.\n\nTo apply, submit an application form, a transcript, and a short essay describing your community service activities. Applications must be received by May 31. Winners will be announced in July, and the scholarship funds will be paid directly to the students' universities in September. Previous winners may not apply again."
+ },
+ "p7_bike_sharing_r6": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "CityRide Bike Sharing — Ride Around Town for Less",
+  "body": "CityRide offers a convenient bike-sharing service with stations at more than eighty locations across the city. To ride, simply download our app, find the nearest station, and unlock a bike with your smartphone. The first thirty minutes of each ride cost $2, and each additional thirty minutes costs $1.50.\n\nFrequent riders can save with a monthly pass for $25, which includes unlimited rides of up to forty-five minutes each. Bikes must be returned to any CityRide station; a fee of $20 applies if a bike is left elsewhere. Helmets are available free of charge at larger stations. Riders must be at least sixteen years old."
+ },
+ "p7_photo_contest_r6": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Lakeside Arts Center — Annual Photography Contest",
+  "body": "The Lakeside Arts Center invites photographers of all levels to enter its annual photography contest. This year's theme is \"Morning Light,\" and entries must be photographs taken outdoors. Each participant may submit up to three photographs through our Web site by August 20.\n\nThe first-prize winner will receive $500 and have the winning photograph displayed in the center's gallery for one month. Second and third prizes are $300 and $150. Photographs that have won prizes in other contests are not eligible. Winners will be announced at an awards ceremony on September 6, which is open to the public free of charge."
+ },
+ "p7_farm_tour_r6": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Green Valley Farm — Weekend Farm Experience Tours",
+  "body": "Green Valley Farm offers hands-on farm experience tours every Saturday and Sunday from April to October. Visitors can harvest seasonal vegetables, feed the animals, and learn how cheese is made. Tours begin at 10:00 A.M. and last about three hours, including a lunch made with fresh farm ingredients.\n\nThe tour fee is $35 for adults and $20 for children aged six to twelve. Children under six may join free of charge but must be accompanied by an adult. Reservations are required at least two days in advance, as each tour is limited to twenty people. Please wear comfortable shoes and clothes that can get dirty."
+ },
+ "p7_instrument_rental_r6": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Harmony Music Store — Instrument Rentals for Students",
+  "body": "Harmony Music Store offers affordable instrument rentals for music students of all ages. Violins, flutes, trumpets, and clarinets are available for $25 per month, and cellos and saxophones for $40 per month. All rentals include free maintenance and a protective case.\n\nRenters who keep an instrument for twelve consecutive months may purchase it at a 30 percent discount off the regular price. If an instrument is damaged, repair costs are covered up to $100 per year. A refundable deposit equal to one month's rental fee is required at the start of the rental. Visit our store to try instruments before renting."
+ },
+ "p7_repair_estimate_r6": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "E-mail from Mr. Daniel Brooks to FixPro Services — May 6",
+    "body": "Dear FixPro Services,\n\nI manage a small office building downtown, and the air-conditioning unit on the third floor has stopped working. The unit is about eight years old, and this is the second time it has broken down this year. Could you please send a technician to inspect it and provide an estimate for the repair? Our tenants are uncomfortable in the heat, so we would appreciate a visit as soon as possible, ideally this week.\n\nDaniel Brooks\nBuilding Manager"
+   },
+   {
+    "header": "Reply from FixPro Services — May 7",
+    "body": "Dear Mr. Brooks,\n\nThank you for contacting us. We can send a technician to inspect the unit on Thursday, May 9, at 9:00 A.M. The inspection fee is $60, which will be deducted from the repair cost if you decide to proceed with us. Based on the age of the unit and the repeated breakdowns, our technician will also prepare an estimate for replacing the unit, so that you can compare the two options.\n\nPlease confirm that Thursday morning is convenient for you. If the repair is simple, we can usually complete it on the same day.\n\nBest regards,\nFixPro Services"
+   }
+  ]
+ },
+ "p7_training_schedule_r6": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "E-mail from SkillBridge Training to Ms. Yuki Tanaka — June 3",
+    "body": "Dear Ms. Tanaka,\n\nThank you for registering for our two-day Leadership Skills workshop. Your registration is confirmed for June 20 and 21, from 9:30 A.M. to 4:30 P.M. at our training center near Central Station. The workshop fee of $320 includes lunch on both days and all course materials.\n\nPlease bring a notebook and arrive fifteen minutes early on the first day to complete registration. If you need to cancel, a full refund is available until June 13.\n\nSkillBridge Training"
+   },
+   {
+    "header": "E-mail from SkillBridge Training to Ms. Yuki Tanaka — June 10",
+    "body": "Dear Ms. Tanaka,\n\nWe are writing to inform you of a change to the Leadership Skills workshop. Because our lead instructor must attend an urgent conference, the workshop has been rescheduled from June 20–21 to June 27–28. The time and location remain the same, and your registration has been transferred automatically.\n\nIf the new dates are not convenient for you, you may cancel by June 20 for a full refund, or transfer your registration to the August session at no additional charge. We sincerely apologize for any inconvenience this change may cause.\n\nSkillBridge Training"
+   }
+  ]
+ },
+ "p7_new_product_r6": {
+  "part": 7,
+  "type": "triple passage",
+  "sections": [
+   {
+    "header": "Press Release — NorthPeak Electronics Launches the EcoWash Pro",
+    "body": "NorthPeak Electronics today announced the EcoWash Pro, a new washing machine designed to save water and energy. The EcoWash Pro uses 30 percent less water than our previous model and can wash up to nine kilograms of laundry at once. A quiet motor makes it suitable for use at night, and a smartphone app allows users to start and monitor washing cycles remotely.\n\nThe EcoWash Pro will go on sale on July 1 for $899. Customers who pre-order by June 20 will receive free delivery and installation, a saving of $80."
+   },
+   {
+    "header": "EcoWash Pro — Product Specifications",
+    "body": "Capacity: 9 kilograms\nWater usage: 45 liters per standard cycle\nEnergy rating: A+++\nNoise level: 48 decibels\nDimensions: 60 cm (W) x 85 cm (H) x 58 cm (D)\nWarranty: 5 years on the motor, 2 years on other parts\nColors: White, silver"
+   },
+   {
+    "header": "Customer Review — Posted July 20 by M. Rivera",
+    "body": "I pre-ordered the EcoWash Pro in June and have been using it for two weeks. The free installation was quick and professional. The machine is so quiet that I can run it while my baby is sleeping, and the app reminds me when a cycle finishes. My only complaint is that the silver color I wanted was sold out, so I chose white instead. Overall, I am very satisfied and would recommend it to families with young children."
+   }
+  ]
+ },
+ "p6_contract_renewal_r7": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Harborview Consulting\nTo: Ms. Dana Whitfield, Northgate Retail Group\nSubject: Renewal of our service agreement",
+  "body": "Dear Ms. Whitfield,\n\nThank you for choosing Harborview Consulting as your partner for the past three years. We are pleased to inform you that your current service agreement will expire on March 31, and we would like to offer a renewal for another two-year term. [267], the monthly fee will remain unchanged for the first year of the new term.\n\n[268]\n\nIf you wish to renew, please sign the attached document and return it to us by March 15. The services [269] under the new agreement will include quarterly performance reports at no additional charge. We value our partnership and look forward to your reply. Please do not hesitate to contact us if you have any questions about the [270]."
+ },
+ "p6_employee_award_program_r7": {
+  "part": 6,
+  "type": "email",
+  "header": "From: Human Resources Department\nTo: All Employees\nSubject: New employee recognition program",
+  "body": "Dear Employees,\n\nWe are excited to announce the launch of a new employee recognition program starting this April. Every quarter, three employees who have made outstanding contributions will be selected by a committee and honored at a small ceremony. [271], each winner will receive a certificate and a gift card worth $150.\n\n[272]\n\nAny employee may nominate a colleague by completing the form [273] on the company intranet. Nominations for the first quarter must be submitted by May 20. We hope this program will encourage everyone to recognize and appreciate the hard work of their [274]."
+ },
+ "p6_evacuation_drill_r7": {
+  "part": 6,
+  "type": "notice",
+  "header": "From: Safety Management Office\nTo: All Staff\nSubject: Fire evacuation drill on October 14",
+  "body": "Dear Staff,\n\nA fire evacuation drill will be held on Tuesday, October 14, at 2:00 P.M. When the alarm sounds, please stop your work immediately and leave the building through the nearest emergency exit. [275], do not use the elevators under any circumstances.\n\n[276]\n\nFloor wardens [277] bright orange vests will guide you to the assembly point in the parking lot. The drill is expected to take about thirty minutes, after which everyone may return to the office. Your cooperation is essential to ensure the [278] of all employees in a real emergency."
+ },
+ "p6_stamp_rally_r7": {
+  "part": 6,
+  "type": "announcement",
+  "header": "Maple Street Shopping District — Spring Stamp Rally",
+  "body": "The Maple Street Shopping District will hold its annual Spring Stamp Rally from April 1 to April 30. Shoppers who collect stamps from five different stores can enter a prize drawing for gift certificates worth up to $100. [279], the first two hundred participants will receive a reusable shopping bag.\n\n[280]\n\nStamp cards are available free of charge at any participating store [281] with a blue flag. Completed cards must be submitted to the information desk by May 5. We look forward to welcoming many visitors to our shopping district this [282]."
+ },
+ "p7_salon_booking_r7": {
+  "part": 7,
+  "type": "information",
+  "header": "Glow Studio Hair Salon — Appointment Confirmation",
+  "body": "Dear Ms. Parker,\n\nThank you for booking an appointment at Glow Studio. Your reservation is confirmed for Saturday, May 10, at 10:30 A.M. with our stylist, Ms. Reed. The service you selected is a cut and color treatment, which takes about two hours.\n\nPlease arrive ten minutes early so that we can discuss the style you would like. If you need to cancel or reschedule, please call us at least twenty-four hours in advance; otherwise, a cancellation fee of $20 will be charged. First-time customers receive a 15 percent discount on all services. We look forward to seeing you."
+ },
+ "p7_nursery_tour_r7": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Sunny Days Nursery School — Open House Invitation",
+  "body": "Sunny Days Nursery School invites parents of children aged two to five to attend our open house on Saturday, June 14, from 9:00 A.M. to noon. Visitors can tour our classrooms and playground, meet our teachers, and learn about our daily programs.\n\nA short information session will be held at 10:00 A.M. in the main hall. Families who wish to enroll their children for the September term should submit an application by July 1. Please note that parking is limited, so we recommend using the bus stop in front of the school. To reserve a place at the open house, please call our office by June 10."
+ },
+ "p7_sports_sale_r7": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Peak Sports — Summer Sale",
+  "body": "Peak Sports is holding its annual Summer Sale from July 5 to July 20. All running shoes are 30 percent off, and swimwear is discounted by up to 50 percent. Members of our loyalty program receive an additional 10 percent discount on sale items.\n\nCustomers who spend more than $100 will receive a free sports towel. Please note that sale items cannot be returned or exchanged. Our store is open from 10:00 A.M. to 9:00 P.M. every day during the sale period. Visit Peak Sports and get ready for an active summer!"
+ },
+ "p7_postage_change_r7": {
+  "part": 7,
+  "type": "notice",
+  "header": "National Postal Service — Postage Rate Changes",
+  "body": "Dear Customers,\n\nEffective April 1, postage rates for domestic mail will be revised. The price of a standard letter weighing up to 50 grams will increase from 84 cents to 92 cents. Postcards will cost 70 cents, up from 63 cents.\n\nStamps purchased before April 1 can still be used after that date, but customers must add stamps to cover the difference in price. International mail rates will remain unchanged. For details about parcel rates, please visit our Web site or ask at your local post office. We appreciate your understanding and continued support."
+ },
+ "p7_accounting_seminar_r7": {
+  "part": 7,
+  "type": "announcement",
+  "header": "BrightLedger Software — Accounting Seminar",
+  "body": "BrightLedger Software invites small business owners to a free seminar on modern accounting practices. The seminar will be held on Wednesday, September 17, from 1:00 P.M. to 4:00 P.M. at the Central Business Center.\n\nTopics will include how to track expenses automatically, prepare tax documents, and read financial reports. Participants will receive a free trial of our accounting software for three months. Seating is limited to sixty people, so early registration is recommended. To register, visit our Web site by September 10. Light refreshments will be served during the break."
+ },
+ "p7_gardening_workshop_r7": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "GreenThumb Garden Center — Gardening Workshops",
+  "body": "Join us at GreenThumb Garden Center for our spring gardening workshops! On Saturday, April 12, learn how to grow vegetables in small spaces. On Saturday, April 19, our experts will teach you how to care for roses and other flowering plants.\n\nEach workshop runs from 10:00 A.M. to noon and costs $25, including all materials. Participants who sign up for both workshops pay only $40 in total. Please bring your own gardening gloves. Registration closes three days before each workshop. Call us or visit our store to reserve your place."
+ },
+ "p7_bus_tour_r7": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Sunrise Travel — One-Day Bus Tour",
+  "body": "Explore the beautiful Lakeview region on our one-day bus tour, departing every Saturday in October. The tour leaves Central Station at 8:00 A.M. and returns at 6:30 P.M. Stops include a historic castle, a local farmers market, and a lakeside restaurant where lunch is included in the price.\n\nThe tour costs $85 for adults and $50 for children under twelve. A professional guide will accompany the group throughout the day. Seats are limited to forty passengers, and reservations must be made at least five days in advance. For bookings, visit our Web site or call our office."
+ },
+ "p7_laundry_service_r7": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "FreshPress Cleaners — Our Services",
+  "body": "FreshPress Cleaners offers professional dry cleaning and laundry services with same-day service for items dropped off before 10:00 A.M. Regular items are ready within two business days.\n\nWe also provide free pickup and delivery for orders over $30 within a five-kilometer radius of our store. Delicate garments such as silk dresses and wool coats receive special care from our experienced staff. New customers receive a 20 percent discount on their first order. Visit us at 45 Maple Avenue, open Monday through Saturday from 8:00 A.M. to 8:00 P.M."
+ },
+ "p7_house_viewing_r7": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Hillcrest Homes — Open House This Weekend",
+  "body": "Hillcrest Homes invites you to an open house at 128 Willow Lane this Saturday and Sunday, from 11:00 A.M. to 4:00 P.M. This newly built four-bedroom house features a spacious kitchen, two bathrooms, and a large garden.\n\nThe asking price is $420,000. Our agents will be available to answer questions about financing options and the neighborhood. Visitors who register at the door will receive a free guide to buying a home. No appointment is necessary, but we recommend arriving early, as parking on the street is limited."
+ },
+ "p7_music_lessons_r7": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "Harmony Music School — Lesson Programs",
+  "body": "Harmony Music School offers private lessons in piano, violin, guitar, and flute for students of all ages. Lessons are held once a week for thirty or sixty minutes, depending on the student's level.\n\nOur instructors are experienced musicians who tailor each lesson to the student's goals. A free trial lesson is available for new students. Monthly fees start at $90 for thirty-minute lessons. Students may borrow instruments from the school for a small monthly fee. To schedule a trial lesson, visit our Web site or call our office."
+ },
+ "p7_food_factory_tour_r7": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Golden Grain Foods — Factory Tour",
+  "body": "Golden Grain Foods welcomes visitors to tour our bread factory every Friday at 10:00 A.M. and 2:00 P.M. During the ninety-minute tour, guests can watch how our bread is made, from mixing the dough to packaging the finished loaves.\n\nThe tour costs $8 for adults and is free for children under ten. For safety reasons, visitors must wear closed-toe shoes, and photography is not permitted inside the production area. Each guest receives a freshly baked roll at the end of the tour. Reservations are required and can be made on our Web site up to one week in advance."
+ },
+ "p7_fishing_contest_r7": {
+  "part": 7,
+  "type": "announcement",
+  "header": "Riverside Fishing Contest — Registration Open",
+  "body": "The annual Riverside Fishing Contest will be held on Sunday, August 24, at Willow Lake. Participants may fish from 6:00 A.M. to 2:00 P.M. The person who catches the heaviest fish will receive a prize of $500.\n\nThe entry fee is $30 for adults and $15 for participants under sixteen. All participants must have a valid fishing license and bring their own equipment. Life jackets are required for anyone fishing from a boat and can be rented at the registration desk for $5. Registration closes on August 20. To enter, complete the form on our Web site."
+ },
+ "p7_pet_subscription_r7": {
+  "part": 7,
+  "type": "advertisement",
+  "header": "HappyPaws — Pet Food Subscription Service",
+  "body": "Never run out of pet food again with HappyPaws! Choose from our selection of premium dog and cat food, and we will deliver it to your door every two, four, or six weeks.\n\nSubscribers save 15 percent on every order and receive free shipping. You can change your delivery schedule or cancel your subscription at any time through our Web site. New subscribers receive a free toy with their first delivery. Our nutrition experts are available by phone to help you choose the best food for your pet. Sign up today and make your pet happy!"
+ },
+ "p7_return_exchange_r7": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "E-mail from Mr. James Wilson to TrailGear Outdoor Store — June 3",
+    "body": "Dear TrailGear Team,\n\nI recently purchased a pair of hiking boots from your online store (order number TG-8841). The boots arrived yesterday, but they are one size too small, and I would like to exchange them for a larger size.\n\nCould you please tell me how to return the boots and whether I will have to pay for return shipping? I need the new pair before my hiking trip on June 20, so I would appreciate a quick reply.\n\nJames Wilson"
+   },
+   {
+    "header": "Reply from TrailGear Outdoor Store — June 4",
+    "body": "Dear Mr. Wilson,\n\nThank you for your message. We are sorry that the boots did not fit. To exchange them, please print the return label from your account page, attach it to the box, and drop the package off at any post office. Return shipping is free for size exchanges.\n\nOnce we receive the returned boots, we will ship the larger size within two business days. If you prefer, you can also place a new order now and receive a refund for the returned pair later; this is the fastest option. Please let us know which you prefer.\n\nTrailGear Customer Service"
+   }
+  ]
+ },
+ "p7_volunteer_day_r7": {
+  "part": 7,
+  "type": "double passage",
+  "sections": [
+   {
+    "header": "E-mail from GreenCity Volunteers to Ms. Emma Brown — September 5",
+    "body": "Dear Ms. Brown,\n\nThank you for signing up as a volunteer for the River Cleanup Day on Saturday, September 20. Your registration is confirmed. Volunteers will meet at the Riverside Park entrance at 9:00 A.M.\n\nWe will provide gloves, trash bags, and bottled water. Please wear comfortable clothes and shoes that you do not mind getting dirty. The activity will finish at noon, and lunch will be served to all volunteers afterward. If it rains heavily, the event will be postponed to September 27.\n\nGreenCity Volunteers"
+   },
+   {
+    "header": "Notice: River Cleanup Day — Schedule for Volunteers",
+    "body": "9:00 A.M. — Meet at Riverside Park entrance; receive gloves and trash bags\n9:15 A.M. — Safety briefing by the team leader\n9:30 A.M. — Cleanup begins along the riverbank\n11:30 A.M. — Return to the park entrance; group photo\n12:00 P.M. — Lunch at the park pavilion\n\nVolunteers are divided into groups of eight, each led by an experienced team leader. Please stay with your group at all times. Parking is available at the park, but spaces are limited, so carpooling is encouraged."
+   }
+  ]
+ },
+ "p7_trade_show_r7": {
+  "part": 7,
+  "type": "triple passage",
+  "sections": [
+   {
+    "header": "Notice to Exhibitors: City Business Expo 2026",
+    "body": "Dear Exhibitors,\n\nThank you for registering for the City Business Expo, to be held at the Grand Convention Center from November 12 to November 14. Exhibitors may set up their booths on November 11 between 9:00 A.M. and 6:00 P.M.\n\nEach booth includes a table, two chairs, and a company name sign. Additional equipment, such as display screens, can be rented through the expo office by October 30. Exhibitor badges will be available at the registration desk on the setup day. Please note that the exhibition hall opens to visitors at 10:00 A.M. each day and closes at 5:00 P.M."
+   },
+   {
+    "header": "Booth Layout — Hall A",
+    "body": "Booth 101: BrightLedger Software\nBooth 102: Harborview Consulting\nBooth 103: FreshPress Cleaners\nBooth 104: Peak Sports\nBooth 105: Sunrise Travel\n\nBooths 101–103 are located near the main entrance. Booths 104 and 105 are next to the seminar room at the back of the hall. A rest area with free coffee is located between Booth 103 and Booth 104."
+   },
+   {
+    "header": "E-mail from the Expo Office to Registered Visitors — November 1",
+    "body": "Dear Visitor,\n\nWe look forward to welcoming you to the City Business Expo from November 12 to November 14. Admission is free for visitors who registered online. Please bring your confirmation e-mail or show it on your phone at the entrance.\n\nSeminars on marketing and technology will be held in the seminar room each afternoon. The full seminar schedule is available on our Web site. If you have questions during the expo, please visit the information desk near the main entrance.\n\nExpo Office"
+   }
+  ]
+ }
 };
 
 /* =====================================================================
@@ -7743,7 +8928,12696 @@ const QUESTION_BANK = [
       "It is available only for suites"
     ],
     "answer": 2
-  }
+  },
+ /* Reading stock publish 2026-12-25: +800 questions (8 batches x 100). Existing entries unchanged. */
+ {
+  "id": "p5-281",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The new scheduling policy proved ___ effective in reducing overtime hours.",
+  "choices": [
+   "surprisingly",
+   "surprise",
+   "surprised",
+   "surprising"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-282",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "All of the applications for the position ___ by the human resources team.",
+  "choices": [
+   "reviewed",
+   "have been reviewed",
+   "reviewing",
+   "has reviewing"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-283",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Manufacturers must comply ___ the safety regulations set by the government.",
+  "choices": [
+   "to",
+   "for",
+   "with",
+   "on"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-284",
+  "part": 5,
+  "focus": "participle clause",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ just a short walk from the station, the hotel is popular with business travelers.",
+  "choices": [
+   "Locating",
+   "Locate",
+   "Locates",
+   "Located"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-285",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Sales exceeded the annual target by a wide margin. ___, the board approved bonuses for all employees.",
+  "choices": [
+   "Therefore",
+   "However",
+   "Otherwise",
+   "Meanwhile"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-286",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ the heavy rain, the outdoor concert went ahead as scheduled.",
+  "choices": [
+   "Although",
+   "Despite",
+   "Because",
+   "Unless"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-287",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The new software processes invoices much ___ than the previous system did.",
+  "choices": [
+   "more faster",
+   "fastest",
+   "faster",
+   "fastly"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-288",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The author ___ latest book became a bestseller will give a talk at the library next week.",
+  "choices": [
+   "who",
+   "whom",
+   "which",
+   "whose"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-289",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "To avoid ___ delays, please submit the form at least two weeks in advance.",
+  "choices": [
+   "causing",
+   "to cause",
+   "cause",
+   "caused"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-290",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The travel agency sent an e-mail ___ the reservation for our group tour.",
+  "choices": [
+   "confirming",
+   "to confirm",
+   "confirms",
+   "confirmed"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-291",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Each of the employees in the department ___ required to complete the training by June.",
+  "choices": [
+   "are",
+   "be",
+   "is",
+   "were"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-292",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The company plans to ___ its headquarters to a larger building near the airport.",
+  "choices": [
+   "relieve",
+   "release",
+   "retain",
+   "relocate"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-293",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "During the interview, the candidate answered every question ___ and politely.",
+  "choices": [
+   "confidently",
+   "confident",
+   "confidence",
+   "confidential"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-294",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Expense reports ___ by the end of each month in order to be reimbursed.",
+  "choices": [
+   "submit",
+   "must be submitted",
+   "submitting",
+   "submits"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-295",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ sales rose in the third quarter, overall profits declined because of higher costs.",
+  "choices": [
+   "Despite",
+   "Because",
+   "Although",
+   "Therefore"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-296",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Ms. Carter is in charge ___ organizing the annual company picnic this year.",
+  "choices": [
+   "for",
+   "to",
+   "with",
+   "of"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-297",
+  "part": 5,
+  "focus": "determiners",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ information was available about the cause of the power outage.",
+  "choices": [
+   "Little",
+   "Few",
+   "Many",
+   "Several"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-298",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "By the time the director arrived at the office, the meeting ___ already.",
+  "choices": [
+   "ends",
+   "had ended",
+   "will end",
+   "ending"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-299",
+  "part": 5,
+  "focus": "pronouns",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Rather than delegate the task, the manager decided to handle it ___.",
+  "choices": [
+   "her",
+   "she",
+   "herself",
+   "hers"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-300",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The retailer attracts customers by offering ___ prices on household goods.",
+  "choices": [
+   "compete",
+   "competition",
+   "competitor",
+   "competitive"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-301",
+  "part": 5,
+  "focus": "conditions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "If it rains on Saturday, the outdoor ceremony ___ until the following weekend.",
+  "choices": [
+   "will be postponed",
+   "would have postponed",
+   "postponed",
+   "postponing"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-302",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Several staff members expressed interest ___ joining the new volunteer program.",
+  "choices": [
+   "on",
+   "in",
+   "at",
+   "for"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-303",
+  "part": 5,
+  "focus": "participles",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Employees ___ overtime this weekend will receive an additional day off next month.",
+  "choices": [
+   "worked",
+   "work",
+   "working",
+   "works"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-304",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The ___ of the new inventory system is expected to take about three months.",
+  "choices": [
+   "Implement",
+   "Implemented",
+   "Implementing",
+   "Implementation"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-305",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "___ addition to a competitive salary, the position offers generous health benefits.",
+  "choices": [
+   "In",
+   "On",
+   "At",
+   "By"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-306",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The more you practice the presentation, the ___ you will become.",
+  "choices": [
+   "efficient",
+   "more efficient",
+   "most efficient",
+   "efficiency"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-307",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "The office printer is not working properly and needs ___ before the deadline.",
+  "choices": [
+   "repair",
+   "to repaired",
+   "repairing",
+   "repairs"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-308",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Customers who received a damaged product may ___ a complaint through our website.",
+  "choices": [
+   "do",
+   "take",
+   "give",
+   "file"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-309",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The annual report, ___ was published last month, shows steady growth in every division.",
+  "choices": [
+   "which",
+   "who",
+   "whom",
+   "whose"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-310",
+  "part": 5,
+  "focus": "adverbs",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Our support team has ___ been committed to responding to inquiries within one business day.",
+  "choices": [
+   "been",
+   "always",
+   "being",
+   "be"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-155",
+  "part": 6,
+  "passageId": "p6_library_rooms",
+  "blank": 155,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (155).",
+  "choices": [
+   "However",
+   "As a result",
+   "For example",
+   "In addition"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-156",
+  "part": 6,
+  "passageId": "p6_library_rooms",
+  "blank": 156,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (156).",
+  "choices": [
+   "The library was founded more than eighty years ago by a local businessman.",
+   "To reserve a room, simply log in with your membership number and select an available time slot.",
+   "Many members enjoy reading newspapers in the lounge on the first floor.",
+   "The library will extend its opening hours during the summer holidays."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-157",
+  "part": 6,
+  "passageId": "p6_library_rooms",
+  "blank": 157,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (157).",
+  "choices": [
+   "quiet",
+   "quietness",
+   "quietly",
+   "quieter"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-158",
+  "part": 6,
+  "passageId": "p6_library_rooms",
+  "blank": 158,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (158).",
+  "choices": [
+   "permission",
+   "discount",
+   "membership",
+   "assistance"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-159",
+  "part": 6,
+  "passageId": "p6_catering_menu",
+  "blank": 159,
+  "focus": "participle",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (159).",
+  "choices": [
+   "features",
+   "featuring",
+   "featured",
+   "feature"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-160",
+  "part": 6,
+  "passageId": "p6_catering_menu",
+  "blank": 160,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (160).",
+  "choices": [
+   "Our company also caters weddings and birthday parties throughout the year.",
+   "The restaurant industry has changed greatly over the past decade.",
+   "All dishes can be prepared without nuts or dairy products if any of your guests have allergies.",
+   "Fresh vegetables are an important part of a balanced diet."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-161",
+  "part": 6,
+  "passageId": "p6_catering_menu",
+  "blank": 161,
+  "focus": "connector",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (161).",
+  "choices": [
+   "despite",
+   "unless",
+   "whereas",
+   "so that"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-162",
+  "part": 6,
+  "passageId": "p6_catering_menu",
+  "blank": 162,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (162).",
+  "choices": [
+   "estimate",
+   "receipt",
+   "application",
+   "schedule"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-163",
+  "part": 6,
+  "passageId": "p6_gym_renovation",
+  "blank": 163,
+  "focus": "connector",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (163).",
+  "choices": [
+   "Despite",
+   "Because of",
+   "While",
+   "Unless"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-164",
+  "part": 6,
+  "passageId": "p6_gym_renovation",
+  "blank": 164,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (164).",
+  "choices": [
+   "Swimming is one of the most popular forms of exercise in the country.",
+   "The center offers yoga classes every Tuesday and Thursday evening.",
+   "Many members joined the center when it first opened ten years ago.",
+   "Lockers in the temporary area will be available free of charge, but members should bring their own locks."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-165",
+  "part": 6,
+  "passageId": "p6_gym_renovation",
+  "blank": 165,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (165).",
+  "choices": [
+   "advance",
+   "return",
+   "detail",
+   "public"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-166",
+  "part": 6,
+  "passageId": "p6_gym_renovation",
+  "blank": 166,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (166).",
+  "choices": [
+   "patient",
+   "patience",
+   "patiently",
+   "patients"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-167",
+  "part": 6,
+  "passageId": "p6_product_recall",
+  "blank": 167,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (167).",
+  "choices": [
+   "In contrast",
+   "Meanwhile",
+   "For instance",
+   "Therefore"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-168",
+  "part": 6,
+  "passageId": "p6_product_recall",
+  "blank": 168,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (168).",
+  "choices": [
+   "If the inspection shows any problem, we will repair or replace your heater free of charge.",
+   "Electric heaters are popular because they are easy to move from room to room.",
+   "Our company plans to open a new showroom in the city center next spring.",
+   "Many customers have asked about our new line of air conditioners."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-169",
+  "part": 6,
+  "passageId": "p6_product_recall",
+  "blank": 169,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (169).",
+  "choices": [
+   "convenience",
+   "convenient",
+   "conveniently",
+   "convene"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-170",
+  "part": 6,
+  "passageId": "p6_product_recall",
+  "blank": 170,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (170).",
+  "choices": [
+   "invitation",
+   "announcement",
+   "inconvenience",
+   "opportunity"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-345",
+  "part": 7,
+  "passageId": "p7_elevator_r2",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the notice?",
+  "choices": [
+   "To announce a temporary elevator closure and alternatives",
+   "To introduce a new reception desk service",
+   "To recruit building maintenance staff",
+   "To explain how to rent office space"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-346",
+  "part": 7,
+  "passageId": "p7_elevator_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When may the freight elevator be used for large items?",
+  "choices": [
+   "Only during the lunch hour",
+   "In the early morning and early evening",
+   "At any time without a booking",
+   "Only on Monday, March 16"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-347",
+  "part": 7,
+  "passageId": "p7_elevator_r2",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT stated in the notice?",
+  "choices": [
+   "Elevator C will remain in operation",
+   "The stairwells will be open as usual",
+   "All elevators will be closed all day",
+   "Tenants should allow extra time"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-348",
+  "part": 7,
+  "passageId": "p7_photo_course_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a person save by registering by March 20 instead of paying the regular fee?",
+  "choices": [
+   "$20",
+   "$24",
+   "$30",
+   "$36"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-349",
+  "part": 7,
+  "passageId": "p7_photo_course_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must participants do to receive a certificate of completion?",
+  "choices": [
+   "Attend at least five lessons and submit a final project",
+   "Buy the editing software",
+   "Attend every live lesson in person",
+   "Pass a written examination"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-350",
+  "part": 7,
+  "passageId": "p7_photo_course_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about the course?",
+  "choices": [
+   "It is intended for professional photographers",
+   "People with no editing experience can join it",
+   "Lessons are held only on weekday mornings",
+   "Participants must bring their own cameras to a studio"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-351",
+  "part": 7,
+  "passageId": "p7_delivery_delay_r2",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Why was the e-mail sent to Ms. Doyle?",
+  "choices": [
+   "To confirm that all 100 chairs have been delivered",
+   "To offer a discount on a future order",
+   "To apologize for a delay and give a revised delivery schedule",
+   "To ask her to change her office address"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-352",
+  "part": 7,
+  "passageId": "p7_delivery_delay_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What caused the delivery delay?",
+  "choices": [
+   "A problem with the delivery truck",
+   "Bad weather near the customer's office",
+   "An error in the order number",
+   "A shortage of components at the factory"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-353",
+  "part": 7,
+  "passageId": "p7_delivery_delay_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred from the e-mail?",
+  "choices": [
+   "Ms. Doyle will not have to pay a delivery charge",
+   "All of the chairs will arrive on March 25",
+   "Ms. Doyle's office has already opened",
+   "The order has been canceled"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-354",
+  "part": 7,
+  "passageId": "p7_farm_market_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "According to the manager, what contributed to the shop's growth?",
+  "choices": [
+   "Lower prices than supermarkets",
+   "An expanded product range and cooking demonstrations",
+   "A new parking lot",
+   "Online sales to distant cities"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-355",
+  "part": 7,
+  "passageId": "p7_farm_market_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "By how many did the number of farmers supplying the shop increase?",
+  "choices": [
+   "By 10",
+   "By 28",
+   "By 13",
+   "By 48"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-356",
+  "part": 7,
+  "passageId": "p7_farm_market_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about Sunday mornings at the shop?",
+  "choices": [
+   "The shop is closed on Sundays",
+   "Only farmers may enter on Sundays",
+   "Cooking demonstrations are held only on Sundays",
+   "They have become a particularly busy time"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-357",
+  "part": 7,
+  "passageId": "p7_gym_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does an adult save in a year by choosing the annual membership instead of paying monthly?",
+  "choices": [
+   "$90",
+   "$45",
+   "$120",
+   "$450"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-358",
+  "part": 7,
+  "passageId": "p7_gym_r2",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which of the following is NOT a rule at the gymnasium?",
+  "choices": [
+   "Users must bring a towel",
+   "Members must reserve every machine in advance",
+   "Children under 12 must be with an adult",
+   "Users must wipe down equipment after use"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-359",
+  "part": 7,
+  "passageId": "p7_gym_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is stated about guest passes?",
+  "choices": [
+   "Guests may visit free of charge",
+   "Each member may bring unlimited guests",
+   "A member may bring up to two guests per month",
+   "Guest passes are sold only online"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-360",
+  "part": 7,
+  "passageId": "p7_warehouse_job_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What will the warehouse associate do?",
+  "choices": [
+   "Drive delivery trucks to customers",
+   "Design the company's Web site",
+   "Interview job applicants",
+   "Pick, pack, and label orders"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-361",
+  "part": 7,
+  "passageId": "p7_warehouse_job_r2",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT required of applicants?",
+  "choices": [
+   "Already holding a forklift license",
+   "Being able to lift boxes up to 25 kilograms",
+   "Working as part of a team",
+   "Sending a résumé by May 2"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-362",
+  "part": 7,
+  "passageId": "p7_warehouse_job_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When does health insurance begin?",
+  "choices": [
+   "On the first day of work",
+   "After three months of employment",
+   "After one year of employment",
+   "Only during overtime periods"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-363",
+  "part": 7,
+  "passageId": "p7_ebook_r2",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the notice?",
+  "choices": [
+   "To announce a change in library opening hours",
+   "To recruit library staff",
+   "To introduce a new e-book lending service",
+   "To explain how to buy e-books"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-364",
+  "part": 7,
+  "passageId": "p7_ebook_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How many e-books can a card holder borrow at one time?",
+  "choices": [
+   "One",
+   "Two",
+   "Fourteen",
+   "Five"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-365",
+  "part": 7,
+  "passageId": "p7_ebook_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about overdue fees for e-books?",
+  "choices": [
+   "Borrowers will not be charged them",
+   "They are higher than for printed books",
+   "They must be paid at the help desk",
+   "They apply after 14 days"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-366",
+  "part": 7,
+  "passageId": "p7_bicycle_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a member save on two full tune-ups compared with paying for them separately?",
+  "choices": [
+   "$15",
+   "$30",
+   "$45",
+   "$75"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-367",
+  "part": 7,
+  "passageId": "p7_bicycle_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does priority service mean for members?",
+  "choices": [
+   "Repairs are done while members wait in the shop",
+   "Members may use a free rental bicycle",
+   "Most repairs are completed within 48 hours",
+   "Members receive free replacement parts"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-368",
+  "part": 7,
+  "passageId": "p7_bicycle_r2",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT included in the Annual Maintenance Plan?",
+  "choices": [
+   "Two full tune-ups",
+   "Free brake adjustments between tune-ups",
+   "A discount on replacement parts",
+   "The cost of replacement parts"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-369",
+  "part": 7,
+  "passageId": "p7_password_r2",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the main purpose of the memo?",
+  "choices": [
+   "To announce a new computer system",
+   "To introduce new help desk staff",
+   "To tell employees to change their passwords by a deadline",
+   "To explain how to use the company portal"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-370",
+  "part": 7,
+  "passageId": "p7_password_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "By when must employees change their passwords?",
+  "choices": [
+   "January 15",
+   "January 5",
+   "January 20",
+   "January 31"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-371",
+  "part": 7,
+  "passageId": "p7_password_r2",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT stated about the new password?",
+  "choices": [
+   "It must be at least twelve characters long",
+   "It cannot be one of the last three passwords",
+   "It can be changed through the company portal",
+   "It must contain at least one symbol"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-372",
+  "part": 7,
+  "passageId": "p7_pethotel_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "How much does an overnight stay for a dog cost?",
+  "choices": [
+   "$20",
+   "$35",
+   "$25",
+   "$45"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-373",
+  "part": 7,
+  "passageId": "p7_pethotel_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in every stay at the pet hotel?",
+  "choices": [
+   "Grooming service",
+   "A free health check",
+   "Transportation to the hotel",
+   "Two walks a day for dogs"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-374",
+  "part": 7,
+  "passageId": "p7_pethotel_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would it cost per night for two dogs from the same family to stay together?",
+  "choices": [
+   "$63",
+   "$70",
+   "$56",
+   "$60"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-375",
+  "part": 7,
+  "passageId": "p7_busroute_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "When did Route 12 begin operating?",
+  "choices": [
+   "March 1",
+   "March 15",
+   "April 1",
+   "April 15"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-376",
+  "part": 7,
+  "passageId": "p7_busroute_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How often do the buses run on weekends?",
+  "choices": [
+   "Every fifteen minutes",
+   "Every thirty minutes",
+   "Every hour",
+   "Twice a day"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-377",
+  "part": 7,
+  "passageId": "p7_busroute_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How have local people reacted to the new bus route?",
+  "choices": [
+   "They have welcomed it",
+   "They have complained about the fare",
+   "They have asked for it to be canceled",
+   "They have not used it yet"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-378",
+  "part": 7,
+  "passageId": "p7_meetingroom_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What time does Ms. Bennett's meeting start?",
+  "choices": [
+   "1:45 P.M.",
+   "12:00 P.M.",
+   "4:00 P.M.",
+   "2:00 P.M."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-379",
+  "part": 7,
+  "passageId": "p7_meetingroom_r2",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT mentioned as being included in Meeting Room B?",
+  "choices": [
+   "A projector",
+   "Video conferencing equipment",
+   "A whiteboard",
+   "Free Wi-Fi"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-380",
+  "part": 7,
+  "passageId": "p7_meetingroom_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "By when must Ms. Bennett order catering if she wants it?",
+  "choices": [
+   "May 8",
+   "May 9",
+   "May 7",
+   "May 1"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-381",
+  "part": 7,
+  "passageId": "p7_apartment_r2",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the notice?",
+  "choices": [
+   "To inform residents about lobby renovation work",
+   "To announce a change in management",
+   "To invite residents to a meeting",
+   "To explain new elevator rules"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-382",
+  "part": 7,
+  "passageId": "p7_apartment_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "During which hours will noisy work be carried out on weekdays?",
+  "choices": [
+   "8:00 A.M. to 12:00 P.M. only",
+   "9:00 A.M. to 5:00 P.M. without a break",
+   "1:00 P.M. to 6:00 P.M. only",
+   "9:00 A.M. to 12:00 P.M. and 1:00 P.M. to 4:00 P.M."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-383",
+  "part": 7,
+  "passageId": "p7_apartment_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can residents expect on weekends during the renovation period?",
+  "choices": [
+   "The main entrance will be closed",
+   "No renovation work will be done",
+   "The elevators will not operate",
+   "Noisy work will continue all day"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-384",
+  "part": 7,
+  "passageId": "p7_restaurant_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What would be the total cost of Mr. Kim's party?",
+  "choices": [
+   "$1,440",
+   "$1,760",
+   "$1,920",
+   "$2,040"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-385",
+  "part": 7,
+  "passageId": "p7_restaurant_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about the private dining room for Mr. Kim's group?",
+  "choices": [
+   "It will be provided free of charge",
+   "It will cost an additional $100",
+   "It is too small for the group",
+   "It must be reserved a month in advance"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-386",
+  "part": 7,
+  "passageId": "p7_restaurant_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the minimum group size for the banquet plans?",
+  "choices": [
+   "Ten people",
+   "Fifteen people",
+   "Thirty people",
+   "Twenty people"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-387",
+  "part": 7,
+  "passageId": "p7_restaurant_r2",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why did Mr. Kim write to the restaurant?",
+  "choices": [
+   "To cancel a previous reservation",
+   "To ask about a company party he is planning",
+   "To complain about a meal",
+   "To apply for a job"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-388",
+  "part": 7,
+  "passageId": "p7_restaurant_r2",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT stated in the banquet plan information?",
+  "choices": [
+   "The price of the Standard Plan",
+   "That soft drinks are included",
+   "Whether a microphone is available",
+   "How far in advance to reserve"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-389",
+  "part": 7,
+  "passageId": "p7_tour_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Where are tour participants asked to meet?",
+  "choices": [
+   "At the east entrance of Central Station",
+   "At the city museum",
+   "At a lakeside restaurant",
+   "At the Blue Trail Travel office"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-390",
+  "part": 7,
+  "passageId": "p7_tour_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "If Mrs. Ford canceled both seats on May 14, how much would the cancellation fee be in total?",
+  "choices": [
+   "There would be no fee",
+   "$37.50",
+   "$150",
+   "$75"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-391",
+  "part": 7,
+  "passageId": "p7_tour_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What are participants asked to bring on the tour?",
+  "choices": [
+   "A packed lunch",
+   "Comfortable walking shoes and a water bottle",
+   "A swimsuit and a towel",
+   "A map of the lake area"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-392",
+  "part": 7,
+  "passageId": "p7_tour_r2",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why did Mrs. Ford write to Blue Trail Travel?",
+  "choices": [
+   "To cancel her booking",
+   "To ask for a refund",
+   "To make requests about lunch and the meeting point",
+   "To book seats for two more people"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-393",
+  "part": 7,
+  "passageId": "p7_tour_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why does Mrs. Ford mention that her husband does not eat meat?",
+  "choices": [
+   "He wants to skip lunch entirely",
+   "He would like to bring his own food",
+   "He is allergic to lake fish",
+   "Lunch is included in the tour fee, so she wants a vegetarian option"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-394",
+  "part": 7,
+  "passageId": "p7_seminar_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why was the seminar date changed?",
+  "choices": [
+   "The venue is unavailable on the original date",
+   "Too few people registered",
+   "The instructor became ill",
+   "Lunch could not be arranged"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-395",
+  "part": 7,
+  "passageId": "p7_seminar_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why is the total fee for Ms. Moore's employees $200 rather than $240?",
+  "choices": [
+   "Lunch is not included for them",
+   "One employee received a discount",
+   "She registered before the early-bird deadline",
+   "The date change reduced the fee"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-396",
+  "part": 7,
+  "passageId": "p7_seminar_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How many seats remain available for the seminar after Ms. Moore's registration?",
+  "choices": [
+   "None",
+   "Two",
+   "Twenty-eight",
+   "Thirty"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-397",
+  "part": 7,
+  "passageId": "p7_seminar_r2",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should Ms. Moore do if June 17 does not work for her employees?",
+  "choices": [
+   "Contact Brightpath Training by May 23 for a full refund",
+   "Send different employees instead",
+   "Pay an additional fee to change the date",
+   "Wait for the next seminar in July"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-398",
+  "part": 7,
+  "passageId": "p7_seminar_r2",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about the seminar venue?",
+  "choices": [
+   "It cannot be reached by wheelchair users",
+   "It is located inside Brightpath Training's office",
+   "It provides lunch at an extra charge",
+   "It can accommodate wheelchair users"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-311",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The museum offers free ___ to children under the age of twelve on weekends.",
+  "choices": [
+   "admit",
+   "admitted",
+   "admission",
+   "admissible"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-312",
+  "part": 5,
+  "focus": "prepositions of time",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Please return the signed contract ___ Friday afternoon so that we can begin work on Monday.",
+  "choices": [
+   "by",
+   "until",
+   "since",
+   "during"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-313",
+  "part": 5,
+  "focus": "future perfect",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "By the end of next month, the construction team ___ the renovation of the lobby.",
+  "choices": [
+   "complete",
+   "has completed",
+   "completing",
+   "will have completed"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-314",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The new warehouse is large enough to ___ the additional inventory expected this winter.",
+  "choices": [
+   "allocate",
+   "accommodate",
+   "accumulate",
+   "accompany"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-315",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Visitors may not enter the laboratory ___ they are wearing protective glasses.",
+  "choices": [
+   "because",
+   "unless",
+   "if",
+   "while"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-316",
+  "part": 5,
+  "focus": "possessive adjectives",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "All participants in the workshop should bring ___ own laptops.",
+  "choices": [
+   "them",
+   "theirs",
+   "themselves",
+   "their"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-317",
+  "part": 5,
+  "focus": "superlatives",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Of all the branches, the Nagoya branch recorded the ___ growth in sales last year.",
+  "choices": [
+   "highest",
+   "higher",
+   "high",
+   "highly"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-318",
+  "part": 5,
+  "focus": "infinitive constructions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Visitors are requested not ___ photographs inside the gallery.",
+  "choices": [
+   "take",
+   "taking",
+   "to take",
+   "taken"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-319",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Customers can take advantage ___ the early-bird discount by registering before March 1.",
+  "choices": [
+   "of",
+   "from",
+   "with",
+   "for"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-320",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The safety instructions were written in ___ language so that everyone could understand them.",
+  "choices": [
+   "clarity",
+   "clearly",
+   "clear",
+   "clarify"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-321",
+  "part": 5,
+  "focus": "relative adverbs",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The convention center ___ the annual trade fair is held can accommodate up to 5,000 people.",
+  "choices": [
+   "which",
+   "where",
+   "whose",
+   "when"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-322",
+  "part": 5,
+  "focus": "gerund after preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "We look forward to ___ you at the training session next week.",
+  "choices": [
+   "see",
+   "to see",
+   "seen",
+   "seeing"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-323",
+  "part": 5,
+  "focus": "determiners",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "If this meeting room is occupied, we can use ___ one on the third floor.",
+  "choices": [
+   "other",
+   "each other",
+   "others",
+   "another"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-324",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "Neither the manager nor the assistants ___ available to answer questions this afternoon.",
+  "choices": [
+   "is",
+   "are",
+   "was",
+   "be"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-325",
+  "part": 5,
+  "focus": "participles",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The hotel provides a complimentary shuttle service ___ guests between the airport and the hotel.",
+  "choices": [
+   "transport",
+   "transportation",
+   "transporting",
+   "transports"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-326",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Because of the heavy snow, the organizers decided to ___ the workshop until the following week.",
+  "choices": [
+   "postpone",
+   "promote",
+   "prevent",
+   "provide"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-327",
+  "part": 5,
+  "focus": "enough construction",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The conference room is large ___ to seat eighty people comfortably.",
+  "choices": [
+   "too",
+   "enough",
+   "very",
+   "so"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-328",
+  "part": 5,
+  "focus": "modal verbs",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The report contains figures that only the finance team had access to, so it ___ have been prepared by that team.",
+  "choices": [
+   "must",
+   "would rather",
+   "had better",
+   "used to"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-329",
+  "part": 5,
+  "focus": "causative constructions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "We had the air conditioner in the office ___ yesterday afternoon.",
+  "choices": [
+   "repair",
+   "repairing",
+   "repairs",
+   "repaired"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-330",
+  "part": 5,
+  "focus": "indirect questions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Could you tell me where the registration desk ___?",
+  "choices": [
+   "is it",
+   "does it locate",
+   "is",
+   "it is"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-331",
+  "part": 5,
+  "focus": "parallel structure",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The position involves answering phone calls, scheduling meetings, and ___ weekly reports.",
+  "choices": [
+   "prepare",
+   "prepared",
+   "preparing",
+   "preparation"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-332",
+  "part": 5,
+  "focus": "adverbs",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The company has ___ opened a new branch office in Fukuoka.",
+  "choices": [
+   "recent",
+   "recency",
+   "more recent",
+   "recently"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-333",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ the many applicants for the position, Ms. Lee was selected for her extensive experience.",
+  "choices": [
+   "Among",
+   "Between",
+   "Within",
+   "Across"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-334",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "The committee will ___ a decision after reviewing all of the proposals.",
+  "choices": [
+   "do",
+   "make",
+   "give",
+   "put"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-335",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The new system is expensive to install. ___, it will save the company a great deal of time in the long run.",
+  "choices": [
+   "Nevertheless",
+   "Therefore",
+   "For example",
+   "Similarly"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-336",
+  "part": 5,
+  "focus": "unreal conditions",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "If we had left the office earlier, we ___ the last train home.",
+  "choices": [
+   "will catch",
+   "would have caught",
+   "catch",
+   "had caught"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-337",
+  "part": 5,
+  "focus": "infinitive constructions",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The software is simple ___ even for employees with little computer experience.",
+  "choices": [
+   "use",
+   "using",
+   "used",
+   "to use"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-338",
+  "part": 5,
+  "focus": "participle adjectives",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The presentation was so ___ that several attendees began checking their phones.",
+  "choices": [
+   "bored",
+   "bore",
+   "boring",
+   "boredom"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-339",
+  "part": 5,
+  "focus": "articles",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Please send the invoice directly to ___ accounting department for processing.",
+  "choices": [
+   "a",
+   "the",
+   "an",
+   "some"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-340",
+  "part": 5,
+  "focus": "determiners",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "___ employee must wear an identification badge while inside the building.",
+  "choices": [
+   "Every",
+   "All",
+   "Most",
+   "Several"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-171",
+  "part": 6,
+  "passageId": "p6_office_relocation",
+  "blank": 171,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (171).",
+  "choices": [
+   "As a result",
+   "In contrast",
+   "For example",
+   "Meanwhile"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-172",
+  "part": 6,
+  "passageId": "p6_office_relocation",
+  "blank": 172,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (172).",
+  "choices": [
+   "The company was founded in 1998 by two university friends.",
+   "During the move, our telephone numbers and e-mail addresses will remain unchanged.",
+   "Many employees enjoy jogging along the river during their lunch break.",
+   "The Harbor Business Tower was designed by a well-known architect."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-173",
+  "part": 6,
+  "passageId": "p6_office_relocation",
+  "blank": 173,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (173).",
+  "choices": [
+   "convenient",
+   "convenience",
+   "conveniently",
+   "conveniencing"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-174",
+  "part": 6,
+  "passageId": "p6_office_relocation",
+  "blank": 174,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (174).",
+  "choices": [
+   "reserved",
+   "charged",
+   "shared",
+   "allocated"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-175",
+  "part": 6,
+  "passageId": "p6_hotel_loyalty",
+  "blank": 175,
+  "focus": "participle",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (175).",
+  "choices": [
+   "earn",
+   "earned",
+   "earning",
+   "earns"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-176",
+  "part": 6,
+  "passageId": "p6_hotel_loyalty",
+  "blank": 176,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (176).",
+  "choices": [
+   "Therefore",
+   "In addition",
+   "However",
+   "For instance"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-177",
+  "part": 6,
+  "passageId": "p6_hotel_loyalty",
+  "blank": 177,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (177).",
+  "choices": [
+   "Our beach resorts are popular with families during the summer.",
+   "The hotel industry has grown steadily over the past decade.",
+   "Breakfast is served in the main restaurant from 6:30 A.M.",
+   "Members who book before April 30 can still redeem points at the current rates."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-178",
+  "part": 6,
+  "passageId": "p6_hotel_loyalty",
+  "blank": 178,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (178).",
+  "choices": [
+   "loyalty",
+   "luggage",
+   "reservation",
+   "departure"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-179",
+  "part": 6,
+  "passageId": "p6_volunteer_recruit",
+  "blank": 179,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (179).",
+  "choices": [
+   "so that",
+   "because",
+   "but",
+   "unless"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-180",
+  "part": 6,
+  "passageId": "p6_volunteer_recruit",
+  "blank": 180,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (180).",
+  "choices": [
+   "The community center also rents its hall for private events.",
+   "Last year, the center celebrated its thirtieth anniversary.",
+   "Children in the program range in age from six to twelve.",
+   "The orientation session will be held on the evening of March 25."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-181",
+  "part": 6,
+  "passageId": "p6_volunteer_recruit",
+  "blank": 181,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (181).",
+  "choices": [
+   "reimbursed",
+   "delivered",
+   "requested",
+   "compared"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-182",
+  "part": 6,
+  "passageId": "p6_volunteer_recruit",
+  "blank": 182,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (182).",
+  "choices": [
+   "success",
+   "successful",
+   "succeed",
+   "successfully"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-183",
+  "part": 6,
+  "passageId": "p6_shipping_policy",
+  "blank": 183,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best answer for blank (183).",
+  "choices": [
+   "despite",
+   "because of",
+   "in addition to",
+   "except on"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-184",
+  "part": 6,
+  "passageId": "p6_shipping_policy",
+  "blank": 184,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (184).",
+  "choices": [
+   "You will receive a tracking number by e-mail as soon as your order leaves our warehouse.",
+   "Our stores are open seven days a week, including most holidays.",
+   "Hiking boots should be tried on in the afternoon when feet are slightly larger.",
+   "The company sponsors several local trail-running events each year."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-185",
+  "part": 6,
+  "passageId": "p6_shipping_policy",
+  "blank": 185,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (185).",
+  "choices": [
+   "attended",
+   "applied",
+   "arranged",
+   "approved"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-186",
+  "part": 6,
+  "passageId": "p6_shipping_policy",
+  "blank": 186,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (186).",
+  "choices": [
+   "estimate",
+   "estimating",
+   "estimated",
+   "estimation"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-399",
+  "part": 7,
+  "passageId": "p7_coffee_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the advertisement?",
+  "choices": [
+   "To promote a coffee bean subscription service",
+   "To announce the opening of a coffee shop",
+   "To recruit staff for a coffee roastery",
+   "To explain how to repair a coffee maker"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-400",
+  "part": 7,
+  "passageId": "p7_coffee_r3",
+  "focus": "calculation",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a customer save by ordering one two-bag box instead of two single bags, including shipping?",
+  "choices": [
+   "$8",
+   "$12",
+   "$16",
+   "$20"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-401",
+  "part": 7,
+  "passageId": "p7_coffee_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What may subscribers do before a shipping date?",
+  "choices": [
+   "Return opened bags for a refund",
+   "Have beans delivered every day",
+   "Pause or cancel the subscription at no fee",
+   "Change the price of their plan"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-402",
+  "part": 7,
+  "passageId": "p7_parking_r3",
+  "focus": "calculation",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much more will a monthly permit holder pay over one year at the new rate than at the old rate?",
+  "choices": [
+   "$15",
+   "$90",
+   "$105",
+   "$180"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-403",
+  "part": 7,
+  "passageId": "p7_parking_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "When will the new parking fees take effect?",
+  "choices": [
+   "On May 1",
+   "On April 25",
+   "In June",
+   "On weekends only"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-404",
+  "part": 7,
+  "passageId": "p7_parking_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which of the following will NOT change?",
+  "choices": [
+   "The monthly permit fee",
+   "The weekend flat rate",
+   "The hourly rate",
+   "The rate paid by permit holders from June"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-405",
+  "part": 7,
+  "passageId": "p7_dentist_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the e-mail?",
+  "choices": [
+   "To advertise a new dental treatment",
+   "To ask Ms. Bennett to pay a bill",
+   "To confirm Ms. Bennett's dental appointment",
+   "To announce a change in clinic hours"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-406",
+  "part": 7,
+  "passageId": "p7_dentist_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is Ms. Bennett asked to bring to her appointment?",
+  "choices": [
+   "A completed health form",
+   "Payment for parking",
+   "A list of medicines",
+   "Her insurance card"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-407",
+  "part": 7,
+  "passageId": "p7_dentist_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should Ms. Bennett do if she cannot attend her appointment?",
+  "choices": [
+   "Contact the clinic at least 24 hours in advance",
+   "Arrive 15 minutes early on another day",
+   "Pay a $25 fee in advance",
+   "Send her insurance card by e-mail"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-408",
+  "part": 7,
+  "passageId": "p7_cleanup_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What will be provided to volunteers?",
+  "choices": [
+   "Comfortable shoes and hats",
+   "Gloves, trash bags, and drinking water",
+   "Lunch at the community center",
+   "Transportation to the river"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-409",
+  "part": 7,
+  "passageId": "p7_cleanup_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "By when are people asked to register for the cleanup?",
+  "choices": [
+   "By April 12",
+   "By April 19",
+   "By April 9",
+   "By noon on April 12"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-410",
+  "part": 7,
+  "passageId": "p7_cleanup_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen if it rains heavily on April 12?",
+  "choices": [
+   "The cleanup will be canceled for the year",
+   "Volunteers will work indoors",
+   "Only adults will be allowed to participate",
+   "The cleanup will be held a week later"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-411",
+  "part": 7,
+  "passageId": "p7_english_r3",
+  "focus": "calculation",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is the cost per lesson under the Premium Plan?",
+  "choices": [
+   "$8",
+   "$9",
+   "$10",
+   "$12"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-412",
+  "part": 7,
+  "passageId": "p7_english_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "How long does each lesson last?",
+  "choices": [
+   "15 minutes",
+   "25 minutes",
+   "40 minutes",
+   "60 minutes"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-413",
+  "part": 7,
+  "passageId": "p7_english_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which of the following is NOT stated about TalkBridge Online?",
+  "choices": [
+   "New students can take a free trial lesson",
+   "Plans can be canceled at any time",
+   "Unused lessons can be carried over under every plan",
+   "No enrollment fee is charged"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-414",
+  "part": 7,
+  "passageId": "p7_hotel_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "When is breakfast served at the hotel?",
+  "choices": [
+   "From 6:00 to 9:00 A.M.",
+   "From 7:00 to 9:00 A.M.",
+   "From 8:00 to 10:00 A.M.",
+   "From 7:00 to 10:00 A.M."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-415",
+  "part": 7,
+  "passageId": "p7_hotel_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must Mr. Carter present when he checks in?",
+  "choices": [
+   "A photo ID and the credit card used for the reservation",
+   "A printed copy of the e-mail and a passport",
+   "Payment for parking and breakfast",
+   "A membership card and a photo ID"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-416",
+  "part": 7,
+  "passageId": "p7_hotel_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about arriving at the hotel late in the evening?",
+  "choices": [
+   "Mr. Carter must call the hotel in advance",
+   "It will not be a problem because the front desk is always staffed",
+   "Check-in will be delayed until the next morning",
+   "An extra fee will be charged"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-417",
+  "part": 7,
+  "passageId": "p7_bookclub_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the notice?",
+  "choices": [
+   "To announce new library opening hours",
+   "To sell copies of a novel",
+   "To invite people to join a reading group",
+   "To recruit volunteers for the front desk"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-418",
+  "part": 7,
+  "passageId": "p7_bookclub_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When does the reading group meet?",
+  "choices": [
+   "Every Thursday morning",
+   "On the first Friday of every month",
+   "Only on June 5",
+   "On the first Thursday evening of every month"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-419",
+  "part": 7,
+  "passageId": "p7_bookclub_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How can members obtain a copy of the book for the June meeting?",
+  "choices": [
+   "By borrowing one at the front desk",
+   "By buying one in the meeting room",
+   "By ordering one by phone",
+   "By downloading it from the library Web site"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-420",
+  "part": 7,
+  "passageId": "p7_moving_r3",
+  "focus": "calculation",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would the basic service for a studio apartment cost on a Saturday?",
+  "choices": [
+   "$450",
+   "$495",
+   "$540",
+   "$780"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-421",
+  "part": 7,
+  "passageId": "p7_moving_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does the company deliver free of charge before moving day?",
+  "choices": [
+   "Packing staff",
+   "Insurance documents",
+   "Moving boxes",
+   "A video camera"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-422",
+  "part": 7,
+  "passageId": "p7_moving_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which service is NOT mentioned in the advertisement?",
+  "choices": [
+   "Free estimates by video call",
+   "Help with packing fragile items",
+   "Basic insurance for belongings",
+   "Cleaning the customer's old apartment"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-423",
+  "part": 7,
+  "passageId": "p7_sports_r3",
+  "focus": "calculation",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much is the discount on the selected camping tents?",
+  "choices": [
+   "$60",
+   "$40",
+   "$70",
+   "$140"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-424",
+  "part": 7,
+  "passageId": "p7_sports_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "When does the Summer Sale end?",
+  "choices": [
+   "On July 1",
+   "On July 7",
+   "On July 5",
+   "At 9:00 P.M. on July 5"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-425",
+  "part": 7,
+  "passageId": "p7_sports_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about shopping on Saturday, July 5?",
+  "choices": [
+   "The store will close earlier than usual",
+   "Online orders will also be discounted",
+   "Store members can save more than on other sale days",
+   "Bicycles will not come with a free helmet"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-426",
+  "part": 7,
+  "passageId": "p7_salon_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the main purpose of the advertisement?",
+  "choices": [
+   "To inform customers about services, prices, and reservations",
+   "To recruit new hair stylists",
+   "To announce that the studio is closing",
+   "To sell hair care products online"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-427",
+  "part": 7,
+  "passageId": "p7_salon_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "How much does a haircut and coloring together cost?",
+  "choices": [
+   "$100",
+   "$110",
+   "$125",
+   "$135"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-428",
+  "part": 7,
+  "passageId": "p7_salon_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT stated in the advertisement?",
+  "choices": [
+   "The studio is closed on Mondays",
+   "First-time customers receive a discount",
+   "Students receive a special discount",
+   "Free parking is available behind the studio"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-429",
+  "part": 7,
+  "passageId": "p7_delivery_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Until when will SwiftParcel hold Mr. Reed's package?",
+  "choices": [
+   "December 11",
+   "December 14",
+   "December 21",
+   "December 18"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-430",
+  "part": 7,
+  "passageId": "p7_delivery_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must Mr. Reed enter on the website to arrange redelivery?",
+  "choices": [
+   "His tracking number",
+   "His credit card number",
+   "The sender's address",
+   "A new delivery address"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-431",
+  "part": 7,
+  "passageId": "p7_delivery_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen if Mr. Reed does not request redelivery by December 18?",
+  "choices": [
+   "The package will be left at reception",
+   "The package will be returned to the sender",
+   "He will have to pay a storage fee",
+   "The package will be delivered on December 19"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-432",
+  "part": 7,
+  "passageId": "p7_cooking_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is included in the $60 fee for the cooking class?",
+  "choices": [
+   "A cooking knife to take home",
+   "Transportation to Sunny Kitchen",
+   "All ingredients and printed recipes",
+   "A free class the following week"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-433",
+  "part": 7,
+  "passageId": "p7_cooking_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What are participants asked to bring to the class?",
+  "choices": [
+   "Their own apron",
+   "Fresh ingredients",
+   "A printed recipe book",
+   "A container for leftover food"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-434",
+  "part": 7,
+  "passageId": "p7_cooking_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Under what condition may a ten-year-old child join the class?",
+  "choices": [
+   "If the child is accompanied by an adult",
+   "If the child has cooked pasta before",
+   "If the child registers by Monday",
+   "If the child brings a vegetarian menu"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-435",
+  "part": 7,
+  "passageId": "p7_museum_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "When will the special exhibition end?",
+  "choices": [
+   "October 5",
+   "January 12",
+   "December 31",
+   "January 31"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-436",
+  "part": 7,
+  "passageId": "p7_museum_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How much would admission cost for two adults and one student on a regular day?",
+  "choices": [
+   "$30",
+   "$45",
+   "$38",
+   "$23"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-437",
+  "part": 7,
+  "passageId": "p7_museum_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT true about the exhibition?",
+  "choices": [
+   "It includes photographs from fifteen countries",
+   "Guided tours are offered on Saturdays",
+   "Admission is free on the first Sunday of each month",
+   "Photography is permitted in every room"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-438",
+  "part": 7,
+  "passageId": "p7_coworking_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "If Ms. Lane chooses the Unlimited Plan with a locker and uses a meeting room four hours a month, what will her total monthly cost be?",
+  "choices": [
+   "$255",
+   "$240",
+   "$335",
+   "$270"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-439",
+  "part": 7,
+  "passageId": "p7_coworking_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Why would the Unlimited Plan be cheaper than the Flex Plan for Ms. Lane?",
+  "choices": [
+   "The Flex Plan does not allow meeting rooms",
+   "She plans to work fifteen days, so extra days and meeting-room fees would make the Flex Plan cost more",
+   "Lockers are free with the Unlimited Plan",
+   "The Unlimited Plan is open on Sundays"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-440",
+  "part": 7,
+  "passageId": "p7_coworking_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "On which day is Northgate Coworking Space closed?",
+  "choices": [
+   "Saturday",
+   "Monday",
+   "Sunday",
+   "Friday"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-441",
+  "part": 7,
+  "passageId": "p7_coworking_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why did Ms. Lane write to Northgate Coworking Space?",
+  "choices": [
+   "To cancel her membership",
+   "To book a meeting room for next week",
+   "To complain about the opening hours",
+   "To ask which plan suits her and to arrange a trial day"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-442",
+  "part": 7,
+  "passageId": "p7_coworking_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen if Ms. Lane joins within one week of her trial day?",
+  "choices": [
+   "The $25 trial fee will be deducted from her first monthly fee",
+   "Her first month will be completely free",
+   "She will receive a free locker",
+   "She will get five extra meeting-room hours"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-443",
+  "part": 7,
+  "passageId": "p7_training_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "When will the New Manager Training Program be held?",
+  "choices": [
+   "February 20 and 21",
+   "March 4 and 5",
+   "March 1 and 2",
+   "February 24 and 25"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-444",
+  "part": 7,
+  "passageId": "p7_training_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must Mr. Mori do by March 1?",
+  "choices": [
+   "Register for the program",
+   "Submit a certificate to his company",
+   "Complete two hours of online pre-work",
+   "Pay an additional fee for lunch"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-445",
+  "part": 7,
+  "passageId": "p7_training_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why did Mr. Mori write to Hillcrest Consulting?",
+  "choices": [
+   "To cancel his registration",
+   "To ask for a refund of the fee",
+   "To request a change of venue",
+   "To ask about a vegetarian lunch and a certificate"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-446",
+  "part": 7,
+  "passageId": "p7_training_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why does Mr. Mori ask about a vegetarian lunch?",
+  "choices": [
+   "Lunch on both days is included in the program fee, and he does not eat meat",
+   "Lunch is not provided, so he must bring his own",
+   "The training center has no restaurant nearby",
+   "He wants to eat lunch outside the venue"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-447",
+  "part": 7,
+  "passageId": "p7_training_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT stated in the training program information?",
+  "choices": [
+   "The fee includes course materials",
+   "Whether participants receive a certificate",
+   "The program is limited to twenty participants",
+   "Participants should arrive by 8:45 A.M. on March 4"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-448",
+  "part": 7,
+  "passageId": "p7_theatre_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why did Riverside Theatre offer Mrs. Brooks different performance times?",
+  "choices": [
+   "The Saturday afternoon performance was canceled",
+   "Wheelchair-accessible seats are unavailable on Saturday",
+   "The performance she requested is sold out",
+   "Student tickets are not sold on Saturday"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-449",
+  "part": 7,
+  "passageId": "p7_theatre_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is the total cost of the tickets Mrs. Brooks wants to book?",
+  "choices": [
+   "$160",
+   "$100",
+   "$117",
+   "$130"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-450",
+  "part": 7,
+  "passageId": "p7_theatre_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What must Mrs. Brooks's daughters show at the door?",
+  "choices": [
+   "Their student ID cards",
+   "A credit card",
+   "Their booking confirmation e-mail",
+   "Proof of their age"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-451",
+  "part": 7,
+  "passageId": "p7_theatre_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "By when should Mrs. Brooks reply if she wants seats held for her?",
+  "choices": [
+   "March 29",
+   "April 5",
+   "April 12",
+   "April 14"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-452",
+  "part": 7,
+  "passageId": "p7_theatre_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about the alternative performances offered to Mrs. Brooks?",
+  "choices": [
+   "They do not offer student tickets",
+   "They cost more than the Saturday afternoon performance",
+   "Both have wheelchair-accessible seats available",
+   "They are also sold out"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-341",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The marketing team responded ___ to the sudden change in consumer demand.",
+  "choices": [
+   "promptly",
+   "prompt",
+   "promptness",
+   "prompting"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-342",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The annual budget ___ by the finance committee last Friday.",
+  "choices": [
+   "approve",
+   "approves",
+   "was approved",
+   "approving"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-343",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Applicants are responsible ___ submitting all required documents before the deadline.",
+  "choices": [
+   "to",
+   "for",
+   "with",
+   "of"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-344",
+  "part": 5,
+  "focus": "participle clause",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ by the positive feedback, the team decided to expand the program.",
+  "choices": [
+   "Encourage",
+   "Encourages",
+   "Encouraging",
+   "Encouraged"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-345",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The hotel offers excellent service. ___, its rooms are quite small.",
+  "choices": [
+   "Therefore",
+   "However",
+   "Consequently",
+   "As a result"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-346",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ the construction work, the main entrance will be closed until Monday.",
+  "choices": [
+   "Due to",
+   "Because",
+   "Although",
+   "Since"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-347",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "This year's conference attracted ___ participants than last year's event.",
+  "choices": [
+   "many",
+   "most",
+   "much",
+   "more"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-348",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The town ___ our factory is located is known for its textile industry.",
+  "choices": [
+   "which",
+   "who",
+   "where",
+   "whose"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-349",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The company is considering ___ a new branch in Osaka next year.",
+  "choices": [
+   "open",
+   "to open",
+   "opened",
+   "opening"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-350",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The manager agreed ___ the deadline by two days.",
+  "choices": [
+   "to extend",
+   "extending",
+   "extend",
+   "extended"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-351",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "A number of employees ___ requested permission to work from home.",
+  "choices": [
+   "has",
+   "have",
+   "is",
+   "was"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-352",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Customers can ___ a full refund if they return the item within 30 days.",
+  "choices": [
+   "reject",
+   "delay",
+   "receive",
+   "deliver"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-353",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The instructions were clear and ___, so everyone understood the procedure.",
+  "choices": [
+   "detail",
+   "details",
+   "detailing",
+   "detailed"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-354",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "All visitors ___ to sign in at the reception desk upon arrival.",
+  "choices": [
+   "are required",
+   "require",
+   "requiring",
+   "requires"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-355",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ the report was lengthy, it contained several useful recommendations.",
+  "choices": [
+   "Despite",
+   "Because of",
+   "Although",
+   "In spite of"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-356",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The new policy will take ___ at the beginning of next month.",
+  "choices": [
+   "part",
+   "effect",
+   "care",
+   "advantage"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-357",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The train was delayed by an hour. ___, many passengers missed their connecting flights.",
+  "choices": [
+   "As a result",
+   "In contrast",
+   "However",
+   "On the other hand"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-358",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "By next March, Ms. Lee ___ at the company for ten years.",
+  "choices": [
+   "works",
+   "worked",
+   "will work",
+   "will have worked"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-359",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "We need to make a decision ___ the end of this week.",
+  "choices": [
+   "until",
+   "by",
+   "during",
+   "from"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-360",
+  "part": 5,
+  "focus": "participles",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The results of the survey were quite ___ to the research team.",
+  "choices": [
+   "surprise",
+   "surprised",
+   "surprising",
+   "surprises"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-361",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The ___ of the new product line exceeded the company's expectations.",
+  "choices": [
+   "introduction",
+   "introduce",
+   "introduced",
+   "introductory"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-362",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The consultant ___ we hired last month has extensive experience in marketing.",
+  "choices": [
+   "whose",
+   "whom",
+   "where",
+   "which"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-363",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Of all the candidates, Mr. Park gave the ___ impressive presentation.",
+  "choices": [
+   "more",
+   "much",
+   "very",
+   "most"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-364",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Please remember ___ the lights when you leave the office.",
+  "choices": [
+   "turn off",
+   "turned off",
+   "to turn off",
+   "turns off"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-365",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "Neither the manager nor the assistants ___ available right now.",
+  "choices": [
+   "is",
+   "are",
+   "be",
+   "been"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-366",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "To attract more visitors, the museum will ___ its admission fee starting in April.",
+  "choices": [
+   "lower",
+   "raise",
+   "charge",
+   "pay"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-367",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Mr. Tanaka ___ in the sales department since he joined the company in 2020.",
+  "choices": [
+   "works",
+   "worked",
+   "work",
+   "has worked"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-368",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "She has a reputation ___ being punctual and reliable.",
+  "choices": [
+   "to",
+   "with",
+   "for",
+   "at"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-369",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ his lack of experience, he performed very well in the interview.",
+  "choices": [
+   "Although",
+   "Despite",
+   "Because",
+   "Unless"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-370",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The documents must be kept ___ at all times.",
+  "choices": [
+   "confidential",
+   "confidentially",
+   "confidentiality",
+   "confide"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-187",
+  "part": 6,
+  "passageId": "p6_meeting_room_booking_r3",
+  "blank": 187,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (187).",
+  "choices": [
+   "However",
+   "As a result",
+   "For example",
+   "In addition"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-188",
+  "part": 6,
+  "passageId": "p6_meeting_room_booking_r3",
+  "blank": 188,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (188).",
+  "choices": [
+   "The main conference room was renovated five years ago with new furniture.",
+   "To reserve a room, select a floor and time slot in the portal, then confirm the booking on the final screen.",
+   "Many employees prefer to hold informal meetings in the cafeteria.",
+   "The company cafeteria will introduce a new menu next month."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-189",
+  "part": 6,
+  "passageId": "p6_meeting_room_booking_r3",
+  "blank": 189,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (189).",
+  "choices": [
+   "prompt",
+   "promptness",
+   "promptly",
+   "prompts"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-190",
+  "part": 6,
+  "passageId": "p6_meeting_room_booking_r3",
+  "blank": 190,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (190).",
+  "choices": [
+   "opportunity",
+   "permission",
+   "discount",
+   "difficulty"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-191",
+  "part": 6,
+  "passageId": "p6_employee_training_r3",
+  "blank": 191,
+  "focus": "participle",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (191).",
+  "choices": [
+   "cover",
+   "covering",
+   "covered",
+   "covers"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-192",
+  "part": 6,
+  "passageId": "p6_employee_training_r3",
+  "blank": 192,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (192).",
+  "choices": [
+   "The company was founded more than thirty years ago in this city.",
+   "Many employees commute to the office by train every morning.",
+   "Participants will practice short presentations and receive feedback from the trainer and fellow attendees.",
+   "The training department recently moved to the fourth floor."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-193",
+  "part": 6,
+  "passageId": "p6_employee_training_r3",
+  "blank": 193,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (193).",
+  "choices": [
+   "However",
+   "Meanwhile",
+   "For example",
+   "Therefore"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-194",
+  "part": 6,
+  "passageId": "p6_employee_training_r3",
+  "blank": 194,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (194).",
+  "choices": [
+   "completion",
+   "complaint",
+   "competition",
+   "compensation"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-195",
+  "part": 6,
+  "passageId": "p6_warranty_extension_r3",
+  "blank": 195,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (195).",
+  "choices": [
+   "discount",
+   "delivery",
+   "charge",
+   "refund"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-196",
+  "part": 6,
+  "passageId": "p6_warranty_extension_r3",
+  "blank": 196,
+  "focus": "participle",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (196).",
+  "choices": [
+   "purchase",
+   "purchasing",
+   "purchases",
+   "purchased"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-197",
+  "part": 6,
+  "passageId": "p6_warranty_extension_r3",
+  "blank": 197,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (197).",
+  "choices": [
+   "To activate the extension, please register your product's serial number on our Web site within thirty days.",
+   "Our newest refrigerator is available in three different colors.",
+   "Many households replace their appliances every ten years.",
+   "The company will open a new service center next spring."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-198",
+  "part": 6,
+  "passageId": "p6_warranty_extension_r3",
+  "blank": 198,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (198).",
+  "choices": [
+   "Therefore",
+   "However",
+   "Meanwhile",
+   "As a result"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-199",
+  "part": 6,
+  "passageId": "p6_parking_construction_r3",
+  "blank": 199,
+  "focus": "connector",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (199).",
+  "choices": [
+   "Despite",
+   "Because of",
+   "Unless",
+   "While"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-200",
+  "part": 6,
+  "passageId": "p6_parking_construction_r3",
+  "blank": 200,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (200).",
+  "choices": [
+   "A free shuttle bus will run between Lot C and the main entrance every ten minutes during the morning and evening peak hours.",
+   "The head office building was completed more than twenty years ago.",
+   "Many employees enjoy cycling to work in the spring.",
+   "The warehouse will receive a large delivery next week."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-201",
+  "part": 6,
+  "passageId": "p6_parking_construction_r3",
+  "blank": 201,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (201).",
+  "choices": [
+   "clear",
+   "clearly",
+   "clearness",
+   "clearing"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-202",
+  "part": 6,
+  "passageId": "p6_parking_construction_r3",
+  "blank": 202,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (202).",
+  "choices": [
+   "application",
+   "invitation",
+   "cooperation",
+   "reservation"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-453",
+  "part": 7,
+  "passageId": "p7_print_shop_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the advertisement?",
+  "choices": [
+   "To promote a discount on printing orders",
+   "To recruit graphic designers",
+   "To announce a change in shop hours",
+   "To explain how to design a poster"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-454",
+  "part": 7,
+  "passageId": "p7_print_shop_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "A customer orders flyers priced at $120 and requests express next-day service. How much will the customer pay before any delivery charge?",
+  "choices": [
+   "$96",
+   "$120",
+   "$121",
+   "$145"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-455",
+  "part": 7,
+  "passageId": "p7_print_shop_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT mentioned in the advertisement?",
+  "choices": [
+   "That a free design check is included",
+   "That the shop prints books",
+   "That orders can be picked up at the shop",
+   "That home delivery is available"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-456",
+  "part": 7,
+  "passageId": "p7_roadwork_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Why was the notice issued?",
+  "choices": [
+   "To announce a new bus service",
+   "To invite residents to a city meeting",
+   "To explain how to apply for a parking permit",
+   "To warn people about roadwork and traffic changes"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-457",
+  "part": 7,
+  "passageId": "p7_roadwork_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What are drivers advised to do to avoid delays?",
+  "choices": [
+   "Travel only after 6:00 P.M.",
+   "Use Pine Avenue as a detour",
+   "Park on Elm Street",
+   "Take a bus instead of driving"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-458",
+  "part": 7,
+  "passageId": "p7_roadwork_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred from the notice?",
+  "choices": [
+   "Pedestrians can still walk along Elm Street during the work",
+   "All bus stops will be moved to Pine Avenue",
+   "The work will continue on weekends",
+   "Drivers may park on Elm Street if they return by noon"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-459",
+  "part": 7,
+  "passageId": "p7_clothing_returns_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "A customer returns an online order priced at $80 because the size does not fit. How much will be refunded?",
+  "choices": [
+   "$80",
+   "$86",
+   "$68",
+   "$74"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-460",
+  "part": 7,
+  "passageId": "p7_clothing_returns_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is true about sale items?",
+  "choices": [
+   "They can be returned within 90 days",
+   "They must be returned without tags",
+   "They can be exchanged but not refunded",
+   "They are refunded in cash only"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-461",
+  "part": 7,
+  "passageId": "p7_clothing_returns_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT stated in the policy?",
+  "choices": [
+   "That a receipt is needed for a refund to the original payment method",
+   "That returned items must be unworn",
+   "That refunds are issued on the same day an item is received",
+   "That store credit is possible without a receipt"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-462",
+  "part": 7,
+  "passageId": "p7_community_garden_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a household pay to rent the maximum number of plots for one season?",
+  "choices": [
+   "$60",
+   "$90",
+   "$180",
+   "$120"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-463",
+  "part": 7,
+  "passageId": "p7_community_garden_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must first-time gardeners do before planting?",
+  "choices": [
+   "Attend an orientation session",
+   "Buy their own tools",
+   "Build a storage shed",
+   "Pay an additional fee"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-464",
+  "part": 7,
+  "passageId": "p7_community_garden_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the main purpose of the notice?",
+  "choices": [
+   "To announce the garden's closing",
+   "To invite applications for garden plots",
+   "To sell vegetables to local residents",
+   "To recruit full-time gardeners"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-465",
+  "part": 7,
+  "passageId": "p7_car_rental_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would it cost to rent a compact car for three days with one additional driver?",
+  "choices": [
+   "$135",
+   "$155",
+   "$195",
+   "$165"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-466",
+  "part": 7,
+  "passageId": "p7_car_rental_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must renters present at pickup?",
+  "choices": [
+   "A passport and a utility bill",
+   "A driver's license and a credit card",
+   "Proof of car insurance",
+   "A reservation printed on paper"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-467",
+  "part": 7,
+  "passageId": "p7_car_rental_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about fuel?",
+  "choices": [
+   "Fuel is included in the daily rate",
+   "Cars are provided with an empty tank",
+   "Renters should refill the tank before returning the car",
+   "The refueling charge depends on distance driven"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-468",
+  "part": 7,
+  "passageId": "p7_office_printer_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the memo?",
+  "choices": [
+   "To inform employees about new printers",
+   "To ask employees to buy a printer",
+   "To announce a change in office hours",
+   "To request help moving furniture"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-469",
+  "part": 7,
+  "passageId": "p7_office_printer_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When will training sessions be held?",
+  "choices": [
+   "On May 13 at 10:00 A.M. and 2:00 P.M.",
+   "On May 11 at 6:00 P.M.",
+   "On May 12 all day",
+   "On May 13 at noon only"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-470",
+  "part": 7,
+  "passageId": "p7_office_printer_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will employees need in order to print documents?",
+  "choices": [
+   "A password from the help desk",
+   "Coins for the printer",
+   "Permission from a manager",
+   "Their employee badges"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-471",
+  "part": 7,
+  "passageId": "p7_flower_subscription_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a customer save by choosing the monthly plan instead of paying for four individual deliveries?",
+  "choices": [
+   "$8",
+   "$12",
+   "$16",
+   "$28"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-472",
+  "part": 7,
+  "passageId": "p7_flower_subscription_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How far in advance must customers notify BloomBox to skip a delivery?",
+  "choices": [
+   "At least one week",
+   "On the morning of delivery",
+   "At least three days",
+   "At least one month"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-473",
+  "part": 7,
+  "passageId": "p7_flower_subscription_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about the bouquets?",
+  "choices": [
+   "They always contain roses",
+   "They are arranged by customers",
+   "Their contents vary by season",
+   "They must be picked up at a shop"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-474",
+  "part": 7,
+  "passageId": "p7_job_fair_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "How many employers will participate in the fair?",
+  "choices": [
+   "Sixty",
+   "Sixteen",
+   "Six",
+   "Forty"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-475",
+  "part": 7,
+  "passageId": "p7_job_fair_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When is the interview-skills workshop?",
+  "choices": [
+   "At 10:00 A.M.",
+   "At 11:00 A.M.",
+   "At 4:00 P.M.",
+   "At 1:00 P.M."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-476",
+  "part": 7,
+  "passageId": "p7_job_fair_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT stated about the career fair?",
+  "choices": [
+   "That parking costs $5",
+   "That visitors must pay an admission fee",
+   "That visitors should bring résumés",
+   "That online registration is encouraged"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-477",
+  "part": 7,
+  "passageId": "p7_cleaning_service_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a regular biweekly customer pay for a four-hour cleaning visit?",
+  "choices": [
+   "$140",
+   "$119",
+   "$105",
+   "$126"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-478",
+  "part": 7,
+  "passageId": "p7_cleaning_service_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What happens if a customer cancels less than 24 hours before an appointment?",
+  "choices": [
+   "The next visit is free",
+   "The booking is moved automatically",
+   "A $40 fee is charged",
+   "No fee is charged"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-479",
+  "part": 7,
+  "passageId": "p7_cleaning_service_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What can be inferred about cleaning supplies?",
+  "choices": [
+   "Customers do not need to provide them",
+   "Customers must buy them in advance",
+   "They cost extra for homes with pets",
+   "Cleaners borrow them from neighbors"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-480",
+  "part": 7,
+  "passageId": "p7_recycling_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the main purpose of the notice?",
+  "choices": [
+   "To introduce a new recycling bin",
+   "To ask residents to stop recycling glass",
+   "To announce a city office closure",
+   "To announce a change in the recycling collection day"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-481",
+  "part": 7,
+  "passageId": "p7_recycling_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Where should glass bottles be placed?",
+  "choices": [
+   "In the main bin",
+   "Inside flattened cardboard boxes",
+   "At the city office",
+   "In the separate blue crate"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-482",
+  "part": 7,
+  "passageId": "p7_recycling_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen if a Tuesday in July is a national holiday?",
+  "choices": [
+   "Recycling will be collected on Wednesday",
+   "Recycling will not be collected that week",
+   "Recycling will be collected on Monday",
+   "Residents must take recycling to the city office"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-483",
+  "part": 7,
+  "passageId": "p7_art_class_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would parents pay to enroll two siblings in the course?",
+  "choices": [
+   "$320",
+   "$288",
+   "$304",
+   "$176"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-484",
+  "part": 7,
+  "passageId": "p7_art_class_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is included in the course fee?",
+  "choices": [
+   "An apron for each child",
+   "All art materials",
+   "Lunch on Saturdays",
+   "A frame for every painting"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-485",
+  "part": 7,
+  "passageId": "p7_art_class_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why is early registration recommended?",
+  "choices": [
+   "Because the number of places is limited",
+   "Because the fee increases each week",
+   "Because classes begin at 10:00 A.M.",
+   "Because siblings receive a discount"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-486",
+  "part": 7,
+  "passageId": "p7_mobile_plan_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a student pay per month for the Plus Plan?",
+  "choices": [
+   "$45",
+   "$40.50",
+   "$36",
+   "$30"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-487",
+  "part": 7,
+  "passageId": "p7_mobile_plan_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How can customers avoid the activation fee?",
+  "choices": [
+   "By choosing the Basic Plan",
+   "By presenting a student ID",
+   "By signing a long-term contract",
+   "By signing up online"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-488",
+  "part": 7,
+  "passageId": "p7_mobile_plan_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about Nova Mobile plans?",
+  "choices": [
+   "The Basic Plan includes unlimited calls",
+   "Additional data is free",
+   "Customers are not locked into a long-term contract",
+   "Students cannot use the Plus Plan"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-489",
+  "part": 7,
+  "passageId": "p7_warranty_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "How long does the extended warranty last?",
+  "choices": [
+   "One year",
+   "Seven to ten days",
+   "Two years",
+   "Fourteen days"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-490",
+  "part": 7,
+  "passageId": "p7_warranty_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT covered by the warranty?",
+  "choices": [
+   "A mechanical failure during normal use",
+   "The cost of repair parts",
+   "Labor for a covered repair",
+   "Damage from dropping the laptop"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-491",
+  "part": 7,
+  "passageId": "p7_warranty_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When will a loaner laptop be provided?",
+  "choices": [
+   "Whenever a claim form is submitted",
+   "If a repair takes longer than fourteen business days",
+   "Only for accidental damage",
+   "At the time of purchase"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-492",
+  "part": 7,
+  "passageId": "p7_summer_camp_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is the total fee for Mrs. Carter's two children, including the camp bus?",
+  "choices": [
+   "$480",
+   "$440",
+   "$420",
+   "$500"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-493",
+  "part": 7,
+  "passageId": "p7_summer_camp_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "On which days does swimming take place?",
+  "choices": [
+   "Mondays and Fridays",
+   "Tuesdays and Thursdays",
+   "Every day",
+   "Wednesdays only"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-494",
+  "part": 7,
+  "passageId": "p7_summer_camp_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why did Mrs. Carter write the e-mail?",
+  "choices": [
+   "To cancel a registration",
+   "To apply for a job at the camp",
+   "To complain about the camp bus",
+   "To register her children and ask questions about the camp"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-495",
+  "part": 7,
+  "passageId": "p7_summer_camp_r3",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT stated in the camp information?",
+  "choices": [
+   "Whether lunches can be made safe for a child with a peanut allergy",
+   "The age range of children who may attend",
+   "That lunch is included in the fee",
+   "When registration closes"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-496",
+  "part": 7,
+  "passageId": "p7_summer_camp_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "By when must families register for the camp?",
+  "choices": [
+   "June 10",
+   "July 13",
+   "June 26",
+   "July 20"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-497",
+  "part": 7,
+  "passageId": "p7_furniture_order_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is the total cost of Mr. Nguyen's order?",
+  "choices": [
+   "$6,510",
+   "$5,300",
+   "$4,200",
+   "$6,360"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-498",
+  "part": 7,
+  "passageId": "p7_furniture_order_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What can be inferred about the delivery schedule?",
+  "choices": [
+   "Delivery will take exactly three months",
+   "The office opening must be delayed",
+   "The furniture should arrive before the office opens on August 28",
+   "Installation will be charged separately"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-499",
+  "part": 7,
+  "passageId": "p7_furniture_order_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "How long is the warranty on desks and chairs?",
+  "choices": [
+   "Three weeks",
+   "Five years",
+   "One year",
+   "Ten years"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-500",
+  "part": 7,
+  "passageId": "p7_furniture_order_r3",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why did Mr. Nguyen write the e-mail?",
+  "choices": [
+   "To place an order and confirm the cost and schedule",
+   "To return damaged furniture",
+   "To ask about a job opening",
+   "To cancel a previous order"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-501",
+  "part": 7,
+  "passageId": "p7_furniture_order_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which desk finish did Mr. Nguyen choose?",
+  "choices": [
+   "White",
+   "Gray",
+   "Light wood",
+   "Black"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-502",
+  "part": 7,
+  "passageId": "p7_office_move_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "During which days will the current office be closed?",
+  "choices": [
+   "August 28 to 30",
+   "September 14 to 16",
+   "September 11 to 13",
+   "September 10 only"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-503",
+  "part": 7,
+  "passageId": "p7_office_move_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When will packing boxes be delivered?",
+  "choices": [
+   "August 20",
+   "September 10",
+   "September 14",
+   "August 28"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-504",
+  "part": 7,
+  "passageId": "p7_office_move_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about Ms. Reyes's parking permit?",
+  "choices": [
+   "It expired in August",
+   "She does not need to apply for a new one this year",
+   "It is valid only at the current office",
+   "She must return it by September 10"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-505",
+  "part": 7,
+  "passageId": "p7_office_move_r3",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "By when must employees return their current office keys?",
+  "choices": [
+   "August 28",
+   "September 10",
+   "September 13",
+   "September 14"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-506",
+  "part": 7,
+  "passageId": "p7_office_move_r3",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What are employees expected to pack themselves?",
+  "choices": [
+   "Only their personal items",
+   "Their computers and furniture",
+   "Meeting room equipment",
+   "Cafeteria supplies"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-371",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The manager gave a ___ explanation of the new sales strategy.",
+  "choices": [
+   "clearly",
+   "clear",
+   "clarity",
+   "clarify"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-372",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The damaged equipment ___ tomorrow morning.",
+  "choices": [
+   "replace",
+   "replaces",
+   "will be replaced",
+   "replacing"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-373",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Ms. Ito is in charge ___ training new staff members.",
+  "choices": [
+   "of",
+   "for",
+   "to",
+   "with"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-374",
+  "part": 5,
+  "focus": "participle clause",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ in 1998, the company has grown into a major exporter.",
+  "choices": [
+   "Found",
+   "Founding",
+   "Finds",
+   "Founded"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-375",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Sales dropped sharply last quarter. ___, the company reduced its advertising budget.",
+  "choices": [
+   "However",
+   "Therefore",
+   "In contrast",
+   "Nevertheless"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-376",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ the heavy rain, the outdoor event was postponed until Sunday.",
+  "choices": [
+   "Because of",
+   "Because",
+   "Although",
+   "Unless"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-377",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "This printer is ___ than the one we used before.",
+  "choices": [
+   "fast",
+   "fastest",
+   "faster",
+   "fastly"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-378",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The employee ___ proposal was accepted received a special award.",
+  "choices": [
+   "who",
+   "whom",
+   "which",
+   "whose"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-379",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "He avoided ___ questions about the budget during the press conference.",
+  "choices": [
+   "answer",
+   "answering",
+   "to answer",
+   "answered"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-380",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "They decided ___ their office hours starting next month.",
+  "choices": [
+   "to change",
+   "changing",
+   "change",
+   "changed"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-381",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The number of applicants ___ increased significantly this year.",
+  "choices": [
+   "have",
+   "are",
+   "has",
+   "were"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-382",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "To keep your account secure, please ___ your password regularly.",
+  "choices": [
+   "forget",
+   "share",
+   "lose",
+   "update"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-383",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Her ___ to detail makes her an excellent editor.",
+  "choices": [
+   "attention",
+   "attentive",
+   "attentively",
+   "attend"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-384",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The seminar ___ at the convention center next week.",
+  "choices": [
+   "hold",
+   "will be held",
+   "holding",
+   "holds"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-385",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ she was tired, she finished the report before the deadline.",
+  "choices": [
+   "Despite",
+   "In spite of",
+   "Although",
+   "Because of"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-386",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The two companies reached an ___ to merge their operations.",
+  "choices": [
+   "agree",
+   "agreeing",
+   "agreeable",
+   "agreement"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-387",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The restaurant is quite expensive. ___, it is always crowded on weekends.",
+  "choices": [
+   "Nevertheless",
+   "Therefore",
+   "Consequently",
+   "As a result"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-388",
+  "part": 5,
+  "focus": "participles",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Many employees were ___ by the sudden announcement.",
+  "choices": [
+   "surprising",
+   "surprised",
+   "surprise",
+   "surprises"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-389",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "The success of the project depends ___ good teamwork.",
+  "choices": [
+   "in",
+   "at",
+   "on",
+   "for"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-390",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "When I arrived at the office, the meeting had already ___.",
+  "choices": [
+   "begin",
+   "begins",
+   "beginning",
+   "begun"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-391",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Of the three shipping options, this one is the ___.",
+  "choices": [
+   "cheapest",
+   "cheaper",
+   "cheap",
+   "cheaply"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-392",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The report, ___ was published yesterday, contains the latest sales figures.",
+  "choices": [
+   "who",
+   "which",
+   "whose",
+   "where"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-393",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "She suggested ___ the meeting earlier in the morning.",
+  "choices": [
+   "hold",
+   "to hold",
+   "holding",
+   "held"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-394",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Please check the figures ___ before submitting the form.",
+  "choices": [
+   "careful",
+   "care",
+   "carefulness",
+   "carefully"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-395",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Each of the students ___ a textbook for the course.",
+  "choices": [
+   "has",
+   "have",
+   "are",
+   "were"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-396",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "To meet growing demand, the factory plans to ___ fifty new workers.",
+  "choices": [
+   "fire",
+   "hire",
+   "resign",
+   "retire"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-397",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Since 2019, online sales ___ steadily every year.",
+  "choices": [
+   "have grown",
+   "grows",
+   "grow",
+   "grew"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-398",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "He apologized ___ the delay in delivering the documents.",
+  "choices": [
+   "to",
+   "for",
+   "with",
+   "at"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-399",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ you submit the form by Friday, your application will not be processed.",
+  "choices": [
+   "Despite",
+   "Because of",
+   "Unless",
+   "In spite of"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-400",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The new policy proved ___ in reducing operating costs.",
+  "choices": [
+   "effect",
+   "effectively",
+   "effectiveness",
+   "effective"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-203",
+  "part": 6,
+  "passageId": "p6_laptop_loan_r4",
+  "blank": 203,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (203).",
+  "choices": [
+   "However",
+   "Therefore",
+   "For example",
+   "Meanwhile"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-204",
+  "part": 6,
+  "passageId": "p6_laptop_loan_r4",
+  "blank": 204,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (204).",
+  "choices": [
+   "The company cafeteria will introduce a new menu next month.",
+   "To request a laptop, complete the loan form on the IT page and bring your employee ID card to the support desk.",
+   "The head office building was completed more than twenty years ago.",
+   "Many employees prefer to hold informal meetings in the cafeteria."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-205",
+  "part": 6,
+  "passageId": "p6_laptop_loan_r4",
+  "blank": 205,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (205).",
+  "choices": [
+   "careful",
+   "care",
+   "carefully",
+   "caring"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-206",
+  "part": 6,
+  "passageId": "p6_laptop_loan_r4",
+  "blank": 206,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (206).",
+  "choices": [
+   "furniture",
+   "schedule",
+   "discount",
+   "information"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-207",
+  "part": 6,
+  "passageId": "p6_health_check_r4",
+  "blank": 207,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (207).",
+  "choices": [
+   "However",
+   "Meanwhile",
+   "For example",
+   "Therefore"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-208",
+  "part": 6,
+  "passageId": "p6_health_check_r4",
+  "blank": 208,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (208).",
+  "choices": [
+   "On the day of your appointment, please bring your health insurance card and arrive ten minutes early.",
+   "The clinic was renovated five years ago with new furniture.",
+   "Many employees commute to the office by train every morning.",
+   "The human resources department recently moved to the fourth floor."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-209",
+  "part": 6,
+  "passageId": "p6_health_check_r4",
+  "blank": 209,
+  "focus": "participle",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (209).",
+  "choices": [
+   "work",
+   "working",
+   "worked",
+   "works"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-210",
+  "part": 6,
+  "passageId": "p6_health_check_r4",
+  "blank": 210,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (210).",
+  "choices": [
+   "addition",
+   "charge",
+   "advance",
+   "total"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-211",
+  "part": 6,
+  "passageId": "p6_museum_exhibition_r4",
+  "blank": 211,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (211).",
+  "choices": [
+   "For example",
+   "As a result",
+   "However",
+   "Meanwhile"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-212",
+  "part": 6,
+  "passageId": "p6_museum_exhibition_r4",
+  "blank": 212,
+  "focus": "participle",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (212).",
+  "choices": [
+   "leading",
+   "leads",
+   "lead",
+   "led"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-213",
+  "part": 6,
+  "passageId": "p6_museum_exhibition_r4",
+  "blank": 213,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (213).",
+  "choices": [
+   "The exhibition includes more than 120 photographs taken along the coast over the past fifty years.",
+   "The museum cafe will introduce a new menu next month.",
+   "Many visitors prefer to come to the museum by bus.",
+   "The museum parking area was repaired last spring."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-214",
+  "part": 6,
+  "passageId": "p6_museum_exhibition_r4",
+  "blank": 214,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (214).",
+  "choices": [
+   "tickets",
+   "exhibits",
+   "souvenirs",
+   "entrances"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-215",
+  "part": 6,
+  "passageId": "p6_recycling_program_r4",
+  "blank": 215,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (215).",
+  "choices": [
+   "However",
+   "In addition",
+   "Therefore",
+   "For example"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-216",
+  "part": 6,
+  "passageId": "p6_recycling_program_r4",
+  "blank": 216,
+  "focus": "participle",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (216).",
+  "choices": [
+   "locate",
+   "locating",
+   "located",
+   "locates"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-217",
+  "part": 6,
+  "passageId": "p6_recycling_program_r4",
+  "blank": 217,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (217).",
+  "choices": [
+   "ordinary",
+   "available",
+   "nearest",
+   "designated"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-218",
+  "part": 6,
+  "passageId": "p6_recycling_program_r4",
+  "blank": 218,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (218).",
+  "choices": [
+   "If you are unsure where an item belongs, please check the sorting poster above each set of bins.",
+   "The company picnic will be held in a park near the office.",
+   "Many employees enjoy cycling to work in the spring.",
+   "The warehouse will receive a large delivery next week."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-507",
+  "part": 7,
+  "passageId": "p7_dog_training_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would an owner pay to enroll two dogs from the same household?",
+  "choices": [
+   "$315",
+   "$360",
+   "$270",
+   "$225"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-508",
+  "part": 7,
+  "passageId": "p7_dog_training_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What should owners bring to the first class?",
+  "choices": [
+   "A training guide",
+   "A certificate",
+   "A copy of their dog's vaccination record",
+   "A second dog"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-509",
+  "part": 7,
+  "passageId": "p7_dog_training_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why is class size limited to eight dogs?",
+  "choices": [
+   "Because the center is closed on Saturdays",
+   "So owners can receive individual advice",
+   "So classes can last two hours",
+   "Because only eight dogs may be vaccinated"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-510",
+  "part": 7,
+  "passageId": "p7_rooftop_cinema_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a group of six people pay for standard tickets?",
+  "choices": [
+   "$96",
+   "$72",
+   "$144",
+   "$84"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-511",
+  "part": 7,
+  "passageId": "p7_rooftop_cinema_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What happens if it rains on a screening night?",
+  "choices": [
+   "Tickets are refunded automatically",
+   "The screening moves to the following Sunday",
+   "The film starts earlier",
+   "The screening is held indoors"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-512",
+  "part": 7,
+  "passageId": "p7_rooftop_cinema_r4",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT mentioned in the advertisement?",
+  "choices": [
+   "That parking is available at the building",
+   "That premium seats include a drink",
+   "That snacks are sold on the roof",
+   "That tickets can be bought online"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-513",
+  "part": 7,
+  "passageId": "p7_plumbing_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "A regular repair takes two hours and needs parts costing $60. How much will the customer pay?",
+  "choices": [
+   "$135",
+   "$250",
+   "$150",
+   "$210"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-514",
+  "part": 7,
+  "passageId": "p7_plumbing_r4",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the purpose of the advertisement?",
+  "choices": [
+   "To sell water heaters",
+   "To recruit plumbers",
+   "To promote a plumbing repair service",
+   "To explain how to unblock a drain"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-515",
+  "part": 7,
+  "passageId": "p7_plumbing_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about replacement parts?",
+  "choices": [
+   "Parts are always free",
+   "Parts have no guarantee",
+   "Customers learn the price before installation",
+   "Only emergency parts are charged"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-516",
+  "part": 7,
+  "passageId": "p7_library_rooms_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How far in advance can a study room be reserved?",
+  "choices": [
+   "Up to three hours",
+   "Up to two weeks after use",
+   "Fifteen minutes",
+   "Up to fourteen days"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-517",
+  "part": 7,
+  "passageId": "p7_library_rooms_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen if a group arrives twenty minutes late?",
+  "choices": [
+   "The room may be given to other users",
+   "The group must pay a fee",
+   "The reservation is extended by one hour",
+   "The library card will be cancelled"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-518",
+  "part": 7,
+  "passageId": "p7_library_rooms_r4",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is NOT provided in each study room?",
+  "choices": [
+   "A whiteboard",
+   "Food and drinks",
+   "Markers",
+   "Seating for a group"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-519",
+  "part": 7,
+  "passageId": "p7_pharmacy_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "A customer orders medicines costing $35 for home delivery. How much will the customer pay in total?",
+  "choices": [
+   "$35",
+   "$45",
+   "$30",
+   "$40"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-520",
+  "part": 7,
+  "passageId": "p7_pharmacy_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When will an order placed at 3:00 P.M. be delivered?",
+  "choices": [
+   "The same day between 4:00 and 7:00 P.M.",
+   "The next day",
+   "Within one hour",
+   "Two days later"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-521",
+  "part": 7,
+  "passageId": "p7_pharmacy_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must customers do when ordering prescription medicines?",
+  "choices": [
+   "Visit the pharmacy in person",
+   "Pay an extra $5",
+   "Upload a photo of the prescription",
+   "Call the delivery driver"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-522",
+  "part": 7,
+  "passageId": "p7_bike_repair_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a customer pay for a full tune-up with same-day service?",
+  "choices": [
+   "$100",
+   "$85",
+   "$60",
+   "$115"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-523",
+  "part": 7,
+  "passageId": "p7_bike_repair_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included only in the full tune-up?",
+  "choices": [
+   "Replacement of brake pads",
+   "Gear adjustment",
+   "Brake checks",
+   "Chain lubrication"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-524",
+  "part": 7,
+  "passageId": "p7_bike_repair_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about Saturday safety checks?",
+  "choices": [
+   "They cost $15",
+   "They are only for full tune-up customers",
+   "They take two business days",
+   "Customers can come without an appointment"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-525",
+  "part": 7,
+  "passageId": "p7_market_stall_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a vendor save by paying for four consecutive Sundays instead of paying each week?",
+  "choices": [
+   "$10",
+   "$20",
+   "$30",
+   "$40"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-526",
+  "part": 7,
+  "passageId": "p7_market_stall_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must vendors bring themselves?",
+  "choices": [
+   "Electricity",
+   "A food-handling permit for all products",
+   "Tables and tents",
+   "Products from more than fifty kilometers away"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-527",
+  "part": 7,
+  "passageId": "p7_market_stall_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which vendor would receive priority?",
+  "choices": [
+   "A seller of imported clothing",
+   "A producer located one hundred kilometers away",
+   "A farmer selling vegetables grown near the city",
+   "A vendor applying after the fifteenth"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-528",
+  "part": 7,
+  "passageId": "p7_yoga_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a member save over twelve months by choosing the annual membership instead of the monthly membership?",
+  "choices": [
+   "$180",
+   "$90",
+   "$108",
+   "$270"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-529",
+  "part": 7,
+  "passageId": "p7_yoga_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is free for new students?",
+  "choices": [
+   "A monthly membership",
+   "Two guest passes",
+   "A towel to take home",
+   "Their first class"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-530",
+  "part": 7,
+  "passageId": "p7_yoga_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why should students arrive ten minutes early?",
+  "choices": [
+   "Classes start ten minutes early",
+   "They may not be admitted after practice begins",
+   "Mats are given only to early arrivals",
+   "Guest passes are distributed then"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-531",
+  "part": 7,
+  "passageId": "p7_bookstore_event_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "An attendee buys the novel and another book priced at $30. How much will the attendee pay in total?",
+  "choices": [
+   "$54",
+   "$51",
+   "$48.60",
+   "$57"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-532",
+  "part": 7,
+  "passageId": "p7_bookstore_event_r4",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is the main purpose of the announcement?",
+  "choices": [
+   "To advertise a job at a bookstore",
+   "To announce a new opening time",
+   "To invite people to an author event",
+   "To review a novel"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-533",
+  "part": 7,
+  "passageId": "p7_bookstore_event_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why should people reserve a seat?",
+  "choices": [
+   "Seating is limited to eighty people",
+   "The event costs $24",
+   "Books must be ordered in advance",
+   "Doors close at 6:30 P.M."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-534",
+  "part": 7,
+  "passageId": "p7_vet_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a pet owner save by choosing the annual package instead of three single visits?",
+  "choices": [
+   "$15",
+   "$85",
+   "$55",
+   "$25"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-535",
+  "part": 7,
+  "passageId": "p7_vet_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When are evening appointments available?",
+  "choices": [
+   "Every weekday",
+   "Only on Saturdays",
+   "On Mondays and Wednesdays",
+   "On Tuesdays and Thursdays"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-536",
+  "part": 7,
+  "passageId": "p7_vet_r4",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT included in the annual package?",
+  "choices": [
+   "Dental cleaning",
+   "Three vaccination visits",
+   "A full health examination",
+   "Visits during the year"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-537",
+  "part": 7,
+  "passageId": "p7_ferry_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would two adults and one child aged ten pay for one-way tickets?",
+  "choices": [
+   "$27",
+   "$18",
+   "$22.50",
+   "$20.50"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-538",
+  "part": 7,
+  "passageId": "p7_ferry_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will change on September 1?",
+  "choices": [
+   "Weekend schedules",
+   "The weekday departure interval",
+   "The price of monthly passes",
+   "The bicycle fee"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-539",
+  "part": 7,
+  "passageId": "p7_ferry_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about bicycles on the ferry?",
+  "choices": [
+   "There may not be space for every bicycle",
+   "Bicycles cost $9",
+   "Bicycles are not allowed on weekends",
+   "Each passenger may bring two bicycles"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-540",
+  "part": 7,
+  "passageId": "p7_venue_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a four-hour booking cost, not including the deposit?",
+  "choices": [
+   "$360",
+   "$480",
+   "$780",
+   "$420"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-541",
+  "part": 7,
+  "passageId": "p7_venue_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What may renters use the kitchen for?",
+  "choices": [
+   "Cooking meals",
+   "Storing decorations overnight",
+   "Holding events after 11:00 P.M.",
+   "Warming food"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-542",
+  "part": 7,
+  "passageId": "p7_venue_r4",
+  "focus": "negative",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT included in the rental?",
+  "choices": [
+   "Tables",
+   "Chairs",
+   "Catering service",
+   "A sound system"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-543",
+  "part": 7,
+  "passageId": "p7_expense_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "An employee travels for three days. What is the maximum amount the employee may claim for meals?",
+  "choices": [
+   "$150",
+   "$60",
+   "$180",
+   "$210"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-544",
+  "part": 7,
+  "passageId": "p7_expense_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What requires approval before a trip?",
+  "choices": [
+   "Taking a taxi to the airport",
+   "Booking a hotel through the portal",
+   "Claiming meal expenses",
+   "Renting a car"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-545",
+  "part": 7,
+  "passageId": "p7_expense_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about a report submitted twenty days after a trip?",
+  "choices": [
+   "It will never be reimbursed",
+   "It may be reimbursed later than usual",
+   "It must include hotel receipts only",
+   "It requires a manager's approval"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-546",
+  "part": 7,
+  "passageId": "p7_catering_order_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is the total cost of Ms. Kim's order?",
+  "choices": [
+   "$550",
+   "$585",
+   "$800",
+   "$515"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-547",
+  "part": 7,
+  "passageId": "p7_catering_order_r4",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why did Ms. Kim write the e-mail?",
+  "choices": [
+   "To cancel a party",
+   "To order food and confirm the cost and delivery time",
+   "To ask about a job",
+   "To complain about an allergy"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-548",
+  "part": 7,
+  "passageId": "p7_catering_order_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in the standard buffet?",
+  "choices": [
+   "Sandwiches, salads, fruit, and drinks",
+   "Hot dishes and desserts",
+   "Only vegetarian dishes",
+   "A wedding cake"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-549",
+  "part": 7,
+  "passageId": "p7_catering_order_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about the vegetarian guests?",
+  "choices": [
+   "They must order the premium buffet",
+   "They cannot eat the standard buffet",
+   "Suitable options are available at no extra charge",
+   "They will pay a delivery fee"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-550",
+  "part": 7,
+  "passageId": "p7_catering_order_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "By what time does Ms. Kim want the food set up?",
+  "choices": [
+   "Noon",
+   "November 3",
+   "3:00 P.M.",
+   "11:30 A.M."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-551",
+  "part": 7,
+  "passageId": "p7_hotel_group_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is the total cost of Mr. Park's booking after the free-room offer?",
+  "choices": [
+   "$5,280",
+   "$6,720",
+   "$2,530",
+   "$5,060"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-552",
+  "part": 7,
+  "passageId": "p7_hotel_group_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much is the deposit for Mr. Park's booking?",
+  "choices": [
+   "$1,056",
+   "$506",
+   "$1,012",
+   "$2,024"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-553",
+  "part": 7,
+  "passageId": "p7_hotel_group_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in the group rate?",
+  "choices": [
+   "Breakfast",
+   "A rental car",
+   "Free parking for all guests",
+   "Dinner at the convention center"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-554",
+  "part": 7,
+  "passageId": "p7_hotel_group_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about participants traveling to the convention center?",
+  "choices": [
+   "They must walk thirty minutes",
+   "They can use a free shuttle bus",
+   "They need to book taxis in advance",
+   "The shuttle runs once a day"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-555",
+  "part": 7,
+  "passageId": "p7_hotel_group_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Until when can the group cancel free of charge?",
+  "choices": [
+   "Seven days before arrival",
+   "At check-in",
+   "February 5",
+   "March 20"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-556",
+  "part": 7,
+  "passageId": "p7_festival_volunteer_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which shift will Ms. Lopez work?",
+  "choices": [
+   "8:00 A.M. to noon",
+   "2:00 to 6:00 P.M.",
+   "10:00 A.M. to 6:00 P.M.",
+   "April 11 at 10:00 A.M."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-557",
+  "part": 7,
+  "passageId": "p7_festival_volunteer_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why must Ms. Lopez arrive at 1:30 P.M.?",
+  "choices": [
+   "To set up booths",
+   "To attend the April 11 training",
+   "To receive a short briefing",
+   "To clean up after the event"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-558",
+  "part": 7,
+  "passageId": "p7_festival_volunteer_r4",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why was Ms. Lopez assigned to visitor guidance?",
+  "choices": [
+   "Because she is traveling",
+   "Because she registered first",
+   "Because she cannot work in the afternoon",
+   "Because she speaks Spanish"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-559",
+  "part": 7,
+  "passageId": "p7_festival_volunteer_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What will volunteers receive?",
+  "choices": [
+   "A T-shirt and a meal voucher",
+   "A free booth",
+   "Payment for four hours",
+   "A training certificate"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-560",
+  "part": 7,
+  "passageId": "p7_festival_volunteer_r4",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "By when must volunteers register?",
+  "choices": [
+   "March 28",
+   "April 4",
+   "April 11",
+   "April 18"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-401",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The quarterly report provides a ___ overview of sales in each region.",
+  "choices": [
+   "comprehensively",
+   "comprehensive",
+   "comprehension",
+   "comprehend"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-402",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "All invoices must ___ by the finance department before payment is made.",
+  "choices": [
+   "approve",
+   "approved",
+   "be approved",
+   "approving"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-403",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The committee will take ___ of the arrangements for the annual conference.",
+  "choices": [
+   "charge",
+   "responsible",
+   "chargeable",
+   "charging"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-404",
+  "part": 5,
+  "focus": "participle clause",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ by rising material costs, the manufacturer raised its prices in April.",
+  "choices": [
+   "Affecting",
+   "Effects",
+   "Affects",
+   "Affected"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-405",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Demand exceeded our forecasts in March. ___, the factory added a night shift.",
+  "choices": [
+   "However",
+   "Therefore",
+   "In contrast",
+   "Meanwhile"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-406",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ its small size, the device can store thousands of documents.",
+  "choices": [
+   "Despite",
+   "Although",
+   "Because",
+   "Unless"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-407",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "This model is ___ efficient than the one released last year.",
+  "choices": [
+   "most",
+   "many",
+   "more",
+   "much"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-408",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The client ___ contract expires next month has asked for a renewal meeting.",
+  "choices": [
+   "who",
+   "whom",
+   "which",
+   "whose"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-409",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "She is responsible for ___ the monthly sales reports.",
+  "choices": [
+   "preparing",
+   "to prepare",
+   "prepare",
+   "prepared"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-410",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "We expect online sales ___ during the holiday season.",
+  "choices": [
+   "rise",
+   "to rise",
+   "rising",
+   "rose"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-411",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "A series of workshops on workplace safety ___ scheduled for next month.",
+  "choices": [
+   "are",
+   "were",
+   "is",
+   "have"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-412",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Please ___ the attached file carefully before tomorrow's meeting.",
+  "choices": [
+   "ignore",
+   "delete",
+   "hide",
+   "review"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-413",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Sales grew ___ during the holiday season, rising every week.",
+  "choices": [
+   "steady",
+   "steadily",
+   "steadiness",
+   "steadier"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-414",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The contract ___ by both parties yesterday afternoon.",
+  "choices": [
+   "was signed",
+   "signed",
+   "signing",
+   "signs"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-415",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The hotel is far from the station. ___, a free shuttle bus runs every thirty minutes.",
+  "choices": [
+   "Therefore",
+   "Consequently",
+   "For example",
+   "However"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-416",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Applications must be submitted ___ noon on Friday to be considered.",
+  "choices": [
+   "until",
+   "during",
+   "by",
+   "since"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-417",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "The board will make a ___ on the merger proposal next week.",
+  "choices": [
+   "decision",
+   "decide",
+   "decisive",
+   "decided"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-418",
+  "part": 5,
+  "focus": "participles",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The ___ results of the survey surprised the marketing team.",
+  "choices": [
+   "disappointed",
+   "disappointing",
+   "disappoint",
+   "disappointment"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-419",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The city ___ the conference will be held has many hotels near the venue.",
+  "choices": [
+   "which",
+   "who",
+   "where",
+   "whose"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-420",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "By the time the manager returns, we ___ the report.",
+  "choices": [
+   "finish",
+   "finished",
+   "finishing",
+   "will have finished"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-421",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The company plans to ___ its headquarters to a larger building downtown.",
+  "choices": [
+   "remain",
+   "relocate",
+   "retire",
+   "refuse"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-422",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "His ___ of the new proposal impressed everyone at the meeting.",
+  "choices": [
+   "present",
+   "presenting",
+   "presentation",
+   "presented"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-423",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "All employees must comply ___ the company's safety regulations.",
+  "choices": [
+   "with",
+   "by",
+   "to",
+   "for"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-424",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "___ you have any questions about the schedule, please contact the office.",
+  "choices": [
+   "Unless",
+   "Despite",
+   "Because of",
+   "If"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-425",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "Of all the candidates, she has the ___ experience in international sales.",
+  "choices": [
+   "most",
+   "more",
+   "much",
+   "many"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-426",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Would you mind ___ the window? It is getting warm in here.",
+  "choices": [
+   "open",
+   "opening",
+   "to open",
+   "opened"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-427",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Registration forms should ___ online before the deadline.",
+  "choices": [
+   "submit",
+   "submitting",
+   "submitted",
+   "be submitted"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-428",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "There was a ___ increase in fuel prices last month.",
+  "choices": [
+   "sharply",
+   "sharpness",
+   "sharp",
+   "sharpen"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-429",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The new office has larger meeting rooms. ___, it is closer to the station.",
+  "choices": [
+   "In addition",
+   "However",
+   "Nevertheless",
+   "Otherwise"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-430",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "easy",
+  "text": "The seminar will be held ___ March 15 in the main hall.",
+  "choices": [
+   "in",
+   "on",
+   "at",
+   "by"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-219",
+  "part": 6,
+  "passageId": "p6_training_program_r5",
+  "blank": 219,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (219).",
+  "choices": [
+   "However",
+   "Therefore",
+   "For example",
+   "Meanwhile"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-220",
+  "part": 6,
+  "passageId": "p6_training_program_r5",
+  "blank": 220,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (220).",
+  "choices": [
+   "The head office cafeteria will extend its opening hours next month.",
+   "To apply, log in to the employee portal, choose a course, and obtain your manager's approval before submitting the form.",
+   "Many employees commute to the office by bicycle in the summer.",
+   "The company was founded more than forty years ago."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-221",
+  "part": 6,
+  "passageId": "p6_training_program_r5",
+  "blank": 221,
+  "focus": "participle",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (221).",
+  "choices": [
+   "experiencing",
+   "experience",
+   "experienced",
+   "experiences"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-222",
+  "part": 6,
+  "passageId": "p6_training_program_r5",
+  "blank": 222,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (222).",
+  "choices": [
+   "discount",
+   "receipt",
+   "certificate",
+   "place"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-223",
+  "part": 6,
+  "passageId": "p6_product_recall_r5",
+  "blank": 223,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (223).",
+  "choices": [
+   "However",
+   "Therefore",
+   "For example",
+   "Meanwhile"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-224",
+  "part": 6,
+  "passageId": "p6_product_recall_r5",
+  "blank": 224,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (224).",
+  "choices": [
+   "Our company will open a new showroom in the city center next spring.",
+   "Electric kettles are convenient for making tea and coffee at home.",
+   "If you bought the kettle at a retail store, please bring it and your receipt to the store's service counter.",
+   "The new model is available in three colors."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-225",
+  "part": 6,
+  "passageId": "p6_product_recall_r5",
+  "blank": 225,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (225).",
+  "choices": [
+   "discount",
+   "delivery",
+   "information",
+   "inconvenience"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-226",
+  "part": 6,
+  "passageId": "p6_product_recall_r5",
+  "blank": 226,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (226).",
+  "choices": [
+   "understanding",
+   "payment",
+   "reservation",
+   "attendance"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-227",
+  "part": 6,
+  "passageId": "p6_meeting_room_r5",
+  "blank": 227,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (227).",
+  "choices": [
+   "Therefore",
+   "In addition",
+   "However",
+   "For example"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-228",
+  "part": 6,
+  "passageId": "p6_meeting_room_r5",
+  "blank": 228,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (228).",
+  "choices": [
+   "The office building's elevators will be inspected next month.",
+   "Many staff members prefer to eat lunch outside the office.",
+   "The general affairs department recently hired two new employees.",
+   "To make a reservation, select a room and time on the calendar and enter the purpose of your meeting."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-229",
+  "part": 6,
+  "passageId": "p6_meeting_room_r5",
+  "blank": 229,
+  "focus": "word form",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (229).",
+  "choices": [
+   "promptly",
+   "prompt",
+   "promptness",
+   "prompted"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-230",
+  "part": 6,
+  "passageId": "p6_meeting_room_r5",
+  "blank": 230,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (230).",
+  "choices": [
+   "expensive",
+   "available",
+   "necessary",
+   "popular"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-231",
+  "part": 6,
+  "passageId": "p6_cleanup_volunteer_r5",
+  "blank": 231,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (231).",
+  "choices": [
+   "Therefore",
+   "As a result",
+   "For example",
+   "However"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-232",
+  "part": 6,
+  "passageId": "p6_cleanup_volunteer_r5",
+  "blank": 232,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (232).",
+  "choices": [
+   "Volunteers should gather at the community center entrance at 8:45 A.M. for a brief orientation.",
+   "The river is popular with people who enjoy fishing on weekends.",
+   "The community association publishes a newsletter every month.",
+   "A new shopping center will open near the station next year."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-233",
+  "part": 6,
+  "passageId": "p6_cleanup_volunteer_r5",
+  "blank": 233,
+  "focus": "participle",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (233).",
+  "choices": [
+   "accompanying",
+   "accompanied",
+   "accompany",
+   "accompanies"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-234",
+  "part": 6,
+  "passageId": "p6_cleanup_volunteer_r5",
+  "blank": 234,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "easy",
+  "text": "Choose the best answer for blank (234).",
+  "choices": [
+   "tickets",
+   "prizes",
+   "supplies",
+   "seats"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-561",
+  "part": 7,
+  "passageId": "p7_hotel_confirmation_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much will Ms. Carter pay for the room for three nights?",
+  "choices": [
+   "$420",
+   "$140",
+   "$280",
+   "$560"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-562",
+  "part": 7,
+  "passageId": "p7_hotel_confirmation_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is included in the room rate?",
+  "choices": [
+   "The airport shuttle",
+   "Dinner for two guests",
+   "Breakfast for two guests",
+   "Late check-out"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-563",
+  "part": 7,
+  "passageId": "p7_hotel_confirmation_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should Ms. Carter do if she will arrive after 9:00 P.M.?",
+  "choices": [
+   "Pay an extra night's rate",
+   "Inform the hotel in advance",
+   "Cancel her reservation",
+   "Take the airport shuttle"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-564",
+  "part": 7,
+  "passageId": "p7_job_ad_r5",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Why was this job advertisement published?",
+  "choices": [
+   "To sell video editing software",
+   "To announce a new social media campaign",
+   "To offer marketing courses",
+   "To recruit a marketing coordinator"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-565",
+  "part": 7,
+  "passageId": "p7_job_ad_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which of the following is NOT a requirement for applicants?",
+  "choices": [
+   "At least two years of marketing experience",
+   "Experience with video editing software",
+   "Excellent writing skills",
+   "A résumé and a cover letter"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-566",
+  "part": 7,
+  "passageId": "p7_job_ad_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When will the successful candidate start working?",
+  "choices": [
+   "On September 20",
+   "In the first week of October",
+   "Immediately",
+   "In November"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-567",
+  "part": 7,
+  "passageId": "p7_product_review_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "How long did the battery last in the tests?",
+  "choices": [
+   "Forty hours",
+   "Fourteen hours",
+   "Twenty hours",
+   "Four hours"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-568",
+  "part": 7,
+  "passageId": "p7_product_review_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is one disadvantage mentioned in the review?",
+  "choices": [
+   "The sound quality is poor",
+   "The headphones do not fold",
+   "The headphones feel heavy during long use",
+   "The battery life is short"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-569",
+  "part": 7,
+  "passageId": "p7_product_review_r5",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "For whom does the reviewer especially recommend the headphones?",
+  "choices": [
+   "People who listen to music at home only",
+   "Professional recording engineers",
+   "Frequent travelers who value battery life",
+   "People who dislike smartphone apps"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-570",
+  "part": 7,
+  "passageId": "p7_seminar_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much will a person who registers on April 25 pay?",
+  "choices": [
+   "$90",
+   "$120",
+   "$108",
+   "$78"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-571",
+  "part": 7,
+  "passageId": "p7_seminar_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What should participants bring to the seminar?",
+  "choices": [
+   "Printed materials",
+   "Their own lunch",
+   "A membership card",
+   "A laptop computer"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-572",
+  "part": 7,
+  "passageId": "p7_seminar_r5",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will participants learn at the seminar?",
+  "choices": [
+   "How to repair computers",
+   "How to present data clearly",
+   "How to hire data analysts",
+   "How to sell software"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-573",
+  "part": 7,
+  "passageId": "p7_delivery_apology_r5",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Why did GreenLeaf Store send this e-mail?",
+  "choices": [
+   "To announce a new store opening",
+   "To ask for payment",
+   "To confirm a new order",
+   "To apologize for a delayed delivery"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-574",
+  "part": 7,
+  "passageId": "p7_delivery_apology_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What has the store done as an apology?",
+  "choices": [
+   "Sent a second set of gardening tools",
+   "Refunded the shipping fee and included a coupon",
+   "Offered free gardening lessons",
+   "Extended the coupon deadline to July"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-575",
+  "part": 7,
+  "passageId": "p7_delivery_apology_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should Mr. Tanaka do if the package does not arrive by April 12?",
+  "choices": [
+   "Return the coupon",
+   "Visit the warehouse",
+   "Contact customer service",
+   "Order the tools again"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-576",
+  "part": 7,
+  "passageId": "p7_membership_terms_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much more will a monthly member pay per year after the increase?",
+  "choices": [
+   "$60",
+   "$5",
+   "$50",
+   "$45"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-577",
+  "part": 7,
+  "passageId": "p7_membership_terms_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must members do to cancel their membership under the new terms?",
+  "choices": [
+   "Give notice at least thirty days in advance",
+   "Pay an additional monthly fee",
+   "Visit the club in person only",
+   "Wait until their renewal date"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-578",
+  "part": 7,
+  "passageId": "p7_membership_terms_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Who may cancel without a cancellation fee?",
+  "choices": [
+   "All members who pay annually",
+   "Members who joined after July 1",
+   "Members who joined before January 1 and apply by June 15",
+   "Members who use the club on weekends"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-579",
+  "part": 7,
+  "passageId": "p7_restaurant_menu_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would two people pay for two lunch sets on a weekday?",
+  "choices": [
+   "$15",
+   "$30",
+   "$32",
+   "$25"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-580",
+  "part": 7,
+  "passageId": "p7_restaurant_menu_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What can guests receive free in the evening?",
+  "choices": [
+   "A bowl of soup",
+   "A drink",
+   "A second main dish",
+   "A dessert to share"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-581",
+  "part": 7,
+  "passageId": "p7_restaurant_menu_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How can guests identify vegetarian options?",
+  "choices": [
+   "By asking other guests",
+   "By symbols on the menu",
+   "By the price of the dish",
+   "By a separate menu"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-582",
+  "part": 7,
+  "passageId": "p7_library_guide_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How long may members borrow books?",
+  "choices": [
+   "One week",
+   "Ten days",
+   "Two weeks",
+   "Three weeks"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-583",
+  "part": 7,
+  "passageId": "p7_library_guide_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "A member returns a book four days late. How much is the fine?",
+  "choices": [
+   "$2.00",
+   "$0.50",
+   "$10.00",
+   "$4.00"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-584",
+  "part": 7,
+  "passageId": "p7_library_guide_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When can a book NOT be renewed online?",
+  "choices": [
+   "When it is a magazine",
+   "On weekends",
+   "When another member has reserved it",
+   "After it has been borrowed for three weeks"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-585",
+  "part": 7,
+  "passageId": "p7_transport_change_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why will Route 12 buses run less often on weekday mornings?",
+  "choices": [
+   "Because of a driver shortage",
+   "Because fewer passengers travel",
+   "Because of road construction",
+   "Because buses are being repaired"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-586",
+  "part": 7,
+  "passageId": "p7_transport_change_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a student save on a monthly pass compared with the regular price?",
+  "choices": [
+   "$20",
+   "$50",
+   "$70",
+   "$10"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-587",
+  "part": 7,
+  "passageId": "p7_transport_change_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will change about the last bus?",
+  "choices": [
+   "It will depart from Central Station",
+   "It will run every twenty minutes",
+   "It will be canceled on weekends",
+   "It will leave thirty minutes earlier"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-588",
+  "part": 7,
+  "passageId": "p7_health_checkup_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a basic checkup with a hearing test cost?",
+  "choices": [
+   "$80",
+   "$105",
+   "$115",
+   "$25"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-589",
+  "part": 7,
+  "passageId": "p7_health_checkup_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should patients do before the checkup?",
+  "choices": [
+   "Stop taking all medicines",
+   "Drink plenty of juice",
+   "Exercise for thirty minutes",
+   "Avoid eating for eight hours"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-590",
+  "part": 7,
+  "passageId": "p7_health_checkup_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How will patients receive their results?",
+  "choices": [
+   "By phone the same day",
+   "By mail within two weeks",
+   "Through an online account only",
+   "At a second appointment"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-591",
+  "part": 7,
+  "passageId": "p7_software_update_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What is one new feature of version 5.0?",
+  "choices": [
+   "Free Premium membership",
+   "Automatic translation",
+   "Searching handwritten notes",
+   "Video recording"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-592",
+  "part": 7,
+  "passageId": "p7_software_update_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Who can use the advanced backup feature?",
+  "choices": [
+   "Premium members only",
+   "All users free of charge",
+   "Users who restart the app",
+   "Users without an Internet connection"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-593",
+  "part": 7,
+  "passageId": "p7_software_update_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must users do after installing the update?",
+  "choices": [
+   "Restart the application",
+   "Pay $6 immediately",
+   "Share a notebook with ten people",
+   "Delete their old notes"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-594",
+  "part": 7,
+  "passageId": "p7_rental_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "About how much would a tenant pay per month for rent, electricity, and Internet?",
+  "choices": [
+   "$950",
+   "$1,100",
+   "$1,040",
+   "$860"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-595",
+  "part": 7,
+  "passageId": "p7_rental_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in the monthly rent?",
+  "choices": [
+   "Electricity and Internet",
+   "Water and heating",
+   "A parking space",
+   "Laundry service"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-596",
+  "part": 7,
+  "passageId": "p7_rental_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which pet is allowed in the apartment?",
+  "choices": [
+   "A small dog",
+   "A cat",
+   "A bird in a cage",
+   "Small fish in a tank"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-597",
+  "part": 7,
+  "passageId": "p7_charity_event_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a team of four adults pay in entry fees?",
+  "choices": [
+   "$100",
+   "$80",
+   "$90",
+   "$60"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-598",
+  "part": 7,
+  "passageId": "p7_charity_event_r5",
+  "focus": "purpose",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will the proceeds from the event be used for?",
+  "choices": [
+   "Building a new park",
+   "Paying for T-shirts and medals",
+   "Supporting professional athletes",
+   "Providing school supplies for local children"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-599",
+  "part": 7,
+  "passageId": "p7_charity_event_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen if there is heavy rain on May 24?",
+  "choices": [
+   "The event will be postponed to May 31",
+   "The event will be canceled",
+   "The course will be shortened",
+   "Entry fees will be refunded"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-600",
+  "part": 7,
+  "passageId": "p7_order_reply_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "Why does Mr. Lee need the chairs by March 20?",
+  "choices": [
+   "The branch office will close on March 20",
+   "The chairs are on sale until March 20",
+   "New employees start work on March 23",
+   "He will be on vacation after March 20"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-601",
+  "part": 7,
+  "passageId": "p7_order_reply_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much will the twenty chairs cost in total?",
+  "choices": [
+   "$3,600",
+   "$3,000",
+   "$3,240",
+   "$2,000"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-602",
+  "part": 7,
+  "passageId": "p7_order_reply_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must Mr. Lee do to confirm the order?",
+  "choices": [
+   "Reply to the e-mail with the delivery address",
+   "Pay the full amount immediately",
+   "Visit the OfficePlus store",
+   "Order at least fifteen more chairs"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-603",
+  "part": 7,
+  "passageId": "p7_order_reply_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When can OfficePlus deliver the chairs if the order is confirmed by March 6?",
+  "choices": [
+   "On March 20",
+   "On March 23",
+   "On March 4",
+   "On March 18"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-604",
+  "part": 7,
+  "passageId": "p7_order_reply_r5",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about the delivery fee for Mr. Lee's order?",
+  "choices": [
+   "It will cost $180",
+   "It will be free because the order is over $2,000",
+   "It depends on the assembly cost",
+   "It must be paid in advance"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-605",
+  "part": 7,
+  "passageId": "p7_event_registration_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does the course fee include?",
+  "choices": [
+   "Lunch on both days",
+   "Gardening gloves to keep",
+   "Membership in the association",
+   "Materials and a gardening handbook"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-606",
+  "part": 7,
+  "passageId": "p7_event_registration_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much did Ms. Wilson save as a member compared with the regular fee?",
+  "choices": [
+   "$75",
+   "$20",
+   "$95",
+   "$10"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-607",
+  "part": 7,
+  "passageId": "p7_event_registration_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "easy",
+  "text": "What time should Ms. Wilson arrive on April 11?",
+  "choices": [
+   "At 10:00 A.M.",
+   "At 3:00 P.M.",
+   "By 9:45 A.M.",
+   "By April 4"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-608",
+  "part": 7,
+  "passageId": "p7_event_registration_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can Ms. Wilson do if she does not have gardening gloves?",
+  "choices": [
+   "Borrow a pair free of charge",
+   "Buy a pair at the venue",
+   "Use the handbook instead",
+   "Cancel for a full refund"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-609",
+  "part": 7,
+  "passageId": "p7_event_registration_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "By when must Ms. Wilson cancel to receive a full refund?",
+  "choices": [
+   "April 4",
+   "April 11",
+   "April 12",
+   "March 31"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-610",
+  "part": 7,
+  "passageId": "p7_travel_package_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in the tour price?",
+  "choices": [
+   "All meals during the tour",
+   "Train tickets, hotel, and guided tours",
+   "A visit to a swimming pool",
+   "Shopping at a local market"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-611",
+  "part": 7,
+  "passageId": "p7_travel_package_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would two people pay for the tour?",
+  "choices": [
+   "$650",
+   "$1,200",
+   "$1,950",
+   "$1,300"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-612",
+  "part": 7,
+  "passageId": "p7_travel_package_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does the hotel NOT have?",
+  "choices": [
+   "A public bath",
+   "Wireless Internet",
+   "A swimming pool",
+   "A restaurant"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-613",
+  "part": 7,
+  "passageId": "p7_travel_package_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What was Ms. Park's only complaint?",
+  "choices": [
+   "The public bath was crowded in the evening",
+   "The guide was unfriendly",
+   "The hotel was far from the station",
+   "Breakfast had few choices"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-614",
+  "part": 7,
+  "passageId": "p7_travel_package_r5",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about Ms. Park's experience on the second evening?",
+  "choices": [
+   "She joined another guided tour",
+   "She ate at a local restaurant during her free time",
+   "She stayed at a different hotel",
+   "She returned to Tokyo early"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-431",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Please review the attached document ___ before signing it.",
+  "choices": [
+   "carefully",
+   "careful",
+   "care",
+   "caring"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-432",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The contract ___ by both parties yesterday.",
+  "choices": [
+   "sign",
+   "was signed",
+   "signs",
+   "signing"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-433",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "We need to make a ___ about the budget by Friday.",
+  "choices": [
+   "decide",
+   "decisive",
+   "decision",
+   "decided"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-434",
+  "part": 5,
+  "focus": "participle clause",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ the report, she sent it to her manager.",
+  "choices": [
+   "Complete",
+   "Completes",
+   "Completion",
+   "Having completed"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-435",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The product is expensive. ___, many customers continue to buy it.",
+  "choices": [
+   "Nevertheless",
+   "Therefore",
+   "For example",
+   "As a result"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-436",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The meeting has been postponed ___ next Monday.",
+  "choices": [
+   "in",
+   "until",
+   "on",
+   "at"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-437",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "All employees must ___ with the safety regulations.",
+  "choices": [
+   "consist",
+   "depend",
+   "comply",
+   "insist"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-438",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "His ___ in the project was greatly appreciated.",
+  "choices": [
+   "involve",
+   "involved",
+   "involving",
+   "involvement"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-439",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "She suggested ___ the meeting to Thursday.",
+  "choices": [
+   "postponing",
+   "to postpone",
+   "postpone",
+   "postponed"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-440",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "This year's sales figures are ___ than last year's.",
+  "choices": [
+   "high",
+   "higher",
+   "highest",
+   "highly"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-441",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The report, ___ was submitted last week, contains several errors.",
+  "choices": [
+   "who",
+   "whom",
+   "which",
+   "what"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-442",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ the deadline approaching, the team worked overtime every night.",
+  "choices": [
+   "Because",
+   "Although",
+   "Unless",
+   "With"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-443",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "hard",
+  "text": "Please take ___ of the changed opening hours during the holidays.",
+  "choices": [
+   "note",
+   "notes",
+   "noting",
+   "noted"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-444",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "New employees ___ to complete the training within one month.",
+  "choices": [
+   "require",
+   "are required",
+   "requiring",
+   "requires"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-445",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The company plans to ___ its operations into the Asian market.",
+  "choices": [
+   "reduce",
+   "avoid",
+   "expand",
+   "delay"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-446",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The instructions were written ___ so that everyone could follow them.",
+  "choices": [
+   "clear",
+   "clarity",
+   "clarify",
+   "clearly"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-447",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ the weather improves, the outdoor ceremony will be moved indoors.",
+  "choices": [
+   "Unless",
+   "If",
+   "Because",
+   "Although"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-448",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "He is responsible ___ managing the sales team.",
+  "choices": [
+   "to",
+   "for",
+   "with",
+   "of"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-449",
+  "part": 5,
+  "focus": "participle adjectives",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The ___ results surprised everyone in the department.",
+  "choices": [
+   "surprise",
+   "surprisingly",
+   "surprising",
+   "surprised"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-450",
+  "part": 5,
+  "focus": "verb tenses",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "By the time we arrived at the office, the presentation ___.",
+  "choices": [
+   "ends",
+   "ended",
+   "has ended",
+   "had ended"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-451",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Customers can ___ a full refund within thirty days of purchase.",
+  "choices": [
+   "receive",
+   "refuse",
+   "return",
+   "reject"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-452",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The new branch office will open ___ March 1.",
+  "choices": [
+   "at",
+   "on",
+   "in",
+   "by"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-453",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Attendance at the workshop is ___ for all managers.",
+  "choices": [
+   "mandatorily",
+   "mandate",
+   "mandatory",
+   "mandates"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-454",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "___ the high cost, the project was approved by the board.",
+  "choices": [
+   "Although",
+   "Because",
+   "Unless",
+   "Despite"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-455",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "We apologize for any ___ this change may cause.",
+  "choices": [
+   "inconvenience",
+   "convenient",
+   "convenience",
+   "inconvenient"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-456",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "Neither the manager nor the assistants ___ available this afternoon.",
+  "choices": [
+   "is",
+   "are",
+   "was",
+   "has"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-457",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Please ___ the attached file for more details about the schedule.",
+  "choices": [
+   "refer to",
+   "look forward",
+   "depend on",
+   "apply for"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-458",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "She promised ___ the documents to the client by noon.",
+  "choices": [
+   "sending",
+   "to send",
+   "send",
+   "sent"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-459",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The seminar focuses ___ recent developments in digital marketing.",
+  "choices": [
+   "at",
+   "for",
+   "on",
+   "in"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-460",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "His proposal was met with strong ___ from several board members.",
+  "choices": [
+   "oppose",
+   "opposed",
+   "opposing",
+   "opposition"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-235",
+  "part": 6,
+  "passageId": "p6_office_relocation_r5",
+  "blank": 235,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (235).",
+  "choices": [
+   "However",
+   "Therefore",
+   "For example",
+   "Meanwhile"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-236",
+  "part": 6,
+  "passageId": "p6_office_relocation_r5",
+  "blank": 236,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (236).",
+  "choices": [
+   "The company cafeteria will introduce a new menu next month.",
+   "Please label each box with your name and department so that it can be delivered to the correct desk at the new office.",
+   "Our company was founded more than fifty years ago.",
+   "Many employees enjoy walking along the river during lunch."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-237",
+  "part": 6,
+  "passageId": "p6_office_relocation_r5",
+  "blank": 237,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (237).",
+  "choices": [
+   "need",
+   "needing",
+   "needed",
+   "needs"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-238",
+  "part": 6,
+  "passageId": "p6_office_relocation_r5",
+  "blank": 238,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (238).",
+  "choices": [
+   "appointments",
+   "agreements",
+   "announcements",
+   "arrangements"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-239",
+  "part": 6,
+  "passageId": "p6_mentor_program_r5",
+  "blank": 239,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (239).",
+  "choices": [
+   "For example",
+   "However",
+   "As a result",
+   "In addition"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-240",
+  "part": 6,
+  "passageId": "p6_mentor_program_r5",
+  "blank": 240,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (240).",
+  "choices": [
+   "The company picnic will be held in the park this year.",
+   "The office building was renovated two years ago.",
+   "New hires will receive the name of their mentor during their first week of training.",
+   "Many employees commute to work by train."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-241",
+  "part": 6,
+  "passageId": "p6_mentor_program_r5",
+  "blank": 241,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (241).",
+  "choices": [
+   "organize",
+   "organizing",
+   "organizes",
+   "organized"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-242",
+  "part": 6,
+  "passageId": "p6_mentor_program_r5",
+  "blank": 242,
+  "focus": "word form",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (242).",
+  "choices": [
+   "quickly",
+   "quick",
+   "quickness",
+   "quicken"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-243",
+  "part": 6,
+  "passageId": "p6_parking_rules_r5",
+  "blank": 243,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (243).",
+  "choices": [
+   "For example",
+   "Therefore",
+   "Meanwhile",
+   "In addition"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-244",
+  "part": 6,
+  "passageId": "p6_parking_rules_r5",
+  "blank": 244,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (244).",
+  "choices": [
+   "park",
+   "parking",
+   "parks",
+   "parked"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-245",
+  "part": 6,
+  "passageId": "p6_parking_rules_r5",
+  "blank": 245,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (245).",
+  "choices": [
+   "To register your vehicle, please complete the form on the company intranet and bring your driver's license to the Facilities Management office.",
+   "The staff cafeteria offers a discount on Fridays.",
+   "Our company will celebrate its anniversary next year.",
+   "Many employees prefer to work from home on Mondays."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-246",
+  "part": 6,
+  "passageId": "p6_parking_rules_r5",
+  "blank": 246,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (246).",
+  "choices": [
+   "season",
+   "period",
+   "holiday",
+   "meeting"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-247",
+  "part": 6,
+  "passageId": "p6_farmers_market_r5",
+  "blank": 247,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (247).",
+  "choices": [
+   "However",
+   "Therefore",
+   "For example",
+   "In addition"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-248",
+  "part": 6,
+  "passageId": "p6_farmers_market_r5",
+  "blank": 248,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (248).",
+  "choices": [
+   "Admission to the market is free, and parking is available behind the community center.",
+   "The community center was built thirty years ago.",
+   "Many local residents enjoy gardening on weekends.",
+   "The center offers swimming classes for children."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-249",
+  "part": 6,
+  "passageId": "p6_farmers_market_r5",
+  "blank": 249,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (249).",
+  "choices": [
+   "sell",
+   "selling",
+   "sold",
+   "sells"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-250",
+  "part": 6,
+  "passageId": "p6_farmers_market_r5",
+  "blank": 250,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (250).",
+  "choices": [
+   "meeting",
+   "lesson",
+   "event",
+   "ceremony"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-615",
+  "part": 7,
+  "passageId": "p7_flight_booking_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in Ms. Carter's fare?",
+  "choices": [
+   "One checked bag and taxes",
+   "Two checked bags",
+   "A meal and a blanket",
+   "Airport parking"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-616",
+  "part": 7,
+  "passageId": "p7_flight_booking_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "By when can Ms. Carter receive a full refund if she cancels?",
+  "choices": [
+   "June 12",
+   "June 5",
+   "Forty-eight hours before departure",
+   "Twenty-four hours before departure"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-617",
+  "part": 7,
+  "passageId": "p7_flight_booking_r5",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should Ms. Carter do on June 11?",
+  "choices": [
+   "Pay a fee of $40",
+   "Cancel her reservation",
+   "Check in online",
+   "Arrive at the airport"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-618",
+  "part": 7,
+  "passageId": "p7_gym_membership_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does the premium membership include that the standard membership does not?",
+  "choices": [
+   "Access to exercise equipment",
+   "Use of locker rooms",
+   "A free joining fee",
+   "Group classes and personal training"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-619",
+  "part": 7,
+  "passageId": "p7_gym_membership_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a new member save by joining before March 31?",
+  "choices": [
+   "$60",
+   "$45",
+   "$70",
+   "$25"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-620",
+  "part": 7,
+  "passageId": "p7_gym_membership_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can members do at no charge?",
+  "choices": [
+   "Bring a friend every Sunday",
+   "Pause their membership for up to two months a year",
+   "Use personal training every week",
+   "Join group classes with a standard membership"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-621",
+  "part": 7,
+  "passageId": "p7_online_course_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How are the course lessons mainly delivered?",
+  "choices": [
+   "In a classroom every Thursday",
+   "By mail each week",
+   "Through recorded videos students can watch anytime",
+   "In one-on-one meetings"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-622",
+  "part": 7,
+  "passageId": "p7_online_course_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a student pay if registering before March 24?",
+  "choices": [
+   "$240",
+   "$220",
+   "$200",
+   "$192"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-623",
+  "part": 7,
+  "passageId": "p7_online_course_r5",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Who is this course suitable for?",
+  "choices": [
+   "People with no data analysis experience",
+   "Only experienced data analysts",
+   "Students under eighteen",
+   "People who want in-person classes"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-624",
+  "part": 7,
+  "passageId": "p7_invoice_payment_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is the invoice for?",
+  "choices": [
+   "500 business cards",
+   "500 color brochures",
+   "A Web site design",
+   "Office supplies"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-625",
+  "part": 7,
+  "passageId": "p7_invoice_payment_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should Mr. Thompson include with his payment?",
+  "choices": [
+   "His phone number",
+   "A copy of the order",
+   "The invoice number",
+   "A discount code"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-626",
+  "part": 7,
+  "passageId": "p7_invoice_payment_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What happens if payment is received after May 20?",
+  "choices": [
+   "The order is canceled.",
+   "A refund is issued.",
+   "The amount is reduced by 2 percent.",
+   "A late fee is charged."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-627",
+  "part": 7,
+  "passageId": "p7_museum_exhibition_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is the theme of the special exhibition?",
+  "choices": [
+   "Paintings of oceans and coastlines",
+   "Portraits of famous artists",
+   "Photographs of mountains",
+   "Sculptures from twelve countries"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-628",
+  "part": 7,
+  "passageId": "p7_museum_exhibition_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would two adults and one student pay for admission?",
+  "choices": [
+   "$24",
+   "$30",
+   "$18",
+   "$36"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-629",
+  "part": 7,
+  "passageId": "p7_museum_exhibition_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is NOT allowed in the exhibition galleries?",
+  "choices": [
+   "Guided tours",
+   "Photography",
+   "Flash photography",
+   "Children under twelve"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-630",
+  "part": 7,
+  "passageId": "p7_employee_award_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why was Ms. Kim recognized?",
+  "choices": [
+   "She introduced a new labeling system.",
+   "She nominated a colleague.",
+   "She organized the all-staff meeting.",
+   "She reduced average response time."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-631",
+  "part": 7,
+  "passageId": "p7_employee_award_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will each winner receive?",
+  "choices": [
+   "A certificate and a $200 gift card",
+   "An extra day of vacation",
+   "A promotion",
+   "A $200 bonus in salary"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-632",
+  "part": 7,
+  "passageId": "p7_employee_award_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How can employees nominate a colleague for the next awards?",
+  "choices": [
+   "By e-mailing Ms. Kim",
+   "By completing a form on the intranet",
+   "At the all-staff meeting",
+   "By calling Human Resources"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-633",
+  "part": 7,
+  "passageId": "p7_smartphone_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is said about the NovaPhone X2's battery?",
+  "choices": [
+   "It charges in thirty minutes.",
+   "It can be replaced easily.",
+   "It lasts up to thirty hours on one charge.",
+   "It is the largest battery available."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-634",
+  "part": 7,
+  "passageId": "p7_smartphone_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is the lowest price a customer could pay for the X2 with a trade-in?",
+  "choices": [
+   "$799",
+   "$649",
+   "$599",
+   "$549"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-635",
+  "part": 7,
+  "passageId": "p7_smartphone_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does the warranty cover?",
+  "choices": [
+   "Parts and labor for two years",
+   "Damage from water",
+   "Lost phones",
+   "Free delivery"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-636",
+  "part": 7,
+  "passageId": "p7_moving_service_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is the minimum charge for the standard moving package?",
+  "choices": [
+   "$95",
+   "$285",
+   "$190",
+   "$135"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-637",
+  "part": 7,
+  "passageId": "p7_moving_service_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How can customers receive free boxes?",
+  "choices": [
+   "By booking on a weekend",
+   "By paying in advance",
+   "By booking at least two weeks in advance",
+   "By requesting a free estimate"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-638",
+  "part": 7,
+  "passageId": "p7_moving_service_r5",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why are customers advised to book weekend moves early?",
+  "choices": [
+   "Weekend moves cost more.",
+   "The office is closed on weekends.",
+   "Insurance is not available on weekends.",
+   "Weekend slots fill up quickly."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-639",
+  "part": 7,
+  "passageId": "p7_meeting_minutes_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What increased compared with last spring?",
+  "choices": [
+   "Website visits",
+   "Sales of the new product line",
+   "The advertising budget",
+   "The number of team members"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-640",
+  "part": 7,
+  "passageId": "p7_meeting_minutes_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will Mr. Chen do by May 15?",
+  "choices": [
+   "Send the catalog for printing",
+   "Prepare a report on customer feedback",
+   "Test a discount idea",
+   "Chair the next meeting"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-641",
+  "part": 7,
+  "passageId": "p7_meeting_minutes_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What did Ms. Patel propose?",
+  "choices": [
+   "Hiring more staff",
+   "Canceling the summer catalog",
+   "Offering a discount to newsletter subscribers",
+   "Changing the meeting time"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-642",
+  "part": 7,
+  "passageId": "p7_seasonal_event_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can visitors do at the festival?",
+  "choices": [
+   "Pick cherries from the trees",
+   "Ride boats on the river",
+   "Buy paintings from local artists",
+   "Join guided walks under the cherry trees"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-643",
+  "part": 7,
+  "passageId": "p7_seasonal_event_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How much does parking at the park cost?",
+  "choices": [
+   "$8 per car",
+   "$5 per person",
+   "It is free.",
+   "$15 per car"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-644",
+  "part": 7,
+  "passageId": "p7_seasonal_event_r5",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen if it rains on April 5?",
+  "choices": [
+   "The festival will be canceled.",
+   "The festival will move to the following weekend.",
+   "The guided walks will be indoors.",
+   "Visitors will receive a refund."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-645",
+  "part": 7,
+  "passageId": "p7_bank_account_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is needed to open an account online?",
+  "choices": [
+   "A minimum deposit of $1,000",
+   "A letter from an employer",
+   "A photo ID and a current address",
+   "An existing Harbor Bank account"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-646",
+  "part": 7,
+  "passageId": "p7_bank_account_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How can customers receive a $50 bonus?",
+  "choices": [
+   "By opening an account at a branch",
+   "By using the mobile app",
+   "By keeping the account for a year",
+   "By depositing at least $1,000 in the first month"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-647",
+  "part": 7,
+  "passageId": "p7_bank_account_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is said about account fees?",
+  "choices": [
+   "There are no monthly maintenance fees.",
+   "Fees are charged for mobile app use.",
+   "Fees increase after the first year.",
+   "A fee is charged to open an account."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-648",
+  "part": 7,
+  "passageId": "p7_pet_hotel_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would it cost to board a dog for seven nights with the discount?",
+  "choices": [
+   "$315",
+   "$283.50",
+   "$270",
+   "$245"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-649",
+  "part": 7,
+  "passageId": "p7_pet_hotel_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should owners bring to the pet hotel?",
+  "choices": [
+   "A bed and toys",
+   "Food for the staff",
+   "A vaccination record",
+   "A photo of their pet"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-650",
+  "part": 7,
+  "passageId": "p7_pet_hotel_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What service does the staff provide every day?",
+  "choices": [
+   "Grooming",
+   "Training lessons",
+   "Veterinary checks",
+   "A photo of the pet sent to the owner"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-651",
+  "part": 7,
+  "passageId": "p7_language_school_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When do beginner Spanish classes meet?",
+  "choices": [
+   "Tuesday and Thursday evenings",
+   "Monday and Wednesday evenings",
+   "Saturday mornings",
+   "Every weekday morning"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-652",
+  "part": 7,
+  "passageId": "p7_language_school_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a student pay for two courses with the discount?",
+  "choices": [
+   "$640",
+   "$592",
+   "$544",
+   "$480"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-653",
+  "part": 7,
+  "passageId": "p7_language_school_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can new students do before enrolling?",
+  "choices": [
+   "Attend a free class",
+   "Meet the teachers",
+   "Take a free level-check test",
+   "Buy textbooks at a discount"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-654",
+  "part": 7,
+  "passageId": "p7_inquiry_reply_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why did Ms. Nguyen contact BrightPrint Services?",
+  "choices": [
+   "To complain about an invoice",
+   "To apply for a job",
+   "To order business cards",
+   "To ask about printing posters for an event"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-655",
+  "part": 7,
+  "passageId": "p7_inquiry_reply_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much will Ms. Nguyen pay for the posters if she picks them up herself?",
+  "choices": [
+   "$189",
+   "$210",
+   "$204",
+   "$225"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-656",
+  "part": 7,
+  "passageId": "p7_inquiry_reply_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must Ms. Nguyen send by May 15?",
+  "choices": [
+   "Payment in full",
+   "The design file",
+   "Proof of nonprofit status",
+   "A delivery address"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-657",
+  "part": 7,
+  "passageId": "p7_inquiry_reply_r5",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is implied about the delivery option?",
+  "choices": [
+   "Delivery is free for nonprofit organizations.",
+   "Delivery takes three business days.",
+   "Delivery costs extra.",
+   "Delivery is available only on weekends."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-658",
+  "part": 7,
+  "passageId": "p7_inquiry_reply_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When is Ms. Nguyen's event?",
+  "choices": [
+   "May 15",
+   "May 21",
+   "April 28",
+   "May 24"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-659",
+  "part": 7,
+  "passageId": "p7_job_interview_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What experience must applicants have?",
+  "choices": [
+   "At least two years of office experience",
+   "Experience managing a team",
+   "A degree in business",
+   "Experience working downtown"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-660",
+  "part": 7,
+  "passageId": "p7_job_interview_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What benefit does the position offer?",
+  "choices": [
+   "Free parking",
+   "Health insurance and paid vacation",
+   "A company car",
+   "Work from home"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-661",
+  "part": 7,
+  "passageId": "p7_job_interview_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why should Mr. Lee arrive fifteen minutes early?",
+  "choices": [
+   "To meet the receptionist",
+   "To find parking",
+   "To complete a short form",
+   "To prepare for a test"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-662",
+  "part": 7,
+  "passageId": "p7_job_interview_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should Mr. Lee bring to the interview?",
+  "choices": [
+   "A cover letter",
+   "Two references",
+   "A photo ID",
+   "A copy of his resume"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-663",
+  "part": 7,
+  "passageId": "p7_job_interview_r5",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should Mr. Lee do if he cannot attend on June 20?",
+  "choices": [
+   "Reply to the e-mail to arrange another time",
+   "Call the reception desk",
+   "Send a new application",
+   "Visit the office in person"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-664",
+  "part": 7,
+  "passageId": "p7_meeting_agenda_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Who is invited to the Quarterly Planning Meeting?",
+  "choices": [
+   "All employees",
+   "Department managers",
+   "Factory team members",
+   "New hires"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-665",
+  "part": 7,
+  "passageId": "p7_meeting_agenda_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will Ms. Chen present at the meeting?",
+  "choices": [
+   "Third-quarter sales results",
+   "Budget planning",
+   "The new product launch schedule",
+   "Staffing and training plans"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-666",
+  "part": 7,
+  "passageId": "p7_meeting_agenda_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does Ms. Chen need by October 7?",
+  "choices": [
+   "Attendance confirmations",
+   "Budget figures",
+   "A projector",
+   "Final production dates from the factory team"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-667",
+  "part": 7,
+  "passageId": "p7_meeting_agenda_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How long is Ms. Chen's presentation scheduled to last?",
+  "choices": [
+   "Forty-five minutes",
+   "Thirty minutes",
+   "One hour",
+   "Fifteen minutes"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-668",
+  "part": 7,
+  "passageId": "p7_meeting_agenda_r5",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen after the meeting?",
+  "choices": [
+   "A factory tour",
+   "Lunch in the staff cafeteria",
+   "A training session",
+   "A budget review"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-461",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The new software is ___ easy to use, even for beginners.",
+  "choices": [
+   "relatively",
+   "relative",
+   "relation",
+   "relate"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-462",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The final decision will ___ at tomorrow's board meeting.",
+  "choices": [
+   "announce",
+   "be announced",
+   "announcing",
+   "announces"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-463",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Please ___ the form and return it to the front desk by Friday.",
+  "choices": [
+   "compete",
+   "compose",
+   "complete",
+   "complain"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-464",
+  "part": 5,
+  "focus": "participle clause",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ in 1998, the company now operates in twelve countries.",
+  "choices": [
+   "Founding",
+   "Found",
+   "Finds",
+   "Founded"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-465",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Sales rose sharply in June. ___, they fell again in July.",
+  "choices": [
+   "However",
+   "Therefore",
+   "Moreover",
+   "For instance"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-466",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The workshop is scheduled ___ 2:00 P.M. to 4:00 P.M.",
+  "choices": [
+   "at",
+   "from",
+   "until",
+   "between"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-467",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "hard",
+  "text": "The manager asked the team to meet the ___ set by the client.",
+  "choices": [
+   "schedule",
+   "appointment",
+   "deadline",
+   "agenda"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-468",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "We appreciate your ___ response to our inquiry.",
+  "choices": [
+   "promptly",
+   "promptness",
+   "prompted",
+   "prompt"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-469",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The company decided ___ a new branch office next spring.",
+  "choices": [
+   "to open",
+   "opening",
+   "open",
+   "opened"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-470",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "Of the three proposals, Ms. Reed's plan is the ___ practical.",
+  "choices": [
+   "more",
+   "most",
+   "much",
+   "many"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-471",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Employees ___ work on weekends receive additional pay.",
+  "choices": [
+   "which",
+   "whom",
+   "who",
+   "whose"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-472",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ the rain, the outdoor concert attracted a large audience.",
+  "choices": [
+   "Although",
+   "Because",
+   "Unless",
+   "Despite"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-473",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The hotel offers a free shuttle service ___ guests traveling to the airport.",
+  "choices": [
+   "for",
+   "with",
+   "by",
+   "at"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-474",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "All applications must ___ online before the closing date.",
+  "choices": [
+   "submit",
+   "be submitted",
+   "submitting",
+   "submits"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-475",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The report provides a detailed ___ of last year's expenses.",
+  "choices": [
+   "analyze",
+   "analyst",
+   "analysis",
+   "analytical"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-476",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The technician repaired the machine with great ___.",
+  "choices": [
+   "efficient",
+   "efficiently",
+   "effect",
+   "efficiency"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-477",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "You may leave early ___ you finish your assigned tasks.",
+  "choices": [
+   "provided that",
+   "in spite of",
+   "due to",
+   "instead of"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-478",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "She has been working at this company ___ 2019.",
+  "choices": [
+   "for",
+   "since",
+   "from",
+   "until"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-479",
+  "part": 5,
+  "focus": "participle adjectives",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The ___ customers waited patiently for the store to open.",
+  "choices": [
+   "exciting",
+   "excite",
+   "excited",
+   "excitement"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-480",
+  "part": 5,
+  "focus": "verb tense",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "By next month, we ___ the renovation of the lobby.",
+  "choices": [
+   "complete",
+   "completed",
+   "are completing",
+   "will have completed"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-481",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Please keep in ___ that the office will close early on Friday.",
+  "choices": [
+   "mind",
+   "touch",
+   "order",
+   "charge"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-482",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The seminar will be held ___ the second floor of the main building.",
+  "choices": [
+   "in",
+   "on",
+   "at",
+   "over"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-483",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Attendance at the safety briefing is ___ for all warehouse staff.",
+  "choices": [
+   "mandate",
+   "mandatorily",
+   "mandatory",
+   "mandated"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-484",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ the new policy takes effect, employees must record their working hours daily.",
+  "choices": [
+   "During",
+   "Despite",
+   "Without",
+   "Once"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-485",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "We apologize for the ___ caused by the delayed delivery.",
+  "choices": [
+   "inconvenience",
+   "convenience",
+   "convenient",
+   "inconvenient"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-486",
+  "part": 5,
+  "focus": "subject-verb agreement",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "The list of approved vendors ___ updated every quarter.",
+  "choices": [
+   "are",
+   "is",
+   "were",
+   "have"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-487",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Candidates should ___ their resumes to the application form.",
+  "choices": [
+   "attend",
+   "attract",
+   "attach",
+   "attempt"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-488",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "He avoided ___ the question during the interview.",
+  "choices": [
+   "to answer",
+   "answer",
+   "answered",
+   "answering"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-489",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The new product will be available ___ the end of this month.",
+  "choices": [
+   "by",
+   "until",
+   "since",
+   "during"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-490",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "The committee reached a ___ decision after a long discussion.",
+  "choices": [
+   "unanimously",
+   "unanimous",
+   "unanimity",
+   "unanimousness"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-251",
+  "part": 6,
+  "passageId": "p6_warehouse_automation_r6",
+  "blank": 251,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (251).",
+  "choices": [
+   "However",
+   "Therefore",
+   "For example",
+   "In addition"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-252",
+  "part": 6,
+  "passageId": "p6_warehouse_automation_r6",
+  "blank": 252,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (252).",
+  "choices": [
+   "The cafeteria will extend its opening hours next month.",
+   "Training sessions on the new system will be held for all warehouse staff from January 26 to January 30.",
+   "Our company was founded more than thirty years ago.",
+   "Many employees enjoy playing soccer after work."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-253",
+  "part": 6,
+  "passageId": "p6_warehouse_automation_r6",
+  "blank": 253,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (253).",
+  "choices": [
+   "assigning",
+   "assign",
+   "assigned",
+   "assigns"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-254",
+  "part": 6,
+  "passageId": "p6_warehouse_automation_r6",
+  "blank": 254,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (254).",
+  "choices": [
+   "appointments",
+   "agreements",
+   "announcements",
+   "arrangements"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-255",
+  "part": 6,
+  "passageId": "p6_customer_survey_r6",
+  "blank": 255,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (255).",
+  "choices": [
+   "However",
+   "Therefore",
+   "Moreover",
+   "For instance"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-256",
+  "part": 6,
+  "passageId": "p6_customer_survey_r6",
+  "blank": 256,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (256).",
+  "choices": [
+   "The office will be closed for a national holiday next Monday.",
+   "The survey was conducted online between January 10 and January 31, and participants received a small gift card for completing it.",
+   "Our new cafeteria menu includes several vegetarian options.",
+   "The company picnic will be held at a park this summer."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-257",
+  "part": 6,
+  "passageId": "p6_customer_survey_r6",
+  "blank": 257,
+  "focus": "word forms",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (257).",
+  "choices": [
+   "high",
+   "highly",
+   "higher",
+   "highest"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-258",
+  "part": 6,
+  "passageId": "p6_customer_survey_r6",
+  "blank": 258,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (258).",
+  "choices": [
+   "schedule",
+   "survey",
+   "ceremony",
+   "summary"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-259",
+  "part": 6,
+  "passageId": "p6_remote_work_allowance_r6",
+  "blank": 259,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (259).",
+  "choices": [
+   "Meanwhile",
+   "Therefore",
+   "For example",
+   "In addition"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-260",
+  "part": 6,
+  "passageId": "p6_remote_work_allowance_r6",
+  "blank": 260,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (260).",
+  "choices": [
+   "The company cafeteria will introduce a new menu in April.",
+   "To receive the allowance, employees must record their work-from-home days in the attendance system by the end of each month.",
+   "Many employees joined the charity run last weekend.",
+   "The office building was renovated two years ago."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-261",
+  "part": 6,
+  "passageId": "p6_remote_work_allowance_r6",
+  "blank": 261,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (261).",
+  "choices": [
+   "submitting",
+   "submit",
+   "submitted",
+   "submits"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-262",
+  "part": 6,
+  "passageId": "p6_remote_work_allowance_r6",
+  "blank": 262,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (262).",
+  "choices": [
+   "address",
+   "office",
+   "meeting",
+   "account"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-263",
+  "part": 6,
+  "passageId": "p6_product_launch_invitation_r6",
+  "blank": 263,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (263).",
+  "choices": [
+   "In addition",
+   "However",
+   "Therefore",
+   "Instead"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-264",
+  "part": 6,
+  "passageId": "p6_product_launch_invitation_r6",
+  "blank": 264,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (264).",
+  "choices": [
+   "The hotel was built more than fifty years ago.",
+   "A light lunch will be served after the demonstrations, and parking is available free of charge at the hotel.",
+   "Our engineers won an award for a previous product.",
+   "Many guests enjoy visiting the city in spring."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-265",
+  "part": 6,
+  "passageId": "p6_product_launch_invitation_r6",
+  "blank": 265,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (265).",
+  "choices": [
+   "contained",
+   "contains",
+   "containing",
+   "contain"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-266",
+  "part": 6,
+  "passageId": "p6_product_launch_invitation_r6",
+  "blank": 266,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (266).",
+  "choices": [
+   "meeting",
+   "lesson",
+   "ceremony",
+   "occasion"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-669",
+  "part": 7,
+  "passageId": "p7_dental_reminder_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When is Ms. Alvarez's appointment?",
+  "choices": [
+   "March 10 at 10:30 A.M.",
+   "March 10 at 9:00 A.M.",
+   "March 11 at 10:30 A.M.",
+   "March 24 at 10:30 A.M."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-670",
+  "part": 7,
+  "passageId": "p7_dental_reminder_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is Ms. Alvarez asked to bring?",
+  "choices": [
+   "Her medical records",
+   "Her insurance card",
+   "A payment of $25",
+   "Her appointment form"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-671",
+  "part": 7,
+  "passageId": "p7_dental_reminder_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What will happen if Ms. Alvarez cancels on the morning of March 10?",
+  "choices": [
+   "Her appointment will be moved automatically.",
+   "She will lose her insurance.",
+   "She may have to pay a fee.",
+   "The clinic will call her doctor."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-672",
+  "part": 7,
+  "passageId": "p7_coworking_space_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in the open-desk plan?",
+  "choices": [
+   "A private office",
+   "Unlimited meeting rooms",
+   "Free parking",
+   "High-speed Internet and free coffee"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-673",
+  "part": 7,
+  "passageId": "p7_coworking_space_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a new member pay for the first month of the open-desk plan in April?",
+  "choices": [
+   "$75",
+   "$150",
+   "$60",
+   "$300"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-674",
+  "part": 7,
+  "passageId": "p7_coworking_space_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How can interested people see the workspace?",
+  "choices": [
+   "By booking through the mobile app",
+   "By joining a weekday tour at noon",
+   "By visiting on Sunday morning",
+   "By calling Central Station"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-675",
+  "part": 7,
+  "passageId": "p7_travel_insurance_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does the premium plan cover that the standard plan does not?",
+  "choices": [
+   "Medical expenses",
+   "Trip cancellation",
+   "Flight delays and emergency evacuation",
+   "Lost baggage"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-676",
+  "part": 7,
+  "passageId": "p7_travel_insurance_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a 25-year-old traveler pay per day at the starting price?",
+  "choices": [
+   "$8.00",
+   "$6.00",
+   "$9.20",
+   "$6.80"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-677",
+  "part": 7,
+  "passageId": "p7_travel_insurance_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When is the latest a traveler can buy a policy?",
+  "choices": [
+   "On the day of departure",
+   "Thirty days before departure",
+   "Five business days before departure",
+   "At the age of thirty"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-678",
+  "part": 7,
+  "passageId": "p7_car_inspection_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How long does an inspection take?",
+  "choices": [
+   "About thirty minutes",
+   "About sixty minutes",
+   "About two hours",
+   "About one week"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-679",
+  "part": 7,
+  "passageId": "p7_car_inspection_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included free with an inspection?",
+  "choices": [
+   "Brake repairs",
+   "New tires",
+   "A car wash",
+   "An emissions test only"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-680",
+  "part": 7,
+  "passageId": "p7_car_inspection_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What will AutoCare Center do if Mr. Novak's car needs repairs?",
+  "choices": [
+   "Repair the car immediately",
+   "Charge him an extra $85",
+   "Ask him to visit another center",
+   "Give him an estimate and wait for his approval"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-681",
+  "part": 7,
+  "passageId": "p7_online_banking_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When will online banking be unavailable?",
+  "choices": [
+   "From late Saturday night to Sunday morning",
+   "All day on Saturday",
+   "From Sunday morning to Monday",
+   "During business hours on June 14"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-682",
+  "part": 7,
+  "passageId": "p7_online_banking_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will continue to work during the maintenance?",
+  "choices": [
+   "Online banking",
+   "ATM services and card payments",
+   "The mobile app",
+   "Urgent transfers"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-683",
+  "part": 7,
+  "passageId": "p7_online_banking_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What will happen to a payment scheduled for June 15?",
+  "choices": [
+   "It will be canceled.",
+   "It must be made at an ATM.",
+   "It will be processed on June 16.",
+   "It will be processed early on June 14."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-684",
+  "part": 7,
+  "passageId": "p7_cooking_class_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in the price of the Italian Home Cooking course?",
+  "choices": [
+   "A cooking station to take home",
+   "Two courses",
+   "A free apron only",
+   "All ingredients"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-685",
+  "part": 7,
+  "passageId": "p7_cooking_class_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a student pay in total for both courses if the healthy meals course is the second course?",
+  "choices": [
+   "$300",
+   "$330",
+   "$264",
+   "$150"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-686",
+  "part": 7,
+  "passageId": "p7_cooking_class_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why are classes limited to ten students?",
+  "choices": [
+   "So that ingredients cost less",
+   "So that each student can practice at a cooking station",
+   "So that classes can meet on Saturdays",
+   "So that registration closes early"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-687",
+  "part": 7,
+  "passageId": "p7_theater_tickets_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When are matinee performances held?",
+  "choices": [
+   "On Fridays at 7:30 P.M.",
+   "On Saturdays at 2:00 P.M.",
+   "On Sundays at 2:00 P.M.",
+   "On September 12"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-688",
+  "part": 7,
+  "passageId": "p7_theater_tickets_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a student ticket cost?",
+  "choices": [
+   "$40",
+   "$34",
+   "$25",
+   "$30"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-689",
+  "part": 7,
+  "passageId": "p7_theater_tickets_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What happens to audience members who arrive after the play starts?",
+  "choices": [
+   "They must wait until the intermission to enter.",
+   "They receive a discount.",
+   "They can enter through a side door.",
+   "They are given seats at the front."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-690",
+  "part": 7,
+  "passageId": "p7_delivery_locker_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How do customers open a locker to collect a package?",
+  "choices": [
+   "With a key from the station office",
+   "With a six-digit code sent by text message",
+   "With their home address",
+   "With a credit card"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-691",
+  "part": 7,
+  "passageId": "p7_delivery_locker_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What happens to packages not collected within three days?",
+  "choices": [
+   "They are delivered to the home address.",
+   "They are kept for another week.",
+   "They are returned to the sender.",
+   "They are moved to another station."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-692",
+  "part": 7,
+  "passageId": "p7_delivery_locker_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Which package would NOT be placed in a QuickBox locker?",
+  "choices": [
+   "A package delivered at night",
+   "A package ordered online",
+   "A package sent to a station",
+   "A package too large to fit in the locker"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-693",
+  "part": 7,
+  "passageId": "p7_scholarship_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How many scholarships will be awarded this year?",
+  "choices": [
+   "Twenty",
+   "Two",
+   "Thirty-one",
+   "Two thousand"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-694",
+  "part": 7,
+  "passageId": "p7_scholarship_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Who is eligible to apply?",
+  "choices": [
+   "First-year students only",
+   "Full-time university students who have studied for at least one year",
+   "Previous winners",
+   "Part-time students"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-695",
+  "part": 7,
+  "passageId": "p7_scholarship_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How will winners receive the scholarship money?",
+  "choices": [
+   "It will be sent to their home addresses.",
+   "It will be given at an award ceremony in July.",
+   "It will be paid to their universities.",
+   "It will be paid in monthly installments."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-696",
+  "part": 7,
+  "passageId": "p7_bike_sharing_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How do riders unlock a bike?",
+  "choices": [
+   "With a key from a station",
+   "With a monthly pass card",
+   "With a helmet",
+   "With a smartphone app"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-697",
+  "part": 7,
+  "passageId": "p7_bike_sharing_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a single ride of seventy-five minutes cost without a monthly pass?",
+  "choices": [
+   "$5.00",
+   "$2.00",
+   "$3.50",
+   "$6.50"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-698",
+  "part": 7,
+  "passageId": "p7_bike_sharing_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must riders do at the end of a ride?",
+  "choices": [
+   "Pay a fee of $20",
+   "Return the bike to a CityRide station",
+   "Return the helmet to a large station",
+   "Download the app again"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-699",
+  "part": 7,
+  "passageId": "p7_photo_contest_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is this year's contest theme?",
+  "choices": [
+   "Lakeside Views",
+   "City Life",
+   "Morning Light",
+   "Outdoor Sports"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-700",
+  "part": 7,
+  "passageId": "p7_photo_contest_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How many photographs may each participant submit?",
+  "choices": [
+   "Only one",
+   "Up to twenty",
+   "As many as they like",
+   "Up to three"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-701",
+  "part": 7,
+  "passageId": "p7_photo_contest_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Which photograph would NOT be eligible for the contest?",
+  "choices": [
+   "A photograph that won a prize in another contest",
+   "A photograph taken outdoors in the morning",
+   "A photograph submitted through the Web site",
+   "A photograph by a beginner"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-702",
+  "part": 7,
+  "passageId": "p7_farm_tour_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can visitors do on the tour?",
+  "choices": [
+   "Ride horses across the valley",
+   "Harvest vegetables and feed animals",
+   "Buy cheese-making equipment",
+   "Stay overnight at the farm"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-703",
+  "part": 7,
+  "passageId": "p7_farm_tour_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would two adults and one eight-year-old child pay in total?",
+  "choices": [
+   "$70",
+   "$105",
+   "$90",
+   "$55"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-704",
+  "part": 7,
+  "passageId": "p7_farm_tour_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why must visitors make reservations in advance?",
+  "choices": [
+   "Because lunch must be prepared",
+   "Because the farm is closed on weekdays",
+   "Because children must be accompanied",
+   "Because each tour is limited to twenty people"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-705",
+  "part": 7,
+  "passageId": "p7_instrument_rental_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How much does it cost to rent a flute per month?",
+  "choices": [
+   "$25",
+   "$40",
+   "$100",
+   "$30"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-706",
+  "part": 7,
+  "passageId": "p7_instrument_rental_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included with every rental?",
+  "choices": [
+   "Free music lessons",
+   "Free maintenance and a protective case",
+   "A refundable deposit",
+   "A 30 percent discount"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-707",
+  "part": 7,
+  "passageId": "p7_instrument_rental_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What must a customer pay when starting to rent a cello, in addition to the first month's fee?",
+  "choices": [
+   "A repair fee of $100",
+   "A purchase fee",
+   "A deposit of $40",
+   "A maintenance fee of $25"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-708",
+  "part": 7,
+  "passageId": "p7_repair_estimate_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What problem does Mr. Brooks report?",
+  "choices": [
+   "A tenant has moved out.",
+   "The building's elevator is broken.",
+   "A technician arrived late.",
+   "An air-conditioning unit has stopped working."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-709",
+  "part": 7,
+  "passageId": "p7_repair_estimate_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why does Mr. Brooks want a visit this week?",
+  "choices": [
+   "Because tenants are uncomfortable in the heat",
+   "Because the unit is new",
+   "Because the building will close",
+   "Because he is going on vacation"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-710",
+  "part": 7,
+  "passageId": "p7_repair_estimate_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When does FixPro Services propose to inspect the unit?",
+  "choices": [
+   "On May 6 in the afternoon",
+   "On Thursday, May 9, at 9:00 A.M.",
+   "On May 7 at 9:00 A.M.",
+   "Next week on Thursday"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-711",
+  "part": 7,
+  "passageId": "p7_repair_estimate_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What will happen to the $60 inspection fee if Mr. Brooks hires FixPro for the repair?",
+  "choices": [
+   "It will be doubled.",
+   "It will be paid to the tenants.",
+   "It will be subtracted from the repair cost.",
+   "It will be charged every month."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-712",
+  "part": 7,
+  "passageId": "p7_repair_estimate_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Why will the technician also estimate the cost of a new unit?",
+  "choices": [
+   "Because Mr. Brooks asked for a discount",
+   "Because repairs are not possible",
+   "Because the tenants requested it",
+   "Because the old unit is aging and has broken down repeatedly"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-713",
+  "part": 7,
+  "passageId": "p7_training_schedule_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is included in the workshop fee?",
+  "choices": [
+   "Lunch on both days and course materials",
+   "Transportation to the training center",
+   "A notebook",
+   "Hotel accommodation"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-714",
+  "part": 7,
+  "passageId": "p7_training_schedule_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why was the workshop rescheduled?",
+  "choices": [
+   "The training center is being renovated.",
+   "The lead instructor must attend an urgent conference.",
+   "Too few people registered.",
+   "Ms. Tanaka requested a change."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-715",
+  "part": 7,
+  "passageId": "p7_training_schedule_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What are the new workshop dates?",
+  "choices": [
+   "June 20 and 21",
+   "June 13 and 14",
+   "June 27 and 28",
+   "August 27 and 28"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-716",
+  "part": 7,
+  "passageId": "p7_training_schedule_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What does Ms. Tanaka need to do if she can attend on the new dates?",
+  "choices": [
+   "Register again on the Web site",
+   "Pay an additional fee",
+   "Call the training center by June 13",
+   "Nothing, because her registration was transferred automatically"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-717",
+  "part": 7,
+  "passageId": "p7_training_schedule_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "By when can Ms. Tanaka cancel for a full refund after the schedule change?",
+  "choices": [
+   "June 20",
+   "June 13",
+   "June 27",
+   "June 10"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-718",
+  "part": 7,
+  "passageId": "p7_new_product_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is a feature of the EcoWash Pro?",
+  "choices": [
+   "It washes twelve kilograms at once.",
+   "It uses less water than the previous model.",
+   "It can dry clothes as well.",
+   "It is available in four colors."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-719",
+  "part": 7,
+  "passageId": "p7_new_product_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What do customers receive if they pre-order by June 20?",
+  "choices": [
+   "A five-year warranty on all parts",
+   "A 30 percent discount",
+   "Free delivery and installation",
+   "A free smartphone"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-720",
+  "part": 7,
+  "passageId": "p7_new_product_r6",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "According to the specifications, how long is the warranty on the motor?",
+  "choices": [
+   "Two years",
+   "Nine years",
+   "One year",
+   "Five years"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-721",
+  "part": 7,
+  "passageId": "p7_new_product_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Why did M. Rivera choose the white model?",
+  "choices": [
+   "Because the silver model was sold out",
+   "Because white was cheaper",
+   "Because white uses less water",
+   "Because the app recommended it"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-722",
+  "part": 7,
+  "passageId": "p7_new_product_r6",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does M. Rivera say about the noise level?",
+  "choices": [
+   "It is louder than expected.",
+   "The machine can be used while a baby sleeps.",
+   "It cannot be used at night.",
+   "The app makes a loud sound."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-491",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The new software update will ___ improve the speed of our online checkout system.",
+  "choices": [
+   "significantly",
+   "significant",
+   "significance",
+   "signify"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-492",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "All applications for the internship program must ___ by the end of this month.",
+  "choices": [
+   "submit",
+   "be submitted",
+   "submitting",
+   "submits"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-493",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The manager asked the team to take ___ for the delay in delivering the samples.",
+  "choices": [
+   "responsible",
+   "responsibly",
+   "responsibility",
+   "respond"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-494",
+  "part": 5,
+  "focus": "participle clause",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ in 1998, the family-owned bakery now operates twelve stores across the region.",
+  "choices": [
+   "Found",
+   "Founds",
+   "Founding",
+   "Founded"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-495",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The venue can hold up to three hundred guests. ___, tickets for the concert sold out within a day.",
+  "choices": [
+   "Nevertheless",
+   "Therefore",
+   "For instance",
+   "In contrast"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-496",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Ms. Alvarez has been in charge of the marketing department ___ last April.",
+  "choices": [
+   "in",
+   "since",
+   "on",
+   "at"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-497",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "Before launching the product, the company conducted a survey to ___ customer demand.",
+  "choices": [
+   "reduce",
+   "ignore",
+   "assess",
+   "delay"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-498",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The hotel offers a wide ___ of rooms, from standard singles to luxury suites.",
+  "choices": [
+   "vary",
+   "varied",
+   "various",
+   "variety"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-499",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The director decided ___ the product launch until the packaging was redesigned.",
+  "choices": [
+   "to postpone",
+   "postponing",
+   "postpone",
+   "postponed"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-500",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "Of the three proposals, the second one is by far the ___ cost-effective.",
+  "choices": [
+   "more",
+   "most",
+   "much",
+   "many"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-501",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The consultant ___ advice we followed helped us double our online sales.",
+  "choices": [
+   "who",
+   "which",
+   "whose",
+   "whom"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-502",
+  "part": 5,
+  "focus": "conjunction vs preposition",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "The outdoor market will be held as scheduled ___ the rain stops by noon.",
+  "choices": [
+   "despite",
+   "because of",
+   "in spite of",
+   "unless"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-503",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "hard",
+  "text": "Please keep in ___ that the office will be closed during the national holidays.",
+  "choices": [
+   "mind",
+   "minds",
+   "minded",
+   "minding"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-504",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The annual report ___ to all shareholders at the beginning of next week.",
+  "choices": [
+   "will send",
+   "will be sent",
+   "sending",
+   "has sending"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-505",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "To ___ traffic congestion, the city plans to widen the main road near the station.",
+  "choices": [
+   "increase",
+   "cause",
+   "relieve",
+   "ignore"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-506",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Employees are encouraged to participate ___ in the monthly safety training sessions.",
+  "choices": [
+   "active",
+   "activity",
+   "activate",
+   "actively"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-507",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "___ you submit the form online or by mail, please keep a copy for your records.",
+  "choices": [
+   "Whether",
+   "Although",
+   "Because",
+   "Unless"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-508",
+  "part": 5,
+  "focus": "prepositions",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The seminar on workplace communication is open ___ all full-time employees.",
+  "choices": [
+   "in",
+   "to",
+   "on",
+   "at"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-509",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "hard",
+  "text": "The new regulation requires factories to ___ their emissions by twenty percent within five years.",
+  "choices": [
+   "expand",
+   "maintain",
+   "cut",
+   "report"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-510",
+  "part": 5,
+  "focus": "participle adjective",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The ___ instructions on the box made it easy to assemble the bookshelf.",
+  "choices": [
+   "detail",
+   "details",
+   "detailing",
+   "detailed"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-511",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Customer satisfaction is the top ___ for our support team this year.",
+  "choices": [
+   "priority",
+   "prioritize",
+   "prior",
+   "prioritized"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-512",
+  "part": 5,
+  "focus": "gerund/infinitive",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "The board members avoided ___ a final decision until all the data had been reviewed.",
+  "choices": [
+   "to make",
+   "making",
+   "make",
+   "made"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-513",
+  "part": 5,
+  "focus": "comparatives",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "Traveling by train is often ___ than driving during the morning rush hour.",
+  "choices": [
+   "fast",
+   "fastest",
+   "faster",
+   "fastly"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-514",
+  "part": 5,
+  "focus": "relative pronouns",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "The warehouse, ___ the company rents from a local owner, is located near the harbor.",
+  "choices": [
+   "who",
+   "whom",
+   "whose",
+   "which"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-515",
+  "part": 5,
+  "focus": "transition words",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "First, rinse the vegetables thoroughly. ___, cut them into small pieces.",
+  "choices": [
+   "Next",
+   "However",
+   "Instead",
+   "Otherwise"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-516",
+  "part": 5,
+  "focus": "vocabulary",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The library has extended its opening hours to ___ students preparing for final exams.",
+  "choices": [
+   "prevent",
+   "accommodate",
+   "replace",
+   "charge"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p5-517",
+  "part": 5,
+  "focus": "passive voice",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "By the time the guests arrived, the conference room had already ___ with fresh flowers.",
+  "choices": [
+   "decorate",
+   "decorates",
+   "been decorated",
+   "decorating"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p5-518",
+  "part": 5,
+  "focus": "collocations",
+  "skill": "vocabulary",
+  "difficulty": "medium",
+  "text": "The committee reached an ___ on the new budget after a long discussion.",
+  "choices": [
+   "agree",
+   "agreed",
+   "agreeable",
+   "agreement"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p5-519",
+  "part": 5,
+  "focus": "word forms",
+  "skill": "grammar",
+  "difficulty": "medium",
+  "text": "The manager gave a ___ explanation of the new policy at the morning meeting.",
+  "choices": [
+   "brief",
+   "briefly",
+   "briefing",
+   "brevity"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p5-520",
+  "part": 5,
+  "focus": "conjunctions",
+  "skill": "grammar",
+  "difficulty": "hard",
+  "text": "The shipment will arrive on Friday, ___ there are no delays at the port.",
+  "choices": [
+   "despite",
+   "provided that",
+   "because of",
+   "in addition to"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-267",
+  "part": 6,
+  "passageId": "p6_contract_renewal_r7",
+  "blank": 267,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (267).",
+  "choices": [
+   "In addition",
+   "Therefore",
+   "For example",
+   "Meanwhile"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-268",
+  "part": 6,
+  "passageId": "p6_contract_renewal_r7",
+  "blank": 268,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (268).",
+  "choices": [
+   "Our office will be closed for a company picnic next Friday.",
+   "As a special benefit for renewing early, we will also provide a free training session for your staff.",
+   "The history of our company dates back to 1985.",
+   "Many of our employees commute by train every morning."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-269",
+  "part": 6,
+  "passageId": "p6_contract_renewal_r7",
+  "blank": 269,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (269).",
+  "choices": [
+   "provide",
+   "providing",
+   "provided",
+   "provides"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-270",
+  "part": 6,
+  "passageId": "p6_contract_renewal_r7",
+  "blank": 270,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (270).",
+  "choices": [
+   "ceremony",
+   "holiday",
+   "meeting",
+   "terms"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-271",
+  "part": 6,
+  "passageId": "p6_employee_award_program_r7",
+  "blank": 271,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (271).",
+  "choices": [
+   "However",
+   "In addition",
+   "As a result",
+   "For instance"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-272",
+  "part": 6,
+  "passageId": "p6_employee_award_program_r7",
+  "blank": 272,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (272).",
+  "choices": [
+   "The cafeteria will serve a special lunch menu on Fridays.",
+   "Our company was founded by two brothers many years ago.",
+   "To make the selection fair, the committee will include members from several different departments.",
+   "The parking lot is being repainted this weekend."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-273",
+  "part": 6,
+  "passageId": "p6_employee_award_program_r7",
+  "blank": 273,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (273).",
+  "choices": [
+   "post",
+   "posting",
+   "posts",
+   "posted"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-274",
+  "part": 6,
+  "passageId": "p6_employee_award_program_r7",
+  "blank": 274,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (274).",
+  "choices": [
+   "colleagues",
+   "customers",
+   "visitors",
+   "neighbors"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-275",
+  "part": 6,
+  "passageId": "p6_evacuation_drill_r7",
+  "blank": 275,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (275).",
+  "choices": [
+   "Nevertheless",
+   "For example",
+   "In addition",
+   "Meanwhile"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-276",
+  "part": 6,
+  "passageId": "p6_evacuation_drill_r7",
+  "blank": 276,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (276).",
+  "choices": [
+   "The company picnic will be held at a park near the river.",
+   "New office chairs will be delivered next month.",
+   "Our office building was completed ten years ago.",
+   "Please help any visitors or new employees who may not know the evacuation routes."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-277",
+  "part": 6,
+  "passageId": "p6_evacuation_drill_r7",
+  "blank": 277,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (277).",
+  "choices": [
+   "wear",
+   "wearing",
+   "wore",
+   "worn"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-278",
+  "part": 6,
+  "passageId": "p6_evacuation_drill_r7",
+  "blank": 278,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (278).",
+  "choices": [
+   "safety",
+   "salary",
+   "schedule",
+   "success"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p6-279",
+  "part": 6,
+  "passageId": "p6_stamp_rally_r7",
+  "blank": 279,
+  "focus": "connector",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (279).",
+  "choices": [
+   "However",
+   "Therefore",
+   "For example",
+   "In addition"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p6-280",
+  "part": 6,
+  "passageId": "p6_stamp_rally_r7",
+  "blank": 280,
+  "focus": "sentence insertion",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Choose the best sentence for blank (280).",
+  "choices": [
+   "A new bus stop was built near the station last year.",
+   "The library offers story time for children on weekends.",
+   "Stamps can be collected with any purchase, no matter how small the amount.",
+   "Many residents enjoy gardening in the spring."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p6-281",
+  "part": 6,
+  "passageId": "p6_stamp_rally_r7",
+  "blank": 281,
+  "focus": "participle",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (281).",
+  "choices": [
+   "mark",
+   "marked",
+   "marking",
+   "marks"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p6-282",
+  "part": 6,
+  "passageId": "p6_stamp_rally_r7",
+  "blank": 282,
+  "focus": "vocabulary",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Choose the best answer for blank (282).",
+  "choices": [
+   "spring",
+   "meeting",
+   "lesson",
+   "ceremony"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-723",
+  "part": 7,
+  "passageId": "p7_salon_booking_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When is Ms. Parker's appointment?",
+  "choices": [
+   "Saturday, May 10, at 10:30 A.M.",
+   "Saturday, May 10, at 12:30 P.M.",
+   "Sunday, May 11, at 10:30 A.M.",
+   "Friday, May 9, at 10:30 A.M."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-724",
+  "part": 7,
+  "passageId": "p7_salon_booking_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen if Ms. Parker cancels on the morning of her appointment?",
+  "choices": [
+   "She will receive a full refund.",
+   "She will be charged a $20 fee.",
+   "Her appointment will be moved automatically.",
+   "She will lose her discount."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-725",
+  "part": 7,
+  "passageId": "p7_salon_booking_r7",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can be inferred about the appointment?",
+  "choices": [
+   "It will finish before 11:00 A.M.",
+   "It includes a manicure service.",
+   "It will end at about 12:30 P.M.",
+   "It is Ms. Parker's second visit."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-726",
+  "part": 7,
+  "passageId": "p7_nursery_tour_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Who is invited to the open house?",
+  "choices": [
+   "Elementary school teachers",
+   "Local business owners",
+   "High school students",
+   "Parents of children aged two to five"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-727",
+  "part": 7,
+  "passageId": "p7_nursery_tour_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should families do by July 1?",
+  "choices": [
+   "Submit an enrollment application",
+   "Reserve a place at the open house",
+   "Attend the information session",
+   "Pay the September tuition"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-728",
+  "part": 7,
+  "passageId": "p7_nursery_tour_r7",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Why does the school recommend using the bus?",
+  "choices": [
+   "The school is far from the station.",
+   "There are not many parking spaces.",
+   "The bus is free for visitors.",
+   "Roads near the school are closed."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-729",
+  "part": 7,
+  "passageId": "p7_sports_sale_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How long does the Summer Sale last?",
+  "choices": [
+   "One week",
+   "Ten days",
+   "From July 5 to July 20",
+   "Until the end of August"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-730",
+  "part": 7,
+  "passageId": "p7_sports_sale_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Which of the following is true about items on sale?",
+  "choices": [
+   "They can be exchanged within a week.",
+   "Members pay full price for them.",
+   "They are only sold online.",
+   "They cannot be returned or exchanged."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-731",
+  "part": 7,
+  "passageId": "p7_sports_sale_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will customers who spend over $100 receive?",
+  "choices": [
+   "A free sports towel",
+   "A $10 gift card",
+   "A loyalty membership",
+   "Free delivery"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-732",
+  "part": 7,
+  "passageId": "p7_postage_change_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When will the new postage rates take effect?",
+  "choices": [
+   "March 1",
+   "April 1",
+   "May 1",
+   "January 1"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-733",
+  "part": 7,
+  "passageId": "p7_postage_change_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How much will a standard letter cost after the change?",
+  "choices": [
+   "63 cents",
+   "70 cents",
+   "92 cents",
+   "84 cents"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-734",
+  "part": 7,
+  "passageId": "p7_postage_change_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is NOT mentioned in the notice?",
+  "choices": [
+   "International rates will stay the same.",
+   "Old stamps can still be used.",
+   "Parcel rate details are on the Web site.",
+   "Post offices will close earlier on April 1."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-735",
+  "part": 7,
+  "passageId": "p7_accounting_seminar_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Who is the seminar intended for?",
+  "choices": [
+   "Small business owners",
+   "University students",
+   "Bank employees",
+   "Software engineers"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-736",
+  "part": 7,
+  "passageId": "p7_accounting_seminar_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will participants receive?",
+  "choices": [
+   "A free laptop computer",
+   "A three-month software trial",
+   "A tax refund",
+   "A printed textbook"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-737",
+  "part": 7,
+  "passageId": "p7_accounting_seminar_r7",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why are people encouraged to register early for the seminar?",
+  "choices": [
+   "The fee increases after September 10.",
+   "The venue will change.",
+   "Only sixty seats are available.",
+   "Refreshments are limited."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-738",
+  "part": 7,
+  "passageId": "p7_gardening_workshop_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will participants learn on April 12?",
+  "choices": [
+   "How to care for roses",
+   "How to build a fence",
+   "How to arrange flowers",
+   "How to grow vegetables in small spaces"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-739",
+  "part": 7,
+  "passageId": "p7_gardening_workshop_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much does a person save by signing up for both workshops?",
+  "choices": [
+   "$10",
+   "$5",
+   "$15",
+   "$25"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-740",
+  "part": 7,
+  "passageId": "p7_gardening_workshop_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What should participants bring?",
+  "choices": [
+   "Their own seeds",
+   "Gardening gloves",
+   "A notebook",
+   "Lunch"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-741",
+  "part": 7,
+  "passageId": "p7_bus_tour_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What does the price of the bus tour include?",
+  "choices": [
+   "A hotel stay",
+   "Castle admission for children only",
+   "Lunch at a lakeside restaurant",
+   "Shopping vouchers"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-742",
+  "part": 7,
+  "passageId": "p7_bus_tour_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would two adults and one child under twelve pay in total?",
+  "choices": [
+   "$185",
+   "$170",
+   "$135",
+   "$220"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-743",
+  "part": 7,
+  "passageId": "p7_bus_tour_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "By when must reservations be made?",
+  "choices": [
+   "At least five days in advance",
+   "On the day of the tour",
+   "One day in advance",
+   "One month in advance"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-744",
+  "part": 7,
+  "passageId": "p7_laundry_service_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must customers do to receive same-day service?",
+  "choices": [
+   "Pay an extra fee",
+   "Drop off items before 10:00 A.M.",
+   "Order online",
+   "Become members"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-745",
+  "part": 7,
+  "passageId": "p7_laundry_service_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When is pickup and delivery free?",
+  "choices": [
+   "For all orders on weekends",
+   "For new customers only",
+   "For orders over $30 within five kilometers",
+   "For orders placed by phone"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-746",
+  "part": 7,
+  "passageId": "p7_laundry_service_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What discount do new customers receive?",
+  "choices": [
+   "10 percent off",
+   "Free delivery for a month",
+   "A free garment bag",
+   "20 percent off their first order"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-747",
+  "part": 7,
+  "passageId": "p7_house_viewing_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How many bedrooms does the house have?",
+  "choices": [
+   "Four",
+   "Two",
+   "Three",
+   "Five"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-748",
+  "part": 7,
+  "passageId": "p7_house_viewing_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will visitors who register receive?",
+  "choices": [
+   "A discount on the price",
+   "A free home-buying guide",
+   "A gift card",
+   "A tour of the neighborhood"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-749",
+  "part": 7,
+  "passageId": "p7_house_viewing_r7",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What can be inferred about visiting the open house?",
+  "choices": [
+   "An appointment is required.",
+   "It is only open on Sunday.",
+   "Visitors may have difficulty parking nearby.",
+   "The house has already been sold."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-750",
+  "part": 7,
+  "passageId": "p7_music_lessons_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which instrument is NOT mentioned in the advertisement?",
+  "choices": [
+   "Piano",
+   "Violin",
+   "Flute",
+   "Trumpet"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-751",
+  "part": 7,
+  "passageId": "p7_music_lessons_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What is offered to new students?",
+  "choices": [
+   "A free trial lesson",
+   "A free instrument",
+   "A discount on textbooks",
+   "Group lessons"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-752",
+  "part": 7,
+  "passageId": "p7_music_lessons_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much do thirty-minute lessons cost at minimum per month?",
+  "choices": [
+   "$60",
+   "$90",
+   "$75",
+   "$120"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-753",
+  "part": 7,
+  "passageId": "p7_food_factory_tour_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How long does the factory tour last?",
+  "choices": [
+   "One hour",
+   "Two hours",
+   "Ninety minutes",
+   "Thirty minutes"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-754",
+  "part": 7,
+  "passageId": "p7_food_factory_tour_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What are visitors NOT allowed to do?",
+  "choices": [
+   "Wear closed-toe shoes",
+   "Eat the bread",
+   "Ask questions",
+   "Take photographs in the production area"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-755",
+  "part": 7,
+  "passageId": "p7_food_factory_tour_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "How much would a family of two adults and two children aged eight and twelve pay?",
+  "choices": [
+   "$24",
+   "$16",
+   "$32",
+   "$40"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-756",
+  "part": 7,
+  "passageId": "p7_fishing_contest_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How is the winner of the contest decided?",
+  "choices": [
+   "By catching the most fish",
+   "By catching the heaviest fish",
+   "By arriving earliest",
+   "By catching a fish first"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-757",
+  "part": 7,
+  "passageId": "p7_fishing_contest_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must all participants have?",
+  "choices": [
+   "A boat",
+   "A life jacket of their own",
+   "A fishing license",
+   "A partner"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-758",
+  "part": 7,
+  "passageId": "p7_fishing_contest_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When does registration close?",
+  "choices": [
+   "August 24",
+   "August 10",
+   "September 1",
+   "August 20"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-759",
+  "part": 7,
+  "passageId": "p7_pet_subscription_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How often can deliveries be scheduled?",
+  "choices": [
+   "Every two, four, or six weeks",
+   "Every week",
+   "Every day",
+   "Once a year"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-760",
+  "part": 7,
+  "passageId": "p7_pet_subscription_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What benefit do subscribers receive?",
+  "choices": [
+   "Free veterinary care",
+   "A 15 percent discount and free shipping",
+   "Free pet grooming",
+   "A free pet carrier"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-761",
+  "part": 7,
+  "passageId": "p7_pet_subscription_r7",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What can subscribers do through the Web site?",
+  "choices": [
+   "Book a veterinary appointment",
+   "Adopt a pet",
+   "Change or cancel their subscription",
+   "Order pet medicine"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-762",
+  "part": 7,
+  "passageId": "p7_return_exchange_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Why does Mr. Wilson want to exchange the boots?",
+  "choices": [
+   "They are damaged.",
+   "They are the wrong color.",
+   "They arrived late.",
+   "They are too small."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-763",
+  "part": 7,
+  "passageId": "p7_return_exchange_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must Mr. Wilson do to return the boots?",
+  "choices": [
+   "Print a return label and take the package to a post office",
+   "Pay for return shipping",
+   "Bring them to a TrailGear store",
+   "Call customer service for a pickup"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-764",
+  "part": 7,
+  "passageId": "p7_return_exchange_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "How much does return shipping cost for a size exchange?",
+  "choices": [
+   "$10",
+   "It is free.",
+   "Half the original shipping fee",
+   "It depends on the size."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-765",
+  "part": 7,
+  "passageId": "p7_return_exchange_r7",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What is suggested as the fastest way for Mr. Wilson to get new boots?",
+  "choices": [
+   "Waiting for the exchange shipment",
+   "Visiting a store in person",
+   "Placing a new order now",
+   "Sending the boots by express mail"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-766",
+  "part": 7,
+  "passageId": "p7_return_exchange_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "By when does Mr. Wilson need the new boots?",
+  "choices": [
+   "June 3",
+   "June 4",
+   "June 30",
+   "June 20"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-767",
+  "part": 7,
+  "passageId": "p7_volunteer_day_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When will the River Cleanup Day be held?",
+  "choices": [
+   "September 20",
+   "September 5",
+   "September 27",
+   "October 20"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-768",
+  "part": 7,
+  "passageId": "p7_volunteer_day_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will be provided to volunteers?",
+  "choices": [
+   "T-shirts and hats",
+   "Gloves, trash bags, and water",
+   "Tools and boots",
+   "Transportation to the park"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-769",
+  "part": 7,
+  "passageId": "p7_volunteer_day_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What happens at 9:15 A.M.?",
+  "choices": [
+   "Lunch is served.",
+   "The cleanup begins.",
+   "A safety briefing is held.",
+   "A group photo is taken."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-770",
+  "part": 7,
+  "passageId": "p7_volunteer_day_r7",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "What can be inferred about the volunteers?",
+  "choices": [
+   "They will work alone along the river.",
+   "They must bring their own lunch.",
+   "They need previous experience.",
+   "They will work in groups of eight."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-771",
+  "part": 7,
+  "passageId": "p7_volunteer_day_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What will happen if it rains heavily?",
+  "choices": [
+   "The event will be postponed to September 27.",
+   "The event will be canceled.",
+   "The event will move indoors.",
+   "Volunteers will receive raincoats."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-772",
+  "part": 7,
+  "passageId": "p7_trade_show_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "When can exhibitors set up their booths?",
+  "choices": [
+   "November 12",
+   "November 11",
+   "November 14",
+   "October 30"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "p7-773",
+  "part": 7,
+  "passageId": "p7_trade_show_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "Which company has a booth next to the seminar room?",
+  "choices": [
+   "BrightLedger Software",
+   "Harborview Consulting",
+   "Peak Sports",
+   "FreshPress Cleaners"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "p7-774",
+  "part": 7,
+  "passageId": "p7_trade_show_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "What must visitors bring to enter for free?",
+  "choices": [
+   "A business card",
+   "An exhibitor badge",
+   "A printed ticket purchased online",
+   "Their confirmation e-mail"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "p7-775",
+  "part": 7,
+  "passageId": "p7_trade_show_r7",
+  "focus": "inference",
+  "skill": "reading",
+  "difficulty": "hard",
+  "text": "Where is the rest area located?",
+  "choices": [
+   "Between Booth 103 and Booth 104",
+   "Near the main entrance",
+   "Inside the seminar room",
+   "Outside the exhibition hall"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "p7-776",
+  "part": 7,
+  "passageId": "p7_trade_show_r7",
+  "focus": "detail",
+  "skill": "reading",
+  "difficulty": "medium",
+  "text": "By when must exhibitors order additional equipment?",
+  "choices": [
+   "November 11",
+   "October 30",
+   "November 1",
+   "November 12"
+  ],
+  "answer": 1
+ }
 ];
 
 /* =====================================================================
@@ -12923,7 +26797,8008 @@ const QUESTION_TRANSLATIONS = {
       "スイートのゲストのみ利用できる"
     ],
     "explanation": ""
-  }
+  },
+ /* Reading stock publish 2026-12-25: +800 questions (8 batches x 100). Existing entries unchanged. */
+ "p5-281": {
+  "text": "新しい勤務スケジュールの方針は、残業時間を減らすのに＿＿＿効果的であることが分かった。",
+  "choices": [
+   "驚くほど",
+   "驚き（名詞）",
+   "驚いた（過去分詞）",
+   "驚くべき（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-282": {
+  "text": "その職種への応募書類はすべて、人事チームによって＿＿＿。",
+  "choices": [
+   "審査した（能動）",
+   "審査された（現在完了・受動態）",
+   "審査している",
+   "（誤った語形）"
+  ],
+  "explanation": ""
+ },
+ "p5-283": {
+  "text": "製造業者は、政府が定めた安全規制に＿＿＿従わなければならない。",
+  "choices": [
+   "〜へ",
+   "〜のために",
+   "〜に（comply with）",
+   "〜の上で"
+  ],
+  "explanation": ""
+ },
+ "p5-284": {
+  "text": "駅から歩いてすぐの場所に＿＿＿そのホテルは、出張者に人気がある。",
+  "choices": [
+   "位置している（現在分詞）",
+   "位置する（原形）",
+   "位置する（三人称単数）",
+   "位置している（過去分詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-285": {
+  "text": "売上は年間目標を大幅に上回った。＿＿＿、取締役会は全従業員へのボーナスを承認した。",
+  "choices": [
+   "そのため",
+   "しかし",
+   "そうでなければ",
+   "その間に"
+  ],
+  "explanation": ""
+ },
+ "p5-286": {
+  "text": "大雨＿＿＿、屋外コンサートは予定どおり行われた。",
+  "choices": [
+   "けれども（接続詞）",
+   "にもかかわらず（前置詞）",
+   "ので（接続詞）",
+   "でなければ（接続詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-287": {
+  "text": "新しいソフトウェアは、以前のシステムよりもはるかに＿＿＿請求書を処理する。",
+  "choices": [
+   "（誤った語形）",
+   "最も速く（最上級）",
+   "速く（比較級）",
+   "（誤った語形）"
+  ],
+  "explanation": ""
+ },
+ "p5-288": {
+  "text": "最新作がベストセラーになった＿＿＿作家が、来週図書館で講演する。",
+  "choices": [
+   "〜する人（主格）",
+   "〜を（目的格）",
+   "〜するもの（物）",
+   "〜の（所有格）"
+  ],
+  "explanation": ""
+ },
+ "p5-289": {
+  "text": "遅延を＿＿＿避けるため、書類は少なくとも2週間前に提出してください。",
+  "choices": [
+   "引き起こすこと（動名詞）",
+   "引き起こすために",
+   "引き起こす（原形）",
+   "引き起こした"
+  ],
+  "explanation": ""
+ },
+ "p5-290": {
+  "text": "旅行代理店は、団体旅行の予約を＿＿＿メールを送った。",
+  "choices": [
+   "確認している",
+   "確認するために",
+   "確認する",
+   "確認した"
+  ],
+  "explanation": ""
+ },
+ "p5-291": {
+  "text": "その部門の従業員はそれぞれ、6月までに研修を修了することが＿＿＿求められている。",
+  "choices": [
+   "である（複数）",
+   "である（原形）",
+   "である（単数）",
+   "であった（複数）"
+  ],
+  "explanation": ""
+ },
+ "p5-292": {
+  "text": "その会社は、本社を空港近くのより大きなビルへ＿＿＿計画である。",
+  "choices": [
+   "和らげる",
+   "解放する",
+   "保持する",
+   "移転する"
+  ],
+  "explanation": ""
+ },
+ "p5-293": {
+  "text": "面接の間、その候補者はすべての質問に＿＿＿、そして丁寧に答えた。",
+  "choices": [
+   "自信を持って",
+   "自信のある（形容詞）",
+   "自信（名詞）",
+   "機密の"
+  ],
+  "explanation": ""
+ },
+ "p5-294": {
+  "text": "経費報告書は、払い戻しを受けるために毎月末までに＿＿＿。",
+  "choices": [
+   "提出する",
+   "提出されなければならない",
+   "提出している",
+   "提出する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-295": {
+  "text": "第3四半期に売上は伸びた＿＿＿、コスト増のため全体の利益は減少した。",
+  "choices": [
+   "にもかかわらず（前置詞）",
+   "ので",
+   "けれども（接続詞）",
+   "そのため"
+  ],
+  "explanation": ""
+ },
+ "p5-296": {
+  "text": "カーターさんは、今年の会社恒例ピクニックの企画を＿＿＿担当している。",
+  "choices": [
+   "〜のために",
+   "〜へ",
+   "〜と一緒に",
+   "〜を（in charge of）"
+  ],
+  "explanation": ""
+ },
+ "p5-297": {
+  "text": "停電の原因についての情報は＿＿＿しか得られなかった。",
+  "choices": [
+   "ほとんどない（不可算名詞用）",
+   "ほとんどない（可算名詞用）",
+   "多くの",
+   "いくつかの"
+  ],
+  "explanation": ""
+ },
+ "p5-298": {
+  "text": "部長がオフィスに到着する頃には、会議はすでに＿＿＿。",
+  "choices": [
+   "終わる",
+   "終わっていた（過去完了）",
+   "終わるだろう",
+   "終わっている"
+  ],
+  "explanation": ""
+ },
+ "p5-299": {
+  "text": "その仕事を任せるのではなく、マネージャーは＿＿＿対応することにした。",
+  "choices": [
+   "彼女を",
+   "彼女は",
+   "彼女自身で",
+   "彼女のもの"
+  ],
+  "explanation": ""
+ },
+ "p5-300": {
+  "text": "その小売業者は、家庭用品に＿＿＿価格を設定することで顧客を引きつけている。",
+  "choices": [
+   "競う（動詞）",
+   "競争（名詞）",
+   "競合他社（名詞）",
+   "競争力のある（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-301": {
+  "text": "土曜日に雨が降れば、屋外の式典は翌週末まで＿＿＿。",
+  "choices": [
+   "延期されるだろう",
+   "延期していただろう（仮定法）",
+   "延期した",
+   "延期している"
+  ],
+  "explanation": ""
+ },
+ "p5-302": {
+  "text": "何人かのスタッフが、新しいボランティアプログラムへの参加に＿＿＿関心を示した。",
+  "choices": [
+   "〜の上で",
+   "〜に（interest in）",
+   "〜で",
+   "〜のために"
+  ],
+  "explanation": ""
+ },
+ "p5-303": {
+  "text": "今週末に残業＿＿＿従業員は、来月追加の休暇を1日もらえる。",
+  "choices": [
+   "働いた",
+   "働く（原形）",
+   "働く（現在分詞）",
+   "働く（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-304": {
+  "text": "新しい在庫管理システムの＿＿＿には約3か月かかると見込まれている。",
+  "choices": [
+   "導入する（動詞）",
+   "導入された",
+   "導入している",
+   "導入（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-305": {
+  "text": "競争力のある給与に＿＿＿加えて、その職種では手厚い健康保険が提供される。",
+  "choices": [
+   "〜に加えて（In addition to）",
+   "〜の上で",
+   "〜で",
+   "〜によって"
+  ],
+  "explanation": ""
+ },
+ "p5-306": {
+  "text": "プレゼンの練習をすればするほど、＿＿＿なる。",
+  "choices": [
+   "効率的な",
+   "より効率的に",
+   "最も効率的な",
+   "効率（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-307": {
+  "text": "オフィスのプリンターが正常に動作しておらず、締め切り前に＿＿＿必要がある。",
+  "choices": [
+   "修理する（原形）",
+   "（誤った語形）",
+   "修理されること（動名詞）",
+   "修理する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-308": {
+  "text": "破損した商品を受け取った顧客は、ウェブサイトから苦情を＿＿＿ことができる。",
+  "choices": [
+   "する",
+   "取る",
+   "与える",
+   "申し立てる（file a complaint）"
+  ],
+  "explanation": ""
+ },
+ "p5-309": {
+  "text": "先月発行された＿＿＿年次報告書は、すべての部門で着実な成長を示している。",
+  "choices": [
+   "〜するもの（物を指す）",
+   "〜する人",
+   "〜を",
+   "〜の"
+  ],
+  "explanation": ""
+ },
+ "p5-310": {
+  "text": "当社のサポートチームは、問い合わせに1営業日以内に回答することに＿＿＿取り組んできた。",
+  "choices": [
+   "〜である（過去分詞）",
+   "常に",
+   "〜であること",
+   "〜である（原形）"
+  ],
+  "explanation": ""
+ },
+ "p6-155": {
+  "text": "空欄(155)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "その結果",
+   "たとえば",
+   "さらに"
+  ],
+  "explanation": ""
+ },
+ "p6-156": {
+  "text": "空欄(156)に最も適した文を選んでください。",
+  "choices": [
+   "図書館は80年以上前に地元の実業家によって設立されました。",
+   "部屋を予約するには、会員番号でログインして空いている時間帯を選ぶだけです。",
+   "多くの会員は1階のラウンジで新聞を読むのを楽しんでいます。",
+   "図書館は夏休み期間中、開館時間を延長します。"
+  ],
+  "explanation": ""
+ },
+ "p6-157": {
+  "text": "空欄(157)に最も適した語句を選んでください。",
+  "choices": [
+   "静かな",
+   "静けさ",
+   "静かに",
+   "より静かな"
+  ],
+  "explanation": ""
+ },
+ "p6-158": {
+  "text": "空欄(158)に最も適した語句を選んでください。",
+  "choices": [
+   "許可",
+   "割引",
+   "会員資格",
+   "手助け"
+  ],
+  "explanation": ""
+ },
+ "p6-159": {
+  "text": "空欄(159)に最も適した語句を選んでください。",
+  "choices": [
+   "特徴とする（三人称単数）",
+   "〜を特徴とする／含む",
+   "特徴とされた",
+   "特徴とする（原形）"
+  ],
+  "explanation": ""
+ },
+ "p6-160": {
+  "text": "空欄(160)に最も適した文を選んでください。",
+  "choices": [
+   "当社は年間を通して結婚式や誕生日パーティーのケータリングも行っています。",
+   "飲食業界は過去10年で大きく変化しました。",
+   "アレルギーのあるゲストがいらっしゃる場合、すべての料理をナッツや乳製品なしでご用意できます。",
+   "新鮮な野菜はバランスの取れた食事の重要な一部です。"
+  ],
+  "explanation": ""
+ },
+ "p6-161": {
+  "text": "空欄(161)に最も適した語句を選んでください。",
+  "choices": [
+   "〜にもかかわらず",
+   "〜でない限り",
+   "〜である一方",
+   "〜できるように"
+  ],
+  "explanation": ""
+ },
+ "p6-162": {
+  "text": "空欄(162)に最も適した語句を選んでください。",
+  "choices": [
+   "見積もり",
+   "領収書",
+   "申込書",
+   "予定表"
+  ],
+  "explanation": ""
+ },
+ "p6-163": {
+  "text": "空欄(163)に最も適した語句を選んでください。",
+  "choices": [
+   "〜にもかかわらず",
+   "〜のため",
+   "〜の間",
+   "〜でない限り"
+  ],
+  "explanation": ""
+ },
+ "p6-164": {
+  "text": "空欄(164)に最も適した文を選んでください。",
+  "choices": [
+   "水泳は国内で最も人気のある運動の一つです。",
+   "センターでは毎週火曜と木曜の夜にヨガクラスを開いています。",
+   "多くの会員はセンターが10年前に開設されたときに加入しました。",
+   "仮設エリアのロッカーは無料で利用できますが、鍵は各自でご持参ください。"
+  ],
+  "explanation": ""
+ },
+ "p6-165": {
+  "text": "空欄(165)に最も適した語句を選んでください。",
+  "choices": [
+   "事前に（in advance）",
+   "返却",
+   "詳細",
+   "公共の"
+  ],
+  "explanation": ""
+ },
+ "p6-166": {
+  "text": "空欄(166)に最も適した語句を選んでください。",
+  "choices": [
+   "辛抱強い／患者",
+   "忍耐／ご理解",
+   "辛抱強く",
+   "患者たち"
+  ],
+  "explanation": ""
+ },
+ "p6-167": {
+  "text": "空欄(167)に最も適した語句を選んでください。",
+  "choices": [
+   "対照的に",
+   "一方で",
+   "たとえば",
+   "したがって"
+  ],
+  "explanation": ""
+ },
+ "p6-168": {
+  "text": "空欄(168)に最も適した文を選んでください。",
+  "choices": [
+   "点検で問題が見つかった場合は、ヒーターを無料で修理または交換いたします。",
+   "電気ヒーターは部屋から部屋へ移動しやすいため人気があります。",
+   "当社は来春、市内中心部に新しいショールームを開く予定です。",
+   "多くのお客様が当社の新しいエアコンのラインについてお問い合わせになっています。"
+  ],
+  "explanation": ""
+ },
+ "p6-169": {
+  "text": "空欄(169)に最も適した語句を選んでください。",
+  "choices": [
+   "便利さ",
+   "都合のよい",
+   "便利に",
+   "召集する"
+  ],
+  "explanation": ""
+ },
+ "p6-170": {
+  "text": "空欄(170)に最も適した語句を選んでください。",
+  "choices": [
+   "招待状",
+   "お知らせ",
+   "ご不便",
+   "機会"
+  ],
+  "explanation": ""
+ },
+ "p7-345": {
+  "text": "この通知の目的は何ですか。",
+  "choices": [
+   "一時的なエレベーターの停止と代替手段を発表すること",
+   "新しい受付サービスを紹介すること",
+   "ビルの保守スタッフを募集すること",
+   "オフィススペースの借り方を説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-346": {
+  "text": "大きな荷物のために貨物用エレベーターはいつ使えますか。",
+  "choices": [
+   "昼休みの間だけ",
+   "早朝と夕方早い時間",
+   "予約なしでいつでも",
+   "3月16日（月）だけ"
+  ],
+  "explanation": ""
+ },
+ "p7-347": {
+  "text": "通知に述べられていないのはどれですか。",
+  "choices": [
+   "エレベーターCは運行を続ける",
+   "階段は通常どおり開いている",
+   "すべてのエレベーターが終日閉まる",
+   "入居者は余分に時間を見ておくべきである"
+  ],
+  "explanation": ""
+ },
+ "p7-348": {
+  "text": "通常料金を払う場合と比べて、3月20日までに申し込むといくら節約できますか。",
+  "choices": [
+   "20ドル",
+   "24ドル",
+   "30ドル",
+   "36ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-349": {
+  "text": "修了証を受け取るために受講者は何をしなければなりませんか。",
+  "choices": [
+   "少なくとも5回のレッスンに出席し、最終プロジェクトを提出すること",
+   "編集ソフトを購入すること",
+   "すべてのライブレッスンに直接出席すること",
+   "筆記試験に合格すること"
+  ],
+  "explanation": ""
+ },
+ "p7-350": {
+  "text": "この講座について何が推測できますか。",
+  "choices": [
+   "プロの写真家向けである",
+   "編集経験のない人でも参加できる",
+   "レッスンは平日の朝だけ行われる",
+   "受講者は自分のカメラをスタジオに持参しなければならない"
+  ],
+  "explanation": ""
+ },
+ "p7-351": {
+  "text": "なぜこのメールがDoyleさんに送られましたか。",
+  "choices": [
+   "椅子100脚すべてが納品されたことを確認するため",
+   "今後の注文の割引を提案するため",
+   "遅延を謝罪し、変更後の納品日程を伝えるため",
+   "オフィスの住所変更を依頼するため"
+  ],
+  "explanation": ""
+ },
+ "p7-352": {
+  "text": "納品遅延の原因は何でしたか。",
+  "choices": [
+   "配送トラックの問題",
+   "顧客のオフィス付近の悪天候",
+   "注文番号の間違い",
+   "工場での部品不足"
+  ],
+  "explanation": ""
+ },
+ "p7-353": {
+  "text": "メールから何が推測できますか。",
+  "choices": [
+   "Doyleさんは配送料を払う必要がない",
+   "椅子はすべて3月25日に届く",
+   "Doyleさんのオフィスはすでに開業している",
+   "注文はキャンセルされた"
+  ],
+  "explanation": ""
+ },
+ "p7-354": {
+  "text": "店長によると、何が店の成長に貢献しましたか。",
+  "choices": [
+   "スーパーマーケットより低い価格",
+   "商品の品揃え拡大と料理の実演",
+   "新しい駐車場",
+   "遠方の都市へのオンライン販売"
+  ],
+  "explanation": ""
+ },
+ "p7-355": {
+  "text": "店に供給する農家の数は何人増えましたか。",
+  "choices": [
+   "10人",
+   "28人",
+   "13人",
+   "48人"
+  ],
+  "explanation": ""
+ },
+ "p7-356": {
+  "text": "店の日曜日の朝について何が推測できますか。",
+  "choices": [
+   "店は日曜日に閉まっている",
+   "日曜日は農家だけが入れる",
+   "料理の実演は日曜日だけ行われる",
+   "特に混雑する時間帯になっている"
+  ],
+  "explanation": ""
+ },
+ "p7-357": {
+  "text": "大人が月額払いではなく年間会員を選ぶと、1年でいくら節約できますか。",
+  "choices": [
+   "90ドル",
+   "45ドル",
+   "120ドル",
+   "450ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-358": {
+  "text": "次のうち体育館のルールでないのはどれですか。",
+  "choices": [
+   "利用者はタオルを持参しなければならない",
+   "会員はすべての器具を事前に予約しなければならない",
+   "12歳未満の子どもは大人と一緒でなければならない",
+   "利用者は使用後に器具を拭かなければならない"
+  ],
+  "explanation": ""
+ },
+ "p7-359": {
+  "text": "ゲストパスについて何と述べられていますか。",
+  "choices": [
+   "ゲストは無料で利用できる",
+   "各会員は無制限にゲストを連れてこられる",
+   "会員は月に最大2人のゲストを連れてこられる",
+   "ゲストパスはオンラインでのみ販売される"
+  ],
+  "explanation": ""
+ },
+ "p7-360": {
+  "text": "倉庫スタッフは何をしますか。",
+  "choices": [
+   "顧客へ配送トラックを運転すること",
+   "会社のウェブサイトをデザインすること",
+   "求職者に面接すること",
+   "注文品を取り分け、梱包し、ラベルを貼ること"
+  ],
+  "explanation": ""
+ },
+ "p7-361": {
+  "text": "応募者に求められていないのは何ですか。",
+  "choices": [
+   "すでにフォークリフト免許を持っていること",
+   "最大25キログラムの箱を持ち上げられること",
+   "チームの一員として働くこと",
+   "5月2日までに履歴書を送ること"
+  ],
+  "explanation": ""
+ },
+ "p7-362": {
+  "text": "健康保険はいつから始まりますか。",
+  "choices": [
+   "勤務初日から",
+   "雇用後3か月が経ってから",
+   "雇用後1年が経ってから",
+   "残業期間中だけ"
+  ],
+  "explanation": ""
+ },
+ "p7-363": {
+  "text": "このお知らせの目的は何ですか。",
+  "choices": [
+   "図書館の開館時間の変更を発表すること",
+   "図書館スタッフを募集すること",
+   "新しい電子書籍貸出サービスを紹介すること",
+   "電子書籍の買い方を説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-364": {
+  "text": "図書カード所持者は一度に何冊の電子書籍を借りられますか。",
+  "choices": [
+   "1冊",
+   "2冊",
+   "14冊",
+   "5冊"
+  ],
+  "explanation": ""
+ },
+ "p7-365": {
+  "text": "電子書籍の延滞料金について何が推測できますか。",
+  "choices": [
+   "借りた人は請求されない",
+   "印刷された本より高い",
+   "ヘルプデスクで払わなければならない",
+   "14日後に適用される"
+  ],
+  "explanation": ""
+ },
+ "p7-366": {
+  "text": "会員は、2回のフル点検を別々に払う場合と比べて、いくら節約できますか。",
+  "choices": [
+   "15ドル",
+   "30ドル",
+   "45ドル",
+   "75ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-367": {
+  "text": "会員向けの優先サービスとはどういう意味ですか。",
+  "choices": [
+   "会員が店で待っている間に修理される",
+   "会員は無料のレンタル自転車を使える",
+   "ほとんどの修理が48時間以内に完了する",
+   "会員は交換部品を無料で受け取る"
+  ],
+  "explanation": ""
+ },
+ "p7-368": {
+  "text": "年間メンテナンスプランに含まれていないのは何ですか。",
+  "choices": [
+   "2回のフル点検",
+   "点検間の無料のブレーキ調整",
+   "交換部品の割引",
+   "交換部品そのものの費用"
+  ],
+  "explanation": ""
+ },
+ "p7-369": {
+  "text": "このメモの主な目的は何ですか。",
+  "choices": [
+   "新しいコンピューターシステムを発表すること",
+   "新しいヘルプデスクのスタッフを紹介すること",
+   "従業員に期限までにパスワードを変更するよう伝えること",
+   "会社ポータルの使い方を説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-370": {
+  "text": "従業員はいつまでにパスワードを変更しなければなりませんか。",
+  "choices": [
+   "1月15日",
+   "1月5日",
+   "1月20日",
+   "1月31日"
+  ],
+  "explanation": ""
+ },
+ "p7-371": {
+  "text": "新しいパスワードについて述べられていないのは何ですか。",
+  "choices": [
+   "少なくとも12文字の長さでなければならない",
+   "直近3つのパスワードのいずれでもあってはならない",
+   "会社ポータルから変更できる",
+   "少なくとも1つの記号を含まなければならない"
+  ],
+  "explanation": ""
+ },
+ "p7-372": {
+  "text": "犬の1泊の宿泊はいくらですか。",
+  "choices": [
+   "20ドル",
+   "35ドル",
+   "25ドル",
+   "45ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-373": {
+  "text": "ペットホテルのすべての宿泊に含まれているのは何ですか。",
+  "choices": [
+   "グルーミングサービス",
+   "無料の健康チェック",
+   "ホテルまでの送迎",
+   "犬の1日2回の散歩"
+  ],
+  "explanation": ""
+ },
+ "p7-374": {
+  "text": "同じ家族の犬2匹が一緒に泊まる場合、1泊あたりいくらかかりますか。",
+  "choices": [
+   "63ドル",
+   "70ドル",
+   "56ドル",
+   "60ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-375": {
+  "text": "12番路線はいつ運行を開始しましたか。",
+  "choices": [
+   "3月1日",
+   "3月15日",
+   "4月1日",
+   "4月15日"
+  ],
+  "explanation": ""
+ },
+ "p7-376": {
+  "text": "週末、バスはどのくらいの頻度で運行しますか。",
+  "choices": [
+   "15分ごと",
+   "30分ごと",
+   "1時間ごと",
+   "1日2回"
+  ],
+  "explanation": ""
+ },
+ "p7-377": {
+  "text": "地元の人々は新しいバス路線にどのように反応していますか。",
+  "choices": [
+   "歓迎している",
+   "運賃について苦情を言っている",
+   "廃止を求めている",
+   "まだ利用していない"
+  ],
+  "explanation": ""
+ },
+ "p7-378": {
+  "text": "Bennettさんの会議は何時に始まりますか。",
+  "choices": [
+   "午後1時45分",
+   "午後12時",
+   "午後4時",
+   "午後2時"
+  ],
+  "explanation": ""
+ },
+ "p7-379": {
+  "text": "会議室Bに含まれると述べられていないのは何ですか。",
+  "choices": [
+   "プロジェクター",
+   "ビデオ会議用機器",
+   "ホワイトボード",
+   "無料Wi-Fi"
+  ],
+  "explanation": ""
+ },
+ "p7-380": {
+  "text": "ケータリングを希望する場合、Bennettさんはいつまでに注文しなければなりませんか。",
+  "choices": [
+   "5月8日",
+   "5月9日",
+   "5月7日",
+   "5月1日"
+  ],
+  "explanation": ""
+ },
+ "p7-381": {
+  "text": "この通知の目的は何ですか。",
+  "choices": [
+   "住民にロビーの改修工事を知らせること",
+   "管理会社の変更を発表すること",
+   "住民を会議に招待すること",
+   "エレベーターの新しいルールを説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-382": {
+  "text": "平日、騒音の出る作業はどの時間帯に行われますか。",
+  "choices": [
+   "午前8時から正午までだけ",
+   "休憩なしで午前9時から午後5時まで",
+   "午後1時から午後6時までだけ",
+   "午前9時から正午までと午後1時から午後4時まで"
+  ],
+  "explanation": ""
+ },
+ "p7-383": {
+  "text": "改修期間中の週末、住民は何を期待できますか。",
+  "choices": [
+   "正面入口が閉鎖される",
+   "改修作業は行われない",
+   "エレベーターが運行しない",
+   "騒音の出る作業が一日中続く"
+  ],
+  "explanation": ""
+ },
+ "p7-384": {
+  "text": "Kimさんのパーティーの総額はいくらになりますか。",
+  "choices": [
+   "1,440ドル",
+   "1,760ドル",
+   "1,920ドル",
+   "2,040ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-385": {
+  "text": "Kimさんのグループの個室について何が推測できますか。",
+  "choices": [
+   "無料で提供される",
+   "追加で100ドルかかる",
+   "グループには小さすぎる",
+   "1か月前に予約しなければならない"
+  ],
+  "explanation": ""
+ },
+ "p7-386": {
+  "text": "宴会プランの最小グループ人数は何人ですか。",
+  "choices": [
+   "10人",
+   "15人",
+   "30人",
+   "20人"
+  ],
+  "explanation": ""
+ },
+ "p7-387": {
+  "text": "なぜKimさんはレストランにメールを書きましたか。",
+  "choices": [
+   "以前の予約をキャンセルするため",
+   "計画中の会社のパーティーについて尋ねるため",
+   "食事について苦情を言うため",
+   "仕事に応募するため"
+  ],
+  "explanation": ""
+ },
+ "p7-388": {
+  "text": "宴会プランの情報に述べられていないのは何ですか。",
+  "choices": [
+   "スタンダードプランの価格",
+   "ソフトドリンクが含まれていること",
+   "マイクが利用できるかどうか",
+   "どのくらい前に予約すべきか"
+  ],
+  "explanation": ""
+ },
+ "p7-389": {
+  "text": "ツアー参加者はどこに集合するよう求められていますか。",
+  "choices": [
+   "中央駅の東口",
+   "市立博物館",
+   "湖畔のレストラン",
+   "Blue Trail Travelのオフィス"
+  ],
+  "explanation": ""
+ },
+ "p7-390": {
+  "text": "Fordさんが5月14日に2席ともキャンセルした場合、キャンセル料の合計はいくらになりますか。",
+  "choices": [
+   "料金はかからない",
+   "37.50ドル",
+   "150ドル",
+   "75ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-391": {
+  "text": "参加者はツアーに何を持ってくるよう求められていますか。",
+  "choices": [
+   "お弁当",
+   "歩きやすい靴と水筒",
+   "水着とタオル",
+   "湖周辺の地図"
+  ],
+  "explanation": ""
+ },
+ "p7-392": {
+  "text": "なぜFordさんはBlue Trail Travelにメールを書きましたか。",
+  "choices": [
+   "予約をキャンセルするため",
+   "返金を求めるため",
+   "昼食と集合場所について要望を伝えるため",
+   "さらに2人分の席を予約するため"
+  ],
+  "explanation": ""
+ },
+ "p7-393": {
+  "text": "なぜFordさんは夫が肉を食べないと述べていますか。",
+  "choices": [
+   "夫は昼食を完全に抜きたいため",
+   "夫は自分の食べ物を持ってきたいため",
+   "夫は湖の魚にアレルギーがあるため",
+   "昼食がツアー料金に含まれているため、ベジタリアンの選択肢が欲しいため"
+  ],
+  "explanation": ""
+ },
+ "p7-394": {
+  "text": "なぜセミナーの日程が変更されましたか。",
+  "choices": [
+   "当初の日程では会場が利用できないため",
+   "登録者が少なすぎたため",
+   "講師が病気になったため",
+   "昼食を手配できなかったため"
+  ],
+  "explanation": ""
+ },
+ "p7-395": {
+  "text": "Mooreさんの従業員の総額が240ドルではなく200ドルなのはなぜですか。",
+  "choices": [
+   "彼らには昼食が含まれていないため",
+   "1人の従業員が割引を受けたため",
+   "早割の期限前に登録したため",
+   "日程変更で料金が下がったため"
+  ],
+  "explanation": ""
+ },
+ "p7-396": {
+  "text": "Mooreさんの登録後、セミナーの空席はいくつ残っていますか。",
+  "choices": [
+   "0席",
+   "2席",
+   "28席",
+   "30席"
+  ],
+  "explanation": ""
+ },
+ "p7-397": {
+  "text": "6月17日が従業員の都合に合わない場合、Mooreさんは何をすべきですか。",
+  "choices": [
+   "全額返金のために5月23日までにBrightpath Trainingに連絡する",
+   "代わりに別の従業員を送る",
+   "日程変更のために追加料金を支払う",
+   "7月の次のセミナーを待つ"
+  ],
+  "explanation": ""
+ },
+ "p7-398": {
+  "text": "セミナー会場について何が推測できますか。",
+  "choices": [
+   "車椅子利用者は到達できない",
+   "Brightpath Trainingのオフィス内にある",
+   "追加料金で昼食を提供する",
+   "車椅子利用者を受け入れられる"
+  ],
+  "explanation": ""
+ },
+ "p5-311": {
+  "text": "その博物館は、週末に12歳未満の子どもに無料の＿＿＿を提供している。",
+  "choices": [
+   "入場させる（動詞）",
+   "入場させた",
+   "入場（名詞）",
+   "認められる（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-312": {
+  "text": "月曜日から作業を始められるよう、署名済みの契約書を金曜日の午後＿＿＿返送してください。",
+  "choices": [
+   "までに",
+   "までずっと",
+   "以来",
+   "の間に"
+  ],
+  "explanation": ""
+ },
+ "p5-313": {
+  "text": "来月末までには、工事チームはロビーの改修を＿＿＿だろう。",
+  "choices": [
+   "完了する（原形）",
+   "完了した（現在完了）",
+   "完了している",
+   "完了しているだろう（未来完了）"
+  ],
+  "explanation": ""
+ },
+ "p5-314": {
+  "text": "新しい倉庫は、この冬に予想される追加の在庫を＿＿＿のに十分な広さがある。",
+  "choices": [
+   "割り当てる",
+   "収容する",
+   "蓄積する",
+   "同行する"
+  ],
+  "explanation": ""
+ },
+ "p5-315": {
+  "text": "訪問者は、保護メガネを着用して＿＿＿実験室に入ることはできない。",
+  "choices": [
+   "いるので",
+   "いなければ",
+   "いれば",
+   "いる間に"
+  ],
+  "explanation": ""
+ },
+ "p5-316": {
+  "text": "ワークショップの参加者は全員、＿＿＿ノートパソコンを持参してください。",
+  "choices": [
+   "彼らを",
+   "彼らのもの",
+   "彼ら自身",
+   "彼らの"
+  ],
+  "explanation": ""
+ },
+ "p5-317": {
+  "text": "すべての支店の中で、名古屋支店は昨年＿＿＿売上成長を記録した。",
+  "choices": [
+   "最も高い",
+   "より高い",
+   "高い",
+   "高く"
+  ],
+  "explanation": ""
+ },
+ "p5-318": {
+  "text": "訪問者はギャラリー内で写真を＿＿＿ようお願いされています。",
+  "choices": [
+   "撮る（原形）",
+   "撮ること",
+   "撮らない（不定詞）",
+   "撮られた"
+  ],
+  "explanation": ""
+ },
+ "p5-319": {
+  "text": "顧客は3月1日までに登録することで、早期割引を＿＿＿利用できる。",
+  "choices": [
+   "〜を（take advantage of）",
+   "〜から",
+   "〜と一緒に",
+   "〜のために"
+  ],
+  "explanation": ""
+ },
+ "p5-320": {
+  "text": "安全に関する指示は、誰もが理解できるよう＿＿＿言葉で書かれていた。",
+  "choices": [
+   "明確さ（名詞）",
+   "明確に（副詞）",
+   "明確な（形容詞）",
+   "明確にする（動詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-321": {
+  "text": "毎年見本市が開催される＿＿＿コンベンションセンターは、最大5,000人を収容できる。",
+  "choices": [
+   "〜するもの",
+   "〜する場所で",
+   "〜の",
+   "〜するとき"
+  ],
+  "explanation": ""
+ },
+ "p5-322": {
+  "text": "来週の研修であなたに＿＿＿ことを楽しみにしています。",
+  "choices": [
+   "会う（原形）",
+   "会うために",
+   "会った",
+   "会うこと（動名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-323": {
+  "text": "この会議室が使用中なら、3階の＿＿＿部屋を使うことができる。",
+  "choices": [
+   "他の（単独では使えない）",
+   "お互い",
+   "他のもの（複数）",
+   "もう一つの"
+  ],
+  "explanation": ""
+ },
+ "p5-324": {
+  "text": "マネージャーもアシスタントたちも、今日の午後は質問に答えることが＿＿＿。",
+  "choices": [
+   "である（単数）",
+   "である（複数）",
+   "であった（単数）",
+   "である（原形）"
+  ],
+  "explanation": ""
+ },
+ "p5-325": {
+  "text": "そのホテルは、空港とホテルの間で宿泊客を＿＿＿無料シャトルサービスを提供している。",
+  "choices": [
+   "輸送する（原形）",
+   "輸送（名詞）",
+   "輸送する（現在分詞）",
+   "輸送する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-326": {
+  "text": "大雪のため、主催者はワークショップを翌週まで＿＿＿ことに決めた。",
+  "choices": [
+   "延期する",
+   "宣伝する",
+   "防ぐ",
+   "提供する"
+  ],
+  "explanation": ""
+ },
+ "p5-327": {
+  "text": "その会議室は、80人が快適に座れる＿＿＿広さがある。",
+  "choices": [
+   "あまりに",
+   "十分に",
+   "とても",
+   "それほど"
+  ],
+  "explanation": ""
+ },
+ "p5-328": {
+  "text": "その報告書には財務チームだけがアクセスできた数字が含まれているので、そのチームによって作成されたに＿＿＿。",
+  "choices": [
+   "違いない",
+   "むしろ〜したい",
+   "〜した方がよい",
+   "以前は〜だった"
+  ],
+  "explanation": ""
+ },
+ "p5-329": {
+  "text": "私たちは昨日の午後に、オフィスのエアコンを＿＿＿もらった。",
+  "choices": [
+   "修理する（原形）",
+   "修理している",
+   "修理する（三人称単数）",
+   "修理して（過去分詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-330": {
+  "text": "受付デスクがどこに＿＿＿教えていただけますか。",
+  "choices": [
+   "（誤った語順）",
+   "（誤った語形）",
+   "あるか",
+   "（誤った語順）"
+  ],
+  "explanation": ""
+ },
+ "p5-331": {
+  "text": "その職務には、電話応対、会議の調整、そして週次報告書の＿＿＿が含まれる。",
+  "choices": [
+   "作成する（原形）",
+   "作成した",
+   "作成すること（動名詞）",
+   "作成（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-332": {
+  "text": "その会社は＿＿＿福岡に新しい支店を開設した。",
+  "choices": [
+   "最近の（形容詞）",
+   "新しさ（名詞）",
+   "より最近の",
+   "最近（副詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-333": {
+  "text": "その職種への多くの応募者＿＿＿、リーさんが豊富な経験により選ばれた。",
+  "choices": [
+   "の中で",
+   "の間で",
+   "の内部で",
+   "を横切って"
+  ],
+  "explanation": ""
+ },
+ "p5-334": {
+  "text": "委員会は、すべての提案を検討した後に決定を＿＿＿だろう。",
+  "choices": [
+   "する",
+   "下す（make a decision）",
+   "与える",
+   "置く"
+  ],
+  "explanation": ""
+ },
+ "p5-335": {
+  "text": "新しいシステムは導入費用が高い。＿＿＿、長い目で見れば会社に多くの時間を節約させるだろう。",
+  "choices": [
+   "それにもかかわらず",
+   "そのため",
+   "例えば",
+   "同様に"
+  ],
+  "explanation": ""
+ },
+ "p5-336": {
+  "text": "もっと早くオフィスを出ていれば、帰りの最終電車に＿＿＿だろう。",
+  "choices": [
+   "乗るだろう",
+   "乗れただろう",
+   "乗る",
+   "乗っていた"
+  ],
+  "explanation": ""
+ },
+ "p5-337": {
+  "text": "そのソフトウェアは、コンピューター経験の少ない従業員にとっても＿＿＿簡単だ。",
+  "choices": [
+   "使う（原形）",
+   "使うこと",
+   "使った",
+   "使うのが（不定詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-338": {
+  "text": "そのプレゼンテーションはあまりに＿＿＿ので、何人かの参加者がスマートフォンを確認し始めた。",
+  "choices": [
+   "退屈した（感情）",
+   "退屈させる（動詞）",
+   "退屈な（性質）",
+   "退屈（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-339": {
+  "text": "請求書は処理のため、＿＿＿経理部門へ直接送ってください。",
+  "choices": [
+   "ある（不定冠詞）",
+   "その（定冠詞）",
+   "ある（不定冠詞）",
+   "いくらかの"
+  ],
+  "explanation": ""
+ },
+ "p5-340": {
+  "text": "＿＿＿従業員は、建物内にいる間、身分証明バッジを着用しなければならない。",
+  "choices": [
+   "すべての（単数名詞と）",
+   "すべての（複数名詞と）",
+   "ほとんどの（複数名詞と）",
+   "いくつかの（複数名詞と）"
+  ],
+  "explanation": ""
+ },
+ "p6-171": {
+  "text": "空欄(171)に最も適した語句を選んでください。",
+  "choices": [
+   "その結果",
+   "対照的に",
+   "たとえば",
+   "一方で"
+  ],
+  "explanation": ""
+ },
+ "p6-172": {
+  "text": "空欄(172)に最も適した文を選んでください。",
+  "choices": [
+   "会社は1998年に2人の大学時代の友人によって設立されました。",
+   "移転の間も、電話番号とメールアドレスは変わりません。",
+   "多くの従業員は昼休みに川沿いをジョギングするのを楽しんでいます。",
+   "ハーバービジネスタワーは著名な建築家によって設計されました。"
+  ],
+  "explanation": ""
+ },
+ "p6-173": {
+  "text": "空欄(173)に最も適した語句を選んでください。",
+  "choices": [
+   "便利な",
+   "便利さ",
+   "便利に（conveniently）",
+   "（誤った語形）conveniencing"
+  ],
+  "explanation": ""
+ },
+ "p6-174": {
+  "text": "空欄(174)に最も適した語句を選んでください。",
+  "choices": [
+   "予約された",
+   "請求された",
+   "共有された",
+   "割り当てられる"
+  ],
+  "explanation": ""
+ },
+ "p6-175": {
+  "text": "空欄(175)に最も適した語句を選んでください。",
+  "choices": [
+   "獲得する",
+   "獲得された（points earned＝獲得したポイント）",
+   "獲得している",
+   "獲得する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-176": {
+  "text": "空欄(176)に最も適した語句を選んでください。",
+  "choices": [
+   "したがって",
+   "さらに",
+   "しかしながら",
+   "たとえば"
+  ],
+  "explanation": ""
+ },
+ "p6-177": {
+  "text": "空欄(177)に最も適した文を選んでください。",
+  "choices": [
+   "当社のビーチリゾートは夏に家族連れに人気です。",
+   "ホテル業界は過去10年で着実に成長してきました。",
+   "朝食は午前6時30分からメインのレストランで提供されます。",
+   "4月30日までに予約する会員は、現在のレートでポイントを利用できます。"
+  ],
+  "explanation": ""
+ },
+ "p6-178": {
+  "text": "空欄(178)に最も適した語句を選んでください。",
+  "choices": [
+   "忠誠・ご愛顧",
+   "手荷物",
+   "予約",
+   "出発"
+  ],
+  "explanation": ""
+ },
+ "p6-179": {
+  "text": "空欄(179)に最も適した語句を選んでください。",
+  "choices": [
+   "〜できるように",
+   "〜だから",
+   "しかし（but）",
+   "〜でない限り"
+  ],
+  "explanation": ""
+ },
+ "p6-180": {
+  "text": "空欄(180)に最も適した文を選んでください。",
+  "choices": [
+   "コミュニティセンターは特別なイベントのためにホールも貸し出しています。",
+   "昨年、センターは創立30周年を迎えました。",
+   "プログラムの子どもたちは6歳から12歳までです。",
+   "オリエンテーションは3月25日の夕方に開催されます。"
+  ],
+  "explanation": ""
+ },
+ "p6-181": {
+  "text": "空欄(181)に最も適した語句を選んでください。",
+  "choices": [
+   "払い戻される・支給される",
+   "配達される",
+   "依頼される",
+   "比較される"
+  ],
+  "explanation": ""
+ },
+ "p6-182": {
+  "text": "空欄(182)に最も適した語句を選んでください。",
+  "choices": [
+   "成功",
+   "選考に通った（successful applicants）",
+   "成功する",
+   "首尾よく"
+  ],
+  "explanation": ""
+ },
+ "p6-183": {
+  "text": "空欄(183)に最も適した語句を選んでください。",
+  "choices": [
+   "〜にもかかわらず",
+   "〜のため",
+   "〜に加えて",
+   "〜を除いて（except on weekends）"
+  ],
+  "explanation": ""
+ },
+ "p6-184": {
+  "text": "空欄(184)に最も適した文を選んでください。",
+  "choices": [
+   "注文が倉庫を出発次第、追跡番号をメールでお送りします。",
+   "当社の店舗は祝日も含め週7日営業しています。",
+   "ハイキングブーツは足が少し大きくなる午後に試し履きすべきです。",
+   "会社は毎年、地元のトレイルランニングイベントをいくつか後援しています。"
+  ],
+  "explanation": ""
+ },
+ "p6-185": {
+  "text": "空欄(185)に最も適した語句を選んでください。",
+  "choices": [
+   "出席した",
+   "適用される・加算される",
+   "手配された",
+   "承認された"
+  ],
+  "explanation": ""
+ },
+ "p6-186": {
+  "text": "空欄(186)に最も適した語句を選んでください。",
+  "choices": [
+   "推定する／見積もり",
+   "推定している",
+   "推定された（estimated period＝予定された期間）",
+   "推定（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p7-399": {
+  "text": "この広告の目的は何ですか。",
+  "choices": [
+   "コーヒー豆の定期便サービスを宣伝すること",
+   "コーヒーショップの開店を発表すること",
+   "コーヒー焙煎所のスタッフを募集すること",
+   "コーヒーメーカーの修理方法を説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-400": {
+  "text": "送料を含め、1袋ずつ2回注文する場合と比べて、2袋入りボックスを1つ注文するといくら節約できますか。",
+  "choices": [
+   "8ドル",
+   "12ドル",
+   "16ドル",
+   "20ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-401": {
+  "text": "発送日前に、定期購入者は何ができますか。",
+  "choices": [
+   "開封した袋を返品して返金を受ける",
+   "毎日豆を配達してもらう",
+   "無料で定期便を一時停止または解約する",
+   "プランの価格を変更する"
+  ],
+  "explanation": ""
+ },
+ "p7-402": {
+  "text": "月額許可証の所持者は、新料金では旧料金と比べて1年間でいくら多く払いますか。",
+  "choices": [
+   "15ドル",
+   "90ドル",
+   "105ドル",
+   "180ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-403": {
+  "text": "新しい駐車料金はいつから適用されますか。",
+  "choices": [
+   "5月1日から",
+   "4月25日から",
+   "6月から",
+   "週末だけ"
+  ],
+  "explanation": ""
+ },
+ "p7-404": {
+  "text": "次のうち、変わらないのはどれですか。",
+  "choices": [
+   "月額許可証の料金",
+   "週末の定額料金",
+   "時間料金",
+   "6月以降に許可証所持者が払う料金"
+  ],
+  "explanation": ""
+ },
+ "p7-405": {
+  "text": "このメールの目的は何ですか。",
+  "choices": [
+   "新しい歯科治療を宣伝すること",
+   "Bennettさんに請求書の支払いを求めること",
+   "Bennettさんの歯科予約を確認すること",
+   "医院の診療時間の変更を発表すること"
+  ],
+  "explanation": ""
+ },
+ "p7-406": {
+  "text": "Bennettさんは予約に何を持ってくるよう求められていますか。",
+  "choices": [
+   "記入済みの健康問診票",
+   "駐車料金",
+   "薬のリスト",
+   "保険証"
+  ],
+  "explanation": ""
+ },
+ "p7-407": {
+  "text": "予約に行けない場合、Bennettさんはどうすべきですか。",
+  "choices": [
+   "少なくとも24時間前に医院に連絡する",
+   "別の日に15分早く到着する",
+   "事前に25ドルの料金を払う",
+   "保険証をメールで送る"
+  ],
+  "explanation": ""
+ },
+ "p7-408": {
+  "text": "ボランティアには何が提供されますか。",
+  "choices": [
+   "履きやすい靴と帽子",
+   "手袋、ゴミ袋、飲料水",
+   "コミュニティセンターでの昼食",
+   "川までの交通手段"
+  ],
+  "explanation": ""
+ },
+ "p7-409": {
+  "text": "清掃活動への登録はいつまでにするよう求められていますか。",
+  "choices": [
+   "4月12日まで",
+   "4月19日まで",
+   "4月9日まで",
+   "4月12日の正午まで"
+  ],
+  "explanation": ""
+ },
+ "p7-410": {
+  "text": "4月12日に大雨が降ったらどうなりますか。",
+  "choices": [
+   "清掃はその年中止される",
+   "ボランティアは屋内で作業する",
+   "大人だけが参加を許される",
+   "清掃は1週間後に行われる"
+  ],
+  "explanation": ""
+ },
+ "p7-411": {
+  "text": "プレミアムプランの1レッスンあたりの費用はいくらですか。",
+  "choices": [
+   "8ドル",
+   "9ドル",
+   "10ドル",
+   "12ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-412": {
+  "text": "各レッスンは何分間ですか。",
+  "choices": [
+   "15分",
+   "25分",
+   "40分",
+   "60分"
+  ],
+  "explanation": ""
+ },
+ "p7-413": {
+  "text": "次のうち、TalkBridge Onlineについて述べられていないのはどれですか。",
+  "choices": [
+   "新しい生徒は無料体験レッスンを受けられる",
+   "プランはいつでも解約できる",
+   "未使用レッスンはどのプランでも繰り越せる",
+   "入会金はかからない"
+  ],
+  "explanation": ""
+ },
+ "p7-414": {
+  "text": "ホテルでは朝食はいつ提供されますか。",
+  "choices": [
+   "午前6時から9時まで",
+   "午前7時から9時まで",
+   "午前8時から10時まで",
+   "午前7時から10時まで"
+  ],
+  "explanation": ""
+ },
+ "p7-415": {
+  "text": "チェックインの際、Carterさんは何を提示しなければなりませんか。",
+  "choices": [
+   "顔写真付き身分証と予約に使ったクレジットカード",
+   "メールの印刷物とパスポート",
+   "駐車と朝食の料金",
+   "会員証と顔写真付き身分証"
+  ],
+  "explanation": ""
+ },
+ "p7-416": {
+  "text": "夜遅くにホテルに到着することについて、何が推測できますか。",
+  "choices": [
+   "Carterさんは事前にホテルへ電話しなければならない",
+   "フロントデスクに常にスタッフがいるので問題ない",
+   "チェックインは翌朝まで延期される",
+   "追加料金が請求される"
+  ],
+  "explanation": ""
+ },
+ "p7-417": {
+  "text": "このお知らせの目的は何ですか。",
+  "choices": [
+   "図書館の新しい開館時間を発表すること",
+   "小説の本を販売すること",
+   "読書会への参加を呼びかけること",
+   "フロントデスクのボランティアを募集すること"
+  ],
+  "explanation": ""
+ },
+ "p7-418": {
+  "text": "読書会はいつ開かれますか。",
+  "choices": [
+   "毎週木曜日の朝",
+   "毎月第1金曜日",
+   "6月5日だけ",
+   "毎月第1木曜日の夜"
+  ],
+  "explanation": ""
+ },
+ "p7-419": {
+  "text": "会員は6月の会合用の本をどうやって入手できますか。",
+  "choices": [
+   "フロントデスクで借りる",
+   "会議室で買う",
+   "電話で注文する",
+   "図書館のウェブサイトからダウンロードする"
+  ],
+  "explanation": ""
+ },
+ "p7-420": {
+  "text": "土曜日にワンルームの基本サービスを利用するといくらかかりますか。",
+  "choices": [
+   "450ドル",
+   "495ドル",
+   "540ドル",
+   "780ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-421": {
+  "text": "会社は引っ越し日前に何を無料で届けますか。",
+  "choices": [
+   "梱包スタッフ",
+   "保険の書類",
+   "引っ越し用の箱",
+   "ビデオカメラ"
+  ],
+  "explanation": ""
+ },
+ "p7-422": {
+  "text": "広告に述べられていないサービスはどれですか。",
+  "choices": [
+   "ビデオ通話による無料見積もり",
+   "壊れやすい物の梱包の手伝い",
+   "荷物に対する基本保険",
+   "顧客の旧居の清掃"
+  ],
+  "explanation": ""
+ },
+ "p7-423": {
+  "text": "対象のキャンプ用テントの割引額はいくらですか。",
+  "choices": [
+   "60ドル",
+   "40ドル",
+   "70ドル",
+   "140ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-424": {
+  "text": "サマーセールはいつ終わりますか。",
+  "choices": [
+   "7月1日",
+   "7月7日",
+   "7月5日",
+   "7月5日午後9時"
+  ],
+  "explanation": ""
+ },
+ "p7-425": {
+  "text": "7月5日（土）の買い物について、何が推測できますか。",
+  "choices": [
+   "店は通常より早く閉まる",
+   "オンライン注文も割引される",
+   "店の会員は他のセール日より多く節約できる",
+   "自転車に無料ヘルメットは付かない"
+  ],
+  "explanation": ""
+ },
+ "p7-426": {
+  "text": "この広告の主な目的は何ですか。",
+  "choices": [
+   "サービス、料金、予約について客に知らせること",
+   "新しい美容師を募集すること",
+   "スタジオが閉店することを発表すること",
+   "ヘアケア製品をオンラインで販売すること"
+  ],
+  "explanation": ""
+ },
+ "p7-427": {
+  "text": "カットとカラーリングを合わせるといくらですか。",
+  "choices": [
+   "100ドル",
+   "110ドル",
+   "125ドル",
+   "135ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-428": {
+  "text": "広告に述べられていないのは何ですか。",
+  "choices": [
+   "スタジオは月曜日に休みである",
+   "初回の客は割引を受けられる",
+   "学生は特別割引を受けられる",
+   "スタジオの裏に無料駐車場がある"
+  ],
+  "explanation": ""
+ },
+ "p7-429": {
+  "text": "SwiftParcelはいつまでReedさんの荷物を保管しますか。",
+  "choices": [
+   "12月11日",
+   "12月14日",
+   "12月21日",
+   "12月18日"
+  ],
+  "explanation": ""
+ },
+ "p7-430": {
+  "text": "再配達を手配するために、Reedさんはウェブサイトに何を入力しなければなりませんか。",
+  "choices": [
+   "追跡番号",
+   "クレジットカード番号",
+   "送り主の住所",
+   "新しい配達先住所"
+  ],
+  "explanation": ""
+ },
+ "p7-431": {
+  "text": "Reedさんが12月18日までに再配達を依頼しない場合、何が起こりますか。",
+  "choices": [
+   "荷物は受付に置かれる",
+   "荷物は送り主に返送される",
+   "保管料を支払わなければならない",
+   "荷物は12月19日に配達される"
+  ],
+  "explanation": ""
+ },
+ "p7-432": {
+  "text": "料理教室の60ドルの料金に含まれているのは何ですか。",
+  "choices": [
+   "持ち帰れる包丁",
+   "Sunny Kitchenまでの交通費",
+   "すべての食材と印刷されたレシピ",
+   "翌週の無料クラス"
+  ],
+  "explanation": ""
+ },
+ "p7-433": {
+  "text": "参加者はクラスに何を持ってくるよう求められていますか。",
+  "choices": [
+   "自分のエプロン",
+   "新鮮な食材",
+   "印刷されたレシピ本",
+   "残った食べ物用の容器"
+  ],
+  "explanation": ""
+ },
+ "p7-434": {
+  "text": "10歳の子どもはどのような条件でクラスに参加できますか。",
+  "choices": [
+   "大人が同伴する場合",
+   "以前にパスタを作ったことがある場合",
+   "月曜日までに登録する場合",
+   "ベジタリアンメニューを持ってくる場合"
+  ],
+  "explanation": ""
+ },
+ "p7-435": {
+  "text": "特別展はいつ終了しますか。",
+  "choices": [
+   "10月5日",
+   "1月12日",
+   "12月31日",
+   "1月31日"
+  ],
+  "explanation": ""
+ },
+ "p7-436": {
+  "text": "通常日に大人2人と学生1人の入場料はいくらになりますか。",
+  "choices": [
+   "30ドル",
+   "45ドル",
+   "38ドル",
+   "23ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-437": {
+  "text": "展覧会について正しくないのは何ですか。",
+  "choices": [
+   "15か国の写真が含まれている",
+   "土曜日にガイドツアーが提供される",
+   "毎月第1日曜日は入場無料である",
+   "すべての部屋で写真撮影が許可されている"
+  ],
+  "explanation": ""
+ },
+ "p7-438": {
+  "text": "Laneさんがロッカー付きのUnlimited Planを選び、月に4時間会議室を使う場合、月額の合計はいくらになりますか。",
+  "choices": [
+   "255ドル",
+   "240ドル",
+   "335ドル",
+   "270ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-439": {
+  "text": "なぜLaneさんにとってUnlimited Planの方がFlex Planより安くなりますか。",
+  "choices": [
+   "Flex Planでは会議室を使えないため",
+   "月に15日働く予定なので、追加日と会議室料金でFlex Planの方が高くなるため",
+   "Unlimited Planではロッカーが無料のため",
+   "Unlimited Planは日曜日も開いているため"
+  ],
+  "explanation": ""
+ },
+ "p7-440": {
+  "text": "Northgate Coworking Spaceはどの曜日に休みですか。",
+  "choices": [
+   "土曜日",
+   "月曜日",
+   "日曜日",
+   "金曜日"
+  ],
+  "explanation": ""
+ },
+ "p7-441": {
+  "text": "なぜLaneさんはNorthgate Coworking Spaceにメールを書きましたか。",
+  "choices": [
+   "会員を解約するため",
+   "来週の会議室を予約するため",
+   "営業時間について苦情を言うため",
+   "どのプランが合うか尋ね、体験日を手配するため"
+  ],
+  "explanation": ""
+ },
+ "p7-442": {
+  "text": "Laneさんが体験日から1週間以内に入会した場合、何が起こりますか。",
+  "choices": [
+   "25ドルの体験料が初月の料金から差し引かれる",
+   "初月が完全に無料になる",
+   "無料のロッカーを受け取る",
+   "会議室を5時間追加で使える"
+  ],
+  "explanation": ""
+ },
+ "p7-443": {
+  "text": "新任マネージャー研修プログラムはいつ開催されますか。",
+  "choices": [
+   "2月20日と21日",
+   "3月4日と5日",
+   "3月1日と2日",
+   "2月24日と25日"
+  ],
+  "explanation": ""
+ },
+ "p7-444": {
+  "text": "Moriさんは3月1日までに何をしなければなりませんか。",
+  "choices": [
+   "プログラムに登録する",
+   "会社に証明書を提出する",
+   "2時間のオンライン事前課題を完了する",
+   "昼食の追加料金を支払う"
+  ],
+  "explanation": ""
+ },
+ "p7-445": {
+  "text": "なぜMoriさんはHillcrest Consultingにメールを書きましたか。",
+  "choices": [
+   "登録をキャンセルするため",
+   "料金の返金を求めるため",
+   "会場の変更を依頼するため",
+   "ベジタリアンの昼食と証明書について尋ねるため"
+  ],
+  "explanation": ""
+ },
+ "p7-446": {
+  "text": "なぜMoriさんはベジタリアンの昼食について尋ねていますか。",
+  "choices": [
+   "両日の昼食がプログラム料金に含まれていて、彼は肉を食べないため",
+   "昼食が提供されないので自分で持ってこなければならないため",
+   "研修センターの近くにレストランがないため",
+   "会場の外で昼食を食べたいため"
+  ],
+  "explanation": ""
+ },
+ "p7-447": {
+  "text": "研修プログラムの情報に述べられていないのは何ですか。",
+  "choices": [
+   "料金にはコース資料が含まれる",
+   "参加者が証明書を受け取るかどうか",
+   "プログラムは20人の参加者に限定される",
+   "参加者は3月4日午前8時45分までに到着すべきである"
+  ],
+  "explanation": ""
+ },
+ "p7-448": {
+  "text": "なぜRiverside TheatreはBrooksさんに別の公演時間を提案しましたか。",
+  "choices": [
+   "土曜午後の公演が中止されたため",
+   "土曜日は車椅子対応席が利用できないため",
+   "彼女が希望した公演が売り切れているため",
+   "土曜日は学生チケットが販売されないため"
+  ],
+  "explanation": ""
+ },
+ "p7-449": {
+  "text": "Brooksさんが予約したいチケットの総額はいくらですか。",
+  "choices": [
+   "160ドル",
+   "100ドル",
+   "117ドル",
+   "130ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-450": {
+  "text": "Brooksさんの娘たちは入口で何を見せなければなりませんか。",
+  "choices": [
+   "学生証",
+   "クレジットカード",
+   "予約確認メール",
+   "年齢の証明"
+  ],
+  "explanation": ""
+ },
+ "p7-451": {
+  "text": "席を確保してほしい場合、Brooksさんはいつまでに返信すべきですか。",
+  "choices": [
+   "3月29日",
+   "4月5日",
+   "4月12日",
+   "4月14日"
+  ],
+  "explanation": ""
+ },
+ "p7-452": {
+  "text": "Brooksさんに提案された代替公演について何が推測できますか。",
+  "choices": [
+   "学生チケットを提供していない",
+   "土曜午後の公演より料金が高い",
+   "どちらも車椅子対応席が利用できる",
+   "どちらも売り切れている"
+  ],
+  "explanation": ""
+ },
+ "p5-341": {
+  "text": "マーケティングチームは、消費者需要の突然の変化に＿＿＿対応した。",
+  "choices": [
+   "迅速に",
+   "迅速な（形容詞）",
+   "迅速さ（名詞）",
+   "促している"
+  ],
+  "explanation": ""
+ },
+ "p5-342": {
+  "text": "年間予算は、先週金曜日に財務委員会によって＿＿＿。",
+  "choices": [
+   "承認する（原形）",
+   "承認する（三人称単数）",
+   "承認された",
+   "承認している"
+  ],
+  "explanation": ""
+ },
+ "p5-343": {
+  "text": "応募者は、締め切り前に必要な書類をすべて提出することに＿＿＿責任がある。",
+  "choices": [
+   "〜へ",
+   "〜に対して（responsible for）",
+   "〜と一緒に",
+   "〜の"
+  ],
+  "explanation": ""
+ },
+ "p5-344": {
+  "text": "好意的なフィードバックに＿＿＿、チームはそのプログラムを拡大することにした。",
+  "choices": [
+   "励ます（原形）",
+   "励ます（三人称単数）",
+   "励ましている（現在分詞）",
+   "励まされて（過去分詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-345": {
+  "text": "そのホテルは優れたサービスを提供している。＿＿＿、部屋はかなり狭い。",
+  "choices": [
+   "そのため",
+   "しかし",
+   "その結果",
+   "その結果として"
+  ],
+  "explanation": ""
+ },
+ "p5-346": {
+  "text": "工事＿＿＿、正面玄関は月曜日まで閉鎖される。",
+  "choices": [
+   "〜のため（前置詞句）",
+   "ので（接続詞）",
+   "けれども（接続詞）",
+   "〜以来／ので（接続詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-347": {
+  "text": "今年の会議には、昨年のイベントよりも＿＿＿多くの参加者が集まった。",
+  "choices": [
+   "多くの",
+   "最も多くの",
+   "たくさんの",
+   "より多くの"
+  ],
+  "explanation": ""
+ },
+ "p5-348": {
+  "text": "当社の工場がある＿＿＿町は、繊維産業で知られている。",
+  "choices": [
+   "〜するもの",
+   "〜する人",
+   "〜する場所で",
+   "〜の"
+  ],
+  "explanation": ""
+ },
+ "p5-349": {
+  "text": "その会社は、来年大阪に新しい支店を＿＿＿検討している。",
+  "choices": [
+   "開く（原形）",
+   "開くために",
+   "開いた",
+   "開くこと（動名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-350": {
+  "text": "マネージャーは、締め切りを2日間延長することに＿＿＿同意した。",
+  "choices": [
+   "延長することに（不定詞）",
+   "延長すること（動名詞）",
+   "延長する（原形）",
+   "延長した"
+  ],
+  "explanation": ""
+ },
+ "p5-351": {
+  "text": "多くの従業員が、在宅勤務の許可を＿＿＿申請している。",
+  "choices": [
+   "（単数用）",
+   "（複数用）",
+   "である（単数）",
+   "であった（単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-352": {
+  "text": "顧客は、30日以内に商品を返品すれば、全額返金を＿＿＿ことができる。",
+  "choices": [
+   "拒否する",
+   "遅らせる",
+   "受ける",
+   "配達する"
+  ],
+  "explanation": ""
+ },
+ "p5-353": {
+  "text": "指示は明確で＿＿＿ため、全員が手順を理解した。",
+  "choices": [
+   "詳細（名詞）",
+   "詳細（複数形）",
+   "詳しく述べている",
+   "詳細な（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-354": {
+  "text": "すべての来訪者は、到着時に受付で記名することが＿＿＿求められている。",
+  "choices": [
+   "求められている",
+   "求める（原形）",
+   "求めている",
+   "求める（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-355": {
+  "text": "その報告書は長かった＿＿＿、役立つ提言がいくつか含まれていた。",
+  "choices": [
+   "にもかかわらず（前置詞）",
+   "〜のため（前置詞句）",
+   "けれども（接続詞）",
+   "にもかかわらず（前置詞句）"
+  ],
+  "explanation": ""
+ },
+ "p5-356": {
+  "text": "新しい方針は、来月の初めに＿＿＿発効する。",
+  "choices": [
+   "部分",
+   "効力（take effect）",
+   "注意",
+   "利点"
+  ],
+  "explanation": ""
+ },
+ "p5-357": {
+  "text": "電車が1時間遅れた。＿＿＿、多くの乗客が乗り継ぎ便に乗り遅れた。",
+  "choices": [
+   "その結果",
+   "対照的に",
+   "しかし",
+   "一方で"
+  ],
+  "explanation": ""
+ },
+ "p5-358": {
+  "text": "来年3月までに、リーさんはその会社で10年間＿＿＿ことになる。",
+  "choices": [
+   "働いている（現在形）",
+   "働いた",
+   "働くだろう",
+   "働いたことになる（未来完了）"
+  ],
+  "explanation": ""
+ },
+ "p5-359": {
+  "text": "私たちは、今週末＿＿＿までに決定する必要がある。",
+  "choices": [
+   "〜までずっと",
+   "〜までに（期限）",
+   "〜の間",
+   "〜から"
+  ],
+  "explanation": ""
+ },
+ "p5-360": {
+  "text": "調査結果は、研究チームにとってかなり＿＿＿ものだった。",
+  "choices": [
+   "驚き（名詞）",
+   "驚いた（人の感情）",
+   "驚くべき（物の性質）",
+   "驚かせる（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-361": {
+  "text": "新しい製品ラインの＿＿＿は、会社の予想を上回った。",
+  "choices": [
+   "導入（名詞）",
+   "導入する（動詞）",
+   "導入された",
+   "導入の（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-362": {
+  "text": "先月私たちが雇った＿＿＿コンサルタントは、マーケティングの豊富な経験を持っている。",
+  "choices": [
+   "〜の",
+   "〜を（目的格）",
+   "〜する場所で",
+   "〜するもの（物）"
+  ],
+  "explanation": ""
+ },
+ "p5-363": {
+  "text": "すべての候補者の中で、パークさんが＿＿＿印象的なプレゼンテーションを行った。",
+  "choices": [
+   "より",
+   "とても",
+   "非常に",
+   "最も"
+  ],
+  "explanation": ""
+ },
+ "p5-364": {
+  "text": "オフィスを出るときは、照明を＿＿＿忘れないでください。",
+  "choices": [
+   "消す（原形）",
+   "消した",
+   "消すことを（不定詞）",
+   "消す（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-365": {
+  "text": "マネージャーもアシスタントたちも、今は対応＿＿＿できない。",
+  "choices": [
+   "である（単数）",
+   "である（複数）",
+   "である（原形）",
+   "であった（過去分詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-366": {
+  "text": "より多くの来館者を引きつけるため、その博物館は4月から入館料を＿＿＿。",
+  "choices": [
+   "引き下げる",
+   "引き上げる",
+   "請求する",
+   "支払う"
+  ],
+  "explanation": ""
+ },
+ "p5-367": {
+  "text": "田中さんは、2020年に入社して以来、営業部で＿＿＿働いている。",
+  "choices": [
+   "働いている（現在形）",
+   "働いた",
+   "働く（原形）",
+   "働き続けている（現在完了）"
+  ],
+  "explanation": ""
+ },
+ "p5-368": {
+  "text": "彼女は、時間を守り信頼できるという評判を＿＿＿持っている。",
+  "choices": [
+   "〜へ",
+   "〜と一緒に",
+   "〜という（reputation for）",
+   "〜で"
+  ],
+  "explanation": ""
+ },
+ "p5-369": {
+  "text": "経験不足＿＿＿、彼は面接でとても良いパフォーマンスを見せた。",
+  "choices": [
+   "けれども（接続詞）",
+   "にもかかわらず（前置詞）",
+   "ので（接続詞）",
+   "でなければ（接続詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-370": {
+  "text": "その書類は、常に＿＿＿扱われなければならない。",
+  "choices": [
+   "機密の（形容詞）",
+   "機密に（副詞）",
+   "機密性（名詞）",
+   "打ち明ける（動詞）"
+  ],
+  "explanation": ""
+ },
+ "p6-187": {
+  "text": "空欄(187)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "その結果",
+   "たとえば",
+   "さらに"
+  ],
+  "explanation": ""
+ },
+ "p6-188": {
+  "text": "空欄(188)に最も適した文を選んでください。",
+  "choices": [
+   "メインの会議室は5年前に新しい家具で改装されました。",
+   "部屋を予約するには、ポータルでフロアと時間帯を選び、最後の画面で予約を確定してください。",
+   "多くの従業員はカフェテリアで非公式な会議をするのを好みます。",
+   "社員食堂は来月新しいメニューを導入します。"
+  ],
+  "explanation": ""
+ },
+ "p6-189": {
+  "text": "空欄(189)に最も適した語句を選んでください。",
+  "choices": [
+   "迅速な",
+   "迅速さ",
+   "速やかに",
+   "促す（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-190": {
+  "text": "空欄(190)に最も適した語句を選んでください。",
+  "choices": [
+   "機会",
+   "許可",
+   "割引",
+   "困難／不具合"
+  ],
+  "explanation": ""
+ },
+ "p6-191": {
+  "text": "空欄(191)に最も適した語句を選んでください。",
+  "choices": [
+   "扱う（原形）",
+   "〜を扱う／含む",
+   "扱われた",
+   "扱う（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-192": {
+  "text": "空欄(192)に最も適した文を選んでください。",
+  "choices": [
+   "会社は30年以上前にこの市で設立されました。",
+   "多くの従業員は毎朝電車で通勤しています。",
+   "参加者は短いプレゼンテーションを練習し、講師や他の参加者からフィードバックを受けます。",
+   "研修部門は最近4階に移転しました。"
+  ],
+  "explanation": ""
+ },
+ "p6-193": {
+  "text": "空欄(193)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "一方で",
+   "たとえば",
+   "したがって"
+  ],
+  "explanation": ""
+ },
+ "p6-194": {
+  "text": "空欄(194)に最も適した語句を選んでください。",
+  "choices": [
+   "修了",
+   "苦情",
+   "競争",
+   "補償"
+  ],
+  "explanation": ""
+ },
+ "p6-195": {
+  "text": "空欄(195)に最も適した語句を選んでください。",
+  "choices": [
+   "割引",
+   "配達",
+   "料金（at no extra charge＝追加料金なしで）",
+   "払い戻し"
+  ],
+  "explanation": ""
+ },
+ "p6-196": {
+  "text": "空欄(196)に最も適した語句を選んでください。",
+  "choices": [
+   "購入する（原形）",
+   "購入している",
+   "購入する（三人称単数）",
+   "購入された"
+  ],
+  "explanation": ""
+ },
+ "p6-197": {
+  "text": "空欄(197)に最も適した文を選んでください。",
+  "choices": [
+   "延長を有効にするには、30日以内に当社ウェブサイトで製品の製造番号を登録してください。",
+   "当社の最新冷蔵庫は3色展開です。",
+   "多くの家庭は10年ごとに家電を買い替えます。",
+   "会社は来春新しいサービスセンターを開きます。"
+  ],
+  "explanation": ""
+ },
+ "p6-198": {
+  "text": "空欄(198)に最も適した語句を選んでください。",
+  "choices": [
+   "したがって",
+   "しかしながら",
+   "一方で",
+   "その結果"
+  ],
+  "explanation": ""
+ },
+ "p6-199": {
+  "text": "空欄(199)に最も適した語句を選んでください。",
+  "choices": [
+   "〜にもかかわらず",
+   "〜のため",
+   "〜でない限り",
+   "〜の間"
+  ],
+  "explanation": ""
+ },
+ "p6-200": {
+  "text": "空欄(200)に最も適した文を選んでください。",
+  "choices": [
+   "朝夕の混雑時間帯には、Lot Cと正面玄関の間を無料シャトルバスが10分ごとに運行します。",
+   "本社ビルは20年以上前に完成しました。",
+   "多くの従業員は春に自転車で通勤するのを楽しんでいます。",
+   "倉庫は来週大きな配達を受け取ります。"
+  ],
+  "explanation": ""
+ },
+ "p6-201": {
+  "text": "空欄(201)に最も適した語句を選んでください。",
+  "choices": [
+   "明確な",
+   "はっきりと（見えるように）",
+   "明確さ",
+   "片付けている"
+  ],
+  "explanation": ""
+ },
+ "p6-202": {
+  "text": "空欄(202)に最も適した語句を選んでください。",
+  "choices": [
+   "申込書",
+   "招待状",
+   "ご協力",
+   "予約"
+  ],
+  "explanation": ""
+ },
+ "p7-453": {
+  "text": "この広告の目的は何ですか。",
+  "choices": [
+   "印刷注文の割引を宣伝すること",
+   "グラフィックデザイナーを募集すること",
+   "営業時間の変更を発表すること",
+   "ポスターのデザイン方法を説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-454": {
+  "text": "ある客が120ドルのチラシを注文し、翌日仕上げの速達サービスを依頼しました。配達料を除くといくら支払いますか。",
+  "choices": [
+   "96ドル",
+   "120ドル",
+   "121ドル",
+   "145ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-455": {
+  "text": "広告に述べられていないのはどれですか。",
+  "choices": [
+   "無料のデザインチェックが含まれること",
+   "店が本を印刷すること",
+   "注文品を店で受け取れること",
+   "自宅への配達が利用できること"
+  ],
+  "explanation": ""
+ },
+ "p7-456": {
+  "text": "なぜこのお知らせが出されましたか。",
+  "choices": [
+   "新しいバスサービスを発表するため",
+   "住民を市の会議に招待するため",
+   "駐車許可証の申請方法を説明するため",
+   "道路工事と交通の変更について注意を促すため"
+  ],
+  "explanation": ""
+ },
+ "p7-457": {
+  "text": "遅れを避けるために運転者は何をするよう勧められていますか。",
+  "choices": [
+   "午後6時以降にだけ移動すること",
+   "迂回路として Pine Avenue を使うこと",
+   "Elm Street に駐車すること",
+   "運転の代わりにバスに乗ること"
+  ],
+  "explanation": ""
+ },
+ "p7-458": {
+  "text": "お知らせから何が推測できますか。",
+  "choices": [
+   "工事中も歩行者は Elm Street を歩ける",
+   "すべてのバス停が Pine Avenue に移る",
+   "工事は週末も続く",
+   "正午までに戻れば Elm Street に駐車できる"
+  ],
+  "explanation": ""
+ },
+ "p7-459": {
+  "text": "ある客がサイズが合わないため、80ドルのオンライン注文品を返品しました。いくら返金されますか。",
+  "choices": [
+   "80ドル",
+   "86ドル",
+   "68ドル",
+   "74ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-460": {
+  "text": "セール品について正しいのはどれですか。",
+  "choices": [
+   "90日以内に返品できる",
+   "タグなしで返品しなければならない",
+   "交換はできるが返金はできない",
+   "現金でのみ返金される"
+  ],
+  "explanation": ""
+ },
+ "p7-461": {
+  "text": "ポリシーに述べられていないのはどれですか。",
+  "choices": [
+   "元の支払い方法への返金にはレシートが必要なこと",
+   "返品商品は未着用でなければならないこと",
+   "返金が商品受領の当日に行われること",
+   "レシートなしでも店舗クレジットが可能なこと"
+  ],
+  "explanation": ""
+ },
+ "p7-462": {
+  "text": "ある世帯が1シーズンに最大数の区画を借りるといくら支払いますか。",
+  "choices": [
+   "60ドル",
+   "90ドル",
+   "180ドル",
+   "120ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-463": {
+  "text": "初めての利用者は植え付けの前に何をしなければなりませんか。",
+  "choices": [
+   "オリエンテーションに参加すること",
+   "自分の道具を買うこと",
+   "物置を建てること",
+   "追加料金を支払うこと"
+  ],
+  "explanation": ""
+ },
+ "p7-464": {
+  "text": "このお知らせの主な目的は何ですか。",
+  "choices": [
+   "庭園の閉鎖を発表すること",
+   "菜園区画への申込を募ること",
+   "地元住民に野菜を販売すること",
+   "フルタイムの庭師を募集すること"
+  ],
+  "explanation": ""
+ },
+ "p7-465": {
+  "text": "追加の運転者1名付きでコンパクトカーを3日間借りるといくらかかりますか。",
+  "choices": [
+   "135ドル",
+   "155ドル",
+   "195ドル",
+   "165ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-466": {
+  "text": "借りる人は受け取り時に何を提示しなければなりませんか。",
+  "choices": [
+   "パスポートと公共料金の請求書",
+   "運転免許証とクレジットカード",
+   "自動車保険の証明",
+   "紙に印刷した予約確認書"
+  ],
+  "explanation": ""
+ },
+ "p7-467": {
+  "text": "燃料について何が推測できますか。",
+  "choices": [
+   "燃料は1日料金に含まれている",
+   "車は空のタンクで提供される",
+   "借りた人は返却前にタンクを満タンにすべきである",
+   "給油料金は走行距離によって決まる"
+  ],
+  "explanation": ""
+ },
+ "p7-468": {
+  "text": "このメモの目的は何ですか。",
+  "choices": [
+   "従業員に新しいプリンターについて知らせること",
+   "従業員にプリンターの購入を依頼すること",
+   "勤務時間の変更を発表すること",
+   "家具の移動の手伝いを依頼すること"
+  ],
+  "explanation": ""
+ },
+ "p7-469": {
+  "text": "研修はいつ行われますか。",
+  "choices": [
+   "5月13日午前10時と午後2時",
+   "5月11日午後6時",
+   "5月12日の終日",
+   "5月13日の正午のみ"
+  ],
+  "explanation": ""
+ },
+ "p7-470": {
+  "text": "従業員が文書を印刷するために何が必要になりますか。",
+  "choices": [
+   "ヘルプデスクからのパスワード",
+   "プリンター用の硬貨",
+   "管理者の許可",
+   "社員証"
+  ],
+  "explanation": ""
+ },
+ "p7-471": {
+  "text": "4回分を個別に支払う代わりに月額プランを選ぶと、客はいくら節約できますか。",
+  "choices": [
+   "8ドル",
+   "12ドル",
+   "16ドル",
+   "28ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-472": {
+  "text": "配達をスキップするには、客はどれくらい前に BloomBox に通知しなければなりませんか。",
+  "choices": [
+   "少なくとも1週間前",
+   "配達当日の朝",
+   "少なくとも3日前",
+   "少なくとも1か月前"
+  ],
+  "explanation": ""
+ },
+ "p7-473": {
+  "text": "花束について何が推測できますか。",
+  "choices": [
+   "常に入っているのはバラである",
+   "客がアレンジする",
+   "内容は季節によって変わる",
+   "店で受け取らなければならない"
+  ],
+  "explanation": ""
+ },
+ "p7-474": {
+  "text": "フェアには何社の雇用主が参加しますか。",
+  "choices": [
+   "60社",
+   "16社",
+   "6社",
+   "40社"
+  ],
+  "explanation": ""
+ },
+ "p7-475": {
+  "text": "面接スキルワークショップはいつですか。",
+  "choices": [
+   "午前10時",
+   "午前11時",
+   "午後4時",
+   "午後1時"
+  ],
+  "explanation": ""
+ },
+ "p7-476": {
+  "text": "キャリアフェアについて述べられていないのはどれですか。",
+  "choices": [
+   "駐車料金が5ドルであること",
+   "来場者が入場料を支払わなければならないこと",
+   "来場者は履歴書を持参すべきこと",
+   "オンライン登録が推奨されていること"
+  ],
+  "explanation": ""
+ },
+ "p7-477": {
+  "text": "定期的に2週間ごとに利用する客が4時間の清掃訪問でいくら支払いますか。",
+  "choices": [
+   "140ドル",
+   "119ドル",
+   "105ドル",
+   "126ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-478": {
+  "text": "予約の24時間前を切ってキャンセルするとどうなりますか。",
+  "choices": [
+   "次回の訪問が無料になる",
+   "予約が自動的に移動する",
+   "40ドルの料金が請求される",
+   "料金は請求されない"
+  ],
+  "explanation": ""
+ },
+ "p7-479": {
+  "text": "清掃用品について何が推測できますか。",
+  "choices": [
+   "客が用意する必要はない",
+   "客が事前に買わなければならない",
+   "ペットのいる家では追加料金がかかる",
+   "清掃スタッフが近所の人から借りる"
+  ],
+  "explanation": ""
+ },
+ "p7-480": {
+  "text": "このお知らせの主な目的は何ですか。",
+  "choices": [
+   "新しいリサイクル容器を紹介すること",
+   "住民にガラスのリサイクルをやめるよう依頼すること",
+   "市役所の閉鎖を発表すること",
+   "リサイクル回収日の変更を発表すること"
+  ],
+  "explanation": ""
+ },
+ "p7-481": {
+  "text": "ガラス瓶はどこに入れるべきですか。",
+  "choices": [
+   "メインの容器",
+   "平らにした段ボール箱の中",
+   "市役所",
+   "別の青いクレート"
+  ],
+  "explanation": ""
+ },
+ "p7-482": {
+  "text": "7月の火曜日が国民の祝日の場合、どうなりますか。",
+  "choices": [
+   "リサイクルは水曜日に回収される",
+   "その週はリサイクルが回収されない",
+   "リサイクルは月曜日に回収される",
+   "住民はリサイクルを市役所へ持っていかなければならない"
+  ],
+  "explanation": ""
+ },
+ "p7-483": {
+  "text": "保護者がきょうだい2人をコースに申し込むといくら支払いますか。",
+  "choices": [
+   "320ドル",
+   "288ドル",
+   "304ドル",
+   "176ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-484": {
+  "text": "コース料金に含まれるのは何ですか。",
+  "choices": [
+   "子どもごとのエプロン",
+   "すべての画材",
+   "土曜日の昼食",
+   "すべての絵の額縁"
+  ],
+  "explanation": ""
+ },
+ "p7-485": {
+  "text": "なぜ早めの申込が勧められていますか。",
+  "choices": [
+   "定員が限られているため",
+   "料金が毎週上がるため",
+   "授業が午前10時に始まるため",
+   "きょうだいが割引を受けるため"
+  ],
+  "explanation": ""
+ },
+ "p7-486": {
+  "text": "学生は Plus Plan に月額いくら支払いますか。",
+  "choices": [
+   "45ドル",
+   "40.50ドル",
+   "36ドル",
+   "30ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-487": {
+  "text": "客はどのように開通料金を回避できますか。",
+  "choices": [
+   "Basic Plan を選ぶことによって",
+   "学生証を提示することによって",
+   "長期契約に署名することによって",
+   "オンラインで申し込むことによって"
+  ],
+  "explanation": ""
+ },
+ "p7-488": {
+  "text": "Nova Mobile のプランについて何が推測できますか。",
+  "choices": [
+   "Basic Plan には無制限の通話が含まれる",
+   "追加データは無料である",
+   "客は長期契約に縛られない",
+   "学生は Plus Plan を使えない"
+  ],
+  "explanation": ""
+ },
+ "p7-489": {
+  "text": "延長保証はどれくらいの期間続きますか。",
+  "choices": [
+   "1年間",
+   "7〜10日間",
+   "2年間",
+   "14日間"
+  ],
+  "explanation": ""
+ },
+ "p7-490": {
+  "text": "保証でカバーされないのはどれですか。",
+  "choices": [
+   "通常使用中の機械的故障",
+   "修理部品の費用",
+   "対象修理の作業費",
+   "ノートパソコンを落としたことによる損傷"
+  ],
+  "explanation": ""
+ },
+ "p7-491": {
+  "text": "代替のノートパソコンはいつ提供されますか。",
+  "choices": [
+   "請求フォームが提出されるたびに",
+   "修理が14営業日より長くかかる場合",
+   "偶発的な損傷の場合のみ",
+   "購入時"
+  ],
+  "explanation": ""
+ },
+ "p7-492": {
+  "text": "キャンプバスを含め、Carter さんの2人の子どもの合計料金はいくらですか。",
+  "choices": [
+   "480ドル",
+   "440ドル",
+   "420ドル",
+   "500ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-493": {
+  "text": "水泳はどの曜日に行われますか。",
+  "choices": [
+   "月曜日と金曜日",
+   "火曜日と木曜日",
+   "毎日",
+   "水曜日のみ"
+  ],
+  "explanation": ""
+ },
+ "p7-494": {
+  "text": "なぜ Carter さんはメールを書きましたか。",
+  "choices": [
+   "登録を取り消すため",
+   "キャンプの仕事に応募するため",
+   "キャンプバスについて苦情を言うため",
+   "子どもたちを登録し、キャンプについて質問するため"
+  ],
+  "explanation": ""
+ },
+ "p7-495": {
+  "text": "キャンプ情報に述べられていないのはどれですか。",
+  "choices": [
+   "ピーナッツアレルギーの子どもに安全な昼食を用意できるかどうか",
+   "参加できる子どもの年齢範囲",
+   "昼食が料金に含まれること",
+   "申込がいつ締め切られるか"
+  ],
+  "explanation": ""
+ },
+ "p7-496": {
+  "text": "家族はいつまでにキャンプに申し込まなければなりませんか。",
+  "choices": [
+   "6月10日",
+   "7月13日",
+   "6月26日",
+   "7月20日"
+  ],
+  "explanation": ""
+ },
+ "p7-497": {
+  "text": "Nguyen さんの注文の合計費用はいくらですか。",
+  "choices": [
+   "6,510ドル",
+   "5,300ドル",
+   "4,200ドル",
+   "6,360ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-498": {
+  "text": "配達日程について何が推測できますか。",
+  "choices": [
+   "配達にはちょうど3か月かかる",
+   "オフィス開業を延期しなければならない",
+   "家具は8月28日のオフィス開業前に届くはずである",
+   "設置には別途料金がかかる"
+  ],
+  "explanation": ""
+ },
+ "p7-499": {
+  "text": "デスクと椅子の保証期間はどれくらいですか。",
+  "choices": [
+   "3週間",
+   "5年間",
+   "1年間",
+   "10年間"
+  ],
+  "explanation": ""
+ },
+ "p7-500": {
+  "text": "なぜ Nguyen さんはメールを書きましたか。",
+  "choices": [
+   "注文し、費用と日程を確認するため",
+   "破損した家具を返品するため",
+   "求人について尋ねるため",
+   "以前の注文を取り消すため"
+  ],
+  "explanation": ""
+ },
+ "p7-501": {
+  "text": "Nguyen さんはどのデスクの仕上げを選びましたか。",
+  "choices": [
+   "白",
+   "グレー",
+   "ライトウッド",
+   "黒"
+  ],
+  "explanation": ""
+ },
+ "p7-502": {
+  "text": "現在のオフィスはどの日に閉鎖されますか。",
+  "choices": [
+   "8月28日から30日",
+   "9月14日から16日",
+   "9月11日から13日",
+   "9月10日のみ"
+  ],
+  "explanation": ""
+ },
+ "p7-503": {
+  "text": "梱包用の箱はいつ配達されますか。",
+  "choices": [
+   "8月20日",
+   "9月10日",
+   "9月14日",
+   "8月28日"
+  ],
+  "explanation": ""
+ },
+ "p7-504": {
+  "text": "Reyes さんの駐車許可証について何が推測できますか。",
+  "choices": [
+   "8月に期限が切れた",
+   "今年は新しいものを申請する必要がない",
+   "現在のオフィスでのみ有効である",
+   "9月10日までに返却しなければならない"
+  ],
+  "explanation": ""
+ },
+ "p7-505": {
+  "text": "従業員はいつまでに現在のオフィスの鍵を返却しなければなりませんか。",
+  "choices": [
+   "8月28日",
+   "9月10日",
+   "9月13日",
+   "9月14日"
+  ],
+  "explanation": ""
+ },
+ "p7-506": {
+  "text": "従業員は自分で何を梱包することが求められていますか。",
+  "choices": [
+   "個人の持ち物だけ",
+   "コンピューターと家具",
+   "会議室の機材",
+   "カフェテリアの用品"
+  ],
+  "explanation": ""
+ },
+ "p5-371": {
+  "text": "マネージャーは、新しい販売戦略について＿＿＿説明をした。",
+  "choices": [
+   "明確に（副詞）",
+   "明確な（形容詞）",
+   "明確さ（名詞）",
+   "明確にする（動詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-372": {
+  "text": "損傷した設備は、明日の朝に＿＿＿。",
+  "choices": [
+   "交換する（原形）",
+   "交換する（三人称単数）",
+   "交換される予定だ",
+   "交換している"
+  ],
+  "explanation": ""
+ },
+ "p5-373": {
+  "text": "伊藤さんは、新入社員の研修を＿＿＿担当している。",
+  "choices": [
+   "〜を（in charge of）",
+   "〜のために",
+   "〜へ",
+   "〜と一緒に"
+  ],
+  "explanation": ""
+ },
+ "p5-374": {
+  "text": "1998年に＿＿＿、その会社は大手輸出業者へと成長した。",
+  "choices": [
+   "見つけた",
+   "設立している",
+   "見つける（三人称単数）",
+   "設立されて（過去分詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-375": {
+  "text": "前四半期に売上が急落した。＿＿＿、その会社は広告予算を削減した。",
+  "choices": [
+   "しかし",
+   "そのため",
+   "対照的に",
+   "それにもかかわらず"
+  ],
+  "explanation": ""
+ },
+ "p5-376": {
+  "text": "大雨＿＿＿、屋外イベントは日曜日まで延期された。",
+  "choices": [
+   "〜のため（前置詞句）",
+   "ので（接続詞）",
+   "けれども（接続詞）",
+   "でなければ（接続詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-377": {
+  "text": "このプリンターは、以前使っていたものより＿＿＿。",
+  "choices": [
+   "速い",
+   "最も速い",
+   "より速い",
+   "速く（誤った形）"
+  ],
+  "explanation": ""
+ },
+ "p5-378": {
+  "text": "提案が採用された＿＿＿従業員は、特別賞を受けた。",
+  "choices": [
+   "〜する人（主格）",
+   "〜を（目的格）",
+   "〜するもの",
+   "〜の（所有格）"
+  ],
+  "explanation": ""
+ },
+ "p5-379": {
+  "text": "彼は記者会見で、予算に関する質問に答えることを＿＿＿避けた。",
+  "choices": [
+   "答える（原形）",
+   "答えること（動名詞）",
+   "答えるために",
+   "答えた"
+  ],
+  "explanation": ""
+ },
+ "p5-380": {
+  "text": "彼らは、来月から営業時間を＿＿＿変更することに決めた。",
+  "choices": [
+   "変更することに（不定詞）",
+   "変更すること（動名詞）",
+   "変更する（原形）",
+   "変更した"
+  ],
+  "explanation": ""
+ },
+ "p5-381": {
+  "text": "応募者の数は、今年大幅に＿＿＿増加した。",
+  "choices": [
+   "（複数用）",
+   "である（複数）",
+   "（単数用）",
+   "であった（複数）"
+  ],
+  "explanation": ""
+ },
+ "p5-382": {
+  "text": "アカウントを安全に保つため、パスワードを定期的に＿＿＿してください。",
+  "choices": [
+   "忘れる",
+   "共有する",
+   "失う",
+   "更新する"
+  ],
+  "explanation": ""
+ },
+ "p5-383": {
+  "text": "細部への彼女の＿＿＿が、彼女を優れた編集者にしている。",
+  "choices": [
+   "注意（名詞）",
+   "注意深い（形容詞）",
+   "注意深く（副詞）",
+   "出席する（動詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-384": {
+  "text": "そのセミナーは、来週コンベンションセンターで＿＿＿。",
+  "choices": [
+   "開催する（原形）",
+   "開催される予定だ",
+   "開催している",
+   "開催する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-385": {
+  "text": "彼女は疲れていた＿＿＿、締め切り前に報告書を仕上げた。",
+  "choices": [
+   "にもかかわらず（前置詞）",
+   "にもかかわらず（前置詞句）",
+   "けれども（接続詞）",
+   "〜のため（前置詞句）"
+  ],
+  "explanation": ""
+ },
+ "p5-386": {
+  "text": "2社は、事業を統合する＿＿＿合意に達した。",
+  "choices": [
+   "同意する（動詞）",
+   "同意している",
+   "快い（形容詞）",
+   "合意（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-387": {
+  "text": "そのレストランはかなり高い。＿＿＿、週末はいつも混雑している。",
+  "choices": [
+   "それにもかかわらず",
+   "そのため",
+   "その結果",
+   "その結果として"
+  ],
+  "explanation": ""
+ },
+ "p5-388": {
+  "text": "多くの従業員が、突然の発表に＿＿＿。",
+  "choices": [
+   "驚くべき（物の性質）",
+   "驚いた（人の感情）",
+   "驚き（名詞）",
+   "驚かせる（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-389": {
+  "text": "プロジェクトの成功は、良いチームワークに＿＿＿かかっている。",
+  "choices": [
+   "〜の中に",
+   "〜で",
+   "〜に（depend on）",
+   "〜のために"
+  ],
+  "explanation": ""
+ },
+ "p5-390": {
+  "text": "私がオフィスに着いたとき、会議はすでに＿＿＿始まっていた。",
+  "choices": [
+   "始まる（原形）",
+   "始まる（三人称単数）",
+   "始まっている",
+   "始まった（過去分詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-391": {
+  "text": "3つの配送方法の中で、これが＿＿＿。",
+  "choices": [
+   "最も安い",
+   "より安い",
+   "安い",
+   "安く（副詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-392": {
+  "text": "昨日発行された＿＿＿その報告書には、最新の売上数値が含まれている。",
+  "choices": [
+   "〜する人",
+   "〜するもの（物）",
+   "〜の",
+   "〜する場所で"
+  ],
+  "explanation": ""
+ },
+ "p5-393": {
+  "text": "彼女は、会議を朝の早い時間に＿＿＿開催することを提案した。",
+  "choices": [
+   "開催する（原形）",
+   "開催するために",
+   "開催すること（動名詞）",
+   "開催した"
+  ],
+  "explanation": ""
+ },
+ "p5-394": {
+  "text": "フォームを提出する前に、数値を＿＿＿確認してください。",
+  "choices": [
+   "注意深い（形容詞）",
+   "注意（名詞）",
+   "注意深さ（名詞）",
+   "注意深く（副詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-395": {
+  "text": "学生たちはそれぞれ、その講座の教科書を＿＿＿持っている。",
+  "choices": [
+   "持っている（単数用）",
+   "持っている（複数用）",
+   "である（複数）",
+   "であった（複数）"
+  ],
+  "explanation": ""
+ },
+ "p5-396": {
+  "text": "高まる需要に応えるため、その工場は新しい労働者を50人＿＿＿計画だ。",
+  "choices": [
+   "解雇する",
+   "雇う",
+   "辞職する",
+   "退職する"
+  ],
+  "explanation": ""
+ },
+ "p5-397": {
+  "text": "2019年以来、オンライン売上は毎年着実に＿＿＿成長し続けている。",
+  "choices": [
+   "成長し続けている（現在完了）",
+   "成長する（三人称単数）",
+   "成長する（原形）",
+   "成長した（過去形）"
+  ],
+  "explanation": ""
+ },
+ "p5-398": {
+  "text": "彼は、書類の配達の遅れ＿＿＿謝罪した。",
+  "choices": [
+   "〜へ",
+   "〜について（apologize for）",
+   "〜と一緒に",
+   "〜で"
+  ],
+  "explanation": ""
+ },
+ "p5-399": {
+  "text": "金曜日までにフォームを提出＿＿＿、あなたの申請は処理されません。",
+  "choices": [
+   "にもかかわらず（前置詞）",
+   "〜のため（前置詞句）",
+   "しなければ（接続詞）",
+   "にもかかわらず（前置詞句）"
+  ],
+  "explanation": ""
+ },
+ "p5-400": {
+  "text": "新しい方針は、運営コストの削減に＿＿＿であることが分かった。",
+  "choices": [
+   "効果（名詞）",
+   "効果的に（副詞）",
+   "有効性（名詞）",
+   "効果的な（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p6-203": {
+  "text": "空欄(203)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "したがって",
+   "たとえば",
+   "一方で"
+  ],
+  "explanation": ""
+ },
+ "p6-204": {
+  "text": "空欄(204)に最も適した文を選んでください。",
+  "choices": [
+   "社員食堂は来月新しいメニューを導入します。",
+   "ノートパソコンを申請するには、ITページで貸出フォームに記入し、社員証をサポートデスクにお持ちください。",
+   "本社ビルは20年以上前に完成しました。",
+   "多くの従業員はカフェテリアで非公式な会議をするのを好みます。"
+  ],
+  "explanation": ""
+ },
+ "p6-205": {
+  "text": "空欄(205)に最も適した語句を選んでください。",
+  "choices": [
+   "注意深い",
+   "注意／世話",
+   "丁寧に",
+   "思いやりのある"
+  ],
+  "explanation": ""
+ },
+ "p6-206": {
+  "text": "空欄(206)に最も適した語句を選んでください。",
+  "choices": [
+   "家具",
+   "予定表",
+   "割引",
+   "情報"
+  ],
+  "explanation": ""
+ },
+ "p6-207": {
+  "text": "空欄(207)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "一方で",
+   "たとえば",
+   "したがって"
+  ],
+  "explanation": ""
+ },
+ "p6-208": {
+  "text": "空欄(208)に最も適した文を選んでください。",
+  "choices": [
+   "予約当日は健康保険証をお持ちになり、10分前にお越しください。",
+   "診療所は5年前に新しい家具で改装されました。",
+   "多くの従業員は毎朝電車で通勤しています。",
+   "人事部門は最近4階に移転しました。"
+  ],
+  "explanation": ""
+ },
+ "p6-209": {
+  "text": "空欄(209)に最も適した語句を選んでください。",
+  "choices": [
+   "働く（原形）",
+   "〜で働く",
+   "働いた",
+   "働く（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-210": {
+  "text": "空欄(210)に最も適した語句を選んでください。",
+  "choices": [
+   "追加",
+   "料金",
+   "事前に（in advance）",
+   "合計"
+  ],
+  "explanation": ""
+ },
+ "p6-211": {
+  "text": "空欄(211)に最も適した語句を選んでください。",
+  "choices": [
+   "たとえば",
+   "その結果",
+   "しかしながら",
+   "一方で"
+  ],
+  "explanation": ""
+ },
+ "p6-212": {
+  "text": "空欄(212)に最も適した語句を選んでください。",
+  "choices": [
+   "率いる（現在分詞）",
+   "率いる（三人称単数）",
+   "率いる（原形）",
+   "案内される／率いられる"
+  ],
+  "explanation": ""
+ },
+ "p6-213": {
+  "text": "空欄(213)に最も適した文を選んでください。",
+  "choices": [
+   "展示では、過去50年間に海岸沿いで撮影された120点以上の写真を紹介します。",
+   "博物館のカフェは来月新しいメニューを導入します。",
+   "多くの来館者はバスで博物館に来るのを好みます。",
+   "博物館の駐車場は昨春修理されました。"
+  ],
+  "explanation": ""
+ },
+ "p6-214": {
+  "text": "空欄(214)に最も適した語句を選んでください。",
+  "choices": [
+   "チケット",
+   "展示品",
+   "土産物",
+   "入口"
+  ],
+  "explanation": ""
+ },
+ "p6-215": {
+  "text": "空欄(215)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "加えて",
+   "したがって",
+   "たとえば"
+  ],
+  "explanation": ""
+ },
+ "p6-216": {
+  "text": "空欄(216)に最も適した語句を選んでください。",
+  "choices": [
+   "位置する（原形）",
+   "位置している",
+   "設置された",
+   "位置する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-217": {
+  "text": "空欄(217)に最も適した語句を選んでください。",
+  "choices": [
+   "通常の",
+   "利用可能な",
+   "最も近い",
+   "指定の"
+  ],
+  "explanation": ""
+ },
+ "p6-218": {
+  "text": "空欄(218)に最も適した文を選んでください。",
+  "choices": [
+   "どのゴミ箱に入れるか迷った場合は、各ゴミ箱の上にある分別ポスターをご確認ください。",
+   "会社ピクニックはオフィス近くの公園で開かれます。",
+   "多くの従業員は春に自転車に乗るのを楽しんでいます。",
+   "倉庫は来週大きな配達を受け取ります。"
+  ],
+  "explanation": ""
+ },
+ "p7-507": {
+  "text": "同じ世帯の犬2頭を申し込むと、飼い主はいくら支払いますか。",
+  "choices": [
+   "315ドル",
+   "360ドル",
+   "270ドル",
+   "225ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-508": {
+  "text": "飼い主は初回授業に何を持参すべきですか。",
+  "choices": [
+   "トレーニングガイド",
+   "修了証",
+   "犬の予防接種記録のコピー",
+   "2頭目の犬"
+  ],
+  "explanation": ""
+ },
+ "p7-509": {
+  "text": "クラスの定員が8頭に限られているのはなぜですか。",
+  "choices": [
+   "センターが土曜日に閉まっているため",
+   "飼い主が個別の助言を受けられるようにするため",
+   "授業を2時間にできるようにするため",
+   "予防接種を受けられる犬が8頭だけのため"
+  ],
+  "explanation": ""
+ },
+ "p7-510": {
+  "text": "6人のグループは通常チケットにいくら支払いますか。",
+  "choices": [
+   "96ドル",
+   "72ドル",
+   "144ドル",
+   "84ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-511": {
+  "text": "上映の夜に雨が降るとどうなりますか。",
+  "choices": [
+   "チケットが自動的に払い戻される",
+   "上映が翌日の日曜日に移る",
+   "映画が早く始まる",
+   "上映が屋内で行われる"
+  ],
+  "explanation": ""
+ },
+ "p7-512": {
+  "text": "広告に述べられていないのはどれですか。",
+  "choices": [
+   "建物に駐車場があること",
+   "プレミアム席にドリンクが含まれること",
+   "屋上でスナックが販売されること",
+   "チケットをオンラインで買えること"
+  ],
+  "explanation": ""
+ },
+ "p7-513": {
+  "text": "通常の修理に2時間かかり、60ドルの部品が必要です。客はいくら支払いますか。",
+  "choices": [
+   "135ドル",
+   "250ドル",
+   "150ドル",
+   "210ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-514": {
+  "text": "この広告の目的は何ですか。",
+  "choices": [
+   "給湯器を販売すること",
+   "配管工を募集すること",
+   "配管修理サービスを宣伝すること",
+   "排水管の詰まりを取る方法を説明すること"
+  ],
+  "explanation": ""
+ },
+ "p7-515": {
+  "text": "交換部品について何が推測できますか。",
+  "choices": [
+   "部品は常に無料である",
+   "部品には保証がない",
+   "客は取り付け前に価格を知る",
+   "緊急用の部品だけが請求される"
+  ],
+  "explanation": ""
+ },
+ "p7-516": {
+  "text": "学習室はどれくらい前から予約できますか。",
+  "choices": [
+   "最大3時間前まで",
+   "利用後最大2週間まで",
+   "15分前まで",
+   "最大14日前まで"
+  ],
+  "explanation": ""
+ },
+ "p7-517": {
+  "text": "グループが20分遅れて到着するとどうなりますか。",
+  "choices": [
+   "部屋が他の利用者に渡される場合がある",
+   "グループは料金を支払わなければならない",
+   "予約が1時間延長される",
+   "図書館カードが取り消される"
+  ],
+  "explanation": ""
+ },
+ "p7-518": {
+  "text": "各学習室に用意されていないのはどれですか。",
+  "choices": [
+   "ホワイトボード",
+   "食べ物と飲み物",
+   "マーカー",
+   "グループ用の座席"
+  ],
+  "explanation": ""
+ },
+ "p7-519": {
+  "text": "ある客が35ドルの薬を自宅配達で注文しました。合計いくら支払いますか。",
+  "choices": [
+   "35ドル",
+   "45ドル",
+   "30ドル",
+   "40ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-520": {
+  "text": "午後3時に注文されたものはいつ配達されますか。",
+  "choices": [
+   "当日の午後4時から7時の間",
+   "翌日",
+   "1時間以内",
+   "2日後"
+  ],
+  "explanation": ""
+ },
+ "p7-521": {
+  "text": "処方薬を注文する際、客は何をしなければなりませんか。",
+  "choices": [
+   "薬局を直接訪れること",
+   "追加で5ドル支払うこと",
+   "処方箋の写真をアップロードすること",
+   "配達員に電話すること"
+  ],
+  "explanation": ""
+ },
+ "p7-522": {
+  "text": "当日サービス付きのフル整備では、客はいくら支払いますか。",
+  "choices": [
+   "100ドル",
+   "85ドル",
+   "60ドル",
+   "115ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-523": {
+  "text": "フル整備にだけ含まれるのはどれですか。",
+  "choices": [
+   "ブレーキパッドの交換",
+   "ギア調整",
+   "ブレーキ点検",
+   "チェーンの潤滑"
+  ],
+  "explanation": ""
+ },
+ "p7-524": {
+  "text": "土曜日の安全点検について何が推測できますか。",
+  "choices": [
+   "15ドルかかる",
+   "フル整備の客だけが対象である",
+   "2営業日かかる",
+   "客は予約なしで来られる"
+  ],
+  "explanation": ""
+ },
+ "p7-525": {
+  "text": "出店者が毎週支払う代わりに連続4回の日曜日分を支払うと、いくら節約できますか。",
+  "choices": [
+   "10ドル",
+   "20ドル",
+   "30ドル",
+   "40ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-526": {
+  "text": "出店者は何を自分で持参しなければなりませんか。",
+  "choices": [
+   "電気",
+   "すべての製品に対する食品取扱許可証",
+   "テーブルとテント",
+   "50キロメートル以上離れた場所の製品"
+  ],
+  "explanation": ""
+ },
+ "p7-527": {
+  "text": "どの出店者が優先されますか。",
+  "choices": [
+   "輸入衣料の販売者",
+   "100キロメートル離れた場所の生産者",
+   "市の近くで栽培した野菜を売る農家",
+   "15日以降に申し込む出店者"
+  ],
+  "explanation": ""
+ },
+ "p7-528": {
+  "text": "月額会員の代わりに年間会員を選ぶと、会員は12か月でいくら節約できますか。",
+  "choices": [
+   "180ドル",
+   "90ドル",
+   "108ドル",
+   "270ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-529": {
+  "text": "新しい生徒にとって無料なのはどれですか。",
+  "choices": [
+   "月額会員資格",
+   "ゲストパス2枚",
+   "持ち帰れるタオル",
+   "最初のクラス"
+  ],
+  "explanation": ""
+ },
+ "p7-530": {
+  "text": "生徒が10分早く到着すべきなのはなぜですか。",
+  "choices": [
+   "クラスが10分早く始まるため",
+   "練習が始まると入場できない場合があるため",
+   "マットは早く到着した人にだけ渡されるため",
+   "その時にゲストパスが配られるため"
+  ],
+  "explanation": ""
+ },
+ "p7-531": {
+  "text": "参加者が小説と30ドルの別の本を買いました。合計いくら支払いますか。",
+  "choices": [
+   "54ドル",
+   "51ドル",
+   "48.60ドル",
+   "57ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-532": {
+  "text": "このお知らせの主な目的は何ですか。",
+  "choices": [
+   "書店の求人を宣伝すること",
+   "新しい営業時間を発表すること",
+   "人々を著者イベントに招待すること",
+   "小説を批評すること"
+  ],
+  "explanation": ""
+ },
+ "p7-533": {
+  "text": "なぜ人々は席を予約すべきですか。",
+  "choices": [
+   "座席が80人に限られているため",
+   "イベントに24ドルかかるため",
+   "本を事前に注文しなければならないため",
+   "午後6時30分にドアが閉まるため"
+  ],
+  "explanation": ""
+ },
+ "p7-534": {
+  "text": "ペットの飼い主が3回の単発来院の代わりに年間パッケージを選ぶと、いくら節約できますか。",
+  "choices": [
+   "15ドル",
+   "85ドル",
+   "55ドル",
+   "25ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-535": {
+  "text": "夜の予約はいつ利用できますか。",
+  "choices": [
+   "平日毎日",
+   "土曜日だけ",
+   "月曜日と水曜日",
+   "火曜日と木曜日"
+  ],
+  "explanation": ""
+ },
+ "p7-536": {
+  "text": "年間パッケージに含まれていないのはどれですか。",
+  "choices": [
+   "歯のクリーニング",
+   "予防接種来院3回",
+   "完全な健康診断",
+   "年間の来院"
+  ],
+  "explanation": ""
+ },
+ "p7-537": {
+  "text": "大人2人と10歳の子ども1人は片道チケットにいくら支払いますか。",
+  "choices": [
+   "27ドル",
+   "18ドル",
+   "22.50ドル",
+   "20.50ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-538": {
+  "text": "9月1日に何が変わりますか。",
+  "choices": [
+   "週末の時刻表",
+   "平日の出発間隔",
+   "月額パスの価格",
+   "自転車料金"
+  ],
+  "explanation": ""
+ },
+ "p7-539": {
+  "text": "フェリーの自転車について何が推測できますか。",
+  "choices": [
+   "すべての自転車にスペースがあるとは限らない",
+   "自転車は9ドルかかる",
+   "週末は自転車が許可されていない",
+   "各乗客は自転車を2台持ち込める"
+  ],
+  "explanation": ""
+ },
+ "p7-540": {
+  "text": "保証金を含めず、4時間の予約はいくらかかりますか。",
+  "choices": [
+   "360ドル",
+   "480ドル",
+   "780ドル",
+   "420ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-541": {
+  "text": "借りる人はキッチンを何に使えますか。",
+  "choices": [
+   "食事を調理すること",
+   "装飾品を一晩保管すること",
+   "午後11時以降にイベントを開くこと",
+   "食べ物を温めること"
+  ],
+  "explanation": ""
+ },
+ "p7-542": {
+  "text": "レンタルに含まれていないのはどれですか。",
+  "choices": [
+   "テーブル",
+   "椅子",
+   "ケータリングサービス",
+   "音響システム"
+  ],
+  "explanation": ""
+ },
+ "p7-543": {
+  "text": "従業員が3日間出張します。食事代として請求できる最大金額はいくらですか。",
+  "choices": [
+   "150ドル",
+   "60ドル",
+   "180ドル",
+   "210ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-544": {
+  "text": "出張前に承認が必要なのはどれですか。",
+  "choices": [
+   "空港へタクシーに乗ること",
+   "ポータルを通じてホテルを予約すること",
+   "食事代を請求すること",
+   "車を借りること"
+  ],
+  "explanation": ""
+ },
+ "p7-545": {
+  "text": "出張の20日後に提出された報告書について何が推測できますか。",
+  "choices": [
+   "決して払い戻されない",
+   "通常より遅く払い戻される場合がある",
+   "ホテルのレシートだけを含めなければならない",
+   "管理者の承認が必要である"
+  ],
+  "explanation": ""
+ },
+ "p7-546": {
+  "text": "Kim さんの注文の合計費用はいくらですか。",
+  "choices": [
+   "550ドル",
+   "585ドル",
+   "800ドル",
+   "515ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-547": {
+  "text": "なぜ Kim さんはメールを書きましたか。",
+  "choices": [
+   "パーティーをキャンセルするため",
+   "食事を注文し、費用と配達時間を確認するため",
+   "仕事について尋ねるため",
+   "アレルギーについて苦情を言うため"
+  ],
+  "explanation": ""
+ },
+ "p7-548": {
+  "text": "標準ビュッフェに含まれるのはどれですか。",
+  "choices": [
+   "サンドイッチ、サラダ、果物、ドリンク",
+   "温かい料理とデザート",
+   "ベジタリアン料理だけ",
+   "ウェディングケーキ"
+  ],
+  "explanation": ""
+ },
+ "p7-549": {
+  "text": "ベジタリアンのゲストについて何が推測できますか。",
+  "choices": [
+   "プレミアムビュッフェを注文しなければならない",
+   "標準ビュッフェを食べられない",
+   "追加料金なしで適した選択肢が利用できる",
+   "配達料を支払う"
+  ],
+  "explanation": ""
+ },
+ "p7-550": {
+  "text": "Kim さんは何時までに食事を設置してほしいですか。",
+  "choices": [
+   "正午",
+   "11月3日",
+   "午後3時",
+   "午前11時30分"
+  ],
+  "explanation": ""
+ },
+ "p7-551": {
+  "text": "無料室の特典適用後、Park さんの予約の合計費用はいくらですか。",
+  "choices": [
+   "5,280ドル",
+   "6,720ドル",
+   "2,530ドル",
+   "5,060ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-552": {
+  "text": "Park さんの予約の保証金はいくらですか。",
+  "choices": [
+   "1,056ドル",
+   "506ドル",
+   "1,012ドル",
+   "2,024ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-553": {
+  "text": "グループ料金に含まれるのはどれですか。",
+  "choices": [
+   "朝食",
+   "レンタカー",
+   "全ゲストの無料駐車",
+   "コンベンションセンターでの夕食"
+  ],
+  "explanation": ""
+ },
+ "p7-554": {
+  "text": "コンベンションセンターへ移動する参加者について何が推測できますか。",
+  "choices": [
+   "30分歩かなければならない",
+   "無料シャトルバスを利用できる",
+   "事前にタクシーを予約する必要がある",
+   "シャトルは1日1回運行する"
+  ],
+  "explanation": ""
+ },
+ "p7-555": {
+  "text": "グループはいつまで無料でキャンセルできますか。",
+  "choices": [
+   "到着の7日前まで",
+   "チェックイン時まで",
+   "2月5日まで",
+   "3月20日まで"
+  ],
+  "explanation": ""
+ },
+ "p7-556": {
+  "text": "Lopez さんはどのシフトで働きますか。",
+  "choices": [
+   "午前8時から正午まで",
+   "午後2時から6時まで",
+   "午前10時から午後6時まで",
+   "4月11日午前10時"
+  ],
+  "explanation": ""
+ },
+ "p7-557": {
+  "text": "なぜ Lopez さんは午後1時30分に到着しなければなりませんか。",
+  "choices": [
+   "ブースを設置するため",
+   "4月11日の研修に参加するため",
+   "短い説明を受けるため",
+   "イベント後の清掃をするため"
+  ],
+  "explanation": ""
+ },
+ "p7-558": {
+  "text": "なぜ Lopez さんは来場者案内を担当することになりましたか。",
+  "choices": [
+   "旅行中であるため",
+   "最初に登録したため",
+   "午後に働けないため",
+   "スペイン語を話すため"
+  ],
+  "explanation": ""
+ },
+ "p7-559": {
+  "text": "ボランティアは何を受け取りますか。",
+  "choices": [
+   "Tシャツと食事券",
+   "無料のブース",
+   "4時間分の給与",
+   "研修修了証"
+  ],
+  "explanation": ""
+ },
+ "p7-560": {
+  "text": "ボランティアはいつまでに登録しなければなりませんか。",
+  "choices": [
+   "3月28日",
+   "4月4日",
+   "4月11日",
+   "4月18日"
+  ],
+  "explanation": ""
+ },
+ "p5-401": {
+  "text": "四半期報告書は、各地域の売上について＿＿＿概要を提供している。",
+  "choices": [
+   "包括的に（副詞）",
+   "包括的な（形容詞）",
+   "理解（名詞）",
+   "理解する（動詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-402": {
+  "text": "すべての請求書は、支払いが行われる前に財務部に＿＿＿。",
+  "choices": [
+   "承認する（原形）",
+   "承認した（過去形）",
+   "承認されなければならない",
+   "承認している"
+  ],
+  "explanation": ""
+ },
+ "p5-403": {
+  "text": "委員会が年次会議の手配を＿＿＿ことになる。",
+  "choices": [
+   "担当（take charge of）",
+   "責任がある（形容詞）",
+   "請求可能な",
+   "請求している"
+  ],
+  "explanation": ""
+ },
+ "p5-404": {
+  "text": "原材料費の上昇に＿＿＿、その製造業者は4月に価格を引き上げた。",
+  "choices": [
+   "影響を与えて",
+   "影響（名詞・複数）",
+   "影響を与える（三人称単数）",
+   "影響を受けて（過去分詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-405": {
+  "text": "3月の需要は予測を上回った。＿＿＿、工場は夜勤を追加した。",
+  "choices": [
+   "しかし",
+   "そのため",
+   "対照的に",
+   "その間に"
+  ],
+  "explanation": ""
+ },
+ "p5-406": {
+  "text": "小さい＿＿＿、その機器は数千件の文書を保存できる。",
+  "choices": [
+   "〜にもかかわらず（前置詞）",
+   "〜だけれども（接続詞）",
+   "〜なので（接続詞）",
+   "〜でなければ（接続詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-407": {
+  "text": "このモデルは、昨年発売されたものより＿＿＿効率的だ。",
+  "choices": [
+   "最も〜（最上級）",
+   "多くの",
+   "より〜（比較級）",
+   "ずっと（単独では不可）"
+  ],
+  "explanation": ""
+ },
+ "p5-408": {
+  "text": "契約が来月切れる顧客が、更新の会議を求めている。",
+  "choices": [
+   "〜する人（主格）",
+   "〜を（目的格）",
+   "〜するもの（物）",
+   "〜の（所有格の関係代名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-409": {
+  "text": "彼女は月次売上報告書を＿＿＿担当している。",
+  "choices": [
+   "作成すること（動名詞）",
+   "作成するために",
+   "作成する（原形）",
+   "作成した"
+  ],
+  "explanation": ""
+ },
+ "p5-410": {
+  "text": "私たちは、休暇シーズンにオンライン売上が＿＿＿と予想している。",
+  "choices": [
+   "上昇する（原形）",
+   "上昇すると（不定詞）",
+   "上昇している",
+   "上昇した"
+  ],
+  "explanation": ""
+ },
+ "p5-411": {
+  "text": "職場の安全に関する一連のワークショップが、来月に予定されている。",
+  "choices": [
+   "である（複数用）",
+   "であった（複数用）",
+   "である（単数用）",
+   "持っている（複数用）"
+  ],
+  "explanation": ""
+ },
+ "p5-412": {
+  "text": "明日の会議の前に、添付ファイルを注意深く＿＿＿ください。",
+  "choices": [
+   "無視する",
+   "削除する",
+   "隠す",
+   "確認する"
+  ],
+  "explanation": ""
+ },
+ "p5-413": {
+  "text": "売上は休暇シーズンに＿＿＿成長し、毎週増加した。",
+  "choices": [
+   "着実な（形容詞）",
+   "着実に（副詞）",
+   "着実さ（名詞）",
+   "より着実な（比較級）"
+  ],
+  "explanation": ""
+ },
+ "p5-414": {
+  "text": "契約書は昨日の午後、両当事者によって＿＿＿。",
+  "choices": [
+   "署名された",
+   "署名した",
+   "署名している",
+   "署名する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-415": {
+  "text": "そのホテルは駅から遠い。＿＿＿、無料シャトルバスが30分ごとに運行している。",
+  "choices": [
+   "そのため",
+   "その結果",
+   "例えば",
+   "しかし"
+  ],
+  "explanation": ""
+ },
+ "p5-416": {
+  "text": "審査対象となるには、申請書を金曜日の正午＿＿＿提出しなければならない。",
+  "choices": [
+   "〜までずっと",
+   "〜の間に",
+   "〜までに",
+   "〜以来"
+  ],
+  "explanation": ""
+ },
+ "p5-417": {
+  "text": "取締役会は来週、合併案について＿＿＿を行う。",
+  "choices": [
+   "決定（make a decision）",
+   "決める（動詞）",
+   "決定的な",
+   "決めた"
+  ],
+  "explanation": ""
+ },
+ "p5-418": {
+  "text": "調査の＿＿＿結果は、マーケティングチームを驚かせた。",
+  "choices": [
+   "がっかりした（人の感情）",
+   "がっかりさせるような",
+   "がっかりさせる（動詞）",
+   "失望（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-419": {
+  "text": "会議が開催される都市には、会場の近くにホテルが多くある。",
+  "choices": [
+   "〜するもの",
+   "〜する人",
+   "〜する場所で",
+   "〜の"
+  ],
+  "explanation": ""
+ },
+ "p5-420": {
+  "text": "マネージャーが戻る頃までに、私たちは報告書を＿＿＿だろう。",
+  "choices": [
+   "終える（原形）",
+   "終えた（過去形）",
+   "終えている",
+   "終えているだろう（未来完了）"
+  ],
+  "explanation": ""
+ },
+ "p5-421": {
+  "text": "その会社は、本社を中心部のより大きな建物へ＿＿＿計画だ。",
+  "choices": [
+   "とどまる",
+   "移転する",
+   "退職する",
+   "断る"
+  ],
+  "explanation": ""
+ },
+ "p5-422": {
+  "text": "彼の新しい提案の＿＿＿は、会議の全員に感銘を与えた。",
+  "choices": [
+   "発表する／現在の",
+   "発表している",
+   "発表（名詞）",
+   "発表した"
+  ],
+  "explanation": ""
+ },
+ "p5-423": {
+  "text": "全従業員は、会社の安全規則に＿＿＿従わなければならない。",
+  "choices": [
+   "〜に（comply with）",
+   "〜によって",
+   "〜へ",
+   "〜のために"
+  ],
+  "explanation": ""
+ },
+ "p5-424": {
+  "text": "スケジュールについて質問が＿＿＿、事務所に連絡してください。",
+  "choices": [
+   "〜でなければ",
+   "〜にもかかわらず",
+   "〜のため",
+   "もし〜なら"
+  ],
+  "explanation": ""
+ },
+ "p5-425": {
+  "text": "全候補者の中で、彼女は国際営業の経験が＿＿＿多い。",
+  "choices": [
+   "最も多い",
+   "より多い",
+   "多くの",
+   "多くの（数えられる名詞用）"
+  ],
+  "explanation": ""
+ },
+ "p5-426": {
+  "text": "窓を＿＿＿いただけますか。ここは暖かくなってきました。",
+  "choices": [
+   "開ける（原形）",
+   "開けること（動名詞）",
+   "開けるために",
+   "開けた"
+  ],
+  "explanation": ""
+ },
+ "p5-427": {
+  "text": "登録フォームは、締切前にオンラインで＿＿＿べきだ。",
+  "choices": [
+   "提出する（原形）",
+   "提出している",
+   "提出した",
+   "提出されるべきだ"
+  ],
+  "explanation": ""
+ },
+ "p5-428": {
+  "text": "先月、燃料価格に＿＿＿上昇があった。",
+  "choices": [
+   "急激に（副詞）",
+   "鋭さ（名詞）",
+   "急激な（形容詞）",
+   "研ぐ（動詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-429": {
+  "text": "新しいオフィスにはより大きな会議室がある。＿＿＿、駅にも近い。",
+  "choices": [
+   "加えて",
+   "しかし",
+   "それにもかかわらず",
+   "さもなければ"
+  ],
+  "explanation": ""
+ },
+ "p5-430": {
+  "text": "セミナーは3月15日＿＿＿、メインホールで開催される。",
+  "choices": [
+   "〜に（月・年）",
+   "〜に（日付）",
+   "〜に（時刻）",
+   "〜までに"
+  ],
+  "explanation": ""
+ },
+ "p6-219": {
+  "text": "空欄(219)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "したがって",
+   "たとえば",
+   "一方で"
+  ],
+  "explanation": ""
+ },
+ "p6-220": {
+  "text": "空欄(220)に最も適した文を選んでください。",
+  "choices": [
+   "本社の食堂は来月営業時間を延長します。",
+   "申込むには、従業員ポータルにログインし、講座を選んで、フォームを提出する前に上司の承認を得てください。",
+   "多くの従業員は夏に自転車で通勤しています。",
+   "会社は40年以上前に設立されました。"
+  ],
+  "explanation": ""
+ },
+ "p6-221": {
+  "text": "空欄(221)に最も適した語句を選んでください。",
+  "choices": [
+   "経験している",
+   "経験",
+   "経験豊富な",
+   "経験する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-222": {
+  "text": "空欄(222)に最も適した語句を選んでください。",
+  "choices": [
+   "割引",
+   "領収書",
+   "修了証書",
+   "席"
+  ],
+  "explanation": ""
+ },
+ "p6-223": {
+  "text": "空欄(223)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "したがって",
+   "たとえば",
+   "一方で"
+  ],
+  "explanation": ""
+ },
+ "p6-224": {
+  "text": "空欄(224)に最も適した文を選んでください。",
+  "choices": [
+   "当社は来春、市内中心部に新しいショールームを開く予定です。",
+   "電気ケトルは家庭でお茶やコーヒーを淹れるのに便利です。",
+   "小売店でケトルを購入された場合は、製品とレシートを店舗のサービスカウンターにお持ちください。",
+   "新モデルは3色展開です。"
+  ],
+  "explanation": ""
+ },
+ "p6-225": {
+  "text": "空欄(225)に最も適した語句を選んでください。",
+  "choices": [
+   "割引",
+   "配達",
+   "情報",
+   "ご不便"
+  ],
+  "explanation": ""
+ },
+ "p6-226": {
+  "text": "空欄(226)に最も適した語句を選んでください。",
+  "choices": [
+   "ご理解",
+   "支払い",
+   "予約",
+   "出席"
+  ],
+  "explanation": ""
+ },
+ "p6-227": {
+  "text": "空欄(227)に最も適した語句を選んでください。",
+  "choices": [
+   "したがって",
+   "さらに",
+   "しかしながら",
+   "たとえば"
+  ],
+  "explanation": ""
+ },
+ "p6-228": {
+  "text": "空欄(228)に最も適した文を選んでください。",
+  "choices": [
+   "オフィスビルのエレベーターは来月点検されます。",
+   "多くのスタッフはオフィスの外で昼食を取るのを好みます。",
+   "総務部門は最近2人の新しい従業員を採用しました。",
+   "予約するには、カレンダーで部屋と時間を選択し、会議の目的を入力してください。"
+  ],
+  "explanation": ""
+ },
+ "p6-229": {
+  "text": "空欄(229)に最も適した語句を選んでください。",
+  "choices": [
+   "速やかに",
+   "迅速な",
+   "迅速さ",
+   "促された"
+  ],
+  "explanation": ""
+ },
+ "p6-230": {
+  "text": "空欄(230)に最も適した語句を選んでください。",
+  "choices": [
+   "高価な",
+   "利用可能",
+   "必要な",
+   "人気のある"
+  ],
+  "explanation": ""
+ },
+ "p6-231": {
+  "text": "空欄(231)に最も適した語句を選んでください。",
+  "choices": [
+   "したがって",
+   "その結果",
+   "たとえば",
+   "しかしながら"
+  ],
+  "explanation": ""
+ },
+ "p6-232": {
+  "text": "空欄(232)に最も適した文を選んでください。",
+  "choices": [
+   "ボランティアの方は、簡単な説明のため午前8時45分にコミュニティセンター入口に集合してください。",
+   "川は週末に釣りを楽しむ人々に人気があります。",
+   "地域団体は毎月ニュースレターを発行しています。",
+   "駅の近くに来年新しいショッピングセンターが開きます。"
+  ],
+  "explanation": ""
+ },
+ "p6-233": {
+  "text": "空欄(233)に最も適した語句を選んでください。",
+  "choices": [
+   "付き添っている",
+   "付き添われて",
+   "付き添う（原形）",
+   "付き添う（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-234": {
+  "text": "空欄(234)に最も適した語句を選んでください。",
+  "choices": [
+   "チケット",
+   "賞品",
+   "用品",
+   "座席"
+  ],
+  "explanation": ""
+ },
+ "p7-561": {
+  "text": "Carterさんは3泊分の部屋代としていくら支払いますか。",
+  "choices": [
+   "420ドル",
+   "140ドル",
+   "280ドル",
+   "560ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-562": {
+  "text": "宿泊料金に含まれるのは何ですか。",
+  "choices": [
+   "空港シャトル",
+   "2名分の夕食",
+   "2名分の朝食",
+   "レイトチェックアウト"
+  ],
+  "explanation": ""
+ },
+ "p7-563": {
+  "text": "Carterさんが午後9時以降に到着する場合、何をすべきですか。",
+  "choices": [
+   "追加で1泊分を支払う",
+   "事前にホテルへ知らせる",
+   "予約をキャンセルする",
+   "空港シャトルに乗る"
+  ],
+  "explanation": ""
+ },
+ "p7-564": {
+  "text": "この広告の目的は何ですか。",
+  "choices": [
+   "動画編集ソフトを販売するため",
+   "新しいSNSキャンペーンを発表するため",
+   "マーケティング講座を提供するため",
+   "マーケティングコーディネーターを採用するため"
+  ],
+  "explanation": ""
+ },
+ "p7-565": {
+  "text": "応募者に必須でないのはどれですか。",
+  "choices": [
+   "マーケティング経験2年以上",
+   "動画編集ソフトの経験",
+   "優れた文章力",
+   "履歴書とカバーレター"
+  ],
+  "explanation": ""
+ },
+ "p7-566": {
+  "text": "採用者はいつ勤務を開始しますか。",
+  "choices": [
+   "9月20日",
+   "10月の第1週",
+   "すぐに",
+   "11月"
+  ],
+  "explanation": ""
+ },
+ "p7-567": {
+  "text": "テストでバッテリーはどのくらい持続しましたか。",
+  "choices": [
+   "40時間",
+   "14時間",
+   "20時間",
+   "4時間"
+  ],
+  "explanation": ""
+ },
+ "p7-568": {
+  "text": "レビューで述べられている欠点の一つはどれですか。",
+  "choices": [
+   "音質が悪い",
+   "折りたためない",
+   "長時間の使用で重く感じる",
+   "バッテリー持続時間が短い"
+  ],
+  "explanation": ""
+ },
+ "p7-569": {
+  "text": "レビュアーは特に誰にこのヘッドホンを勧めていますか。",
+  "choices": [
+   "自宅でのみ音楽を聴く人",
+   "プロの録音エンジニア",
+   "バッテリー持続時間を重視する頻繁な旅行者",
+   "スマートフォンアプリが嫌いな人"
+  ],
+  "explanation": ""
+ },
+ "p7-570": {
+  "text": "4月25日に登録する人はいくら支払いますか。",
+  "choices": [
+   "90ドル",
+   "120ドル",
+   "108ドル",
+   "78ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-571": {
+  "text": "参加者はセミナーに何を持参すべきですか。",
+  "choices": [
+   "印刷資料",
+   "自分の昼食",
+   "会員証",
+   "ノートパソコン"
+  ],
+  "explanation": ""
+ },
+ "p7-572": {
+  "text": "参加者はセミナーで何を学びますか。",
+  "choices": [
+   "コンピューターの修理方法",
+   "データを分かりやすく提示する方法",
+   "データアナリストの採用方法",
+   "ソフトウェアの販売方法"
+  ],
+  "explanation": ""
+ },
+ "p7-573": {
+  "text": "GreenLeaf Store はなぜこのメールを送りましたか。",
+  "choices": [
+   "新店舗の開店を発表するため",
+   "支払いを求めるため",
+   "新しい注文を確認するため",
+   "配送遅延を謝罪するため"
+  ],
+  "explanation": ""
+ },
+ "p7-574": {
+  "text": "お詫びとして店舗は何をしましたか。",
+  "choices": [
+   "園芸用品をもう1セット送った",
+   "送料を返金し、クーポンを同封した",
+   "無料の園芸レッスンを提供した",
+   "クーポンの期限を7月に延長した"
+  ],
+  "explanation": ""
+ },
+ "p7-575": {
+  "text": "4月12日までに荷物が届かない場合、Tanakaさんは何をすべきですか。",
+  "choices": [
+   "クーポンを返却する",
+   "倉庫を訪れる",
+   "カスタマーサービスに連絡する",
+   "用品を再注文する"
+  ],
+  "explanation": ""
+ },
+ "p7-576": {
+  "text": "値上げ後、月額会員は年間でいくら多く支払いますか。",
+  "choices": [
+   "60ドル",
+   "5ドル",
+   "50ドル",
+   "45ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-577": {
+  "text": "新しい規約では、会員は解約するために何をしなければなりませんか。",
+  "choices": [
+   "少なくとも30日前に通知する",
+   "追加の月額料金を支払う",
+   "直接クラブを訪れるのみ",
+   "更新日まで待つ"
+  ],
+  "explanation": ""
+ },
+ "p7-578": {
+  "text": "解約料なしで解約できるのは誰ですか。",
+  "choices": [
+   "年間払いのすべての会員",
+   "7月1日以降に入会した会員",
+   "1月1日より前に入会し、6月15日までに申請する会員",
+   "週末にクラブを利用する会員"
+  ],
+  "explanation": ""
+ },
+ "p7-579": {
+  "text": "平日に2人がランチセットを2つ注文すると、いくら支払いますか。",
+  "choices": [
+   "15ドル",
+   "30ドル",
+   "32ドル",
+   "25ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-580": {
+  "text": "夜にお客様が無料で受け取れるのは何ですか。",
+  "choices": [
+   "スープ1杯",
+   "ドリンク",
+   "2品目のメインディッシュ",
+   "分け合えるデザート"
+  ],
+  "explanation": ""
+ },
+ "p7-581": {
+  "text": "お客様はベジタリアンの選択肢をどのように見分けられますか。",
+  "choices": [
+   "他のお客様に聞いて",
+   "メニューの記号で",
+   "料理の価格で",
+   "別のメニューで"
+  ],
+  "explanation": ""
+ },
+ "p7-582": {
+  "text": "会員は本をどのくらいの期間借りられますか。",
+  "choices": [
+   "1週間",
+   "10日間",
+   "2週間",
+   "3週間"
+  ],
+  "explanation": ""
+ },
+ "p7-583": {
+  "text": "会員が本を4日遅れて返却しました。延滞料はいくらですか。",
+  "choices": [
+   "2ドル",
+   "50セント",
+   "10ドル",
+   "4ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-584": {
+  "text": "本をオンラインで延長できないのはいつですか。",
+  "choices": [
+   "雑誌であるとき",
+   "週末",
+   "他の会員が予約しているとき",
+   "3週間借りた後"
+  ],
+  "explanation": ""
+ },
+ "p7-585": {
+  "text": "なぜ12番路線のバスは平日の朝、運行頻度が減りますか。",
+  "choices": [
+   "運転手不足のため",
+   "乗客が減ったため",
+   "道路工事のため",
+   "バスが修理中のため"
+  ],
+  "explanation": ""
+ },
+ "p7-586": {
+  "text": "学生は通常価格と比べて月額パスでいくら節約できますか。",
+  "choices": [
+   "20ドル",
+   "50ドル",
+   "70ドル",
+   "10ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-587": {
+  "text": "最後のバスについて何が変わりますか。",
+  "choices": [
+   "Central Station から出発する",
+   "20分ごとに運行する",
+   "週末は運休する",
+   "30分早く出発する"
+  ],
+  "explanation": ""
+ },
+ "p7-588": {
+  "text": "聴力検査付きの基本健診はいくらかかりますか。",
+  "choices": [
+   "80ドル",
+   "105ドル",
+   "115ドル",
+   "25ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-589": {
+  "text": "患者は健診前に何をすべきですか。",
+  "choices": [
+   "すべての薬をやめる",
+   "ジュースをたくさん飲む",
+   "30分運動する",
+   "8時間食べない"
+  ],
+  "explanation": ""
+ },
+ "p7-590": {
+  "text": "患者は結果をどのように受け取りますか。",
+  "choices": [
+   "当日に電話で",
+   "2週間以内に郵送で",
+   "オンラインアカウントのみで",
+   "2回目の予約で"
+  ],
+  "explanation": ""
+ },
+ "p7-591": {
+  "text": "バージョン5.0の新機能の一つはどれですか。",
+  "choices": [
+   "無料の Premium 会員",
+   "自動翻訳",
+   "手書きノートの検索",
+   "動画録画"
+  ],
+  "explanation": ""
+ },
+ "p7-592": {
+  "text": "高度なバックアップ機能を使えるのは誰ですか。",
+  "choices": [
+   "Premium 会員のみ",
+   "すべてのユーザーが無料で",
+   "アプリを再起動したユーザー",
+   "インターネット接続のないユーザー"
+  ],
+  "explanation": ""
+ },
+ "p7-593": {
+  "text": "ユーザーはアップデートをインストールした後、何をしなければなりませんか。",
+  "choices": [
+   "アプリケーションを再起動する",
+   "直ちに6ドル支払う",
+   "10人とノートブックを共有する",
+   "古いノートを削除する"
+  ],
+  "explanation": ""
+ },
+ "p7-594": {
+  "text": "入居者は家賃、電気、インターネットで月に約いくら支払いますか。",
+  "choices": [
+   "950ドル",
+   "1,100ドル",
+   "1,040ドル",
+   "860ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-595": {
+  "text": "月額家賃に含まれるのは何ですか。",
+  "choices": [
+   "電気とインターネット",
+   "水道と暖房",
+   "駐車スペース",
+   "ランドリーサービス"
+  ],
+  "explanation": ""
+ },
+ "p7-596": {
+  "text": "アパートで許可されているペットはどれですか。",
+  "choices": [
+   "小型犬",
+   "猫",
+   "かごの鳥",
+   "水槽の小さな魚"
+  ],
+  "explanation": ""
+ },
+ "p7-597": {
+  "text": "大人4人のチームは参加費としていくら支払いますか。",
+  "choices": [
+   "100ドル",
+   "80ドル",
+   "90ドル",
+   "60ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-598": {
+  "text": "イベントの収益は何に使われますか。",
+  "choices": [
+   "新しい公園の建設",
+   "Tシャツとメダルの支払い",
+   "プロ選手の支援",
+   "地元の子どもたちへの学用品提供"
+  ],
+  "explanation": ""
+ },
+ "p7-599": {
+  "text": "5月24日に大雨が降るとどうなりますか。",
+  "choices": [
+   "イベントは5月31日に延期される",
+   "イベントは中止される",
+   "コースが短縮される",
+   "参加費が返金される"
+  ],
+  "explanation": ""
+ },
+ "p7-600": {
+  "text": "Lee氏はなぜ3月20日までに椅子が必要ですか。",
+  "choices": [
+   "支社が3月20日に閉まるため",
+   "椅子が3月20日までセール中のため",
+   "新入社員が3月23日に勤務を開始するため",
+   "3月20日以降休暇のため"
+  ],
+  "explanation": ""
+ },
+ "p7-601": {
+  "text": "椅子20脚の合計はいくらになりますか。",
+  "choices": [
+   "3,600ドル",
+   "3,000ドル",
+   "3,240ドル",
+   "2,000ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-602": {
+  "text": "Lee氏は注文を確定するために何をしなければなりませんか。",
+  "choices": [
+   "配達先住所を添えてメールに返信する",
+   "直ちに全額を支払う",
+   "OfficePlus の店舗を訪れる",
+   "少なくともあと15脚注文する"
+  ],
+  "explanation": ""
+ },
+ "p7-603": {
+  "text": "3月6日までに注文が確定した場合、OfficePlus はいつ椅子を配達できますか。",
+  "choices": [
+   "3月20日",
+   "3月23日",
+   "3月4日",
+   "3月18日"
+  ],
+  "explanation": ""
+ },
+ "p7-604": {
+  "text": "Lee氏の注文の配達料について何が推測できますか。",
+  "choices": [
+   "180ドルかかる",
+   "注文が2,000ドルを超えるため無料になる",
+   "組み立て費用による",
+   "前払いしなければならない"
+  ],
+  "explanation": ""
+ },
+ "p7-605": {
+  "text": "講座料金には何が含まれますか。",
+  "choices": [
+   "両日の昼食",
+   "持ち帰れる園芸用手袋",
+   "協会の会員資格",
+   "材料と園芸ハンドブック"
+  ],
+  "explanation": ""
+ },
+ "p7-606": {
+  "text": "Wilsonさんは会員として通常料金と比べてどれだけ節約しましたか。",
+  "choices": [
+   "75ドル",
+   "20ドル",
+   "95ドル",
+   "10ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-607": {
+  "text": "Wilsonさんは4月11日に何時に到着すべきですか。",
+  "choices": [
+   "午前10時",
+   "午後3時",
+   "午前9時45分まで",
+   "4月4日まで"
+  ],
+  "explanation": ""
+ },
+ "p7-608": {
+  "text": "Wilsonさんが園芸用手袋を持っていない場合、何ができますか。",
+  "choices": [
+   "無料で借りる",
+   "会場で購入する",
+   "代わりにハンドブックを使う",
+   "全額返金でキャンセルする"
+  ],
+  "explanation": ""
+ },
+ "p7-609": {
+  "text": "Wilsonさんが全額返金を受けるには、いつまでにキャンセルしなければなりませんか。",
+  "choices": [
+   "4月4日",
+   "4月11日",
+   "4月12日",
+   "3月31日"
+  ],
+  "explanation": ""
+ },
+ "p7-610": {
+  "text": "ツアー料金に含まれるのは何ですか。",
+  "choices": [
+   "ツアー中のすべての食事",
+   "列車の切符、ホテル、ガイドツアー",
+   "プールへの訪問",
+   "地元の市場での買い物"
+  ],
+  "explanation": ""
+ },
+ "p7-611": {
+  "text": "2人はツアーにいくら支払いますか。",
+  "choices": [
+   "650ドル",
+   "1,200ドル",
+   "1,950ドル",
+   "1,300ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-612": {
+  "text": "ホテルにないのはどれですか。",
+  "choices": [
+   "大浴場",
+   "無線インターネット",
+   "プール",
+   "レストラン"
+  ],
+  "explanation": ""
+ },
+ "p7-613": {
+  "text": "Parkさんの唯一の不満は何でしたか。",
+  "choices": [
+   "夕方に大浴場が混雑していた",
+   "ガイドが不親切だった",
+   "ホテルが駅から遠かった",
+   "朝食の選択肢が少なかった"
+  ],
+  "explanation": ""
+ },
+ "p7-614": {
+  "text": "Parkさんの2日目の夕方の経験について何が推測できますか。",
+  "choices": [
+   "別のガイドツアーに参加した",
+   "自由時間に地元のレストランで食事した",
+   "別のホテルに泊まった",
+   "早く東京に戻った"
+  ],
+  "explanation": ""
+ },
+ "p5-431": {
+  "text": "署名する前に、添付の文書を＿＿＿確認してください。",
+  "choices": [
+   "注意深く（副詞）",
+   "注意深い（形容詞）",
+   "注意（名詞）",
+   "思いやりのある（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-432": {
+  "text": "その契約書は昨日、両当事者によって＿＿＿。",
+  "choices": [
+   "署名する（原形）",
+   "署名された",
+   "署名する（三人称単数）",
+   "署名している"
+  ],
+  "explanation": ""
+ },
+ "p5-433": {
+  "text": "金曜日までに予算について＿＿＿をする必要があります。",
+  "choices": [
+   "決める（動詞）",
+   "決定的な（形容詞）",
+   "決定（名詞）",
+   "決めた（過去形）"
+  ],
+  "explanation": ""
+ },
+ "p5-434": {
+  "text": "報告書を＿＿＿、彼女はそれを上司に送りました。",
+  "choices": [
+   "完成させる（原形）",
+   "完成させる（三人称単数）",
+   "完成（名詞）",
+   "完成させた後で"
+  ],
+  "explanation": ""
+ },
+ "p5-435": {
+  "text": "その製品は高価です。＿＿＿、多くの顧客が買い続けています。",
+  "choices": [
+   "それにもかかわらず",
+   "したがって",
+   "例えば",
+   "その結果"
+  ],
+  "explanation": ""
+ },
+ "p5-436": {
+  "text": "会議は来週の月曜日＿＿＿延期されました。",
+  "choices": [
+   "〜の中に",
+   "〜まで",
+   "〜に（曜日・日付）",
+   "〜に（時刻）"
+  ],
+  "explanation": ""
+ },
+ "p5-437": {
+  "text": "全従業員は安全規則に＿＿＿しなければなりません。",
+  "choices": [
+   "成り立つ（consist of）",
+   "頼る（depend on）",
+   "従う（comply with）",
+   "主張する（insist on）"
+  ],
+  "explanation": ""
+ },
+ "p5-438": {
+  "text": "そのプロジェクトへの彼の＿＿＿は大いに評価されました。",
+  "choices": [
+   "関与させる（動詞）",
+   "関与した（過去分詞）",
+   "関与している（現在分詞）",
+   "関与（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-439": {
+  "text": "彼女は会議を木曜日に＿＿＿ことを提案しました。",
+  "choices": [
+   "延期すること（動名詞）",
+   "延期すること（不定詞）",
+   "延期する（原形）",
+   "延期した（過去形）"
+  ],
+  "explanation": ""
+ },
+ "p5-440": {
+  "text": "今年の売上高は昨年より＿＿＿です。",
+  "choices": [
+   "高い（原級）",
+   "より高い（比較級）",
+   "最も高い（最上級）",
+   "高く（副詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-441": {
+  "text": "先週提出されたその報告書には、いくつかの誤りが含まれています。",
+  "choices": [
+   "〜する人（主格）",
+   "〜する人を（目的格）",
+   "〜であるもの（主格）",
+   "〜すること"
+  ],
+  "explanation": ""
+ },
+ "p5-442": {
+  "text": "締め切りが近づく＿＿＿、チームは毎晩残業しました。",
+  "choices": [
+   "〜なので（接続詞）",
+   "〜にもかかわらず（接続詞）",
+   "〜でない限り（接続詞）",
+   "〜に伴って（前置詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-443": {
+  "text": "休暇中の変更後の営業時間に＿＿＿してください。",
+  "choices": [
+   "注意（take note of）",
+   "メモ（複数形）",
+   "注意している",
+   "注意した"
+  ],
+  "explanation": ""
+ },
+ "p5-444": {
+  "text": "新入社員は1か月以内に研修を修了する＿＿＿。",
+  "choices": [
+   "要求する（原形）",
+   "求められている",
+   "要求している",
+   "要求する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-445": {
+  "text": "その会社はアジア市場へ事業を＿＿＿する計画です。",
+  "choices": [
+   "縮小する",
+   "避ける",
+   "拡大する",
+   "遅らせる"
+  ],
+  "explanation": ""
+ },
+ "p5-446": {
+  "text": "全員が従えるよう、指示は＿＿＿書かれていました。",
+  "choices": [
+   "明確な（形容詞）",
+   "明確さ（名詞）",
+   "明確にする（動詞）",
+   "明確に（副詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-447": {
+  "text": "天気が回復＿＿＿、屋外の式典は屋内に移されます。",
+  "choices": [
+   "〜しない限り",
+   "もし〜なら",
+   "〜なので",
+   "〜にもかかわらず"
+  ],
+  "explanation": ""
+ },
+ "p5-448": {
+  "text": "彼は営業チームの管理に＿＿＿責任があります。",
+  "choices": [
+   "〜へ",
+   "〜に対して（responsible for）",
+   "〜と一緒に",
+   "〜の"
+  ],
+  "explanation": ""
+ },
+ "p5-449": {
+  "text": "＿＿＿結果は、部署の全員を驚かせました。",
+  "choices": [
+   "驚き（名詞・動詞）",
+   "驚くほど（副詞）",
+   "驚くべき（現在分詞）",
+   "驚いた（過去分詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-450": {
+  "text": "私たちがオフィスに到着したときには、プレゼンテーションはすでに＿＿＿。",
+  "choices": [
+   "終わる",
+   "終わった",
+   "終わったところだ",
+   "終わっていた"
+  ],
+  "explanation": ""
+ },
+ "p5-451": {
+  "text": "顧客は購入後30日以内に全額返金を＿＿＿できます。",
+  "choices": [
+   "受け取る",
+   "断る",
+   "返却する",
+   "拒否する"
+  ],
+  "explanation": ""
+ },
+ "p5-452": {
+  "text": "新しい支店は3月1日＿＿＿開店します。",
+  "choices": [
+   "〜に（時刻）",
+   "〜に（日付）",
+   "〜に（月・年）",
+   "〜までに"
+  ],
+  "explanation": ""
+ },
+ "p5-453": {
+  "text": "そのワークショップへの出席は、全管理職にとって＿＿＿です。",
+  "choices": [
+   "義務的に（副詞）",
+   "命令（名詞・動詞）",
+   "義務的な（形容詞）",
+   "命令する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-454": {
+  "text": "高額な費用＿＿＿、そのプロジェクトは取締役会に承認されました。",
+  "choices": [
+   "〜にもかかわらず（接続詞）",
+   "〜なので（接続詞）",
+   "〜でない限り（接続詞）",
+   "〜にもかかわらず（前置詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-455": {
+  "text": "この変更により生じる＿＿＿をお詫び申し上げます。",
+  "choices": [
+   "ご不便（名詞）",
+   "便利な（形容詞）",
+   "便利さ（名詞）",
+   "不便な（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-456": {
+  "text": "マネージャーもアシスタントたちも、今日の午後は対応＿＿＿。",
+  "choices": [
+   "である（単数）",
+   "である（複数）",
+   "だった（単数過去）",
+   "持っている"
+  ],
+  "explanation": ""
+ },
+ "p5-457": {
+  "text": "スケジュールの詳細については、添付ファイルを＿＿＿ください。",
+  "choices": [
+   "参照する（refer to）",
+   "楽しみにする",
+   "頼る",
+   "申し込む"
+  ],
+  "explanation": ""
+ },
+ "p5-458": {
+  "text": "彼女は正午までに顧客へ書類を＿＿＿と約束しました。",
+  "choices": [
+   "送ること（動名詞）",
+   "送ること（不定詞）",
+   "送る（原形）",
+   "送った（過去形）"
+  ],
+  "explanation": ""
+ },
+ "p5-459": {
+  "text": "そのセミナーは、デジタルマーケティングの最近の動向に＿＿＿焦点を当てています。",
+  "choices": [
+   "〜に（地点）",
+   "〜のために",
+   "〜に（focus on）",
+   "〜の中に"
+  ],
+  "explanation": ""
+ },
+ "p5-460": {
+  "text": "彼の提案は、複数の取締役から強い＿＿＿に遭いました。",
+  "choices": [
+   "反対する（動詞）",
+   "反対した（過去分詞）",
+   "反対している（現在分詞）",
+   "反対（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p6-235": {
+  "text": "空欄(235)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "したがって",
+   "たとえば",
+   "一方で"
+  ],
+  "explanation": ""
+ },
+ "p6-236": {
+  "text": "空欄(236)に最も適した文を選んでください。",
+  "choices": [
+   "社員食堂は来月新しいメニューを導入します。",
+   "新しいオフィスの正しい机に届けられるよう、各箱に氏名と部署名を記入してください。",
+   "当社は50年以上前に設立されました。",
+   "多くの従業員は昼休みに川沿いを散歩するのを楽しんでいます。"
+  ],
+  "explanation": ""
+ },
+ "p6-237": {
+  "text": "空欄(237)に最も適した語句を選んでください。",
+  "choices": [
+   "必要とする（原形）",
+   "必要としている",
+   "必要な",
+   "必要とする（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-238": {
+  "text": "空欄(238)に最も適した語句を選んでください。",
+  "choices": [
+   "予約／約束",
+   "合意書",
+   "お知らせ",
+   "手配"
+  ],
+  "explanation": ""
+ },
+ "p6-239": {
+  "text": "空欄(239)に最も適した語句を選んでください。",
+  "choices": [
+   "たとえば",
+   "しかしながら",
+   "その結果",
+   "さらに"
+  ],
+  "explanation": ""
+ },
+ "p6-240": {
+  "text": "空欄(240)に最も適した文を選んでください。",
+  "choices": [
+   "会社ピクニックは今年公園で開かれます。",
+   "オフィスビルは2年前に改装されました。",
+   "新入社員は研修の最初の週にメンターの名前を受け取ります。",
+   "多くの従業員は電車で通勤しています。"
+  ],
+  "explanation": ""
+ },
+ "p6-241": {
+  "text": "空欄(241)に最も適した語句を選んでください。",
+  "choices": [
+   "主催する（原形）",
+   "主催している",
+   "主催する（三人称単数）",
+   "主催する"
+  ],
+  "explanation": ""
+ },
+ "p6-242": {
+  "text": "空欄(242)に最も適した語句を選んでください。",
+  "choices": [
+   "早く",
+   "速い",
+   "速さ",
+   "速める"
+  ],
+  "explanation": ""
+ },
+ "p6-243": {
+  "text": "空欄(243)に最も適した語句を選んでください。",
+  "choices": [
+   "たとえば",
+   "したがって",
+   "一方で",
+   "さらに"
+  ],
+  "explanation": ""
+ },
+ "p6-244": {
+  "text": "空欄(244)に最も適した語句を選んでください。",
+  "choices": [
+   "駐車する（原形）",
+   "駐車している",
+   "駐車する（三人称単数）",
+   "駐車された"
+  ],
+  "explanation": ""
+ },
+ "p6-245": {
+  "text": "空欄(245)に最も適した文を選んでください。",
+  "choices": [
+   "車両を登録するには、社内イントラネットのフォームに記入し、運転免許証を施設管理部オフィスにお持ちください。",
+   "スタッフ食堂は金曜日に割引を提供しています。",
+   "当社は来年創立記念日を祝います。",
+   "多くの従業員は月曜日に在宅勤務するのを好みます。"
+  ],
+  "explanation": ""
+ },
+ "p6-246": {
+  "text": "空欄(246)に最も適した語句を選んでください。",
+  "choices": [
+   "季節",
+   "期間",
+   "休日",
+   "会議"
+  ],
+  "explanation": ""
+ },
+ "p6-247": {
+  "text": "空欄(247)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "したがって",
+   "たとえば",
+   "加えて"
+  ],
+  "explanation": ""
+ },
+ "p6-248": {
+  "text": "空欄(248)に最も適した文を選んでください。",
+  "choices": [
+   "マーケットへの入場は無料で、コミュニティセンターの裏に駐車場があります。",
+   "コミュニティセンターは30年前に建てられました。",
+   "多くの地元住民は週末にガーデニングを楽しんでいます。",
+   "センターは子ども向けの水泳教室を開いています。"
+  ],
+  "explanation": ""
+ },
+ "p6-249": {
+  "text": "空欄(249)に最も適した語句を選んでください。",
+  "choices": [
+   "売る（原形）",
+   "売る",
+   "売られた",
+   "売る（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-250": {
+  "text": "空欄(250)に最も適した語句を選んでください。",
+  "choices": [
+   "会議",
+   "レッスン",
+   "イベント",
+   "式典"
+  ],
+  "explanation": ""
+ },
+ "p7-615": {
+  "text": "Carter さんの運賃には何が含まれていますか。",
+  "choices": [
+   "受託手荷物1個と税金",
+   "受託手荷物2個",
+   "食事と毛布",
+   "空港駐車場"
+  ],
+  "explanation": ""
+ },
+ "p7-616": {
+  "text": "キャンセルする場合、Carter さんはいつまでに全額返金を受けられますか。",
+  "choices": [
+   "6月12日",
+   "6月5日",
+   "出発の48時間前",
+   "出発の24時間前"
+  ],
+  "explanation": ""
+ },
+ "p7-617": {
+  "text": "Carter さんは6月11日に何をすべきですか。",
+  "choices": [
+   "40ドルの手数料を支払う",
+   "予約をキャンセルする",
+   "オンラインでチェックインする",
+   "空港に到着する"
+  ],
+  "explanation": ""
+ },
+ "p7-618": {
+  "text": "プレミアム会員には、スタンダード会員にない何が含まれていますか。",
+  "choices": [
+   "運動器具の利用",
+   "ロッカールームの利用",
+   "入会金無料",
+   "グループクラスとパーソナルトレーニング"
+  ],
+  "explanation": ""
+ },
+ "p7-619": {
+  "text": "3月31日までに入会すると、新規会員はいくら節約できますか。",
+  "choices": [
+   "60ドル",
+   "45ドル",
+   "70ドル",
+   "25ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-620": {
+  "text": "会員は無料で何ができますか。",
+  "choices": [
+   "毎週日曜日に友人を同伴する",
+   "年間最大2か月まで休会する",
+   "毎週パーソナルトレーニングを利用する",
+   "スタンダード会員でグループクラスに参加する"
+  ],
+  "explanation": ""
+ },
+ "p7-621": {
+  "text": "講座のレッスンは主にどのように提供されますか。",
+  "choices": [
+   "毎週木曜日に教室で",
+   "毎週郵送で",
+   "いつでも視聴できる録画ビデオで",
+   "1対1の面談で"
+  ],
+  "explanation": ""
+ },
+ "p7-622": {
+  "text": "3月24日までに登録すると、受講生はいくら支払いますか。",
+  "choices": [
+   "240ドル",
+   "220ドル",
+   "200ドル",
+   "192ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-623": {
+  "text": "この講座はどのような人に適していますか。",
+  "choices": [
+   "データ分析の経験がない人",
+   "経験豊富なデータアナリストのみ",
+   "18歳未満の学生",
+   "対面授業を希望する人"
+  ],
+  "explanation": ""
+ },
+ "p7-624": {
+  "text": "この請求書は何に対するものですか。",
+  "choices": [
+   "名刺500枚",
+   "カラーパンフレット500部",
+   "ウェブサイトのデザイン",
+   "事務用品"
+  ],
+  "explanation": ""
+ },
+ "p7-625": {
+  "text": "Thompson さんは支払いの際に何をお知らせすべきですか。",
+  "choices": [
+   "電話番号",
+   "注文書のコピー",
+   "請求書番号",
+   "割引コード"
+  ],
+  "explanation": ""
+ },
+ "p7-626": {
+  "text": "支払いが5月20日より後に受け取られると、どうなりますか。",
+  "choices": [
+   "注文がキャンセルされる。",
+   "返金される。",
+   "金額が2パーセント減額される。",
+   "延滞料がかかる。"
+  ],
+  "explanation": ""
+ },
+ "p7-627": {
+  "text": "特別展のテーマは何ですか。",
+  "choices": [
+   "海と海岸線の絵画",
+   "有名な芸術家の肖像画",
+   "山の写真",
+   "12か国の彫刻"
+  ],
+  "explanation": ""
+ },
+ "p7-628": {
+  "text": "大人2人と学生1人は入場料をいくら支払いますか。",
+  "choices": [
+   "24ドル",
+   "30ドル",
+   "18ドル",
+   "36ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-629": {
+  "text": "展示室で許可されていないのは何ですか。",
+  "choices": [
+   "ガイドツアー",
+   "写真撮影",
+   "フラッシュ撮影",
+   "12歳未満の子ども"
+  ],
+  "explanation": ""
+ },
+ "p7-630": {
+  "text": "Kim さんはなぜ表彰されましたか。",
+  "choices": [
+   "新しいラベルシステムを導入した。",
+   "同僚を推薦した。",
+   "全社員会議を主催した。",
+   "平均応答時間を短縮した。"
+  ],
+  "explanation": ""
+ },
+ "p7-631": {
+  "text": "各受賞者は何を受け取りますか。",
+  "choices": [
+   "賞状と200ドルのギフトカード",
+   "追加の休暇1日",
+   "昇進",
+   "給与への200ドルのボーナス"
+  ],
+  "explanation": ""
+ },
+ "p7-632": {
+  "text": "従業員は次の賞に同僚をどのように推薦できますか。",
+  "choices": [
+   "Kim さんにメールする",
+   "イントラネットのフォームに記入する",
+   "全社員会議で",
+   "人事部に電話する"
+  ],
+  "explanation": ""
+ },
+ "p7-633": {
+  "text": "NovaPhone X2 のバッテリーについて何と言われていますか。",
+  "choices": [
+   "30分で充電できる。",
+   "簡単に交換できる。",
+   "1回の充電で最大30時間持つ。",
+   "入手可能な最大のバッテリーである。"
+  ],
+  "explanation": ""
+ },
+ "p7-634": {
+  "text": "下取りを利用した場合、お客様が X2 に支払う最低価格はいくらですか。",
+  "choices": [
+   "799ドル",
+   "649ドル",
+   "599ドル",
+   "549ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-635": {
+  "text": "保証は何をカバーしますか。",
+  "choices": [
+   "2年間の部品と作業",
+   "水による損傷",
+   "紛失した電話",
+   "無料配送"
+  ],
+  "explanation": ""
+ },
+ "p7-636": {
+  "text": "スタンダード引っ越しパッケージの最低料金はいくらですか。",
+  "choices": [
+   "95ドル",
+   "285ドル",
+   "190ドル",
+   "135ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-637": {
+  "text": "お客様はどのように無料の箱を受け取れますか。",
+  "choices": [
+   "週末に予約する",
+   "前払いする",
+   "少なくとも2週間前に予約する",
+   "無料見積もりを依頼する"
+  ],
+  "explanation": ""
+ },
+ "p7-638": {
+  "text": "なぜ週末の引っ越しは早めに予約するよう勧められていますか。",
+  "choices": [
+   "週末の引っ越しは料金が高い。",
+   "オフィスは週末に閉まっている。",
+   "週末は保険が利用できない。",
+   "週末の枠はすぐに埋まる。"
+  ],
+  "explanation": ""
+ },
+ "p7-639": {
+  "text": "昨春と比べて何が増加しましたか。",
+  "choices": [
+   "ウェブサイト訪問数",
+   "新製品ラインの売上",
+   "広告予算",
+   "チームメンバーの数"
+  ],
+  "explanation": ""
+ },
+ "p7-640": {
+  "text": "Chen さんは5月15日までに何をしますか。",
+  "choices": [
+   "カタログを印刷に送る",
+   "顧客フィードバックに関する報告書を準備する",
+   "割引案を試す",
+   "次回会議の議長を務める"
+  ],
+  "explanation": ""
+ },
+ "p7-641": {
+  "text": "Patel さんは何を提案しましたか。",
+  "choices": [
+   "スタッフを増やすこと",
+   "夏のカタログを中止すること",
+   "ニュースレター購読者に割引を提供すること",
+   "会議時間を変更すること"
+  ],
+  "explanation": ""
+ },
+ "p7-642": {
+  "text": "来場者は祭りで何ができますか。",
+  "choices": [
+   "木から桜の実を摘む",
+   "川でボートに乗る",
+   "地元の芸術家から絵画を買う",
+   "桜の木の下でのガイドウォークに参加する"
+  ],
+  "explanation": ""
+ },
+ "p7-643": {
+  "text": "公園の駐車料金はいくらですか。",
+  "choices": [
+   "1台8ドル",
+   "1人5ドル",
+   "無料である。",
+   "1台15ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-644": {
+  "text": "4月5日に雨が降ったらどうなりますか。",
+  "choices": [
+   "祭りは中止される。",
+   "祭りは翌週末に移る。",
+   "ガイドウォークは屋内で行われる。",
+   "来場者は返金を受ける。"
+  ],
+  "explanation": ""
+ },
+ "p7-645": {
+  "text": "オンラインで口座を開設するには何が必要ですか。",
+  "choices": [
+   "最低1,000ドルの預金",
+   "雇用主からの手紙",
+   "写真付き身分証明書と現在の住所",
+   "既存の Harbor Bank 口座"
+  ],
+  "explanation": ""
+ },
+ "p7-646": {
+  "text": "お客様はどのように50ドルのボーナスを受け取れますか。",
+  "choices": [
+   "支店で口座を開設する",
+   "モバイルアプリを使う",
+   "口座を1年間維持する",
+   "最初の1か月に少なくとも1,000ドルを預け入れる"
+  ],
+  "explanation": ""
+ },
+ "p7-647": {
+  "text": "口座手数料について何と言われていますか。",
+  "choices": [
+   "月額維持手数料はない。",
+   "モバイルアプリの使用に手数料がかかる。",
+   "手数料は1年後に上がる。",
+   "口座開設に手数料がかかる。"
+  ],
+  "explanation": ""
+ },
+ "p7-648": {
+  "text": "割引を利用して犬を7泊預けるといくらかかりますか。",
+  "choices": [
+   "315ドル",
+   "283.50ドル",
+   "270ドル",
+   "245ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-649": {
+  "text": "飼い主はペットホテルに何を持参すべきですか。",
+  "choices": [
+   "ベッドとおもちゃ",
+   "スタッフのための食事",
+   "予防接種記録",
+   "ペットの写真"
+  ],
+  "explanation": ""
+ },
+ "p7-650": {
+  "text": "スタッフは毎日どのようなサービスを提供しますか。",
+  "choices": [
+   "グルーミング",
+   "しつけレッスン",
+   "獣医の診察",
+   "飼い主へのペットの写真送付"
+  ],
+  "explanation": ""
+ },
+ "p7-651": {
+  "text": "初級スペイン語クラスはいつ行われますか。",
+  "choices": [
+   "火曜日と木曜日の夜",
+   "月曜日と水曜日の夜",
+   "土曜日の朝",
+   "平日の毎朝"
+  ],
+  "explanation": ""
+ },
+ "p7-652": {
+  "text": "割引を利用して2つのコースを受講すると、受講生はいくら支払いますか。",
+  "choices": [
+   "640ドル",
+   "592ドル",
+   "544ドル",
+   "480ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-653": {
+  "text": "新規受講生は入学前に何ができますか。",
+  "choices": [
+   "無料の授業に参加する",
+   "教師に会う",
+   "無料のレベルチェックテストを受ける",
+   "割引で教科書を買う"
+  ],
+  "explanation": ""
+ },
+ "p7-654": {
+  "text": "Nguyen さんはなぜ BrightPrint Services に連絡しましたか。",
+  "choices": [
+   "請求書について苦情を言うため",
+   "仕事に応募するため",
+   "名刺を注文するため",
+   "イベント用ポスターの印刷について尋ねるため"
+  ],
+  "explanation": ""
+ },
+ "p7-655": {
+  "text": "自分で受け取る場合、Nguyen さんはポスターにいくら支払いますか。",
+  "choices": [
+   "189ドル",
+   "210ドル",
+   "204ドル",
+   "225ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-656": {
+  "text": "Nguyen さんは5月15日までに何を送らなければなりませんか。",
+  "choices": [
+   "全額の支払い",
+   "デザインファイル",
+   "非営利団体の証明",
+   "配送先住所"
+  ],
+  "explanation": ""
+ },
+ "p7-657": {
+  "text": "配送オプションについて何が示唆されていますか。",
+  "choices": [
+   "非営利団体は配送無料である。",
+   "配送には3営業日かかる。",
+   "配送には追加料金がかかる。",
+   "配送は週末のみ利用できる。"
+  ],
+  "explanation": ""
+ },
+ "p7-658": {
+  "text": "Nguyen さんのイベントはいつですか。",
+  "choices": [
+   "5月15日",
+   "5月21日",
+   "4月28日",
+   "5月24日"
+  ],
+  "explanation": ""
+ },
+ "p7-659": {
+  "text": "応募者はどのような経験を持っていなければなりませんか。",
+  "choices": [
+   "少なくとも2年のオフィス経験",
+   "チーム管理の経験",
+   "ビジネスの学位",
+   "ダウンタウンで働いた経験"
+  ],
+  "explanation": ""
+ },
+ "p7-660": {
+  "text": "この職種はどのような福利厚生を提供しますか。",
+  "choices": [
+   "無料駐車場",
+   "健康保険と有給休暇",
+   "社用車",
+   "在宅勤務"
+  ],
+  "explanation": ""
+ },
+ "p7-661": {
+  "text": "Lee さんはなぜ15分早く到着すべきですか。",
+  "choices": [
+   "受付係に会うため",
+   "駐車場を見つけるため",
+   "短いフォームに記入するため",
+   "テストの準備をするため"
+  ],
+  "explanation": ""
+ },
+ "p7-662": {
+  "text": "Lee さんは面接に何を持参すべきですか。",
+  "choices": [
+   "カバーレター",
+   "推薦者2名",
+   "写真付き身分証明書",
+   "履歴書のコピー"
+  ],
+  "explanation": ""
+ },
+ "p7-663": {
+  "text": "6月20日に参加できない場合、Lee さんは何をすべきですか。",
+  "choices": [
+   "メールに返信して別の時間を調整する",
+   "受付に電話する",
+   "新しい応募書類を送る",
+   "オフィスを直接訪れる"
+  ],
+  "explanation": ""
+ },
+ "p7-664": {
+  "text": "四半期計画会議には誰が招待されていますか。",
+  "choices": [
+   "全従業員",
+   "部門マネージャー",
+   "工場チームのメンバー",
+   "新入社員"
+  ],
+  "explanation": ""
+ },
+ "p7-665": {
+  "text": "Chen さんは会議で何を発表しますか。",
+  "choices": [
+   "第3四半期の売上結果",
+   "予算計画",
+   "新製品発売スケジュール",
+   "人員配置と研修計画"
+  ],
+  "explanation": ""
+ },
+ "p7-666": {
+  "text": "Chen さんは10月7日までに何が必要ですか。",
+  "choices": [
+   "出席確認",
+   "予算の数字",
+   "プロジェクター",
+   "工場チームからの最終生産日程"
+  ],
+  "explanation": ""
+ },
+ "p7-667": {
+  "text": "Chen さんのプレゼンテーションはどれくらいの長さで予定されていますか。",
+  "choices": [
+   "45分",
+   "30分",
+   "1時間",
+   "15分"
+  ],
+  "explanation": ""
+ },
+ "p7-668": {
+  "text": "会議の後には何が行われますか。",
+  "choices": [
+   "工場見学",
+   "社員食堂での昼食",
+   "研修セッション",
+   "予算レビュー"
+  ],
+  "explanation": ""
+ },
+ "p5-461": {
+  "text": "その新しいソフトウェアは、初心者にとってさえ＿＿＿使いやすいです。",
+  "choices": [
+   "比較的",
+   "相対的な（形容詞）",
+   "関係（名詞）",
+   "関係する（動詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-462": {
+  "text": "最終決定は明日の取締役会で＿＿＿予定です。",
+  "choices": [
+   "発表する（原形）",
+   "発表される",
+   "発表している",
+   "発表する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-463": {
+  "text": "フォームに＿＿＿して、金曜日までにフロントへご返却ください。",
+  "choices": [
+   "競う",
+   "構成する",
+   "記入する",
+   "不満を言う"
+  ],
+  "explanation": ""
+ },
+ "p5-464": {
+  "text": "1998年に＿＿＿その会社は、現在12か国で事業を行っています。",
+  "choices": [
+   "設立している",
+   "設立した（過去形）",
+   "見つける",
+   "設立された"
+  ],
+  "explanation": ""
+ },
+ "p5-465": {
+  "text": "6月に売上は急上昇しました。＿＿＿、7月には再び下落しました。",
+  "choices": [
+   "しかしながら",
+   "したがって",
+   "さらに",
+   "例えば"
+  ],
+  "explanation": ""
+ },
+ "p5-466": {
+  "text": "そのワークショップは午後2時＿＿＿午後4時まで予定されています。",
+  "choices": [
+   "に（時刻）",
+   "から",
+   "まで",
+   "の間に"
+  ],
+  "explanation": ""
+ },
+ "p5-467": {
+  "text": "マネージャーはチームに、クライアントが設定した＿＿＿を守るよう求めました。",
+  "choices": [
+   "予定表",
+   "約束",
+   "締め切り",
+   "議題"
+  ],
+  "explanation": ""
+ },
+ "p5-468": {
+  "text": "私たちのお問い合わせへの＿＿＿ご回答に感謝いたします。",
+  "choices": [
+   "迅速に（副詞）",
+   "迅速さ（名詞）",
+   "促した（過去分詞）",
+   "迅速な"
+  ],
+  "explanation": ""
+ },
+ "p5-469": {
+  "text": "その会社は来春、新しい支店を＿＿＿ことを決めました。",
+  "choices": [
+   "開設すること（不定詞）",
+   "開設すること（動名詞）",
+   "開設する（原形）",
+   "開設した（過去形）"
+  ],
+  "explanation": ""
+ },
+ "p5-470": {
+  "text": "3つの提案の中で、Reed さんの計画が＿＿＿実用的です。",
+  "choices": [
+   "より",
+   "最も",
+   "たくさん",
+   "多くの"
+  ],
+  "explanation": ""
+ },
+ "p5-471": {
+  "text": "週末に働く＿＿＿従業員は追加手当を受け取ります。",
+  "choices": [
+   "〜であるもの",
+   "〜する人を（目的格）",
+   "〜する人（主格）",
+   "〜の（所有格）"
+  ],
+  "explanation": ""
+ },
+ "p5-472": {
+  "text": "雨＿＿＿、屋外コンサートには大勢の観客が集まりました。",
+  "choices": [
+   "にもかかわらず（接続詞）",
+   "なので",
+   "でない限り",
+   "にもかかわらず（前置詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-473": {
+  "text": "そのホテルは、空港へ向かう宿泊客＿＿＿無料シャトルサービスを提供しています。",
+  "choices": [
+   "のために",
+   "と一緒に",
+   "によって",
+   "に"
+  ],
+  "explanation": ""
+ },
+ "p5-474": {
+  "text": "すべての申込書は締切日前にオンラインで＿＿＿必要があります。",
+  "choices": [
+   "提出する（原形）",
+   "提出される",
+   "提出している",
+   "提出する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-475": {
+  "text": "その報告書は、昨年の経費の詳細な＿＿＿を提供しています。",
+  "choices": [
+   "分析する（動詞）",
+   "分析者",
+   "分析（名詞）",
+   "分析的な（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-476": {
+  "text": "技術者は非常に＿＿＿その機械を修理しました。",
+  "choices": [
+   "効率的な（形容詞）",
+   "効率的に（副詞）",
+   "効果",
+   "効率（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-477": {
+  "text": "担当業務を終え＿＿＿、早く帰ってもかまいません。",
+  "choices": [
+   "さえすれば（条件）",
+   "にもかかわらず",
+   "のために",
+   "の代わりに"
+  ],
+  "explanation": ""
+ },
+ "p5-478": {
+  "text": "彼女は2019年＿＿＿この会社で働いています。",
+  "choices": [
+   "の間",
+   "以来",
+   "から",
+   "まで"
+  ],
+  "explanation": ""
+ },
+ "p5-479": {
+  "text": "＿＿＿顧客たちは、店が開くのを辛抱強く待ちました。",
+  "choices": [
+   "わくわくさせる",
+   "わくわくさせる（動詞）",
+   "わくわくした",
+   "興奮（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-480": {
+  "text": "来月までには、ロビーの改装を＿＿＿でしょう。",
+  "choices": [
+   "完了する",
+   "完了した",
+   "完了しているところだ",
+   "完了している"
+  ],
+  "explanation": ""
+ },
+ "p5-481": {
+  "text": "金曜日はオフィスが早く閉まることを＿＿＿ください。",
+  "choices": [
+   "心に留めて（keep in mind）",
+   "連絡を取り合って",
+   "整頓して",
+   "担当して"
+  ],
+  "explanation": ""
+ },
+ "p5-482": {
+  "text": "そのセミナーは本館の2階＿＿＿開催されます。",
+  "choices": [
+   "の中に",
+   "で（階）",
+   "に（地点）",
+   "の上に"
+  ],
+  "explanation": ""
+ },
+ "p5-483": {
+  "text": "安全説明会への出席は、倉庫スタッフ全員にとって＿＿＿です。",
+  "choices": [
+   "命令（名詞・動詞）",
+   "義務的に（副詞）",
+   "義務的な（形容詞）",
+   "命じられた（過去分詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-484": {
+  "text": "新方針が施行され＿＿＿、従業員は毎日の労働時間を記録しなければなりません。",
+  "choices": [
+   "の間（前置詞）",
+   "にもかかわらず（前置詞）",
+   "なしに（前置詞）",
+   "たらすぐに（接続詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-485": {
+  "text": "配送の遅れによる＿＿＿をお詫び申し上げます。",
+  "choices": [
+   "ご不便（名詞）",
+   "便利さ",
+   "便利な",
+   "不便な"
+  ],
+  "explanation": ""
+ },
+ "p5-486": {
+  "text": "承認済み業者のリストは四半期ごとに更新＿＿＿。",
+  "choices": [
+   "される（複数）",
+   "される（単数）",
+   "された（複数過去）",
+   "持っている"
+  ],
+  "explanation": ""
+ },
+ "p5-487": {
+  "text": "応募者は履歴書を申込書に＿＿＿してください。",
+  "choices": [
+   "出席する",
+   "引きつける",
+   "添付する",
+   "試みる"
+  ],
+  "explanation": ""
+ },
+ "p5-488": {
+  "text": "彼は面接中、その質問に＿＿＿ことを避けました。",
+  "choices": [
+   "答えること（不定詞）",
+   "答える（原形）",
+   "答えた（過去形）",
+   "答えること（動名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-489": {
+  "text": "新製品は今月末＿＿＿入手可能になります。",
+  "choices": [
+   "までに",
+   "までずっと",
+   "以来",
+   "の間に"
+  ],
+  "explanation": ""
+ },
+ "p5-490": {
+  "text": "委員会は長い議論の末、＿＿＿決定に達しました。",
+  "choices": [
+   "満場一致で（副詞）",
+   "満場一致の（形容詞）",
+   "満場一致（名詞）",
+   "満場一致であること"
+  ],
+  "explanation": ""
+ },
+ "p6-251": {
+  "text": "空欄(251)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "したがって",
+   "たとえば",
+   "さらに"
+  ],
+  "explanation": ""
+ },
+ "p6-252": {
+  "text": "空欄(252)に最も適した文を選んでください。",
+  "choices": [
+   "食堂は来月営業時間を延長します。",
+   "新しいシステムに関する研修が、1月26日から1月30日まで倉庫スタッフ全員を対象に実施されます。",
+   "当社は30年以上前に設立されました。",
+   "多くの従業員は仕事後にサッカーをするのを楽しんでいます。"
+  ],
+  "explanation": ""
+ },
+ "p6-253": {
+  "text": "空欄(253)に最も適した語句を選んでください。",
+  "choices": [
+   "割り当てている",
+   "割り当てる（原形）",
+   "割り当てられた",
+   "割り当てる（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-254": {
+  "text": "空欄(254)に最も適した語句を選んでください。",
+  "choices": [
+   "予約／約束",
+   "合意書",
+   "お知らせ",
+   "手配"
+  ],
+  "explanation": ""
+ },
+ "p6-255": {
+  "text": "空欄(255)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "したがって",
+   "さらに（Moreover）",
+   "たとえば"
+  ],
+  "explanation": ""
+ },
+ "p6-256": {
+  "text": "空欄(256)に最も適した文を選んでください。",
+  "choices": [
+   "オフィスは来週月曜、祝日のため休業します。",
+   "調査は1月10日から1月31日までオンラインで実施され、参加者は完了すると小さなギフトカードを受け取りました。",
+   "新しい食堂のメニューにはベジタリアン向けの選択肢がいくつか含まれています。",
+   "会社ピクニックは今夏、公園で開かれます。"
+  ],
+  "explanation": ""
+ },
+ "p6-257": {
+  "text": "空欄(257)に最も適した語句を選んでください。",
+  "choices": [
+   "高い",
+   "大いに",
+   "より高く",
+   "最も高い"
+  ],
+  "explanation": ""
+ },
+ "p6-258": {
+  "text": "空欄(258)に最も適した語句を選んでください。",
+  "choices": [
+   "予定表",
+   "調査",
+   "式典",
+   "要約"
+  ],
+  "explanation": ""
+ },
+ "p6-259": {
+  "text": "空欄(259)に最も適した語句を選んでください。",
+  "choices": [
+   "一方で",
+   "したがって",
+   "たとえば",
+   "さらに"
+  ],
+  "explanation": ""
+ },
+ "p6-260": {
+  "text": "空欄(260)に最も適した文を選んでください。",
+  "choices": [
+   "社員食堂は4月に新しいメニューを導入します。",
+   "手当を受け取るには、従業員は毎月末までに勤怠システムに在宅勤務日を記録しなければなりません。",
+   "多くの従業員は先週末のチャリティーランに参加しました。",
+   "オフィスビルは2年前に改装されました。"
+  ],
+  "explanation": ""
+ },
+ "p6-261": {
+  "text": "空欄(261)に最も適した語句を選んでください。",
+  "choices": [
+   "提出している",
+   "提出する（原形）",
+   "提出された",
+   "提出する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-262": {
+  "text": "空欄(262)に最も適した語句を選んでください。",
+  "choices": [
+   "住所",
+   "オフィス",
+   "会議",
+   "口座"
+  ],
+  "explanation": ""
+ },
+ "p6-263": {
+  "text": "空欄(263)に最も適した語句を選んでください。",
+  "choices": [
+   "加えて",
+   "しかしながら",
+   "したがって",
+   "その代わりに"
+  ],
+  "explanation": ""
+ },
+ "p6-264": {
+  "text": "空欄(264)に最も適した文を選んでください。",
+  "choices": [
+   "ホテルは50年以上前に建てられました。",
+   "デモンストレーションの後に軽食が提供され、ホテルでは駐車場を無料でご利用いただけます。",
+   "当社のエンジニアは以前の製品で賞を受賞しました。",
+   "多くの宿泊客は春に市を訪れるのを楽しんでいます。"
+  ],
+  "explanation": ""
+ },
+ "p6-265": {
+  "text": "空欄(265)に最も適した語句を選んでください。",
+  "choices": [
+   "含まれた",
+   "含む（三人称単数）",
+   "含む",
+   "含む（原形）"
+  ],
+  "explanation": ""
+ },
+ "p6-266": {
+  "text": "空欄(266)に最も適した語句を選んでください。",
+  "choices": [
+   "会議",
+   "レッスン",
+   "式典",
+   "機会・行事"
+  ],
+  "explanation": ""
+ },
+ "p7-669": {
+  "text": "Alvarez さんの予約はいつですか。",
+  "choices": [
+   "3月10日午前10時30分",
+   "3月10日午前9時",
+   "3月11日午前10時30分",
+   "3月24日午前10時30分"
+  ],
+  "explanation": ""
+ },
+ "p7-670": {
+  "text": "Alvarez さんは何を持ってくるよう求められていますか。",
+  "choices": [
+   "医療記録",
+   "保険証",
+   "25ドルの支払い",
+   "予約フォーム"
+  ],
+  "explanation": ""
+ },
+ "p7-671": {
+  "text": "Alvarez さんが3月10日の朝にキャンセルしたらどうなりますか。",
+  "choices": [
+   "予約は自動的に変更される",
+   "保険を失う",
+   "手数料を支払わなければならない場合がある",
+   "クリニックが彼女の医師に電話する"
+  ],
+  "explanation": ""
+ },
+ "p7-672": {
+  "text": "オープンデスクプランには何が含まれていますか。",
+  "choices": [
+   "プライベートオフィス",
+   "会議室の無制限利用",
+   "無料駐車場",
+   "高速インターネットと無料コーヒー"
+  ],
+  "explanation": ""
+ },
+ "p7-673": {
+  "text": "4月に新規会員がオープンデスクプランの初月に支払う金額はいくらですか。",
+  "choices": [
+   "75ドル",
+   "150ドル",
+   "60ドル",
+   "300ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-674": {
+  "text": "興味のある人はどうやってワークスペースを見学できますか。",
+  "choices": [
+   "モバイルアプリで予約する",
+   "平日正午の見学ツアーに参加する",
+   "日曜日の朝に訪れる",
+   "Central Station に電話する"
+  ],
+  "explanation": ""
+ },
+ "p7-675": {
+  "text": "プレミアムプランには、スタンダードプランにない何の補償がありますか。",
+  "choices": [
+   "医療費",
+   "旅行のキャンセル",
+   "フライト遅延と緊急搬送",
+   "紛失した手荷物"
+  ],
+  "explanation": ""
+ },
+ "p7-676": {
+  "text": "25歳の旅行者は、最低料金で1日いくら支払いますか。",
+  "choices": [
+   "8.00ドル",
+   "6.00ドル",
+   "9.20ドル",
+   "6.80ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-677": {
+  "text": "旅行者が保険に加入できる最も遅い時期はいつですか。",
+  "choices": [
+   "出発当日",
+   "出発の30日前",
+   "出発の5営業日前",
+   "30歳のとき"
+  ],
+  "explanation": ""
+ },
+ "p7-678": {
+  "text": "点検にはどのくらい時間がかかりますか。",
+  "choices": [
+   "約30分",
+   "約60分",
+   "約2時間",
+   "約1週間"
+  ],
+  "explanation": ""
+ },
+ "p7-679": {
+  "text": "点検に無料で含まれるものは何ですか。",
+  "choices": [
+   "ブレーキ修理",
+   "新しいタイヤ",
+   "洗車",
+   "排気テストのみ"
+  ],
+  "explanation": ""
+ },
+ "p7-680": {
+  "text": "Novak さんの車に修理が必要な場合、AutoCare Center は何をしますか。",
+  "choices": [
+   "すぐに車を修理する",
+   "追加で85ドル請求する",
+   "別のセンターへ行くよう求める",
+   "見積もりを提示し、承認を待つ"
+  ],
+  "explanation": ""
+ },
+ "p7-681": {
+  "text": "オンラインバンキングはいつ利用できなくなりますか。",
+  "choices": [
+   "土曜日の深夜から日曜日の朝まで",
+   "土曜日終日",
+   "日曜日の朝から月曜日まで",
+   "6月14日の営業時間中"
+  ],
+  "explanation": ""
+ },
+ "p7-682": {
+  "text": "メンテナンス中も引き続き利用できるものは何ですか。",
+  "choices": [
+   "オンラインバンキング",
+   "ATMサービスとカード支払い",
+   "モバイルアプリ",
+   "緊急の振込"
+  ],
+  "explanation": ""
+ },
+ "p7-683": {
+  "text": "6月15日に予定された支払いはどうなりますか。",
+  "choices": [
+   "キャンセルされる",
+   "ATMで行わなければならない",
+   "6月16日に処理される",
+   "6月14日に早めに処理される"
+  ],
+  "explanation": ""
+ },
+ "p7-684": {
+  "text": "イタリア家庭料理コースの料金には何が含まれていますか。",
+  "choices": [
+   "持ち帰り用の調理台",
+   "2つのコース",
+   "無料エプロンのみ",
+   "すべての材料"
+  ],
+  "explanation": ""
+ },
+ "p7-685": {
+  "text": "健康的な食事のコースを2つ目として両方のコースを受講する場合、合計いくら支払いますか。",
+  "choices": [
+   "300ドル",
+   "330ドル",
+   "264ドル",
+   "150ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-686": {
+  "text": "クラスが10人の受講生に制限されているのはなぜですか。",
+  "choices": [
+   "材料費を安くするため",
+   "各受講生が調理台で練習できるようにするため",
+   "クラスを土曜日に開けるようにするため",
+   "登録を早く締め切るため"
+  ],
+  "explanation": ""
+ },
+ "p7-687": {
+  "text": "マチネ公演はいつ行われますか。",
+  "choices": [
+   "金曜日の午後7時30分",
+   "土曜日の午後2時",
+   "日曜日の午後2時",
+   "9月12日"
+  ],
+  "explanation": ""
+ },
+ "p7-688": {
+  "text": "学生チケットはいくらですか。",
+  "choices": [
+   "40ドル",
+   "34ドル",
+   "25ドル",
+   "30ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-689": {
+  "text": "演劇が始まった後に到着した観客はどうなりますか。",
+  "choices": [
+   "休憩時間まで入場を待たなければならない",
+   "割引を受けられる",
+   "横のドアから入れる",
+   "前の席を与えられる"
+  ],
+  "explanation": ""
+ },
+ "p7-690": {
+  "text": "顧客は荷物を受け取るためにどうやってボックスを開けますか。",
+  "choices": [
+   "駅の事務所の鍵で",
+   "テキストメッセージで送られた6桁のコードで",
+   "自宅住所で",
+   "クレジットカードで"
+  ],
+  "explanation": ""
+ },
+ "p7-691": {
+  "text": "3日以内に受け取られなかった荷物はどうなりますか。",
+  "choices": [
+   "自宅住所に配達される",
+   "もう1週間保管される",
+   "差出人に返送される",
+   "別の駅に移される"
+  ],
+  "explanation": ""
+ },
+ "p7-692": {
+  "text": "どの荷物が QuickBox ボックスに入れられませんか。",
+  "choices": [
+   "夜に配達された荷物",
+   "オンラインで注文された荷物",
+   "駅に送られた荷物",
+   "ボックスに入らないほど大きい荷物"
+  ],
+  "explanation": ""
+ },
+ "p7-693": {
+  "text": "今年はいくつの奨学金が授与されますか。",
+  "choices": [
+   "20件",
+   "2件",
+   "31件",
+   "2,000件"
+  ],
+  "explanation": ""
+ },
+ "p7-694": {
+  "text": "申し込む資格があるのは誰ですか。",
+  "choices": [
+   "1年生のみ",
+   "少なくとも1年間学んだフルタイムの大学生",
+   "過去の受賞者",
+   "パートタイムの学生"
+  ],
+  "explanation": ""
+ },
+ "p7-695": {
+  "text": "受賞者はどのように奨学金を受け取りますか。",
+  "choices": [
+   "自宅住所に送られる",
+   "7月の授賞式で渡される",
+   "大学に支払われる",
+   "毎月の分割で支払われる"
+  ],
+  "explanation": ""
+ },
+ "p7-696": {
+  "text": "ライダーはどうやって自転車のロックを解除しますか。",
+  "choices": [
+   "ステーションの鍵で",
+   "月額パスカードで",
+   "ヘルメットで",
+   "スマートフォンアプリで"
+  ],
+  "explanation": ""
+ },
+ "p7-697": {
+  "text": "月額パスなしで75分のライド1回はいくらかかりますか。",
+  "choices": [
+   "5.00ドル",
+   "2.00ドル",
+   "3.50ドル",
+   "6.50ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-698": {
+  "text": "ライダーはライドの終わりに何をしなければなりませんか。",
+  "choices": [
+   "20ドルの手数料を支払う",
+   "自転車を CityRide ステーションに返却する",
+   "ヘルメットを大きなステーションに返却する",
+   "アプリを再度ダウンロードする"
+  ],
+  "explanation": ""
+ },
+ "p7-699": {
+  "text": "今年のコンテストのテーマは何ですか。",
+  "choices": [
+   "湖畔の景色",
+   "都市生活",
+   "朝の光",
+   "アウトドアスポーツ"
+  ],
+  "explanation": ""
+ },
+ "p7-700": {
+  "text": "各参加者は何枚の写真を提出できますか。",
+  "choices": [
+   "1枚のみ",
+   "最大20枚",
+   "好きなだけ",
+   "最大3枚"
+  ],
+  "explanation": ""
+ },
+ "p7-701": {
+  "text": "どの写真がコンテストの対象外になりますか。",
+  "choices": [
+   "別のコンテストで賞を受賞した写真",
+   "朝に屋外で撮影された写真",
+   "ウェブサイトから提出された写真",
+   "初心者による写真"
+  ],
+  "explanation": ""
+ },
+ "p7-702": {
+  "text": "訪問者はツアーで何ができますか。",
+  "choices": [
+   "谷を馬で走る",
+   "野菜を収穫し、動物に餌をやる",
+   "チーズ製造設備を買う",
+   "農園に宿泊する"
+  ],
+  "explanation": ""
+ },
+ "p7-703": {
+  "text": "大人2人と8歳の子ども1人は合計いくら支払いますか。",
+  "choices": [
+   "70ドル",
+   "105ドル",
+   "90ドル",
+   "55ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-704": {
+  "text": "訪問者はなぜ事前に予約しなければならないのですか。",
+  "choices": [
+   "昼食を準備しなければならないため",
+   "農園が平日休みのため",
+   "子どもには同伴が必要なため",
+   "各ツアーが20人に制限されているため"
+  ],
+  "explanation": ""
+ },
+ "p7-705": {
+  "text": "フルートを1か月借りるといくらかかりますか。",
+  "choices": [
+   "25ドル",
+   "40ドル",
+   "100ドル",
+   "30ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-706": {
+  "text": "すべてのレンタルに含まれるものは何ですか。",
+  "choices": [
+   "無料の音楽レッスン",
+   "無料メンテナンスと保護ケース",
+   "返金可能な保証金",
+   "30パーセント割引"
+  ],
+  "explanation": ""
+ },
+ "p7-707": {
+  "text": "顧客がチェロのレンタルを開始するとき、初月の料金に加えて何を支払わなければなりませんか。",
+  "choices": [
+   "100ドルの修理費",
+   "購入料金",
+   "40ドルの保証金",
+   "25ドルのメンテナンス料"
+  ],
+  "explanation": ""
+ },
+ "p7-708": {
+  "text": "Brooks 氏はどのような問題を報告していますか。",
+  "choices": [
+   "テナントが退去した",
+   "ビルのエレベーターが故障した",
+   "技術者が遅れて到着した",
+   "エアコンユニットが作動しなくなった"
+  ],
+  "explanation": ""
+ },
+ "p7-709": {
+  "text": "Brooks 氏はなぜ今週の訪問を希望していますか。",
+  "choices": [
+   "テナントが暑さで不快な思いをしているため",
+   "ユニットが新しいため",
+   "ビルが閉まるため",
+   "休暇に行くため"
+  ],
+  "explanation": ""
+ },
+ "p7-710": {
+  "text": "FixPro Services はいつユニットを点検することを提案していますか。",
+  "choices": [
+   "5月6日の午後",
+   "5月9日木曜日午前9時",
+   "5月7日午前9時",
+   "来週の木曜日"
+  ],
+  "explanation": ""
+ },
+ "p7-711": {
+  "text": "Brooks 氏が修理を FixPro に依頼した場合、60ドルの点検料はどうなりますか。",
+  "choices": [
+   "2倍になる",
+   "テナントに支払われる",
+   "修理費用から差し引かれる",
+   "毎月請求される"
+  ],
+  "explanation": ""
+ },
+ "p7-712": {
+  "text": "技術者はなぜ新しいユニットの費用も見積もるのですか。",
+  "choices": [
+   "Brooks 氏が割引を求めたため",
+   "修理が不可能なため",
+   "テナントが要求したため",
+   "古いユニットが老朽化し、繰り返し故障しているため"
+  ],
+  "explanation": ""
+ },
+ "p7-713": {
+  "text": "ワークショップ料金には何が含まれていますか。",
+  "choices": [
+   "両日の昼食と教材",
+   "トレーニングセンターへの交通",
+   "ノート",
+   "ホテル宿泊"
+  ],
+  "explanation": ""
+ },
+ "p7-714": {
+  "text": "ワークショップはなぜ日程変更されたのですか。",
+  "choices": [
+   "トレーニングセンターが改装中のため",
+   "主任講師が緊急の会議に出席しなければならないため",
+   "登録者が少なすぎたため",
+   "Tanaka 様が変更を要求したため"
+  ],
+  "explanation": ""
+ },
+ "p7-715": {
+  "text": "新しいワークショップの日程はいつですか。",
+  "choices": [
+   "6月20日と21日",
+   "6月13日と14日",
+   "6月27日と28日",
+   "8月27日と28日"
+  ],
+  "explanation": ""
+ },
+ "p7-716": {
+  "text": "Tanaka 様が新しい日程に参加できる場合、何をする必要がありますか。",
+  "choices": [
+   "ウェブサイトで再度登録する",
+   "追加料金を支払う",
+   "6月13日までにトレーニングセンターに電話する",
+   "何もする必要はない。登録は自動的に移行されたため"
+  ],
+  "explanation": ""
+ },
+ "p7-717": {
+  "text": "日程変更後、Tanaka 様はいつまでにキャンセルすれば全額返金を受けられますか。",
+  "choices": [
+   "6月20日",
+   "6月13日",
+   "6月27日",
+   "6月10日"
+  ],
+  "explanation": ""
+ },
+ "p7-718": {
+  "text": "EcoWash Pro の特徴は何ですか。",
+  "choices": [
+   "一度に12キログラム洗える",
+   "従来モデルより少ない水を使用する",
+   "衣類を乾かすこともできる",
+   "4色で利用できる"
+  ],
+  "explanation": ""
+ },
+ "p7-719": {
+  "text": "6月20日までに予約注文するお客様は何を受け取りますか。",
+  "choices": [
+   "全部品の5年保証",
+   "30パーセント割引",
+   "無料配送と設置",
+   "無料スマートフォン"
+  ],
+  "explanation": ""
+ },
+ "p7-720": {
+  "text": "仕様によると、モーターの保証期間はどのくらいですか。",
+  "choices": [
+   "2年",
+   "9年",
+   "1年",
+   "5年"
+  ],
+  "explanation": ""
+ },
+ "p7-721": {
+  "text": "Rivera 氏はなぜホワイトモデルを選んだのですか。",
+  "choices": [
+   "シルバーモデルが売り切れていたため",
+   "ホワイトが安かったため",
+   "ホワイトが少ない水を使用するため",
+   "アプリが勧めたため"
+  ],
+  "explanation": ""
+ },
+ "p7-722": {
+  "text": "Rivera 氏は騒音レベルについて何と言っていますか。",
+  "choices": [
+   "予想よりうるさい",
+   "赤ちゃんが寝ている間も機械を使える",
+   "夜間は使えない",
+   "アプリが大きな音を出す"
+  ],
+  "explanation": ""
+ },
+ "p5-491": {
+  "text": "新しいソフトウェア更新により、当社のオンライン決済システムの速度が＿＿＿向上します。",
+  "choices": [
+   "大幅に（副詞）",
+   "大幅な（形容詞）",
+   "重要性（名詞）",
+   "意味する（動詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-492": {
+  "text": "インターンシップ・プログラムへの応募はすべて、今月末までに＿＿＿なければなりません。",
+  "choices": [
+   "提出する（原形）",
+   "提出されなければならない",
+   "提出している",
+   "提出する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p5-493": {
+  "text": "マネージャーはチームに、サンプル配送の遅れについて＿＿＿を取るよう求めました。",
+  "choices": [
+   "責任がある（形容詞）",
+   "責任を持って（副詞）",
+   "責任（名詞）",
+   "応答する（動詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-494": {
+  "text": "1998年に＿＿＿その家族経営のパン屋は、現在この地域で12店舗を運営しています。",
+  "choices": [
+   "見つけた（過去形）",
+   "設立する（三人称単数）",
+   "設立している",
+   "設立された"
+  ],
+  "explanation": ""
+ },
+ "p5-495": {
+  "text": "その会場は最大300人の観客を収容できます。＿＿＿、コンサートのチケットは1日で完売しました。",
+  "choices": [
+   "それにもかかわらず",
+   "したがって",
+   "例えば",
+   "対照的に"
+  ],
+  "explanation": ""
+ },
+ "p5-496": {
+  "text": "Alvarez さんは昨年4月＿＿＿マーケティング部門を担当しています。",
+  "choices": [
+   "〜の中に",
+   "〜以来",
+   "〜に（曜日・日付）",
+   "〜に（時刻）"
+  ],
+  "explanation": ""
+ },
+ "p5-497": {
+  "text": "製品を発売する前に、その会社は顧客の需要を＿＿＿するために調査を実施しました。",
+  "choices": [
+   "減らす",
+   "無視する",
+   "評価・把握する",
+   "遅らせる"
+  ],
+  "explanation": ""
+ },
+ "p5-498": {
+  "text": "そのホテルは、スタンダードシングルから高級スイートまで、幅広い＿＿＿の客室を提供しています。",
+  "choices": [
+   "異なる（動詞）",
+   "多様な（形容詞）",
+   "さまざまな（形容詞）",
+   "種類・多様さ（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-499": {
+  "text": "ディレクターは、パッケージが再デザインされるまで製品発売を＿＿＿ことを決めました。",
+  "choices": [
+   "延期すること（to不定詞）",
+   "延期すること（動名詞）",
+   "延期する（原形）",
+   "延期した（過去形）"
+  ],
+  "explanation": ""
+ },
+ "p5-500": {
+  "text": "3つの提案の中で、2番目のものが断然＿＿＿費用対効果が高いです。",
+  "choices": [
+   "より〜（比較級）",
+   "最も〜（最上級）",
+   "はるかに（副詞）",
+   "多くの"
+  ],
+  "explanation": ""
+ },
+ "p5-501": {
+  "text": "私たちがその＿＿＿助言に従ったコンサルタントは、オンライン売上の倍増に貢献してくれました。",
+  "choices": [
+   "〜する人（主格）",
+   "〜するもの（関係代名詞）",
+   "〜の（所有格）",
+   "〜する人を（目的格）"
+  ],
+  "explanation": ""
+ },
+ "p5-502": {
+  "text": "正午までに雨が止ま＿＿＿、屋外マーケットは予定どおり開催されます。",
+  "choices": [
+   "〜にもかかわらず",
+   "〜のために",
+   "〜にもかかわらず",
+   "〜でない限り"
+  ],
+  "explanation": ""
+ },
+ "p5-503": {
+  "text": "祝日の期間中オフィスが休業することを念頭に置いてください（keep in ___）。",
+  "choices": [
+   "心・念頭（名詞）",
+   "心（複数形）",
+   "〜を気にする（過去形）",
+   "気にしている"
+  ],
+  "explanation": ""
+ },
+ "p5-504": {
+  "text": "年次報告書は来週の初めに全株主へ＿＿＿予定です。",
+  "choices": [
+   "送るだろう",
+   "送られる予定である",
+   "送っている",
+   "送ってきている"
+  ],
+  "explanation": ""
+ },
+ "p5-505": {
+  "text": "交通渋滞を＿＿＿ため、市は駅近くの幹線道路を拡幅する計画です。",
+  "choices": [
+   "増やす",
+   "引き起こす",
+   "緩和する",
+   "無視する"
+  ],
+  "explanation": ""
+ },
+ "p5-506": {
+  "text": "従業員は、毎月の安全研修に＿＿＿参加することが奨励されています。",
+  "choices": [
+   "活発な（形容詞）",
+   "活動（名詞）",
+   "活性化する（動詞）",
+   "積極的に（副詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-507": {
+  "text": "フォームをオンラインで提出する＿＿＿郵送で提出するにせよ、記録用にコピーを保管してください。",
+  "choices": [
+   "〜であろうと（whether A or B）",
+   "〜だけれども",
+   "〜だから",
+   "〜でない限り"
+  ],
+  "explanation": ""
+ },
+ "p5-508": {
+  "text": "職場のコミュニケーションに関するセミナーは、正社員全員に開かれています（open ___）。",
+  "choices": [
+   "〜の中に",
+   "〜に対して",
+   "〜の上に",
+   "〜に"
+  ],
+  "explanation": ""
+ },
+ "p5-509": {
+  "text": "新しい規制により、工場は5年以内に排出量を20パーセント＿＿＿ことが求められます。",
+  "choices": [
+   "拡大する",
+   "維持する",
+   "削減する",
+   "報告する"
+  ],
+  "explanation": ""
+ },
+ "p5-510": {
+  "text": "箱に書かれた＿＿＿説明のおかげで、本棚を簡単に組み立てられました。",
+  "choices": [
+   "詳細（名詞）",
+   "詳細（複数形）",
+   "詳述している",
+   "詳細な（形容詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-511": {
+  "text": "顧客満足度は、今年のサポートチームにとって最優先事項です（top ___）。",
+  "choices": [
+   "優先事項（名詞）",
+   "優先する（動詞）",
+   "以前の（形容詞）",
+   "優先された"
+  ],
+  "explanation": ""
+ },
+ "p5-512": {
+  "text": "取締役たちは、すべてのデータが確認されるまで最終決定を＿＿＿ことを避けました。",
+  "choices": [
+   "下すこと（to不定詞）",
+   "下すこと（動名詞）",
+   "下す（原形）",
+   "下した（過去形）"
+  ],
+  "explanation": ""
+ },
+ "p5-513": {
+  "text": "朝のラッシュアワーには、電車で移動する方が運転するより速いことがよくあります（___ than）。",
+  "choices": [
+   "速い（原級）",
+   "最も速い（最上級）",
+   "より速い（比較級）",
+   "速く（誤った副詞形）"
+  ],
+  "explanation": ""
+ },
+ "p5-514": {
+  "text": "その会社が地元の所有者から借りている倉庫は、港の近くにあります（warehouse, ___）。",
+  "choices": [
+   "〜する人（主格）",
+   "〜する人を（目的格）",
+   "〜の（所有格）",
+   "〜するもの（関係代名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-515": {
+  "text": "まず野菜をよく洗います。＿＿＿、小さく切ります。",
+  "choices": [
+   "次に",
+   "しかしながら",
+   "代わりに",
+   "さもなければ"
+  ],
+  "explanation": ""
+ },
+ "p5-516": {
+  "text": "図書館は、期末試験の準備をする学生に＿＿＿ため開館時間を延長しました。",
+  "choices": [
+   "妨げる",
+   "対応する・便宜を図る",
+   "置き換える",
+   "料金を請求する"
+  ],
+  "explanation": ""
+ },
+ "p5-517": {
+  "text": "来客が到着する頃には、会議室はすでに新鮮な花で＿＿＿いました。",
+  "choices": [
+   "飾る（原形）",
+   "飾る（三人称単数）",
+   "飾られていた",
+   "飾っている"
+  ],
+  "explanation": ""
+ },
+ "p5-518": {
+  "text": "委員会は長い議論の末、新しい予算について＿＿＿に達しました。",
+  "choices": [
+   "同意する（動詞）",
+   "同意した（過去形）",
+   "快い（形容詞）",
+   "合意（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-519": {
+  "text": "マネージャーは朝の会議で、新しい方針について＿＿＿説明をしました。",
+  "choices": [
+   "簡潔な（形容詞）",
+   "簡潔に（副詞）",
+   "説明会（名詞）",
+   "簡潔さ（名詞）"
+  ],
+  "explanation": ""
+ },
+ "p5-520": {
+  "text": "港で遅延が＿＿＿、荷物は金曜日に到着する予定です。",
+  "choices": [
+   "〜にもかかわらず",
+   "〜という条件で",
+   "〜のために",
+   "〜に加えて"
+  ],
+  "explanation": ""
+ },
+ "p6-267": {
+  "text": "空欄(267)に最も適した語句を選んでください。",
+  "choices": [
+   "さらに",
+   "したがって",
+   "たとえば",
+   "一方で"
+  ],
+  "explanation": ""
+ },
+ "p6-268": {
+  "text": "空欄(268)に最も適した文を選んでください。",
+  "choices": [
+   "当社のオフィスは来週金曜、会社ピクニックのため休業します。",
+   "早期更新の特典として、貴社のスタッフ向け無料研修もご提供いたします。",
+   "当社の歴史は1985年にさかのぼります。",
+   "当社の従業員の多くは毎朝電車で通勤しています。"
+  ],
+  "explanation": ""
+ },
+ "p6-269": {
+  "text": "空欄(269)に最も適した語句を選んでください。",
+  "choices": [
+   "提供する（原形）",
+   "提供している",
+   "提供される",
+   "提供する（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-270": {
+  "text": "空欄(270)に最も適した語句を選んでください。",
+  "choices": [
+   "式典",
+   "休日",
+   "会議",
+   "条件"
+  ],
+  "explanation": ""
+ },
+ "p6-271": {
+  "text": "空欄(271)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "さらに",
+   "その結果",
+   "たとえば"
+  ],
+  "explanation": ""
+ },
+ "p6-272": {
+  "text": "空欄(272)に最も適した文を選んでください。",
+  "choices": [
+   "食堂は金曜日に特別なランチメニューを提供します。",
+   "当社は長年前に2人の兄弟によって設立されました。",
+   "選考を公平にするため、委員会には複数の異なる部署のメンバーが含まれます。",
+   "駐車場は今週末、塗り直されています。"
+  ],
+  "explanation": ""
+ },
+ "p6-273": {
+  "text": "空欄(273)に最も適した語句を選んでください。",
+  "choices": [
+   "掲載する（原形）",
+   "掲載している",
+   "掲載する（三人称単数）",
+   "掲載された"
+  ],
+  "explanation": ""
+ },
+ "p6-274": {
+  "text": "空欄(274)に最も適した語句を選んでください。",
+  "choices": [
+   "同僚",
+   "顧客",
+   "来客",
+   "近隣住民"
+  ],
+  "explanation": ""
+ },
+ "p6-275": {
+  "text": "空欄(275)に最も適した語句を選んでください。",
+  "choices": [
+   "それにもかかわらず",
+   "たとえば",
+   "さらに",
+   "一方で"
+  ],
+  "explanation": ""
+ },
+ "p6-276": {
+  "text": "空欄(276)に最も適した文を選んでください。",
+  "choices": [
+   "会社ピクニックは川近くの公園で開かれます。",
+   "新しいオフィスチェアが来月配達されます。",
+   "当社のオフィスビルは10年前に完成しました。",
+   "避難経路を知らない可能性のある来客や新入社員を助けてください。"
+  ],
+  "explanation": ""
+ },
+ "p6-277": {
+  "text": "空欄(277)に最も適した語句を選んでください。",
+  "choices": [
+   "着用する（原形）",
+   "着用している",
+   "着用した",
+   "着用された"
+  ],
+  "explanation": ""
+ },
+ "p6-278": {
+  "text": "空欄(278)に最も適した語句を選んでください。",
+  "choices": [
+   "安全",
+   "給与",
+   "予定表",
+   "成功"
+  ],
+  "explanation": ""
+ },
+ "p6-279": {
+  "text": "空欄(279)に最も適した語句を選んでください。",
+  "choices": [
+   "しかしながら",
+   "したがって",
+   "たとえば",
+   "さらに"
+  ],
+  "explanation": ""
+ },
+ "p6-280": {
+  "text": "空欄(280)に最も適した文を選んでください。",
+  "choices": [
+   "駅の近くに昨年新しいバス停が作られました。",
+   "図書館は週末に子ども向けのお話会を開いています。",
+   "購入金額の大小にかかわらず、買い物をすればスタンプを集めることができます。",
+   "多くの住民は春にガーデニングを楽しんでいます。"
+  ],
+  "explanation": ""
+ },
+ "p6-281": {
+  "text": "空欄(281)に最も適した語句を選んでください。",
+  "choices": [
+   "示す（原形）",
+   "示された",
+   "示している",
+   "示す（三人称単数）"
+  ],
+  "explanation": ""
+ },
+ "p6-282": {
+  "text": "空欄(282)に最も適した語句を選んでください。",
+  "choices": [
+   "春",
+   "会議",
+   "レッスン",
+   "式典"
+  ],
+  "explanation": ""
+ },
+ "p7-723": {
+  "text": "Parker さんの予約はいつですか。",
+  "choices": [
+   "5月10日土曜日午前10時30分",
+   "5月10日土曜日午後12時30分",
+   "5月11日日曜日午前10時30分",
+   "5月9日金曜日午前10時30分"
+  ],
+  "explanation": ""
+ },
+ "p7-724": {
+  "text": "Parker さんが予約当日の朝にキャンセルするとどうなりますか。",
+  "choices": [
+   "全額返金される",
+   "20ドルの料金が請求される",
+   "予約が自動的に変更される",
+   "割引が受けられなくなる"
+  ],
+  "explanation": ""
+ },
+ "p7-725": {
+  "text": "この予約について何が推測できますか。",
+  "choices": [
+   "午前11時前に終わる",
+   "マニキュアのサービスが含まれる",
+   "午後12時30分頃に終わる",
+   "Parker さんの2回目の来店である"
+  ],
+  "explanation": ""
+ },
+ "p7-726": {
+  "text": "見学会に招待されているのは誰ですか。",
+  "choices": [
+   "小学校の先生",
+   "地元の事業主",
+   "高校生",
+   "2歳から5歳の子どもの保護者"
+  ],
+  "explanation": ""
+ },
+ "p7-727": {
+  "text": "ご家庭は7月1日までに何をすべきですか。",
+  "choices": [
+   "入園申込書を提出する",
+   "見学会の参加を予約する",
+   "説明会に参加する",
+   "9月分の保育料を支払う"
+  ],
+  "explanation": ""
+ },
+ "p7-728": {
+  "text": "園がバスの利用を勧めるのはなぜですか。",
+  "choices": [
+   "園が駅から遠いから",
+   "駐車スペースが多くないから",
+   "来園者はバスが無料だから",
+   "園の近くの道路が閉鎖されているから"
+  ],
+  "explanation": ""
+ },
+ "p7-729": {
+  "text": "サマーセールはどれくらいの期間開催されますか。",
+  "choices": [
+   "1週間",
+   "10日間",
+   "7月5日から7月20日まで",
+   "8月末まで"
+  ],
+  "explanation": ""
+ },
+ "p7-730": {
+  "text": "セール商品について正しいのはどれですか。",
+  "choices": [
+   "1週間以内なら交換できる",
+   "会員は定価で購入する",
+   "オンラインでのみ販売される",
+   "返品も交換もできない"
+  ],
+  "explanation": ""
+ },
+ "p7-731": {
+  "text": "100ドル以上購入した顧客は何を受け取りますか。",
+  "choices": [
+   "無料のスポーツタオル",
+   "10ドルのギフトカード",
+   "ロイヤルティ会員資格",
+   "無料配送"
+  ],
+  "explanation": ""
+ },
+ "p7-732": {
+  "text": "新しい郵便料金はいつから適用されますか。",
+  "choices": [
+   "3月1日",
+   "4月1日",
+   "5月1日",
+   "1月1日"
+  ],
+  "explanation": ""
+ },
+ "p7-733": {
+  "text": "改定後、標準的な手紙はいくらになりますか。",
+  "choices": [
+   "63セント",
+   "70セント",
+   "92セント",
+   "84セント"
+  ],
+  "explanation": ""
+ },
+ "p7-734": {
+  "text": "お知らせに記載されていないのはどれですか。",
+  "choices": [
+   "国際料金は据え置きである",
+   "古い切手も引き続き使える",
+   "小包料金の詳細はウェブサイトにある",
+   "郵便局は4月1日に早く閉まる"
+  ],
+  "explanation": ""
+ },
+ "p7-735": {
+  "text": "セミナーは誰を対象としていますか。",
+  "choices": [
+   "中小企業の経営者",
+   "大学生",
+   "銀行員",
+   "ソフトウェアエンジニア"
+  ],
+  "explanation": ""
+ },
+ "p7-736": {
+  "text": "参加者は何を受け取りますか。",
+  "choices": [
+   "無料のノートパソコン",
+   "3か月間のソフト試用",
+   "税金の還付",
+   "印刷された教科書"
+  ],
+  "explanation": ""
+ },
+ "p7-737": {
+  "text": "早めの登録が勧められるのはなぜですか。",
+  "choices": [
+   "9月10日以降料金が上がるから",
+   "会場が変更されるから",
+   "定員が60名しかないから",
+   "軽食に限りがあるから"
+  ],
+  "explanation": ""
+ },
+ "p7-738": {
+  "text": "4月12日に参加者は何を学びますか。",
+  "choices": [
+   "バラの手入れ方法",
+   "フェンスの作り方",
+   "生け花の方法",
+   "狭いスペースで野菜を育てる方法"
+  ],
+  "explanation": ""
+ },
+ "p7-739": {
+  "text": "両方のワークショップに申し込むと、いくら節約できますか。",
+  "choices": [
+   "10ドル",
+   "5ドル",
+   "15ドル",
+   "25ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-740": {
+  "text": "参加者は何を持参すべきですか。",
+  "choices": [
+   "自分の種",
+   "園芸用手袋",
+   "ノート",
+   "昼食"
+  ],
+  "explanation": ""
+ },
+ "p7-741": {
+  "text": "ツアー料金に含まれているのは何ですか。",
+  "choices": [
+   "ホテル宿泊",
+   "子どものみの城の入場料",
+   "湖畔レストランでの昼食",
+   "買い物券"
+  ],
+  "explanation": ""
+ },
+ "p7-742": {
+  "text": "大人2名と12歳未満の子ども1名では合計いくら払いますか。",
+  "choices": [
+   "185ドル",
+   "170ドル",
+   "135ドル",
+   "220ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-743": {
+  "text": "予約はいつまでに行う必要がありますか。",
+  "choices": [
+   "少なくとも5日前まで",
+   "ツアー当日",
+   "1日前まで",
+   "1か月前まで"
+  ],
+  "explanation": ""
+ },
+ "p7-744": {
+  "text": "当日仕上げサービスを受けるために顧客は何をしなければなりませんか。",
+  "choices": [
+   "追加料金を払う",
+   "午前10時前に品物を預ける",
+   "オンラインで注文する",
+   "会員になる"
+  ],
+  "explanation": ""
+ },
+ "p7-745": {
+  "text": "集荷と配達が無料になるのはいつですか。",
+  "choices": [
+   "週末のすべての注文",
+   "新規顧客のみ",
+   "半径5キロ以内で30ドル以上の注文",
+   "電話注文の場合"
+  ],
+  "explanation": ""
+ },
+ "p7-746": {
+  "text": "新規顧客はどのような割引を受けますか。",
+  "choices": [
+   "10パーセントオフ",
+   "1か月間配達無料",
+   "無料の衣類バッグ",
+   "初回注文20パーセントオフ"
+  ],
+  "explanation": ""
+ },
+ "p7-747": {
+  "text": "その住宅にはベッドルームがいくつありますか。",
+  "choices": [
+   "4つ",
+   "2つ",
+   "3つ",
+   "5つ"
+  ],
+  "explanation": ""
+ },
+ "p7-748": {
+  "text": "登録した来場者は何を受け取りますか。",
+  "choices": [
+   "価格の割引",
+   "無料の住宅購入ガイド",
+   "ギフトカード",
+   "近隣地域のツアー"
+  ],
+  "explanation": ""
+ },
+ "p7-749": {
+  "text": "内覧会への訪問について何が推測できますか。",
+  "choices": [
+   "予約が必要である",
+   "日曜日のみ開かれる",
+   "来場者は近くの駐車に苦労するかもしれない",
+   "住宅はすでに売れている"
+  ],
+  "explanation": ""
+ },
+ "p7-750": {
+  "text": "広告に記載されていない楽器はどれですか。",
+  "choices": [
+   "ピアノ",
+   "バイオリン",
+   "フルート",
+   "トランペット"
+  ],
+  "explanation": ""
+ },
+ "p7-751": {
+  "text": "新規の生徒に提供されるのは何ですか。",
+  "choices": [
+   "無料の体験レッスン",
+   "無料の楽器",
+   "教科書の割引",
+   "グループレッスン"
+  ],
+  "explanation": ""
+ },
+ "p7-752": {
+  "text": "30分レッスンは月額最低いくらですか。",
+  "choices": [
+   "60ドル",
+   "90ドル",
+   "75ドル",
+   "120ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-753": {
+  "text": "工場見学ツアーはどれくらい続きますか。",
+  "choices": [
+   "1時間",
+   "2時間",
+   "90分",
+   "30分"
+  ],
+  "explanation": ""
+ },
+ "p7-754": {
+  "text": "来場者がしてはいけないのは何ですか。",
+  "choices": [
+   "つま先の閉じた靴を履く",
+   "パンを食べる",
+   "質問する",
+   "生産エリアで写真を撮る"
+  ],
+  "explanation": ""
+ },
+ "p7-755": {
+  "text": "大人2名と8歳・12歳の子ども2名の家族はいくら払いますか。",
+  "choices": [
+   "24ドル",
+   "16ドル",
+   "32ドル",
+   "40ドル"
+  ],
+  "explanation": ""
+ },
+ "p7-756": {
+  "text": "大会の勝者はどのように決まりますか。",
+  "choices": [
+   "最も多くの魚を釣ること",
+   "最も重い魚を釣ること",
+   "最も早く到着すること",
+   "最初に魚を釣ること"
+  ],
+  "explanation": ""
+ },
+ "p7-757": {
+  "text": "全参加者が持たなければならないのは何ですか。",
+  "choices": [
+   "ボート",
+   "自分のライフジャケット",
+   "釣り免許",
+   "パートナー"
+  ],
+  "explanation": ""
+ },
+ "p7-758": {
+  "text": "登録はいつ締め切られますか。",
+  "choices": [
+   "8月24日",
+   "8月10日",
+   "9月1日",
+   "8月20日"
+  ],
+  "explanation": ""
+ },
+ "p7-759": {
+  "text": "配送はどれくらいの頻度で予定できますか。",
+  "choices": [
+   "2週間、4週間、または6週間ごと",
+   "毎週",
+   "毎日",
+   "年に1回"
+  ],
+  "explanation": ""
+ },
+ "p7-760": {
+  "text": "定期便会員はどのような特典を受けますか。",
+  "choices": [
+   "無料の獣医ケア",
+   "15パーセント割引と送料無料",
+   "無料のペットグルーミング",
+   "無料のペットキャリー"
+  ],
+  "explanation": ""
+ },
+ "p7-761": {
+  "text": "定期便会員はウェブサイトから何ができますか。",
+  "choices": [
+   "獣医の予約をする",
+   "ペットを里親として迎える",
+   "定期便を変更または解約する",
+   "ペットの薬を注文する"
+  ],
+  "explanation": ""
+ },
+ "p7-762": {
+  "text": "Wilson 氏がブーツを交換したいのはなぜですか。",
+  "choices": [
+   "破損しているから",
+   "色が違うから",
+   "到着が遅れたから",
+   "小さすぎるから"
+  ],
+  "explanation": ""
+ },
+ "p7-763": {
+  "text": "Wilson 氏はブーツを返品するために何をしなければなりませんか。",
+  "choices": [
+   "返品ラベルを印刷し、小包を郵便局へ持っていく",
+   "返送料を払う",
+   "TrailGear の店舗へ持っていく",
+   "集荷のためにカスタマーサービスへ電話する"
+  ],
+  "explanation": ""
+ },
+ "p7-764": {
+  "text": "サイズ交換の返送料はいくらですか。",
+  "choices": [
+   "10ドル",
+   "無料である",
+   "元の送料の半額",
+   "サイズによる"
+  ],
+  "explanation": ""
+ },
+ "p7-765": {
+  "text": "Wilson 氏が新しいブーツを入手する最も早い方法として提案されているのは何ですか。",
+  "choices": [
+   "交換品の発送を待つこと",
+   "直接店舗を訪れること",
+   "今すぐ新しい注文をすること",
+   "ブーツを速達で送ること"
+  ],
+  "explanation": ""
+ },
+ "p7-766": {
+  "text": "Wilson 氏はいつまでに新しいブーツが必要ですか。",
+  "choices": [
+   "6月3日",
+   "6月4日",
+   "6月30日",
+   "6月20日"
+  ],
+  "explanation": ""
+ },
+ "p7-767": {
+  "text": "河川清掃デーはいつ開催されますか。",
+  "choices": [
+   "9月20日",
+   "9月5日",
+   "9月27日",
+   "10月20日"
+  ],
+  "explanation": ""
+ },
+ "p7-768": {
+  "text": "ボランティアに提供されるのは何ですか。",
+  "choices": [
+   "Tシャツと帽子",
+   "手袋、ごみ袋、水",
+   "道具とブーツ",
+   "公園までの交通手段"
+  ],
+  "explanation": ""
+ },
+ "p7-769": {
+  "text": "午前9時15分に何が行われますか。",
+  "choices": [
+   "昼食が提供される",
+   "清掃が始まる",
+   "安全説明が行われる",
+   "集合写真が撮られる"
+  ],
+  "explanation": ""
+ },
+ "p7-770": {
+  "text": "ボランティアについて何が推測できますか。",
+  "choices": [
+   "川沿いで一人で作業する",
+   "自分の昼食を持参しなければならない",
+   "経験が必要である",
+   "8人のグループで作業する"
+  ],
+  "explanation": ""
+ },
+ "p7-771": {
+  "text": "大雨の場合はどうなりますか。",
+  "choices": [
+   "イベントは9月27日に延期される",
+   "イベントは中止される",
+   "イベントは屋内に移動する",
+   "ボランティアはレインコートを受け取る"
+  ],
+  "explanation": ""
+ },
+ "p7-772": {
+  "text": "出展者はいつブースを設営できますか。",
+  "choices": [
+   "11月12日",
+   "11月11日",
+   "11月14日",
+   "10月30日"
+  ],
+  "explanation": ""
+ },
+ "p7-773": {
+  "text": "セミナー室の隣にブースがあるのはどの会社ですか。",
+  "choices": [
+   "BrightLedger Software",
+   "Harborview Consulting",
+   "Peak Sports",
+   "FreshPress Cleaners"
+  ],
+  "explanation": ""
+ },
+ "p7-774": {
+  "text": "来場者は無料で入場するために何を持参しなければなりませんか。",
+  "choices": [
+   "名刺",
+   "出展者バッジ",
+   "オンラインで購入した印刷チケット",
+   "確認メール"
+  ],
+  "explanation": ""
+ },
+ "p7-775": {
+  "text": "休憩エリアはどこにありますか。",
+  "choices": [
+   "ブース103とブース104の間",
+   "正面入口の近く",
+   "セミナー室内",
+   "展示ホールの外"
+  ],
+  "explanation": ""
+ },
+ "p7-776": {
+  "text": "出展者はいつまでに追加機材を注文しなければなりませんか。",
+  "choices": [
+   "11月11日",
+   "10月30日",
+   "11月1日",
+   "11月12日"
+  ],
+  "explanation": ""
+ }
 };
 
 const PASSAGE_TRANSLATIONS = {
@@ -13808,7 +35683,1416 @@ const PASSAGE_TRANSLATIONS = {
         "body": "Ellis様\nメールをありがとうございます。ご希望の日程でデラックスルームが空いております。総額は368ドルで、内訳は客室料300ドル、2名分2日間の朝食48ドル、駐車場20ドルです。ご予約は確定しました。朝食は、後で決めたい場合はチェックイン時に追加することもできます。"
       }
     ]
-  }
+  },
+ /* Reading stock publish 2026-12-25: +800 questions (8 batches x 100). Existing entries unchanged. */
+ "p6_catering_menu": {
+  "sections": [
+   {
+    "header": "差出人: Fresh Table Catering\n宛先: Laura Bennett 様\n件名: 3月12日の会社昼食会のメニュー",
+    "body": "Bennett 様\n\n会社昼食会に Fresh Table Catering をお選びいただきありがとうございます。軽めの料理というご要望に基づき、グリルチキン、季節のサラダ、デザートの果物を[159]メニューをご用意しました。\n\n[160]\n\nスタッフは午前11時に到着してビュッフェを準備しますので、正午にゲストが到着するまで十分な時間があります。ゲストの人数が変わる場合は、料理の量を調整できるよう、3月8日までに[161]お知らせください。\n\n皆様にお料理を提供できることを楽しみにしています。詳細な[162]を添付しましたのでご確認ください。"
+   }
+  ]
+ },
+ "p6_gym_renovation": {
+  "sections": [
+   {
+    "header": "Riverside Fitness Center — 改修工事のお知らせ",
+    "body": "Riverside Fitness Center は2月2日から2月20日まで更衣室を改修します。この期間、2階に仮設の更衣エリアをご用意します。改修工事が[163]間、サウナは閉鎖されます。\n\n[164]\n\n仮設施設の利用を希望されない会員は、2月分の会員資格を無料で一時停止できます。その場合は、少なくとも3日[165]に受付で申請してください。\n\nご不便をおかけして申し訳ありません。施設改善の間、皆様の[166]に感謝いたします。"
+   }
+  ]
+ },
+ "p6_library_rooms": {
+  "sections": [
+   {
+    "header": "差出人: 市立図書館\n宛先: 登録会員\n件名: 自習室予約システムの変更",
+    "body": "会員の皆様\n\n1月5日から、自習室は受付ではなくウェブサイトで予約できるようになります。[155]、インターネットを利用できない会員の方は、引き続き電話で予約できます。\n\n[156]\n\n予約は1回2時間までで、開始時刻から15分以内に部屋を使い始める必要があります。使われなかった部屋は他の会員に開放されます。他の方が集中できるよう、会話は[157]ようお願いします。\n\n図書館を快適な学習の場にするためにご協力いただきありがとうございます。新しいシステムの使い方でお困りの場合は、スタッフに[158]をお求めください。"
+   }
+  ]
+ },
+ "p6_product_recall": {
+  "sections": [
+   {
+    "header": "差出人: BrightHome Appliances\n宛先: お客様\n件名: BH-200型ヒーターの安全点検について",
+    "body": "お客様へ\n\n10月から12月に販売した BH-200型電気ヒーターについてご連絡しています。数時間使用すると過熱する個体が少数見つかりました。[167]、点検が終わるまでヒーターの使用を中止していただくよう、すべての所有者にお願いしています。\n\n[168]\n\n無料点検を手配するには、当社ウェブサイトでヒーターの背面に印刷された製造番号を入力してください。その後、技術者が連絡して[169]な日時を調整します。\n\nお客様の安全が最優先であり、この[170]について心よりお詫び申し上げます。"
+   }
+  ]
+ },
+ "p7_elevator_r2": {
+  "sections": [
+   {
+    "header": "Northgate Office Tower — エレベーター点検、3月9日〜13日",
+    "body": "Northgate Office Tower の乗客用エレベーターAとBは、定期安全点検のため、3月9日（月）から3月13日（金）まで、毎日午前9時から午後5時まで運行を停止します。エレベーターCは運行を続けますが、待ち時間が長くなることが予想されますので、特にお昼の時間帯は、入居者の皆様は余分に時間を見ておくようお願いいたします。歩きたい方のために、東側と西側の階段は通常どおり開いています。大きな荷物については、建物裏側の貨物用エレベーターを午前7時から8時30分までと、午後5時30分から7時までご利用いただけます。1階の受付で事前にご予約ください。通常のエレベーター運行は3月16日（月）に再開します。ご不便をおかけして申し訳ございません。"
+   }
+  ]
+ },
+ "p7_photo_course_r2": {
+  "sections": [
+   {
+    "header": "Lumen Studio — オンライン写真編集講座、4月6日開始",
+    "body": "Lumen Studio の6週間のオンライン写真編集講座で、日常の写真を洗練された画像に変えましょう。講座は4月6日に始まります。ライブレッスンは火曜日の夜7時から8時30分まで行われ、参加できない人のために録画が翌朝公開されます。この講座は初心者向けに設計されているので、編集経験は不要です。受講者に必要なのはノートパソコンだけで、編集ソフトの30日間無料トライアルを受け取れます。通常料金は180ドルですが、3月20日までに申し込んだ方は144ドルで済みます。有効な学生証を持つ学生は、いつでも120ドルで申し込めます。少なくとも5回のレッスンに出席し、最終写真プロジェクトを提出した受講者には修了証が授与されます。"
+   }
+  ]
+ },
+ "p7_delivery_delay_r2": {
+  "sections": [
+   {
+    "header": "差出人: orders@harborlinesupplies.example\n宛先: Brightpath Consulting、Karen Doyle様\n件名: 注文番号4817の納品日変更について",
+    "body": "Doyle様\n3月18日に納品予定だったオフィスチェア100脚のご注文、ありがとうございます。大変申し訳ございませんが、当社工場での金属部品不足のため、その日に全注文分を納品することができません。40脚は予定どおり3月18日に納品でき、残りの60脚は3月25日に到着いたします。ご不便をおかけすることへのお詫びとして、注文全体の配送料を免除いたします。この変更後の日程が貴社のオフィス開業に支障を来す場合は、他の選択肢についてご相談できるよう、私に直接ご連絡ください。ご理解いただけますようお願いいたします。\n敬具\nHarborline Supplies、Tom Weaver"
+   }
+  ]
+ },
+ "p7_farm_market_r2": {
+  "sections": [
+   {
+    "header": "Willow Creek Farm Shop、過去最高の売上を報告",
+    "body": "地元生産者の野菜、果物、手作り食品を販売する Willow Creek Farm Shop は、昨年過去最高の売上を報告し、売上高は前年と比べて28パーセント増加しました。店長はこの成長の理由を、焼きたてパンや保存食を含む商品の品揃え拡大と、近隣の町から家族連れを引き寄せてきた週末の料理実演にあるとしました。店に供給する地元農家の数も、35人から48人に増えました。「お客様は食べ物がどこから来るのかを知りたがっていて、ここでは生産者に会えるのです」と店長は述べました。日曜日の朝が特に混雑するようになったため、店は来月から日曜日の営業時間を延長する予定です。"
+   }
+  ]
+ },
+ "p7_gym_r2": {
+  "sections": [
+   {
+    "header": "Maplewood Municipal Gymnasium — 会員料金とルール",
+    "body": "Maplewood Municipal Gymnasium の会員料金は、大人が月額45ドル、有効な学生証を持つ学生が月額30ドルです。大人の年間会員は450ドルで利用できます。会員は月に最大2人のゲストを連れてくることができ、各ゲストパスは10ドルで、フロントデスクで購入しなければなりません。施設を清潔で安全に保つため、すべての利用者は屋内用スポーツシューズを履き、タオルを持参し、使用後に器具を拭かなければなりません。12歳未満の子どもは、常に大人に付き添われなければなりません。ロッカーは無料で利用できますが、会員は自分の南京錠を持参してください。体育館は国民の祝日を除く毎日、午前6時から午後10時まで開いています。"
+   }
+  ]
+ },
+ "p7_warehouse_job_r2": {
+  "sections": [
+   {
+    "header": "SwiftBridge Logistics — 倉庫スタッフ募集",
+    "body": "SwiftBridge Logistics では、配送センターのフルタイム倉庫スタッフを募集しています。業務は、注文品の取り分け、梱包、ラベル貼り、および入荷品の確認です。勤務時間は月曜日から金曜日、午前6時から午後2時30分までで、繁忙期には時々残業があります。初任給は時給19ドルです。フォークリフト免許があれば望ましいですが必須ではなく、採用された方には研修が行われます。応募者は最大25キログラムの箱を持ち上げられ、チームの一員として働けることが必要です。健康保険は雇用後3か月で提供されます。応募するには、5月2日までに履歴書を人事部へお送りください。"
+   }
+  ]
+ },
+ "p7_ebook_r2": {
+  "sections": [
+   {
+    "header": "Maplewood Public Library — 電子書籍貸出サービス開始",
+    "body": "Maplewood Public Library は、4月1日に新しい電子書籍貸出サービスを開始することをお知らせいたします。図書カード所持者は、図書館のウェブサイトまたはモバイルアプリを通じて一度に最大5冊の電子書籍を借り、スマートフォン、タブレット、またはパソコンで読むことができます。各電子書籍は14日間借りることができ、その後は自動的に返却されるので、延滞料金はかかりません。他の読者が待っていない場合は、貸出を1回だけさらに14日間延長できます。アプリの設定に支援が必要な人のために、4月の毎週土曜日に図書館ロビーにヘルプデスクを設けます。このサービスを利用するには、有効な図書カード番号と暗証番号が必要です。"
+   }
+  ]
+ },
+ "p7_bicycle_r2": {
+  "sections": [
+   {
+    "header": "PedalCare Bicycle Repair — 年間メンテナンスプラン",
+    "body": "年額わずか120ドルで利用できる PedalCare の年間メンテナンスプランで、一年中自転車を安全で滑らかに保ちましょう。このプランには、通常各75ドルのフル点検が2回含まれ、ブレーキとギアの調整、ホイールの位置調整、完全な安全点検をカバーします。会員はさらに、点検間の無料ブレーキ調整、交換部品の15パーセント割引、優先サービスを受けられ、ほとんどの修理は48時間以内に完了します。交換部品そのものの費用はプランに含まれていないことにご注意ください。今月末までに River Avenue の当店またはウェブサイトからお申し込みいただくと、無料の自転車ライトのセットを差し上げます。"
+   }
+  ]
+ },
+ "p7_password_r2": {
+  "sections": [
+   {
+    "header": "メモ\n宛先: 全従業員\n差出人: 情報技術部\n件名: 1月15日までにパスワード変更が必要です",
+    "body": "会社のデータを守るため、全従業員は1月15日（金）までに社内コンピューターシステムのパスワードを変更しなければなりません。新しいパスワードは少なくとも12文字の長さでなければならず、直近3つのパスワードのいずれも再利用できません。会社ポータルにログインした後、「アカウント設定」を選択することでパスワードを変更できます。1月15日までにパスワードを変更しない場合、アカウントはロックされ、アクセスを回復するにはヘルプデスクに連絡する必要があります。支援が必要な場合は、平日の午前8時から午後6時の間に、内線4520でヘルプデスクにお電話ください。"
+   }
+  ]
+ },
+ "p7_pethotel_r2": {
+  "sections": [
+   {
+    "header": "Happy Paws Pet Hotel — あなたのペットに快適な滞在を",
+    "body": "お出かけですか。訓練を受けたスタッフが昼夜を問わず犬と猫のお世話をする Happy Paws Pet Hotel にペットをお預けください。1泊の宿泊は犬が35ドル、猫が25ドルです。同じ家族の2匹のペットが一緒に泊まる場合、2匹目は20パーセントの割引を受けられます。すべての宿泊には、犬の1日2回の散歩、新鮮な食事と水、そしてスマートフォンからペットの様子を確認できるウェブカメラへのアクセスが含まれます。グルーミングは追加20ドルで利用できます。ペットの預け入れと引き取りは、毎日午前8時から午後6時の間に行えます。休暇期間中は少なくとも1週間前にご予約ください。"
+   }
+  ]
+ },
+ "p7_busroute_r2": {
+  "sections": [
+   {
+    "header": "新しいバス路線、駅と病院と大学を結ぶ",
+    "body": "新しいバスサービスである12番路線が4月1日に運行を開始し、中央駅と市立病院、Northfield Universityを結んでいます。バスは平日に15分ごと、週末に30分ごとに運行します。運賃は片道1.50ドルで、乗客は運行開始から最初の1週間は無料で乗車できます。地元の住民は新しい路線を歓迎しました。「以前は病院まで20分歩いていましたが、今はバスがアパートのすぐ外に停まります」とある住民は言いました。ある大学生は、この路線によって週末に実家へ帰るための駅へのアクセスが楽になると付け加えました。市は3か月後に乗客数を確認し、夕方の運行を追加するかどうかを決定する予定です。"
+   }
+  ]
+ },
+ "p7_meetingroom_r2": {
+  "sections": [
+   {
+    "header": "差出人: Harborview Business Center\n宛先: Laura Bennett様\n件名: 確認: 5月9日の会議室Bについて",
+    "body": "Bennett様\nご予約ありがとうございます。会議室Bは、5月9日（木）午後2時から午後4時までのチーム会議用に確定しました。この部屋は最大12人まで収容でき、プロジェクター、ホワイトボード、無料Wi-Fiが含まれます。資料を準備するため、午後1時45分から入室できます。会議中にコーヒーとサンドイッチの提供をご希望の場合は、5月7日までにケータリングをご注文ください。ご予約のキャンセルや変更は、少なくとも1日前までにご連絡ください。\nお越しいただけるのを楽しみにしております。"
+   }
+  ]
+ },
+ "p7_apartment_r2": {
+  "sections": [
+   {
+    "header": "住民の皆様へのお知らせ — ロビー改修工事",
+    "body": "Greenhill Apartmentsのロビーの改修工事は、6月3日から6月14日まで行われます。この期間中、ドリル作業のような騒音の出る作業は、平日の午前9時から正午までと、午後1時から午後4時まで行われます。週末には作業は行われません。6月5日と6日は正面入口が閉鎖されますので、代わりにOak Street沿いの側面入口をご利用ください。エレベーターは改修期間中も通常どおり運行します。ご不便をおかけして申し訳ありません。ご理解ありがとうございます。ご質問は管理事務所までお願いいたします。"
+   }
+  ]
+ },
+ "p7_restaurant_r2": {
+  "sections": [
+   {
+    "header": "Olive Terrace Restaurant — 宴会プラン",
+    "body": "Olive Terrace Restaurantでお祝いしましょう。当店のスタンダードプランは1人28ドル、デラックスプランは1人36ドルで、20人以上のグループが対象です。どちらのプランにも3品のコース料理とソフトドリンクが含まれます。ワインとビールのドリンクパッケージは1人12ドルで追加できます。30人以上のグループには個室が無料で提供されます。それより小さいグループは100ドルの部屋代がかかります。お祝いのケーキは40ドルで注文できます。少なくとも2週間前にご予約ください。"
+   },
+   {
+    "header": "David KimからOlive Terrace Restaurantへのメール — 5月28日",
+    "body": "Olive Terrace Restaurantご担当者様\n6月20日の夜に、40人の会社のパーティーを計画しています。ドリンクパッケージ付きのデラックスプランを希望します。グループの総額を教えていただけますか。また、従業員の1人が手作りのケーキを持ってくるので、ケーキを注文する必要はありません。それでよろしいでしょうか。最後に、短いスピーチのためにマイクを使いたいのですが、利用できますか。\nDavid Kim"
+   }
+  ]
+ },
+ "p7_tour_r2": {
+  "sections": [
+   {
+    "header": "Blue Trail Travel — 湖畔日帰りツアー、5月18日",
+    "body": "5月18日（土）のLake Serenityへのガイド付き日帰りツアーにご参加ください。午前8時15分までに中央駅の東口に集合してください。バスは午前8時30分に出発し、午後6時頃に駅に戻ります。1人75ドルのツアー料金には、バスの交通費、湖でのボート遊覧、湖畔のレストランでの昼食が含まれます。歩きやすい靴と水筒をお持ちください。5月11日までのキャンセルは無料です。その日を過ぎると、ツアー料金の50パーセントのキャンセル料がかかります。"
+   },
+   {
+    "header": "Anna FordからBlue Trail Travelへのメール — 5月6日",
+    "body": "Blue Trail Travelご担当者様\n5月18日の湖畔日帰りツアーに、夫と私の2席を予約しました。夫は肉を食べないので、彼のためにベジタリアンの昼食を手配していただけますか。また、私たちは市立博物館の近くに住んでいて、バスは湖へ向かう途中でそこを通ります。駅ではなく、そこでツアーに合流することは可能でしょうか。もし不可能であれば、もちろん指示どおり駅へ行きます。\nAnna Ford"
+   }
+  ]
+ },
+ "p7_seminar_r2": {
+  "sections": [
+   {
+    "header": "カスタマーサービススキルセミナー — 6月10日",
+    "body": "Brightpath Trainingは、6月10日（月）午前9時から午後4時まで、Harbor Conference Centerで1日間のカスタマーサービススキルセミナーを開催します。セミナー料金は1人120ドルで、昼食とコース資料が含まれます。5月20日までに登録した参加者は、1人100ドルの早割価格を受けられます。セミナーは30人の参加者に限定され、席は登録を受けた順に埋まります。"
+   },
+   {
+    "header": "Rachel MooreからBrightpath Trainingへのメール — 5月15日",
+    "body": "Brightpath Trainingご担当者様\n当社の従業員2人をカスタマーサービススキルセミナーに登録したいと思います。総額の請求書を送っていただけますか。また、従業員の1人は車椅子を使用しているので、会場が車椅子でアクセス可能かどうかを教えてください。\nRachel Moore"
+   },
+   {
+    "header": "Brightpath Trainingからの返信 — 5月16日",
+    "body": "Moore様\nご登録ありがとうございます。従業員の方々の2席が予約され、請求書はまもなく送られます。5月20日より前に登録されたため早割価格が適用され、総額は200ドルです。Harbor Conference Centerは完全に車椅子でアクセス可能であることを確認できて嬉しく思います。しかし、当初の日程では会場が利用できないため、セミナーの日程が6月10日から6月17日に変更されたことをお知らせしなければなりません。新しい日程が従業員の方々の都合に合わない場合は、全額返金のために5月23日までにご連絡ください。あなたの登録により、30席のうち28席が埋まりました。"
+   }
+  ]
+ },
+ "p6_hotel_loyalty": {
+  "sections": [
+   {
+    "header": "差出人: Azure Bay Hotels\n宛先: ロイヤルティ会員\n件名: リワードプログラムの変更について",
+    "body": "会員様\n\n5月1日から、当社のロイヤルティプログラムで[175]ポイントの有効期限が1年から2年に延長されます。この変更は、現在アカウントにあるポイントにも適用されます。\n\n[176]、市内ホテルでの無料宿泊に必要なポイント数はわずかに増加します。これまで10,000ポイントだったスタンダードルームは、今後11,000ポイントが必要になります。\n\n[177]\n\n残高の確認やポイントの利用は、当社ウェブサイトでアカウントにサインインするだけです。変わらぬ[178]に感謝し、またお迎えできることを楽しみにしています。"
+   }
+  ]
+ },
+ "p6_office_relocation": {
+  "sections": [
+   {
+    "header": "Northgate Consulting — オフィス移転のお知らせ",
+    "body": "本社は4月6日にHarbor Business Towerへ移転いたします。新オフィスには広い会議室と専用の研修エリアがあります。[171]、社外の会場を借りることなく、社内でクライアント向けワークショップを開催できるようになります。\n\n[172]\n\nビルは中央駅の近くに[173]位置し、東口から徒歩3分です。地下駐車場のスペースは先着順で従業員に[174]ため、車で通勤する方は早めの申請をおすすめします。\n\n住所録を更新し、3月末までにクライアントへ変更をお知らせください。"
+   }
+  ]
+ },
+ "p6_shipping_policy": {
+  "sections": [
+   {
+    "header": "差出人: Trailhead Outdoor Supply\n宛先: オンラインのお客様\n件名: オンライン注文の配送が速くなります",
+    "body": "お客様へ\n\n第2配送センターを開設し、ほとんどの注文を2営業日以内にお届けできるようになりました。午後2時までの注文は、週末と祝日[183]、当日発送されます。\n\n[184]\n\n50ドルを超える注文では通常配送が引き続き無料です。それ以下の注文では、会計時に4.95ドルの定額料金が[185]。早く必要なお客様は、追加料金で速達配送を選べます。\n\nご利用ありがとうございます。[186]期間内に注文が届かない場合は、注文番号を添えてサポートチームにご連絡ください。"
+   }
+  ]
+ },
+ "p6_volunteer_recruit": {
+  "sections": [
+   {
+    "header": "Greenfield Community Center — 週末ボランティア募集",
+    "body": "Greenfield Community Centerでは、土曜日の子ども向けプログラムを手伝ってくれるボランティアを募集しています。ボランティアは読書活動の補助、ゲームの見守り、簡単なおやつの準備を行います。指導経験は不要です[179]、新規ボランティアは全員1時間のオリエンテーションに参加する必要があります。\n\n[180]\n\nシフトは午前9時から午後1時までで、月に2回の土曜日から参加できます。無料の昼食が提供され、交通費は1日10ドルまで[181]。\n\n興味のある方は、3月20日までに当センターのウェブサイトで申込フォームを記入してください。[182]応募者には1週間以内に連絡いたします。"
+   }
+  ]
+ },
+ "p7_coffee_r3": {
+  "sections": [
+   {
+    "header": "Roast & Root — 新鮮なコーヒー豆をご自宅へお届け",
+    "body": "あなたのために焙煎された豆で、毎朝を始めましょう。Roast & Root は、2週間ごとまたは4週間ごとに新鮮なコーヒー豆をご自宅にお届けします。浅煎り、中煎り、深煎りから選び、豆のままか挽いたコーヒーかをお知らせください。風味豊かにお届けできるよう、発送の前日に豆を焙煎します。250グラム入り1袋は16ドルに送料4ドルがかかりますが、人気の2袋入りボックスは28ドルで送料無料です。発送日前であれば、いつでも無料で定期便を一時停止または解約できます。今月申し込んだ新規定期購入者には、初回配送時に無料の陶器マグカップも差し上げます。"
+   }
+  ]
+ },
+ "p7_parking_r3": {
+  "sections": [
+   {
+    "header": "North Pier Parking — 5月1日から料金改定",
+    "body": "North Pier Parking の駐車料金が5月1日に変更されることにご注意ください。月額許可証の料金は90ドルから105ドルに上がり、時間料金は3.00ドルから3.50ドルに上がります。最初の30分は引き続き無料で、週末の定額料金は1日12ドルのままです。4月25日より前に更新する現在の月額許可証所持者は、5月分のみ旧料金を払い、新料金は6月から適用されます。許可証は駐車場事務所または当社のウェブサイトで更新できます。ご質問がある場合は、営業時間内に駐車場事務所へご連絡ください。"
+   }
+  ]
+ },
+ "p7_dentist_r3": {
+  "sections": [
+   {
+    "header": "差出人: appointments@brightsmile-dental.example\n宛先: Laura Bennett様\n件名: 6月10日（火）のご予約について",
+    "body": "Bennett様\nBrightSmile Dental Clinic をお選びいただき、ありがとうございます。このメールは、6月10日（火）午前10時30分のクリーニングと検診のご予約を確認するものです。短い健康問診票に記入していただくため、15分早くお越しください。また、保険証をお持ちください。医院の建物の裏に無料駐車場があります。キャンセルまたは日程変更が必要な場合は、予約の少なくとも24時間前にご連絡ください。そうでない場合、25ドルの料金が請求されることがあります。来院前に歯痛やその他の緊急の心配事がある場合は、お電話いただければ、より早い診察に努めます。\nお会いできるのを楽しみにしています。\nBrightSmile Dental Clinic"
+   }
+  ]
+ },
+ "p7_cleanup_r3": {
+  "sections": [
+   {
+    "header": "年次リバーサイド清掃のボランティア募集",
+    "body": "住民の皆様を、4月12日（土）午前9時から正午まで行われる年次リバーサイド清掃にご招待します。ボランティアは Riverside Community Center に集合し、その後、川沿いの小道や近くの公園で小グループに分かれて作業します。手袋、ゴミ袋、飲料水は提供されますが、参加者は履きやすい靴を履き、帽子を持ってきてください。大人に付き添われていれば、子どもも歓迎します。昨年は120人のボランティアが80袋以上のゴミを集めました。主催者が備品を準備できるよう、4月9日までにコミュニティセンターのウェブサイトから登録してください。大雨の場合は、清掃は4月19日（土）に延期されます。"
+   }
+  ]
+ },
+ "p7_english_r3": {
+  "sections": [
+   {
+    "header": "TalkBridge Online — レッスンプランと料金",
+    "body": "TalkBridge Online で、自宅から英会話を練習しましょう。マンツーマンレッスンは25分間で、毎日午前6時から午後11時まで利用できるので、仕事前や夕食後にも勉強できます。スケジュールに合ったプランをお選びください。ライトプランは月4レッスンで40ドル、スタンダードプランは8レッスンで72ドル、プレミアムプランは12レッスンで96ドルです。新しい生徒は皆、プランを選ぶ前に無料体験レッスンを1回受けられます。プレミアムプランの会員は、未使用レッスンを翌月に繰り越すことができます。プランはいつでも解約でき、入会金はかかりません。"
+   }
+  ]
+ },
+ "p7_hotel_r3": {
+  "sections": [
+   {
+    "header": "差出人: reservations@azurebayhotel.example\n宛先: Daniel Carter様\n件名: 7月18日のご滞在を楽しみにしています",
+    "body": "Carter様\nAzure Bay Hotel の客室をご予約いただき、ありがとうございます。7月18日（金）にお迎えできるのを楽しみにしています。チェックインは午後3時から始まり、フロントデスクには24時間スタッフがおりますので、遅い到着でも問題ありません。チェックインの際は、顔写真付き身分証と予約に使用したクレジットカードをご提示ください。朝食は料金に含まれており、Bayview Restaurant で午前7時から10時まで提供されます。駐車場はホテルのガレージで1泊15ドルで利用できます。チェックアウトは午前11時までです。レイトチェックアウトをご希望の場合は、前日の夜にフロントデスクへお尋ねください。\n敬具\nAzure Bay Hotel"
+   }
+  ]
+ },
+ "p7_bookclub_r3": {
+  "sections": [
+   {
+    "header": "Cedar Grove Public Library — 月例読書会",
+    "body": "他の読者と本について語り合うのがお好きですか。Cedar Grove Public Library では、毎月第1木曜日の午後6時30分から7時30分まで、2階の会議室で開かれる月例読書会への参加を呼びかけています。6月5日の会合では、Elena Marsh の小説『The Glass Orchard』について話し合います。本はフロントデスクで借りることができます。お尋ねの際、読書会のことをお伝えください。参加は無料で、お茶とコーヒーが提供されます。定員は15名ですので、席を確保するためにフロントデスクまたは電話で登録してください。本を読み終えていなくても、新しい会員はいつでも歓迎します。"
+   }
+  ]
+ },
+ "p7_moving_r3": {
+  "sections": [
+   {
+    "header": "PinePeak Moving — 次の引っ越しの無料見積もり",
+    "body": "引っ越しを計画中ですか。PinePeak Moving では、ご自宅またはビデオ通話で無料見積もりを行っているので、決める前に総費用が分かります。基本引っ越しサービスは、ワンルームで450ドルから、2ベッドルームで780ドルからです。土曜日と日曜日の引っ越しには10パーセントの割増料金がかかります。梱包の手伝いをご希望の場合は、訓練を受けたスタッフが追加料金で台所用品、本、壊れやすい物を梱包できます。荷物に対する基本保険はすべての引っ越しに含まれています。予約が確定すると、引っ越し日の1週間前に引っ越し用の箱を無料でご自宅にお届けします。春の週末はすぐに埋まってしまうため、少なくとも2週間前にご予約ください。"
+   }
+  ]
+ },
+ "p7_sports_r3": {
+  "sections": [
+   {
+    "header": "PeakPlay Sports — サマーセール、7月1日〜7日",
+    "body": "7月1日から7月7日まで開催される PeakPlay Sports のサマーセールで、夏の準備をしましょう。ランニングシューズは30パーセントオフ、水着は最大40パーセントオフ、対象のキャンプ用テントは200ドルから140ドルに値下げされています。セール期間中、自転車には無料ヘルメットが付き、スタッフが新しい自転車を追加料金なしで調整します。店の会員は、7月5日（土）だけ、セール価格からさらに10パーセント割引を受けられます。店はセール週間を通して午後9時まで営業し、通常より2時間長く開いています。数量には限りがありますので、良い品を選ぶには早めにお越しください。セールは Hillcrest 店のみで開催され、オンライン注文には適用されません。"
+   }
+  ]
+ },
+ "p7_salon_r3": {
+  "sections": [
+   {
+    "header": "Luna Hair Studio — ご来店のご予約を",
+    "body": "Luna Hair Studioは火曜日から日曜日の午前9時から午後7時まで営業し、月曜日は休みです。カットは45ドル、カラーリングは80ドル、カットとカラーリングのセットは110ドルです。初回の客はどのサービスでも10パーセントの割引を受けられます。少なくとも2日前までにオンラインまたは電話でご予約ください。キャンセルが必要な場合は、予約の少なくとも24時間前までにご連絡ください。そうでない場合、20ドルのキャンセル料が請求されます。来店中は無料のドリンクが提供され、スタジオの裏に無料駐車場があります。"
+   }
+  ]
+ },
+ "p7_delivery_r3": {
+  "sections": [
+   {
+    "header": "差出人: SwiftParcel Delivery Service\n宛先: Daniel Reed様\n件名: お届けできませんでした — 再配達の手配をお願いします",
+    "body": "Reed様\n12月11日にご自宅へ荷物を配達しようとしましたが、受け取る方がいらっしゃいませんでした。再配達を手配するには、当社のウェブサイトを訪れ、追跡番号SP-48291を入力し、次の時間帯のいずれかを選択してください。午前9時から正午、正午から午後3時、午後3時から午後6時、午後6時から午後9時です。荷物を隣人または建物の受付に預けるよう依頼することもできます。荷物は12月18日まで地元の営業所で保管します。その日までに再配達の依頼を受け取らない場合、荷物は送り主に返送されます。\nSwiftParcelをご利用いただきありがとうございます。"
+   }
+  ]
+ },
+ "p7_cooking_r3": {
+  "sections": [
+   {
+    "header": "Sunny Kitchen — 毎週土曜日のイタリア料理教室",
+    "body": "Sunny Kitchenで生パスタと古典的なイタリアンソースの作り方を学びましょう。当店のイタリア料理教室は毎週土曜日の午前10時から午後1時まで開催されます。料金は1人60ドルで、すべての食材、エプロンの使用、持ち帰れる印刷されたレシピが含まれます。食べきれなかった食べ物を持ち帰れるよう、容器をお持ちください。各クラスは12人の参加者に限定されるため、クラスの前の水曜日までに登録してください。登録時に知らせていただければ、ベジタリアンメニューを利用できます。10歳以上の子どもは、大人が同伴すれば参加できます。"
+   }
+  ]
+ },
+ "p7_museum_r3": {
+  "sections": [
+   {
+    "header": "特別展、海をRiverbend Museumへ運ぶ",
+    "body": "特別展「Life Under the Sea（海の下の生命）」が10月5日にRiverbend Museumで開幕し、1月12日まで開催されます。この展覧会では、15か国の写真家が撮影した海洋生物の写真120点と、シロナガスクジラの大きな模型が展示されています。入場料は大人が15ドル、学生が8ドルで、毎月第1日曜日は全員無料です。ガイドツアーは土曜日の午前11時と午後2時に追加料金なしで提供されます。来館者はほとんどのエリアで写真を撮れますが、珍しい深海の標本を展示する部屋では写真撮影は許可されていません。博物館は、冬休みの間にこの展覧会が多くの家族を引きつけることを期待しています。"
+   }
+  ]
+ },
+ "p7_coworking_r3": {
+  "sections": [
+   {
+    "header": "Northgate Coworking Space — 会員プラン",
+    "body": "Northgate Coworking Spaceは2つの月額プランを提供しています。Flex Planは月額150ドルで、毎月任意の10日間の共有デスクの利用が含まれます。追加の日は1日20ドルです。Unlimited Planは月額240ドルで、営業日の毎日の共有デスクの利用が含まれます。会議室は1時間20ドルですが、Flex Plan会員は毎月2時間の無料会議室利用を受け、Unlimited Plan会員は5時間の無料利用を受けます。個人用ロッカーは月額15ドルで借りられます。平日は午前7時から午後10時まで、土曜日は午前9時から午後6時まで営業し、日曜日は休みです。1日の体験は25ドルで、体験から1週間以内に入会すれば、この金額は初月の料金から差し引かれます。"
+   },
+   {
+    "header": "Sofia LaneからNorthgate Coworking Spaceへのメール — 3月3日",
+    "body": "Northgate Coworking Spaceご担当者様\n私はフリーランスのデザイナーで、4月から貴スペースへの入会を検討しています。月に約15日そこで働く予定で、顧客と会うために月に約4時間会議室が必要になります。個人用ロッカーも借りたいと思います。どちらのプランが私にとって安くなるか、月額の合計はいくらになるかを教えていただけますか。決める前に、来週1日スペースを体験したいとも思っています。\nSofia Lane"
+   }
+  ]
+ },
+ "p7_training_r3": {
+  "sections": [
+   {
+    "header": "新任マネージャー研修プログラム — 3月4日と5日",
+    "body": "Hillcrest Consultingは、3月4日と5日の各日午前9時から午後4時まで、Westfield Training Centerで新任マネージャー研修プログラムを開催します。料金は1人300ドルで、コース資料と両日の昼食が含まれます。2月20日までに登録してください。プログラムは20人の参加者に限定されます。プログラムの前に、すべての参加者は3月1日までに2時間のオンライン事前課題を完了しなければなりません。事前課題のリンクは2月24日に登録参加者に送られます。参加者はノートを持参し、登録のために3月4日午前8時45分までに到着するよう求められます。"
+   },
+   {
+    "header": "Kenji MoriからHillcrest Consultingへのメール — 2月18日",
+    "body": "Hillcrest Consultingご担当者様\n3月4日と5日の新任マネージャー研修プログラムに登録したばかりです。質問が2つあります。まず、私は肉を食べないので、両日ともベジタリアンの昼食を手配していただけますか。次に、参加者はプログラム完了後に証明書を受け取りますか。私の会社は、従業員に参加した研修コースの証明書を提出するよう求めています。\nご協力ありがとうございます。\nKenji Mori"
+   }
+  ]
+ },
+ "p7_theatre_r3": {
+  "sections": [
+   {
+    "header": "Riverside Theatre、「The Glass Garden」を上演",
+    "body": "Riverside Theatreは4月12日から4月14日まで演劇「The Glass Garden」を上演します。公演は4月12日（金）午後7時、4月13日（土）午後2時と午後7時、4月14日（日）午後2時です。チケットは大人が40ドル、学生が25ドルです。10人以上のグループは10パーセントの割引を受けます。チケットは劇場のウェブサイトまたは、毎日午前10時から午後6時まで開いているチケット売り場で予約できます。"
+   },
+   {
+    "header": "Elena BrooksからRiverside Theatreへのメール — 3月28日",
+    "body": "Riverside Theatreご担当者様\n4月13日（土）午後2時の公演のチケットを4枚予約したいと思います。大人チケット2枚と、娘たちのための学生チケット2枚です。母も一緒に来ますが、彼女は車椅子を使用しているので、彼女が到達しやすい席にしていただけますか。総額と、クレジットカードで支払えるかどうかを教えてください。\nElena Brooks"
+   },
+   {
+    "header": "Riverside Theatreからの返信 — 3月29日",
+    "body": "Brooks様\nメールありがとうございます。残念ながら、4月13日（土）午後2時の公演は売り切れています。しかし、4月13日（土）午後7時と4月14日（日）午後2時の席はまだ利用できます。車椅子対応席はこれらのどちらの公演でも利用できます。大人チケット2枚と学生チケット2枚の総額は130ドルで、当社のウェブサイトを通じてクレジットカードで支払えます。学生チケットは入口で学生証を見せる必要があることにご注意ください。いずれかの公演の席を確保してほしい場合は、4月5日までに返信してください。\nRiverside Theatreチケット売り場"
+   }
+  ]
+ },
+ "p6_employee_training_r3": {
+  "sections": [
+   {
+    "header": "差出人: 人事部\n宛先: チームリーダー\n件名: 3月14日のプレゼンテーション研修",
+    "body": "チームリーダーの皆様\n\n最近チームリーダーになった従業員を対象に、効果的なプレゼンテーションスキルを[191]1日ワークショップを開催いたします。講師は15年以上の経験を持つ外部トレーナーです。\n\n[192]\n\nワークショップは3月14日午前9時30分から午後4時まで、研修室2で開催されます。定員は20名です。[193]、人事部のページから早めに申し込むことを強くお勧めします。\n\n昼食が提供され、全日程に参加した方には[194]証が発行されます。"
+   }
+  ]
+ },
+ "p6_meeting_room_booking_r3": {
+  "sections": [
+   {
+    "header": "差出人: 情報技術部\n宛先: 全従業員\n件名: 新しい会議室予約システム",
+    "body": "従業員の皆様\n\n2月3日から、すべての会議室はメールではなく新しいオンライン予約ポータルで予約する必要があります。2月分としてすでに予約済みの部屋を再度予約する必要はありません。[187]、新規予約・変更・キャンセルはすべてポータルで行う必要があります。\n\n[188]\n\n1回の予約は3時間までで、開始予定時刻から15分経っても使われていない部屋は自動的に開放されます。会議がキャンセルになった場合は、同僚が使えるよう、部屋を[189]開放してください。\n\n会議スペースの効率的な利用にご協力いただきありがとうございます。ポータルの利用中に[190]が生じた場合は、ITヘルプデスクにご連絡ください。"
+   }
+  ]
+ },
+ "p6_parking_construction_r3": {
+  "sections": [
+   {
+    "header": "本社 — 駐車場工事のお知らせ",
+    "body": "駐車場Bは、路面の補修と新しい照明の設置のため、4月6日から4月24日まで閉鎖されます。工事が[199]間、従業員は倉庫裏の駐車場Cをご利用ください。\n\n[200]\n\n正面玄関前の来客用駐車場は引き続き利用できますが、台数は減ります。警備スタッフが確認しやすいよう、駐車許可証をダッシュボード上に[201]表示してください。\n\nご不便をおかけして申し訳ありません。駐車場をより安全で明るくする間、皆様の[202]に感謝いたします。"
+   }
+  ]
+ },
+ "p6_warranty_extension_r3": {
+  "sections": [
+   {
+    "header": "差出人: NorthStar Home Appliances\n宛先: お客様\n件名: 保証期間1年無料延長のご案内",
+    "body": "お客様へ\n\nNorthStarの家電製品をお買い上げいただきありがとうございます。対象モデルの標準2年保証を、追加[195]なしでさらに1年延長いたします。\n\nこの特典は、今年1月1日以降に[196]製品に適用されます。[197]\n\n通常の使用による摩耗が原因の損傷は保証の対象外ですのでご注意ください。[198]、偶発的な損傷については、登録時に加入できる別の保護プランで補償を受けることができます。\n\nご愛顧に感謝いたします。この延長により、より安心してお使いいただければ幸いです。"
+   }
+  ]
+ },
+ "p7_print_shop_r3": {
+  "sections": [
+   {
+    "header": "ClearPrint Studio — 春の印刷セール",
+    "body": "ClearPrint Studio のプロ仕様の印刷物で、あなたのビジネスを宣伝しましょう。4月30日まで、名刺、チラシ、ポスターを含む100ドルを超えるすべての注文が20パーセント割引になります。通常注文は3営業日以内に仕上がり、追加25ドルで翌日仕上げの速達サービスも利用できます。すべての注文には、印刷前にスペルやレイアウトの誤りを見つけるための、スタッフによる無料のデザインチェックが含まれます。注文品は当店で無料で受け取れます。自宅への配達は8ドルですが、割引後の金額が150ドル以上の注文では無料です。注文するには、ウェブサイトをご覧いただくか、ファイルをUSBメモリに入れて当店へお持ちください。"
+   }
+  ]
+ },
+ "p7_roadwork_r3": {
+  "sections": [
+   {
+    "header": "市のお知らせ — Elm Street の舗装工事、6月8日〜19日",
+    "body": "市は6月8日から19日まで、Pine Avenue と Harbor Road の間の Elm Street を再舗装します。工事は平日の午前8時から午後6時まで行われます。この時間帯は1車線のみが通行可能で、最大15分の遅れが予想されます。この区域を避けたい運転者は、迂回路として Pine Avenue を利用できます。Elm Street のバス停は通常の場所のままとなり、歩道は歩行者のために開いたままです。工事時間中は Elm Street への駐車は許可されず、そこに残された車両は牽引される場合があります。通常の交通の流れは6月20日に再開する見込みです。"
+   }
+  ]
+ },
+ "p7_clothing_returns_r3": {
+  "sections": [
+   {
+    "header": "Northwind Clothing — 返品・交換ポリシー",
+    "body": "Northwind Clothing で購入した商品は、レシートがあれば購入から45日以内に返品できます。返品商品は未着用・未洗濯で、元のタグが付いていなければなりません。返金は、商品を受け取ってから5〜7営業日以内に、元の支払い方法へ行われます。セール品は異なるサイズや色への交換はできますが、返金のための返品はできません。オンライン注文の場合、商品が破損または不良の状態で届いた場合を除き、返品送料6ドルが返金額から差し引かれます。レシートなしで返品された商品は、現在の販売価格で店舗クレジットと交換できます。"
+   }
+  ]
+ },
+ "p7_community_garden_r3": {
+  "sections": [
+   {
+    "header": "Riverside Community Garden — 区画の申込受付中",
+    "body": "4月から10月までの今シーズンの Riverside Community Garden の菜園区画の申込受付が始まりました。各区画は3メートル×4メートルで、シーズン料金は60ドルです。料金には水、共用道具、種や手袋のための物置が含まれます。各世帯は最大2区画まで借りられます。初めての利用者は、植え付けを始める前に3月28日の1時間のオリエンテーションに参加しなければなりません。申込は3月15日までに提出しなければならず、区画は申込を受け付けた順に割り当てられます。近隣の区画への日光を遮る高い構造物は建てないようお願いいたします。"
+   }
+  ]
+ },
+ "p7_car_rental_r3": {
+  "sections": [
+   {
+    "header": "Harbor Drive Rentals — 週末レンタカーのお得なプラン",
+    "body": "週末の旅行を計画していますか。Harbor Drive Rentals では、コンパクトカーを1日45ドル、SUVを1日70ドルで提供しており、すべてのレンタルに走行距離無制限が含まれます。追加の運転者は1日10ドルで追加できます。借りる人は21歳以上で、受け取り時に有効な運転免許証とクレジットカードを提示しなければなりません。車は燃料を満タンにして返却してください。そうでない場合、55ドルの給油料金がかかります。車はレンタル初日の午前7時から受け取ることができ、最終日の午後8時までに返却しなければなりません。希望の車種を確実に確保するには、少なくとも2日前までにオンラインで予約してください。"
+   }
+  ]
+ },
+ "p7_office_printer_r3": {
+  "sections": [
+   {
+    "header": "メモ\n宛先: 4階の従業員\n差出人: 施設部\n件名: 5月12日に新しいプリンターを設置します",
+    "body": "4階のプリンターは5月12日に新しいモデルに交換されます。古いプリンターは5月11日午後6時に撤去されますので、それまでに大きな印刷作業を終えてください。新しいプリンターでは、社員証をリーダーにかざして文書を出力します。これにより、機密ページが出力トレイに放置されることがなくなります。30分の研修が2回、5月13日午前10時と午後2時に412号室で行われます。申込は不要です。新しいプリンターの使用で困った場合は、内線3310のヘルプデスクにご連絡ください。"
+   }
+  ]
+ },
+ "p7_flower_subscription_r3": {
+  "sections": [
+   {
+    "header": "BloomBox — 毎週届く新鮮な花",
+    "body": "花の配達サブスクリプション BloomBox で、ご自宅やオフィスに彩りを取り入れましょう。新鮮な花束が毎週木曜日に1回28ドルで配達されます。4回配達の月額プランを選ぶと、合計100ドルだけです。初回配達には無料のガラス花瓶が含まれます。少なくとも3日前までに通知すれば、いつでも配達を一時停止したりスキップしたりできます。各花束は季節の花でアレンジされるため、色や種類は一年を通して変わります。配達は市内区域で利用でき、花束は保護ボックスに入れて玄関に置かれるため、在宅している必要はありません。"
+   }
+  ]
+ },
+ "p7_job_fair_r3": {
+  "sections": [
+   {
+    "header": "City Career Fair — 9月18日、コンベンションセンターにて",
+    "body": "求職者の皆様を、9月18日午前10時から午後4時までコンベンションセンターで開催される City Career Fair にご招待します。小売、医療、テクノロジー、ホスピタリティなどの業界から60の雇用主が、応募を受け付け、募集中の職種についての質問に答えます。入場は無料ですが、入口での行列を避けるため、事前にオンラインで登録することをお勧めします。履歴書を複数部お持ちください。無料のワークショップも2つ提供されます。午前11時の履歴書作成ワークショップと、午後1時の面接スキルワークショップです。コンベンションセンターの駐車料金は1日5ドルです。"
+   }
+  ]
+ },
+ "p7_cleaning_service_r3": {
+  "sections": [
+   {
+    "header": "FreshNest Home Cleaning — よりきれいな家を、より少ない手間で",
+    "body": "FreshNest Home Cleaning は、訓練を受けた清掃スタッフをご自宅に派遣します。料金は1時間35ドルで、最低予約時間は2時間です。すべての清掃用品と機材が料金に含まれているため、何も用意する必要はありません。2週間ごとに定期清掃を予約する客は、各訪問で15パーセントの割引を受けられます。ペットのいるご家庭でも喜んで作業いたします。それに応じて計画できるよう、事前にお知らせください。予約の24時間前までは無料でキャンセルまたは日時変更ができます。それより遅いキャンセルには40ドルの料金がかかります。ウェブサイトから予約し、ご都合のよい時間をお選びください。"
+   }
+  ]
+ },
+ "p7_recycling_r3": {
+  "sections": [
+   {
+    "header": "お知らせ — 7月にリサイクル回収日が変わります",
+    "body": "7月6日から、North District のリサイクルは月曜日の代わりに火曜日に回収されます。火曜日の午前7時までに、リサイクル用容器を歩道脇に置いてください。ガラス瓶やジャーは、メインの容器ではなく、別の青いクレートに入れてください。段ボール箱は出す前に平らにしなければなりません。リサイクルが回収されなかった場合は、トラックを再び派遣できるよう、2日以内に市役所へお電話ください。火曜日が国民の祝日の場合、回収は代わりに翌日に行われます。他の地区の回収日は変わりません。"
+   }
+  ]
+ },
+ "p7_art_class_r3": {
+  "sections": [
+   {
+    "header": "Rainbow Art Studio — 子ども向け土曜日アートクラス",
+    "body": "Rainbow Art Studio では、6歳から12歳の子ども向けに土曜日のアートクラスを提供しています。次回の8週間コースは10月3日に始まり、毎週土曜日午前10時から11時30分まで授業が行われます。コース料金は子ども1人160ドルで、すべての画材が含まれます。きょうだいで一緒に申し込む場合、2人目の子どもは10パーセントの割引を受けられます。子どもたちはエプロンを持参するか、絵の具が付いてもよい服を着てください。保護者の皆様は、最終授業中の子どもたちの作品展にご招待されます。定員は15人の子どもに限られるため、早めの申込をお勧めします。申し込むには、スタジオを訪れるか、ウェブサイトのフォームに記入してください。"
+   }
+  ]
+ },
+ "p7_mobile_plan_r3": {
+  "sections": [
+   {
+    "header": "Nova Mobile — 月額プラン",
+    "body": "Nova Mobile では、長期契約なしの2つの月額プランを提供しています。Basic Plan は月額30ドルで、10ギガバイトのデータと無制限のテキストメッセージが含まれます。Plus Plan は月額45ドルで、30ギガバイトのデータ、無制限の通話、無制限のテキストメッセージが含まれます。プランに含まれる以上のデータを使用した場合、追加データは5ギガバイトあたり10ドルで購入できます。有効な学生証を持つ学生は、Plus Plan で10パーセントの割引を受けられます。新規アカウントには20ドルの一回限りの開通料金がかかりますが、オンラインで申し込む客にはこの料金が免除されます。プランはいつでも変更または解約できます。"
+   }
+  ]
+ },
+ "p7_warranty_r3": {
+  "sections": [
+   {
+    "header": "SoundWave Electronics — 延長保証のご案内",
+    "body": "SoundWave Electronics でノートパソコンを購入する客は、購入時に79ドルで2年間の延長保証を追加できます。保証は、通常使用中に発生する機械的・電気的故障の修理を、部品と作業費を含めてカバーします。落下や液体のこぼれなどの偶発的な損傷や、許可されていない修理によって生じた問題はカバーしません。修理を依頼するには、ウェブサイトの請求フォームに記入し、当社が提供する送料前払いラベルを使ってノートパソコンをサービスセンターへ郵送してください。ほとんどの修理は7〜10営業日以内に完了します。修理が14営業日より長くかかる場合、代替のノートパソコンが無料で提供されます。"
+   }
+  ]
+ },
+ "p7_summer_camp_r3": {
+  "sections": [
+   {
+    "header": "Sunnybrook Summer Camp — 7月のセッション",
+    "body": "Sunnybrook Summer Camp では、8歳から14歳の子どもを対象に、7月13日〜17日と7月20日〜24日の2つの1週間セッションを行います。料金は子ども1人1週間220ドルで、昼食、おやつ、すべての活動材料が含まれます。きょうだいが同じ週に参加する場合、2人目の子どもは20ドルの割引を受けられます。キャンプバスは子ども1人1週間追加30ドルで利用できます。水泳は火曜日と木曜日に行われるため、子どもたちはその日に水着とタオルを持参してください。申込は6月26日に締め切られ、定員は1週間あたり60人の子どもに限られます。"
+   },
+   {
+    "header": "Helen Carter さんから Sunnybrook Summer Camp へのメール — 6月10日",
+    "body": "Sunnybrook Summer Camp 御中\n私の2人の子どもを7月20日から24日のセッションに登録したいと思います。2人ともキャンプバスを利用します。合計料金を教えていただけますか。また、息子にはピーナッツアレルギーがあります。彼にとって安全な昼食を提供することは可能でしょうか。娘は自信のある泳ぎ手ですが、息子はまだ練習中なので、子どもたちが泳力によってグループ分けされるかどうかも知りたいです。\nHelen Carter"
+   }
+  ]
+ },
+ "p7_furniture_order_r3": {
+  "sections": [
+   {
+    "header": "BrightDesk Furniture — オフィス家具の提案",
+    "body": "BrightDesk Furniture では、すべてのデスクと椅子に5年保証が付いた現代的なオフィス家具を提供しています。当社の標準デスクは350ドル、人間工学に基づく椅子は180ドルです。5,000ドルを超える注文では配達と設置が無料で、それより小さい注文には150ドルの配達料がかかります。注文は注文日から3週間以内に配達されます。デスクは白、グレー、ライトウッドの仕上げで利用できます。注文するには、必要な数量と仕上げを添えて営業チームにご連絡ください。"
+   },
+   {
+    "header": "Paul Nguyen さんから BrightDesk Furniture へのメール — 8月1日",
+    "body": "BrightDesk Furniture 御中\nご提案ありがとうございます。新しいオフィスのために、白の標準デスク12台と人間工学に基づく椅子12脚を注文したいと思います。配達料を含む合計費用を確認していただけますか。8月28日にオフィスを開く予定なので、それまでに家具を配達・設置していただく必要があります。この日程が可能かどうかお知らせください。\nPaul Nguyen"
+   }
+  ]
+ },
+ "p7_office_move_r3": {
+  "sections": [
+   {
+    "header": "お知らせ — 9月の本社移転",
+    "body": "当社の本社は9月に、現在の場所から2ブロック離れた新しい Riverside Building へ移転します。家具と機材が運ばれる間、現在のオフィスは9月11日から13日まで閉鎖され、従業員はその間在宅勤務をします。新しいオフィスは9月14日に業務を開始します。新しい建物には、より大きなカフェテリア、各階の会議室、地下の自転車駐輪場があります。移転に関するさらなる詳細は施設部から共有されます。"
+   },
+   {
+    "header": "Sofia Reyes さんから施設部へのメール — 8月20日",
+    "body": "施設部御中\nオフィス移転に関する情報をありがとうございます。いくつか質問があります。まず、私の現在の駐車許可証は新しい建物でも有効でしょうか。次に、個人の持ち物を梱包できるよう、箱はいつ提供されますか。最後に、IT部が新しいオフィスで私たちのコンピューターを設置してくれるのでしょうか、それとも自分たちで運ぶべきでしょうか。\nSofia Reyes"
+   },
+   {
+    "header": "施設部からの返信 — 8月21日",
+    "body": "Reyes 様\nご質問ありがとうございます。現在の駐車許可証は年末まで新しい建物でも有効ですので、新しいものを申請する必要はありません。梱包用の箱は8月28日に各部門へ配達されます。各箱に名前と新しいデスク番号を記入してください。引っ越し業者がすべての家具とコンピューターを運び、IT部が9月14日までにコンピューターを設置しますので、個人の持ち物だけを梱包してください。現在のオフィスの鍵は9月10日までに受付へ返却し、新しい建物のバッジは9月14日に Riverside Building の受付で受け取ってください。"
+   }
+  ]
+ },
+ "p6_health_check_r4": {
+  "sections": [
+   {
+    "header": "差出人: 人事部\n宛先: 全従業員\n件名: 年次健康診断の予約",
+    "body": "従業員の皆様\n\n年次健康診断を6月9日から13日まで、2階の診療室で実施いたします。各予約は約30分です。従業員ポータルから都合のよい時間をお選びください。予約枠はすぐに埋まります。[207]、早めの予約を強くお勧めします。\n\n[208]\n\n夜勤で[209]従業員向けに、6月12日には夕方の予約枠も用意しています。予約を変更する必要がある場合は、少なくとも2日[210]に診療室へご連絡ください。"
+   }
+  ]
+ },
+ "p6_laptop_loan_r4": {
+  "sections": [
+   {
+    "header": "差出人: 情報技術部\n宛先: 全従業員\n件名: ノートパソコン貸出プログラム",
+    "body": "従業員の皆様\n\n5月12日から、自分のパソコンを修理中の従業員は、ITサポートデスクでノートパソコンを借りることができます。貸出期間は最長14日間です。[203]、修理にそれ以上かかる場合は、延長の申請が可能です。\n\n[204]\n\n機器は借りたときと同じ状態で返却し、ケーブルは[205]扱ってください。ノートパソコンを紛失した場合は、会社の[206]を守るため、すぐにITサポートデスクへ報告してください。"
+   }
+  ]
+ },
+ "p6_museum_exhibition_r4": {
+  "sections": [
+   {
+    "header": "市立博物館 — 特別写真展のお知らせ",
+    "body": "市立博物館では、来月、海岸の風景をテーマにした特別写真展を開催いたします。会員は無料で入場できます。[211]、非会員の方は週末の来館に事前予約が必要です。\n\n地元の写真家が[212]ガイドツアーを、毎週土曜日の午前11時に開催いたします。[213]\n\n[214]を守るため、展示室内ではフラッシュ撮影をご遠慮ください。チケットは博物館のウェブサイトでご予約いただけます。"
+   }
+  ]
+ },
+ "p6_recycling_program_r4": {
+  "sections": [
+   {
+    "header": "差出人: 総務部\n宛先: 全従業員\n件名: オフィスのリサイクルプログラム拡大",
+    "body": "従業員の皆様\n\n7月1日から、各フロアに紙・プラスチック・缶の分別ゴミ箱を設置いたします。生ごみはこれらのゴミ箱に入れないでください。[215]、使用済み電池の回収箱を正面玄関近くに設置いたします。\n\nエレベーター近くに[216]ゴミ箱は、最も利用しやすい場所にあります。容器は中身を空にしてすすいでから、[217]ゴミ箱に入れてください。\n\n[218]\n\n分別へのご協力により、今年は埋立ごみを20パーセント削減することを目指しています。"
+   }
+  ]
+ },
+ "p7_dog_training_r4": {
+  "sections": [
+   {
+    "header": "Happy Paws School — 犬のしつけ教室",
+    "body": "Happy Paws School では、生後4か月以上の犬を対象に6週間の基礎しつけコースを提供しています。授業は5月9日から、毎週土曜日午前9時から10時まで屋内トレーニングセンターで行われます。コース料金は犬1頭180ドルで、トレーニングガイドと修了証が含まれます。同じ世帯の2頭目を申し込む飼い主は、2頭目の料金が25パーセント割引になります。犬は予防接種を最新の状態にしておく必要があり、飼い主は初回授業に接種記録のコピーを持参してください。クラスは、各飼い主が個別の助言を受けられるよう8頭までに限られます。申し込むには、5月2日までにウェブサイトのフォームに記入してください。"
+   }
+  ]
+ },
+ "p7_rooftop_cinema_r4": {
+  "sections": [
+   {
+    "header": "Starlight Rooftop Cinema — 夏の映画の夜",
+    "body": "Harborview Building の屋上にある Starlight Rooftop Cinema で、星空の下で名作映画をお楽しみください。上映は6月5日から8月29日まで毎週金曜日と土曜日の夜に行われ、開場は午後7時30分、映画は日没に始まります。通常チケットは16ドル、毛布とドリンク付きのプレミアム席は24ドルです。6人以上のグループは通常チケットが1枚2ドル割引になります。雨天の場合、上映は翌日の日曜日に移り、チケットは有効なままです。外部の食べ物の持ち込みはできませんが、屋上の売店でスナックやドリンクを販売しています。チケットはオンラインまたは建物の入口で購入できます。"
+   }
+  ]
+ },
+ "p7_plumbing_r4": {
+  "sections": [
+   {
+    "header": "QuickFlow Plumbing — 速くて信頼できる修理",
+    "body": "QuickFlow Plumbing は、水漏れする配管、詰まった排水管、故障した給湯器を修理します。標準の作業料金は1時間75ドルで、最低料金は1時間分です。交換部品は別途請求され、取り付ける前に必ず部品の価格をお伝えします。緊急サービスは週末や祝日を含め24時間利用でき、追加の出張料金が40ドルかかります。すべての修理には、部品と作業の両方に1年間の保証が付きます。訪問を予約するには、お電話いただくか、ウェブサイトの予約フォームをご利用ください。市内の緊急の電話には2時間以内の到着を目指しています。"
+   }
+  ]
+ },
+ "p7_library_rooms_r4": {
+  "sections": [
+   {
+    "header": "Central Library — 学習室の予約",
+    "body": "Central Library では、3階に2人から8人のグループ向けの学習室を6室提供しています。部屋は1回につき最大3時間まで予約でき、各図書館会員は週に2件まで予約できます。予約は最大14日前からオンラインで行えます。グループが予約時刻から15分以内に到着しない場合、部屋は他の利用者に解放されます。学習室内での飲食は許可されていませんが、蓋付きのボトルの飲み物は許可されています。各部屋にはホワイトボードとマーカーが用意されています。予約が不要になった場合は、他の人が部屋を使えるようオンラインでキャンセルしてください。"
+   }
+  ]
+ },
+ "p7_pharmacy_r4": {
+  "sections": [
+   {
+    "header": "GreenCross Pharmacy — 自宅配達サービス",
+    "body": "GreenCross Pharmacy は現在、市内のご家庭に処方薬と市販薬を配達しています。午後2時前に注文されたものは当日の午後4時から7時の間に配達され、午後2時以降の注文は翌日に届きます。配達料は5ドルですが、40ドル以上の注文では配達が無料です。処方薬については、注文時に処方箋の写真をアップロードし、配達員に処方箋の原本を見せてください。冷蔵が必要な薬は断熱バッグで運ばれます。ご不在の場合、配達員が電話し、許可を得て荷物を近所の方に預けます。"
+   }
+  ]
+ },
+ "p7_bike_repair_r4": {
+  "sections": [
+   {
+    "header": "PedalWorks — 自転車修理と整備パッケージ",
+    "body": "PedalWorks で自転車を快適に走らせ続けましょう。基本整備は45ドルで、ギア調整、ブレーキ点検、チェーンの潤滑が含まれます。フル整備は85ドルで、ホイールの調整とブレーキパッドの交換も含まれます。修理は通常2営業日以内に完了し、午前10時前に自転車を持ち込めば追加15ドルで当日サービスも利用できます。毎週土曜日の朝には無料の安全点検も提供しており、予約は不要です。フル整備のブレーキパッド以外の予備部品は別途請求され、30ドルを超える部品を取り付ける前にはご連絡します。"
+   }
+  ]
+ },
+ "p7_market_stall_r4": {
+  "sections": [
+   {
+    "header": "Riverside Farmers Market — 出店者向け屋台申込",
+    "body": "Riverside Farmers Market は毎週日曜日午前8時から午後1時まで Central Square で開催されます。地元の農家や食品生産者は、3メートル×3メートルの屋台に申し込むことができます。屋台料金は日曜日1回30ドル、または連続4回の日曜日で100ドルです。出店者は自分のテーブルとテントを持参しなければならず、電気は1日追加10ドルで利用できます。翌月の申込は当月の15日までに提出しなければなりません。市から50キロメートル以内で栽培または製造された製品を販売する出店者が優先されます。調理済み食品の販売者は有効な食品取扱許可証を保持しなければなりません。"
+   }
+  ]
+ },
+ "p7_yoga_r4": {
+  "sections": [
+   {
+    "header": "Lotus Yoga Studio — 会員プラン",
+    "body": "Lotus Yoga Studio では、穏やかな朝のセッションから上級者向けの夜の練習まで、すべてのレベルのクラスを提供しています。1回のクラスは18ドルです。月額会員は90ドルで、無制限のクラスと毎月1枚のゲストパスが含まれます。年間会員を選ぶ会員は12か月で900ドルを支払い、毎月2枚のゲストパスを受け取ります。マットとタオルは会員には無料で提供され、単発の来訪者は3ドルでマットを借りられます。新しい生徒は最初のクラスを無料で試せます。練習が始まると遅れて到着した人は入場できない場合があるため、クラスの少なくとも10分前にお越しください。"
+   }
+  ]
+ },
+ "p7_bookstore_event_r4": {
+  "sections": [
+   {
+    "header": "Chapter One Bookstore — 著者トークとサイン会",
+    "body": "Chapter One Bookstore は、小説家 Daniel Brooks 氏をお迎えし、新作小説『The Glass Harbor』についてのトークを10月16日金曜日午後7時に開催できることを嬉しく思います。イベントは無料ですが、座席は80人に限られるため、ウェブサイトから席を予約してください。小説はイベントで24ドルで販売され、1冊購入した参加者はその夜に購入する他の本が10パーセント割引になります。Brooks 氏はトークの後に本にサインします。開場は午後6時30分で、軽食が提供されます。書店はその夜午後9時30分まで営業します。"
+   }
+  ]
+ },
+ "p7_vet_r4": {
+  "sections": [
+   {
+    "header": "Willow Creek Animal Clinic — 予防接種パッケージ",
+    "body": "Willow Creek Animal Clinic では、犬と猫向けの予防接種パッケージを提供しています。1回の予防接種来院は55ドルで、簡単な健康チェックが含まれます。年間パッケージは140ドルで、年間の予防接種来院3回と完全な健康診断が含まれます。歯のクリーニングはどの来院にも70ドルで追加できます。予約は月曜日から土曜日まで利用でき、火曜日と木曜日には午後8時まで夜の予約も提供しています。初回来院にはペットの過去の予防接種記録をお持ちください。キャンセルする必要がある場合は、予約を他のペットに提供できるよう、少なくとも1日前までにご連絡ください。"
+   }
+  ]
+ },
+ "p7_ferry_r4": {
+  "sections": [
+   {
+    "header": "Harbor Ferry Service — 9月1日からの時刻表変更",
+    "body": "9月1日から、Harbor Ferry Service は City Terminal と North Island の間の平日時刻表を変更します。フェリーは30分ごとではなく、午前6時から午後9時20分まで40分ごとに City Terminal を出発します。North Island からの最終フェリーは午後10時に出発します。週末の時刻表は変わりません。大人の片道チケットは9ドルで、12歳未満の子どもは半額で乗船できます。160ドルの月額パスは無制限の乗船を提供し、両ターミナルで購入できます。自転車を持つ乗客は無料で持ち込むことができますが、スペースはフェリー1隻あたり10台までに限られます。"
+   }
+  ]
+ },
+ "p7_venue_r4": {
+  "sections": [
+   {
+    "header": "The Linden Hall — 貸しイベントスペース",
+    "body": "The Linden Hall は結婚式、会社のパーティー、地域のイベントに利用できます。ホールは最大150人のゲストを収容でき、テーブル、椅子、音響システムが含まれます。レンタル料金は1時間120ドルで、最低予約時間は3時間です。予約を確定するには300ドルの返金可能な保証金が必要です。借りる人は自分の食べ物を持ち込むか、お勧めのケータリング会社の1つを利用できます。キッチンは食べ物を温めるためには使えますが、調理には使えません。イベントは午後11時までに終了しなければならず、借りる人はその夜のうちに装飾品や個人の持ち物を撤去する責任があります。空き状況を確認するには、イベント事務所にご連絡ください。"
+   }
+  ]
+ },
+ "p7_expense_r4": {
+  "sections": [
+   {
+    "header": "メモ\n宛先: 全従業員\n差出人: 財務部\n件名: 更新された出張経費ポリシー",
+    "body": "4月1日から、出張する従業員は食事代として、従来の上限50ドルの代わりに1日最大60ドルまで請求できます。25ドルを超える単一の経費にはレシートが必要です。ホテル代は1泊最大150ドルまで払い戻され、従業員は可能な限り会社の出張ポータルを通じてホテルを予約すべきです。空港との間のタクシー料金はカバーされますが、レンタカーには出張前の管理者の承認が必要です。経費報告書は出張から戻ってから14日以内に提出しなければなりません。遅れて提出された報告書は翌月に払い戻される場合があります。"
+   }
+  ]
+ },
+ "p7_catering_order_r4": {
+  "sections": [
+   {
+    "header": "FreshTable Catering — パーティーメニュー",
+    "body": "FreshTable Catering は、オフィスパーティーやプライベートイベントの食事を用意します。標準ビュッフェは1人22ドルで、サンドイッチ、サラダ、果物、ドリンクが含まれます。プレミアムビュッフェは1人32ドルで、温かい料理とデザートが追加されます。20人以上の注文では配達と設置が無料で、それより小さい注文には35ドルの配達料がかかります。注文は少なくとも3営業日前までに必要です。ベジタリアン向けの選択肢は、両方のビュッフェに追加料金なしで含まれます。適切な料理を用意できるよう、注文時に食物アレルギーがあればお知らせください。"
+   },
+   {
+    "header": "Laura Kim さんから FreshTable Catering へのメール — 11月3日",
+    "body": "FreshTable Catering 御中\n11月13日金曜日のオフィスパーティーのために、25人分の標準ビュッフェを注文したいと思います。配達料を含む合計費用を確認していただけますか。パーティーは正午に始まるため、午前11時30分までに食事を配達・設置していただきたいです。ゲストのうち2人はベジタリアンで、1人にはナッツアレルギーがあります。\nLaura Kim"
+   }
+  ]
+ },
+ "p7_hotel_group_r4": {
+  "sections": [
+   {
+    "header": "Maple Court Hotel — グループ予約のご案内",
+    "body": "Maple Court Hotel では、10室以上を予約するグループに特別料金を提供しています。グループ料金は1室1泊110ドルで、通常料金140ドルと比較できます。朝食は両方の料金に含まれます。20室以上を予約するグループは、グループ主催者用に1室無料で受け取ります。グループ予約を確定するには合計費用の20パーセントの保証金が必要で、残額はチェックイン時に支払います。無料キャンセルは到着の7日前まで利用できます。当ホテルはコンベンションセンターへの無料シャトルバスを30分ごとに提供しています。"
+   },
+   {
+    "header": "David Park さんから Maple Court Hotel へのメール — 2月5日",
+    "body": "Maple Court Hotel 御中\n当社は3月18日から20日まで貴ホテルの近くで研修プログラムを開催し、グループ料金で24室を2泊予約したいと思います。無料室の特典を適用した後の合計費用と、保証金の金額を教えていただけますか。参加者は毎日午前9時までにコンベンションセンターに到着する必要があります。\nDavid Park"
+   }
+  ]
+ },
+ "p7_festival_volunteer_r4": {
+  "sections": [
+   {
+    "header": "お知らせ — Spring Street Festival のボランティア募集",
+    "body": "年次 Spring Street Festival は4月18日土曜日午前10時から午後6時まで開催されます。ブースの設置、来場者の案内、イベント後の清掃を手伝うボランティアを募集しています。ボランティアは4時間のシフトで、午前8時から正午まで、または午後2時から6時まで働きます。すべてのボランティアはフェスティバルTシャツと食事券を受け取ります。短い研修が4月11日午前10時にコミュニティセンターで行われます。ボランティアをするには、4月4日までにフェスティバルのウェブサイトから登録してください。"
+   },
+   {
+    "header": "Anna Lopez さんからフェスティバル事務所へのメール — 3月28日",
+    "body": "フェスティバル事務所御中\nSpring Street Festival でボランティアをしたいと思います。午後のシフトには参加できますが、旅行中のため4月11日の研修には参加できません。それでもボランティアをすることは可能でしょうか。また、私は英語に加えてスペイン語も話すので、来場者の案内を喜んでお手伝いします。\nAnna Lopez"
+   },
+   {
+    "header": "フェスティバル事務所からの返信 — 3月29日",
+    "body": "Lopez 様\nボランティアを申し出てくださりありがとうございます。午後2時から6時までの午後のシフトにご参加いただけます。4月11日の研修に参加できないため、4月18日午後1時30分にインフォメーションブースにお越しください。シフト前に短い説明を行います。あなたのスペイン語はとても役立つため、来場者案内を担当していただきます。到着時にインフォメーションブースでフェスティバルTシャツを受け取ってください。食事券はシフト終了時にお渡しします。"
+   }
+  ]
+ },
+ "p6_cleanup_volunteer_r5": {
+  "sections": [
+   {
+    "header": "Riverside Community Association — 地域清掃ボランティア募集",
+    "body": "Riverside Community Association では、4月18日土曜日に河川敷と近くの公園の清掃を手伝ってくださるボランティアを募集しています。イベントは午前9時から正午までで、手袋、袋、飲料水を用意いたします。[231]、ボランティアの方は歩きやすい靴を履き、帽子を持参することをお勧めします。\n\n[232]\n\n昨年は200人以上の住民が参加し、300袋以上のごみを集めました。ご家族での参加も歓迎しますが、12歳未満のお子様は大人の[233]が必要です。参加される方は、全員分の[234]を準備できるよう、4月11日までにウェブサイトで登録してください。"
+   }
+  ]
+ },
+ "p6_meeting_room_r5": {
+  "sections": [
+   {
+    "header": "差出人: 総務部\n宛先: 全従業員\n件名: 会議室予約システムの変更",
+    "body": "従業員の皆様\n\n来週月曜日から、会議室はメールではなく新しいオンラインシステムで予約することになります。新システムでは空き状況がリアルタイムで表示されるため、申請前に空き時間を確認できます。[227]、旧システムで来週月曜日以降の日付について行われた予約は有効なままです。\n\n[228]\n\n部屋は1回につき最大2時間まで予約できます。会議が中止になった場合は、他のチームが使えるよう、部屋を[229]解放してください。新システムの簡単なガイドが、社内イントラネットで[230]です。"
+   }
+  ]
+ },
+ "p6_product_recall_r5": {
+  "sections": [
+   {
+    "header": "BrightHome Appliances — 製品リコールと交換のお知らせ",
+    "body": "お客様へ\n\n3月から6月の間に販売されたBrightHomeの電気ケトルの一部が、使用中に過熱する可能性があることが分かりました。安全のため、直ちに使用を中止し、プラグを抜いてください。[223]、対象のケトルはすべて新しいモデルに無料で交換いたします。\n\n[224]\n\nオンラインでケトルを購入されたお客様には、着払いの返送ラベルをメールでお送りします。交換品は、旧製品を受け取ってから5営業日以内に発送いたします。ご[225]をおかけして誠に申し訳ございません。ご[226]に感謝いたします。"
+   }
+  ]
+ },
+ "p6_training_program_r5": {
+  "sections": [
+   {
+    "header": "差出人: 人事部\n宛先: 全従業員\n件名: 新しい社内研修プログラム",
+    "body": "従業員の皆様\n\n2月から新しい社内研修プログラムを開始いたします。講座ではコミュニケーションスキル、データ分析、プロジェクトマネジメントを扱います。ほとんどの講座は、すべてのオフィスの従業員が参加できるようオンラインで提供されます。[219]、リーダーシップワークショップは本社で対面開催されます。\n\n[220]\n\n各講座は、それぞれの分野で[221]講師が担当し、参加者はすべてのセッションを修了すると修了証を受け取ります。 [222]を確保するため、1月20日までに申込みを提出してください。"
+   }
+  ]
+ },
+ "p7_hotel_confirmation_r5": {
+  "sections": [
+   {
+    "header": "Azure Bay Hotel — 予約確認",
+    "body": "Carter様\nAzure Bay Hotel にご予約いただきありがとうございます。ダブルルーム3泊、6月12日金曜日から6月15日月曜日までのご予約が確定いたしました。宿泊料金は1泊140ドルで、2名様分の朝食が料金に含まれます。チェックインは午後3時から、チェックアウトは午前11時までです。6月10日午後6時まで無料でキャンセルでき、それ以降は1泊分の料金が請求されます。当ホテルでは宿泊客向けに無料駐車場があり、空港シャトルは1時間ごとに1人12ドルで運行しています。午後9時以降に到着される場合は、部屋を確保できるよう事前にお知らせください。"
+   }
+  ]
+ },
+ "p7_job_ad_r5": {
+  "sections": [
+   {
+    "header": "Northwind Media — マーケティングコーディネーター募集",
+    "body": "Northwind Media では、成長するチームに加わるマーケティングコーディネーターを募集しています。採用された方は、SNSキャンペーンの企画、販促資料の作成、顧客データの分析を行います。応募者はマーケティングの経験が2年以上あり、優れた文章力を持つことが求められます。動画編集ソフトの経験があれば望ましいですが、必須ではありません。職務は月曜日から金曜日までのフルタイムで、週2日在宅勤務が可能です。初任給は年52,000ドルで、健康保険と3週間の有給休暇などの福利厚生があります。応募するには、9月20日までに履歴書とカバーレターをお送りください。面接は10月の第1週に行われ、採用者は11月に勤務を開始します。"
+   }
+  ]
+ },
+ "p7_product_review_r5": {
+  "sections": [
+   {
+    "header": "Tech Review Monthly — SoundWave Pro ヘッドホン",
+    "body": "129ドルの SoundWave Pro ワイヤレスヘッドホンは、その価格で印象的な音質を提供します。私たちのテストでは、バッテリーは1回の充電で40時間持続し、ほとんどの競合モデルより長持ちしました。ノイズキャンセリング機能は電車や飛行機でよく働きますが、突然の大きな音を完全に遮断することはできません。ヘッドホンは平らに折りたため、硬いキャリングケースが付属するため、旅行に便利です。しかし、320グラムあるため長時間の使用では重く感じ、イヤークッションは夏に暑くなることがあります。右のイヤーカップのコントロールは使いやすいですが、付属のスマートフォンアプリは時々切断されます。全体として、SoundWave Pro はバッテリー持続時間を重視する頻繁な旅行者にとって優れた選択です。"
+   }
+  ]
+ },
+ "p7_seminar_r5": {
+  "sections": [
+   {
+    "header": "City Business Center — データ可視化セミナー",
+    "body": "City Business Center では、5月14日木曜日の午前9時30分から午後4時30分まで、データ可視化に関する1日セミナーを開催します。参加者は、分かりやすいグラフやダッシュボードの作り方と、技術的でない聴衆へのデータの提示方法を学びます。セミナー料金は120ドルで、昼食と印刷資料が含まれます。4月30日までに登録した方は、30ドルの早割を受けられます。City Business Association の会員は通常料金からさらに10パーセント割引を受けられますが、これは早割と併用できません。参加者は、表計算ソフトがインストールされたノートパソコンを持参してください。席は40席に限られ、満席になり次第登録を締め切ります。"
+   }
+  ]
+ },
+ "p7_delivery_apology_r5": {
+  "sections": [
+   {
+    "header": "GreenLeaf Store — 配送遅延のお詫び",
+    "body": "Tanaka様\n4月8日に到着予定だった園芸用品のご注文が、当社の倉庫の問題により遅れてしまい、誠に申し訳ございません。お荷物は今朝倉庫を出発し、現在4月11日に到着する見込みです。お詫びとして、8ドルの送料をクレジットカードに返金し、次回購入時に15パーセント割引になるクーポンを同封いたしました。クーポンは6月30日まで使用でき、オンラインストアのすべての商品に適用されます。4月12日までにお荷物が届かない場合は、カスタマーサービスチームにご連絡ください。直ちに代替品をお送りいたします。お待ちいただき、また GreenLeaf Store でお買い物いただきありがとうございます。"
+   }
+  ]
+ },
+ "p7_membership_terms_r5": {
+  "sections": [
+   {
+    "header": "Sunrise Fitness Club — 会員規約の変更",
+    "body": "会員の皆様\n7月1日から、Sunrise Fitness Club の月額会員料金は45ドルから50ドルに値上げされます。これは5年ぶりの料金値上げで、老朽化した設備の交換と週末の営業時間延長が可能になります。年間分を前払いしている会員は、次回の更新日まで影響を受けません。さらに、会員を解約したい方は、これまでの14日前ではなく、少なくとも30日前に通知しなければならなくなりました。解約申請は会員ポータルまたはフロントデスクで提出できます。今年1月1日より前に入会した会員は、6月15日までに申請すれば、通常の解約料なしで解約できます。今後ともご支援をよろしくお願いいたします。"
+   }
+  ]
+ },
+ "p7_restaurant_menu_r5": {
+  "sections": [
+   {
+    "header": "Olive Garden House — 新しい夏メニュー",
+    "body": "Olive Garden House では、6月1日から新しい夏メニューをご紹介いたします。シェフたちは地元の新鮮な野菜を使った軽い料理を作り、9ドルの冷製トマトスープや16ドルの焼き野菜パスタなどがあります。人気のシーフードリゾットは19ドルでメニューに残ります。ランチでは、平日の午前11時30分から午後2時30分まで、スープ、メインディッシュ、ドリンクを含む15ドルのセットを選べます。ベジタリアンとグルテンフリーの選択肢はメニューに記号で示されており、スタッフがどの料理の材料も説明できます。夜にメインディッシュを2品注文したお客様には、分け合える無料のデザートが付きます。週末は予約をお勧めします。"
+   }
+  ]
+ },
+ "p7_library_guide_r5": {
+  "sections": [
+   {
+    "header": "Riverton Public Library — 新規会員向けガイド",
+    "body": "Riverton Public Library へようこそ。会員は一度に最大10冊の本を3週間借りることができます。DVDと雑誌は1週間借りられ、上限は3点です。本は、他の会員が予約していない場合、オンラインで2回まで延長できます。返却が遅れた場合、1日50セントの延滞料が、1点につき最大10ドルまで請求されます。図書館は平日午前9時から午後8時まで、週末午前10時から午後5時まで開館しています。建物全体で無料の無線インターネットが利用でき、印刷は1ページ10セントです。12歳未満のお子様は、コンピューターエリアでは大人の付き添いが必要です。"
+   }
+  ]
+ },
+ "p7_transport_change_r5": {
+  "sections": [
+   {
+    "header": "City Bus Service — 12番路線の時刻表変更",
+    "body": "10月6日月曜日から、Central Station 付近の道路工事のため、12番路線のバスは平日の朝、15分ごとではなく20分ごとに運行されます。夕方と週末のサービスは変更されません。最初のバスは引き続き午前6時に North Terminal を出発しますが、最後のバスは30分早い午後10時30分に出発します。Central Station へ行く乗客は、移動に余分な時間を取ることをお勧めします。1回券は2.50ドル、月額パスは70ドルです。有効な学生証を持つ学生は、月額パスを50ドルで購入できます。工事は11月末までに終了する見込みで、通常の時刻表は12月に再開されます。"
+   }
+  ]
+ },
+ "p7_health_checkup_r5": {
+  "sections": [
+   {
+    "header": "Riverton Clinic — 年次健康診断ガイド",
+    "body": "Riverton Clinic では、大人向けの年次健康診断を提供しています。基本健診は80ドルで、血液検査、視力検査、医師との相談が含まれます。25ドルの聴力検査や35ドルの肺機能検査などの任意検査は、当日に追加できます。正確な血液検査結果のため、予約の8時間前からは水以外を食べたり飲んだりしないでください。健康保険証と、服用している薬のリストをお持ちください。結果は2週間以内に郵送され、直ちに対応が必要な結果がある場合は看護師が電話します。予約はオンラインまたは電話ででき、週末の予約はすぐに埋まります。"
+   }
+  ]
+ },
+ "p7_software_update_r5": {
+  "sections": [
+   {
+    "header": "NoteSync — バージョン5.0アップデートのお知らせ",
+    "body": "本日からダウンロード可能な NoteSync バージョン5.0を発表いたします。新バージョンでは、最大10人とノートブックを共有し、手書きノートを検索できます。新しいオフラインモードでは、インターネット接続なしで作業を続けられ、再接続時に変更が自動的に同期されます。アップデートはすべてのユーザーに無料です。しかし、ノートのコピーを1年間保持する高度なバックアップ機能は、月額6ドルを支払う Premium 会員のみが利用できます。アップデートをインストールした後は、アプリケーションを再起動する必要があります。問題が発生した場合は、サポートページを訪れるか、アプリのヘルプメニューからお問い合わせください。"
+   }
+  ]
+ },
+ "p7_rental_r5": {
+  "sections": [
+   {
+    "header": "Maple Court Apartments — 2ベッドルーム賃貸物件",
+    "body": "Maple Court Apartments では、3月1日から明るい2ベッドルームのアパートを賃貸できます。月額家賃は950ドルで、水道と暖房が含まれます。電気とインターネットサービスは入居者が別途支払い、通常合計で月約90ドルかかります。契約時には、家賃1か月分に相当する返金可能な保証金が必要です。アパートは3階にあり、静かな公園に面したバルコニーがあります。ペットは許可されていませんが、水槽の小さな魚は許可されています。建物には地下に共用ランドリールームがあり、駐車スペースは月額追加60ドルで借りられます。最寄り駅は徒歩10分です。内見を手配するには、管理事務所にご連絡ください。"
+   }
+  ]
+ },
+ "p7_charity_event_r5": {
+  "sections": [
+   {
+    "header": "Hope Foundation — チャリティーファンラン",
+    "body": "Hope Foundation は、5月24日日曜日に Riverside Park で年次チャリティーファンランを開催します。参加者は川沿いの5キロメートルまたは10キロメートルのコースを選べます。参加費は大人が25ドル、16歳未満の子どもが10ドルです。4人以上の大人のチームは1人あたり5ドルの割引を受けられます。収益はすべて、地元地域の子どもたちに学用品を提供するために使われます。参加者はフィニッシュラインでTシャツとメダルを受け取ります。登録は5月17日に締め切られ、参加者は友人や家族からスポンサーを集めることを奨励されます。大雨の場合、イベントは5月31日に延期され、登録参加者にはメールで通知されます。"
+   }
+  ]
+ },
+ "p7_order_reply_r5": {
+  "sections": [
+   {
+    "header": "OfficePlus への David Lee 氏からのメール — 3月3日",
+    "body": "OfficePlus 御中\n当社は新しい支社向けに、人間工学に基づいたオフィスチェアを20脚注文したいと考えています。ウェブサイトで1脚180ドルと表示されているのを見ました。オフィスへの配達を含む合計費用を教えていただけますか。新入社員が3月23日に勤務を開始するため、3月20日までに椅子を配達していただく必要があります。可能であれば、配達前に椅子を組み立てていただきたいです。\nDavid Lee、運営マネージャー"
+   },
+   {
+    "header": "David Lee 氏への OfficePlus からのメール — 3月4日",
+    "body": "Lee様\nご注文のお問い合わせありがとうございます。15脚以上の注文では10パーセント割引を提供しており、1脚162ドルになります。2,000ドルを超える注文では配達が無料で、組み立ても追加料金なしで含まれます。3月6日までに注文を確定いただければ、組み立て済みの椅子を3月18日に配達できます。支払いは配達後30日以内です。注文を確定するにはこのメールに返信し、配達先住所をお知らせください。\nOfficePlus 営業チーム"
+   }
+  ]
+ },
+ "p7_event_registration_r5": {
+  "sections": [
+   {
+    "header": "Green City Workshop — 都市園芸の基礎",
+    "body": "Green City Workshop では、4月11日と12日の午前10時から午後3時まで、2日間の講座「都市園芸の基礎」を提供します。講座では、小さな庭やバルコニー向けの土の準備、種の選択、水やりの技術を扱います。講座料金は95ドルで、すべての材料と園芸ハンドブックが含まれます。Green City Association の会員は75ドルです。昼食は含まれませんが、ワークショップ会場の近くにいくつかのカフェがあります。参加者は汚れてもよい服を着て、園芸用手袋があれば持参してください。講座は20名に限られます。"
+   },
+   {
+    "header": "登録確認 — Emma Wilson 様",
+    "body": "Wilson様\n4月11日と12日の「都市園芸の基礎」にご登録いただきありがとうございます。Green City Association の会員として、講座料金は75ドルで、受領いたしました。4月11日午前9時45分までに会場にお越しになり、チェックインしてください。ご自身のものがない場合、園芸用手袋を無料でお貸しできます。キャンセルが必要な場合は、全額返金のため4月4日までにお知らせください。ワークショップでお会いできるのを楽しみにしています。\nGreen City Workshop 事務所"
+   }
+  ]
+ },
+ "p7_travel_package_r5": {
+  "sections": [
+   {
+    "header": "Sunrise Travel — 京都3日間ツアー日程表",
+    "body": "1日目（10月16日）：午前9時に東京駅を新幹線で出発。午前11時15分に京都に到着し、午後に歴史的な寺院を訪れます。\n2日目（10月17日）：竹林と伝統的な庭園のガイドツアー。夕方は自由時間。\n3日目（10月18日）：朝に地元の市場を訪れます。午後4時に京都駅を出発し、午後6時15分に東京に到着します。\nツアー料金は1人650ドルで、列車の切符、Sakura Hotel での2泊、ガイドツアーが含まれます。朝食以外の食事は含まれません。"
+   },
+   {
+    "header": "Sakura Hotel — 宿泊客向け案内",
+    "body": "Sakura Hotel は京都駅から徒歩5分の場所にあります。朝食は1階のレストランで午前7時から9時30分まで提供され、ツアーパッケージに含まれます。ホテルには最上階に小さな大浴場があり、午後4時から深夜まで開いています。チェックインは午後3時からで、チェックイン前にフロントデスクに荷物を預けられます。すべての部屋で無料の無線インターネットが利用できます。ホテルにはプールやフィットネスセンターはありませんのでご注意ください。"
+   },
+   {
+    "header": "顧客レビュー — Park様、10月ツアー参加者",
+    "body": "10月の京都ツアーに参加し、素晴らしい時間を過ごしました。ガイドは知識が豊富で親切で、竹林ツアーは旅行のハイライトでした。Sakura Hotel は清潔で駅の近くに便利に位置し、朝食には和食と洋食の両方がありました。唯一の不満は、夕方に大浴場が混雑していたことで、代わりに早朝に行くことをお勧めします。2日目の夕方の自由時間のおかげで、地元のレストランを自分で探索できました。初めて京都を訪れる方にこのツアーをお勧めします。"
+   }
+  ]
+ },
+ "p6_farmers_market_r5": {
+  "sections": [
+   {
+    "header": "Riverside Community Center — 地元農家直売マーケット",
+    "body": "Riverside Community Center では、6月7日から毎週土曜日午前9時から午後1時まで、地元農家直売マーケットを開催いたします。30以上の地元農家が、新鮮な野菜、果物、卵、手作りパンを販売します。[247]、一部の屋台では花や手作りジャムも販売します。\n\n[248]\n\nプラスチックごみを減らすため、買い物袋の持参をお勧めします。マーケットで農産物を[249]農家は、食材の育て方を喜んで説明してくれます。大雨の場合はマーケットを屋内のコミュニティホールに移し、[250]当日の午前7時までにウェブサイトでお知らせします。"
+   }
+  ]
+ },
+ "p6_mentor_program_r5": {
+  "sections": [
+   {
+    "header": "差出人: 人事部\n宛先: 全従業員\n件名: 新入社員向けメンター制度",
+    "body": "従業員の皆様\n\n今年4月から、新入社員全員に最初の6か月間、経験豊富なメンターが付きます。メンターは月に少なくとも2回メンティーと面談し、質問に答えたり日常業務の助言をしたりします。[239]、メンターが業務評価を行うことは想定されていません。その責任は各従業員のマネージャーにあります。\n\n[240]\n\n勤続3年以上でメンターになることに関心のある従業員は、3月10日までに申込書を提出してください。選ばれたメンターは、人事部が[241]短い研修に参加します。この制度により、新入社員が歓迎されていると感じ、仕事をより[242]覚えられるようになると考えています。"
+   }
+  ]
+ },
+ "p6_office_relocation_r5": {
+  "sections": [
+   {
+    "header": "差出人: 総務部\n宛先: 全従業員\n件名: 9月のオフィス移転",
+    "body": "従業員の皆様\n\n本社が9月16日に新しい Riverside Tower へ移転することをお知らせいたします。新オフィスは中央駅から徒歩5分で、より広い会議室と社員食堂を備えています。[235]、新ビルでは駐車スペースが限られているため、公共交通機関のご利用をお勧めします。\n\n[236]\n\n机と椅子は新オフィスに用意されますので、個人の持ち物と日常業務に[237]書類のみ梱包してください。箱とラベルは来週、各部署に配布されます。移転についてご質問がある場合は、必要な[238]ができるよう、8月30日までに総務部へご連絡ください。"
+   }
+  ]
+ },
+ "p6_parking_rules_r5": {
+  "sections": [
+   {
+    "header": "差出人: 施設管理部\n宛先: 全従業員\n件名: 10月1日からの駐車場ルール改定",
+    "body": "従業員の皆様\n\n10月1日から、従業員用駐車場は施設管理部に車両を登録した従業員のみが利用できます。登録は無料ですが、登録できる車両は1人1台までです。[243]、来客の方は通りの向かいの公共駐車場をご利用ください。最初の2時間分の駐車料金は会社が負担します。\n\n登録車両はダッシュボードに駐車許可証を表示しなければなりません。許可証なしで[244]車両は、所有者の負担でレッカー移動される場合があります。[245]\n\n自転車置き場は引き続き無料で、登録は不要です。新しいルールに関するご質問は、登録[246]が締め切られる9月25日までに、1階の施設管理部オフィスへお寄せください。"
+   }
+  ]
+ },
+ "p7_flight_booking_r5": {
+  "sections": [
+   {
+    "header": "SkyBridge Airlines — 予約確認",
+    "body": "Carter 様\n\nSkyBridge Airlines をご予約いただきありがとうございます。ご予約は以下のとおり確定いたしました。\n\n搭乗者: Emily Carter\n便名: SB 214、6月12日午前8時40分 Riverton 発、午前11時5分 Lakeview 着\n座席: 14A（窓側）\n運賃: 税込み286ドル\n\nオンラインチェックインは出発の24時間前に開始します。出発の少なくとも90分前までに空港へお越しください。23キログラムまでの受託手荷物1個が運賃に含まれています。この予約の変更は、出発の48時間前まで40ドルの手数料で可能です。キャンセルが必要な場合は、6月5日まで全額返金が可能です。"
+   }
+  ]
+ },
+ "p7_gym_membership_r5": {
+  "sections": [
+   {
+    "header": "FitLife Gym — 会員プラン",
+    "body": "24時間年中無休の FitLife Gym で、フィットネスの旅を始めましょう。スタンダード会員は月額45ドルで、すべての運動器具とロッカールームを利用できます。プレミアム会員は月額70ドルで、グループクラス受け放題と月1回のパーソナルトレーニングも含まれます。3月31日までに入会する新規会員は入会金が無料で、60ドルお得です。すべての会員プランは、年間最大2か月まで無料で休会できます。毎月第1日曜日は友人を無料で同伴できます。入会するには、フロントデスクにお越しになるか、ウェブサイトで登録してください。"
+   }
+  ]
+ },
+ "p7_online_course_r5": {
+  "sections": [
+   {
+    "header": "LearnOnline — データ分析講座",
+    "body": "LearnOnline では、4月7日開始の6週間オンライン・データ分析講座を提供しています。講座は、いつでも視聴できる録画ビデオレッスンと、毎週木曜日の夜のライブ質疑応答セッションで構成されています。受講料は240ドルで、すべての教材と修了証が含まれます。3月24日までに登録する受講生は20パーセントの早期割引を受けられます。データ分析の経験は不要ですが、基本的なパソコンスキルが推奨されます。修了生は同窓ネットワークに参加し、毎月のキャリアウェビナーに無料で参加できます。登録するには、ウェブサイトのフォームに記入してください。"
+   }
+  ]
+ },
+ "p7_invoice_payment_r5": {
+  "sections": [
+   {
+    "header": "BrightPrint Services — 請求書と支払い案内",
+    "body": "Thompson 様\n\nこのたびはご注文ありがとうございます。請求書の詳細は以下のとおりです。\n\n請求書番号: BP-2026-118\n注文: カラーパンフレット500部\n請求金額: 375ドル\n支払期日: 5月20日\n\nお支払いは、銀行振込またはウェブサイトでのクレジットカードで可能です。迅速に確認できるよう、支払いの際は請求書番号をお知らせください。期日を過ぎて受け取った支払いには、月2パーセントの延滞料がかかります。すでにお支払い済みの場合は、この通知は無視してください。この請求書に関するご質問は、請求部門 billing@brightprint.example までご連絡ください。"
+   }
+  ]
+ },
+ "p7_museum_exhibition_r5": {
+  "sections": [
+   {
+    "header": "市立美術館 — 特別展「海の色」",
+    "body": "市立美術館では、7月4日から9月28日まで特別展「海の色」を開催いたします。この展覧会では、12か国の芸術家による海と海岸線を描いた80点以上の絵画を紹介します。入場料は大人12ドル、有効な学生証を持つ学生は6ドルです。12歳未満の子どもは、大人同伴の場合無料です。博物館会員は平日に無料で入場できます。英語のガイドツアーは毎週土曜日と日曜日の午後2時に行われ、予約は不要です。展示室での写真撮影は可能ですが、フラッシュ撮影は禁止されています。"
+   }
+  ]
+ },
+ "p7_employee_award_r5": {
+  "sections": [
+   {
+    "header": "差出人: 人事部\n宛先: 全従業員\n件名: 四半期優秀社員賞",
+    "body": "従業員の皆様\n\n第2四半期の四半期優秀社員賞の受賞者を発表いたします。カスタマーサポートチームの Rachel Kim さんは、平均応答時間を30パーセント短縮したことで表彰されます。倉庫チームの Daniel Ortiz さんは、配送ミスを減らした新しいラベルシステムを導入したことで表彰されます。各受賞者には賞状と200ドル分のギフトカードが贈られます。授賞式は7月15日の全社員会議で行われます。第3四半期の賞の推薦は8月1日に開始します。どの従業員も、社内イントラネットのフォームに記入して同僚を推薦できます。"
+   }
+  ]
+ },
+ "p7_smartphone_r5": {
+  "sections": [
+   {
+    "header": "NovaPhone X2 — もっと見て、もっとできる",
+    "body": "史上最も薄く軽いスマートフォン、NovaPhone X2 をご紹介します。X2 は明るい6.7インチディスプレイ、暗い場所でも鮮明な写真が撮れるカメラ、1回の充電で最大30時間持つバッテリーを備えています。本体は防水仕様で、ワイヤレス充電に対応しています。NovaPhone X2 はブラック、シルバー、ブルーの3色で799ドルです。現在の電話を下取りに出すお客様は、購入に対して最大250ドルのクレジットを受け取れます。すべての X2 には部品と作業をカバーする2年間の保証が付きます。NovaMobile の店舗にお越しいただくか、オンラインで注文すると3営業日以内に無料で配送します。"
+   }
+  ]
+ },
+ "p7_moving_service_r5": {
+  "sections": [
+   {
+    "header": "SafeMove — 信頼できる引っ越しサービス",
+    "body": "引っ越しを計画中ですか。SafeMove は家庭とオフィス向けにプロの引っ越しサービスを提供しています。スタンダードパッケージにはトラック、作業員2名、家具の保護梱包が含まれ、1時間95ドルから、最低3時間です。梱包サービスは1時間あたり追加40ドルで利用できます。少なくとも2週間前に予約するお客様には無料で箱を提供します。すべての引越荷物は、追加費用なしで引っ越し中の損傷に対する保険が付きます。週末の引っ越しはすぐに埋まるため、早めの予約をお勧めします。お電話いただくか、ウェブサイトで無料見積もりをご依頼ください。1営業日以内に返信いたします。"
+   }
+  ]
+ },
+ "p7_meeting_minutes_r5": {
+  "sections": [
+   {
+    "header": "マーケティングチーム会議議事録 — 5月8日",
+    "body": "出席者: Lopez さん（議長）、Chen さん、Patel さん、Brooks さん\n\nチームは春の広告キャンペーンの結果を検討しました。ウェブサイト訪問数は昨春と比べて18パーセント増加しましたが、新製品ラインの売上は目標を下回りました。Chen さんは5月15日までに顧客フィードバックに関する報告書を準備します。Patel さんは、会社のニュースレターを購読する顧客に割引を提供することを提案し、チームは6月にこの案を試すことに合意しました。Brooks さんは、夏のカタログのデザインがほぼ完成し、5月20日に印刷に送られると報告しました。次回会議は5月22日午前10時に開催されます。"
+   }
+  ]
+ },
+ "p7_seasonal_event_r5": {
+  "sections": [
+   {
+    "header": "Riverside Park — 桜祭り",
+    "body": "恒例の桜祭りが、4月5日土曜日と4月6日日曜日の午前10時から午後5時まで、Riverside Park で開催されます。来場者は屋台、伝統音楽の演奏、桜の木の下でのガイドウォークを楽しめます。ガイドウォークは公園入口から毎時出発し、約40分かかります。祭りへの入場は無料ですが、公園の駐車料金は1台8ドルです。多くの人出が予想されるため、15分ごとに運行する中央駅からのシャトルバスのご利用をお勧めします。雨天の場合、祭りは翌週末に延期されます。"
+   }
+  ]
+ },
+ "p7_bank_account_r5": {
+  "sections": [
+   {
+    "header": "Harbor Bank — オンラインで普通預金口座を開設",
+    "body": "Harbor Bank の普通預金口座の開設は、オンラインで10分で完了します。申請には写真付き身分証明書と現在の住所が必要です。口座開設に最低預金額はなく、月額維持手数料もかかりません。普通預金口座は年2.1パーセントの利息が付き、毎月支払われます。最初の1か月以内に少なくとも1,000ドルを預け入れるお客様は、50ドルのボーナスを受け取れます。モバイルアプリで送金や自動貯蓄の設定など、口座を管理できます。申請のサポートについては、支店にお越しいただくか、週7日対応のサポートラインにお電話ください。"
+   }
+  ]
+ },
+ "p7_pet_hotel_r5": {
+  "sections": [
+   {
+    "header": "Cozy Paws ペットホテル — ペットのための休暇",
+    "body": "旅行に行かれますか。Cozy Paws ペットホテルでは、犬と猫に快適な宿泊を提供しています。犬は屋外プレイスペース付きの個室に滞在し、1日3回の散歩を受けます。宿泊料金は犬が1泊45ドル、猫が1泊30ドルです。7泊以上予約する飼い主は、総額から10パーセント割引を受けられます。ペットの予防接種記録と、必要な特別な食事や薬をお持ちください。スタッフが毎日ペットの写真を飼い主に送ります。チェックインは午前8時から午後6時まで可能です。休暇期間は部屋がすぐに埋まるため、早めにご予約ください。"
+   }
+  ]
+ },
+ "p7_language_school_r5": {
+  "sections": [
+   {
+    "header": "Global Language School — 大人向けスペイン語コース",
+    "body": "Global Language School では、すべてのレベルの成人学習者向けにスペイン語コースを提供しています。初級クラスは火曜日と木曜日の夜7時から8時30分まで行われます。中級と上級クラスは月曜日と水曜日の夜の同じ時間に行われます。各コースは10週間で、教科書込み320ドルです。十分な会話練習を確保するため、クラスは12名までに限られます。新規受講生は入学前に無料のレベルチェックテストを受けられます。2つのコースに同時に申し込む受講生は、2つ目のコースが15パーセント割引になります。次の学期は9月8日に始まり、登録は9月1日に締め切られます。"
+   }
+  ]
+ },
+ "p7_inquiry_reply_r5": {
+  "sections": [
+   {
+    "header": "Sarah Nguyen さんから BrightPrint Services へのメール — 4月28日",
+    "body": "BrightPrint Services 様\n\n5月24日に地域イベントを開催するため、カラーポスター300枚を注文したいと考えています。総額と印刷にかかる期間を教えていただけますか。また、非営利団体向けの割引があるかどうかも知りたいです。ポスターは遅くとも5月21日までに用意できている必要があります。\n\nSarah Nguyen"
+   },
+   {
+    "header": "BrightPrint Services からの返信 — 4月29日",
+    "body": "Nguyen 様\n\nお問い合わせありがとうございます。カラーポスター300枚の印刷は210ドルで、デザインファイルを受け取ってから3営業日かかります。非営利団体には10パーセント割引を提供しているため、総額は189ドルになります。5月15日までにデザインファイルをお送りいただければ、ポスターは5月21日より十分前に用意できます。当社オフィスで受け取るか、追加15ドルで配送することも可能です。\n\nよろしくお願いいたします。\nBrightPrint Services"
+   }
+  ]
+ },
+ "p7_job_interview_r5": {
+  "sections": [
+   {
+    "header": "求人情報 — 事務アシスタント、Greenfield Consulting",
+    "body": "Greenfield Consulting は、ダウンタウンのオフィスの事務アシスタントを募集しています。業務には会議のスケジュール調整、文書作成、電話対応が含まれます。応募者は少なくとも2年のオフィス経験があり、表計算ソフトの使用に慣れている必要があります。職種は月曜日から金曜日までのフルタイムで、健康保険と有給休暇が提供されます。応募するには、6月10日までに履歴書とカバーレターを careers@greenfield.example へお送りください。"
+   },
+   {
+    "header": "Greenfield Consulting から James Lee さんへのメール — 6月14日",
+    "body": "Lee 様\n\n事務アシスタント職にご応募いただきありがとうございます。あなたの応募書類に感銘を受け、6月20日午前10時にダウンタウンのオフィスでの面接にご招待したいと思います。面接は約45分かかります。履歴書のコピーをお持ちになり、受付で短いフォームに記入するため15分早くお越しください。この時間がご都合に合わない場合は、このメールに返信して別の時間を調整してください。\n\n人事部\nGreenfield Consulting"
+   }
+  ]
+ },
+ "p7_meeting_agenda_r5": {
+  "sections": [
+   {
+    "header": "招待 — 四半期計画会議",
+    "body": "全部門のマネージャーは、10月10日金曜日午前9時から正午まで、3階の会議室Aで開催される四半期計画会議に招待されています。会議では第3四半期の結果を検討し、第4四半期の目標を設定します。10月6日までにこの招待に返信して出席を確認してください。会議後は社員食堂で昼食が提供されます。"
+   },
+   {
+    "header": "議題表 — 四半期計画会議、10月10日",
+    "body": "9:00–9:30  第3四半期の売上結果の検討（Adams さん）\n9:30–10:15  第4四半期の予算計画（Brooks さん）\n10:15–10:30  休憩\n10:30–11:15  新製品発売スケジュール（Chen さん）\n11:15–12:00  人員配置と研修計画（Davis さん）"
+   },
+   {
+    "header": "Laura Chen さんから計画チームへのメール — 10月3日",
+    "body": "チームの皆様\n\n10月10日の会議に向けて、新製品発売スケジュールに関するプレゼンテーションを準備しています。スケジュールを完成させるため、工場チームから最終的な生産日程が必要です。どなたか10月7日までに送っていただけますか。また、いくつかのグラフを表示する予定のため、プレゼンテーション用のプロジェクターをお願いしたいと思います。\n\nよろしくお願いいたします。\nLaura Chen"
+   }
+  ]
+ },
+ "p6_customer_survey_r6": {
+  "sections": [
+   {
+    "header": "差出人: 顧客対応部\n宛先: 全従業員\n件名: 年次顧客満足度調査の結果について",
+    "body": "同僚の皆様\n\n今年度の顧客満足度調査が完了し、4,200人以上のお客様から回答をいただきました。総合満足度は昨年の81パーセントから87パーセントに上昇しました。[255]、配送速度への満足度はわずかに低下し、多くのお客様がより分かりやすい追跡情報を求めました。\n\n[256]\n\nお客様は特にサポートスタッフの親切さを評価し、他のどの項目よりも[257]評価されました。これらの結果に基づき、新しい追跡システムに投資し、配送スケジュールを見直します。詳細な報告書は3月12日のスタッフ会議で共有され、部門長は改善計画の短い[258]を準備するよう求められています。"
+   }
+  ]
+ },
+ "p6_product_launch_invitation_r6": {
+  "sections": [
+   {
+    "header": "NorthPeak Electronics — 新製品発表会へのご招待",
+    "body": "大切なパートナーの皆様\n\nNorthPeak Electronics は、5月15日に Grand Hall Hotel で開催される、省エネ家電の新ライン発表会に皆様をご招待いたします。イベントは午前10時にチーフデザイナーのプレゼンテーションで始まり、続いて新製品の体験デモンストレーションが行われます。[263]、ゲストの皆様はエンジニアリングチームと会い、技術について質問する機会があります。\n\n[264]\n\n座席には限りがありますので、この招待状のリンクから5月5日までにお申し込みください。登録されたゲストにはウェルカムギフトと、詳細な製品情報を[265]カタログが贈られます。この刺激的な[266]を皆様と祝い、家電の将来についての私たちのビジョンを共有できることを楽しみにしています。"
+   }
+  ]
+ },
+ "p6_remote_work_allowance_r6": {
+  "sections": [
+   {
+    "header": "差出人: 人事部\n宛先: 全従業員\n件名: 在宅勤務手当の改定について",
+    "body": "従業員の皆様\n\n4月1日より、光熱費とインターネット費用の上昇を補うため、在宅勤務手当が月額40ドルから60ドルに増額されます。この手当は、月に8日以上在宅勤務をする従業員に自動的に支払われます。[259]、在宅勤務が8日未満の従業員は、勤務日数に応じた減額された金額を受け取ります。\n\n[260]\n\nデスクチェアやモニターなどの備品購入のために[261]領収書は、30日以内に経費システムへアップロードしてください。会社は承認された品目について年間最大200ドルまで払い戻します。自宅住所が最近変わった場合は、支払いが正しい[262]に送られるよう、人事システムの情報を更新してください。"
+   }
+  ]
+ },
+ "p6_warehouse_automation_r6": {
+  "sections": [
+   {
+    "header": "差出人: 運用部\n宛先: 倉庫スタッフ全員\n件名: 新しい自動仕分けシステムの導入について",
+    "body": "チームの皆様\n\n2月2日より、当配送センターでは増加するオンライン注文に対応するため、自動仕分けシステムを導入いたします。新システムは1時間あたり最大3,000個の荷物を処理でき、現在の設備の2倍です。[251]、壊れやすい商品については引き続き手作業での検査が必要なため、それらの荷物は手で確認を続けてください。\n\n[252]\n\n夜勤に[253]従業員は、2月第1週に追加研修を受けます。このシステムにより仕分けミスが減り、お客様への配送時間が短縮されると期待しています。変更についてご質問がある場合は、必要な[254]ができるよう、1月28日までに上司へご連絡ください。"
+   }
+  ]
+ },
+ "p7_dental_reminder_r6": {
+  "sections": [
+   {
+    "header": "BrightSmile Dental Clinic — 予約のリマインダー",
+    "body": "Alvarez 様\n\n3月10日火曜日午前10時30分に BrightSmile Dental Clinic でご予約いただいている歯科診療のリマインダーです。ご予約は定期検診とクリーニングで、約45分かかります。医療情報フォームを更新するため、15分前までにお越しください。\n\n予約を変更する必要がある場合は、少なくとも24時間前までにお電話ください。それより短い通知でのキャンセルには25ドルの手数料がかかる場合があります。保険証をお持ちください。お会いできることを楽しみにしています。"
+   }
+  ]
+ },
+ "p7_coworking_space_r6": {
+  "sections": [
+   {
+    "header": "WorkNest Coworking — 市中心部の柔軟なワークスペース",
+    "body": "WorkNest Coworking は、Central Station から徒歩3分の場所で、フリーランサーや小規模チーム向けに明るくモダンなワークスペースを提供しています。オープンデスクプランは月額150ドルで、高速インターネット、無料コーヒー、毎日午前7時から午後10時までの利用が含まれます。最大6人までのチーム向けプライベートオフィスは月額600ドルから利用できます。\n\n会員はモバイルアプリから会議室を予約できます。毎月最初の10時間は無料で、追加時間は1時間12ドルです。4月に申し込む新規会員は初月が半額になります。見学ツアーは平日の正午に実施され、予約は不要です。"
+   }
+  ]
+ },
+ "p7_travel_insurance_r6": {
+  "sections": [
+   {
+    "header": "SafeTrip Insurance — 安心して旅行を",
+    "body": "SafeTrip Insurance は、海外旅行中の予期せぬ出来事からあなたを守ります。スタンダードプランは最大100,000ドルまでの医療費、旅行のキャンセル、紛失した手荷物をカバーします。プレミアムプランでは、6時間を超えるフライト遅延と緊急搬送の補償が追加されます。\n\n料金は30日までの旅行で1日わずか8ドルからです。30歳未満の旅行者は15パーセント割引を受けられます。出発当日でも、オンラインで10分未満で保険に加入できます。請求の際はモバイルアプリから領収書をアップロードするだけで、ほとんどの請求は5営業日以内に処理されます。"
+   }
+  ]
+ },
+ "p7_car_inspection_r6": {
+  "sections": [
+   {
+    "header": "AutoCare Center — 車両点検の時期です",
+    "body": "Novak 様\n\n私たちの記録によると、お客様の車両は来月、年次点検の時期を迎えます。AutoCare Center での点検は約60分かかり、ブレーキ、ライト、タイヤ、排気システムのチェックが含まれます。点検料金は85ドルで、すべての点検に無料洗車が含まれます。\n\n週末はすぐに埋まるため、少なくとも1週間前に予約することをお勧めします。修理が必要な場合は、作業を始める前に書面の見積もりを提供し、お客様の承認なしに修理は行いません。予約するには、ウェブサイトをご覧になるか、営業時間内にお電話ください。"
+   }
+  ]
+ },
+ "p7_online_banking_r6": {
+  "sections": [
+   {
+    "header": "Harbor Bank — オンラインバンキングの定期メンテナンス",
+    "body": "お客様各位\n\nHarbor Bank は、6月14日土曜日午後11時から6月15日日曜日午前6時まで、オンラインバンキングシステムの定期メンテナンスを実施いたします。この間、オンラインバンキングとモバイルアプリは利用できません。ATMサービスと店舗でのカード支払いは通常どおり利用できます。\n\n緊急の振込はメンテナンス開始前に完了することをお勧めします。6月15日に設定された定期支払いは、6月16日の朝に自動的に処理されます。ご不便をおかけし申し訳ございませんが、ご理解いただけますと幸いです。メンテナンス中の緊急のサポートについては、24時間サポートラインにお電話ください。"
+   }
+  ]
+ },
+ "p7_cooking_class_r6": {
+  "sections": [
+   {
+    "header": "Golden Apron Cooking School — 春のクラス受付中",
+    "body": "Golden Apron Cooking School は、4月6日開始の春の料理クラスの受講生を募集しています。最も人気のあるコース「イタリア家庭料理」は6週間毎週火曜日の夜に開かれ、すべての材料込みで180ドルです。健康的な平日食事の新コースは土曜日の朝に開かれ、150ドルです。\n\n全員が自分の調理台で練習できるよう、クラスは10人の受講生に制限されています。2つのコースに同時に申し込む受講生は、2つ目のコースが20パーセント割引になります。エプロンとレシピカードは無料で提供されます。登録するには、3月30日までにウェブサイトのフォームに記入してください。"
+   }
+  ]
+ },
+ "p7_theater_tickets_r6": {
+  "sections": [
+   {
+    "header": "Riverview Theater — 「The Glass Garden」のチケット販売中",
+    "body": "9月12日に Riverview Theater で開幕する新作演劇「The Glass Garden」のチケットが販売中です。公演は毎週金曜日と土曜日の夜7時30分に、日曜日には午後2時にマチネ公演が行われます。公演は10月5日まで続きます。\n\n通常チケットは40ドルです。学生とシニアは有効な身分証明書で25パーセント割引を受けられます。10人以上のグループは、チケットを一緒に購入すると15パーセント割引を受けられます。チケットはチケット売り場またはウェブサイトで購入できます。遅れて来た方は休憩時間まで入場できませんのでご注意ください。"
+   }
+  ]
+ },
+ "p7_delivery_locker_r6": {
+  "sections": [
+   {
+    "header": "QuickBox 宅配ボックス — サービスの使い方",
+    "body": "QuickBox 宅配ボックスは、主要駅近くの12か所で利用できるようになりました。荷物がボックスに配達されると、6桁の受け取りコードが記載されたテキストメッセージが届きます。荷物は配達から3日以内であれば、昼夜を問わずいつでも受け取れます。\n\n3日以内に受け取られなかった荷物は差出人に返送され、5ドルの再配達料がかかります。ボックスに入らない特大の荷物は、代わりにご自宅の住所に配達されます。ボックス配達を選択するには、オンラインショッピングのチェックアウト時に「QuickBox」を選んでください。"
+   }
+  ]
+ },
+ "p7_scholarship_r6": {
+  "sections": [
+   {
+    "header": "Bright Future Foundation — 奨学金の申込受付中",
+    "body": "Bright Future Foundation は、大学生向けの年次奨学金の申込を受け付けています。今年は、学業成績と地域奉仕の両方を示す学生に、2,000ドルの奨学金が20件授与されます。申込者は大学にフルタイムで在籍し、少なくとも1年間の学業を修了していなければなりません。\n\n申し込むには、申込書、成績証明書、地域奉仕活動を説明する短いエッセイを提出してください。申込は5月31日までに受け取られなければなりません。受賞者は7月に発表され、奨学金は9月に学生の大学へ直接支払われます。過去の受賞者は再度申し込むことはできません。"
+   }
+  ]
+ },
+ "p7_bike_sharing_r6": {
+  "sections": [
+   {
+    "header": "CityRide 自転車シェアリング — 安く街を走ろう",
+    "body": "CityRide は、市内80か所以上のステーションで便利な自転車シェアリングサービスを提供しています。乗るには、アプリをダウンロードし、最寄りのステーションを見つけ、スマートフォンで自転車のロックを解除するだけです。各ライドの最初の30分は2ドル、追加の30分ごとに1.50ドルかかります。\n\n頻繁に乗る方は、月額25ドルの定期パスで節約できます。これには最大45分までのライドが無制限に含まれます。自転車は CityRide のどのステーションにも返却しなければならず、他の場所に放置すると20ドルの手数料がかかります。ヘルメットは大きなステーションで無料で利用できます。ライダーは16歳以上でなければなりません。"
+   }
+  ]
+ },
+ "p7_photo_contest_r6": {
+  "sections": [
+   {
+    "header": "Lakeside Arts Center — 年次写真コンテスト",
+    "body": "Lakeside Arts Center は、あらゆるレベルの写真家を年次写真コンテストへの参加に招待します。今年のテーマは「朝の光」で、応募作品は屋外で撮影された写真でなければなりません。各参加者は8月20日までにウェブサイトから最大3枚の写真を提出できます。\n\n最優秀賞の受賞者は500ドルを受け取り、受賞写真はセンターのギャラリーに1か月間展示されます。2位と3位の賞金は300ドルと150ドルです。他のコンテストで賞を受賞した写真は対象外です。受賞者は9月6日の授賞式で発表され、一般に無料で公開されます。"
+   }
+  ]
+ },
+ "p7_farm_tour_r6": {
+  "sections": [
+   {
+    "header": "Green Valley Farm — 週末の農園体験ツアー",
+    "body": "Green Valley Farm は、4月から10月まで毎週土曜日と日曜日に体験型農園ツアーを提供しています。訪問者は旬の野菜を収穫し、動物に餌をやり、チーズの作り方を学ぶことができます。ツアーは午前10時に始まり、新鮮な農園食材で作られた昼食を含め約3時間続きます。\n\nツアー料金は大人35ドル、6歳から12歳の子どもは20ドルです。6歳未満の子どもは無料で参加できますが、大人の同伴が必要です。各ツアーは20人に制限されているため、少なくとも2日前までの予約が必要です。快適な靴と汚れてもよい服を着用してください。"
+   }
+  ]
+ },
+ "p7_instrument_rental_r6": {
+  "sections": [
+   {
+    "header": "Harmony Music Store — 学生向け楽器レンタル",
+    "body": "Harmony Music Store は、あらゆる年齢の音楽学生向けに手頃な楽器レンタルを提供しています。バイオリン、フルート、トランペット、クラリネットは月額25ドル、チェロとサックスは月額40ドルで利用できます。すべてのレンタルには無料メンテナンスと保護ケースが含まれます。\n\n楽器を12か月連続で借りた方は、通常価格から30パーセント割引で購入できます。楽器が破損した場合、修理費用は年間最大100ドルまでカバーされます。レンタル開始時に、月額レンタル料と同額の返金可能な保証金が必要です。借りる前に楽器を試すために店舗にお越しください。"
+   }
+  ]
+ },
+ "p7_repair_estimate_r6": {
+  "sections": [
+   {
+    "header": "Daniel Brooks 氏から FixPro Services へのメール — 5月6日",
+    "body": "FixPro Services 御中\n\n私は中心部にある小さなオフィスビルを管理しており、3階のエアコンユニットが作動しなくなりました。ユニットは約8年使用しており、今年故障するのは2回目です。技術者を派遣して点検し、修理の見積もりを提供していただけますか。テナントの皆様が暑さで不快な思いをしているため、できれば今週中に、できるだけ早く訪問していただけるとありがたいです。\n\nDaniel Brooks\nビル管理者"
+   },
+   {
+    "header": "FixPro Services からの返信 — 5月7日",
+    "body": "Brooks 様\n\nお問い合わせありがとうございます。5月9日木曜日午前9時に技術者を派遣してユニットを点検できます。点検料は60ドルで、当社で修理を進めることに決めた場合は修理費用から差し引かれます。ユニットの年数と繰り返される故障を踏まえ、技術者はユニット交換の見積もりも準備しますので、2つの選択肢を比較できます。\n\n木曜日の朝がご都合よいかご確認ください。修理が簡単であれば、通常は同日に完了できます。\n\n敬具\nFixPro Services"
+   }
+  ]
+ },
+ "p7_training_schedule_r6": {
+  "sections": [
+   {
+    "header": "SkillBridge Training から Yuki Tanaka 様へのメール — 6月3日",
+    "body": "Tanaka 様\n\n2日間のリーダーシップスキルワークショップにお申し込みいただきありがとうございます。6月20日と21日の午前9時30分から午後4時30分まで、Central Station 近くのトレーニングセンターでの登録が確定いたしました。320ドルのワークショップ料金には、両日の昼食とすべての教材が含まれます。\n\nノートをお持ちいただき、初日は登録を完了するため15分前までにお越しください。キャンセルが必要な場合は、6月13日まで全額返金が可能です。\n\nSkillBridge Training"
+   },
+   {
+    "header": "SkillBridge Training から Yuki Tanaka 様へのメール — 6月10日",
+    "body": "Tanaka 様\n\nリーダーシップスキルワークショップの変更についてお知らせいたします。主任講師が緊急の会議に出席しなければならないため、ワークショップは6月20〜21日から6月27〜28日に変更されました。時間と場所は同じで、お客様の登録は自動的に移行されています。\n\n新しい日程がご都合に合わない場合は、6月20日までにキャンセルして全額返金を受けるか、追加料金なしで8月のセッションに登録を移行できます。この変更によるご不便を心よりお詫び申し上げます。\n\nSkillBridge Training"
+   }
+  ]
+ },
+ "p7_new_product_r6": {
+  "sections": [
+   {
+    "header": "プレスリリース — NorthPeak Electronics、EcoWash Pro を発売",
+    "body": "NorthPeak Electronics は本日、水とエネルギーを節約するよう設計された新しい洗濯機 EcoWash Pro を発表しました。EcoWash Pro は従来モデルより30パーセント少ない水を使用し、一度に最大9キログラムの洗濯物を洗えます。静かなモーターにより夜間の使用に適しており、スマートフォンアプリで遠隔から洗濯サイクルを開始・監視できます。\n\nEcoWash Pro は7月1日に899ドルで発売されます。6月20日までに予約注文するお客様は、無料配送と設置を受けられ、80ドルお得です。"
+   },
+   {
+    "header": "EcoWash Pro — 製品仕様",
+    "body": "容量: 9キログラム\n水使用量: 標準サイクルあたり45リットル\nエネルギー評価: A+++\n騒音レベル: 48デシベル\n寸法: 幅60cm × 高さ85cm × 奥行き58cm\n保証: モーター5年、その他の部品2年\n色: ホワイト、シルバー"
+   },
+   {
+    "header": "顧客レビュー — 7月20日に M. Rivera 氏が投稿",
+    "body": "6月に EcoWash Pro を予約注文し、2週間使用しています。無料設置は迅速でプロフェッショナルでした。機械はとても静かで、赤ちゃんが寝ている間も運転でき、アプリがサイクル終了を教えてくれます。唯一の不満は、希望していたシルバーが売り切れていたため、代わりにホワイトを選んだことです。全体的にとても満足しており、小さな子どもがいる家庭にお勧めします。"
+   }
+  ]
+ },
+ "p6_contract_renewal_r7": {
+  "sections": [
+   {
+    "header": "差出人: Harborview Consulting\n宛先: Northgate Retail Group、Dana Whitfield 様\n件名: サービス契約の更新について",
+    "body": "Whitfield 様\n\n過去3年間、Harborview Consulting をパートナーとしてお選びいただきありがとうございます。現在のサービス契約が3月31日に満了することをお知らせするとともに、さらに2年間の更新をご提案いたします。[267]、新しい契約期間の最初の1年間は月額料金が据え置きとなります。\n\n[268]\n\n更新をご希望の場合は、添付の書類にご署名のうえ、3月15日までにご返送ください。新しい契約で[269]サービスには、追加料金なしの四半期ごとの業績報告書が含まれます。私たちはパートナーシップを大切にしており、ご返信をお待ちしております。[270]についてご質問がございましたら、お気軽にお問い合わせください。"
+   }
+  ]
+ },
+ "p6_employee_award_program_r7": {
+  "sections": [
+   {
+    "header": "差出人: 人事部\n宛先: 全従業員\n件名: 新しい従業員表彰制度について",
+    "body": "従業員の皆様\n\n今年4月から、新しい従業員表彰制度を開始することをお知らせいたします。四半期ごとに、優れた貢献をした従業員3名が委員会によって選ばれ、小さな式典で表彰されます。[271]、各受賞者には表彰状と150ドル分のギフトカードが贈られます。\n\n[272]\n\nどの従業員も、社内イントラネットに[273]フォームに記入することで同僚を推薦できます。第1四半期の推薦は5月20日までに提出してください。この制度により、皆さんが[274]の努力を認め、感謝するようになることを願っています。"
+   }
+  ]
+ },
+ "p6_evacuation_drill_r7": {
+  "sections": [
+   {
+    "header": "差出人: 安全管理室\n宛先: 全職員\n件名: 10月14日の火災避難訓練について",
+    "body": "職員の皆様\n\n10月14日火曜日午後2時に火災避難訓練を実施いたします。警報が鳴ったら、すぐに作業を止め、最寄りの非常口から建物を出てください。[275]、いかなる場合もエレベーターを使用しないでください。\n\n[276]\n\n明るいオレンジ色のベストを[277]フロア担当者が、駐車場の集合場所までご案内します。訓練は約30分で終了する見込みで、その後は全員オフィスに戻ることができます。実際の緊急時に全従業員の[278]を確保するため、皆様のご協力が不可欠です。"
+   }
+  ]
+ },
+ "p6_stamp_rally_r7": {
+  "sections": [
+   {
+    "header": "Maple Street 商店街 — 春のスタンプラリー",
+    "body": "Maple Street 商店街では、4月1日から4月30日まで毎年恒例の春のスタンプラリーを開催いたします。異なる5つの店舗でスタンプを集めた買い物客は、最大100ドル分の商品券が当たる抽選に参加できます。[279]、先着200名の参加者には再利用可能なショッピングバッグを差し上げます。\n\n[280]\n\nスタンプカードは、青い旗で[281]参加店舗で無料で入手できます。記入済みのカードは5月5日までにインフォメーションデスクへ提出してください。今[282]、多くの来訪者を私たちの商店街にお迎えできることを楽しみにしています。"
+   }
+  ]
+ },
+ "p7_salon_booking_r7": {
+  "sections": [
+   {
+    "header": "Glow Studio ヘアサロン — 予約確認",
+    "body": "Parker 様\n\nGlow Studio をご予約いただきありがとうございます。ご予約は5月10日土曜日午前10時30分、スタイリストの Reed さんが担当いたします。お選びいただいたサービスはカットとカラートリートメントで、約2時間かかります。\n\nご希望のスタイルをご相談できるよう、10分前にお越しください。キャンセルや変更が必要な場合は、少なくとも24時間前にお電話ください。そうでない場合、20ドルのキャンセル料が発生します。初回のお客様は全サービスが15パーセント割引になります。ご来店をお待ちしております。"
+   }
+  ]
+ },
+ "p7_nursery_tour_r7": {
+  "sections": [
+   {
+    "header": "Sunny Days 保育園 — 見学会のご案内",
+    "body": "Sunny Days 保育園では、2歳から5歳のお子様の保護者の皆様を、6月14日土曜日午前9時から正午まで開催される見学会にご招待いたします。来園者は教室や園庭を見学し、先生方と会い、日々のプログラムについて知ることができます。\n\n午前10時からメインホールで短い説明会が開かれます。9月学期にお子様の入園を希望するご家庭は、7月1日までに入園申込書を提出してください。駐車場には限りがありますので、園の前のバス停のご利用をお勧めします。見学会の参加予約は、6月10日までに事務所へお電話ください。"
+   }
+  ]
+ },
+ "p7_sports_sale_r7": {
+  "sections": [
+   {
+    "header": "Peak Sports — サマーセール",
+    "body": "Peak Sports では、7月5日から7月20日まで毎年恒例のサマーセールを開催いたします。ランニングシューズは全品30パーセントオフ、水着は最大50パーセント割引です。ロイヤルティプログラムの会員は、セール商品がさらに10パーセント割引になります。\n\n100ドル以上お買い上げのお客様には、スポーツタオルを無料で差し上げます。セール商品は返品・交換できませんのでご注意ください。セール期間中、店舗は毎日午前10時から午後9時まで営業いたします。Peak Sports にお越しいただき、アクティブな夏の準備をしましょう。"
+   }
+  ]
+ },
+ "p7_postage_change_r7": {
+  "sections": [
+   {
+    "header": "国営郵便サービス — 郵便料金改定のお知らせ",
+    "body": "お客様各位\n\n4月1日より、国内郵便の料金を改定いたします。50グラムまでの標準的な手紙の料金は、84セントから92セントに値上げされます。はがきは63セントから70セントになります。\n\n4月1日より前に購入した切手はその日以降も使用できますが、料金の差額を補う切手を追加する必要があります。国際郵便の料金は変更ありません。小包料金の詳細については、ウェブサイトをご覧いただくか、お近くの郵便局にお尋ねください。ご理解と引き続きのご支援に感謝いたします。"
+   }
+  ]
+ },
+ "p7_accounting_seminar_r7": {
+  "sections": [
+   {
+    "header": "BrightLedger Software — 会計セミナー",
+    "body": "BrightLedger Software では、中小企業の経営者の皆様を、現代の会計実務に関する無料セミナーにご招待いたします。セミナーは9月17日水曜日午後1時から午後4時まで、Central Business Center で開催されます。\n\nテーマには、経費を自動的に追跡する方法、税務書類の準備、財務報告書の読み方が含まれます。参加者は当社の会計ソフトを3か月間無料で試用できます。定員は60名ですので、早めの登録をお勧めします。登録は9月10日までにウェブサイトからお願いいたします。休憩時間には軽食をご用意いたします。"
+   }
+  ]
+ },
+ "p7_gardening_workshop_r7": {
+  "sections": [
+   {
+    "header": "GreenThumb Garden Center — 園芸ワークショップ",
+    "body": "GreenThumb Garden Center の春の園芸ワークショップにご参加ください。4月12日土曜日には、狭いスペースで野菜を育てる方法を学びます。4月19日土曜日には、専門家がバラやその他の花の手入れ方法をお教えします。\n\n各ワークショップは午前10時から正午までで、材料費込みで25ドルです。両方のワークショップに申し込む参加者は、合計40ドルだけです。園芸用手袋をご持参ください。登録は各ワークショップの3日前までです。電話または店舗でご予約ください。"
+   }
+  ]
+ },
+ "p7_bus_tour_r7": {
+  "sections": [
+   {
+    "header": "Sunrise Travel — 日帰りバスツアー",
+    "body": "10月の毎週土曜日に出発する日帰りバスツアーで、美しい Lakeview 地方を探索しましょう。ツアーは午前8時に中央駅を出発し、午後6時30分に戻ります。立ち寄り先には、歴史的な城、地元の農家マーケット、そして昼食が料金に含まれる湖畔のレストランが含まれます。\n\nツアー料金は大人85ドル、12歳未満の子どもは50ドルです。専門のガイドが一日中グループに同行します。定員は40名で、予約は少なくとも5日前までに行う必要があります。予約はウェブサイトまたは事務所への電話でお願いいたします。"
+   }
+  ]
+ },
+ "p7_laundry_service_r7": {
+  "sections": [
+   {
+    "header": "FreshPress Cleaners — サービス案内",
+    "body": "FreshPress Cleaners では、午前10時までにお預けいただいた品物への当日仕上げサービスを含む、プロのドライクリーニングとランドリーサービスを提供しています。通常の品物は2営業日以内に仕上がります。\n\nまた、店舗から半径5キロメートル以内で30ドル以上の注文には、無料の集荷と配達も行っています。シルクのドレスやウールのコートなどのデリケートな衣類は、経験豊富なスタッフが特別なケアをいたします。新規のお客様は初回注文が20パーセント割引になります。45 Maple Avenue にて、月曜日から土曜日の午前8時から午後8時まで営業しております。"
+   }
+  ]
+ },
+ "p7_house_viewing_r7": {
+  "sections": [
+   {
+    "header": "Hillcrest Homes — 今週末の住宅内覧会",
+    "body": "Hillcrest Homes では、今週土曜日と日曜日の午前11時から午後4時まで、128 Willow Lane での内覧会にご招待いたします。この新築の4ベッドルームの住宅には、広いキッチン、バスルーム2つ、大きな庭があります。\n\n希望価格は42万ドルです。担当者が融資の選択肢や近隣地域についての質問にお答えいたします。入口で登録した来場者には、住宅購入ガイドを無料で差し上げます。予約は不要ですが、路上駐車には限りがあるため、早めの到着をお勧めします。"
+   }
+  ]
+ },
+ "p7_music_lessons_r7": {
+  "sections": [
+   {
+    "header": "Harmony Music School — レッスンプログラム",
+    "body": "Harmony Music School では、あらゆる年齢の生徒を対象に、ピアノ、バイオリン、ギター、フルートの個人レッスンを提供しています。レッスンは生徒のレベルに応じて、週1回30分または60分行われます。\n\n講師は経験豊富な音楽家で、生徒の目標に合わせて各レッスンを調整します。新規の生徒には無料の体験レッスンがあります。月額料金は30分レッスンで90ドルからです。生徒は少額の月額料金で学校から楽器を借りることができます。体験レッスンの予約は、ウェブサイトまたは事務所への電話でお願いいたします。"
+   }
+  ]
+ },
+ "p7_food_factory_tour_r7": {
+  "sections": [
+   {
+    "header": "Golden Grain Foods — 工場見学ツアー",
+    "body": "Golden Grain Foods では、毎週金曜日午前10時と午後2時に、パン工場の見学ツアーに来場者を歓迎いたします。90分間のツアーでは、生地を混ぜるところから完成したパンの包装まで、パンの製造過程を見ることができます。\n\nツアー料金は大人8ドル、10歳未満の子どもは無料です。安全上の理由から、来場者はつま先の閉じた靴を履く必要があり、生産エリア内での撮影は禁止されています。各来場者はツアーの最後に焼きたてのロールパンを受け取ります。予約が必要で、1週間前までウェブサイトで予約できます。"
+   }
+  ]
+ },
+ "p7_fishing_contest_r7": {
+  "sections": [
+   {
+    "header": "Riverside 釣り大会 — 参加受付中",
+    "body": "毎年恒例の Riverside 釣り大会が、8月24日日曜日に Willow Lake で開催されます。参加者は午前6時から午後2時まで釣りをすることができます。最も重い魚を釣った人には500ドルの賞金が贈られます。\n\n参加費は大人30ドル、16歳未満の参加者は15ドルです。全参加者は有効な釣り免許を持ち、自分の道具を持参する必要があります。ボートから釣りをする人はライフジャケットが必須で、受付デスクで5ドルでレンタルできます。登録は8月20日に締め切られます。参加するには、ウェブサイトのフォームに記入してください。"
+   }
+  ]
+ },
+ "p7_pet_subscription_r7": {
+  "sections": [
+   {
+    "header": "HappyPaws — ペットフード定期便サービス",
+    "body": "HappyPaws でペットフードを切らすことはもうありません。高級ドッグフードとキャットフードの品揃えからお選びいただければ、2週間、4週間、または6週間ごとにご自宅へお届けいたします。\n\n定期便会員は毎回の注文が15パーセント割引になり、送料も無料です。配送スケジュールの変更や定期便の解約は、ウェブサイトからいつでも可能です。新規会員は初回配送で無料のおもちゃを受け取ります。当社の栄養専門家が電話で、ペットに最適なフード選びをお手伝いいたします。今すぐ登録して、ペットを幸せにしましょう。"
+   }
+  ]
+ },
+ "p7_return_exchange_r7": {
+  "sections": [
+   {
+    "header": "James Wilson 氏から TrailGear Outdoor Store へのメール — 6月3日",
+    "body": "TrailGear チームの皆様\n\n最近、貴社のオンラインストアでハイキングブーツを購入しました（注文番号 TG-8841）。ブーツは昨日届きましたが、サイズが1つ小さかったため、大きいサイズに交換したいと思います。\n\nブーツの返品方法と、返送料を負担する必要があるかどうかを教えていただけますか。6月20日のハイキング旅行までに新しいペアが必要なので、早めのご返信をいただけると幸いです。\n\nJames Wilson"
+   },
+   {
+    "header": "TrailGear Outdoor Store からの返信 — 6月4日",
+    "body": "Wilson 様\n\nメッセージありがとうございます。ブーツが合わなかったことをお詫び申し上げます。交換するには、アカウントページから返品ラベルを印刷し、箱に貼って、郵便局にお持ちください。サイズ交換の返送料は無料です。\n\n返品されたブーツを受け取り次第、2営業日以内に大きいサイズを発送いたします。ご希望であれば、今すぐ新しい注文をして、後で返品分の返金を受けることもできます。これが最も早い方法です。どちらをご希望かお知らせください。\n\nTrailGear カスタマーサービス"
+   }
+  ]
+ },
+ "p7_volunteer_day_r7": {
+  "sections": [
+   {
+    "header": "GreenCity Volunteers から Emma Brown 氏へのメール — 9月5日",
+    "body": "Brown 様\n\n9月20日土曜日の河川清掃デーのボランティアにご登録いただきありがとうございます。登録が確定いたしました。ボランティアは午前9時に Riverside Park の入口に集合します。\n\n手袋、ごみ袋、ペットボトルの水をご用意いたします。汚れてもよい快適な服と靴を着用してください。活動は正午に終了し、その後全ボランティアに昼食が提供されます。大雨の場合、イベントは9月27日に延期されます。\n\nGreenCity Volunteers"
+   },
+   {
+    "header": "お知らせ: 河川清掃デー — ボランティア向けスケジュール",
+    "body": "午前9時 — Riverside Park 入口に集合、手袋とごみ袋を受け取る\n午前9時15分 — チームリーダーによる安全説明\n午前9時30分 — 川岸沿いの清掃開始\n午前11時30分 — 公園入口に戻る、集合写真\n午後12時 — 公園のパビリオンで昼食\n\nボランティアは8人のグループに分かれ、各グループは経験豊富なチームリーダーが率います。常にグループと一緒に行動してください。公園には駐車場がありますが、スペースには限りがあるため、乗り合わせをお勧めします。"
+   }
+  ]
+ },
+ "p7_trade_show_r7": {
+  "sections": [
+   {
+    "header": "出展者へのお知らせ: City Business Expo 2026",
+    "body": "出展者の皆様\n\n11月12日から11月14日まで Grand Convention Center で開催される City Business Expo へのご登録ありがとうございます。出展者は11月11日の午前9時から午後6時の間にブースを設営できます。\n\n各ブースにはテーブル、椅子2脚、会社名の看板が含まれます。ディスプレイスクリーンなどの追加機材は、10月30日までに展示会事務局を通じてレンタルできます。出展者バッジは設営日に受付デスクで受け取れます。展示ホールは毎日午前10時に来場者に開かれ、午後5時に閉まりますのでご注意ください。"
+   },
+   {
+    "header": "ブース配置 — ホールA",
+    "body": "ブース101: BrightLedger Software\nブース102: Harborview Consulting\nブース103: FreshPress Cleaners\nブース104: Peak Sports\nブース105: Sunrise Travel\n\nブース101〜103は正面入口の近くにあります。ブース104と105はホールの奥にあるセミナー室の隣です。無料コーヒーのある休憩エリアはブース103とブース104の間にあります。"
+   },
+   {
+    "header": "展示会事務局から登録来場者へのメール — 11月1日",
+    "body": "来場者の皆様\n\n11月12日から11月14日までの City Business Expo へのご来場をお待ちしております。オンラインで登録した来場者は入場無料です。入口で確認メールをお持ちいただくか、携帯電話でご提示ください。\n\nマーケティングとテクノロジーに関するセミナーが、毎午後セミナー室で開催されます。セミナーの全スケジュールはウェブサイトでご覧いただけます。展示会期間中にご質問がある場合は、正面入口近くのインフォメーションデスクにお越しください。\n\n展示会事務局"
+   }
+  ]
+ }
 };
 
 /* =====================================================================
@@ -14251,7 +37535,808 @@ const QUESTION_EXPLANATIONS = {
   "p7-281": "Could you please tell me the total cost? と、滞在の総額を尋ねるために書かれたメールです。",
   "p7-282": "内訳は客室 $300（$150 × 2泊）＋朝食 $48（$12 × 2人 × 2日）＋駐車場 $20（$10 × 2日）で、合計 $368 です。",
   "p7-283": "check-out is by 11:00 A.M. と明記されています。3:00 P.M. はチェックインの開始時刻です。",
-  "p7-284": "Parking is available in the hotel garage for $10 per day と書かれています。"
+  "p7-284": "Parking is available in the hotel garage for $10 per day と書かれています。",
+ /* Reading stock publish 2026-12-25: +800 questions (8 batches x 100). Existing entries unchanged. */
+ "p5-281": "形容詞 effective を修飾できるのは副詞なので surprisingly が入ります。surprising は形容詞で、effective の前に置くと意味が合いません。",
+ "p5-282": "主語 applications は「審査される」側なので受動態が必要です。現在完了の受動態 have been reviewed が入ります。",
+ "p5-283": "comply with で「〜に従う」という決まった表現になります。他の前置詞ではこの意味になりません。",
+ "p5-284": "主語 the hotel は「位置している」状態を表すため、過去分詞 Located で始まる分詞構文が入ります。Locating は能動の意味になり不自然です。",
+ "p5-285": "前文（目標を大幅に上回った）が理由、後文（ボーナス承認）がその結果なので、結果を表す Therefore が入ります。However は逆接で文脈に合いません。",
+ "p5-286": "後ろが the heavy rain という名詞句なので、節を導く接続詞 Although ではなく、前置詞 Despite が入ります。",
+ "p5-287": "than があるため比較級 faster が入ります。more faster は二重比較で誤り、fastest は最上級で than と合いません。",
+ "p5-288": "後ろに名詞 latest book が続くため、所有格の関係代名詞 whose が入ります。who / whom / which の後ろに名詞は置けません。",
+ "p5-289": "avoid の後ろには動名詞が来るため causing が入ります。avoid to do という形はありません。",
+ "p5-290": "「予約を確認するために」という目的を表すため、不定詞 to confirm が入ります。",
+ "p5-291": "Each of ... は単数扱いになるため is required が入ります。of の後ろの複数名詞に惑わされないことがポイントです。",
+ "p5-292": "文脈は「本社を移転する」ことなので relocate が入ります。relieve（和らげる）、release（解放する）、retain（保持する）は意味が合いません。",
+ "p5-293": "動詞 answered を修飾できるのは副詞なので confidently が入ります。後ろの politely と並列になっていることも手がかりです。",
+ "p5-294": "主語 Expense reports は「提出される」側なので、助動詞＋受動態の must be submitted が入ります。",
+ "p5-295": "後ろに sales rose という節（主語＋動詞）が続くため、名詞句しか取れない Despite ではなく、接続詞 Although が入ります。売上増と利益減の対比を表します。",
+ "p5-296": "be in charge of で「〜を担当している」という決まった表現になります。",
+ "p5-297": "information は不可算名詞なので Little が入ります。Few / Many / Several は可算名詞に使います。",
+ "p5-298": "部長の到着（過去）よりも前に会議が終わっていたことを表すため、過去完了 had ended が入ります。",
+ "p5-299": "主語 the manager 自身が対応するという意味なので、再帰代名詞 herself が入ります。",
+ "p5-300": "名詞 prices の前に置けるのは形容詞なので competitive（競争力のある）が入ります。",
+ "p5-301": "If 節が現在形（rains）の条件文では、帰結節には will が使われます。式典は「延期される」側なので受動態 will be postponed が入ります。",
+ "p5-302": "interest in で「〜への関心」という決まった表現になります。動名詞 joining が後ろに続く形です。",
+ "p5-303": "Employees を後ろから修飾し、「残業する従業員」という能動の意味になる現在分詞 working が入ります。",
+ "p5-304": "The の後ろで of 句を伴う主語の位置には名詞が必要なため Implementation が入ります。",
+ "p5-305": "In addition to で「〜に加えて」という決まった表現になります。",
+ "p5-306": "The 比較級 ..., the 比較級 ...（〜すればするほど…）の構文なので more efficient が入ります。",
+ "p5-307": "need + 動名詞で「〜される必要がある」という受動の意味になります。needs repairing は needs to be repaired と同じ意味です。",
+ "p5-308": "file a complaint で「苦情を申し立てる」という決まった表現になります。",
+ "p5-309": "先行詞が物（The annual report）で、関係詞が節の主語になるため which が入ります。who / whom は人を指します。",
+ "p5-310": "has と been の間に入るのは頻度を表す副詞 always です。has always been committed で「常に取り組んできた」という意味になります。",
+ "p6-155": "ウェブ予約への変更に対し、電話予約も可能という例外を示すので対比の However が正解。As a result は結果、For example は例示、In addition は追加で文脈に合わない。",
+ "p6-156": "直前が新しい予約方法の案内なので、予約手順を説明する文が自然につながる。他は図書館の歴史や一般的な話題で流れが切れる。",
+ "p6-157": "keep conversations ___ は「会話を〜に保つ」で、動詞 keep の補語として副詞的に働く quietly が正解。",
+ "p6-158": "ask a staff member for assistance（スタッフに手助けを求める）が自然なコロケーション。",
+ "p6-159": "a menu featuring grilled chicken（グリルチキンを含むメニュー）。menu を後ろから修飾する現在分詞 featuring が正解。",
+ "p6-160": "メニュー提示の直後なので、アレルギー対応という食事に関する補足が最も自然。次段落の到着時刻の話とも競合しない。",
+ "p6-161": "「量を調整できるように知らせてほしい」という目的を表す so that が正解。despite / whereas / unless は意味が合わない。",
+ "p6-162": "事前に確認してもらう詳細な「見積もり」が estimate。receipt は領収書で、支払い前の段階に合わない。",
+ "p6-163": "While the renovation is under way（改修工事が行われている間）。後ろに節が続くので While が正解。Despite / Because of は節を取れない。",
+ "p6-164": "直前が仮設更衣エリアの案内なので、そのロッカーについての文が自然につながる。他は一般的な話題で流れが切れる。",
+ "p6-165": "in advance（事前に）は定番の熟語。at least three days in advance で「少なくとも3日前までに」。",
+ "p6-166": "your の後ろには名詞が来るので patience（忍耐・ご理解）が正解。patient は形容詞／患者。",
+ "p6-167": "過熱が見つかった→使用中止をお願いする、という結果の流れなので Therefore が正解。In contrast は対比、Meanwhile は同時進行。",
+ "p6-168": "点検の案内の前段として、問題があった場合の対応を述べる文が自然。次段落の点検手配の説明につながる。",
+ "p6-169": "a ___ time の空欄で名詞 time を修飾する形容詞 convenient が正解。",
+ "p6-170": "apologize for this inconvenience（このご不便をお詫びする）が定番表現。",
+ "p7-345": "Elevators A and B will be out of service と停止を告知し、Elevator C・階段・貨物用エレベーターという代替手段を示す通知です。",
+ "p7-346": "freight elevator ... may be used from 7:00 to 8:30 A.M. and from 5:30 to 7:00 P.M. と早朝と夕方の時間帯が明記されています。",
+ "p7-347": "Elevator C will remain in operation とあるため、すべてのエレベーターが終日閉まるという記述はありません。",
+ "p7-348": "通常料金 $180 − 早期申込 $144 = $36 の節約です。",
+ "p7-349": "attend at least five lessons and submit a final photo project will receive a certificate と条件が明記されています。",
+ "p7-350": "designed for beginners, so no previous editing experience is needed とあるため、経験のない人も参加できます。",
+ "p7-351": "納品遅延を謝罪し、40脚は3月18日・残り60脚は3月25日という変更後の日程を伝えるメールです。",
+ "p7-352": "because of a shortage of metal components at our factory と原因が明記されています。",
+ "p7-353": "we will waive the delivery charge for the entire order とあるため、配送料は請求されません。",
+ "p7-354": "credited the growth to an expanded product range ... and to weekend cooking demonstrations と理由が明記されています。",
+ "p7-355": "from 35 to 48 とあるため、48 − 35 = 13人の増加です。28は売上増加率です。",
+ "p7-356": "Sunday mornings have become especially busy とあるため、特に混雑する時間帯だと分かります。",
+ "p7-357": "月額 $45 × 12か月 = $540、年間 $450 なので、$540 − $450 = $90 の節約です。",
+ "p7-358": "タオル持参・12歳未満は大人同伴・器具を拭くことは明記されていますが、器具の事前予約は述べられていません。",
+ "p7-359": "Members may bring up to two guests per month と上限が明記されています。",
+ "p7-360": "picking, packing, and labeling orders と業務内容が明記されています。",
+ "p7-361": "A forklift license is preferred but not required とあるため、免許の保有は必須ではありません。",
+ "p7-362": "Health insurance is provided after three months of employment と明記されています。",
+ "p7-363": "announce the launch of its new e-book lending service と、新サービスの開始を知らせるお知らせです。",
+ "p7-364": "borrow up to five e-books at a time と明記されています。14は貸出日数です。",
+ "p7-365": "returned automatically, so there are no overdue fees とあるため、延滞料金はかかりません。",
+ "p7-366": "フル点検は通常 $75 × 2回 = $150、プランは $120 なので、$150 − $120 = $30 の節約です。",
+ "p7-367": "priority service, with most repairs completed within 48 hours と明記されています。",
+ "p7-368": "the cost of replacement parts themselves is not included と明記されています。割引は含まれますが部品代そのものは別です。",
+ "p7-369": "件名が Password Change Required by January 15 で、本文も期限までの変更を求めているため、目的はパスワード変更の指示です。",
+ "p7-370": "must change their passwords ... by Friday, January 15 と明記されています。",
+ "p7-371": "12文字以上、直近3つの再利用不可、ポータルの Account Settings での変更は書かれていますが、記号を含める条件には触れていません。",
+ "p7-372": "Overnight stays cost $35 per night for dogs と明記されています。$25 は猫の料金です。",
+ "p7-373": "Every stay includes two walks a day for dogs と書かれています。グルーミングは追加 $20 です。",
+ "p7-374": "1匹目は $35、2匹目は20パーセント割引で $35 × 0.8 = $28、合計 $63 です。",
+ "p7-375": "began operating on April 1 と明記されています。",
+ "p7-376": "every thirty minutes on weekends と書かれています。15分ごとは平日です。",
+ "p7-377": "Local residents welcomed the new route とあり、住民や学生の肯定的な声も紹介されています。",
+ "p7-378": "会議は from 2:00 P.M. to 4:00 P.M. です。1:45 P.M. は入室可能時刻です。",
+ "p7-379": "プロジェクター、ホワイトボード、無料Wi-Fiは書かれていますが、ビデオ会議用機器には触れていません。",
+ "p7-380": "please place your catering order by May 7 と明記されています。",
+ "p7-381": "ロビーの改修工事の期間・騒音時間帯・入口の変更を知らせる通知です。",
+ "p7-382": "between 9:00 A.M. and 12:00 P.M. and between 1:00 P.M. and 4:00 P.M. と明記されています。",
+ "p7-383": "No work will be done on weekends とあるため、週末は工事が行われません。",
+ "p7-384": "文書間照合問題。デラックス $36＋ドリンク $12＝1人 $48 で、40人分は $48 × 40 = $1,920 です。ケーキは注文しないため含めません。",
+ "p7-385": "文書間照合問題。30人以上のグループは個室が無料で、Kimさんのグループは40人のため無料になります。",
+ "p7-386": "for groups of twenty or more と明記されています。30人は個室無料の条件です。",
+ "p7-387": "40人の会社パーティーの総額、ケーキの持ち込み、マイクの有無を尋ねるメールです。",
+ "p7-388": "プラン情報には価格、ソフトドリンク、予約時期が書かれていますが、マイクの有無には触れていません（Kimさんが尋ねています）。",
+ "p7-389": "meet at the east entrance of Central Station by 8:15 A.M. と明記されています。博物館はFordさんの希望です。",
+ "p7-390": "文書間照合問題。5月11日を過ぎたキャンセルは50パーセントで、1人 $75 × 0.5 = $37.50、2人分で $75 です。",
+ "p7-391": "Please bring comfortable walking shoes and a water bottle と明記されています。昼食は料金に含まれます。",
+ "p7-392": "ベジタリアンの昼食と、博物館での合流が可能かを尋ねるメールです。",
+ "p7-393": "文書間照合問題。ツアー料金に昼食が含まれるため、肉を食べない夫のためにベジタリアンの昼食を依頼しています。",
+ "p7-394": "the venue is unavailable on the original date と、会場が使えないことが理由として書かれています。",
+ "p7-395": "文書間照合問題。5月20日までの登録は早割 $100 で、Mooreさんは5月15日に登録したため $100 × 2 = $200 です。",
+ "p7-396": "文書間照合問題。定員30席のうち28席が埋まったとあるため、残りは2席です。",
+ "p7-397": "please contact us by May 23 for a full refund と明記されています。",
+ "p7-398": "the Harbor Conference Center is fully wheelchair accessible と確認されているため、車椅子利用者を受け入れられます。",
+ "p5-311": "free の後ろで offers の目的語になる名詞が必要なため admission（入場）が入ります。admit は動詞、admissible は形容詞です。",
+ "p5-312": "「金曜日の午後までに」という期限を表すため by が入ります。until は「〜までずっと」という継続を表し、返送という一回限りの動作には合いません。",
+ "p5-313": "By the end of next month（来月末までには）という未来の時点までに完了していることを表すため、未来完了 will have completed が入ります。",
+ "p5-314": "文脈は「追加の在庫を収容する」ことなので accommodate が入ります。allocate（割り当てる）、accumulate（蓄積する）、accompany（同行する）は意味が合いません。",
+ "p5-315": "「保護メガネを着用していなければ入れない」という条件を表すため unless が入ります。unless は if not と同じ意味です。",
+ "p5-316": "名詞 laptops の前に置ける所有格は their です。theirs は「彼らのもの」という所有代名詞で、後ろに名詞は置けません。",
+ "p5-317": "Of all the branches と the があるため、最上級 highest が入ります。higher は比較級で、than を伴う比較に使います。",
+ "p5-318": "be requested not to do で「〜しないようお願いされている」という形になるため to take が入ります。",
+ "p5-319": "take advantage of で「〜を利用する」という決まった表現になります。",
+ "p5-320": "名詞 language の前に置けるのは形容詞なので clear が入ります。clearly は副詞、clarity は名詞、clarify は動詞です。",
+ "p5-321": "先行詞が場所（The convention center）で、後ろの節が完全な文になっているため、関係副詞 where が入ります。",
+ "p5-322": "look forward to の to は前置詞なので、後ろには動名詞 seeing が来ます。to see という不定詞の形にはなりません。",
+ "p5-323": "one の前に置いて「もう一つの部屋」という意味になるのは another です。other は単独では名詞の前に置けず、others は複数を指します。",
+ "p5-324": "Neither A nor B の文では、動詞は B（nor の後ろの名詞）に一致します。the assistants が複数なので are が入ります。",
+ "p5-325": "service を後ろから修飾し、「宿泊客を輸送するサービス」という能動の意味になる現在分詞 transporting が入ります。",
+ "p5-326": "文脈は「ワークショップを延期する」ことなので postpone が入ります。promote（宣伝する）、prevent（防ぐ）、provide（提供する）は意味が合いません。",
+ "p5-327": "形容詞 large の後ろに置いて「座れるほど十分に広い」という意味になるのは enough です。large enough to do の形を取ります。",
+ "p5-328": "根拠に基づいて「〜に違いない」と推量するため must have been prepared が入ります。would rather や had better は好み・助言を表し、文脈に合いません。",
+ "p5-329": "have + 目的語 + 過去分詞で「〜してもらう」という使役の形になるため repaired が入ります。エアコンは修理される側です。",
+ "p5-330": "間接疑問文では疑問文の語順ではなく平叙文の語順になるため、where the registration desk is が正しい形です。",
+ "p5-331": "answering、scheduling と並列になるため、動名詞 preparing が入ります。並列構造では同じ品詞をそろえます。",
+ "p5-332": "has と opened の間に入るのは副詞なので recently が入ります。recent は形容詞です。",
+ "p5-333": "「多くの応募者の中で」という意味になるのは Among です。between は主に2者の間に使います。",
+ "p5-334": "make a decision で「決定を下す」という決まった表現になります。",
+ "p5-335": "前文（費用が高い）と後文（時間を節約する）は対比の関係にあるため、Nevertheless（それにもかかわらず）が入ります。Therefore は結果を表し、文脈に合いません。",
+ "p5-336": "If 節が過去完了（had left）の仮定法過去完了では、帰結節には would have + 過去分詞が使われるため would have caught が入ります。",
+ "p5-337": "形容詞 simple の後ろに不定詞を置いて「使うのが簡単だ」という意味になるため to use が入ります。",
+ "p5-338": "プレゼンテーションの性質を表すため boring（退屈な）が入ります。bored は人の感情を表します。",
+ "p5-339": "特定の経理部門を指すため定冠詞 the が入ります。a / an は不特定のものを指します。",
+ "p5-340": "単数名詞 employee の前に置けるのは Every です。All / Most / Several の後ろには複数名詞が来ます。",
+ "p6-171": "広い会議室・研修エリアがある→社外会場を借りずにワークショップを開ける、という結果の流れなので As a result が正解。",
+ "p6-172": "移転案内の直後なので、連絡先が変わらないという実務的な補足が自然につながる。他は会社の歴史や一般的な話題で流れが切れる。",
+ "p6-173": "located ___ near Central Station で動詞 located を修飾する副詞 conveniently が正解。",
+ "p6-174": "駐車スペースを従業員に「割り当てる」は allocate。先着順という文脈にも合う。",
+ "p6-175": "points earned through our program（プログラムで獲得したポイント）。points を後ろから修飾する過去分詞 earned が正解。",
+ "p6-176": "ポイント有効期限の延長という良い変更の後に、無料宿泊に必要なポイント増加という逆方向の変更が続くので対比の However が正解。",
+ "p6-177": "ポイントレート変更の話の直後なので、旧レートで使える期限を示す文が自然につながる。次段落の残高確認の案内とも競合しない。",
+ "p6-178": "continued loyalty（変わらぬご愛顧）は定番表現。ロイヤルティプログラムの文脈にも合う。",
+ "p6-179": "経験不要、しかしオリエンテーション参加は必須、という対比なので but が正解。unless は後ろに条件節が来る形で合わない。",
+ "p6-180": "オリエンテーション必須と述べた直後なので、その開催日時を示す文が自然につながる。",
+ "p6-181": "交通費が「支給・払い戻しされる」は reimburse。up to $10 per day という上限表現とも合う。",
+ "p6-182": "successful applicants（選考に通った応募者）。名詞 applicants を修飾する形容詞 successful が正解。",
+ "p6-183": "except on weekends and public holidays（週末と祝日を除く）が自然。despite / because of は後ろの形と意味が合わない。",
+ "p6-184": "同日発送の案内の直後なので、追跡番号の通知という発送に関する補足が最も自然につながる。",
+ "p6-185": "a flat fee will be applied at checkout（定額料金が会計時に適用される）が自然なコロケーション。",
+ "p6-186": "within the estimated period（予定された期間内に）。名詞 period を修飾する過去分詞の形容詞用法 estimated が正解。",
+ "p7-399": "delivers fresh coffee beans to your door every two or four weeks と定期配送を宣伝する広告です。",
+ "p7-400": "1袋ずつ2回は ($16 + $4) × 2 = $40、2袋入りボックスは $28（送料無料）なので、$40 − $28 = $12 の節約です。",
+ "p7-401": "pause or cancel your subscription at any time before the shipping date, with no fee と明記されています。",
+ "p7-402": "月額は $105 − $90 = $15 の値上がりなので、1年では $15 × 12か月 = $180 多く払います。",
+ "p7-403": "parking fees ... will change on May 1 と明記されています。4月25日は更新の期限です。",
+ "p7-404": "the weekend flat rate will stay at $12 per day とあるため、週末の定額料金は変わりません。",
+ "p7-405": "This e-mail confirms your appointment と、予約確認のメールであることが明記されています。",
+ "p7-406": "bring your insurance card with you と明記されています。健康問診票は到着後に記入します。",
+ "p7-407": "contact us at least 24 hours before your appointment と明記されています。守らないと $25 の料金がかかる場合があります。",
+ "p7-408": "Gloves, trash bags, and drinking water will be provided と明記されています。靴と帽子は参加者が用意します。",
+ "p7-409": "please register by April 9 と明記されています。4月12日は清掃当日です。",
+ "p7-410": "If it rains heavily, the cleanup will be moved to Saturday, April 19 と、1週間後に延期されます。",
+ "p7-411": "プレミアムプランは12レッスンで $96 なので、$96 ÷ 12 = 1レッスンあたり $8 です。",
+ "p7-412": "lessons last 25 minutes と明記されています。",
+ "p7-413": "繰り越しは Premium Plan members may carry over とプレミアムプランだけの特典なので、どのプランでも可能とは述べられていません。",
+ "p7-414": "served ... from 7:00 to 10:00 A.M. と明記されています。",
+ "p7-415": "present a photo ID and the credit card used for your reservation と明記されています。",
+ "p7-416": "front desk is staffed 24 hours a day, so late arrivals are no problem とあるため、夜遅くの到着でも問題ありません。",
+ "p7-417": "invites you to join its monthly reading group と、読書会への参加を呼びかけるお知らせです。電子書籍貸出とは別の案内です。",
+ "p7-418": "meets on the first Thursday of every month from 6:30 to 7:30 P.M. と、毎月第1木曜日の夜に開かれます。",
+ "p7-419": "Copies of the book are available to borrow at the front desk と明記されています。",
+ "p7-420": "ワンルームは $450、土日は10パーセント割増なので、$450 × 1.1 = $495 です。",
+ "p7-421": "we deliver moving boxes to your home free of charge one week before moving day と明記されています。",
+ "p7-422": "無料見積もり・梱包の手伝い・基本保険は述べられていますが、旧居の清掃は述べられていません。",
+ "p7-423": "テントは $200 から $140 に値下げされているので、割引額は $200 − $140 = $60 です。",
+ "p7-424": "from July 1 through July 7 とあるため、セールは7月7日に終わります。7月5日は会員割引の日です。",
+ "p7-425": "members receive an additional 10 percent off sale prices on Saturday, July 5 only とあるため、会員はその日に他の日より多く節約できます。",
+ "p7-426": "営業時間、料金、予約・キャンセル方法を案内する広告であるため、目的はサービス・料金・予約の案内です。",
+ "p7-427": "a haircut and coloring together cost $110 と明記されています。",
+ "p7-428": "月曜休み、初回割引、裏の無料駐車場は書かれていますが、学生割引には触れていません。",
+ "p7-429": "We will hold your package ... until December 18 と明記されています。",
+ "p7-430": "enter your tracking number, SP-48291 と、追跡番号の入力が求められています。",
+ "p7-431": "依頼がなければ the package will be returned to the sender と書かれています。",
+ "p7-432": "includes all ingredients, the use of an apron, and printed recipes と明記されています。",
+ "p7-433": "Please bring a container so that you can take home any food you do not finish とあります。",
+ "p7-434": "Children aged ten and older may join if they are accompanied by an adult と条件が書かれています。",
+ "p7-435": "will run until January 12 と明記されています。10月5日は開幕日です。",
+ "p7-436": "大人 $15 × 2 ＋ 学生 $8 ＝ $38 です。",
+ "p7-437": "深海標本の部屋では photography is not permitted とあるため、すべての部屋で撮影可能という記述は誤りです。",
+ "p7-438": "文書間照合問題。Unlimited Plan $240 ＋ ロッカー $15 ＝ $255 で、会議室4時間は無料枠5時間以内のため追加料金はありません。",
+ "p7-439": "文書間照合問題。Flex Planでは15日のうち追加5日分 $100 と、無料枠2時間を超える会議室2時間分 $40 が加わり、ロッカー込みで $305 になるため、$255 のUnlimited Planの方が安くなります。",
+ "p7-440": "we are closed on Sundays と明記されています。",
+ "p7-441": "月に15日・会議室4時間・ロッカーという条件で安いプランを尋ね、体験も希望するメールです。",
+ "p7-442": "文書間照合問題。join within one week of your trial の場合、体験料 $25 が初月料金から差し引かれます。",
+ "p7-443": "on March 4 and 5 と明記されています。2月20日は登録期限です。",
+ "p7-444": "文書間照合問題。all participants must complete two hours of online pre-work by March 1 とあるため、登録済みのMoriさんも対象です。",
+ "p7-445": "ベジタリアンの昼食と、証明書の有無という2つの質問をするメールです。",
+ "p7-446": "文書間照合問題。料金に両日の昼食が含まれ、Moriさんは I do not eat meat と述べています。",
+ "p7-447": "資料、定員、到着時刻は書かれていますが、証明書については案内に触れがなく、Moriさんが尋ねています。",
+ "p7-448": "文書間照合問題。希望した土曜午後2時の公演は is sold out と返信に書かれています。",
+ "p7-449": "文書間照合・計算問題。大人 $40 × 2 ＋ 学生 $25 × 2 ＝ $130 で、返信にも同じ総額が書かれています。",
+ "p7-450": "student tickets require a student ID card to be shown at the door と明記されています。",
+ "p7-451": "please reply by April 5 と、席の確保の返信期限が書かれています。",
+ "p7-452": "文書間照合問題。代替の両公演とも Wheelchair-accessible seats are available と確認されています。",
+ "p5-341": "動詞 responded を修飾できるのは副詞なので promptly が入ります。prompt は形容詞・動詞で、ここでは使えません。",
+ "p5-342": "主語 The annual budget は「承認される」側で、last Friday という過去の時点があるため、過去の受動態 was approved が入ります。",
+ "p5-343": "be responsible for で「〜に責任がある」という決まった表現になります。後ろには動名詞 submitting が続きます。",
+ "p5-344": "主語 the team はフィードバックに「励まされた」側なので、過去分詞 Encouraged で始まる分詞構文が入ります。Encouraging は能動の意味になり不自然です。",
+ "p5-345": "前文（優れたサービス）と後文（部屋が狭い）は対比の関係にあるため、逆接の However が入ります。Therefore や As a result は結果を表すため文脈に合いません。",
+ "p5-346": "後ろが the construction work という名詞句なので、節を導く接続詞 Because ではなく、前置詞句 Due to が入ります。",
+ "p5-347": "than があるため比較級 more が入ります。more participants than で「〜より多くの参加者」という意味になります。",
+ "p5-348": "先行詞が場所（The town）で、後ろに完全な節が続くため、関係副詞 where が入ります。which を使うなら located の後に in が必要です。",
+ "p5-349": "consider の後ろには動名詞が来るため opening が入ります。consider to do という形はありません。",
+ "p5-350": "agree は不定詞を取る動詞なので to extend が入ります。agree doing という形は使いません。",
+ "p5-351": "a number of + 複数名詞は「多くの〜」という意味で複数扱いになるため have requested が入ります。the number of（〜の数）が単数扱いになる点と区別しましょう。",
+ "p5-352": "文脈は「全額返金を受けることができる」ことなので receive が入ります。reject（拒否する）、delay（遅らせる）、deliver（配達する）は意味が合いません。",
+ "p5-353": "be 動詞 were の補語で、clear と並列になっているため形容詞 detailed が入ります。",
+ "p5-354": "主語 All visitors は「求められる」側なので受動態 are required が入ります。be required to do で「〜することが求められる」という意味になります。",
+ "p5-355": "後ろに the report was lengthy という節（主語＋動詞）が続くため、名詞句しか取れない Despite / In spite of ではなく、接続詞 Although が入ります。",
+ "p5-356": "take effect で「発効する、効力を生じる」という決まった表現になります。",
+ "p5-357": "前文（電車の遅れ）が原因、後文（乗り遅れ）がその結果なので、結果を表す As a result が入ります。However は逆接で文脈に合いません。",
+ "p5-358": "By next March（来年3月までに）という未来の時点までに10年間の勤務が完了していることを表すため、未来完了 will have worked が入ります。",
+ "p5-359": "「今週末までに」という期限を表すのは by です。until は「〜までずっと」という継続を表すため、make a decision のような一回きりの動作には使えません。",
+ "p5-360": "主語 The results は物で、その性質を表すため現在分詞由来の形容詞 surprising が入ります。surprised は人の感情を表します。",
+ "p5-361": "The の後ろで of 句を伴う主語の位置には名詞が必要なため introduction が入ります。",
+ "p5-362": "先行詞が人（The consultant）で、関係詞は hired の目的語になるため whom が入ります。which は物を指すため使えません。",
+ "p5-363": "Of all the candidates と the があるため最上級 most impressive が入ります。",
+ "p5-364": "remember to do で「（これから）〜することを忘れない」という意味になります。オフィスを出るときの未来の動作を指すため to turn off が入ります。",
+ "p5-365": "neither A nor B の構文では、動詞は B（the assistants、複数）に一致するため are が入ります。",
+ "p5-366": "「より多くの来館者を引きつけるため」という目的に合うのは lower（引き下げる）です。raise（引き上げる）は目的と逆になります。",
+ "p5-367": "since he joined ... in 2020 とあるため、過去から現在まで続く状態を表す現在完了 has worked が入ります。",
+ "p5-368": "a reputation for で「〜という評判」という決まった表現になります。後ろには動名詞 being が続きます。",
+ "p5-369": "後ろが his lack of experience という名詞句なので、節を導く接続詞 Although ではなく、前置詞 Despite が入ります。",
+ "p5-370": "keep + 目的語 + 形容詞で「〜を…の状態に保つ」という形になるため、形容詞 confidential が入ります。副詞 confidentially ではこの形になりません。",
+ "p6-187": "既存予約はそのままでよい一方、新規予約等はポータル必須という対比なので However が正解。As a result は結果、For example は例示、In addition は追加で文脈に合わない。",
+ "p6-188": "直前が新しい予約方法の案内なので、ポータルでの予約手順を説明する文が自然につながる。他は会議室の歴史や食堂など流れが切れる。",
+ "p6-189": "release the room ___ は動詞 release を修飾するので副詞 promptly（速やかに）が正解。",
+ "p6-190": "encounter any difficulty（困難に直面する）が自然な表現。opportunity / permission / discount は文脈に合わない。",
+ "p6-191": "a workshop covering effective presentation skills（プレゼンテーションスキルを扱うワークショップ）。workshop を後ろから修飾する現在分詞 covering が正解。",
+ "p6-192": "ワークショップの紹介の直後なので、参加者が行う内容を説明する文が最も自然。次段落の日時・申込みの案内にもつながる。",
+ "p6-193": "定員20名という制約から早めの申込みを勧める結果の流れなので Therefore が正解。However は対比、Meanwhile は同時進行。",
+ "p6-194": "certificate of completion（修了証）が定番表現。complaint は苦情、competition は競争、compensation は補償。",
+ "p6-195": "at no extra charge（追加料金なしで）は定番の熟語。discount / delivery / refund はこの形に合わない。",
+ "p6-196": "appliances purchased on or after January 1（1月1日以降に購入された製品）。受動の意味で名詞を後ろから修飾する過去分詞 purchased が正解。",
+ "p6-197": "対象製品の説明の直後なので、延長を有効にする登録手順を述べる文が自然。次段落の保証範囲の説明とも競合しない。",
+ "p6-198": "通常摩耗は対象外だが偶発的損傷は別プランで補償できるという対比なので However が正解。Therefore / As a result は結果、Meanwhile は同時進行。",
+ "p6-199": "While the construction is under way（工事が行われている間）。後ろに節が続くので While が正解。Despite / Because of は節を取れない。",
+ "p6-200": "直前が代替駐車場Lot Cの案内なので、そこからのシャトルバスを説明する文が自然につながる。他は一般的な話題で流れが切れる。",
+ "p6-201": "display your parking permit ___ は動詞 display を修飾するので副詞 clearly（はっきりと）が正解。",
+ "p6-202": "appreciate your cooperation（ご協力に感謝する）が定番表現。application / invitation / reservation は文脈に合わない。",
+ "p7-453": "Until April 30, customers receive 20 percent off と割引を宣伝する広告です。",
+ "p7-454": "100ドル超なので20パーセント割引で $120 × 0.8 = $96、速達料金 $25 を加えて $121 です。",
+ "p7-455": "名刺・チラシ・ポスターは挙げられていますが、本の印刷には触れられていません。",
+ "p7-456": "舗装工事の期間・車線規制・迂回路・駐車禁止を知らせるお知らせです。",
+ "p7-457": "Drivers who wish to avoid the area may use Pine Avenue as a detour と明記されています。",
+ "p7-458": "sidewalks will stay open for pedestrians とあるため、歩行者は通行できます。",
+ "p7-459": "不良品ではないため返品送料 $6 が差し引かれ、$80 − $6 = $74 です。",
+ "p7-460": "Sale items may be exchanged ... but they cannot be returned for a refund と明記されています。",
+ "p7-461": "返金は受領後5〜7営業日以内とあり、当日とは述べられていません。",
+ "p7-462": "1世帯最大2区画で1区画 $60 のため、$60 × 2 = $120 です。",
+ "p7-463": "First-time gardeners must attend a one-hour orientation session on March 28 と明記されています。",
+ "p7-464": "Applications are now open for garden plots と申込を募っています。",
+ "p7-465": "車両 $45 × 3日 = $135、追加運転者 $10 × 3日 = $30、合計 $165 です。",
+ "p7-466": "present a valid driver's license and a credit card at pickup と明記されています。",
+ "p7-467": "満タンで返却しないと $55 の給油料金がかかるため、返却前の給油が求められます。",
+ "p7-468": "プリンター交換の日程・使い方・研修を知らせるメモです。",
+ "p7-469": "Two 30-minute training sessions will be held ... on May 13, at 10:00 A.M. and 2:00 P.M. と明記されています。",
+ "p7-470": "tap your employee badge on the reader to release your documents とあるため社員証が必要です。",
+ "p7-471": "個別では $28 × 4 = $112、月額プランは $100 なので $12 の節約です。",
+ "p7-472": "notify us at least three days in advance と明記されています。",
+ "p7-473": "seasonal flowers を使うため、色や種類は一年を通して変わります。",
+ "p7-474": "Sixty employers from industries including ... と明記されています。",
+ "p7-475": "an interview-skills workshop at 1:00 P.M. と明記されています。午前11時は履歴書作成です。",
+ "p7-476": "Admission is free とあるため、入場料の支払いは求められていません。",
+ "p7-477": "通常は $35 × 4 = $140、15パーセント割引で $140 × 0.85 = $119 です。",
+ "p7-478": "Later cancellations are subject to a $40 fee と明記されています。",
+ "p7-479": "All cleaning supplies and equipment are included in the price とあります。",
+ "p7-480": "Starting July 6, recycling ... will be collected on Tuesdays instead of Mondays と変更を伝えています。",
+ "p7-481": "Glass bottles and jars should be placed in the separate blue crate と明記されています。",
+ "p7-482": "When Tuesday is a national holiday, collection will take place on the following day とあるため水曜日です。",
+ "p7-483": "1人目は $160、2人目は10パーセント割引で $144、合計 $304 です。",
+ "p7-484": "The course fee is $160 per child, including all art materials と明記されています。",
+ "p7-485": "Places are limited to fifteen children, so early registration is recommended と理由が示されています。",
+ "p7-486": "Plus Plan $45 に学生割引10パーセントが適用され、$45 × 0.9 = $40.50 です。",
+ "p7-487": "this fee is waived for customers who sign up online と明記されています。",
+ "p7-488": "no long-term contract で、いつでも変更・解約できるとあります。",
+ "p7-489": "a two-year extended warranty for $79 と明記されています。",
+ "p7-490": "It does not cover accidental damage, such as drops or spills と明記されています。",
+ "p7-491": "If a repair takes longer than fourteen business days, a loaner laptop will be provided と明記されています。",
+ "p7-492": "文書間照合問題。1人目 $220、2人目は $20 割引で $200、バス $30 × 2人 = $60、合計 $480 です。",
+ "p7-493": "Swimming takes place on Tuesdays and Thursdays と明記されています。",
+ "p7-494": "登録希望と、合計料金・アレルギー対応・泳力別グループについての質問です。",
+ "p7-495": "昼食が含まれることは書かれていますが、アレルギー対応の可否には触れられていません（Carter さんが尋ねています）。",
+ "p7-496": "Registration closes on June 26 と明記されています。",
+ "p7-497": "文書間照合問題。デスク $350 × 12 = $4,200、椅子 $180 × 12 = $2,160、合計 $6,360 で $5,000 を超えるため配達・設置は無料です。",
+ "p7-498": "文書間照合問題。注文は8月1日で配達は3週間以内、つまり8月22日ごろまでであり、8月28日の開業前です。",
+ "p7-499": "a five-year warranty on all desks and chairs と明記されています。",
+ "p7-500": "デスクと椅子の注文希望と、合計費用・開業前配達の可否の確認です。",
+ "p7-501": "twelve standard desks in white と明記されています。黒は提案にありません。",
+ "p7-502": "The current office will be closed from September 11 to 13 と明記されています。",
+ "p7-503": "Packing boxes will be delivered to each department on August 28 と明記されています。",
+ "p7-504": "文書間照合問題。現在の許可証は年末まで新しい建物でも有効と返信されています。",
+ "p7-505": "return your current office key to the reception desk by September 10 と明記されています。",
+ "p7-506": "文書間照合問題。家具とコンピューターは引っ越し業者とIT部が扱うため、you only need to pack your personal items とあります。",
+ "p5-371": "名詞 explanation の前には形容詞が来るため clear が入ります。clearly は副詞で名詞を修飾できません。",
+ "p5-372": "主語 The damaged equipment は「交換される」側で、tomorrow という未来の時点があるため、未来の受動態 will be replaced が入ります。",
+ "p5-373": "be in charge of で「〜を担当している」という決まった表現になります。",
+ "p5-374": "主語 the company は1998年に「設立された」側なので、過去分詞 Founded で始まる分詞構文が入ります。found は find の過去形で、設立の意味では founded を使います。",
+ "p5-375": "前文（売上の急落）が原因、後文（予算削減）がその結果なので、結果を表す Therefore が入ります。However や Nevertheless は逆接で文脈に合いません。",
+ "p5-376": "後ろが the heavy rain という名詞句なので、節を導く接続詞 Because ではなく、前置詞句 Because of が入ります。",
+ "p5-377": "than があるため比較級 faster が入ります。fastly という形はありません。",
+ "p5-378": "後ろに proposal という名詞が続くため、所有格の関係代名詞 whose が入ります。who や whom の後ろには動詞が続きます。",
+ "p5-379": "avoid の後ろには動名詞が来るため answering が入ります。avoid to do という形はありません。",
+ "p5-380": "decide は不定詞を取る動詞なので to change が入ります。decide doing という形は使いません。",
+ "p5-381": "the number of + 複数名詞は「〜の数」という意味で単数扱いになるため has increased が入ります。a number of（多くの〜）が複数扱いになる点と区別しましょう。",
+ "p5-382": "「アカウントを安全に保つため」に定期的に行うのは update（更新する）です。share（共有する）は安全の目的と逆になります。",
+ "p5-383": "Her の後ろで to 句を伴う主語の位置には名詞が必要なため attention が入ります。pay attention to で「〜に注意を払う」という表現です。",
+ "p5-384": "主語 The seminar は「開催される」側で、next week という未来の時点があるため、未来の受動態 will be held が入ります。",
+ "p5-385": "後ろに she was tired という節（主語＋動詞）が続くため、名詞句しか取れない Despite / In spite of ではなく、接続詞 Although が入ります。",
+ "p5-386": "reach an agreement で「合意に達する」という決まった表現になります。冠詞 an の後ろには名詞が必要です。",
+ "p5-387": "前文（値段が高い）と後文（いつも混雑）は対比の関係にあるため、逆接の Nevertheless が入ります。Therefore や As a result は結果を表すため文脈に合いません。",
+ "p5-388": "主語 Many employees は人で、その感情を表すため過去分詞由来の形容詞 surprised が入ります。surprising は物の性質を表します。",
+ "p5-389": "depend on で「〜にかかっている、〜次第である」という決まった表現になります。",
+ "p5-390": "had already の後ろには過去分詞が来るため begun が入ります。会議が到着より前に始まっていたことを表す過去完了です。",
+ "p5-391": "Of the three ... と the があるため最上級 cheapest が入ります。",
+ "p5-392": "先行詞が物（The report）で、コンマの後ろの非制限用法なので which が入ります。who は人を指すため使えません。",
+ "p5-393": "suggest の後ろには動名詞が来るため holding が入ります。suggest to do という形は使いません。",
+ "p5-394": "動詞 check を修飾できるのは副詞なので carefully が入ります。careful は形容詞で動詞を修飾できません。",
+ "p5-395": "each of + 複数名詞は単数扱いになるため has が入ります。意味は「それぞれが持っている」ことです。",
+ "p5-396": "「高まる需要に応えるため」という目的に合うのは hire（雇う）です。fire（解雇する）は目的と逆になります。",
+ "p5-397": "Since 2019 とあるため、過去から現在まで続く変化を表す現在完了 have grown が入ります。",
+ "p5-398": "apologize for で「〜について謝罪する」という決まった表現になります。謝罪する相手には to を使いますが、ここは理由を表すため for です。",
+ "p5-399": "後ろに you submit ... という節が続き、「提出しなければ処理されない」という条件を表すため、接続詞 Unless が入ります。Despite などは名詞句しか取れません。",
+ "p5-400": "prove + 形容詞で「〜であることが分かる」という形になるため、形容詞 effective が入ります。副詞 effectively ではこの形になりません。",
+ "p6-203": "通常は最長14日だが修理が長引く場合は延長できるという対比なので However が正解。Therefore は結果、For example は例示、Meanwhile は同時進行。",
+ "p6-204": "直前が貸出期間と延長の案内なので、申込み手順を説明する文が自然につながる。他は会社の歴史や食堂など流れが切れる。",
+ "p6-205": "handle the cables ___ は動詞 handle を修飾するので副詞 carefully（丁寧に）が正解。",
+ "p6-206": "protect company information（会社の情報を守る）が自然な表現。furniture / schedule / discount は文脈に合わない。",
+ "p6-207": "予約枠が早く埋まるという制約から早めの予約を勧める結果の流れなので Therefore が正解。However は対比、Meanwhile は同時進行。",
+ "p6-208": "直前が予約方法の案内なので、当日の持ち物と到着時刻を説明する文が自然につながる。他は建物の歴史など流れが切れる。",
+ "p6-209": "employees working night shifts（夜勤で働く従業員）。名詞 employees を後ろから修飾する現在分詞 working が正解。",
+ "p6-210": "in advance（事前に）は定番の熟語。in addition / in charge / in total はこの文脈に合わない。",
+ "p6-211": "会員は無料だが非会員は週末に予約が必要という対比なので However が正解。For example は例示、As a result は結果、Meanwhile は同時進行。",
+ "p6-212": "guided tours led by local photographers（地元の写真家が案内するガイドツアー）。受動の意味で名詞を後ろから修飾する過去分詞 led が正解。",
+ "p6-213": "直前がガイドツアーの案内なので、展示内容を紹介する文が自然につながる。他はカフェや駐車場など流れが切れる。",
+ "p6-214": "protect the exhibits（展示品を守る）が自然な表現。tickets / souvenirs / entrances はフラッシュ禁止の理由に合わない。",
+ "p6-215": "分別ゴミ箱の設置に加えて電池回収も始めるという追加の流れなので In addition が正解。However は対比、Therefore は結果。",
+ "p6-216": "bins located near the elevators（エレベーター近くに設置されたゴミ箱）。受動の意味で名詞を後ろから修飾する過去分詞 located が正解。",
+ "p6-217": "the designated bin（指定のゴミ箱）が自然な表現。ordinary / available / nearest は分別ルールの文脈に合わない。",
+ "p6-218": "直前が分別方法の案内なので、迷ったときの確認方法を説明する文が自然につながる。他は社員旅行など流れが切れる。",
+ "p7-507": "1頭目は $180、2頭目は25パーセント割引で $135、合計 $315 です。",
+ "p7-508": "bring a copy of the vaccination record to the first class と明記されています。ガイドと修了証は料金に含まれます。",
+ "p7-509": "limited to eight dogs so that each owner can receive individual advice と理由が示されています。",
+ "p7-510": "通常 $16 から $2 割引で1枚 $14、6人分で $84 です。",
+ "p7-511": "In case of rain, the screening will be moved to the following Sunday と明記されています。",
+ "p7-512": "駐車場には触れられていません。他の3つは本文にあります。",
+ "p7-513": "作業 $75 × 2時間 = $150 に部品 $60 を加えて $210 です。緊急出張料はかかりません。",
+ "p7-514": "修理内容・料金・保証・予約方法を紹介する宣伝です。",
+ "p7-515": "we will always tell you the price of parts before installing them と明記されています。",
+ "p7-516": "Reservations can be made online up to fourteen days in advance と明記されています。",
+ "p7-517": "15分以内に到着しないと部屋は解放されるため、20分遅れでは他の利用者に渡される可能性があります。",
+ "p7-518": "ホワイトボードとマーカーは用意されますが、食べ物は禁止で飲み物の提供も述べられていません。",
+ "p7-519": "40ドル未満のため配達料 $5 がかかり、$35 + $5 = $40 です。",
+ "p7-520": "午後2時以降の注文は翌日に届くと明記されています。",
+ "p7-521": "please upload a photo of your prescription when ordering と明記されています。原本は配達員に見せます。",
+ "p7-522": "フル整備 $85 に当日サービス $15 を加えて $100 です。",
+ "p7-523": "ギア調整・ブレーキ点検・チェーン潤滑は基本整備にも含まれ、ブレーキパッド交換はフル整備のみです。",
+ "p7-524": "free safety checks every Saturday morning; no appointment is needed と明記されています。",
+ "p7-525": "個別では $30 × 4 = $120、4回分は $100 なので $20 の節約です。",
+ "p7-526": "Vendors must bring their own tables and tents と明記されています。",
+ "p7-527": "50キロメートル以内で栽培・製造された製品の出店者が優先されます。",
+ "p7-528": "月額では $90 × 12 = $1,080、年間は $900 なので $180 の節約です。",
+ "p7-529": "New students can try their first class for free と明記されています。",
+ "p7-530": "late arrivals may not be admitted once practice has begun と理由が示されています。",
+ "p7-531": "小説 $24、他の本は10パーセント割引で $27、合計 $51 です。",
+ "p7-532": "著者トークとサイン会の日時・予約・特典を案内しています。",
+ "p7-533": "seating is limited to eighty people, so please reserve a seat と理由が示されています。",
+ "p7-534": "単発では $55 × 3 = $165、年間パッケージは $140 なので $25 の節約です。",
+ "p7-535": "evening appointments are offered on Tuesdays and Thursdays until 8:00 P.M. と明記されています。",
+ "p7-536": "歯のクリーニングは $70 で追加できるとあり、パッケージには含まれていません。",
+ "p7-537": "大人 $9 × 2 = $18、子どもは半額で $4.50、合計 $22.50 です。",
+ "p7-538": "平日は30分ごとから40分ごとへ変わり、週末は変わりません。",
+ "p7-539": "無料ですが1隻あたり10台までに限られるため、満杯の可能性があります。",
+ "p7-540": "1時間 $120 × 4時間 = $480 です。保証金 $300 は含めません。",
+ "p7-541": "our kitchen may be used for warming food but not for cooking と明記されています。",
+ "p7-542": "テーブル・椅子・音響は含まれますが、食べ物は持ち込むかケータリング会社を利用します。",
+ "p7-543": "新しい上限は1日 $60 のため、$60 × 3日 = $180 です。",
+ "p7-544": "rental cars require approval from a manager before the trip と明記されています。",
+ "p7-545": "14日以内の提出が求められ、遅れた報告書は翌月に払い戻される場合があります。",
+ "p7-546": "文書間照合問題。標準ビュッフェ $22 × 25人 = $550 で、20人以上のため配達・設置は無料です。",
+ "p7-547": "25人分の注文希望と、合計費用・11時30分までの設置の確認です。",
+ "p7-548": "標準はサンドイッチ等で、温かい料理とデザートはプレミアムで追加されます。",
+ "p7-549": "ベジタリアン向け選択肢は両ビュッフェに追加料金なしで含まれます。",
+ "p7-550": "delivered and set up by 11:30 A.M. と明記されています。パーティー開始は正午です。",
+ "p7-551": "文書間照合問題。24室中1室無料で有料は23室、$110 × 23室 × 2泊 = $5,060 です。",
+ "p7-552": "文書間照合問題。合計 $5,060 の20パーセントで $1,012 です。",
+ "p7-553": "Breakfast is included in both rates と明記されています。",
+ "p7-554": "無料シャトルバスが30分ごとに提供されています。",
+ "p7-555": "Free cancellation is available up to seven days before arrival と明記されています。",
+ "p7-556": "文書間照合問題。本人が午後シフト希望で、返信でも午後2時から6時と確認されています。",
+ "p7-557": "文書間照合問題。4月11日の研修に参加できないため、シフト前に短い説明を受けます。",
+ "p7-558": "文書間照合問題。本人がスペイン語を話すと伝え、事務所が役立つと判断しました。",
+ "p7-559": "All volunteers will receive a festival T-shirt and a meal voucher と明記されています。",
+ "p7-560": "please register through the festival Web site by April 4 と明記されています。",
+ "p5-401": "名詞 overview の前には形容詞が来るため comprehensive が入ります。comprehensively は副詞で名詞を修飾できません。",
+ "p5-402": "主語 invoices は「承認される」側で、助動詞 must の後ろなので受動態 be approved が入ります。",
+ "p5-403": "take charge of で「〜を担当する」という決まった表現になります。",
+ "p5-404": "主語 the manufacturer はコスト上昇に「影響を受けた」側なので、過去分詞 Affected で始まる分詞構文が入ります。",
+ "p5-405": "前文（需要が予測超え）が原因、後文（夜勤追加）が結果なので Therefore が入ります。",
+ "p5-406": "後ろが its small size という名詞句なので、節を導く Although ではなく前置詞 Despite が入ります。",
+ "p5-407": "than があるため比較級を作る more が入ります。much は more の前で強調に使いますが単独では入りません。",
+ "p5-408": "後ろに contract という名詞が続くため、所有格の関係代名詞 whose が入ります。",
+ "p5-409": "前置詞 for の後ろには動名詞が来るため preparing が入ります。be responsible for doing で「〜を担当している」です。",
+ "p5-410": "expect + 目的語 + to do で「〜が…すると予想する」という形になるため to rise が入ります。",
+ "p5-411": "主語の中心は単数形の series なので is scheduled が入ります。of workshops に引きずられないことがポイントです。",
+ "p5-412": "会議前の準備として自然なのは review（確認する）です。他は文脈に合いません。",
+ "p5-413": "動詞 grew を修飾できるのは副詞なので steadily が入ります。",
+ "p5-414": "主語 The contract は「署名される」側で、yesterday という過去の時点があるため was signed が入ります。",
+ "p5-415": "前文（駅から遠い）と後文（無料シャトルあり）は対比の関係なので However が入ります。",
+ "p5-416": "期限を表すのは by です。until は「〜まで継続する」という意味で、提出の期限には使いません。",
+ "p5-417": "make a decision で「決定する」という決まった表現になります。冠詞 a の後ろには名詞が必要です。",
+ "p5-418": "results は物で、その性質を表すため現在分詞由来の形容詞 disappointing が入ります。disappointed は人の感情を表します。",
+ "p5-419": "先行詞が場所（The city）で、後ろに完全な文が続くため関係副詞 where が入ります。",
+ "p5-420": "By the time ... と未来の時点までに完了することを表すため、未来完了 will have finished が入ります。",
+ "p5-421": "「より大きな建物へ」という移動先があるため relocate（移転する）が入ります。",
+ "p5-422": "His の後ろで主語の位置には名詞が必要なため presentation が入ります。",
+ "p5-423": "comply with で「〜に従う」という決まった表現になります。",
+ "p5-424": "後ろに節が続き、「質問があれば連絡を」という条件を表すため If が入ります。Unless は「〜でなければ」という逆の意味になります。",
+ "p5-425": "Of all ... と the があるため最上級 most が入ります。",
+ "p5-426": "mind の後ろには動名詞が来るため opening が入ります。Would you mind doing ...? で丁寧な依頼になります。",
+ "p5-427": "主語 forms は「提出される」側で、助動詞 should の後ろなので be submitted が入ります。",
+ "p5-428": "名詞 increase の前には形容詞が来るため sharp が入ります。a sharp increase で「急増」です。",
+ "p5-429": "利点をもう一つ追加しているため In addition が入ります。",
+ "p5-430": "具体的な日付の前には on を使います。in は月や年、at は時刻の前に使います。",
+ "p6-219": "オンライン講座が中心だがリーダーシップワークショップだけは対面という対比なので However が正解。Therefore は結果、For example は例示、Meanwhile は同時進行。",
+ "p6-220": "直前が講座の案内なので、申込み手順を説明する文が自然につながる。他は食堂や会社の歴史など流れが切れる。",
+ "p6-221": "instructors experienced in their fields（それぞれの分野で経験豊富な講師）。名詞を後ろから修飾する形容詞的な過去分詞 experienced が正解。",
+ "p6-222": "secure a place（席を確保する）が自然な表現。discount / receipt / certificate は申込み期限の文脈に合わない。",
+ "p6-223": "過熱の危険があるため無料交換するという結果の流れなので Therefore が正解。However は対比、Meanwhile は同時進行。",
+ "p6-224": "直前が交換の案内、直後がオンライン購入者の手順なので、店舗購入者の手順を説明する文が自然につながる。",
+ "p6-225": "apologize for any inconvenience（ご不便をおかけして申し訳ない）が定番の表現。",
+ "p6-226": "appreciate your understanding（ご理解に感謝する）がお詫び文の定番表現。",
+ "p6-227": "新システムへ移行するが旧予約は有効という対比なので However が正解。",
+ "p6-228": "直前が新システムの案内なので、予約手順を説明する文が自然につながる。",
+ "p6-229": "release the room promptly は動詞 release を修飾するので副詞 promptly が正解。",
+ "p6-230": "is available on the intranet（イントラネットで利用できる）が自然な表現。",
+ "p6-231": "道具は用意されるが靴と帽子は各自という対比なので However が正解。",
+ "p6-232": "直前が当日の案内なので、集合場所と時刻を説明する文が自然につながる。",
+ "p6-233": "must be accompanied by an adult（大人の付き添いが必要）。受動態 be accompanied by が正解。",
+ "p6-234": "prepare enough supplies（十分な用品を準備する）が清掃イベントの文脈に合う。",
+ "p7-561": "1泊 $140 × 3泊 = $420 です。朝食は料金に含まれます。",
+ "p7-562": "breakfast for two guests is included in the rate と明記されています。シャトルは有料です。",
+ "p7-563": "please let us know in advance so that we can keep your room と明記されています。",
+ "p7-564": "is seeking a marketing coordinator と求人の目的が示されています。",
+ "p7-565": "動画編集ソフトの経験は preferred but not required と明記されています。",
+ "p7-566": "the successful candidate will start in November と明記されています。9月20日は応募締切、10月第1週は面接です。",
+ "p7-567": "the battery lasted forty hours on a single charge と明記されています。",
+ "p7-568": "at 320 grams, they feel heavy during long listening sessions と述べられています。",
+ "p7-569": "an excellent choice for frequent travelers who value battery life と結論づけています。",
+ "p7-570": "通常 $120 から早割 $30 を引いて $90 です。会員割引との併用はできません。",
+ "p7-571": "bring a laptop computer with spreadsheet software installed と明記されています。昼食と資料は料金に含まれます。",
+ "p7-572": "create clear charts and dashboards and present data to non-technical audiences と述べられています。",
+ "p7-573": "We sincerely apologize that your order ... has been delayed と目的が示されています。",
+ "p7-574": "送料 $8 の返金と15パーセント割引クーポンの同封が述べられています。",
+ "p7-575": "please contact our customer service team, and we will send a replacement と明記されています。",
+ "p7-576": "月 $5 の値上げ × 12か月 = 年間 $60 です。",
+ "p7-577": "must now give notice at least thirty days in advance と明記されています。申請はポータルでも可能です。",
+ "p7-578": "今年1月1日より前に入会し、6月15日までに申請する会員と明記されています。",
+ "p7-579": "ランチセット $15 × 2 = $30 です。",
+ "p7-580": "order two main dishes in the evening will receive a free dessert to share と明記されています。",
+ "p7-581": "marked with symbols on the menu と明記されています。",
+ "p7-582": "up to ten books at a time for a period of three weeks と明記されています。",
+ "p7-583": "1日50セント × 4日 = $2.00 です。",
+ "p7-584": "provided that no other member has reserved them と条件が示されています。",
+ "p7-585": "due to road construction near Central Station と理由が示されています。",
+ "p7-586": "通常 $70 − 学生 $50 = $20 の節約です。",
+ "p7-587": "the last bus will leave thirty minutes earlier, at 10:30 P.M. と明記されています。",
+ "p7-588": "基本 $80 + 聴力検査 $25 = $105 です。",
+ "p7-589": "do not eat or drink anything except water for eight hours と明記されています。",
+ "p7-590": "Results will be sent by mail within two weeks と明記されています。",
+ "p7-591": "search handwritten notes が新機能として述べられています。",
+ "p7-592": "available only to Premium members と明記されています。",
+ "p7-593": "you will need to restart the application と明記されています。",
+ "p7-594": "家賃 $950 + 電気・インターネット約 $90 = 約 $1,040 です。駐車場代は含めません。",
+ "p7-595": "includes water and heating と明記されています。",
+ "p7-596": "Pets are not permitted, but small fish in a tank are allowed と明記されています。",
+ "p7-597": "1人 $25 − $5 割引 = $20、4人で $80 です。",
+ "p7-598": "provide school supplies for children in the local community と明記されています。",
+ "p7-599": "the event will be postponed to May 31 と明記されています。",
+ "p7-600": "our new employees start work on March 23 と理由が示されています。",
+ "p7-601": "割引後1脚 $162 × 20脚 = $3,240 です。配達と組み立ては無料です。",
+ "p7-602": "reply to this e-mail to confirm your order, and let us know the delivery address と明記されています。",
+ "p7-603": "we can deliver the assembled chairs on March 18 と明記されています。",
+ "p7-604": "合計 $3,240 は $2,000 を超えるため、配達無料の条件を満たします。",
+ "p7-605": "includes all materials and a gardening handbook と明記されています。昼食は含まれません。",
+ "p7-606": "通常 $95 − 会員 $75 = $20 の節約です。",
+ "p7-607": "arrive at the venue by 9:45 A.M. on April 11 for check-in と明記されています。",
+ "p7-608": "Gardening gloves will be available to borrow free of charge と明記されています。",
+ "p7-609": "let us know by April 4 for a full refund と明記されています。",
+ "p7-610": "including train tickets, two nights at the Sakura Hotel, and guided tours と明記されています。朝食以外の食事は含まれません。",
+ "p7-611": "1人 $650 × 2人 = $1,300 です。",
+ "p7-612": "the hotel does not have a swimming pool or a fitness center と明記されています。",
+ "p7-613": "My only complaint was that the public bath was crowded in the evening と述べられています。",
+ "p7-614": "自由時間に地元のレストランを探索できたと述べられており、夕食はツアーに含まれません。",
+ "p5-431": "動詞 review を修飾するのは副詞なので carefully が入ります。careful は形容詞で動詞を修飾できません。",
+ "p5-432": "主語 The contract は「署名される」側で、yesterday という過去の時点があるため過去の受動態 was signed が入ります。",
+ "p5-433": "make a decision で「決定する」という決まった表現になります。冠詞 a の後ろには名詞が来ます。",
+ "p5-434": "報告書を完成させたのが先、送ったのが後なので、完了を表す Having completed（分詞構文の完了形）が入ります。",
+ "p5-435": "高価であることと買い続けていることは対照的なので、逆接の Nevertheless が入ります。Therefore や As a result は結果を表すため合いません。",
+ "p5-436": "postpone ... until 〜 で「〜まで延期する」という表現になります。",
+ "p5-437": "comply with で「〜に従う」という意味になります。他の動詞は with と組み合わさりません。",
+ "p5-438": "所有格 His の後ろで主語になるのは名詞なので involvement が入ります。",
+ "p5-439": "suggest は目的語に動名詞を取る動詞なので postponing が入ります。suggest to do とは言いません。",
+ "p5-440": "than があるので比較級 higher が入ります。",
+ "p5-441": "先行詞が物（The report）で、空所が主語の位置にあるため which が入ります。who は人を先行詞に取ります。",
+ "p5-442": "with + 名詞 + 現在分詞で付帯状況を表す表現です。Because などは後ろに主語と動詞の節が必要です。",
+ "p5-443": "take note of で「〜に注意する」という決まった表現になります。",
+ "p5-444": "主語 New employees は「求められる」側なので受動態 are required が入ります。be required to do で「〜するよう求められている」となります。",
+ "p5-445": "into the Asian market（アジア市場へ）とつながるのは expand（拡大する）です。reduce は反対の意味になります。",
+ "p5-446": "動詞句 were written を修飾するのは副詞なので clearly が入ります。",
+ "p5-447": "「天気が回復しない限り屋内に移される」という条件なので Unless（〜でない限り）が入ります。If を入れると意味が逆になります。",
+ "p5-448": "be responsible for で「〜に責任がある」という決まった表現になります。",
+ "p5-449": "結果は人を「驚かせる」側なので現在分詞の形容詞 surprising が入ります。surprised は人の感情を表します。",
+ "p5-450": "到着（過去）より前に終わっていたので、過去完了 had ended が入ります。By the time は過去完了とよく使われます。",
+ "p5-451": "a full refund（全額返金）を「受け取る」receive が文脈に合います。",
+ "p5-452": "特定の日付の前には on を使います。in は月や年だけの場合に使います。",
+ "p5-453": "be動詞 is の後ろで主語 Attendance を説明するのは形容詞 mandatory（義務的な）です。",
+ "p5-454": "後ろが the high cost という名詞句なので前置詞 Despite が入ります。Although は節を導きます。",
+ "p5-455": "any の後ろには名詞が来て、謝罪の文脈では inconvenience（ご不便）が入ります。apologize for any inconvenience は定番表現です。",
+ "p5-456": "Neither A nor B では動詞は B（the assistants、複数）に一致するので are が入ります。",
+ "p5-457": "refer to で「〜を参照する」という意味になり、添付ファイルへの案内に使われます。",
+ "p5-458": "promise は目的語に不定詞を取る動詞なので to send が入ります。",
+ "p5-459": "focus on で「〜に焦点を当てる」という決まった表現になります。",
+ "p5-460": "形容詞 strong の後ろには名詞が来るので opposition（反対）が入ります。",
+ "p6-235": "新オフィスの利点を述べた後で駐車場が限られるという制約を述べる対比なので However が正解。Therefore は結果、For example は例示、Meanwhile は同時進行。",
+ "p6-236": "直前が移転の案内、直後が荷造りの案内なので、箱へのラベル貼りを説明する文が自然につながる。他は食堂や会社の歴史など流れが切れる。",
+ "p6-237": "documents needed for your daily work（日常業務に必要な書類）。名詞 documents を後ろから修飾する過去分詞 needed が正解。",
+ "p6-238": "make the necessary arrangements（必要な手配をする）が自然な表現。appointments は面会の約束、agreements は合意、announcements は発表で文脈に合わない。",
+ "p6-239": "メンターの役割を述べた後で「評価はしない」という限定を加える対比なので However が正解。As a result は結果、In addition は追加。",
+ "p6-240": "直前が制度の説明、直後がメンター募集の案内なので、新入社員への通知方法を説明する文が自然につながる。他はピクニックや建物など流れが切れる。",
+ "p6-241": "a training session organized by the Human Resources Department（人事部が主催する研修）。受動の意味で名詞を後ろから修飾する過去分詞 organized が正解。",
+ "p6-242": "動詞 learn を修飾するのは副詞なので quickly（早く）が正解。",
+ "p6-243": "従業員向けの駐車場ルールから来客向けの案内へ話題を移すので Meanwhile（一方で）が正解。Therefore は結果、In addition は追加。",
+ "p6-244": "Vehicles parked without a permit（許可証なしで駐車された車両）。受動の意味で名詞を後ろから修飾する過去分詞 parked が正解。",
+ "p6-245": "直前が許可証のルール、直後が自転車駐輪の案内なので、車両登録の手順を説明する文が自然につながる。他は食堂や記念日など流れが切れる。",
+ "p6-246": "registration period（登録期間）が自然な表現。season / holiday / meeting は締め切りの文脈に合わない。",
+ "p6-247": "野菜や果物の販売に加えて花やジャムも売るという追加の流れなので In addition が正解。However は対比、Therefore は結果。",
+ "p6-248": "直前が出店内容の案内、直後が来場者へのお願いなので、入場料と駐車場を案内する文が自然につながる。他は建物の歴史や水泳教室など流れが切れる。",
+ "p6-249": "Farmers selling produce at the market（市場で農産物を売る農家）。名詞 Farmers を後ろから修飾する現在分詞 selling が正解。",
+ "p6-250": "on the day of the event（イベント当日）が自然な表現。meeting / lesson / ceremony はマーケットの文脈に合わない。",
+ "p7-615": "Fare: $286, including taxes と One checked bag ... is included in your fare と明記されています。",
+ "p7-616": "a full refund is available until June 5 と明記されています。48時間前は変更の期限です。",
+ "p7-617": "出発は6月12日で、オンラインチェックインは出発24時間前に開始するため、6月11日にチェックインできます。",
+ "p7-618": "premium membership は unlimited group classes and one personal training session each month も含むと明記されています。",
+ "p7-619": "pay no joining fee, a saving of $60 と明記されています。",
+ "p7-620": "memberships can be paused for up to two months per year at no charge と明記されています。友人の同伴無料は毎月第1日曜日のみです。",
+ "p7-621": "recorded video lessons that students can watch at any time と明記されています。木曜日は質疑応答セッションです。",
+ "p7-622": "受講料 $240 の20パーセント割引で $240 × 0.8 = $192 です。",
+ "p7-623": "No previous experience with data analysis is required と明記されています。",
+ "p7-624": "Order: 500 color brochures と明記されています。",
+ "p7-625": "Please include the invoice number with your payment と明記されています。",
+ "p7-626": "A late fee of 2 percent per month will be charged on payments received after the due date と明記されています。",
+ "p7-627": "more than eighty paintings of oceans and coastlines と明記されています。",
+ "p7-628": "大人 $12 × 2 + 学生 $6 = $30 です。",
+ "p7-629": "Photography is permitted ... but flash photography is not allowed と明記されています。",
+ "p7-630": "recognized for reducing average response time by thirty percent と明記されています。ラベルシステムは Ortiz さんの功績です。",
+ "p7-631": "Each winner will receive a certificate and a gift card worth $200 と明記されています。",
+ "p7-632": "nominate a colleague by completing the form on the company intranet と明記されています。",
+ "p7-633": "a battery that lasts up to thirty hours on a single charge と明記されています。",
+ "p7-634": "本体 $799 から最大 $250 のクレジットを引いて $549 です。",
+ "p7-635": "a two-year warranty covering parts and labor と明記されています。",
+ "p7-636": "1時間 $95 で最低3時間なので $95 × 3 = $285 です。",
+ "p7-637": "free boxes for customers who book at least two weeks in advance と明記されています。",
+ "p7-638": "Weekend moves should be booked early, as they fill up quickly と理由が示されています。",
+ "p7-639": "Website visits increased by 18 percent compared with last spring と明記されています。新製品の売上は目標を下回りました。",
+ "p7-640": "Mr. Chen will prepare a report on customer feedback by May 15 と明記されています。",
+ "p7-641": "Ms. Patel proposed offering a discount to customers who subscribe to the company newsletter と明記されています。",
+ "p7-642": "food stalls, traditional music performances, and guided walks under the cherry trees と明記されています。",
+ "p7-643": "parking at the park costs $8 per car と明記されています。入場自体は無料です。",
+ "p7-644": "In case of rain, the festival will be postponed to the following weekend と明記されています。",
+ "p7-645": "You will need a photo ID and your current address と明記されています。最低預金額はありません。",
+ "p7-646": "Customers who deposit at least $1,000 within the first month receive a bonus of $50 と明記されています。",
+ "p7-647": "there are no monthly maintenance fees と明記されています。",
+ "p7-648": "犬は1泊 $45 × 7泊 = $315、7泊以上で10パーセント割引となり $283.50 です。",
+ "p7-649": "bring your pet's vaccination record and any special food or medicine と明記されています。写真はスタッフが飼い主に送ります。",
+ "p7-650": "Our staff will send owners a photo of their pet every day と明記されています。",
+ "p7-651": "Beginner classes meet on Tuesday and Thursday evenings と明記されています。月・水は中級と上級です。",
+ "p7-652": "1つ目 $320、2つ目は15パーセント割引で $272、合計 $592 です。",
+ "p7-653": "New students can take a free level-check test before enrolling と明記されています。",
+ "p7-654": "I am organizing a community event on May 24 and would like to order 300 color posters と明記されています。",
+ "p7-655": "非営利団体割引10パーセント適用後の総額 $189 で、受け取りなら配送費 $15 はかかりません。",
+ "p7-656": "If you send us the design file by May 15 と明記されています。",
+ "p7-657": "have them delivered for an additional $15 とあり、配送は追加料金がかかります。3営業日は印刷期間です。",
+ "p7-658": "I am organizing a community event on May 24 と明記されています。5月21日はポスターの納期です。",
+ "p7-659": "Applicants should have at least two years of office experience と明記されています。",
+ "p7-660": "offers health insurance and paid vacation と明記されています。",
+ "p7-661": "arrive fifteen minutes early to complete a short form at the reception desk と明記されています。",
+ "p7-662": "Please bring a copy of your resume と明記されています。カバーレターは応募時に提出済みです。",
+ "p7-663": "If this time is not convenient, please reply to this e-mail to arrange another time と明記されています。",
+ "p7-664": "All department managers are invited と明記されています。",
+ "p7-665": "議題表に 10:30–11:15 New product launch schedule (Ms. Chen) とあります。",
+ "p7-666": "I need the final production dates from the factory team ... send them to me by October 7 と明記されています。",
+ "p7-667": "議題表では 10:30–11:15 なので45分間です。",
+ "p7-668": "Lunch will be provided after the meeting in the staff cafeteria と明記されています。",
+ "p5-461": "形容詞 easy を修飾するのは副詞なので relatively が入ります。",
+ "p5-462": "主語 The final decision は「発表される」側なので、will be announced という受動態が入ります。",
+ "p5-463": "complete the form で「フォームに記入する」という意味になります。",
+ "p5-464": "会社は「設立される」側なので、過去分詞 Founded で始まる分詞構文が入ります。",
+ "p5-465": "上昇と下落という対照的な内容をつなぐので、逆接の However が入ります。",
+ "p5-466": "from A to B で「AからBまで」という期間を表します。",
+ "p5-467": "meet the deadline で「締め切りに間に合う」という決まった表現になります。",
+ "p5-468": "名詞 response を修飾するのは形容詞なので prompt が入ります。",
+ "p5-469": "decide は目的語に不定詞を取る動詞なので to open が入ります。",
+ "p5-470": "Of the three とあるので最上級 the most practical が入ります。",
+ "p5-471": "先行詞が人（Employees）で空所が主語の位置なので who が入ります。",
+ "p5-472": "後ろが the rain という名詞句なので前置詞 Despite が入ります。Although は節を導きます。",
+ "p5-473": "service for guests で「宿泊客向けのサービス」となります。",
+ "p5-474": "主語 applications は「提出される」側なので must be submitted が入ります。",
+ "p5-475": "形容詞 detailed の後ろには名詞が来るので analysis が入ります。",
+ "p5-476": "前置詞 with と形容詞 great の後ろには名詞 efficiency が入ります。",
+ "p5-477": "provided that は「〜という条件で」という接続表現で、後ろに節が続きます。他は前置詞句です。",
+ "p5-478": "since + 過去の時点 で「〜以来」となり、現在完了進行形と使われます。",
+ "p5-479": "人の感情を表すのは過去分詞の形容詞 excited です。exciting は物事が人を興奮させる場合に使います。",
+ "p5-480": "By next month という未来の期限までに完了するので未来完了 will have completed が入ります。",
+ "p5-481": "keep in mind that で「〜であることを心に留める」という決まった表現です。",
+ "p5-482": "階を表すときは on the second floor と言います。",
+ "p5-483": "be動詞 is の後ろで主語 Attendance を説明するのは形容詞 mandatory です。",
+ "p5-484": "後ろに節（主語＋動詞）が続くので接続詞 Once が入ります。",
+ "p5-485": "定冠詞 the の後ろには名詞が来て、謝罪の文脈では inconvenience が入ります。",
+ "p5-486": "主語は The list（単数）で、of approved vendors は修飾語なので is が入ります。",
+ "p5-487": "attach A to B で「AをBに添付する」という意味になります。",
+ "p5-488": "avoid は目的語に動名詞を取る動詞なので answering が入ります。",
+ "p5-489": "期限を表す by the end of 〜 で「〜の終わりまでに」となります。",
+ "p5-490": "名詞 decision を修飾するのは形容詞 unanimous です。",
+ "p6-251": "処理能力の向上を述べた後で手作業の検査が残るという制約を述べる対比なので However が正解。Therefore は結果、In addition は追加。",
+ "p6-252": "直前がシステム導入の案内、直後が夜勤者への追加研修の案内なので、全スタッフ向け研修を説明する文が自然につながる。他は食堂や会社の歴史など流れが切れる。",
+ "p6-253": "Employees assigned to the night shift（夜勤に割り当てられた従業員）。受動の意味で名詞を後ろから修飾する過去分詞 assigned が正解。",
+ "p6-254": "make the necessary arrangements（必要な手配をする）が自然な表現。appointments は面会の約束、agreements は合意、announcements は発表で文脈に合わない。",
+ "p6-255": "総合満足度の上昇の後で配送速度への満足度低下を述べる対比なので However が正解。Moreover は追加、Therefore は結果。",
+ "p6-256": "直前が調査結果、直後が項目別の評価なので、調査の実施方法を説明する文が自然につながる。他は休日や食堂など流れが切れる。",
+ "p6-257": "than any other category とあるので比較級 higher が正解。rated higher than 〜 で「〜より高く評価された」となる。",
+ "p6-258": "a short summary of their improvement plans（改善計画の短い要約）が自然な表現。schedule は予定、ceremony は式典で文脈に合わない。",
+ "p6-259": "8日以上在宅勤務する従業員の条件から、8日未満の場合へ話題を移すので Meanwhile（一方で）が正解。Therefore は結果、In addition は追加。",
+ "p6-260": "直前が支給条件、直後が領収書の案内なので、手当受給の手続きを説明する文が自然につながる。他は食堂やチャリティなど流れが切れる。",
+ "p6-261": "Receipts submitted for equipment purchases（備品購入のために提出された領収書）。受動の意味で名詞を後ろから修飾する過去分詞 submitted が正解。",
+ "p6-262": "the payment is sent to the correct account（支払いが正しい口座に送られる）が自然な表現。address / office / meeting は支払い先の文脈に合わない。",
+ "p6-263": "プレゼンテーションとデモンストレーションに加えてエンジニアと会えるという追加の流れなので In addition が正解。However は対比、Therefore は結果。",
+ "p6-264": "直前がイベント内容の案内、直後が申込方法の案内なので、食事と駐車場を案内する文が自然につながる。他はホテルの歴史や受賞など流れが切れる。",
+ "p6-265": "a catalog containing detailed product information（詳細な製品情報を含むカタログ）。名詞 catalog を後ろから修飾する現在分詞 containing が正解。",
+ "p6-266": "this exciting occasion（この刺激的な行事）が自然な表現。lesson は授業、meeting / ceremony は発表会の文脈に合わない。",
+ "p7-669": "on Tuesday, March 10, at 10:30 A.M. と明記されています。",
+ "p7-670": "Please bring your insurance card with you と明記されています。25ドルは直前キャンセルの手数料です。",
+ "p7-671": "24時間未満の通知でのキャンセルには25ドルの手数料がかかる場合があると明記されています。",
+ "p7-672": "includes high-speed Internet, free coffee と明記されています。会議室は月10時間まで無料です。",
+ "p7-673": "月額150ドルの初月半額なので $150 × 0.5 = $75 です。",
+ "p7-674": "Tours are available every weekday at noon — no reservation needed と明記されています。",
+ "p7-675": "The premium plan adds coverage for flight delays of more than six hours and emergency evacuation と明記されています。",
+ "p7-676": "1日8ドルに15パーセント割引が適用され、$8 × 0.85 = $6.80 です。",
+ "p7-677": "even on the day of departure（出発当日でも）と明記されています。",
+ "p7-678": "Inspections at AutoCare Center take about sixty minutes と明記されています。",
+ "p7-679": "a free car wash is included with every inspection と明記されています。",
+ "p7-680": "we will provide a written estimate before starting any work, and no repairs will be made without your approval と明記されています。",
+ "p7-681": "from 11:00 P.M. on Saturday, June 14, to 6:00 A.M. on Sunday, June 15 と明記されています。",
+ "p7-682": "ATM services and card payments in stores will continue to work as usual と明記されています。",
+ "p7-683": "Scheduled payments set for June 15 will be processed automatically on the morning of June 16 と明記されています。",
+ "p7-684": "costs $180, including all ingredients と明記されています。",
+ "p7-685": "180ドル + 150ドル × 0.8 = 180 + 120 = 300ドルです。",
+ "p7-686": "Classes are limited to ten students so that everyone can practice at their own cooking station と明記されています。",
+ "p7-687": "matinee performances on Sundays at 2:00 P.M. と明記されています。",
+ "p7-688": "通常40ドルの25パーセント割引で $40 × 0.75 = $30 です。",
+ "p7-689": "latecomers will not be admitted until the intermission と明記されています。",
+ "p7-690": "you will receive a text message with a six-digit pickup code と明記されています。",
+ "p7-691": "it will be returned to the sender, and a redelivery fee of $5 will apply と明記されています。自宅配達は特大荷物の場合です。",
+ "p7-692": "Oversized packages that do not fit in the lockers will be delivered to your home address instead と明記されています。",
+ "p7-693": "twenty scholarships of $2,000 each will be awarded と明記されています。",
+ "p7-694": "Applicants must be enrolled full-time at a university and have completed at least one year of study と明記されています。過去の受賞者は再応募できません。",
+ "p7-695": "the scholarship funds will be paid directly to the students' universities in September と明記されています。",
+ "p7-696": "unlock a bike with your smartphone と明記されています。",
+ "p7-697": "最初の30分2ドル＋追加45分は30分単位で2回分（3ドル）なので合計5ドルです。",
+ "p7-698": "Bikes must be returned to any CityRide station と明記されています。20ドルは他の場所に放置した場合の手数料です。",
+ "p7-699": "This year's theme is \"Morning Light\" と明記されています。",
+ "p7-700": "Each participant may submit up to three photographs と明記されています。",
+ "p7-701": "Photographs that have won prizes in other contests are not eligible と明記されています。",
+ "p7-702": "Visitors can harvest seasonal vegetables, feed the animals, and learn how cheese is made と明記されています。",
+ "p7-703": "大人35ドル×2＋子ども20ドル＝90ドルです。",
+ "p7-704": "Reservations are required at least two days in advance, as each tour is limited to twenty people と明記されています。",
+ "p7-705": "Violins, flutes, trumpets, and clarinets are available for $25 per month と明記されています。",
+ "p7-706": "All rentals include free maintenance and a protective case と明記されています。",
+ "p7-707": "A refundable deposit equal to one month's rental fee is required で、チェロは月額40ドルなので保証金も40ドルです。",
+ "p7-708": "the air-conditioning unit on the third floor has stopped working と明記されています。",
+ "p7-709": "Our tenants are uncomfortable in the heat, so we would appreciate a visit as soon as possible, ideally this week と明記されています。",
+ "p7-710": "We can send a technician to inspect the unit on Thursday, May 9, at 9:00 A.M. と明記されています。",
+ "p7-711": "The inspection fee is $60, which will be deducted from the repair cost if you decide to proceed with us と明記されています。",
+ "p7-712": "Based on the age of the unit and the repeated breakdowns と理由が明記されています。",
+ "p7-713": "The workshop fee of $320 includes lunch on both days and all course materials と明記されています。",
+ "p7-714": "Because our lead instructor must attend an urgent conference と明記されています。",
+ "p7-715": "the workshop has been rescheduled from June 20–21 to June 27–28 と明記されています。",
+ "p7-716": "your registration has been transferred automatically と明記されています。",
+ "p7-717": "you may cancel by June 20 for a full refund と明記されています。6月13日は変更前の期限です。",
+ "p7-718": "uses 30 percent less water than our previous model と明記されています。容量は9キログラム、色は2色です。",
+ "p7-719": "Customers who pre-order by June 20 will receive free delivery and installation と明記されています。",
+ "p7-720": "Warranty: 5 years on the motor, 2 years on other parts と明記されています。",
+ "p7-721": "the silver color I wanted was sold out, so I chose white instead と明記されています。",
+ "p7-722": "The machine is so quiet that I can run it while my baby is sleeping と明記されています。",
+ "p5-491": "動詞 improve を修飾するのは副詞なので significantly が入ります。significant は形容詞で動詞を修飾できません。",
+ "p5-492": "主語 applications は「提出される」側なので、助動詞 must の後ろは受動態 be submitted になります。",
+ "p5-493": "take responsibility for 〜で「〜の責任を取る」という決まった表現になります。",
+ "p5-494": "主語 bakery は「設立された」側なので、過去分詞 Founded で始まる分詞構文が入ります。",
+ "p5-495": "会場が大きいにもかかわらず完売したという対比なので Nevertheless が入ります。Therefore は結果を表します。",
+ "p5-496": "has been という現在完了と起点の時点 last April があるため since（〜以来）が入ります。",
+ "p5-497": "survey（調査）の目的として自然なのは assess（把握・評価する）です。",
+ "p5-498": "a wide variety of 〜で「幅広い種類の〜」という決まった表現になります。",
+ "p5-499": "decide は to不定詞を目的語に取る動詞なので to postpone が入ります。",
+ "p5-500": "Of the three と範囲が示され、by far が最上級を強調するため most が入ります。",
+ "p5-501": "後ろに名詞 advice が続くため、所有を表す whose が入ります。",
+ "p5-502": "後ろに節（the rain stops）が続くため接続詞 unless（〜でない限り）が入ります。despite や because of は前置詞句です。",
+ "p5-503": "keep in mind that 〜で「〜を念頭に置く」という決まった表現になります。",
+ "p5-504": "主語 report は「送られる」側で、未来の予定なので will be sent が入ります。",
+ "p5-505": "道路拡幅の目的として自然なのは relieve（緩和する）です。",
+ "p5-506": "動詞 participate を修飾するのは副詞なので actively が入ります。",
+ "p5-507": "whether A or B で「AであろうとBであろうと」という構文になります。",
+ "p5-508": "be open to 〜で「〜に開かれている、〜が参加できる」という表現になります。",
+ "p5-509": "emissions（排出量）を by twenty percent と減らす文脈なので cut が入ります。",
+ "p5-510": "名詞 instructions を前から修飾するのは形容詞 detailed が入ります。",
+ "p5-511": "the top の後ろには名詞が来るため priority が入ります。",
+ "p5-512": "avoid は動名詞を目的語に取る動詞なので making が入ります。",
+ "p5-513": "than があるため比較級 faster が入ります。",
+ "p5-514": "先行詞 warehouse は物で、後ろに節が続くため which が入ります。",
+ "p5-515": "手順の順序を表す First の次に来るのは Next が入ります。",
+ "p5-516": "利用者の便宜を図るという意味の accommodate が入ります。",
+ "p5-517": "主語 room は「飾られる」側で、到着より前の完了なので過去完了の受動態 had been decorated が入ります。",
+ "p5-518": "reach an agreement で「合意に達する」という決まった表現になります。",
+ "p5-519": "名詞 explanation を前から修飾するのは形容詞 brief が入ります。",
+ "p5-520": "後ろに節が続き「〜という条件で」という意味になる provided that が入ります。despite や because of は前置詞句です。",
+ "p6-267": "契約更新の提案に加えて料金据え置きという特典を追加する流れなので In addition が正解。Therefore は結果、Meanwhile は同時進行。",
+ "p6-268": "直前が更新条件の案内、直後が署名・返送の手順なので、早期更新の特典を説明する文が自然につながる。他はピクニックや会社の歴史など流れが切れる。",
+ "p6-269": "services provided under the new agreement（新しい契約で提供されるサービス）。受動の意味で名詞を後ろから修飾する過去分詞 provided が正解。",
+ "p6-270": "questions about the terms（条件についての質問）が自然な表現。ceremony / holiday / meeting は契約更新の文脈に合わない。",
+ "p6-271": "式典での表彰に加えて表彰状とギフトカードも贈られるという追加の流れなので In addition が正解。However は対比、As a result は結果。",
+ "p6-272": "直前が制度の説明、直後が推薦方法の案内なので、選考の公平さを説明する文が自然につながる。他は食堂や駐車場など流れが切れる。",
+ "p6-273": "the form posted on the company intranet（イントラネットに掲載されたフォーム）。受動の意味で名詞を後ろから修飾する過去分詞 posted が正解。",
+ "p6-274": "同僚の努力を認めるという文脈なので colleagues が正解。customers / visitors / neighbors は社内表彰の文脈に合わない。",
+ "p6-275": "非常口から出るという指示に加えてエレベーター使用禁止という注意を追加する流れなので In addition が正解。Nevertheless は対比、Meanwhile は同時進行。",
+ "p6-276": "直前が避難の指示、直後が集合場所への案内なので、来客や新入社員への配慮を述べる文が自然につながる。他はピクニックや椅子など流れが切れる。",
+ "p6-277": "Floor wardens wearing bright orange vests（オレンジ色のベストを着用しているフロア担当者）。名詞 wardens を後ろから修飾する現在分詞 wearing が正解。",
+ "p6-278": "ensure the safety of all employees（全従業員の安全を確保する）が自然な表現。salary / schedule / success は避難訓練の文脈に合わない。",
+ "p6-279": "抽選参加に加えて先着特典のバッグももらえるという追加の流れなので In addition が正解。However は対比、Therefore は結果。",
+ "p6-280": "直前が特典の案内、直後がカードの入手方法なので、スタンプの集め方を説明する文が自然につながる。他はバス停や図書館など流れが切れる。",
+ "p6-281": "any participating store marked with a blue flag（青い旗で示された参加店舗）。受動の意味で名詞を後ろから修飾する過去分詞 marked が正解。",
+ "p6-282": "4月開催の春のイベントなので this spring が自然な表現。meeting / lesson / ceremony は商店街イベントの文脈に合わない。",
+ "p7-723": "confirmed for Saturday, May 10, at 10:30 A.M. と明記されています。",
+ "p7-724": "24時間前までに連絡しない場合 a cancellation fee of $20 will be charged と明記されています。当日の朝は24時間以内です。",
+ "p7-725": "開始は午前10時30分で所要時間は約2時間のため、終了は午後12時30分頃と推測できます。",
+ "p7-726": "invites parents of children aged two to five と明記されています。",
+ "p7-727": "should submit an application by July 1 と明記されています。見学会の予約期限は6月10日です。",
+ "p7-728": "parking is limited とあるため、駐車スペースが少ないことが理由と推測できます。",
+ "p7-729": "from July 5 to July 20 と明記されています。",
+ "p7-730": "sale items cannot be returned or exchanged と明記されています。",
+ "p7-731": "will receive a free sports towel と明記されています。",
+ "p7-732": "Effective April 1 と冒頭に明記されています。",
+ "p7-733": "will increase from 84 cents to 92 cents と明記されています。",
+ "p7-734": "郵便局の閉店時刻については一切触れられていません。他の3つは本文に明記されています。",
+ "p7-735": "invites small business owners と明記されています。",
+ "p7-736": "a free trial of our accounting software for three months と明記されています。",
+ "p7-737": "Seating is limited to sixty people, so early registration is recommended と明記されています。",
+ "p7-738": "On Saturday, April 12, learn how to grow vegetables in small spaces と明記されています。バラは4月19日です。",
+ "p7-739": "各25ドル×2=50ドルですが、両方で40ドルのため10ドルの節約になります。",
+ "p7-740": "Please bring your own gardening gloves と明記されています。",
+ "p7-741": "a lakeside restaurant where lunch is included in the price と明記されています。",
+ "p7-742": "大人85ドル×2=170ドルに子ども50ドルを加えて合計220ドルです。",
+ "p7-743": "reservations must be made at least five days in advance と明記されています。",
+ "p7-744": "same-day service for items dropped off before 10:00 A.M. と明記されています。",
+ "p7-745": "free pickup and delivery for orders over $30 within a five-kilometer radius と明記されています。",
+ "p7-746": "New customers receive a 20 percent discount on their first order と明記されています。",
+ "p7-747": "four-bedroom house と明記されています。バスルームが2つです。",
+ "p7-748": "will receive a free guide to buying a home と明記されています。",
+ "p7-749": "parking on the street is limited とあるため、駐車が難しい場合があると推測できます。予約は不要と明記されています。",
+ "p7-750": "piano, violin, guitar, and flute が挙げられており、トランペットは記載されていません。",
+ "p7-751": "A free trial lesson is available for new students と明記されています。",
+ "p7-752": "Monthly fees start at $90 for thirty-minute lessons と明記されています。",
+ "p7-753": "the ninety-minute tour と明記されています。",
+ "p7-754": "photography is not permitted inside the production area と明記されています。",
+ "p7-755": "大人8ドル×2=16ドル、8歳は無料、12歳は大人料金8ドルで合計24ドルです。",
+ "p7-756": "The person who catches the heaviest fish will receive a prize と明記されています。",
+ "p7-757": "All participants must have a valid fishing license と明記されています。ライフジャケットはレンタル可能です。",
+ "p7-758": "Registration closes on August 20 と明記されています。大会当日は8月24日です。",
+ "p7-759": "every two, four, or six weeks と明記されています。",
+ "p7-760": "Subscribers save 15 percent on every order and receive free shipping と明記されています。",
+ "p7-761": "change your delivery schedule or cancel your subscription at any time through our Web site と明記されています。",
+ "p7-762": "they are one size too small と1通目に明記されています。",
+ "p7-763": "print the return label ... drop the package off at any post office と2通目に明記されています。",
+ "p7-764": "Return shipping is free for size exchanges と明記されています。",
+ "p7-765": "place a new order now ... this is the fastest option と明記されています。",
+ "p7-766": "I need the new pair before my hiking trip on June 20 と1通目に明記されています。",
+ "p7-767": "River Cleanup Day on Saturday, September 20 と明記されています。9月27日は雨天延期日です。",
+ "p7-768": "We will provide gloves, trash bags, and bottled water と明記されています。",
+ "p7-769": "スケジュールに 9:15 A.M. — Safety briefing と明記されています。",
+ "p7-770": "Volunteers are divided into groups of eight と2つ目の文書に明記されています。",
+ "p7-771": "If it rains heavily, the event will be postponed to September 27 と明記されています。",
+ "p7-772": "set up their booths on November 11 と1つ目の文書に明記されています。",
+ "p7-773": "Booths 104 and 105 are next to the seminar room で、104は Peak Sports です。",
+ "p7-774": "bring your confirmation e-mail or show it on your phone と3つ目の文書に明記されています。",
+ "p7-775": "A rest area ... is located between Booth 103 and Booth 104 と配置表に明記されています。",
+ "p7-776": "can be rented through the expo office by October 30 と1つ目の文書に明記されています。"
 };
 
 /* =====================================================================
