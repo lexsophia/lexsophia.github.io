@@ -255,32 +255,28 @@ function runInSandbox(code, extraGlobals = {}) {
   assertEq(scope, lMax, 100, 'PART_MAX L sum', 'assets/lexsophia-toeic-raw.js');
   assertEq(scope, rMax, 100, 'PART_MAX R sum', 'assets/lexsophia-toeic-raw.js');
 
-  // Also check toeic-mock-tracker weak-part rounding tie anomaly
+  // Exercise the actual weakest-part selector, using cross-products as the oracle.
   const mockHtml = read('toeic-mock-tracker/index.html');
-  checks++;
-  if (!mockHtml.includes('pct: Math.round((clamped / MAX[i]) * 100)')) {
-    fail(scope, 'mock-tracker pct formula changed', 'toeic-mock-tracker/index.html');
+  const selector = mockHtml.match(/function weakestParts\(entered\) \{[\s\S]*?\n  \}/);
+  if (!selector || !mockHtml.includes('const weakestList = weakestParts(entered)')) {
+    fail(scope, 'Missing weakest-part selector', 'toeic-mock-tracker/index.html');
   } else {
-    // Check if rounded pct reverses exact ordering between any two distinct parts/values
-    let reversals = [];
+    const weakest = vm.runInNewContext('(' + selector[0] + ')');
+    const entry = (val, max) => ({ val, max, pct: Math.round(100 * (val / max)) });
+    const max = rawModel.PART_MAX;
     for (let i = 0; i < 7; i++) {
       for (let j = i + 1; j < 7; j++) {
-        for (let a = 0; a <= rawModel.PART_MAX[i]; a++) {
-          for (let b = 0; b <= rawModel.PART_MAX[j]; b++) {
-            const ra = a / rawModel.PART_MAX[i];
-            const rb = b / rawModel.PART_MAX[j];
-            const pa = Math.round(ra * 100);
-            const pb = Math.round(rb * 100);
-            if (pa === pb && Math.abs(ra - rb) > 0.005) {
-              reversals.push(`Part${i + 1} ${a}/${rawModel.PART_MAX[i]}=${(ra * 100).toFixed(2)}% vs Part${j + 1} ${b}/${rawModel.PART_MAX[j]}=${(rb * 100).toFixed(2)}% (both ${pa}%)`);
-            }
+        for (let a = 0; a <= max[i]; a++) {
+          for (let b = 0; b <= max[j]; b++) {
+            const pair = [entry(a, max[i]), entry(b, max[j])];
+            const diff = a * max[j] - b * max[i];
+            const expected = diff === 0 ? '0,1' : diff < 0 ? '0' : '1';
+            checks++;
+            assertEq(scope, weakest(pair).map(e => pair.indexOf(e)).join(','), expected,
+              'Weakest parts before rounding', 'Part ' + (i+1) + ': ' + a + ', Part ' + (j+1) + ': ' + b);
           }
         }
       }
-    }
-    if (reversals.length) {
-      fail(scope, `Mock tracker rounds part % to integer before min(), creating ${reversals.length} false ties (>0.5pt difference)`,
-        `Example: ${reversals[0]} (toeic-mock-tracker/index.html:406,492)`);
     }
   }
 
@@ -565,22 +561,24 @@ function runInSandbox(code, extraGlobals = {}) {
   // 5b. Part 7 Timer options check
   const p5Opts = [...p7Html.match(/<select id="tm-p5"[\s\S]*?<\/select>/)[0].matchAll(/value="(\d+)"/g)].map(m => Number(m[1]));
   const p6Opts = [...p7Html.match(/<select id="tm-p6"[\s\S]*?<\/select>/)[0].matchAll(/value="(\d+)"/g)].map(m => Number(m[1]));
+  const timer = extractInlineScript(p7Html, "document.getElementById('tm-p5')");
   for (const p5 of p5Opts) {
     for (const p6 of p6Opts) {
-      const p7 = Math.max(20, 75 - p5 - p6);
-      const p7S = Math.round(p7 * 0.53);
-      const p7M = p7 - p7S;
-      checks++;
-      assertEq(scope, p5 + p6 + p7S + p7M, 75, `Part 7 timer total for p5=${p5}, p6=${p6}`, `p5=${p5},p6=${p6}`);
+      const fields = { 'tm-p5': makeFakeElement({value:p5}), 'tm-p6': makeFakeElement({value:p6}),
+        'tm-start': makeFakeElement({value:0}), 'tm-tl': makeFakeElement(), 'tm-summary': makeFakeElement() };
+      vm.runInNewContext(timer, {document: {getElementById: id => fields[id]}});
+      const durations = [...fields['tm-tl'].innerHTML.matchAll(/配分目安：(\d+)分/g)].map(m => Number(m[1]));
+      const p7 = 75 - p5 - p6 - 2;
+      const single = Math.round(p7 * 0.53);
+      checks += 2;
+      assertEq(scope, durations.join(','), [p5,p6,single,p7-single,2].join(','), 'Part 7 timeline', 'p5='+p5+',p6='+p6);
+      assertEq(scope, durations.reduce((sum, n) => sum + n, 0), 75, 'Timer including review', 'p5='+p5+',p6='+p6);
     }
   }
-  // Note: check cross-page consistency on standard Part 5/6/7 defaults
-  checks++;
-  const p5Def = Number(p7Html.match(/<select id="tm-p5"[\s\S]*?value="(\d+)"[^>]*selected/)[1]);
-  const p6Def = Number(p7Html.match(/<select id="tm-p6"[\s\S]*?value="(\d+)"[^>]*selected/)[1]);
-  if (p5Def !== 10 || p6Def !== 10) {
-    fail(scope, `Part 7 timer default is P5=${p5Def}/P6=${p6Def}/P7=${75 - p5Def - p6Def} (no 2min review), while toeic-time-management standard & FAQ say P5=10/P6=10/P7=53/review=2`,
-      `toeic-part7-timer/index.html:77,87,148 vs toeic-time-management/index.html:44`);
+  for (const id of ['tm-p5', 'tm-p6']) {
+    const select = p7Html.split('id="' + id + '"')[1].split('</select>')[0];
+    checks++;
+    assertEq(scope, select.match(/value="(\d+)"[^>]*selected/)?.[1], '10', 'Standard timer default', id);
   }
 
   recordCheck(scope, checks, before);
@@ -640,17 +638,20 @@ function runInSandbox(code, extraGlobals = {}) {
     assertEq(scope, m ? m[1] : null, String(tcEls[id].textContent), `Static default #${id} vs JS`, `初期表示 R=75,L=70,W=65,S=65 (total=275)`);
   }
 
-  // 6c. HTML min attribute vs JS min override
-  checks++;
-  const htmlMinR = tcHtml.match(/id="in-r"[^>]*min="(\d+)"/)[1];
-  if (htmlMinR !== tcEls['in-r'].min) {
-    fail(scope, `HTML input min="${htmlMinR}" differs from JS runtime min="${tcEls['in-r'].min}"`, 'teap/score-calculator/index.html:154,377');
+  // 6c. Check both controls before and after the JS initializes them.
+  for (const skill of 'rlws') {
+    for (const id of ['in-' + skill, 'num-' + skill]) {
+      const min = tcHtml.match(new RegExp('id="' + id + '"[^>]*min="(\\d+)"'))?.[1];
+      checks += 2;
+      assertEq(scope, min, '20', 'Static minimum', id);
+      assertEq(scope, tcEls[id].min, '20', 'Live minimum', id);
+    }
   }
 
   // 6d. Full sweep total=0..400 against HTML table bands
   const expectedBand = t => {
     if (t >= 375) return 'C1';
-    if (t >= 334) return 'B2上位';
+    if (t >= 335) return 'B2上位';
     if (t >= 309) return 'B2';
     if (t >= 260) return 'B1上位';
     if (t >= 225) return 'B1';
@@ -863,7 +864,7 @@ function runInSandbox(code, extraGlobals = {}) {
 
   const patched = script.replace(
     'function render()',
-    'globalThis.__round=roundIelts;globalThis.__rawL=rawToListeningBand;globalThis.__rawR=rawToReadingBand;globalThis.__RANGE_L=RAW_RANGE_L;globalThis.__RANGE_R=RAW_RANGE_R;globalThis.__EQUIV=EQUIV;function render()',
+    'globalThis.__round=roundIelts;globalThis.__rawL=rawToListeningBand;globalThis.__rawR=rawToReadingBand;globalThis.__RANGE_L=RAW_RANGE_L;globalThis.__RANGE_R=RAW_RANGE_R;globalThis.__EQUIV=EQUIV;globalThis.__getEquiv=getEquiv;function render()',
   );
   const ctx = vm.createContext({
     document: { getElementById: id => els[id], querySelectorAll: () => [] },
@@ -876,6 +877,18 @@ function runInSandbox(code, extraGlobals = {}) {
     const m = html.match(new RegExp(`id="${id}">([^<]+)<`));
     checks++;
     assertEq(scope, m ? m[1] : null, els[id].textContent, `Static default #${id} vs JS`, '初期表示 L=6.5,R=6.5,W=6.0,S=6.0');
+  }
+
+  // Shared endpoints use the higher TOEIC band, including IELTS 6.0.
+  for (const [band, cefr, range] of [
+    [4, 'B1', '500〜645'], [4.5, 'B1', '650〜780'], [5, 'B1', '650〜780'],
+    [5.5, 'B2', '785〜855'], [6, 'B2', '860〜940'], [6.5, 'B2', '860〜940'],
+    [7, 'C1', '945〜990'], [7.5, 'C1', '945〜990'], [8, 'C1', '945〜990'],
+  ]) {
+    const eq = ctx.__getEquiv(band);
+    checks += 2;
+    assertEq(scope, eq.cefr.slice(0, 2), cefr, 'CEFR', 'IELTS=' + band);
+    assertEq(scope, eq.eq.split(' / ')[0], 'TOEIC ' + range, 'TOEIC estimate', 'IELTS=' + band);
   }
 
   // 8b. Exhaustive 17^4 = 83,521 combinations of rounding & +0.5 delta
@@ -1020,33 +1033,30 @@ function runInSandbox(code, extraGlobals = {}) {
     fail(scope, `At TOEIC=545, JS shows TEAP=${t545Teap}点 (table says 500〜645 -> 225〜259)`, 'TOEIC=545');
   }
 
-  // 9c. Cross-page boundary check: TEAP B2上位 boundary (334 vs 335)
+  // Check shared static TEAP boundaries as well as the JS sweep in 6d.
   const tcHtml = read('teap/score-calculator/index.html');
-  checks++;
-  if (tcHtml.includes('334〜374') && html.includes('335〜374')) {
-    fail(scope, 'Cross-page TEAP B2上位 boundary mismatch: teap/score-calculator uses 334〜374 (309〜333), toeic-eiken-ielts uses 335〜374 (309〜334)',
-      'TEAP=334');
+  for (const interval of ['309〜334点', '335〜374点']) {
+    checks += 2;
+    assertEq(scope, html.includes(interval), true, 'Reference band', interval);
+    assertEq(scope, tcHtml.includes(interval), true, 'TEAP calculator band', interval);
   }
 
-  // 9d. Cross-page IELTS <-> TOEIC consistency check (IELTS 6.0 & 6.5)
-  const ieltsHtml = read('ielts/band-calculator/index.html');
+  // Check the converter's forward results against each actual static table row.
+  const table = html.split('id="comparison-bands">')[1].split('</tbody>')[0];
+  const rows = [...table.matchAll(/<tr>(.*?)<\/tr>/gs)];
   checks++;
-  if (ieltsHtml.includes("TOEIC 820〜880") && html.includes("860〜940点") && html.includes("6.0〜6.5")) {
-    fail(scope, 'Cross-page IELTS↔TOEIC mismatch: toeic-eiken-ielts maps TOEIC 860〜940 ↔ IELTS 6.0〜6.5 (785〜855 ↔ 5.5〜6.0), whereas ielts/band-calculator maps IELTS 6.5 ↔ TOEIC 820〜880, 6.0 ↔ 740〜820, 7.0 ↔ 870〜930',
-      'TOEIC=860..940 / IELTS=6.0,6.5,7.0');
-  }
-
-  // 9e. Cross-page score-gap IELTS B1=4, B2=5.5, C1=7, C2=8.5 vs ielts/band-calculator EQUIV
-  checks++;
-  if (ieltsHtml.includes("'5.5': {cefr:'B2下位'") && ieltsHtml.includes("'5.0': {cefr:'B1'") &&
-      html.includes('<strong>B1上位</strong>') && html.includes('<strong>4.5〜5.0</strong>')) {
-    // Verify IELTS 5.0 specifically: ielts/band-calculator says B1, score-gap says B1 (>=4.0 <5.5), toeic-eiken-ielts says B1上位.
-    // Check IELTS 5.5: score-gap says B2, ielts/band-calculator says B2下位, toeic-eiken-ielts says B2初〜中位. Consistent!
-    // Check IELTS 7.0: score-gap says C1, ielts/band-calculator says C1, toeic-eiken-ielts says C1. Consistent!
-    // Check IELTS 6.5: score-gap says B2, ielts/band-calculator says B2上位, toeic-eiken-ielts says B2上位. Consistent!
-    // Check IELTS 4.5: score-gap says B1, ielts/band-calculator says A2〜B1未満!!
-    fail(scope, 'Cross-page CEFR mismatch for IELTS 4.5: ielts/band-calculator returns "A2〜B1未満" (only EQUIV 5.0–9.0 defined), whereas score-gap/diagnosis.js defines B1 >= 4.0 and toeic-eiken-ielts maps 4.5 to B1',
-      'IELTS=4.0 or 4.5 (ielts/band-calculator/index.html:464-471 vs score-gap/diagnosis.js:8)');
+  assertEq(scope, rows.length, 5, 'Comparison bands', '#comparison-bands');
+  for (const row of rows) {
+    const cells = [...row[1].matchAll(/<td>(.*?)<\/td>/gs)].map(m => stripTags(m[1]));
+    const [lo, hi] = cells[1].replace('点','').split('〜').map(Number);
+    const [min, max] = cells[2].replace('点','').split('〜').map(Number);
+    for (let score = lo; score <= hi; score += 5) {
+      ctx.__update(score);
+      const teap = parseInt(els['cv-teap'].textContent, 10);
+      checks += 2;
+      assertEq(scope, teap >= min && teap <= max, true, 'TEAP ' + cells[2], 'TOEIC=' + score);
+      assertEq(scope, els['cv-ielts'].textContent, cells[4].replace('〜','–'), 'IELTS band', 'TOEIC=' + score);
+    }
   }
 
   recordCheck(scope, checks, before);

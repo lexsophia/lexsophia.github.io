@@ -84,8 +84,8 @@
       <label for="tm-p6">Part 6（16問）の予定時間</label>
       <select id="tm-p6" data-lx-pills>
         <option value="7" data-label="7分">7分（1セット1分45秒）</option>
-        <option value="8" data-label="8分" selected>8分（1セット2分・理想）</option>
-        <option value="10" data-label="10分">10分（1セット2分30秒）</option>
+        <option value="8" data-label="8分">8分（1セット2分）</option>
+        <option value="10" data-label="10分" selected>10分（1セット2分30秒・標準）</option>
         <option value="12" data-label="12分">12分（1セット3分）</option>
       </select>
     </div>
@@ -181,7 +181,8 @@
     const p5 = Number(p5El.value);
     const p6 = Number(p6El.value);
     const base = Number(startEl.value);
-    const p7 = Math.max(20, 75 - p5 - p6);
+    const review = 2;
+    const p7 = 75 - p5 - p6 - review;
     const p7Single = Math.round(p7 * 0.53);
     const p7Multi = p7 - p7Single;
     const secPerQ = Math.round((p7 * 60) / 54);
@@ -189,7 +190,8 @@
       { name: 'Part 5（短文穴埋め · 30問）', dur: p5 + '分（1問' + Math.round(p5*60/30) + '秒）', at: fmtClock(base, p5), warn: p5 > 12 },
       { name: 'Part 6（長文穴埋め · 16問）', dur: p6 + '分（1セット' + (p6/4).toFixed(1) + '分）', at: fmtClock(base, p5 + p6), warn: p6 > 10 },
       { name: 'Part 7 シングル（No.147–175 · 29問）', dur: p7Single + '分', at: fmtClock(base, p5 + p6 + p7Single), warn: p7 < 50 },
-      { name: 'Part 7 マルチプル（No.176–200 · 25問）', dur: p7Multi + '分（1セット' + (p7Multi/5).toFixed(1) + '分）', at: fmtClock(base, 75), warn: p7Multi < 22 }
+      { name: 'Part 7 マルチプル（No.176–200 · 25問）', dur: p7Multi + '分（1セット' + (p7Multi/5).toFixed(1) + '分）', at: fmtClock(base, 75 - review), warn: p7Multi < 22 },
+      { name: '見直し', dur: review + '分', at: fmtClock(base, 75), warn: false }
     ];
     document.getElementById('tm-tl').innerHTML = rows.map(r =>
       '<div class="tm-row"><div><b>' + r.name + '</b><br><span>配分目安：' + r.dur + '</span></div>' +

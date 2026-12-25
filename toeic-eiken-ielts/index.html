@@ -167,32 +167,32 @@
       cefr = 'CEFR C1（熟練）';
       teap = Math.min(400, Math.round(375 + ((s - 945) / 45) * 25)) + '点';
       eiken = '1級'; eikenSub = 'CSE 2630+ 目安';
-      ielts = s >= 975 ? '7.5–8.0' : '7.0–7.5';
+      ielts = '7.0–8.0';
       advice = '<strong>C1帯：</strong>外資系・海外大学院・国際機関で通用する上級レベル。英検1級やIELTS 7.0+が視野に入ります。';
     } else if (s >= 860) {
       cefr = 'CEFR B2上位（準上級）';
-      teap = Math.round(335 + ((s - 860) / 85) * 39) + '点';
+      teap = Math.round(335 + ((s - 860) / 80) * 39) + '点';
       eiken = '準1級（上位）'; eikenSub = 'CSE 2450前後';
       ielts = '6.0–6.5';
       advice = '<strong>B2上位帯：</strong>総合商社・海外部門・欧米大学学部留学の出願基準（IELTS 6.0〜6.5）に届く水準です。';
     } else if (s >= 785) {
       cefr = 'CEFR B2（中上級）';
-      teap = Math.round(309 + ((s - 785) / 75) * 25) + '点';
+      teap = Math.round(309 + ((s - 785) / 70) * 25) + '点';
       eiken = '準1級'; eikenSub = 'CSE 2300前後';
       ielts = '5.5–6.0';
       advice = '<strong>B2帯：</strong>上智大・GMARCHの外部利用（TEAP 309+・英検準1級）や大手就活で大きな武器になります。';
     } else if (s >= 650) {
       cefr = 'CEFR B1上位（中級）';
-      teap = Math.round(260 + ((s - 650) / 135) * 48) + '点';
+      teap = Math.round(260 + ((s - 650) / 130) * 48) + '点';
       eiken = '2級（上位）'; eikenSub = 'CSE 2150前後';
       ielts = '4.5–5.0';
       advice = '<strong>B1上位帯：</strong>日系大手企業の就活で評価されやすい水準。次は英検準1級やTOEIC 730〜800が目標です。';
-    } else if (s >= 550) {
-      cefr = 'CEFR B1（中級基礎）';
-      teap = Math.round(225 + ((s - 550) / 100) * 34) + '点';
-      eiken = '2級'; eikenSub = 'CSE 1980前後';
+    } else if (s >= 500) {
+      cefr = 'CEFR B1初位 / A2';
+      teap = Math.round(225 + ((s - 500) / 145) * 34) + '点';
+      eiken = '2級 〜 準2級'; eikenSub = 'CSE 1730〜1980 目安';
       ielts = '4.0–4.5';
-      advice = '<strong>B1帯：</strong>高校卒業レベルの土台が揃う帯域。履歴書に書けるTOEIC 600点や英検2級合格を確実に固めましょう。';
+      advice = '<strong>B1初位 / A2帯：</strong>高校卒業レベルの土台が揃う帯域。履歴書に書けるTOEIC 600点や英検2級合格を確実に固めましょう。';
     } else {
       cefr = 'CEFR A2（初級〜基礎）';
       teap = Math.max(150, Math.round(150 + ((s - 350) / 200) * 74)) + '点';

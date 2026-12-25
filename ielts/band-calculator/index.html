@@ -237,7 +237,7 @@
       </div>
 
       <aside class="bc-result" aria-live="polite">
-        <span class="bc-badge is-mid" id="res-badge">交換留学・海外大学院 基準圏</span>
+        <span class="bc-badge is-mid" id="res-badge">交換留学・海外大学院 定番基準圏</span>
         <div>
           <div style="font-size:12px;color:#94a3b8;margin-bottom:4px">IELTS Overall バンドスコア</div>
           <div class="bc-score-main">
@@ -245,7 +245,7 @@
             <span class="bc-score-den" id="res-avg">4技能平均 6.25（.25切り上げ）</span>
           </div>
         </div>
-        <p class="bc-diff" id="res-next">あと合計 +2.0 で Overall 7.0 に到達します</p>
+        <p class="bc-diff" id="res-next">あと合計 +2.0（0.5刻み×4回）で Overall 7.0 に切り上がります</p>
 
         <div class="bc-bars">
           <div class="bc-bar-item">
@@ -268,11 +268,11 @@
 
         <div class="bc-meta-box">
           <div>CEFR目安：<strong id="res-cefr">B2上位（準C1）</strong></div>
-          <div>他試験換算：<strong id="res-equiv">TOEIC 820〜880 / 英検準1級上位 / TOEFL 79〜93</strong></div>
+          <div>他試験換算：<strong id="res-equiv">TOEIC 860〜940 / 英検準1級上位 / TOEFL 79〜93</strong></div>
         </div>
 
         <div class="bc-rec">
-          <p class="bc-rec__title" id="rec-title">次に伸ばすべき最優先技能：Writing / Speaking</p>
+          <p class="bc-rec__title" id="rec-title">最優先で底上げすべき技能：Writing（Band 6.0）</p>
           <p class="bc-rec__text" id="rec-text">まずは1技能を+0.5〜+1.0引き上げる計画が効率的です。LexSophiaの無料演習で型を固めましょう。</p>
           <a class="bc-rec__btn" id="rec-btn" href="/ielts/writing-practice/">Writing 無料演習を解く →</a>
         </div>
@@ -455,13 +455,15 @@
   var EQUIV = {
     '9.0': {cefr:'C2（ネイティブ同等）', eq:'TOEIC 990 / 英検1級上位 / TOEFL 118〜120', badge:'最上位・ネイティブ相当圏', cls:'is-high'},
     '8.5': {cefr:'C2', eq:'TOEIC 970〜990 / 英検1級上位 / TOEFL 115〜117', badge:'最難関大学院・研究職レベル', cls:'is-high'},
-    '8.0': {cefr:'C1上位〜C2', eq:'TOEIC 950〜990 / 英検1級合格圏 / TOEFL 110〜114', badge:'世界トップ校・プロフェッショナル圏', cls:'is-high'},
-    '7.5': {cefr:'C1', eq:'TOEIC 920〜960 / 英検1級レベル / TOEFL 102〜109', badge:'難関海外大学院・MBA 余裕圏', cls:'is-high'},
-    '7.0': {cefr:'C1', eq:'TOEIC 870〜930 / 英検1級〜準1級上位 / TOEFL 94〜101', badge:'海外大学院・難関学部 基準圏', cls:'is-high'},
-    '6.5': {cefr:'B2上位（準C1）', eq:'TOEIC 820〜880 / 英検準1級上位 / TOEFL 79〜93', badge:'交換留学・海外大学院 定番基準圏', cls:'is-mid'},
-    '6.0': {cefr:'B2', eq:'TOEIC 740〜820 / 英検準1級レベル / TOEFL 60〜78', badge:'海外大学学部・交換留学 基準圏', cls:'is-mid'},
-    '5.5': {cefr:'B2下位', eq:'TOEIC 650〜740 / 英検2級上位〜準1級 / TOEFL 46〜59', badge:'語学留学・大学ファウンデーション圏', cls:'is-base'},
-    '5.0': {cefr:'B1', eq:'TOEIC 550〜650 / 英検2級レベル / TOEFL 35〜45', badge:'基礎定着・まずは5.5〜6.0を目指す段階', cls:'is-base'}
+    '8.0': {cefr:'C1上位〜C2', eq:'TOEIC 945〜990 / 英検1級合格圏 / TOEFL 110〜114', badge:'世界トップ校・プロフェッショナル圏', cls:'is-high'},
+    '7.5': {cefr:'C1', eq:'TOEIC 945〜990 / 英検1級レベル / TOEFL 102〜109', badge:'難関海外大学院・MBA 余裕圏', cls:'is-high'},
+    '7.0': {cefr:'C1', eq:'TOEIC 945〜990 / 英検1級〜準1級上位 / TOEFL 94〜101', badge:'海外大学院・難関学部 基準圏', cls:'is-high'},
+    '6.5': {cefr:'B2上位（準C1）', eq:'TOEIC 860〜940 / 英検準1級上位 / TOEFL 79〜93', badge:'交換留学・海外大学院 定番基準圏', cls:'is-mid'},
+    '6.0': {cefr:'B2', eq:'TOEIC 860〜940 / 英検準1級レベル / TOEFL 60〜78', badge:'海外大学学部・交換留学 基準圏', cls:'is-mid'},
+    '5.5': {cefr:'B2下位', eq:'TOEIC 785〜855 / 英検2級上位〜準1級 / TOEFL 46〜59', badge:'語学留学・大学ファウンデーション圏', cls:'is-base'},
+    '5.0': {cefr:'B1', eq:'TOEIC 650〜780 / 英検2級レベル / TOEFL 35〜45', badge:'基礎定着・まずは5.5〜6.0を目指す段階', cls:'is-base'},
+    '4.5': {cefr:'B1', eq:'TOEIC 650〜780 / 英検2級上位', badge:'基礎固め・まずは5.0〜5.5を目指す段階', cls:'is-base'},
+    '4.0': {cefr:'B1', eq:'TOEIC 500〜645 / 英検準2級〜2級', badge:'基礎固め・まずは5.0〜5.5を目指す段階', cls:'is-base'}
   };
 
   function getEquiv(ov){

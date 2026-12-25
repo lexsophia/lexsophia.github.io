@@ -408,6 +408,12 @@
     });
   }
 
+  function weakestParts(entered) {
+    // Compare exact fractions. Round only the percentages shown to the user.
+    const minRate = Math.min(...entered.map(e => e.val / e.max));
+    return entered.filter(e => e.val / e.max === minRate);
+  }
+
   function calc() {
     const entries = readEntries();
     const entered = entries.filter(e => e.entered);
@@ -489,8 +495,8 @@
     }
 
     // Weakest-part determination ONLY across entered parts (unentered blank parts excluded)
-    const minPct = Math.min.apply(null, entered.map(e => e.pct));
-    const weakestList = entered.filter(e => e.pct === minPct);
+    const weakestList = weakestParts(entered);
+    const minPct = weakestList[0].pct;
     const weakNames = weakestList.map(e => e.name).join('・');
     const firstWeak = weakestList[0];
     const unenteredNames = entries.filter(e => !e.entered).map(e => e.name);
