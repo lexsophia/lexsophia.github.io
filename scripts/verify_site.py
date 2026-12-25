@@ -198,7 +198,37 @@ def check_index_coverage(indexable, sm_locs):
         ERRORS.append(f"Sitemap URL without indexable index.html: {url}")
 
 
+# Scan literal URLs in HTML and embedded JS (including the home book catalog).
+AMAZON_URL = re.compile(
+    r"""https?://(?:(?:www\.)?amazon\.co\.jp|amzn\.to|link\.amazon)/[^\s"'<>\x60]+""", re.I
+)
+
+
+def affiliate_urls(ledger):
+    allowed = set()
+    for book in ledger["books"]:
+        if book.get("url_current"):
+            allowed.add(book["url_current"])
+        if book.get("asin_status") == "confirmed" and book.get("asin"):
+            allowed.add(ledger["amazon"]["link_format"].format(asin=book["asin"]))
+    return allowed
+
+
+def check_affiliates(source, rel, allowed):
+    for url in sorted(set(AMAZON_URL.findall(source))):
+        check(html.unescape(url) in allowed, f"Amazon URL missing from affiliates.json in {rel}: {url}")
+
+
+def has_article_image(value):
+    if isinstance(value, list):
+        return any(has_article_image(item) for item in value)
+    if isinstance(value, dict):
+        return any(has_article_image(value.get(key)) for key in ("url", "contentUrl", "@id"))
+    return isinstance(value, str) and bool(value.strip())
+
+
 def verify_seo() -> None:
+    allowed = affiliate_urls(json.loads(read("affiliates.json")))
     htmls = sorted(p for p in ROOT.rglob("index.html") if ".git" not in p.parts)
     sm_tree = ET.parse(ROOT / "sitemap.xml")
     sm_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -222,6 +252,7 @@ def verify_seo() -> None:
         rel = p.relative_to(ROOT).as_posix()
         s = p.read_text(encoding="utf-8", errors="ignore")
         markup = PageMarkup()
+        check_affiliates(s, rel, allowed)
         markup.feed(s)
         markup.close()
         slash_issues.extend(markup.missing_slashes(url_path, pages))
@@ -264,7 +295,15 @@ def verify_seo() -> None:
         graph_ids = set()
         for ld in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', s, re.S | re.I):
             try:
-                obj = json.loads(ld)
+                # Include nested Article nodes in lists, not just top-level @graph entries.
+                def check_article(node):
+                    types = node.get("@type")
+                    if types == "Article" or (isinstance(types, list) and "Article" in types):
+                        target = node.get("url") or node.get("@id") or ""
+                        check(has_article_image(node.get("image")), f"Missing Article.image in {rel} {target}")
+                    return node
+
+                obj = json.loads(ld, object_hook=check_article)
                 def _walk_types(o):
                     if isinstance(o, dict):
                         t = o.get("@type")
@@ -336,7 +375,9 @@ def verify_seo() -> None:
         if p.name == "index.html" or ".git" in p.parts:
             continue
         markup = PageMarkup()
-        markup.feed(p.read_text(encoding="utf-8", errors="ignore"))
+        source = p.read_text(encoding="utf-8", errors="ignore")
+        check_affiliates(source, p.relative_to(ROOT).as_posix(), allowed)
+        markup.feed(source)
         markup.close()
         slash_issues.extend(markup.missing_slashes("/" + p.relative_to(ROOT).as_posix(), pages))
     print(f"Missing trailing slash (report only): {len(slash_issues)} links, "

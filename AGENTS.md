@@ -105,5 +105,8 @@ A0が検査 → A1/A2/A3/Codexが実行 → A0が監査 → 新しいissueで最
 - sitemap.xml に登録されているか（新規ページは追加する）
 - llms.txt に反映されているか（新規ページは追加する）
 - 被リンクが3本以上あるか（新規ページは関連ページから張る）
-- scripts/update-lastmod.py を実行したか
+- lastmod は本文・実質情報の更新時のみ更新する。メタ同期のみでは動かさない。更新対象がある場合に限り scripts/update-lastmod.py を実行したか
+- python scripts/test_link_structure.py で内部リンクとサイトマップの整合を確認したか
+- node scripts/test_calculators.cjs で換算・計算の回帰テストが通過したか
+- node scripts/test_question_data.cjs で問題データの検証結果を確認したか
 - scripts/verify_site.py が全通過するか（FAILのままコミットしない）
