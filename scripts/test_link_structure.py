@@ -338,6 +338,11 @@ def main() -> int:
         for u in sm_extra:
             print(f"  EXTRA IN SITEMAP: {u}")
 
+    if "--ctx" in sys.argv:
+        print("\n--- Inbound source pages (URL, total, contextual) ---")
+        for url in indexable:
+            print(f"{url}\t{in_all[url]}\t{in_ctx[url]}")
+
     # Hard failure conditions: broken links, missing trailing slash in HTML, orphans, unreachable, missing direct hub->child
     hard_issues = len(broken) + len(missing_slash) + len(orphans) + len(unreachable) + len(weak) + len(no_ctx) + sum(len(v) for v in hub_missing_direct.values())
     return 1 if hard_issues > 0 else 0

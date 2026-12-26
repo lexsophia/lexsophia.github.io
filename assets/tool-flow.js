@@ -8,8 +8,8 @@ const ToolFlow = (() => {
   const score = n => Number.isInteger(n) && n >= 10 && n <= 990 && n % 5 === 0;
   // On legacy deep links, read parameters before loading analytics, then
   // remove numeric inputs from the current history entry. Keep routing keys.
-  const initial = new URLSearchParams(location.search);
-  if (['/toeic-percentile/','/shukatsu-toeic/','/study-planner/'].includes(location.pathname)) {
+  const initial = typeof lxToolInitial !== 'undefined' ? lxToolInitial : new URLSearchParams(location.search);
+  if (typeof lxToolInitial === 'undefined' && ['/toeic-percentile/','/shukatsu-toeic/','/study-planner/'].includes(location.pathname)) {
     const clean = new URL(location.href);
     for (const name of ['current','goal','score']) clean.searchParams.delete(name);
     if (clean.href !== location.href) history.replaceState(history.state,'',clean.href);

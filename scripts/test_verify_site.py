@@ -51,5 +51,26 @@ class SlashTests(unittest.TestCase):
                          [("/", 1, "/dir/test")])
 
 
+class PublishingChecks(unittest.TestCase):
+    def test_inline_book_urls(self):
+        ledger = {"amazon": {"link_format": "https://www.amazon.co.jp/dp/{asin}?tag=test"},
+                  "books": [{"asin": "1234567890", "asin_status": "confirmed"},
+                            {"asin": "1111111111", "asin_status": "isbn10",
+                             "url_current": "https://link.amazon/demo"}]}
+        allowed = site.affiliate_urls(ledger)
+        with patch.object(site, "ERRORS", []) as errors:
+            site.check_affiliates('<script>const book = {"url":"https://www.amazon.co.jp/dp/1234567890?tag=test"}</script>'
+                                  '<a href="https://link.amazon/demo">Book</a>', "index.html", allowed)
+            self.assertFalse(errors)
+            site.check_affiliates('{"url":"https://www.amazon.co.jp/dp/1111111111?tag=test"}', "index.html", allowed)
+            self.assertEqual(len(errors), 1)
+
+    def test_article_image(self):
+        for invalid in [None, "", " ", [], {}, {"url": ""}]:
+            self.assertFalse(site.has_article_image(invalid))
+        for valid in ["cover.jpg", ["cover.jpg"], {"@type": "ImageObject", "url": "cover.jpg"}]:
+            self.assertTrue(site.has_article_image(valid))
+
+
 if __name__ == "__main__":
     unittest.main()

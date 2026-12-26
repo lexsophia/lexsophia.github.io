@@ -355,7 +355,7 @@
       });
     }
 
-    var shown = gap === 0 ? ranked.slice(0, 2) : ranked.filter(function (s) { return alloc[s.key] > 0; }).slice(0, 3);
+    var shown = gap === 0 ? ranked.slice(0, 2) : ranked.filter(function (s) { return alloc[s.key] > 0; });
     planList.innerHTML = shown.map(function (s, idx) {
       var add = alloc[s.key];
       var goal = gap === 0 ? Math.min(100, s.cur + 5) : (s.cur + add);

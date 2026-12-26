@@ -36,7 +36,7 @@ function fileExists(relOrAbs) {
   if (!relOrAbs || typeof relOrAbs !== 'string') return false;
   if (/^(https?:|data:|blob:)/i.test(relOrAbs)) return true;
   const clean = relOrAbs.split(/[?#]/)[0].replace(/^\/+/, '');
-  return fs.existsSync(path.join(ROOT, clean));
+  return fs.statSync(path.join(ROOT, clean), { throwIfNoEntry: false })?.isFile() === true;
 }
 
 function checkAudioRef(bank, id, ref, seenAudio) {
@@ -103,6 +103,9 @@ function validateToeicData(data, label) {
   const start = issues.length;
   const startW = warnings.length;
   const seenIds = new Set();
+  for (const q of [...data.R, ...data.L]) {
+    if (!nonEmpty(q.id)) addIssue(label, 'missing_id', q.id, 'Missing TOEIC question ID');
+  }
   const rDist = {};
   const lDist = {};
   const partChoiceExpect = { 1: 4, 2: 3, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4 };
@@ -129,6 +132,9 @@ function validateToeicData(data, label) {
     } else if (!Array.isArray(qt.choices) || qt.choices.length !== (q.choices || []).length) {
       addIssue(label, 'choices_count', q.id, `Translation choices mismatch: ${Array.isArray(qt.choices) ? qt.choices.length : 'none'} vs ${(q.choices || []).length}`);
     }
+    if (Array.isArray(qt?.choices) && !qt.choices.every(nonEmpty)) {
+      addIssue(label, 'missing_translation', q.id, 'Blank translated choice');
+    }
     const exp = nonEmpty(data.QE[q.id]) ? data.QE[q.id] : (qt && qt.explanation);
     if (!nonEmpty(exp)) addIssue(label, 'missing_explanation', q.id, 'Missing Reading explanation');
   }
@@ -151,6 +157,9 @@ function validateToeicData(data, label) {
     } else if (!Array.isArray(lt.choices) || lt.choices.length !== (q.choices || []).length) {
       addIssue(label, 'choices_count', q.id, `Listening translation choices mismatch: ${Array.isArray(lt.choices) ? lt.choices.length : 'none'} vs ${(q.choices || []).length}`);
     }
+    if (Array.isArray(lt?.choices) && !lt.choices.every(nonEmpty)) {
+      addIssue(label, 'missing_translation', q.id, 'Blank translated choice');
+    }
     const exp = nonEmpty(data.LE[q.id]) ? data.LE[q.id] : (lt && lt.explanation);
     if (!nonEmpty(exp)) addIssue(label, 'missing_explanation', q.id, 'Missing Listening explanation');
     if (q.audioId && !data.LA[q.audioId]) addIssue(label, 'missing_audio_entry', q.id, `Missing LISTENING_AUDIO[${q.audioId}]`);
@@ -162,6 +171,7 @@ function validateToeicData(data, label) {
       if (!files.length) addIssue(label, 'broken_audio_ref', q.id, `HQ_LISTENING_AUDIO[${q.id}] has no audio files`);
       for (const f of files) { audioRefs++; checkAudioRef(label, q.id, f, allReferencedAudio); }
     }
+    if (q.part === 1 && !q.photo) addIssue(label, 'photo_missing', q.id, 'Part 1 needs a photo');
     if (q.photo) {
       photoRefs++;
       if (!fileExists(q.photo)) addIssue(label, 'photo_missing', q.id, `Missing photo: ${q.photo}`);
@@ -172,6 +182,23 @@ function validateToeicData(data, label) {
     for (const f of collectAudioStrings(entry)) { audioRefs++; checkAudioRef(label, `LA:${aid}`, f, allReferencedAudio); }
   }
 
+  // Include unused audio-map entries and reject references outside the local media trees.
+  for (const [id, entry] of Object.entries(data.HQA)) {
+    for (const f of collectAudioStrings(entry)) {
+      if (!seenIds.has(id)) checkAudioRef(label, id, f, allReferencedAudio);
+    }
+  }
+  for (const [dir, refs] of [
+    ['audio', collectAudioStrings([data.HQA, data.LA])],
+    ['img', data.L.map(q => q.photo).filter(Boolean)],
+  ]) {
+    for (const ref of new Set(refs)) {
+      const clean = String(ref).split(/[?#]/)[0].replace(/^\/+/, '');
+      if (!path.normalize(clean).startsWith(dir + path.sep)) {
+        addIssue(label, 'media_path', ref, 'Expected a local file under ' + dir);
+      }
+    }
+  }
   checkSkew(label, 'Reading', rDist);
   checkSkew(label, 'Listening', lDist);
   recordBankSummary(
@@ -179,7 +206,7 @@ function validateToeicData(data, label) {
     data.R.length + data.L.length,
     start,
     startW,
-    `R=${data.R.length} [${formatDist(rDist)}], L=${data.L.length} [${formatDist(lDist)}], audioRefs=${audioRefs}, photoRefs=${photoRefs}`,
+    `uniqueIDs=${seenIds.size}, R=${data.R.length} [${formatDist(rDist)}], L=${data.L.length} [${formatDist(lDist)}], audioRefs=${audioRefs}, photoRefs=${photoRefs}`,
   );
 }
 
@@ -204,6 +231,13 @@ validateToeicData(mainToeic, 'TOEIC (lexsophia-data.js)');
     HQA: { ...h.HQA, ...lDet.HQ_LISTENING_AUDIO },
   };
   validateToeicData(merged, 'TOEIC (home-bank.js + details JSON)');
+  for (const key of ['L', 'R']) {
+    const primary = new Set(mainToeic[key].map(q => q.id));
+    const home = new Set(merged[key].map(q => q.id));
+    const missing = [...primary].filter(id => !home.has(id)).length;
+    const extra = [...home].filter(id => !primary.has(id)).length;
+    console.log('Home vs main ' + key + ': missing=' + missing + ', extra=' + extra);
+  }
 }
 
 // ============================================================

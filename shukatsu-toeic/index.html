@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
-<script src="/assets/tool-flow.js?v=2"></script>
+<script>
+// Capture legacy scores and remove them before analytics loads.
+const lxToolInitial = new URLSearchParams(location.search);
+(() => {
+  const clean = new URL(location.href);
+  for (const key of ['current', 'goal', 'score']) clean.searchParams.delete(key);
+  if (clean.href !== location.href) history.replaceState(history.state, '', clean.href);
+})();
+</script>
+<script defer src="/assets/tool-flow.js?v=3"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
 <script>
   window.dataLayer = window.dataLayer || [];

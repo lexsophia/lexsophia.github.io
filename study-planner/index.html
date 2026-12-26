@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
-<script src="/assets/tool-flow.js?v=2"></script>
+<script>
+// Capture legacy scores and remove them before analytics loads.
+const lxToolInitial = new URLSearchParams(location.search);
+(() => {
+  const clean = new URL(location.href);
+  for (const key of ['current', 'goal', 'score']) clean.searchParams.delete(key);
+  if (clean.href !== location.href) history.replaceState(history.state, '', clean.href);
+})();
+</script>
+<script defer src="/assets/tool-flow.js?v=3"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HY6DTEPF98"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -153,7 +162,7 @@
 <script src="/study-planner/model.js?v=2"></script>
 <script src="/study-planner/log.js?v=2"></script>
 <script src="/assets/learning-events.js?v=2"></script>
-<script src="/study-planner/app.js?v=8"></script>
+<script defer src="/study-planner/app.js?v=8"></script>
 <footer class="lx-hub-footer">
   <p class="lx-hub-footer__brand">LexSophia<span>Lexicon × Sophia</span></p>
   <p class="lx-hub-footer__note">英検®は公益財団法人日本英語検定協会の登録商標であり、TEAPは公益財団法人日本英語検定協会および上智大学が共同開発した英語試験です。本ページはLexSophiaが独自に作成した非公式の学習コンテンツです。</p>
