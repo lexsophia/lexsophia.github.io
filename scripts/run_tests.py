@@ -9,10 +9,11 @@ def main():
     runners = {".py": sys.executable, ".cjs": "node"}
     tests = sorted(p for p in scripts.glob("test_*") if p.suffix in runners)
     results = {}
-    for test in [scripts / "verify_site.py", *tests]:
+    for test in [scripts / "build-home-data.cjs", scripts / "verify_site.py", *tests]:
         print(f"\n=== {test.name} ===", flush=True)
         try:
-            result = subprocess.run([runners[test.suffix], str(test)], cwd=scripts.parent)
+            args = ["--check"] if test.name == "build-home-data.cjs" else []
+            result = subprocess.run([runners[test.suffix], str(test), *args], cwd=scripts.parent)
             results[test.name] = result.returncode
         except OSError as exc:
             print(exc, file=sys.stderr)
