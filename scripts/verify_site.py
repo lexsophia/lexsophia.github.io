@@ -155,6 +155,7 @@ class PageMarkup(HTMLParser):
         super().__init__()
         self.noindex = False
         self.redirect = False
+        self.meta = {}
         self.links = []
         self.base = None
 
@@ -168,6 +169,8 @@ class PageMarkup(HTMLParser):
             self.links.append((self.getpos()[0], values["href"].strip()))
         if tag != "meta":
             return
+        key = (values.get("property") or values.get("name", "")).lower()
+        self.meta[key] = values.get("content", "")
         content = values.get("content", "").lower()
         if values.get("name", "").strip().lower() == "robots":
             self.noindex |= "noindex" in re.split(r"[,\s]+", content)
@@ -207,7 +210,8 @@ AMAZON_URL = re.compile(
 def affiliate_urls(ledger):
     allowed = set()
     for book in ledger["books"]:
-        if book.get("url_current"):
+        # A stale direct URL must not bypass the confirmed ASIN requirement.
+        if book.get("url_current") and not re.search(r"/(?:dp|gp/product)/", book["url_current"], re.I):
             allowed.add(book["url_current"])
         if book.get("asin_status") == "confirmed" and book.get("asin"):
             allowed.add(ledger["amazon"]["link_format"].format(asin=book["asin"]))
@@ -244,6 +248,7 @@ def verify_seo() -> None:
         pages[url_path] = p
         inlinks[url_path] = 0
 
+    differences = Counter()
     slash_issues = []
     indexable = set()
     titles = {}
@@ -292,6 +297,7 @@ def verify_seo() -> None:
 
         breadcrumbs = []
         ld_types = set()
+        headlines = set()
         graph_ids = set()
         for ld in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', s, re.S | re.I):
             try:
@@ -307,6 +313,8 @@ def verify_seo() -> None:
                 def _walk_types(o):
                     if isinstance(o, dict):
                         t = o.get("@type")
+                        if isinstance(o.get("headline"), str):
+                            headlines.add(o["headline"])
                         if isinstance(t, str):
                             if t in ("Organization", "WebSite") and o.get("@id"):
                                 check(o["@id"] not in graph_ids, f"Duplicate {t} in {rel}")
@@ -360,6 +368,24 @@ def verify_seo() -> None:
             t = re.sub(r"\s+", " ", mt.group(1)).strip()
             check(t not in titles, f"Duplicate <title> in {rel} and {titles.get(t)}")
             titles[t] = rel
+            def title_key(value):
+                return re.sub(r"[|–—-]LexSophia$", "", normalized_text(value), flags=re.I)
+
+            fields = []
+            for key in ("og:title", "twitter:title", "title"):
+                if markup.meta.get(key) and title_key(markup.meta[key]) != title_key(t):
+                    fields.append("meta:" + key)
+            if any(title_key(h) != title_key(t) for h in headlines):
+                fields.append("JSON-LD headline")
+            # Descriptions are summaries. Compare them with other descriptions only.
+            description = markup.meta.get("description")
+            for key in ("og:description", "twitter:description"):
+                if description and markup.meta.get(key) and normalized_text(markup.meta[key]) != normalized_text(description):
+                    fields.append(key)
+            if fields:
+                differences.update(fields)
+                differences["pages"] += 1
+                print(f"WARN {url_path} metadata mismatch: {', '.join(fields)}")
             if rel.startswith(("toeic-part6-", "toeic-part7-")) and rel != "toeic-part7-timer/index.html":
                 check(len(t) <= 60, f"Part 6/7 title too long ({len(t)}): {rel}")
 
@@ -384,6 +410,7 @@ def verify_seo() -> None:
           f"{len({path for _, _, path in slash_issues})} distinct paths")
     for source, line, path in slash_issues:
         print(f"  {source}:{line} -> {path}")
+    print("Metadata warnings:", dict(differences))
     check_index_coverage(indexable, sm_locs)
     for loc in sorted(sm_locs):
         check(urlsplit(loc).path in body_targets, f"No contextual inbound link: {loc}")

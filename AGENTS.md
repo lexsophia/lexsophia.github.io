@@ -110,3 +110,5 @@ A0が検査 → A1/A2/A3/Codexが実行 → A0が監査 → 新しいissueで最
 - node scripts/test_calculators.cjs で換算・計算の回帰テストが通過したか
 - node scripts/test_question_data.cjs で問題データの検証結果を確認したか
 - scripts/verify_site.py が全通過するか（FAILのままコミットしない）
+- defer 化は依存確認後に行い、初期化順・計測前のスコア除去・Chromium のコンソールを確認したか
+- verify_site.py で affiliates.json の ASIN 照合（インライン JS を含む）と Article.image 必須チェックを通過し、title・meta・og:title・JSON-LD headline の不一致警告を確認したか
