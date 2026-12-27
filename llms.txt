@@ -230,6 +230,9 @@
 - [TEAP Writing（Task A・Task B）頻出表現テンプレート集](https://mylexsophia.com/teap/writing-phrases/)
 - [TEAP Writing 演習（Task A 要約・Task B 資料統合エッセイ）](https://mylexsophia.com/teap/writing/)
 
+- [TEAPの申し込み方法・日程・検定料ガイド｜2026年度3回・注意点](https://mylexsophia.com/teap/application/)
+- [TEAP 当日の持ち物チェックリスト｜受験票・本人確認・時計](https://mylexsophia.com/teap/test-day/)
+
 ## 英検（準1級・2級・準2級プラス・S-CBT）無料演習・対策ガイド
 - [英検 CSEスコア計算・合格判定シミュレーター（準1級・2級・準2級プラス・準2級）](https://mylexsophia.com/eiken/cse-calculator/)
 - [英検CSEスコアの合格点一覧｜級別の基準と仕組み](https://mylexsophia.com/eiken/cse-score/)
@@ -267,6 +270,11 @@
 - [英検 準1級・2級 ライティング演習（2024新形式 英文要約＆意見論述）](https://mylexsophia.com/eiken/writing/)
 - [英検準1級ライティング（新形式・英文要約＆意見論述）対策ガイド](https://mylexsophia.com/eiken/writing/pre1/)
 
+- [英検の申し込み方法・日程・検定料ガイド｜従来型とS-CBT比較](https://mylexsophia.com/eiken/application/)
+- [英検のダブル受験（併願）ガイド｜隣接2級・従来型とS-CBT併用](https://mylexsophia.com/eiken/double-exam/)
+- [英検の一次試験免除ガイド｜有効期間1年・S-CBT申請・検定料](https://mylexsophia.com/eiken/exemption/)
+- [英検1級の試験形式・合格基準CSE（2630）攻略ガイド](https://mylexsophia.com/eiken/grade1/)
+
 ## IELTS Academic 4技能 無料演習・バンドスコア対策ガイド
 - [IELTS Academic 頻出学術語彙・言い換え30選（赤シート暗記付）](https://mylexsophia.com/ielts/academic-vocab/)
 - [IELTS Band 6.5 攻略ガイド｜4技能の目標配分・L/R必要正答数と壁の越え方](https://mylexsophia.com/ielts/band-65-guide/)
@@ -301,6 +309,11 @@
 - [IELTS Writing Task 1 図表描写の頻出表現テンプレート集](https://mylexsophia.com/ielts/writing-task1-phrases/)
 - [IELTS Writing Task 2 エッセイ頻出表現テンプレート集（コピー付）](https://mylexsophia.com/ielts/writing-task2-phrases/)
 
+- [IELTSの申し込み方法・実施団体・受験料ガイド｜パスポート要件](https://mylexsophia.com/ielts/application/)
+- [IELTS Band 7.0 攻略ガイド｜4技能配分・L/R正答数目安](https://mylexsophia.com/ielts/band-70-guide/)
+- [IELTSのキャンセル・日程変更・返金ルール｜期限と手数料25%](https://mylexsophia.com/ielts/cancel-reschedule/)
+- [IELTSスコアの有効期限（2年）とTRF追加送付ガイド](https://mylexsophia.com/ielts/validity/)
+
 ## 大学入試の英語資格利用
 - [英検・TEAP・IELTSが使える大学一覧｜スコア逆引き検索【2027年度】](https://mylexsophia.com/admissions/)
 - [英検CSE1980点で使える大学一覧｜2027年度](https://mylexsophia.com/admissions/cse-1980/)
@@ -327,6 +340,7 @@
 - [英検不合格でも大学入試に使える？｜4技能と合格必須の違い｜2027年度](https://mylexsophia.com/admissions/eiken-failed/)
 - [英検準2級プラスを大学入試に使える？｜受験級不問の例｜2027年度](https://mylexsophia.com/admissions/eiken-pre2-plus/)
 - [英検CSE2400点で使える大学は？｜準1級の合否別に比較｜2027年度](https://mylexsophia.com/admissions/cse-2400/)
+- [大学入試でTOEICは使える？活用校数390校・L&RとS&W要件](https://mylexsophia.com/admissions/toeic/)
 
 ## 英語力の統計・スコア分布
 - [高校生の英検取得率は？2級相当の割合と調査の読み方](https://mylexsophia.com/eiken/high-school-stats/)
